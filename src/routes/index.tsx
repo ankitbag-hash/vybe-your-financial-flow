@@ -1437,12 +1437,46 @@ function Footer() {
   );
 }
 
+/* ------------------------ PLANNER (embedded full app) ------------------------ */
+function PlannerSection() {
+  return (
+    <section id="planner" className="px-3 sm:px-6 pt-10 pb-16 md:pt-16 md:pb-24 bg-cream">
+      <div className="max-w-6xl mx-auto">
+        <div className="text-center mb-6 md:mb-10">
+          <span className="font-mono text-[11px] tracking-widest text-sage">◐ 02 · PLANNER</span>
+          <h2 className="font-display text-4xl md:text-6xl mt-3 text-balance">
+            All your money, <span className="italic text-terracotta">one calm surface.</span>
+          </h2>
+          <p className="mt-3 max-w-xl mx-auto text-ink-soft text-sm md:text-base">
+            Tap a tab to switch. Home, Plan, Track, Discover, More — twenty modules from allocation and retirement drawdowns to expenses, cards and documents. Everything lives on your device.
+          </p>
+        </div>
+
+        <div className="rounded-3xl overflow-hidden ring-1 ring-ink/10 bg-cream shadow-[0_20px_60px_-30px_rgba(20,32,26,0.35)]">
+          <iframe
+            src="/app.html"
+            title="Vybe Planner"
+            className="block w-full border-0 bg-cream"
+            style={{ height: "min(88vh, 1000px)", minHeight: 620 }}
+            loading="lazy"
+          />
+        </div>
+
+        <p className="text-center text-[11px] text-ink-soft mt-4">
+          Prefer full-screen? <a href="/app.html" target="_blank" rel="noreferrer" className="underline hover:text-sage">Open the planner in a new tab ↗</a>
+        </p>
+      </div>
+    </section>
+  );
+}
+
 /* ------------------------ PAGE ------------------------ */
 function Vybe() {
   return (
     <div className="min-h-screen bg-cream text-ink selection:bg-sage/20">
       <TopNav />
       <Hero />
+      <PlannerSection />
       <TodaySection />
       <FlowSection />
       <FreedomSection />
@@ -1452,3 +1486,4 @@ function Vybe() {
     </div>
   );
 }
+
