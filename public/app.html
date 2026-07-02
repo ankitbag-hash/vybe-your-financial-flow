@@ -670,7 +670,8 @@ window.rowset=function(key,i,k,val,isNum){
   D[key][i][k]=isNum?num(val):val;save();render();};
 window.rowdel=function(key,i){D[key].splice(i,1);save();render();};
 window.rowadd=function(key,obj){D[key].push(JSON.parse(obj));save();render();};
-window.go=function(s){SCREEN=s;render();window.scrollTo(0,0);};
+window.go=function(s){var el=document.getElementById("sec-"+s);if(el){el.scrollIntoView({behavior:"smooth",block:"start"});SCREEN=s;highlightNav();return;}SCREEN=s;render();window.scrollTo(0,0);};
+function highlightNav(){var btns=document.querySelectorAll("#nav button");btns.forEach(function(b){b.classList.toggle("on",b.dataset.go===SCREEN);});}
 window.sub=function(scr,t){SUB[scr]=t;render();};
 window.selset=function(k,v){SEL[k]=num(v);render();};
 
@@ -2248,25 +2249,31 @@ function rHome(){const nw=netWorth(D),inc=D.members.reduce((s,m)=>s+num(m.income
   '<div class="card" style="text-align:center"><button class="ghost" data-go="Overview">See the full overview →</button></div>';}
 function render(){
   try{
-    $("nav").innerHTML=GROUPS.map(g=>{const on=g[2].includes(SCREEN)||SCREEN===g[0];const tgt=g[0]==="Home"?"Dashboard":(g[2].length===1?g[2][0]:g[0]);return '<button class="'+(on?"on":"")+'" data-go="'+tgt+'">'+g[1]+" "+g[0]+"</button>";}).join("");
-    const alerts=expiryAlerts(D);
+    var ORDER=["Dashboard","Overview","Retire","Planning","Cashflow","Expenses","Tax","Tools","Portfolio","Stocks","MF Insights","XIRR","Banking","Cards","Review","Insights","Wrapped","Documents","Life","Settings"];
+    $("nav").innerHTML=ORDER.map(function(k){var sc=SCREENS.find(function(s){return s[0]===k;})||[k,"•"];var label=LABELS[k]||k;return '<button data-go="'+k+'">'+sc[1]+" "+label+"</button>";}).join("");
+    var alerts=expiryAlerts(D);
     $("alertBadge").innerHTML=alerts.length?'<span class="tag" style="color:var(--orange);border-color:var(--orange)">⚠ '+alerts.length+'</span>':"";
-    const map={Dashboard:rHome,Overview:rDashboard,Cashflow:rCashflow,Retire:rRetire,Insights:rInsights,"MF Insights":rMFInsights,
+    var map={Dashboard:rHome,Overview:rDashboard,Cashflow:rCashflow,Retire:rRetire,Insights:rInsights,"MF Insights":rMFInsights,
       Review:rReview,Portfolio:rPortfolio,Stocks:rStocks,Expenses:rExpenses,Planning:rPlanning,XIRR:rXirr,Tax:rTax,
       Cards:rCards,Banking:rBanking,Tools:rTools,Documents:rDocs,Life:rLife,Settings:rSettings,Wrapped:rWrapped};
-    const hubG=GROUPS.find(g=>g[0]===SCREEN&&g[0]!=="Home");
-    let content;
-    if(hubG){content=rHub(SCREEN);}
-    else{const grp=groupOf(SCREEN);content=(map[SCREEN]||rHome)();
-      if(SCREEN!=="Dashboard")content='<button class="ghost" style="margin-bottom:12px" data-go="'+(grp[0]==="Home"?"Dashboard":grp[0])+'">← '+(grp[0]==="Home"?"Home":grp[0])+'</button>'+content;}
-    $("main").innerHTML=content;
+    var html="";
+    ORDER.forEach(function(k){
+      var sc=SCREENS.find(function(s){return s[0]===k;})||[k,"•"];
+      var label=LABELS[k]||k;
+      var desc=HUBDESC[k]||"";
+      var body="";
+      try{ body=(map[k]||function(){return"";})(); }
+      catch(err){ console.error("Render "+k,err); body='<div class="card"><div class="muted">Could not render '+esc(label)+': '+esc(err.message)+'</div></div>'; }
+      html+='<section id="sec-'+k+'" class="vsec"><div class="vsec-h"><div class="vsec-t">'+sc[1]+' <span>'+esc(label)+'</span></div>'+(desc?'<div class="vsec-d">'+esc(desc)+'</div>':'')+'</div>'+body+'</section>';
+    });
+    $("main").innerHTML=html;
     $("main").style.animation="none";void $("main").offsetWidth;$("main").style.animation="vfade .28s ease both";
+    highlightNav();
   }catch(e){
     console.error(e);
-    $("main").innerHTML='<div class="card"><h3 style="color:var(--red)">Something went wrong rendering this screen</h3>'+
+    $("main").innerHTML='<div class="card"><h3 style="color:var(--red)">Something went wrong rendering</h3>'+
     '<div class="muted">'+esc(e.message)+'</div>'+
-    '<div class="row" style="margin-top:10px"><button class="btn" onclick="go(\'Dashboard\')">Back to Dashboard</button>'+
-    '<button class="ghost" onclick="exportJSON()">Export data backup</button></div></div>';}}
+    '<div class="row" style="margin-top:10px"><button class="ghost" onclick="exportJSON()">Export data backup</button></div></div>';}}
 loadState();ensureEngage();
 $("hdrDate").textContent=new Date().toLocaleDateString(undefined,{day:"numeric",month:"long",year:"numeric"});
 (function(){const root=document.documentElement,btn=$("themeBtn"),meta=document.querySelector('meta[name="theme-color"]');
