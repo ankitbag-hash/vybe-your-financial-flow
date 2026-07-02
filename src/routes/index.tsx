@@ -896,22 +896,417 @@ function RentBuyCard() {
   );
 }
 
+/* ------- extra tools: GROW cluster ------- */
+function SipFvCard() {
+  const [monthly, setMonthly] = useState(15000);
+  const [years, setYears] = useState(15);
+  const [ret, setRet] = useState(12);
+  const [stepUp, setStepUp] = useState(10);
+  const fv = useMemo(() => {
+    const r = ret / 100 / 12;
+    let bal = 0, pmt = monthly;
+    for (let y = 1; y <= years; y++) {
+      for (let m = 0; m < 12; m++) bal = bal * (1 + r) + pmt;
+      pmt *= 1 + stepUp / 100;
+    }
+    return bal;
+  }, [monthly, years, ret, stepUp]);
+  const invested = useMemo(() => {
+    let pmt = monthly, sum = 0;
+    for (let y = 1; y <= years; y++) { sum += pmt * 12; pmt *= 1 + stepUp / 100; }
+    return sum;
+  }, [monthly, years, stepUp]);
+  return (
+    <div className="bg-card rounded-3xl p-6 ring-1 ring-ink/5">
+      <Chip color="sage">SIP · Future value</Chip>
+      <div className="mt-3 font-display text-3xl">You'll have <span className="text-sage">{fmtINR(fv)}</span></div>
+      <div className="text-xs text-ink-soft mt-1">Invested: {fmtINR(invested)} · Growth: {fmtINR(fv - invested)}</div>
+      <div className="mt-5 grid gap-4 sm:grid-cols-2">
+        <Slider label="Monthly SIP" value={monthly} min={500} max={200000} step={500} format={fmtFull} onChange={setMonthly} />
+        <Slider label="Years" value={years} min={1} max={40} format={(n) => `${n} yrs`} onChange={setYears} />
+        <Slider label="Return %" value={ret} min={4} max={18} step={0.5} format={(n) => `${n}%`} onChange={setRet} />
+        <Slider label="Annual step-up %" value={stepUp} min={0} max={25} format={(n) => `${n}%`} color="terracotta" onChange={setStepUp} />
+      </div>
+    </div>
+  );
+}
+
+function GoalSipCard() {
+  const [target, setTarget] = useState(10000000);
+  const [years, setYears] = useState(15);
+  const [ret, setRet] = useState(12);
+  const req = useMemo(() => {
+    const r = ret / 100 / 12, n = years * 12;
+    if (r === 0) return target / n;
+    return target * r / (Math.pow(1 + r, n) - 1);
+  }, [target, years, ret]);
+  return (
+    <div className="bg-card rounded-3xl p-6 ring-1 ring-ink/5">
+      <Chip color="terracotta">Goal · Required SIP</Chip>
+      <div className="mt-3 font-display text-3xl">Save <span className="text-terracotta">{fmtINR(req)}</span>/mo</div>
+      <div className="text-xs text-ink-soft mt-1">to reach {fmtINR(target)} in {years} years</div>
+      <div className="mt-5 grid gap-4 sm:grid-cols-3">
+        <Slider label="Target corpus" value={target} min={100000} max={100000000} step={100000} format={fmtINR} onChange={setTarget} />
+        <Slider label="Horizon" value={years} min={1} max={40} format={(n) => `${n} yrs`} onChange={setYears} />
+        <Slider label="Return %" value={ret} min={4} max={18} step={0.5} format={(n) => `${n}%`} onChange={setRet} />
+      </div>
+    </div>
+  );
+}
+
+function LumpsumCard() {
+  const [amt, setAmt] = useState(500000);
+  const [years, setYears] = useState(10);
+  const [ret, setRet] = useState(12);
+  const fv = amt * Math.pow(1 + ret / 100, years);
+  return (
+    <div className="bg-card rounded-3xl p-6 ring-1 ring-ink/5">
+      <Chip color="sage">Lump-sum · Compound growth</Chip>
+      <div className="mt-3 font-display text-3xl">Grows to <span className="text-sage">{fmtINR(fv)}</span></div>
+      <div className="text-xs text-ink-soft mt-1">from {fmtINR(amt)} today</div>
+      <div className="mt-5 grid gap-4 sm:grid-cols-3">
+        <Slider label="Amount today" value={amt} min={10000} max={20000000} step={10000} format={fmtINR} onChange={setAmt} />
+        <Slider label="Years" value={years} min={1} max={40} format={(n) => `${n} yrs`} onChange={setYears} />
+        <Slider label="Return %" value={ret} min={2} max={18} step={0.5} format={(n) => `${n}%`} onChange={setRet} />
+      </div>
+    </div>
+  );
+}
+
+/* ------- FLOW cluster ------- */
+function HraCard() {
+  const [basic, setBasic] = useState(50000);
+  const [hra, setHra] = useState(20000);
+  const [rent, setRent] = useState(22000);
+  const [metro, setMetro] = useState(true);
+  const exempt = useMemo(() => {
+    const a = hra;
+    const b = Math.max(0, rent - 0.1 * basic);
+    const c = basic * (metro ? 0.5 : 0.4);
+    return Math.max(0, Math.min(a, b, c));
+  }, [basic, hra, rent, metro]);
+  return (
+    <div className="bg-card rounded-3xl p-6 ring-1 ring-ink/5">
+      <Chip color="sage">HRA · Tax exemption</Chip>
+      <div className="mt-3 font-display text-3xl">Exempt <span className="text-sage">{fmtINR(exempt * 12)}</span>/yr</div>
+      <div className="text-xs text-ink-soft mt-1">Monthly: {fmtINR(exempt)} · least of three rules</div>
+      <div className="mt-5 grid gap-4 sm:grid-cols-2">
+        <Slider label="Basic + DA/mo" value={basic} min={10000} max={300000} step={1000} format={fmtFull} onChange={setBasic} />
+        <Slider label="HRA received/mo" value={hra} min={0} max={200000} step={1000} format={fmtFull} onChange={setHra} />
+        <Slider label="Rent paid/mo" value={rent} min={0} max={200000} step={1000} format={fmtFull} color="terracotta" onChange={setRent} />
+        <div>
+          <div className="text-[11px] font-semibold uppercase tracking-widest text-ink-soft mb-2">City</div>
+          <div className="flex gap-2">
+            <button onClick={() => setMetro(true)} className={`flex-1 py-2 rounded-full text-xs font-medium ${metro ? "bg-sage text-cream" : "bg-cream-2 text-ink"}`}>Metro (50%)</button>
+            <button onClick={() => setMetro(false)} className={`flex-1 py-2 rounded-full text-xs font-medium ${!metro ? "bg-sage text-cream" : "bg-cream-2 text-ink"}`}>Non-metro (40%)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function EmergencyCard() {
+  const [exp, setExp] = useState(60000);
+  const [saved, setSaved] = useState(120000);
+  const months = saved / exp;
+  const need6 = exp * 6;
+  const pct = Math.min(100, (months / 6) * 100);
+  return (
+    <div className="bg-card rounded-3xl p-6 ring-1 ring-ink/5">
+      <Chip color="terracotta">Emergency fund runway</Chip>
+      <div className="mt-3 font-display text-3xl">{months.toFixed(1)} months <span className="text-ink-soft text-lg">covered</span></div>
+      <div className="text-xs text-ink-soft mt-1">Target: {fmtINR(need6)} for 6 months</div>
+      <div className="h-2 bg-cream-2 rounded-full overflow-hidden my-4">
+        <div className="h-full bg-gradient-to-r from-terracotta to-sage transition-all" style={{ width: `${pct}%` }} />
+      </div>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Slider label="Monthly expenses" value={exp} min={10000} max={300000} step={2000} format={fmtFull} onChange={setExp} />
+        <Slider label="Cash saved" value={saved} min={0} max={5000000} step={10000} format={fmtINR} onChange={setSaved} />
+      </div>
+    </div>
+  );
+}
+
+/* ------- TAX cluster ------- */
+function CapGainsCard() {
+  const [type, setType] = useState<"equity" | "debt">("equity");
+  const [term, setTerm] = useState<"short" | "long">("long");
+  const [gain, setGain] = useState(300000);
+  const tax = useMemo(() => {
+    if (type === "equity") {
+      if (term === "long") {
+        const taxable = Math.max(0, gain - 125000);
+        return taxable * 0.125;
+      }
+      return gain * 0.20;
+    }
+    return gain * 0.30; // slab-based; assume 30%
+  }, [type, term, gain]);
+  return (
+    <div className="bg-card rounded-3xl p-6 ring-1 ring-ink/5">
+      <Chip color="terracotta">Capital gains tax</Chip>
+      <div className="mt-3 font-display text-3xl">Pay <span className="text-terracotta">{fmtINR(tax)}</span></div>
+      <div className="text-xs text-ink-soft mt-1">
+        {type === "equity"
+          ? term === "long" ? "LTCG @12.5% above ₹1.25L (FY24-25 onwards)" : "STCG @20% on equity"
+          : "Debt gains taxed at slab (30% assumed)"}
+      </div>
+      <div className="mt-5 grid gap-4 sm:grid-cols-3">
+        <div>
+          <div className="text-[11px] font-semibold uppercase tracking-widest text-ink-soft mb-2">Asset</div>
+          <div className="flex gap-2">
+            <button onClick={() => setType("equity")} className={`flex-1 py-2 rounded-full text-xs font-medium ${type === "equity" ? "bg-sage text-cream" : "bg-cream-2 text-ink"}`}>Equity/MF</button>
+            <button onClick={() => setType("debt")} className={`flex-1 py-2 rounded-full text-xs font-medium ${type === "debt" ? "bg-sage text-cream" : "bg-cream-2 text-ink"}`}>Debt</button>
+          </div>
+        </div>
+        <div>
+          <div className="text-[11px] font-semibold uppercase tracking-widest text-ink-soft mb-2">Term</div>
+          <div className="flex gap-2">
+            <button onClick={() => setTerm("short")} className={`flex-1 py-2 rounded-full text-xs font-medium ${term === "short" ? "bg-sage text-cream" : "bg-cream-2 text-ink"}`}>Short</button>
+            <button onClick={() => setTerm("long")} className={`flex-1 py-2 rounded-full text-xs font-medium ${term === "long" ? "bg-sage text-cream" : "bg-cream-2 text-ink"}`}>Long</button>
+          </div>
+        </div>
+        <Slider label="Gain amount" value={gain} min={10000} max={10000000} step={10000} format={fmtINR} onChange={setGain} />
+      </div>
+    </div>
+  );
+}
+
+function OldVsNewCard() {
+  const [income, setIncome] = useState(1500000);
+  const [ded80c, setDed80c] = useState(150000);
+  const [ded80d, setDed80d] = useState(25000);
+  const [hraExempt, setHraExempt] = useState(120000);
+  const newRegime = useMemo(() => {
+    const t = Math.max(0, income - 75000);
+    const slabs: [number, number][] = [[400000, 0], [800000, .05], [1200000, .1], [1600000, .15], [2000000, .2], [2400000, .25], [Infinity, .3]];
+    let prev = 0, tax = 0;
+    for (const [u, r] of slabs) { tax += Math.max(0, Math.min(t, u) - prev) * r; prev = u; if (t <= u) break; }
+    if (income <= 1275000) tax = 0;
+    return tax * 1.04;
+  }, [income]);
+  const oldRegime = useMemo(() => {
+    const t = Math.max(0, income - 50000 - ded80c - ded80d - hraExempt);
+    const slabs: [number, number][] = [[250000, 0], [500000, .05], [1000000, .2], [Infinity, .3]];
+    let prev = 0, tax = 0;
+    for (const [u, r] of slabs) { tax += Math.max(0, Math.min(t, u) - prev) * r; prev = u; if (t <= u) break; }
+    if (t <= 500000) tax = 0;
+    return tax * 1.04;
+  }, [income, ded80c, ded80d, hraExempt]);
+  const winner = newRegime < oldRegime ? "New" : "Old";
+  const save = Math.abs(newRegime - oldRegime);
+  return (
+    <div className="bg-card rounded-3xl p-6 ring-1 ring-ink/5">
+      <Chip color="sage">Old vs New regime</Chip>
+      <div className="mt-3 font-display text-3xl">{winner} saves <span className="text-sage">{fmtINR(save)}</span></div>
+      <div className="grid grid-cols-2 gap-3 my-4">
+        <div className={`p-3 rounded-2xl ${winner === "New" ? "bg-sage-soft ring-1 ring-sage" : "bg-cream-2"}`}>
+          <div className="text-[10px] uppercase tracking-widest text-ink-soft">New regime</div>
+          <div className="font-mono text-xl">{fmtINR(newRegime)}</div>
+        </div>
+        <div className={`p-3 rounded-2xl ${winner === "Old" ? "bg-sage-soft ring-1 ring-sage" : "bg-cream-2"}`}>
+          <div className="text-[10px] uppercase tracking-widest text-ink-soft">Old regime</div>
+          <div className="font-mono text-xl">{fmtINR(oldRegime)}</div>
+        </div>
+      </div>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Slider label="Gross income" value={income} min={300000} max={5000000} step={25000} format={fmtFull} onChange={setIncome} />
+        <Slider label="80C investments" value={ded80c} min={0} max={150000} step={5000} format={fmtINR} onChange={setDed80c} />
+        <Slider label="80D health cover" value={ded80d} min={0} max={100000} step={5000} format={fmtINR} onChange={setDed80d} />
+        <Slider label="HRA exempt/yr" value={hraExempt} min={0} max={500000} step={10000} format={fmtINR} onChange={setHraExempt} color="terracotta" />
+      </div>
+    </div>
+  );
+}
+
+/* ------- LOANS cluster ------- */
+function EmiCard() {
+  const [loan, setLoan] = useState(3000000);
+  const [rate, setRate] = useState(8.75);
+  const [years, setYears] = useState(20);
+  const emi = useMemo(() => {
+    const r = rate / 100 / 12, n = years * 12;
+    if (r === 0) return loan / n;
+    return (loan * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+  }, [loan, rate, years]);
+  const totalPaid = emi * years * 12;
+  const interest = totalPaid - loan;
+  return (
+    <div className="bg-card rounded-3xl p-6 ring-1 ring-ink/5">
+      <Chip color="terracotta">Loan · EMI</Chip>
+      <div className="mt-3 font-display text-3xl">{fmtINR(emi)}<span className="text-lg text-ink-soft">/mo</span></div>
+      <div className="text-xs text-ink-soft mt-1">Total interest: {fmtINR(interest)} · Total: {fmtINR(totalPaid)}</div>
+      <div className="h-2 bg-cream-2 rounded-full overflow-hidden my-4 flex">
+        <div className="bg-sage" style={{ width: `${(loan / totalPaid) * 100}%` }} />
+        <div className="bg-terracotta" style={{ width: `${(interest / totalPaid) * 100}%` }} />
+      </div>
+      <div className="grid gap-4 sm:grid-cols-3">
+        <Slider label="Loan amount" value={loan} min={100000} max={50000000} step={50000} format={fmtINR} onChange={setLoan} />
+        <Slider label="Rate %" value={rate} min={5} max={16} step={0.05} format={(n) => `${n.toFixed(2)}%`} onChange={setRate} />
+        <Slider label="Tenure yrs" value={years} min={1} max={30} format={(n) => `${n} yrs`} onChange={setYears} />
+      </div>
+    </div>
+  );
+}
+
+function PrepayCard() {
+  const [loan, setLoan] = useState(3000000);
+  const [rate, setRate] = useState(8.75);
+  const [years, setYears] = useState(20);
+  const [extra, setExtra] = useState(5000);
+  const r = rate / 100 / 12;
+  const emi = (loan * r * Math.pow(1 + r, years * 12)) / (Math.pow(1 + r, years * 12) - 1);
+  const sim = useMemo(() => {
+    const monthsClose = (pmt: number) => {
+      let bal = loan, m = 0;
+      while (bal > 0 && m < 12 * 60) { bal = bal * (1 + r) - pmt; m++; if (pmt <= bal * r) return 12 * 60; }
+      return m;
+    };
+    const base = monthsClose(emi);
+    const withExtra = monthsClose(emi + extra);
+    return { base, withExtra, saved: base - withExtra };
+  }, [loan, r, emi, extra]);
+  return (
+    <div className="bg-card rounded-3xl p-6 ring-1 ring-ink/5">
+      <Chip color="sage">Prepayment impact</Chip>
+      <div className="mt-3 font-display text-3xl">Close <span className="text-sage">{Math.round(sim.saved / 12)}y {sim.saved % 12}m</span> sooner</div>
+      <div className="text-xs text-ink-soft mt-1">EMI {fmtINR(emi)} + extra {fmtINR(extra)}/mo</div>
+      <div className="mt-5 grid gap-4 sm:grid-cols-2">
+        <Slider label="Loan" value={loan} min={100000} max={50000000} step={50000} format={fmtINR} onChange={setLoan} />
+        <Slider label="Rate %" value={rate} min={5} max={16} step={0.05} format={(n) => `${n.toFixed(2)}%`} onChange={setRate} />
+        <Slider label="Tenure yrs" value={years} min={1} max={30} format={(n) => `${n} yrs`} onChange={setYears} />
+        <Slider label="Extra/mo" value={extra} min={0} max={100000} step={500} format={fmtFull} color="terracotta" onChange={setExtra} />
+      </div>
+    </div>
+  );
+}
+
+function FdCard() {
+  const [amt, setAmt] = useState(500000);
+  const [rate, setRate] = useState(7.25);
+  const [years, setYears] = useState(3);
+  const mat = amt * Math.pow(1 + rate / 100 / 4, 4 * years);
+  return (
+    <div className="bg-card rounded-3xl p-6 ring-1 ring-ink/5">
+      <Chip color="sage">FD maturity (quarterly)</Chip>
+      <div className="mt-3 font-display text-3xl">Matures at <span className="text-sage">{fmtINR(mat)}</span></div>
+      <div className="text-xs text-ink-soft mt-1">Interest: {fmtINR(mat - amt)}</div>
+      <div className="mt-5 grid gap-4 sm:grid-cols-3">
+        <Slider label="Principal" value={amt} min={5000} max={10000000} step={5000} format={fmtINR} onChange={setAmt} />
+        <Slider label="Rate %" value={rate} min={3} max={12} step={0.05} format={(n) => `${n.toFixed(2)}%`} onChange={setRate} />
+        <Slider label="Years" value={years} min={0.25} max={10} step={0.25} format={(n) => `${n} yrs`} onChange={setYears} />
+      </div>
+    </div>
+  );
+}
+
+/* ------- LIFE cluster ------- */
+function InsuranceCard() {
+  const [income, setIncome] = useState(120000);
+  const [debt, setDebt] = useState(2000000);
+  const [cover, setCover] = useState(5000000);
+  const need = income * 12 * 12 + debt; // 12x annual + debts
+  const gap = Math.max(0, need - cover);
+  return (
+    <div className="bg-card rounded-3xl p-6 ring-1 ring-ink/5">
+      <Chip color="terracotta">Term-life cover gap</Chip>
+      <div className="mt-3 font-display text-3xl">
+        {gap > 0 ? <>Gap of <span className="text-terracotta">{fmtINR(gap)}</span></> : <span className="text-sage">You're covered ✓</span>}
+      </div>
+      <div className="text-xs text-ink-soft mt-1">Ideal cover: {fmtINR(need)} (12× income + debts)</div>
+      <div className="mt-5 grid gap-4 sm:grid-cols-3">
+        <Slider label="Monthly income" value={income} min={20000} max={1000000} step={5000} format={fmtFull} onChange={setIncome} />
+        <Slider label="Loans outstanding" value={debt} min={0} max={30000000} step={100000} format={fmtINR} onChange={setDebt} />
+        <Slider label="Current term cover" value={cover} min={0} max={50000000} step={500000} format={fmtINR} color="terracotta" onChange={setCover} />
+      </div>
+    </div>
+  );
+}
+
+function SwrCard() {
+  const [corpus, setCorpus] = useState(20000000);
+  const [spend, setSpend] = useState(80000);
+  const [ret, setRet] = useState(9);
+  const [inf, setInf] = useState(6);
+  const years = useMemo(() => {
+    let bal = corpus, y = 0, s = spend * 12;
+    while (bal > 0 && y < 80) { bal = bal * (1 + ret / 100) - s; s *= 1 + inf / 100; y++; }
+    return y;
+  }, [corpus, spend, ret, inf]);
+  return (
+    <div className="bg-card rounded-3xl p-6 ring-1 ring-ink/5">
+      <Chip color="sage">Retirement drawdown</Chip>
+      <div className="mt-3 font-display text-3xl">Corpus lasts <span className="text-sage">{years} yrs</span></div>
+      <div className="text-xs text-ink-soft mt-1">Spending {fmtINR(spend)}/mo, growing {inf}%/yr</div>
+      <div className="mt-5 grid gap-4 sm:grid-cols-2">
+        <Slider label="Corpus at retirement" value={corpus} min={500000} max={200000000} step={500000} format={fmtINR} onChange={setCorpus} />
+        <Slider label="Monthly spend" value={spend} min={10000} max={500000} step={2000} format={fmtFull} onChange={setSpend} />
+        <Slider label="Return %" value={ret} min={4} max={14} step={0.5} format={(n) => `${n}%`} onChange={setRet} />
+        <Slider label="Inflation %" value={inf} min={2} max={12} step={0.5} format={(n) => `${n}%`} color="terracotta" onChange={setInf} />
+      </div>
+    </div>
+  );
+}
+
+function ClusterHead({ eyebrow, title, sub }: { eyebrow: string; title: React.ReactNode; sub?: string }) {
+  return (
+    <div className="mb-6 mt-14 first:mt-0">
+      <div className="flex items-center gap-3">
+        <span className="h-px w-8 bg-ink/20" />
+        <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-ink-soft">{eyebrow}</span>
+      </div>
+      <h3 className="font-display text-3xl md:text-4xl mt-2">{title}</h3>
+      {sub && <p className="text-sm text-ink-soft mt-1 max-w-xl">{sub}</p>}
+    </div>
+  );
+}
+
 function ToolsSection() {
   return (
-    <section id="tools" className="py-20 md:py-28 px-6 bg-cream-2">
-      <div className="max-w-3xl mx-auto">
+    <section id="tools" className="py-20 md:py-28 px-4 sm:px-6 bg-cream-2">
+      <div className="max-w-5xl mx-auto">
         <SectionHeader
           num="04"
           eyebrow="Toolkit"
           color="terracotta"
-          title={<>Playable <span className="italic">tools.</span></>}
-          sub="Every calculator you were bookmarking, now living side by side. Tap. Slide. Understand."
+          title={<>All the <span className="italic">tools.</span> Nothing hidden.</>}
+          sub="Twenty live calculators grouped into five open shelves. No tabs. No modals. Just slide and see."
         />
 
-        <div className="grid gap-5 md:grid-cols-2">
+        <ClusterHead eyebrow="A · Grow" title="Compound your money" sub="See what monthly investing turns into — and how much you need to hit a number." />
+        <div className="grid gap-4 md:gap-5 md:grid-cols-2">
+          <SipFvCard />
+          <GoalSipCard />
+          <LumpsumCard />
+        </div>
+
+        <ClusterHead eyebrow="B · Flow" title="In, out, and the runway" sub="Get the take-home right, protect the buffer, claim what's yours." />
+        <div className="grid gap-4 md:gap-5 md:grid-cols-2">
+          <HraCard />
+          <EmergencyCard />
+        </div>
+
+        <ClusterHead eyebrow="C · Tax" title="Pay the right amount" sub="Regime comparison, capital gains, quick take-home — no CA needed." />
+        <div className="grid gap-4 md:gap-5 md:grid-cols-2">
           <TaxCard />
-          <GratuityCard />
+          <OldVsNewCard />
+          <CapGainsCard />
+        </div>
+
+        <ClusterHead eyebrow="D · Loans & Home" title="Borrow smarter, own sooner" sub="EMIs, prepayment shortcuts, deposits, and the great rent-vs-buy debate." />
+        <div className="grid gap-4 md:gap-5 md:grid-cols-2">
+          <EmiCard />
+          <PrepayCard />
+          <FdCard />
           <RentBuyCard />
+        </div>
+
+        <ClusterHead eyebrow="E · Life" title="Cover the what-ifs" sub="Gratuity, term life, and how long your retirement will actually last." />
+        <div className="grid gap-4 md:gap-5 md:grid-cols-2">
+          <GratuityCard />
+          <InsuranceCard />
+          <SwrCard />
         </div>
       </div>
     </section>
