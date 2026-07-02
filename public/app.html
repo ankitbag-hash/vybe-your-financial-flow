@@ -7,20 +7,21 @@
 <title>Vybe Money — Wealth Planner</title>
 <meta name="description" content="The full Vybe Money wealth planning system — 18 modules, verified math, runs entirely in your browser. No account, no data upload.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--serif:'Instrument Serif',Georgia,serif;--sans:'Inter',-apple-system,sans-serif;--mono:'Roboto Mono',monospace}
+:root{--serif:'Instrument Serif',Georgia,serif;--sans:'Inter',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
 :root,[data-theme="dark"]{
-  --ink:#14161A; --ink2:#1C1F24; --ink3:#23272D; --paper:#EDEEEA;
-  --gold:#5FAF88; --goldsoft:#8FC7AC; --green:#5FAF88; --red:#E08573;
-  --blue:#7FB8C4; --purple:#B58BD9; --orange:#E0A868; --grey:#9BA39C; --line:#2A2E33;
-  --card-sh:0 1px 3px rgba(0,0,0,.3);
+  /* Vybe cream palette — used for both themes so the planner matches the site */
+  --ink:#FBF8EF; --ink2:#FFFFFF; --ink3:#F5EFDF; --paper:#14201A;
+  --gold:#4E7A5F; --goldsoft:#8FBFA0; --green:#4E7A5F; --red:#C77A5A;
+  --blue:#7FB0BE; --purple:#B58BD9; --orange:#D89A5C; --grey:#6C7B72; --line:#E5DFC9;
+  --card-sh:0 1px 3px rgba(20,32,26,.04),0 6px 22px -14px rgba(20,32,26,.10);
 }
 [data-theme="light"]{
-  --ink:#FAFAF7; --ink2:#FFFFFF; --ink3:#F1F0EA; --paper:#1A1D1A;
-  --gold:#2F6349; --goldsoft:#3D7A5C; --green:#227149; --red:#B23B2E;
-  --blue:#33708A; --purple:#6E4E9E; --orange:#96621C; --grey:#5C6660; --line:#E6E4DC;
-  --card-sh:0 1px 3px rgba(20,22,20,.05),0 6px 18px -10px rgba(20,22,20,.10);
+  --ink:#FBF8EF; --ink2:#FFFFFF; --ink3:#F5EFDF; --paper:#14201A;
+  --gold:#4E7A5F; --goldsoft:#8FBFA0; --green:#4E7A5F; --red:#C77A5A;
+  --blue:#7FB0BE; --purple:#B58BD9; --orange:#D89A5C; --grey:#6C7B72; --line:#E5DFC9;
+  --card-sh:0 1px 3px rgba(20,32,26,.04),0 6px 22px -14px rgba(20,32,26,.10);
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;background:var(--ink);color:var(--paper);
