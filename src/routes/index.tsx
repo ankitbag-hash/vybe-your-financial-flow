@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState, useEffect, useRef } from "react";
 
 export const Route = createFileRoute("/")({
@@ -182,14 +182,14 @@ function TopNav() {
           <a href="#today" className="hover:text-sage transition">Today</a>
           <a href="#flow" className="hover:text-sage transition">Flow</a>
           <a href="#freedom" className="hover:text-sage transition">Freedom</a>
-          <a href="#tools" className="hover:text-sage transition">Tools</a>
+          <Link to="/app" className="hover:text-sage transition">Planner</Link>
         </div>
-        <a
-          href="#today"
+        <Link
+          to="/app"
           className="bg-sage text-cream text-xs font-semibold px-3.5 py-2 rounded-full hover:bg-ink transition-colors"
         >
-          Try it
-        </a>
+          Open planner
+        </Link>
       </div>
     </nav>
   );
@@ -247,21 +247,21 @@ function Hero() {
         </div>
 
         <div className="mt-16 flex flex-wrap items-center justify-center gap-3">
-          <a
-            href="#tools"
+          <Link
+            to="/app"
             className="bg-sage text-cream text-sm font-semibold px-5 py-3 rounded-full hover:bg-ink transition-colors"
           >
-            Open the toolkit →
-          </a>
+            Open the full planner →
+          </Link>
           <a
-            href="#today"
+            href="#tools"
             className="bg-transparent text-ink text-sm font-medium px-5 py-3 rounded-full ring-1 ring-ink/15 hover:bg-white transition-colors"
           >
-            Feel your vybe
+            Peek at the tools
           </a>
         </div>
         <p className="mt-3 text-[11px] text-ink-soft">
-          20+ live calculators · no login · nothing leaves your device
+          20 modules · Dashboard · Retire · FIRE · Cashflow · Expenses · Tax · Portfolio · Stocks · MF · XIRR · Banking · Cards · Documents · Life
         </p>
 
         {/* stat strip */}
@@ -1270,8 +1270,8 @@ function ToolsSection() {
           num="04"
           eyebrow="Toolkit"
           color="terracotta"
-          title={<>All the <span className="italic">tools.</span> Nothing hidden.</>}
-          sub="Twenty live calculators grouped into five open shelves. No tabs. No modals. Just slide and see."
+          title={<>A <span className="italic">preview</span> of the toolkit.</>}
+          sub="These are quick tastes. The full planner has 20 modules — allocation, retirement drawdowns, portfolio, expenses, credit cards, documents and more."
         />
 
         <ClusterHead eyebrow="A · Grow" title="Compound your money" sub="See what monthly investing turns into — and how much you need to hit a number." />
@@ -1307,6 +1307,22 @@ function ToolsSection() {
           <GratuityCard />
           <InsuranceCard />
           <SwrCard />
+        </div>
+
+        <div className="mt-14 rounded-3xl bg-ink text-cream p-8 md:p-12 text-center">
+          <div className="text-[10px] uppercase tracking-[0.25em] text-cream/60">The full planner</div>
+          <h3 className="font-display text-3xl md:text-4xl mt-3 text-balance">
+            Want everything? Open <span className="italic text-butter">Vybe Planner.</span>
+          </h3>
+          <p className="mt-3 max-w-lg mx-auto text-cream/70 text-sm md:text-base">
+            Twenty modules organised into five tabs — Home, Plan, Track, Discover, More. Allocate monthly savings across asset classes, tune returns per asset, run multiple FIRE numbers, review portfolios, log expenses, cards & documents.
+          </p>
+          <Link
+            to="/app"
+            className="inline-block mt-6 bg-terracotta text-cream text-sm font-semibold px-6 py-3 rounded-full hover:bg-butter hover:text-ink transition-colors"
+          >
+            Launch the planner →
+          </Link>
         </div>
       </div>
     </section>
