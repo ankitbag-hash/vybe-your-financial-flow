@@ -179,17 +179,17 @@ function TopNav() {
           vybe<span className="text-terracotta">.</span>
         </a>
         <div className="hidden sm:flex items-center gap-4 text-xs font-medium text-ink-soft">
+          <a href="#planner" className="hover:text-sage transition">Planner</a>
           <a href="#today" className="hover:text-sage transition">Today</a>
           <a href="#flow" className="hover:text-sage transition">Flow</a>
           <a href="#freedom" className="hover:text-sage transition">Freedom</a>
-          <Link to="/app" className="hover:text-sage transition">Planner</Link>
         </div>
-        <Link
-          to="/app"
+        <a
+          href="#planner"
           className="bg-sage text-cream text-xs font-semibold px-3.5 py-2 rounded-full hover:bg-ink transition-colors"
         >
           Open planner
-        </Link>
+        </a>
       </div>
     </nav>
   );
@@ -247,12 +247,12 @@ function Hero() {
         </div>
 
         <div className="mt-16 flex flex-wrap items-center justify-center gap-3">
-          <Link
-            to="/app"
+          <a
+            href="#planner"
             className="bg-sage text-cream text-sm font-semibold px-5 py-3 rounded-full hover:bg-ink transition-colors"
           >
-            Open the full planner →
-          </Link>
+            Open the planner →
+          </a>
           <a
             href="#tools"
             className="bg-transparent text-ink text-sm font-medium px-5 py-3 rounded-full ring-1 ring-ink/15 hover:bg-white transition-colors"
