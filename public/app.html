@@ -2245,9 +2245,25 @@ const LABELS={Dashboard:"Home",Overview:"Full overview",Retire:"Retirement",Plan
 const GROUPS=[["Home","🏠",["Dashboard","Overview"]],["Plan","🧭",["Retire","Planning","Tax","Tools"]],["Track","📒",["Cashflow","Expenses","Portfolio","Stocks","Banking","Cards"]],["Discover","💡",["Review","MF Insights","Insights","XIRR","Wrapped"]],["More","⋯",["Documents","Life","Settings"]]];
 const HUBDESC={Overview:"Every number, one page",Retire:"Will your money outlast you?",Planning:"Fund any dream",Tax:"Old vs new, sorted",Tools:"Quick calculators",Cashflow:"Money in, money out",Expenses:"Where it goes",Portfolio:"Everything you own",Stocks:"Your equity picks",Banking:"Accounts & deposits",Cards:"Cards & rewards",Review:"Your money health","MF Insights":"Portfolio deep-dive",Insights:"Long-range projections",XIRR:"Your true returns",Wrapped:"Celebrate the month",Documents:"Important papers",Life:"Life events",Settings:"Preferences & backup"};
 function groupOf(s){for(const g of GROUPS)if(g[2].includes(s))return g;return GROUPS[0];}
-function rHub(gn){const g=GROUPS.find(x=>x[0]===gn);
-  return '<div class="launch">'+g[2].map(k=>{const sc=SCREENS.find(s=>s[0]===k)||[k,"•"];
-    return '<button data-go="'+k+'"><div class="li">'+sc[1]+'</div><div class="lt">'+(LABELS[k]||k)+'</div><div class="ls">'+(HUBDESC[k]||"")+'</div></button>';}).join("")+'</div>';}
+function rHub(gn){
+  const g=GROUPS.find(x=>x[0]===gn); if(!g) return "";
+  const map={Dashboard:rHome,Overview:rDashboard,Cashflow:rCashflow,Retire:rRetire,Insights:rInsights,"MF Insights":rMFInsights,
+    Review:rReview,Portfolio:rPortfolio,Stocks:rStocks,Expenses:rExpenses,Planning:rPlanning,XIRR:rXirr,Tax:rTax,
+    Cards:rCards,Banking:rBanking,Tools:rTools,Documents:rDocs,Life:rLife,Settings:rSettings,Wrapped:rWrapped};
+  return g[2].map(k=>{
+    const sc=SCREENS.find(s=>s[0]===k)||[k,"•"];
+    const label=LABELS[k]||k, desc=HUBDESC[k]||"";
+    let body="";
+    try{ body=(map[k]||function(){return '<div class="muted">Module not available.</div>';})(); }
+    catch(e){ console.error(k,e); body='<div class="muted" style="color:var(--red)">Could not render '+esc(label)+': '+esc(e.message)+'</div>'; }
+    return '<section class="vhub-sec" id="sec-'+k+'">'+
+      '<div class="vhub-head"><div class="vhub-ico">'+sc[1]+'</div>'+
+      '<div><div class="vhub-title">'+label+'</div>'+
+      (desc?'<div class="vhub-desc">'+desc+'</div>':'')+'</div></div>'+
+      body+
+    '</section>';
+  }).join("");
+}
 function rHome(){const nw=netWorth(D),inc=D.members.reduce((s,m)=>s+num(m.income),0),exp=D.members.reduce((s,m)=>s+num(m.expense),0),ws=wealthScore(D);
   return engageHTML()+launcherHTML()+'<div class="grid g3">'+
   '<div class="stat"><div class="l">Net worth</div><div class="v">'+fmt(nw)+'</div></div>'+
