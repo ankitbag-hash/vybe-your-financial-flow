@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState, useEffect, useRef } from "react";
 
 export const Route = createFileRoute("/")({
@@ -182,14 +182,14 @@ function TopNav() {
           <a href="#today" className="hover:text-sage transition">Today</a>
           <a href="#flow" className="hover:text-sage transition">Flow</a>
           <a href="#freedom" className="hover:text-sage transition">Freedom</a>
-          <a href="#tools" className="hover:text-sage transition">Tools</a>
+          <Link to="/app" className="hover:text-sage transition">Planner</Link>
         </div>
-        <a
-          href="#today"
+        <Link
+          to="/app"
           className="bg-sage text-cream text-xs font-semibold px-3.5 py-2 rounded-full hover:bg-ink transition-colors"
         >
-          Try it
-        </a>
+          Open planner
+        </Link>
       </div>
     </nav>
   );
@@ -247,21 +247,21 @@ function Hero() {
         </div>
 
         <div className="mt-16 flex flex-wrap items-center justify-center gap-3">
-          <a
-            href="#tools"
+          <Link
+            to="/app"
             className="bg-sage text-cream text-sm font-semibold px-5 py-3 rounded-full hover:bg-ink transition-colors"
           >
-            Open the toolkit →
-          </a>
+            Open the full planner →
+          </Link>
           <a
-            href="#today"
+            href="#tools"
             className="bg-transparent text-ink text-sm font-medium px-5 py-3 rounded-full ring-1 ring-ink/15 hover:bg-white transition-colors"
           >
-            Feel your vybe
+            Peek at the tools
           </a>
         </div>
         <p className="mt-3 text-[11px] text-ink-soft">
-          20+ live calculators · no login · nothing leaves your device
+          20 modules · Dashboard · Retire · FIRE · Cashflow · Expenses · Tax · Portfolio · Stocks · MF · XIRR · Banking · Cards · Documents · Life
         </p>
 
         {/* stat strip */}
