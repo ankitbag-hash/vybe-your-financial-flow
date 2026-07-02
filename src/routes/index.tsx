@@ -179,17 +179,17 @@ function TopNav() {
           vybe<span className="text-terracotta">.</span>
         </a>
         <div className="hidden sm:flex items-center gap-4 text-xs font-medium text-ink-soft">
+          <a href="#planner" className="hover:text-sage transition">Planner</a>
           <a href="#today" className="hover:text-sage transition">Today</a>
           <a href="#flow" className="hover:text-sage transition">Flow</a>
           <a href="#freedom" className="hover:text-sage transition">Freedom</a>
-          <Link to="/app" className="hover:text-sage transition">Planner</Link>
         </div>
-        <Link
-          to="/app"
+        <a
+          href="#planner"
           className="bg-sage text-cream text-xs font-semibold px-3.5 py-2 rounded-full hover:bg-ink transition-colors"
         >
           Open planner
-        </Link>
+        </a>
       </div>
     </nav>
   );
@@ -247,12 +247,12 @@ function Hero() {
         </div>
 
         <div className="mt-16 flex flex-wrap items-center justify-center gap-3">
-          <Link
-            to="/app"
+          <a
+            href="#planner"
             className="bg-sage text-cream text-sm font-semibold px-5 py-3 rounded-full hover:bg-ink transition-colors"
           >
-            Open the full planner →
-          </Link>
+            Open the planner →
+          </a>
           <a
             href="#tools"
             className="bg-transparent text-ink text-sm font-medium px-5 py-3 rounded-full ring-1 ring-ink/15 hover:bg-white transition-colors"
@@ -1317,12 +1317,12 @@ function ToolsSection() {
           <p className="mt-3 max-w-lg mx-auto text-cream/70 text-sm md:text-base">
             Twenty modules organised into five tabs — Home, Plan, Track, Discover, More. Allocate monthly savings across asset classes, tune returns per asset, run multiple FIRE numbers, review portfolios, log expenses, cards & documents.
           </p>
-          <Link
-            to="/app"
+          <a
+            href="#planner"
             className="inline-block mt-6 bg-terracotta text-cream text-sm font-semibold px-6 py-3 rounded-full hover:bg-butter hover:text-ink transition-colors"
           >
             Launch the planner →
-          </Link>
+          </a>
         </div>
       </div>
     </section>
@@ -1437,12 +1437,46 @@ function Footer() {
   );
 }
 
+/* ------------------------ PLANNER (embedded full app) ------------------------ */
+function PlannerSection() {
+  return (
+    <section id="planner" className="px-3 sm:px-6 pt-10 pb-16 md:pt-16 md:pb-24 bg-cream">
+      <div className="max-w-6xl mx-auto">
+        <div className="text-center mb-6 md:mb-10">
+          <span className="font-mono text-[11px] tracking-widest text-sage">◐ 02 · PLANNER</span>
+          <h2 className="font-display text-4xl md:text-6xl mt-3 text-balance">
+            All your money, <span className="italic text-terracotta">one calm surface.</span>
+          </h2>
+          <p className="mt-3 max-w-xl mx-auto text-ink-soft text-sm md:text-base">
+            Tap a tab to switch. Home, Plan, Track, Discover, More — twenty modules from allocation and retirement drawdowns to expenses, cards and documents. Everything lives on your device.
+          </p>
+        </div>
+
+        <div className="rounded-3xl overflow-hidden ring-1 ring-ink/10 bg-cream shadow-[0_20px_60px_-30px_rgba(20,32,26,0.35)]">
+          <iframe
+            src="/app.html"
+            title="Vybe Planner"
+            className="block w-full border-0 bg-cream"
+            style={{ height: "min(88vh, 1000px)", minHeight: 620 }}
+            loading="lazy"
+          />
+        </div>
+
+        <p className="text-center text-[11px] text-ink-soft mt-4">
+          Prefer full-screen? <a href="/app.html" target="_blank" rel="noreferrer" className="underline hover:text-sage">Open the planner in a new tab ↗</a>
+        </p>
+      </div>
+    </section>
+  );
+}
+
 /* ------------------------ PAGE ------------------------ */
 function Vybe() {
   return (
     <div className="min-h-screen bg-cream text-ink selection:bg-sage/20">
       <TopNav />
       <Hero />
+      <PlannerSection />
       <TodaySection />
       <FlowSection />
       <FreedomSection />
@@ -1452,3 +1486,4 @@ function Vybe() {
     </div>
   );
 }
+
