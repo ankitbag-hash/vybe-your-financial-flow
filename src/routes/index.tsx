@@ -1317,12 +1317,12 @@ function ToolsSection() {
           <p className="mt-3 max-w-lg mx-auto text-cream/70 text-sm md:text-base">
             Twenty modules organised into five tabs — Home, Plan, Track, Discover, More. Allocate monthly savings across asset classes, tune returns per asset, run multiple FIRE numbers, review portfolios, log expenses, cards & documents.
           </p>
-          <Link
-            to="/app"
+          <a
+            href="#planner"
             className="inline-block mt-6 bg-terracotta text-cream text-sm font-semibold px-6 py-3 rounded-full hover:bg-butter hover:text-ink transition-colors"
           >
             Launch the planner →
-          </Link>
+          </a>
         </div>
       </div>
     </section>
