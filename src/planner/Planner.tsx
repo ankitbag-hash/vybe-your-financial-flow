@@ -1903,7 +1903,7 @@ function SettingsModule() {
 
 /* ═══════════════════════════════ TAB SHELL ═══════════════════════════════ */
 
-const TABS: { key: string; label: string; emoji: string; modules: (() => JSX.Element)[] }[] = [
+const TABS: { key: string; label: string; emoji: string; modules: (() => ReactElement)[] }[] = [
   { key: "home", label: "Home", emoji: "🏠", modules: [DashboardModule, OverviewModule] },
   { key: "plan", label: "Plan", emoji: "🧭", modules: [RetirementModule, GoalsModule, TaxModule, CalculatorsModule] },
   { key: "track", label: "Track", emoji: "📒", modules: [CashflowModule, SpendingModule, PortfolioModule, StocksModule, BankingModule, CardsModule] },
