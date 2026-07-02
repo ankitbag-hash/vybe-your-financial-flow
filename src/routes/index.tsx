@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState, useEffect, useRef } from "react";
+import { Planner } from "@/planner/Planner";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -1452,18 +1453,10 @@ function PlannerSection() {
           </p>
         </div>
 
-        <div className="rounded-3xl overflow-hidden ring-1 ring-ink/10 bg-cream shadow-[0_20px_60px_-30px_rgba(20,32,26,0.35)]">
-          <iframe
-            src="/app.html"
-            title="Vybe Planner"
-            className="block w-full border-0 bg-cream"
-            style={{ height: "min(88vh, 1000px)", minHeight: 620 }}
-            loading="lazy"
-          />
-        </div>
+        <Planner />
 
         <p className="text-center text-[11px] text-ink-soft mt-4">
-          Prefer full-screen? <a href="/app.html" target="_blank" rel="noreferrer" className="underline hover:text-sage">Open the planner in a new tab ↗</a>
+          All data stays on this device · <a href="/app.html" target="_blank" rel="noreferrer" className="underline hover:text-sage">legacy full-screen version ↗</a>
         </p>
       </div>
     </section>
