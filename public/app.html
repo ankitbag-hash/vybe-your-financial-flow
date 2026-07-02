@@ -107,6 +107,13 @@ footer{padding:18px 16px 28px;text-align:center;font-size:11px;color:var(--grey)
 @keyframes vfade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media print{nav,footer,button,.del,.save,input[type=file]{display:none!important}body{background:#fff;color:#111}.card,.stat,.win{background:#fff;border:1px solid #bbb;color:#111}.card h3{color:#555}.muted,.sub{color:#555}td,th{border-color:#ccc}input,select{border:none;background:none;color:#111;padding:2px}svg text{fill:#333}}
 @media(max-width:600px){ main{padding:10px} .card{padding:14px} .stat .v{font-size:17px} h1{font-size:20px} }
+/* embed mode: hide the app's own header/footer so it feels like a native section of the site */
+header{display:none !important}
+footer{display:none !important}
+nav{top:0;background:var(--ink);padding:14px 12px;border-bottom:1px solid var(--line)}
+main{padding-top:22px}
+.card h3{color:var(--gold);letter-spacing:.14em}
+h1,h2,h3.serif{font-family:var(--serif)}
 </style>
 </head>
 <body>
