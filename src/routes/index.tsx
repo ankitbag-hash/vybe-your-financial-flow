@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState, useEffect, useRef } from "react";
 
 export const Route = createFileRoute("/")({
@@ -247,19 +247,28 @@ function Hero() {
         </div>
 
         <div className="mt-16 flex flex-wrap items-center justify-center gap-3">
-          <a
-            href="#today"
+          <Link
+            to="/app"
             className="bg-sage text-cream text-sm font-semibold px-5 py-3 rounded-full hover:bg-ink transition-colors"
           >
-            Feel your vybe →
+            Open the full planner →
+          </Link>
+          <a
+            href="#today"
+            className="bg-transparent text-ink text-sm font-medium px-5 py-3 rounded-full ring-1 ring-ink/15 hover:bg-white transition-colors"
+          >
+            Feel your vybe
           </a>
           <a
             href="#tools"
             className="bg-transparent text-ink text-sm font-medium px-5 py-3 rounded-full ring-1 ring-ink/15 hover:bg-white transition-colors"
           >
-            Open the tools
+            Quick tools
           </a>
         </div>
+        <p className="mt-3 text-[11px] text-ink-soft">
+          18 modules · verified math · no login · no upload
+        </p>
 
         {/* stat strip */}
         <div className="mt-16 grid grid-cols-3 max-w-lg mx-auto text-left divide-x divide-ink/10 border-y border-ink/10 py-4">
