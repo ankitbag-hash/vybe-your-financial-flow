@@ -816,7 +816,7 @@ function RentBuyCard() {
   const rentPath = toPath(sim.rentNet);
 
   return (
-    <div className="bg-card rounded-3xl p-6 md:p-8 ring-1 ring-ink/5 md:col-span-2">
+    <div className="bg-card rounded-3xl p-6 md:p-8 ring-1 ring-ink/5 md:col-span-2">{/* wide card */}
       <div className="flex items-start justify-between mb-6 flex-wrap gap-3">
         <div>
           <Chip color="terracotta">Real estate · rent vs buy</Chip>
