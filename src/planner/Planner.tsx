@@ -1075,24 +1075,18 @@ function CalcRentBuy() {
 function CalculatorsModule() {
   return (
     <ModuleWrap>
-      <ModuleHead emoji="🧮" title="Calculators" desc="12 pocket calculators. All talk to your profile." />
+      <ModuleHead emoji="🧮" title="Quick calculators" desc="The essentials. All pull from your profile." />
       <div className="grid gap-4 lg:grid-cols-2">
         <CalcSip />
-        <CalcGoalSip />
         <CalcLump />
-        <CalcCapGains />
-        <CalcHra />
         <CalcEmi />
-        <CalcPrepay />
-        <CalcFd />
-        <CalcRentBuy />
+        <CalcHra />
         <CalcSwr />
-        <CalcInsurance />
-        <CalcGratuity />
       </div>
     </ModuleWrap>
   );
 }
+
 
 /* ═══════════════════════════════ TRACK · MONEY FLOW ═══════════════════════════════ */
 
