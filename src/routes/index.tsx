@@ -95,7 +95,7 @@ const CHAPTERS: {
       "Card waivers, bank rates, expiring documents. None of it is glamorous. All of it saves you a weekend of stress — and often, real money.",
     quote: "Beware of little expenses; a small leak will sink a great ship.",
     quoteBy: "Benjamin Franklin",
-    tint: "from-lavender/25 to-cream-2",
+    tint: "from-sage-soft to-cream-2",
     accent: "text-sage",
     cta: "Tidy up cards & docs",
   },
