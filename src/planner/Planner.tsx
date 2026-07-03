@@ -1908,10 +1908,21 @@ const TABS: { key: string; label: string; emoji: string; modules: (() => ReactEl
 
 export function Planner() {
   const [tab, setTab] = useState("home");
+
+  useEffect(() => {
+    const readHash = () => {
+      const m = /tab=([a-z]+)/.exec(window.location.hash);
+      if (m && TABS.some((t) => t.key === m[1])) setTab(m[1]);
+    };
+    readHash();
+    window.addEventListener("hashchange", readHash);
+    return () => window.removeEventListener("hashchange", readHash);
+  }, []);
+
   const active = TABS.find((t) => t.key === tab) ?? TABS[0];
 
   return (
-    <div className="rounded-3xl overflow-hidden ring-1 ring-line bg-cream shadow-[0_20px_60px_-30px_rgba(20,32,26,0.35)]">
+    <div id="planner" className="rounded-3xl overflow-hidden ring-1 ring-line bg-cream shadow-[0_20px_60px_-30px_rgba(20,32,26,0.35)] scroll-mt-4">
       {/* tab bar */}
       <nav className="flex gap-1 p-2 border-b border-line/60 overflow-x-auto sticky top-0 z-10 bg-cream/95 backdrop-blur">
         {TABS.map((t) => (
