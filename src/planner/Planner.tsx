@@ -1075,24 +1075,18 @@ function CalcRentBuy() {
 function CalculatorsModule() {
   return (
     <ModuleWrap>
-      <ModuleHead emoji="🧮" title="Calculators" desc="12 pocket calculators. All talk to your profile." />
+      <ModuleHead emoji="🧮" title="Quick calculators" desc="The essentials. All pull from your profile." />
       <div className="grid gap-4 lg:grid-cols-2">
         <CalcSip />
-        <CalcGoalSip />
         <CalcLump />
-        <CalcCapGains />
-        <CalcHra />
         <CalcEmi />
-        <CalcPrepay />
-        <CalcFd />
-        <CalcRentBuy />
+        <CalcHra />
         <CalcSwr />
-        <CalcInsurance />
-        <CalcGratuity />
       </div>
     </ModuleWrap>
   );
 }
+
 
 /* ═══════════════════════════════ TRACK · MONEY FLOW ═══════════════════════════════ */
 
@@ -1905,11 +1899,12 @@ function SettingsModule() {
 
 const TABS: { key: string; label: string; emoji: string; modules: (() => ReactElement)[] }[] = [
   { key: "home", label: "Home", emoji: "🏠", modules: [DashboardModule, OverviewModule] },
-  { key: "plan", label: "Plan", emoji: "🧭", modules: [RetirementModule, GoalsModule, TaxModule, CalculatorsModule] },
-  { key: "track", label: "Track", emoji: "📒", modules: [CashflowModule, SpendingModule, PortfolioModule, StocksModule, BankingModule, CardsModule] },
-  { key: "discover", label: "Discover", emoji: "💡", modules: [HealthModule, MfInsightsModule, ProjectionsModule, XirrModule, WrappedModule] },
-  { key: "more", label: "More", emoji: "⋯", modules: [DocumentsModule, LifeModule, SettingsModule] },
+  { key: "money", label: "Money", emoji: "💸", modules: [CashflowModule, SpendingModule] },
+  { key: "invest", label: "Invest", emoji: "📈", modules: [PortfolioModule, StocksModule, CalculatorsModule] },
+  { key: "plan", label: "Plan", emoji: "🧭", modules: [RetirementModule, GoalsModule, TaxModule, ProjectionsModule] },
+  { key: "more", label: "Cards & more", emoji: "💳", modules: [CardsModule, BankingModule, DocumentsModule, SettingsModule] },
 ];
+
 
 export function Planner() {
   const [tab, setTab] = useState("home");
