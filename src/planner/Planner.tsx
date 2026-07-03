@@ -1899,11 +1899,12 @@ function SettingsModule() {
 
 const TABS: { key: string; label: string; emoji: string; modules: (() => ReactElement)[] }[] = [
   { key: "home", label: "Home", emoji: "🏠", modules: [DashboardModule, OverviewModule] },
-  { key: "plan", label: "Plan", emoji: "🧭", modules: [RetirementModule, GoalsModule, TaxModule, CalculatorsModule] },
-  { key: "track", label: "Track", emoji: "📒", modules: [CashflowModule, SpendingModule, PortfolioModule, StocksModule, BankingModule, CardsModule] },
-  { key: "discover", label: "Discover", emoji: "💡", modules: [HealthModule, MfInsightsModule, ProjectionsModule, XirrModule, WrappedModule] },
-  { key: "more", label: "More", emoji: "⋯", modules: [DocumentsModule, LifeModule, SettingsModule] },
+  { key: "money", label: "Money", emoji: "💸", modules: [CashflowModule, SpendingModule] },
+  { key: "invest", label: "Invest", emoji: "📈", modules: [PortfolioModule, StocksModule, CalculatorsModule] },
+  { key: "plan", label: "Plan", emoji: "🧭", modules: [RetirementModule, GoalsModule, TaxModule, ProjectionsModule] },
+  { key: "more", label: "Cards & more", emoji: "💳", modules: [CardsModule, BankingModule, DocumentsModule, SettingsModule] },
 ];
+
 
 export function Planner() {
   const [tab, setTab] = useState("home");
