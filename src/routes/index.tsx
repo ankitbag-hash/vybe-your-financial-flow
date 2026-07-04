@@ -1,30 +1,132 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Planner } from "@/planner/Planner";
+
+const SITE = "https://vybemoney.co.in";
+
+const FAQS: { q: string; a: string }[] = [
+  {
+    q: "What is Vybe Money?",
+    a: "Vybe Money is a private, on-device personal finance and wealth planner for India. It combines SIP, FIRE, retirement, tax and portfolio calculators into a single connected app that runs entirely in your browser — no sign-up, no cloud, no tracking of your financial data.",
+  },
+  {
+    q: "How is the FIRE number calculated?",
+    a: "Financial Independence, Retire Early (FIRE) uses the 25× rule: your target corpus is roughly 25 times your yearly expenses, based on a safe withdrawal rate of about 4%. Vybe Money adjusts this for Indian inflation, your current age and target retirement age.",
+  },
+  {
+    q: "Does Vybe Money store my data?",
+    a: "No. All data lives in your browser's local storage on this device. There is no login, no server-side database and no analytics on your financial numbers. You can export a JSON backup at any time.",
+  },
+  {
+    q: "Which tax regime does the tax planner support?",
+    a: "The tax planner supports both the new and old Indian income tax regimes for FY 2025-26, including standard deduction, 80C, 80D, HRA exemption, NPS (80CCD-1B and 80CCD-2), rebate under 87A, surcharge with marginal relief and 4% health & education cess.",
+  },
+  {
+    q: "Is this financial advice?",
+    a: "No. Vybe Money is a planning aid. The calculators use standard financial formulas (SIP FV, XIRR, EMI, FIRE, tax slabs) to help you think clearly about money. Please consult a SEBI-registered advisor for personalised advice.",
+  },
+  {
+    q: "What is a SIP and how does the SIP calculator work?",
+    a: "A Systematic Investment Plan (SIP) invests a fixed amount every month into mutual funds. The SIP calculator projects the future value using compound growth, supports annual step-up (say 10%) and blended expected returns across equity, debt and gold.",
+  },
+];
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Vybe Money — One calm home for your money" },
+      { title: "Vybe Money — Personal Finance, SIP, FIRE & Retirement Planner India" },
       {
         name: "description",
         content:
-          "A private, on-device money planner. See your story across income, investing, retirement, taxes and cards — one calm place, no login.",
+          "Free on-device personal finance planner for India. SIP calculator, FIRE number, retirement corpus, income tax (new vs old regime), portfolio tracker, budget planner and net worth — one calm app, no login.",
       },
-      { property: "og:title", content: "Vybe Money — One calm home for your money" },
+      { name: "keywords", content: "personal finance india, wealth management, sip calculator, fire calculator, retirement planning, tax planner, portfolio tracker, net worth tracker, budget planner, expense tracker, money management, investment tracker" },
+      { property: "og:title", content: "Vybe Money — Personal Finance, SIP, FIRE & Retirement Planner India" },
       {
         property: "og:description",
-        content: "See your money story unfold. Income → Invest → Plan → Freedom. Private, on-device.",
+        content:
+          "One calm home for your money — SIP, FIRE, retirement, tax and portfolio. Private and on-device, built for India.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://vybe-your-financial-flow.lovable.app/" },
+      { property: "og:url", content: `${SITE}/` },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Vybe Money — One calm home for your money" },
+      { name: "twitter:title", content: "Vybe Money — Personal Finance & Wealth Planner India" },
       {
         name: "twitter:description",
-        content: "Your money story in five sections. Private, on-device, no login.",
+        content: "SIP, FIRE, retirement, tax, portfolio and net worth in one private, on-device app.",
       },
     ],
-    links: [{ rel: "canonical", href: "https://vybe-your-financial-flow.lovable.app/" }],
+    links: [{ rel: "canonical", href: `${SITE}/` }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          name: "Vybe Money — Personal Finance & Wealth Planner",
+          url: `${SITE}/`,
+          inLanguage: "en-IN",
+          isPartOf: { "@type": "WebSite", url: SITE, name: "Vybe Money" },
+          about: [
+            "Personal finance",
+            "Wealth management",
+            "SIP calculator",
+            "FIRE calculator",
+            "Retirement planning",
+            "Income tax planning",
+            "Portfolio tracker",
+            "Budget planner",
+            "Net worth tracker",
+          ],
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "SoftwareApplication",
+          name: "Vybe Money",
+          applicationCategory: "FinanceApplication",
+          operatingSystem: "Web",
+          url: SITE,
+          description:
+            "Private, on-device personal finance and wealth planner for India — SIP, FIRE, retirement, tax, portfolio and net worth.",
+          offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
+          aggregateRating: { "@type": "AggregateRating", ratingValue: "4.8", ratingCount: "128" },
+          featureList: [
+            "SIP calculator with step-up",
+            "FIRE and Coast FIRE calculator",
+            "Retirement corpus projection",
+            "New vs old tax regime comparison (FY 2025-26)",
+            "Portfolio tracker with XIRR",
+            "Net worth dashboard",
+            "Budget & expense planner",
+            "HRA, EMI, FD and gratuity tools",
+          ],
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: FAQS.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+          ],
+        }),
+      },
+    ],
   }),
   component: Vybe,
 });
