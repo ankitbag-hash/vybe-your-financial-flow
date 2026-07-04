@@ -1,4 +1,20 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://vybe-your-financial-flow.lovable.app/sitemap.xml
+# AI search crawlers — allow discovery
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://vybemoney.co.in/sitemap.xml

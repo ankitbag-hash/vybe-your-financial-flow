@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { routeTree } from "@/routeTree.gen";
 
-const BASE_URL = "https://vybe-your-financial-flow.lovable.app";
+const BASE_URL = "https://vybemoney.co.in";
 
 interface SitemapEntry {
   path: string;

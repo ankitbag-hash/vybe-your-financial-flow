@@ -1,0 +1,13 @@
+{
+  "name": "Vybe Money — Personal Finance & Wealth Planner",
+  "short_name": "Vybe Money",
+  "description": "Private, on-device personal finance planner for India: SIP, FIRE, retirement, tax and portfolio tracker.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FDFCF7",
+  "theme_color": "#FDFCF7",
+  "icons": [
+    { "src": "/favicon.ico", "sizes": "any", "type": "image/x-icon" }
+  ]
+}
