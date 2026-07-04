@@ -416,8 +416,123 @@ function Vybe() {
         <Planner />
       </main>
 
-      <footer className="border-t border-ink/10 px-6 py-8 text-center text-[11px] text-ink-soft">
-        © {new Date().getFullYear()} vybe · on your device · not financial advice
+      {/* ─────────────── Dedicated calculators ─────────────── */}
+      <section
+        id="tools"
+        className="px-4 sm:px-6 py-16 max-w-4xl mx-auto"
+        aria-labelledby="tools-heading"
+      >
+        <div className="text-center">
+          <div className="text-[11px] font-mono uppercase tracking-widest text-ink-soft">
+            Dedicated calculators
+          </div>
+          <h2 id="tools-heading" className="mt-3 font-display text-3xl sm:text-4xl">
+            Every planner in one place
+          </h2>
+          <p className="mt-3 text-ink-soft max-w-2xl mx-auto">
+            Standalone pages for the tools people search for the most. Each one links back into the main planner so your numbers stay in sync.
+          </p>
+        </div>
+
+        <ul className="mt-8 grid sm:grid-cols-2 gap-3">
+          {[
+            { to: "/sip-calculator", t: "SIP Calculator", d: "Project SIP future value with step-up and blended returns." },
+            { to: "/fire-calculator", t: "FIRE Calculator", d: "Your Financial Independence, Retire Early number, 25× rule." },
+            { to: "/retirement-calculator", t: "Retirement Calculator", d: "Corpus needed to retire in India + monthly SIP." },
+            { to: "/net-worth-calculator", t: "Net Worth Tracker", d: "One honest number from assets minus liabilities." },
+            { to: "/budget-planner", t: "Budget Planner", d: "50 / 30 / 20 budgeting adapted for salaried India." },
+            { to: "/tax-planner", t: "Tax Planner (FY 2025-26)", d: "New vs old regime, 80C, 80D, HRA, capital gains." },
+            { to: "/investment-tracker", t: "Portfolio / Investment Tracker", d: "Equity, debt, gold, real estate with XIRR." },
+          ].map((l) => (
+            <li key={l.to}>
+              <Link
+                to={l.to}
+                className="block rounded-2xl border border-line bg-cream-2 p-5 hover:border-sage/40 transition-colors"
+              >
+                <div className="font-display text-lg text-sage">{l.t} →</div>
+                <div className="mt-1 text-sm text-ink-soft leading-relaxed">{l.d}</div>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* Long-form explainer — SEO / GEO */}
+      <section className="px-4 sm:px-6 pb-16 max-w-3xl mx-auto text-ink leading-relaxed">
+        <h2 className="font-display text-3xl sm:text-4xl">Personal finance, without the noise</h2>
+        <p className="mt-4 text-ink-soft">
+          Managing money in India in 2026 is a strange mix of abundance and overwhelm. Salaries have gone up. So has the noise. There is a UPI app, a broking app, a mutual fund app, a credit-card tracker, a spreadsheet for tax and somewhere in there — a Google Doc titled <em>"goals.docx"</em> that hasn't been opened in months. Vybe Money is built to replace that entire stack with a single, calm home for your money.
+        </p>
+        <p className="mt-3 text-ink-soft">
+          The platform brings together seven tools people usually search for separately — a{" "}
+          <Link to="/sip-calculator" className="text-sage underline">SIP calculator</Link>, a{" "}
+          <Link to="/fire-calculator" className="text-sage underline">FIRE calculator</Link>, a{" "}
+          <Link to="/retirement-calculator" className="text-sage underline">retirement corpus calculator</Link>, a{" "}
+          <Link to="/net-worth-calculator" className="text-sage underline">net worth tracker</Link>, a{" "}
+          <Link to="/budget-planner" className="text-sage underline">budget planner</Link>, an Indian{" "}
+          <Link to="/tax-planner" className="text-sage underline">income tax planner</Link> and a{" "}
+          <Link to="/investment-tracker" className="text-sage underline">portfolio tracker</Link>{" "}
+          — and lets them talk to each other. Change your monthly income once, and your budget, savings rate, SIP capacity, retirement date and tax outgo all update together.
+        </p>
+
+        <h3 className="mt-10 font-display text-2xl">Why a single, connected planner</h3>
+        <p className="mt-3 text-ink-soft">
+          Most personal-finance tools you'll find online solve exactly one question. That's useful for a first pass — but real financial decisions are never isolated. Deciding whether to prepay a home loan or invest the same amount in a SIP depends on your tax bracket, your expected return, your existing corpus, your risk profile and your retirement horizon. Vybe Money treats these as one system, not seven.
+        </p>
+        <p className="mt-3 text-ink-soft">
+          The <strong>Home</strong> section shows a live snapshot: net worth, savings rate and a lightweight financial health score. The <strong>Money</strong> section captures income and expenses so the rest of the app understands your cash flow. <strong>Invest</strong> holds your portfolio — mutual funds, stocks, EPF, PPF, NPS, gold, real estate — with weighted returns and XIRR. <strong>Plan</strong> is where the calculators live: FIRE, retirement, tax, EMI, HRA, gratuity, FD and rent-vs-buy. <strong>Cards</strong> keeps track of credit cards, annual fees, spending waivers and expiring documents.
+        </p>
+
+        <h3 className="mt-10 font-display text-2xl">Built for Indian personal finance</h3>
+        <p className="mt-3 text-ink-soft">
+          Vybe Money is designed for the specifics of money in India, not the generic global playbook. The tax planner uses the FY 2025-26 slabs for both the new regime (with the ₹75,000 standard deduction and 87A rebate up to ₹12 lakh taxable income) and the old regime (with 80C, 80D, 80CCD-1B and HRA exemption). Surcharge is applied with marginal relief across the ₹50L, ₹1Cr, ₹2Cr and ₹5Cr thresholds, and 4% health and education cess is added on top. Capital gains follow the July 2024 changes: 12.5% LTCG on equity above ₹1.25L exemption and 20% STCG on equity.
+        </p>
+        <p className="mt-3 text-ink-soft">
+          The SIP engine uses monthly compounding with optional annual step-up — a ₹15,000 monthly SIP at 12% CAGR with an 8% yearly step-up grows to roughly <strong>₹9.4 crore in 30 years</strong>, versus about ₹5.3 crore without the step-up. That single toggle is often worth more than years of trying to time the market. The retirement calculator layers on inflation, discounts your future expenses back to today's rupees and tells you the earliest age at which your projected corpus crosses your target.
+        </p>
+
+        <h3 className="mt-10 font-display text-2xl">Wealth management, without a wealth manager</h3>
+        <p className="mt-3 text-ink-soft">
+          The <Link to="/investment-tracker" className="text-sage underline">portfolio tracker</Link> is intentionally simple. Add holdings across five buckets — equity, debt, gold, real estate and cash — and Vybe Money computes your blended expected return, your allocation drift versus a target allocation and an XIRR from your actual buy and sell cash flows. There's no white-glove wealth-manager fee, no NDAs, no cross-selling. Your holdings never leave the browser.
+        </p>
+
+        <h3 className="mt-10 font-display text-2xl">FIRE, Coast FIRE and the freedom number</h3>
+        <p className="mt-3 text-ink-soft">
+          FIRE — Financial Independence, Retire Early — is easier to compute than it looks. The classic rule is 25× your annual expenses, based on the historical 4% safe withdrawal rate. If your household spends ₹9L a year today, your FIRE number is roughly ₹2.25Cr in today's rupees, scaled up for inflation to the year you'd like to stop working. The <Link to="/fire-calculator" className="text-sage underline">FIRE calculator</Link> on Vybe Money also shows Coast FIRE — the smaller corpus that would grow, untouched, into your full FIRE number by traditional retirement age. Hitting Coast FIRE early is often the psychologically important milestone.
+        </p>
+
+        <h3 className="mt-10 font-display text-2xl">Budgeting that isn't a chore</h3>
+        <p className="mt-3 text-ink-soft">
+          The <Link to="/budget-planner" className="text-sage underline">budget planner</Link> uses the 50 / 30 / 20 framework — 50% needs, 30% wants, 20% savings — as a soft anchor rather than a rigid rule. It ties directly into your savings rate, which is the single most predictive number for when you'll reach financial independence. A household saving 40% of take-home pay reaches FI in roughly 22 years, versus almost 50 years at a 10% savings rate. That gap is the actual point of budgeting.
+        </p>
+
+        <h3 className="mt-10 font-display text-2xl">Privacy is the default, not a feature</h3>
+        <p className="mt-3 text-ink-soft">
+          Vybe Money does not require an account. There is no email, no OTP, no server-side profile. Every number you enter is stored in your browser's local storage on this device, and only there. You can export a JSON backup from the Planner and restore it later, on any device. If you clear browser data, your Vybe Money data is cleared too — which is exactly the trade-off if privacy is what you want.
+        </p>
+
+        <h3 id="faq" className="mt-12 font-display text-2xl">Frequently asked questions</h3>
+        <div className="mt-4 space-y-3">
+          {FAQS.map((f) => (
+            <details key={f.q} className="rounded-xl border border-line bg-cream-2 p-4">
+              <summary className="cursor-pointer font-semibold text-ink">{f.q}</summary>
+              <p className="mt-2 text-sm text-ink-soft leading-relaxed">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <footer className="border-t border-ink/10 px-6 py-10 text-center text-xs text-ink-soft">
+        <nav aria-label="Footer" className="mb-4 flex flex-wrap justify-center gap-x-4 gap-y-2">
+          <Link to="/sip-calculator" className="hover:text-sage">SIP</Link>
+          <Link to="/fire-calculator" className="hover:text-sage">FIRE</Link>
+          <Link to="/retirement-calculator" className="hover:text-sage">Retirement</Link>
+          <Link to="/net-worth-calculator" className="hover:text-sage">Net Worth</Link>
+          <Link to="/budget-planner" className="hover:text-sage">Budget</Link>
+          <Link to="/tax-planner" className="hover:text-sage">Tax</Link>
+          <Link to="/investment-tracker" className="hover:text-sage">Portfolio</Link>
+        </nav>
+        <div>© {new Date().getFullYear()} Vybe Money · on your device · not financial advice</div>
       </footer>
     </div>
   );
