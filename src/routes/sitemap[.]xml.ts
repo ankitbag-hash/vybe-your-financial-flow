@@ -1,0 +1,75 @@
+import { createFileRoute } from "@tanstack/react-router";
+import type {} from "@tanstack/react-start";
+import { routeTree } from "@/routeTree.gen";
+
+const BASE_URL = "https://vybe-your-financial-flow.lovable.app";
+
+interface SitemapEntry {
+  path: string;
+  changefreq?: "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never";
+  priority?: string;
+}
+
+/**
+ * Auto-discover public page routes from the generated routeTree.
+ * Excludes: dynamic ($param) routes, splats ($), API/server routes,
+ * the sitemap/robots endpoints, and layout-only routes.
+ */
+function discoverRoutes(): string[] {
+  // routeTree.fileRoutesByTo is a map of "/path" -> route
+  const byTo = (routeTree as unknown as { fileRoutesByTo?: Record<string, unknown> })
+    .fileRoutesByTo ?? {};
+  const paths = new Set<string>();
+  for (const p of Object.keys(byTo)) {
+    if (!p.startsWith("/")) continue;
+    if (p.includes("$")) continue; // dynamic / splat
+    if (p.startsWith("/api")) continue;
+    if (p.startsWith("/lovable")) continue;
+    if (p === "/sitemap.xml" || p === "/robots.txt") continue;
+    // strip trailing slash (except root)
+    const clean = p !== "/" && p.endsWith("/") ? p.slice(0, -1) : p;
+    paths.add(clean);
+  }
+  if (!paths.has("/")) paths.add("/");
+  return Array.from(paths).sort();
+}
+
+export const Route = createFileRoute("/sitemap.xml")({
+  server: {
+    handlers: {
+      GET: async () => {
+        const entries: SitemapEntry[] = discoverRoutes().map((path) => ({
+          path,
+          changefreq: "weekly",
+          priority: path === "/" ? "1.0" : "0.7",
+        }));
+
+        const urls = entries.map((e) =>
+          [
+            `  <url>`,
+            `    <loc>${BASE_URL}${e.path}</loc>`,
+            e.changefreq ? `    <changefreq>${e.changefreq}</changefreq>` : null,
+            e.priority ? `    <priority>${e.priority}</priority>` : null,
+            `  </url>`,
+          ]
+            .filter(Boolean)
+            .join("\n"),
+        );
+
+        const xml = [
+          `<?xml version="1.0" encoding="UTF-8"?>`,
+          `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`,
+          ...urls,
+          `</urlset>`,
+        ].join("\n");
+
+        return new Response(xml, {
+          headers: {
+            "Content-Type": "application/xml",
+            "Cache-Control": "public, max-age=3600",
+          },
+        });
+      },
+    },
+  },
+});
