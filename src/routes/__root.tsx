@@ -73,53 +73,23 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: () => ({
-    meta: [
-      { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
-      { name: "theme-color", content: "#FDFCF7" },
-      { title: "Vybe Money — Your money, your vibe" },
-      {
-        name: "description",
-        content:
-          "A calm, playful way to plan your money. FIRE, retirement, tax, gratuity, rent vs buy — all inline, all yours. Runs on your device.",
-      },
-      { property: "og:site_name", content: "Vybe Money" },
-      { property: "og:title", content: "Vybe Money — Your money, your vibe" },
-      {
-        property: "og:description",
-        content:
-          "Money has a mood. Build yours. Interactive planners for Gen Z and millennials in India.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Vybe Money — Your money, your vibe" },
-      {
-        name: "twitter:description",
-        content:
-          "One calm home for income, investing, retirement, tax and cards. Private, on-device.",
-      },
-    ],
-    links: [
-      { rel: "stylesheet", href: appCss },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap",
-      },
-    ],
-    scripts: [
+  head: () => {
+    const gaId = import.meta.env.VITE_GA_MEASUREMENT_ID as string | undefined;
+    const gtmId = import.meta.env.VITE_GTM_ID as string | undefined;
+
+    const scripts: Array<Record<string, unknown>> = [
       {
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "Organization",
           name: "Vybe Money",
-          url: "https://vybe-your-financial-flow.lovable.app",
+          url: "https://vybemoney.co.in",
+          logo: "https://vybemoney.co.in/favicon.ico",
           description:
-            "A calm, private, on-device money planner covering income, investing, retirement, tax and cards.",
+            "A calm, private, on-device personal finance and wealth planner for India — covering income, investing, retirement, tax, FIRE and cards.",
+          areaServed: "IN",
+          sameAs: [],
         }),
       },
       {
@@ -128,11 +98,76 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "@context": "https://schema.org",
           "@type": "WebSite",
           name: "Vybe Money",
-          url: "https://vybe-your-financial-flow.lovable.app",
+          url: "https://vybemoney.co.in",
+          inLanguage: "en-IN",
+          potentialAction: {
+            "@type": "SearchAction",
+            target: "https://vybemoney.co.in/?q={search_term_string}",
+            "query-input": "required name=search_term_string",
+          },
         }),
       },
-    ],
-  }),
+    ];
+
+    if (gaId) {
+      scripts.push(
+        { src: `https://www.googletagmanager.com/gtag/js?id=${gaId}`, async: true },
+        {
+          children: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${gaId}',{anonymize_ip:true});`,
+        },
+      );
+    }
+    if (gtmId) {
+      scripts.push({
+        children: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${gtmId}');`,
+      });
+    }
+
+    return {
+      meta: [
+        { charSet: "utf-8" },
+        { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
+        { name: "theme-color", content: "#FDFCF7" },
+        { title: "Vybe Money — Personal Finance & Wealth Planner for India" },
+        {
+          name: "description",
+          content:
+            "Vybe Money is a private, on-device personal finance & wealth planner for India — SIP, FIRE, retirement, tax, portfolio and net worth in one calm place.",
+        },
+        { name: "author", content: "Vybe Money" },
+        { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1" },
+        { property: "og:site_name", content: "Vybe Money" },
+        { property: "og:locale", content: "en_IN" },
+        { property: "og:title", content: "Vybe Money — Personal Finance & Wealth Planner for India" },
+        {
+          property: "og:description",
+          content:
+            "One calm home for SIP, FIRE, retirement, tax, portfolio and net worth. Runs 100% on your device.",
+        },
+        { property: "og:type", content: "website" },
+        { property: "og:url", content: "https://vybemoney.co.in" },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: "Vybe Money — Personal Finance & Wealth Planner for India" },
+        {
+          name: "twitter:description",
+          content:
+            "SIP, FIRE, retirement, tax, portfolio and net worth — private and on-device, made for India.",
+        },
+      ],
+      links: [
+        { rel: "stylesheet", href: appCss },
+        { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+        { rel: "manifest", href: "/site.webmanifest" },
+        { rel: "preconnect", href: "https://fonts.googleapis.com" },
+        { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+        {
+          rel: "stylesheet",
+          href: "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap",
+        },
+      ],
+      scripts,
+    };
+  },
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,

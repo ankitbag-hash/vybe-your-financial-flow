@@ -9,12 +9,54 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as TaxPlannerRouteImport } from './routes/tax-planner'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as SipCalculatorRouteImport } from './routes/sip-calculator'
+import { Route as RetirementCalculatorRouteImport } from './routes/retirement-calculator'
+import { Route as NetWorthCalculatorRouteImport } from './routes/net-worth-calculator'
+import { Route as InvestmentTrackerRouteImport } from './routes/investment-tracker'
+import { Route as FireCalculatorRouteImport } from './routes/fire-calculator'
+import { Route as BudgetPlannerRouteImport } from './routes/budget-planner'
 import { Route as IndexRouteImport } from './routes/index'
 
+const TaxPlannerRoute = TaxPlannerRouteImport.update({
+  id: '/tax-planner',
+  path: '/tax-planner',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SipCalculatorRoute = SipCalculatorRouteImport.update({
+  id: '/sip-calculator',
+  path: '/sip-calculator',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RetirementCalculatorRoute = RetirementCalculatorRouteImport.update({
+  id: '/retirement-calculator',
+  path: '/retirement-calculator',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NetWorthCalculatorRoute = NetWorthCalculatorRouteImport.update({
+  id: '/net-worth-calculator',
+  path: '/net-worth-calculator',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InvestmentTrackerRoute = InvestmentTrackerRouteImport.update({
+  id: '/investment-tracker',
+  path: '/investment-tracker',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FireCalculatorRoute = FireCalculatorRouteImport.update({
+  id: '/fire-calculator',
+  path: '/fire-calculator',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BudgetPlannerRoute = BudgetPlannerRouteImport.update({
+  id: '/budget-planner',
+  path: '/budget-planner',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -25,37 +67,142 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/budget-planner': typeof BudgetPlannerRoute
+  '/fire-calculator': typeof FireCalculatorRoute
+  '/investment-tracker': typeof InvestmentTrackerRoute
+  '/net-worth-calculator': typeof NetWorthCalculatorRoute
+  '/retirement-calculator': typeof RetirementCalculatorRoute
+  '/sip-calculator': typeof SipCalculatorRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/tax-planner': typeof TaxPlannerRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/budget-planner': typeof BudgetPlannerRoute
+  '/fire-calculator': typeof FireCalculatorRoute
+  '/investment-tracker': typeof InvestmentTrackerRoute
+  '/net-worth-calculator': typeof NetWorthCalculatorRoute
+  '/retirement-calculator': typeof RetirementCalculatorRoute
+  '/sip-calculator': typeof SipCalculatorRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/tax-planner': typeof TaxPlannerRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/budget-planner': typeof BudgetPlannerRoute
+  '/fire-calculator': typeof FireCalculatorRoute
+  '/investment-tracker': typeof InvestmentTrackerRoute
+  '/net-worth-calculator': typeof NetWorthCalculatorRoute
+  '/retirement-calculator': typeof RetirementCalculatorRoute
+  '/sip-calculator': typeof SipCalculatorRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/tax-planner': typeof TaxPlannerRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/sitemap.xml'
+  fullPaths:
+    | '/'
+    | '/budget-planner'
+    | '/fire-calculator'
+    | '/investment-tracker'
+    | '/net-worth-calculator'
+    | '/retirement-calculator'
+    | '/sip-calculator'
+    | '/sitemap.xml'
+    | '/tax-planner'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/sitemap.xml'
-  id: '__root__' | '/' | '/sitemap.xml'
+  to:
+    | '/'
+    | '/budget-planner'
+    | '/fire-calculator'
+    | '/investment-tracker'
+    | '/net-worth-calculator'
+    | '/retirement-calculator'
+    | '/sip-calculator'
+    | '/sitemap.xml'
+    | '/tax-planner'
+  id:
+    | '__root__'
+    | '/'
+    | '/budget-planner'
+    | '/fire-calculator'
+    | '/investment-tracker'
+    | '/net-worth-calculator'
+    | '/retirement-calculator'
+    | '/sip-calculator'
+    | '/sitemap.xml'
+    | '/tax-planner'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BudgetPlannerRoute: typeof BudgetPlannerRoute
+  FireCalculatorRoute: typeof FireCalculatorRoute
+  InvestmentTrackerRoute: typeof InvestmentTrackerRoute
+  NetWorthCalculatorRoute: typeof NetWorthCalculatorRoute
+  RetirementCalculatorRoute: typeof RetirementCalculatorRoute
+  SipCalculatorRoute: typeof SipCalculatorRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  TaxPlannerRoute: typeof TaxPlannerRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/tax-planner': {
+      id: '/tax-planner'
+      path: '/tax-planner'
+      fullPath: '/tax-planner'
+      preLoaderRoute: typeof TaxPlannerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sitemap.xml': {
       id: '/sitemap.xml'
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sip-calculator': {
+      id: '/sip-calculator'
+      path: '/sip-calculator'
+      fullPath: '/sip-calculator'
+      preLoaderRoute: typeof SipCalculatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/retirement-calculator': {
+      id: '/retirement-calculator'
+      path: '/retirement-calculator'
+      fullPath: '/retirement-calculator'
+      preLoaderRoute: typeof RetirementCalculatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/net-worth-calculator': {
+      id: '/net-worth-calculator'
+      path: '/net-worth-calculator'
+      fullPath: '/net-worth-calculator'
+      preLoaderRoute: typeof NetWorthCalculatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/investment-tracker': {
+      id: '/investment-tracker'
+      path: '/investment-tracker'
+      fullPath: '/investment-tracker'
+      preLoaderRoute: typeof InvestmentTrackerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fire-calculator': {
+      id: '/fire-calculator'
+      path: '/fire-calculator'
+      fullPath: '/fire-calculator'
+      preLoaderRoute: typeof FireCalculatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/budget-planner': {
+      id: '/budget-planner'
+      path: '/budget-planner'
+      fullPath: '/budget-planner'
+      preLoaderRoute: typeof BudgetPlannerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -70,7 +217,14 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BudgetPlannerRoute: BudgetPlannerRoute,
+  FireCalculatorRoute: FireCalculatorRoute,
+  InvestmentTrackerRoute: InvestmentTrackerRoute,
+  NetWorthCalculatorRoute: NetWorthCalculatorRoute,
+  RetirementCalculatorRoute: RetirementCalculatorRoute,
+  SipCalculatorRoute: SipCalculatorRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  TaxPlannerRoute: TaxPlannerRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
