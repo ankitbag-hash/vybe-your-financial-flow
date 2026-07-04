@@ -1902,7 +1902,7 @@ const TABS: { key: string; label: string; emoji: string; modules: (() => ReactEl
   { key: "money", label: "Money", emoji: "💸", modules: [CashflowModule, SpendingModule] },
   { key: "invest", label: "Invest", emoji: "📈", modules: [PortfolioModule, StocksModule, CalculatorsModule] },
   { key: "plan", label: "Plan", emoji: "🧭", modules: [RetirementModule, GoalsModule, TaxModule, ProjectionsModule] },
-  { key: "more", label: "Cards & more", emoji: "💳", modules: [CardsModule, BankingModule, DocumentsModule, SettingsModule] },
+  { key: "more", label: "Cards", emoji: "💳", modules: [CardsModule, BankingModule, DocumentsModule, SettingsModule] },
 ];
 
 
