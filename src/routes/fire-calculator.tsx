@@ -6,7 +6,7 @@ const NAME = "FIRE Calculator — Vybe Money";
 const DESC =
   "FIRE calculator for India. Find your Financial Independence, Retire Early number using the 25× rule, plus Coast FIRE and the earliest age you can stop working.";
 
-export const Route = createFileRoute(PATH)({
+export const Route = createFileRoute("/fire-calculator")({
   head: () => ({
     meta: [
       { title: "FIRE Calculator India — 25× Rule, Coast FIRE & Freedom Age" },

@@ -6,7 +6,7 @@ const NAME = "Retirement Calculator — Vybe Money";
 const DESC =
   "Retirement calculator for India. Estimate the corpus you need to retire, the SIP required to reach it and the earliest retirement age based on your income, expenses and investments.";
 
-export const Route = createFileRoute(PATH)({
+export const Route = createFileRoute("/retirement-calculator")({
   head: () => ({
     meta: [
       { title: "Retirement Calculator India — Corpus, SIP & Age to Retire" },

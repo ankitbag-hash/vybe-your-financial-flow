@@ -6,7 +6,7 @@ const NAME = "Budget Planner — Vybe Money";
 const DESC =
   "Simple budget planner for India using the 50/30/20 rule. Map income, needs, wants and savings, and see your savings rate — the number that decides when you retire.";
 
-export const Route = createFileRoute(PATH)({
+export const Route = createFileRoute("/budget-planner")({
   head: () => ({
     meta: [
       { title: "Budget Planner India — 50/30/20 Rule, Salary & Savings Rate" },

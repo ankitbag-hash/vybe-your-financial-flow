@@ -6,7 +6,7 @@ const NAME = "Investment & Portfolio Tracker — Vybe Money";
 const DESC =
   "Free investment tracker for India. Manage equity, debt, gold, real estate and cash across one portfolio, with blended returns and XIRR — all on your device.";
 
-export const Route = createFileRoute(PATH)({
+export const Route = createFileRoute("/investment-tracker")({
   head: () => ({
     meta: [
       { title: "Investment & Portfolio Tracker India — XIRR, Allocation, Returns" },

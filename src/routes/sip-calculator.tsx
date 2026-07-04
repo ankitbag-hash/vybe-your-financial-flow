@@ -6,7 +6,7 @@ const NAME = "SIP Calculator — Vybe Money";
 const DESC =
   "Free SIP calculator for India. Project mutual fund SIP future value with monthly compounding, annual step-up and blended expected returns.";
 
-export const Route = createFileRoute(PATH)({
+export const Route = createFileRoute("/sip-calculator")({
   head: () => ({
     meta: [
       { title: "SIP Calculator India — Monthly SIP Future Value with Step-Up" },

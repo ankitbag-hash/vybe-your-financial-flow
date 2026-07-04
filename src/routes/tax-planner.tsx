@@ -6,7 +6,7 @@ const NAME = "Income Tax Planner (FY 2025-26) — Vybe Money";
 const DESC =
   "Free income tax calculator for India, FY 2025-26. Compare new vs old regime with 80C, 80D, HRA, NPS (80CCD-1B and 80CCD-2), surcharge with marginal relief, and cess.";
 
-export const Route = createFileRoute(PATH)({
+export const Route = createFileRoute("/tax-planner")({
   head: () => ({
     meta: [
       { title: "Income Tax Calculator India FY 2025-26 — New vs Old Regime" },

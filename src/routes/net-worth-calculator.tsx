@@ -6,7 +6,7 @@ const NAME = "Net Worth Calculator — Vybe Money";
 const DESC =
   "Net worth calculator and tracker for India. Add assets and liabilities across equity, debt, gold, real estate and cash to see one honest net worth number.";
 
-export const Route = createFileRoute(PATH)({
+export const Route = createFileRoute("/net-worth-calculator")({
   head: () => ({
     meta: [
       { title: "Net Worth Calculator India — Track Assets & Liabilities Free" },
