@@ -1922,22 +1922,45 @@ export function Planner() {
   const active = TABS.find((t) => t.key === tab) ?? TABS[0];
 
   return (
-    <div id="planner" className="rounded-3xl overflow-hidden ring-1 ring-line bg-cream shadow-[0_20px_60px_-30px_rgba(20,32,26,0.35)] scroll-mt-4">
-      {/* tab bar */}
-      <nav className="flex gap-1 p-2 border-b border-line/60 overflow-x-auto sticky top-0 z-10 bg-cream/95 backdrop-blur">
-        {TABS.map((t) => (
-          <button
-            key={t.key}
-            onClick={() => setTab(t.key)}
-            className={`shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-semibold transition-colors cursor-pointer ${
-              tab === t.key ? "bg-sage text-cream" : "text-ink-soft hover:text-ink hover:bg-cream-2"
-            }`}
-          >
-            <span>{t.emoji}</span>
-            <span>{t.label}</span>
-          </button>
-        ))}
+    <div
+      id="planner"
+      className="rounded-3xl overflow-hidden ring-1 ring-line bg-cream shadow-[0_20px_60px_-30px_rgba(20,32,26,0.35)] scroll-mt-4 pb-20 md:pb-0"
+    >
+      {/* top tab bar — fixed 5-column grid, no horizontal scroll */}
+      <nav
+        aria-label="Sections"
+        className="grid grid-cols-5 gap-1 p-2 border-b border-line/60 sticky top-0 z-20 bg-cream/95 backdrop-blur"
+      >
+        {TABS.map((t) => {
+          const isActive = tab === t.key;
+          return (
+            <button
+              key={t.key}
+              onClick={() => setTab(t.key)}
+              aria-current={isActive ? "page" : undefined}
+              className={`flex flex-col md:flex-row items-center justify-center gap-1 md:gap-2 px-2 py-2 md:py-2.5 rounded-2xl md:rounded-full text-[11px] md:text-sm font-semibold transition-colors cursor-pointer text-center leading-tight ${
+                isActive
+                  ? "bg-sage text-cream"
+                  : "text-ink-soft hover:text-ink hover:bg-cream-2"
+              }`}
+            >
+              <span className="text-base md:text-sm">{t.emoji}</span>
+              <span className="truncate">{t.label}</span>
+            </button>
+          );
+        })}
       </nav>
+
+      {/* section header — makes each chapter feel like its own site section */}
+      <div className="px-4 md:px-6 pt-5 pb-2 border-b border-line/40 bg-gradient-to-b from-cream-2/60 to-transparent">
+        <div className="text-[10px] font-mono uppercase tracking-widest text-ink-soft">
+          Section {TABS.findIndex((x) => x.key === active.key) + 1} of {TABS.length}
+        </div>
+        <h2 className="mt-1 font-display text-2xl md:text-3xl leading-tight">
+          <span className="mr-2">{active.emoji}</span>
+          {active.label}
+        </h2>
+      </div>
 
       {/* content */}
       <div className="px-4 md:px-6 py-6 space-y-2 min-h-[600px]">
@@ -1945,6 +1968,33 @@ export function Planner() {
           <M key={`${tab}-${i}`} />
         ))}
       </div>
+
+      {/* mobile bottom nav — feels like a real 5-section app */}
+      <nav
+        aria-label="Sections (bottom)"
+        className="md:hidden fixed bottom-0 inset-x-0 z-30 grid grid-cols-5 gap-0.5 px-1.5 py-1.5 bg-cream/95 backdrop-blur border-t border-line shadow-[0_-8px_24px_-12px_rgba(20,32,26,0.25)]"
+      >
+        {TABS.map((t) => {
+          const isActive = tab === t.key;
+          return (
+            <button
+              key={t.key}
+              onClick={() => {
+                setTab(t.key);
+                document.getElementById("planner")?.scrollIntoView({ behavior: "smooth", block: "start" });
+              }}
+              aria-current={isActive ? "page" : undefined}
+              className={`flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[10px] font-semibold transition-colors ${
+                isActive ? "bg-sage text-cream" : "text-ink-soft"
+              }`}
+            >
+              <span className="text-base leading-none">{t.emoji}</span>
+              <span className="truncate max-w-full px-1">{t.label}</span>
+            </button>
+          );
+        })}
+      </nav>
     </div>
   );
 }
+
