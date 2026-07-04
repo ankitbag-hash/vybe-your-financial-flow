@@ -84,6 +84,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content:
           "A calm, playful way to plan your money. FIRE, retirement, tax, gratuity, rent vs buy — all inline, all yours. Runs on your device.",
       },
+      { property: "og:site_name", content: "Vybe Money" },
       { property: "og:title", content: "Vybe Money — Your money, your vibe" },
       {
         property: "og:description",
@@ -92,6 +93,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Vybe Money — Your money, your vibe" },
+      {
+        name: "twitter:description",
+        content:
+          "One calm home for income, investing, retirement, tax and cards. Private, on-device.",
+      },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -101,6 +108,28 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap",
+      },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          name: "Vybe Money",
+          url: "https://vybe-your-financial-flow.lovable.app",
+          description:
+            "A calm, private, on-device money planner covering income, investing, retirement, tax and cards.",
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: "Vybe Money",
+          url: "https://vybe-your-financial-flow.lovable.app",
+        }),
       },
     ],
   }),
