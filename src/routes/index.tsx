@@ -16,8 +16,15 @@ export const Route = createFileRoute("/")({
         content: "See your money story unfold. Income → Invest → Plan → Freedom. Private, on-device.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://vybe-your-financial-flow.lovable.app/" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Vybe Money — One calm home for your money" },
+      {
+        name: "twitter:description",
+        content: "Your money story in five sections. Private, on-device, no login.",
+      },
     ],
+    links: [{ rel: "canonical", href: "https://vybe-your-financial-flow.lovable.app/" }],
   }),
   component: Vybe,
 });
