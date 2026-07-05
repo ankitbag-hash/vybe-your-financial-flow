@@ -79,15 +79,20 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
     const scripts: Array<Record<string, unknown>> = [
       {
+        async: true,
+        crossOrigin: "anonymous",
+        src: "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2641009108622183",
+      },
+      {
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "Organization",
           name: "Vybe Money",
           url: "https://vybemoney.co.in",
-          logo: "https://vybemoney.co.in/favicon.ico",
+          logo: "https://vybemoney.co.in/icon-512.png",
           description:
-            "A calm, private, on-device personal finance and wealth planner for India — covering income, investing, retirement, tax, FIRE and cards.",
+            "A calm, private personal finance and wealth planner for India — covering income, investing, retirement, tax, FIRE and cards.",
           areaServed: "IN",
           sameAs: [],
         }),
@@ -156,7 +161,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       ],
       links: [
         { rel: "stylesheet", href: appCss },
-        { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+        { rel: "icon", href: "/favicon.png", type: "image/png" },
+        { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
+        { rel: "icon", href: "/icon-192.png", type: "image/png", sizes: "192x192" },
+        { rel: "icon", href: "/icon-512.png", type: "image/png", sizes: "512x512" },
         { rel: "manifest", href: "/site.webmanifest" },
         { rel: "preconnect", href: "https://fonts.googleapis.com" },
         { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
