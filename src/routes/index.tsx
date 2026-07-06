@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Planner } from "@/planner/Planner";
+import { AuthMenu } from "@/components/AuthMenu";
 
 const SITE = "https://vybemoney.co.in";
 
@@ -230,9 +231,7 @@ function Vybe() {
         <a href="#top" className="font-display text-2xl text-sage leading-none">
           vybe<span className="text-terracotta">.</span>
         </a>
-        <span className="text-[10px] font-mono uppercase tracking-widest text-ink-soft">
-          on-device · no login
-        </span>
+        <AuthMenu />
       </header>
 
       {/* HERO */}

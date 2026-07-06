@@ -13,11 +13,15 @@ import { Route as TaxPlannerRouteImport } from './routes/tax-planner'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SipCalculatorRouteImport } from './routes/sip-calculator'
 import { Route as RetirementCalculatorRouteImport } from './routes/retirement-calculator'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as NetWorthCalculatorRouteImport } from './routes/net-worth-calculator'
 import { Route as InvestmentTrackerRouteImport } from './routes/investment-tracker'
 import { Route as FireCalculatorRouteImport } from './routes/fire-calculator'
 import { Route as BudgetPlannerRouteImport } from './routes/budget-planner'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
 
 const TaxPlannerRoute = TaxPlannerRouteImport.update({
   id: '/tax-planner',
@@ -37,6 +41,11 @@ const SipCalculatorRoute = SipCalculatorRouteImport.update({
 const RetirementCalculatorRoute = RetirementCalculatorRouteImport.update({
   id: '/retirement-calculator',
   path: '/retirement-calculator',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NetWorthCalculatorRoute = NetWorthCalculatorRouteImport.update({
@@ -59,88 +68,125 @@ const BudgetPlannerRoute = BudgetPlannerRouteImport.update({
   path: '/budget-planner',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAccountRoute = AuthenticatedAccountRouteImport.update({
+  id: '/account',
+  path: '/account',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
   '/budget-planner': typeof BudgetPlannerRoute
   '/fire-calculator': typeof FireCalculatorRoute
   '/investment-tracker': typeof InvestmentTrackerRoute
   '/net-worth-calculator': typeof NetWorthCalculatorRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/retirement-calculator': typeof RetirementCalculatorRoute
   '/sip-calculator': typeof SipCalculatorRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tax-planner': typeof TaxPlannerRoute
+  '/account': typeof AuthenticatedAccountRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
   '/budget-planner': typeof BudgetPlannerRoute
   '/fire-calculator': typeof FireCalculatorRoute
   '/investment-tracker': typeof InvestmentTrackerRoute
   '/net-worth-calculator': typeof NetWorthCalculatorRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/retirement-calculator': typeof RetirementCalculatorRoute
   '/sip-calculator': typeof SipCalculatorRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tax-planner': typeof TaxPlannerRoute
+  '/account': typeof AuthenticatedAccountRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/auth': typeof AuthRoute
   '/budget-planner': typeof BudgetPlannerRoute
   '/fire-calculator': typeof FireCalculatorRoute
   '/investment-tracker': typeof InvestmentTrackerRoute
   '/net-worth-calculator': typeof NetWorthCalculatorRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/retirement-calculator': typeof RetirementCalculatorRoute
   '/sip-calculator': typeof SipCalculatorRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tax-planner': typeof TaxPlannerRoute
+  '/_authenticated/account': typeof AuthenticatedAccountRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/auth'
     | '/budget-planner'
     | '/fire-calculator'
     | '/investment-tracker'
     | '/net-worth-calculator'
+    | '/reset-password'
     | '/retirement-calculator'
     | '/sip-calculator'
     | '/sitemap.xml'
     | '/tax-planner'
+    | '/account'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/auth'
     | '/budget-planner'
     | '/fire-calculator'
     | '/investment-tracker'
     | '/net-worth-calculator'
+    | '/reset-password'
     | '/retirement-calculator'
     | '/sip-calculator'
     | '/sitemap.xml'
     | '/tax-planner'
+    | '/account'
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
+    | '/auth'
     | '/budget-planner'
     | '/fire-calculator'
     | '/investment-tracker'
     | '/net-worth-calculator'
+    | '/reset-password'
     | '/retirement-calculator'
     | '/sip-calculator'
     | '/sitemap.xml'
     | '/tax-planner'
+    | '/_authenticated/account'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AuthRoute: typeof AuthRoute
   BudgetPlannerRoute: typeof BudgetPlannerRoute
   FireCalculatorRoute: typeof FireCalculatorRoute
   InvestmentTrackerRoute: typeof InvestmentTrackerRoute
   NetWorthCalculatorRoute: typeof NetWorthCalculatorRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   RetirementCalculatorRoute: typeof RetirementCalculatorRoute
   SipCalculatorRoute: typeof SipCalculatorRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -177,6 +223,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RetirementCalculatorRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/net-worth-calculator': {
       id: '/net-worth-calculator'
       path: '/net-worth-calculator'
@@ -205,6 +258,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BudgetPlannerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -212,15 +279,36 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/account': {
+      id: '/_authenticated/account'
+      path: '/account'
+      fullPath: '/account'
+      preLoaderRoute: typeof AuthenticatedAccountRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAccountRoute: typeof AuthenticatedAccountRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAccountRoute: AuthenticatedAccountRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
   BudgetPlannerRoute: BudgetPlannerRoute,
   FireCalculatorRoute: FireCalculatorRoute,
   InvestmentTrackerRoute: InvestmentTrackerRoute,
   NetWorthCalculatorRoute: NetWorthCalculatorRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   RetirementCalculatorRoute: RetirementCalculatorRoute,
   SipCalculatorRoute: SipCalculatorRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
