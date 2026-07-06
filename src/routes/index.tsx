@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Planner } from "@/planner/Planner";
+import { AuthMenu } from "@/components/AuthMenu";
 
 const SITE = "https://vybemoney.co.in";
 
