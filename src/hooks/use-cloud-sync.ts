@@ -32,6 +32,9 @@ function serialize(s: PlannerState): Record<string, unknown> {
   return out;
 }
 
+// Supabase's generated Json type is strict; the planner blob is JSON-safe so cast at the boundary.
+type JsonSafe = Parameters<typeof JSON.stringify>[0];
+
 function isMeaningful(data: Record<string, unknown> | null | undefined): boolean {
   if (!data || typeof data !== "object") return false;
   return Object.keys(data).length > 0;
