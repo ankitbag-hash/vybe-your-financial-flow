@@ -73,7 +73,7 @@ export function useCloudSync() {
         const payload = serialize(usePlanner.getState());
         const { error: upErr } = await supabase
           .from("planner_state")
-          .upsert({ user_id: userId, data: payload }, { onConflict: "user_id" });
+          .upsert({ user_id: userId, data: payload as unknown as JsonSafe as any }, { onConflict: "user_id" });
         if (upErr) console.error("[cloud-sync] initial push failed", upErr);
         else toast.success("Guest data saved to your account");
       }
@@ -86,7 +86,7 @@ export function useCloudSync() {
         const payload = serialize(usePlanner.getState());
         const { error } = await supabase
           .from("planner_state")
-          .upsert({ user_id: userId, data: payload }, { onConflict: "user_id" });
+          .upsert({ user_id: userId, data: payload as unknown as JsonSafe as any }, { onConflict: "user_id" });
         if (error) console.error("[cloud-sync] push failed", error);
       }, 1200);
     }
