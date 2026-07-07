@@ -12,6 +12,7 @@ import { Toaster } from "@/components/ui/sonner";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { useCloudSync } from "@/hooks/use-cloud-sync";
 
 function NotFoundComponent() {
   return (
@@ -199,6 +200,7 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  useCloudSync();
 
   return (
     <QueryClientProvider client={queryClient}>
