@@ -1,6 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { usePlanner } from "@/planner/store";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/_authenticated/account")({
@@ -15,22 +16,54 @@ export const Route = createFileRoute("/_authenticated/account")({
 
 function AccountPage() {
   const navigate = useNavigate();
-  const [email, setEmail] = useState<string>("");
-  const [createdAt, setCreatedAt] = useState<string>("");
+  const [email, setEmail] = useState("");
+  const [createdAt, setCreatedAt] = useState("");
+  const [displayName, setDisplayName] = useState("");
+  const [userId, setUserId] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+  const resetAll = usePlanner((s) => s.resetAll);
 
   useEffect(() => {
-    supabase.auth.getUser().then(({ data }) => {
-      if (data.user) {
-        setEmail(data.user.email ?? "");
-        setCreatedAt(data.user.created_at ?? "");
-      }
-    });
+    (async () => {
+      const { data } = await supabase.auth.getUser();
+      if (!data.user) return;
+      setUserId(data.user.id);
+      setEmail(data.user.email ?? "");
+      setCreatedAt(data.user.created_at ?? "");
+
+      const { data: profile } = await supabase
+        .from("profiles")
+        .select("display_name")
+        .eq("id", data.user.id)
+        .maybeSingle();
+      if (profile?.display_name) setDisplayName(profile.display_name);
+    })();
   }, []);
+
+  async function saveProfile() {
+    if (!userId) return;
+    setSaving(true);
+    const { error } = await supabase
+      .from("profiles")
+      .upsert({ id: userId, display_name: displayName || null }, { onConflict: "id" });
+    setSaving(false);
+    if (error) toast.error(error.message);
+    else toast.success("Profile updated");
+  }
 
   async function signOut() {
     await supabase.auth.signOut();
     toast.success("Signed out");
     navigate({ to: "/auth", replace: true });
+  }
+
+  async function wipeCloudData() {
+    if (!userId) return;
+    if (!confirm("Delete all your cloud-synced planner data? This can't be undone.")) return;
+    const { error } = await supabase.from("planner_state").delete().eq("user_id", userId);
+    if (error) return toast.error(error.message);
+    resetAll();
+    toast.success("Cloud data cleared");
   }
 
   return (
@@ -44,9 +77,29 @@ function AccountPage() {
         </div>
 
         <h1 className="font-display text-3xl mb-2">Your account</h1>
-        <p className="text-sm text-ink-soft mb-8">Manage your Vybe Money profile and data.</p>
+        <p className="text-sm text-ink-soft mb-8">Your planner data syncs automatically across devices.</p>
 
-        <div className="bg-white border border-line rounded-2xl p-6 shadow-sm space-y-4">
+        <div className="bg-white border border-line rounded-2xl p-6 shadow-sm space-y-5">
+          <div>
+            <label className="text-[10px] uppercase tracking-widest text-ink-soft font-mono">Display name</label>
+            <div className="mt-2 flex gap-2">
+              <input
+                type="text"
+                value={displayName}
+                onChange={(e) => setDisplayName(e.target.value)}
+                placeholder="Your name"
+                className="flex-1 rounded-lg border border-line px-3 py-2 text-sm bg-cream/40 focus:outline-none focus:ring-2 focus:ring-sage/40"
+              />
+              <button
+                onClick={saveProfile}
+                disabled={saving}
+                className="rounded-lg bg-sage text-white px-4 py-2 text-sm hover:bg-sage/90 transition disabled:opacity-50"
+              >
+                {saving ? "Saving…" : "Save"}
+              </button>
+            </div>
+          </div>
+
           <div>
             <div className="text-[10px] uppercase tracking-widest text-ink-soft font-mono">Email</div>
             <div className="mt-1 text-sm">{email || "—"}</div>
@@ -58,12 +111,18 @@ function AccountPage() {
             </div>
           </div>
 
-          <div className="pt-4 border-t border-line">
+          <div className="pt-4 border-t border-line flex flex-wrap gap-2">
             <button
               onClick={signOut}
               className="rounded-lg border border-line px-4 py-2 text-sm hover:bg-cream transition"
             >
               Sign out
+            </button>
+            <button
+              onClick={wipeCloudData}
+              className="rounded-lg border border-terracotta/40 text-terracotta px-4 py-2 text-sm hover:bg-terracotta/10 transition"
+            >
+              Delete my planner data
             </button>
           </div>
         </div>
