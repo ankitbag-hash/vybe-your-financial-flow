@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { CalcPage, calcSchemas, SITE } from "@/components/CalcPage";
+import { CalcPage, calcSchemas, ogImageMeta, SITE } from "@/components/CalcPage";
 
 const PATH = "/tax-planner";
 const NAME = "Income Tax Planner (FY 2025-26) — Vybe Money";
@@ -18,6 +18,7 @@ export const Route = createFileRoute("/tax-planner")({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Income Tax Calculator FY 2025-26 India | Vybe Money" },
       { name: "twitter:description", content: DESC },
+      ...ogImageMeta(),
     ],
     links: [{ rel: "canonical", href: `${SITE}${PATH}` }],
     scripts: calcSchemas({
