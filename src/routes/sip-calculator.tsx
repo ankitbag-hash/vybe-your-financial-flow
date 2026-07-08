@@ -26,8 +26,19 @@ export const Route = createFileRoute("/sip-calculator")({
       name: NAME,
       description: DESC,
       breadcrumbLabel: "SIP Calculator",
+      howTo: {
+        name: "How to calculate SIP future value",
+        steps: [
+          { name: "Enter your monthly SIP amount", text: "Type the fixed rupee amount you invest every month into mutual funds via SIP." },
+          { name: "Set expected annual return", text: "Use a blended long-term return based on your equity, debt and gold mix — typically 10–14% for diversified equity funds in India." },
+          { name: "Set the investment horizon", text: "Choose how many years you'll keep investing. Longer horizons compound dramatically." },
+          { name: "Add an annual step-up (optional)", text: "Increase the SIP by a % each year, matching salary hikes — commonly 10%." },
+          { name: "Read the future value", text: "The calculator projects monthly-compounded future value, total invested and wealth gained." },
+        ],
+      },
     }),
   }),
+
   component: SipCalc,
 });
 
