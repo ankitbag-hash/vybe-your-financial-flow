@@ -15,6 +15,8 @@ interface SitemapEntry {
  * Excludes: dynamic ($param) routes, splats ($), API/server routes,
  * the sitemap/robots endpoints, and layout-only routes.
  */
+const NOINDEX_PATHS = new Set(["/auth", "/reset-password", "/account"]);
+
 function discoverRoutes(): string[] {
   // routeTree.fileRoutesByTo is a map of "/path" -> route
   const byTo = (routeTree as unknown as { fileRoutesByTo?: Record<string, unknown> })
@@ -25,9 +27,11 @@ function discoverRoutes(): string[] {
     if (p.includes("$")) continue; // dynamic / splat
     if (p.startsWith("/api")) continue;
     if (p.startsWith("/lovable")) continue;
+    if (p.startsWith("/_")) continue; // pathless layouts (unlikely to appear, defensive)
     if (p === "/sitemap.xml" || p === "/robots.txt") continue;
     // strip trailing slash (except root)
     const clean = p !== "/" && p.endsWith("/") ? p.slice(0, -1) : p;
+    if (NOINDEX_PATHS.has(clean)) continue;
     paths.add(clean);
   }
   if (!paths.has("/")) paths.add("/");
