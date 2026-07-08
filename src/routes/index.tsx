@@ -26,8 +26,16 @@ const FAQS: { q: string; a: string }[] = [
     a: "No. Vybe Money is a planning aid. The calculators use standard financial formulas (SIP FV, XIRR, EMI, FIRE, tax slabs) to help you think clearly about money. Please consult a SEBI-registered advisor for personalised advice.",
   },
   {
+    q: "Is VybeMoney the same as 'Vibe Money'?",
+    a: "Yes. The official spelling of our platform is VybeMoney (also written as Vybe Money), but many people search for it as 'Vibe Money', 'vibe money india' or 'vibe finance'. Same product, same team.",
+  },
+  {
     q: "What is a SIP and how does the SIP calculator work?",
     a: "A Systematic Investment Plan (SIP) invests a fixed amount every month into mutual funds. The SIP calculator projects the future value using compound growth, supports annual step-up (say 10%) and blended expected returns across equity, debt and gold.",
+  },
+  {
+    q: "Do you offer 1:1 consultations?",
+    a: "Yes. A 15-minute private money consultation is available for a limited-period introductory price of ₹199 (regular ₹1,999). Book from the consultation page — payment is handled by Razorpay and a Google Meet link is shared within 24 hours.",
   },
 ];
 
@@ -40,7 +48,7 @@ export const Route = createFileRoute("/")({
         content:
           "Free on-device personal finance planner for India. Get your Vybe Score, SIP & FIRE calculators, retirement corpus, tax planner (new vs old regime FY 2025-26), portfolio tracker, budget and net worth — one calm connected app, no login.",
       },
-      { name: "keywords", content: "personal finance india, vybe score, financial health score, sip calculator, fire calculator, retirement planning, tax planner new vs old regime, portfolio tracker, net worth tracker, budget planner, xirr calculator, wealth management india" },
+      { name: "keywords", content: "vybe money, vybemoney, vibe money, vibe money india, wealth planner india, financial planner india, financial consultant india, personal finance india, vybe score, financial health score, sip calculator, fire calculator, retirement planning, tax planner new vs old regime, portfolio tracker, net worth tracker, budget planner, xirr calculator, wealth management india" },
       { property: "og:title", content: "Vybe Money — Personal Finance, SIP, FIRE & Retirement Planner India" },
       {
         property: "og:description",
