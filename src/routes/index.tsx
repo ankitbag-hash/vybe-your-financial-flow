@@ -303,6 +303,9 @@ function Vybe() {
               {t.label}
             </button>
           ))}
+          <Link to="/decide" className="whitespace-nowrap inline-flex items-center gap-1.5 rounded-full bg-cream-2 border border-line px-3.5 py-1.5 text-xs font-medium text-ink-soft hover:text-ink hover:border-sage/40 transition-colors">
+            ⚖️ Should I…?
+          </Link>
           <Link to="/coach" className="whitespace-nowrap inline-flex items-center gap-1.5 rounded-full bg-cream-2 border border-line px-3.5 py-1.5 text-xs font-medium text-ink-soft hover:text-ink hover:border-sage/40 transition-colors">
             🤖 Coach
           </Link>
