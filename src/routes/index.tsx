@@ -324,8 +324,10 @@ function Vybe() {
         </div>
       </nav>
 
+      {/* Instant Vybe Score — one input, above the fold */}
+      <HeroSnapshot />
 
-      {/* HERO */}
+      {/* HERO — story */}
       <section id="top" className="px-4 sm:px-6 pt-10 pb-14 max-w-4xl mx-auto text-center">
         <div className="inline-flex items-center gap-2 rounded-full border border-line px-3 py-1 text-[11px] uppercase tracking-widest text-ink-soft font-mono">
           <span className="w-1.5 h-1.5 rounded-full bg-sage animate-pulse" />
