@@ -439,6 +439,7 @@ function Vybe() {
 
         <ul className="mt-8 grid sm:grid-cols-2 gap-3">
           {[
+            { to: "/vybe-score", t: "Vybe Score", d: "Rate your money health 0–100 across seven benchmarks." },
             { to: "/sip-calculator", t: "SIP Calculator", d: "Project SIP future value with step-up and blended returns." },
             { to: "/fire-calculator", t: "FIRE Calculator", d: "Your Financial Independence, Retire Early number, 25× rule." },
             { to: "/retirement-calculator", t: "Retirement Calculator", d: "Corpus needed to retire in India + monthly SIP." },
@@ -483,7 +484,7 @@ function Vybe() {
           Most personal-finance tools you'll find online solve exactly one question. That's useful for a first pass — but real financial decisions are never isolated. Deciding whether to prepay a home loan or invest the same amount in a SIP depends on your tax bracket, your expected return, your existing corpus, your risk profile and your retirement horizon. Vybe Money treats these as one system, not seven.
         </p>
         <p className="mt-3 text-ink-soft">
-          The <strong>Home</strong> section shows a live snapshot: net worth, savings rate and a lightweight financial health score. The <strong>Money</strong> section captures income and expenses so the rest of the app understands your cash flow. <strong>Invest</strong> holds your portfolio — mutual funds, stocks, EPF, PPF, NPS, gold, real estate — with weighted returns and XIRR. <strong>Plan</strong> is where the calculators live: FIRE, retirement, tax, EMI, HRA, gratuity, FD and rent-vs-buy. <strong>Cards</strong> keeps track of credit cards, annual fees, spending waivers and expiring documents.
+          The <strong>Home</strong> tab shows a live snapshot: net worth, savings rate and a financial health score. The <strong>Plan</strong> tab captures income, expenses, taxes, goals and retirement so the whole app agrees on your cash flow. <strong>Invest</strong> holds your portfolio — mutual funds, stocks, EPF, PPF, NPS, gold, real estate — with weighted returns and XIRR. <strong>Insights</strong> is home to your <Link to="/vybe-score" className="text-sage underline">Vybe Score</Link> and What-If scenarios. <strong>Cards</strong> keeps track of credit cards, annual fees, spending waivers and expiring documents.
         </p>
 
         <h3 className="mt-10 font-display text-2xl">Built for Indian personal finance</h3>
@@ -527,6 +528,7 @@ function Vybe() {
 
       <footer className="border-t border-ink/10 px-6 py-10 text-center text-xs text-ink-soft">
         <nav aria-label="Footer" className="mb-4 flex flex-wrap justify-center gap-x-4 gap-y-2">
+          <Link to="/vybe-score" className="hover:text-sage">Vybe Score</Link>
           <Link to="/sip-calculator" className="hover:text-sage">SIP</Link>
           <Link to="/fire-calculator" className="hover:text-sage">FIRE</Link>
           <Link to="/retirement-calculator" className="hover:text-sage">Retirement</Link>
