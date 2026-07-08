@@ -2,7 +2,6 @@ import { createFileRoute, Link, useNavigate, useSearch } from "@tanstack/react-r
 import { useEffect, useState } from "react";
 import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
-import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 
 const searchSchema = z.object({
@@ -47,18 +46,17 @@ function AuthPage() {
   async function handleGoogle() {
     setLoading(true);
     try {
-      const result = await supabase.auth.signInWithOAuth({
+      const { error } = await supabase.auth.signInWithOAuth({
         provider: "google",
         options: {
-          redirectTo: window.location.origin,
+          redirectTo: `${window.location.origin}${dest}`,
         },
       });
-
       if (error) {
         console.error(error);
+        toast.error(error.message || "Google sign-in failed");
       }
-      if (result.error) toast.error("Google sign-in failed");
-      else if (!result.redirected) navigate({ to: dest as string, replace: true });
+      // On success the browser redirects to Google; no further nav needed.
     } finally {
       setLoading(false);
     }
