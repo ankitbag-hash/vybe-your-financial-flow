@@ -81,11 +81,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
     const scripts: Array<Record<string, unknown>> = [
       {
-        async: true,
-        crossOrigin: "anonymous",
-        src: "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2641009108622183",
-      },
-      {
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
