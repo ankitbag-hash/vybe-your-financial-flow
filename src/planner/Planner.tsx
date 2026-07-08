@@ -36,6 +36,7 @@ import {
   ratingTone,
   type Rating,
 } from "./insights";
+import { parseCasFile, parseHoldingsCsv, type ParsedHolding } from "./casImport";
 
 /* ═══════════════════════════════ SHARED UI ═══════════════════════════════ */
 
