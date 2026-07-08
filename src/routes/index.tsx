@@ -131,6 +131,26 @@ export const Route = createFileRoute("/")({
           ],
         }),
       },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          name: "Vybe Money calculators & tools",
+          itemListOrder: "https://schema.org/ItemListOrderAscending",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Vybe Score", url: `${SITE}/vybe-score` },
+            { "@type": "ListItem", position: 2, name: "SIP Calculator", url: `${SITE}/sip-calculator` },
+            { "@type": "ListItem", position: 3, name: "FIRE Calculator", url: `${SITE}/fire-calculator` },
+            { "@type": "ListItem", position: 4, name: "Retirement Calculator", url: `${SITE}/retirement-calculator` },
+            { "@type": "ListItem", position: 5, name: "Tax Planner", url: `${SITE}/tax-planner` },
+            { "@type": "ListItem", position: 6, name: "Net Worth Calculator", url: `${SITE}/net-worth-calculator` },
+            { "@type": "ListItem", position: 7, name: "Budget Planner", url: `${SITE}/budget-planner` },
+            { "@type": "ListItem", position: 8, name: "Investment Tracker", url: `${SITE}/investment-tracker` },
+          ],
+        }),
+      },
+
     ],
   }),
   component: Vybe,
