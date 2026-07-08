@@ -15,6 +15,7 @@ const COMMANDS: Cmd[] = [
   { label: "Investment Tracker", hint: "Portfolio & XIRR", to: "/investment-tracker", keywords: "portfolio xirr mutual funds equity" },
   { label: "Credit Cards", hint: "Best India cards 2026", to: "/credit-cards", keywords: "credit card infinia magnus rewards lounge" },
   { label: "Playbooks", hint: "Life-stage money guides", to: "/playbooks", keywords: "playbook student first job parent retire" },
+  { label: "Decision Engine", hint: "Should I sell, buy, prepay?", to: "/decide", keywords: "decide decision should sell hold mf fd prepay buy rent loan lease" },
   { label: "What-if Simulator", hint: "Rule-based scenarios", to: "/what-if", keywords: "what if simulate sabbatical" },
   { label: "Vybe Coach (AI)", hint: "Ask a money question", to: "/coach", keywords: "ai coach chat ask" },
   { label: "Financial Life OS", hint: "Vault, nominees, dates", to: "/life-os", keywords: "vault nominee will locker documents insurance" },

@@ -36,6 +36,7 @@ import {
   ratingTone,
   type Rating,
 } from "./insights";
+import { parseCasFile, parseHoldingsCsv, type ParsedHolding } from "./casImport";
 
 /* ═══════════════════════════════ SHARED UI ═══════════════════════════════ */
 
@@ -1621,6 +1622,154 @@ function HealthModule() {
 
 /* ═══════════════════════════════ DISCOVER · MF INSIGHTS ═══════════════════════════════ */
 
+function CasImportCard() {
+  const s = usePlanner();
+  const [tab, setTab] = useState<"cas" | "mfc" | "csv">("cas");
+  const [password, setPassword] = useState("");
+  const [csv, setCsv] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [preview, setPreview] = useState<ParsedHolding[]>([]);
+  const [replace, setReplace] = useState(false);
+
+  async function onFile(file: File) {
+    setError(null);
+    setBusy(true);
+    try {
+      const rows = await parseCasFile(file, password || undefined);
+      if (rows.length === 0) setError("Couldn't find any fund rows. Make sure this is a CAMS/KFintech CAS PDF and the password is correct.");
+      setPreview(rows);
+    } catch (e) {
+      const msg = e instanceof Error ? e.message : String(e);
+      if (/password/i.test(msg)) setError("PDF is password-protected. Enter your PAN (uppercase) or CAS password above and try again.");
+      else setError("Could not parse this PDF. It may be scanned or in an unusual format.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function importCsv() {
+    setError(null);
+    const rows = parseHoldingsCsv(csv);
+    if (rows.length === 0) setError("CSV must have rows like: Name, Category, Value, Direct/Regular");
+    setPreview(rows);
+  }
+
+  function commit() {
+    if (replace) {
+      s.mfHoldings.forEach((m) => s.removeMF(m.id));
+    }
+    preview.forEach((h) => {
+      s.addMF({ id: uidNew(), name: h.name, category: h.category, value: h.value, isDirect: h.isDirect, extraER: h.extraER });
+    });
+    setPreview([]);
+    setCsv("");
+    setPassword("");
+  }
+
+  const total = preview.reduce((a, x) => a + x.value, 0);
+
+  return (
+    <Card>
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
+        <div>
+          <CardTitle>Import holdings</CardTitle>
+          <p className="text-[11px] text-ink-soft mt-0.5">CAS PDF · MF Central · CSV — parsed in your browser. Nothing uploaded.</p>
+        </div>
+        <div className="flex gap-1 text-[11px]">
+          {(["cas", "mfc", "csv"] as const).map((t) => (
+            <button
+              key={t}
+              onClick={() => setTab(t)}
+              className={`px-2.5 py-1.5 rounded-lg font-medium ${tab === t ? "bg-sage text-cream" : "bg-cream ring-1 ring-line/70 text-ink-soft"}`}
+            >
+              {t === "cas" ? "CAS PDF" : t === "mfc" ? "MF Central" : "CSV"}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {tab === "cas" && (
+        <div className="space-y-3">
+          <div className="grid gap-3 sm:grid-cols-[1fr_1fr]">
+            <Field label="PDF password (PAN in UPPERCASE)">
+              <TextInput value={password} onChange={setPassword} placeholder="ABCDE1234F" />
+            </Field>
+            <Field label="CAS PDF">
+              <input
+                type="file"
+                accept="application/pdf"
+                onChange={(e) => e.target.files?.[0] && onFile(e.target.files[0])}
+                className="w-full text-xs file:mr-2 file:rounded-lg file:border-0 file:bg-sage file:text-cream file:font-semibold file:px-3 file:py-2 file:text-xs"
+              />
+            </Field>
+          </div>
+          <p className="text-[11px] text-ink-soft">
+            Get a free CAS from <a className="underline" href="https://www.camsonline.com/Investors/Statements/Consolidated-Account-Statement" target="_blank" rel="noreferrer">CAMS</a> or <a className="underline" href="https://mailback.kfintech.com/" target="_blank" rel="noreferrer">KFintech</a>. Choose <em>Detailed</em> statement in PDF format.
+          </p>
+        </div>
+      )}
+
+      {tab === "mfc" && (
+        <div className="grid gap-3 sm:grid-cols-[auto_1fr] items-center">
+          <img
+            alt="MF Central"
+            className="rounded-lg ring-1 ring-line/70 bg-cream p-2"
+            width={128}
+            height={128}
+            src={`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent("https://www.mfcentral.com/investors/signin")}`}
+          />
+          <div className="text-sm space-y-2 text-ink-soft">
+            <p><strong className="text-ink">MF Central</strong> is the joint portal by CAMS + KFintech. Scan the QR on your phone, sign in with your PAN, and download the <em>CAS</em>.</p>
+            <p>Then come back here and drop the PDF in the <button onClick={() => setTab("cas")} className="underline text-sage font-medium">CAS PDF</button> tab. All parsing happens in-browser.</p>
+          </div>
+        </div>
+      )}
+
+      {tab === "csv" && (
+        <div className="space-y-2">
+          <textarea
+            value={csv}
+            onChange={(e) => setCsv(e.target.value)}
+            rows={6}
+            placeholder={"Name, Category, Value, Plan\nParag Parikh Flexi Cap, Flexi, 220000, Direct\nSBI Small Cap, Small Cap, 90000, Regular"}
+            className="w-full rounded-lg bg-cream ring-1 ring-line/70 px-3 py-2 text-xs font-mono"
+          />
+          <button onClick={importCsv} className="bg-ink text-cream text-xs font-semibold px-3 py-2 rounded-lg">Parse CSV</button>
+        </div>
+      )}
+
+      {busy && <p className="text-xs text-ink-soft mt-3">Parsing PDF locally…</p>}
+      {error && <p className="text-xs text-terracotta mt-3">{error}</p>}
+
+      {preview.length > 0 && (
+        <div className="mt-4 rounded-lg ring-1 ring-line/70 bg-cream/60 p-3">
+          <div className="flex items-center justify-between mb-2">
+            <div className="text-xs font-semibold text-ink">Preview · {preview.length} funds · {fmtINR(total)}</div>
+            <label className="text-[11px] flex items-center gap-1.5 text-ink-soft">
+              <input type="checkbox" checked={replace} onChange={(e) => setReplace(e.target.checked)} />
+              Replace existing
+            </label>
+          </div>
+          <div className="max-h-48 overflow-auto text-xs space-y-1">
+            {preview.map((h, i) => (
+              <div key={i} className="grid grid-cols-[1fr_auto_auto] gap-2 py-1 border-t border-line/50">
+                <span className="truncate">{h.name}</span>
+                <span className="text-ink-soft">{h.category}{h.isDirect ? " · D" : " · R"}</span>
+                <span className="tabular-nums text-right">{fmtINR(h.value)}</span>
+              </div>
+            ))}
+          </div>
+          <div className="flex gap-2 mt-3">
+            <button onClick={commit} className="bg-sage text-cream text-xs font-semibold px-3 py-2 rounded-lg">Add to portfolio</button>
+            <button onClick={() => setPreview([])} className="bg-cream ring-1 ring-line/70 text-xs font-medium px-3 py-2 rounded-lg">Cancel</button>
+          </div>
+        </div>
+      )}
+    </Card>
+  );
+}
+
 function MfInsightsModule() {
   const s = usePlanner();
   const [nm, setNm] = useState("");
@@ -1658,6 +1807,7 @@ function MfInsightsModule() {
           </div>
         </Card>
       </div>
+      <div className="mb-4"><CasImportCard /></div>
       <Card>
         <CardTitle>Holdings</CardTitle>
         <table className="w-full text-sm">

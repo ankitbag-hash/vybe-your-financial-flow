@@ -21,6 +21,7 @@ import { Route as NetWorthCalculatorRouteImport } from './routes/net-worth-calcu
 import { Route as LifeOsRouteImport } from './routes/life-os'
 import { Route as InvestmentTrackerRouteImport } from './routes/investment-tracker'
 import { Route as FireCalculatorRouteImport } from './routes/fire-calculator'
+import { Route as DecideRouteImport } from './routes/decide'
 import { Route as CreditCardsRouteImport } from './routes/credit-cards'
 import { Route as ConsultationRouteImport } from './routes/consultation'
 import { Route as CoachRouteImport } from './routes/coach'
@@ -91,6 +92,11 @@ const FireCalculatorRoute = FireCalculatorRouteImport.update({
   path: '/fire-calculator',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DecideRoute = DecideRouteImport.update({
+  id: '/decide',
+  path: '/decide',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CreditCardsRoute = CreditCardsRouteImport.update({
   id: '/credit-cards',
   path: '/credit-cards',
@@ -143,6 +149,7 @@ export interface FileRoutesByFullPath {
   '/coach': typeof CoachRoute
   '/consultation': typeof ConsultationRoute
   '/credit-cards': typeof CreditCardsRoute
+  '/decide': typeof DecideRoute
   '/fire-calculator': typeof FireCalculatorRoute
   '/investment-tracker': typeof InvestmentTrackerRoute
   '/life-os': typeof LifeOsRoute
@@ -165,6 +172,7 @@ export interface FileRoutesByTo {
   '/coach': typeof CoachRoute
   '/consultation': typeof ConsultationRoute
   '/credit-cards': typeof CreditCardsRoute
+  '/decide': typeof DecideRoute
   '/fire-calculator': typeof FireCalculatorRoute
   '/investment-tracker': typeof InvestmentTrackerRoute
   '/life-os': typeof LifeOsRoute
@@ -189,6 +197,7 @@ export interface FileRoutesById {
   '/coach': typeof CoachRoute
   '/consultation': typeof ConsultationRoute
   '/credit-cards': typeof CreditCardsRoute
+  '/decide': typeof DecideRoute
   '/fire-calculator': typeof FireCalculatorRoute
   '/investment-tracker': typeof InvestmentTrackerRoute
   '/life-os': typeof LifeOsRoute
@@ -213,6 +222,7 @@ export interface FileRouteTypes {
     | '/coach'
     | '/consultation'
     | '/credit-cards'
+    | '/decide'
     | '/fire-calculator'
     | '/investment-tracker'
     | '/life-os'
@@ -235,6 +245,7 @@ export interface FileRouteTypes {
     | '/coach'
     | '/consultation'
     | '/credit-cards'
+    | '/decide'
     | '/fire-calculator'
     | '/investment-tracker'
     | '/life-os'
@@ -258,6 +269,7 @@ export interface FileRouteTypes {
     | '/coach'
     | '/consultation'
     | '/credit-cards'
+    | '/decide'
     | '/fire-calculator'
     | '/investment-tracker'
     | '/life-os'
@@ -282,6 +294,7 @@ export interface RootRouteChildren {
   CoachRoute: typeof CoachRoute
   ConsultationRoute: typeof ConsultationRoute
   CreditCardsRoute: typeof CreditCardsRoute
+  DecideRoute: typeof DecideRoute
   FireCalculatorRoute: typeof FireCalculatorRoute
   InvestmentTrackerRoute: typeof InvestmentTrackerRoute
   LifeOsRoute: typeof LifeOsRoute
@@ -383,6 +396,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FireCalculatorRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/decide': {
+      id: '/decide'
+      path: '/decide'
+      fullPath: '/decide'
+      preLoaderRoute: typeof DecideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/credit-cards': {
       id: '/credit-cards'
       path: '/credit-cards'
@@ -468,6 +488,7 @@ const rootRouteChildren: RootRouteChildren = {
   CoachRoute: CoachRoute,
   ConsultationRoute: ConsultationRoute,
   CreditCardsRoute: CreditCardsRoute,
+  DecideRoute: DecideRoute,
   FireCalculatorRoute: FireCalculatorRoute,
   InvestmentTrackerRoute: InvestmentTrackerRoute,
   LifeOsRoute: LifeOsRoute,
