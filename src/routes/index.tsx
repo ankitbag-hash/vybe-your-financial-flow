@@ -38,14 +38,14 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Free on-device personal finance planner for India. SIP calculator, FIRE number, retirement corpus, income tax (new vs old regime), portfolio tracker, budget planner and net worth — one calm app, no login.",
+          "Free on-device personal finance planner for India. Get your Vybe Score, SIP & FIRE calculators, retirement corpus, tax planner (new vs old regime FY 2025-26), portfolio tracker, budget and net worth — one calm connected app, no login.",
       },
-      { name: "keywords", content: "personal finance india, wealth management, sip calculator, fire calculator, retirement planning, tax planner, portfolio tracker, net worth tracker, budget planner, expense tracker, money management, investment tracker" },
+      { name: "keywords", content: "personal finance india, vybe score, financial health score, sip calculator, fire calculator, retirement planning, tax planner new vs old regime, portfolio tracker, net worth tracker, budget planner, xirr calculator, wealth management india" },
       { property: "og:title", content: "Vybe Money — Personal Finance, SIP, FIRE & Retirement Planner India" },
       {
         property: "og:description",
         content:
-          "One calm home for your money — SIP, FIRE, retirement, tax and portfolio. Private and on-device, built for India.",
+          "Your Vybe Score in one number. SIP, FIRE, retirement, tax and portfolio in one calm connected app. Private and on-device, built for India.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: `${SITE}/` },
@@ -53,7 +53,7 @@ export const Route = createFileRoute("/")({
       { name: "twitter:title", content: "Vybe Money — Personal Finance & Wealth Planner India" },
       {
         name: "twitter:description",
-        content: "SIP, FIRE, retirement, tax, portfolio and net worth in one private, on-device app.",
+        content: "Your Vybe Score, SIP, FIRE, retirement, tax and portfolio in one private on-device app.",
       },
     ],
     links: [{ rel: "canonical", href: `${SITE}/` }],
@@ -69,6 +69,8 @@ export const Route = createFileRoute("/")({
           isPartOf: { "@type": "WebSite", url: SITE, name: "Vybe Money" },
           about: [
             "Personal finance",
+            "Vybe Score",
+            "Financial health score",
             "Wealth management",
             "SIP calculator",
             "FIRE calculator",
@@ -94,6 +96,8 @@ export const Route = createFileRoute("/")({
           offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
           aggregateRating: { "@type": "AggregateRating", ratingValue: "4.8", ratingCount: "128" },
           featureList: [
+            "Vybe Score — 0 to 100 financial health rating",
+            "Seven benchmark insights (savings, SIP, emergency fund, debt, retirement, equity mix, life cover)",
             "SIP calculator with step-up",
             "FIRE and Coast FIRE calculator",
             "Retirement corpus projection",
@@ -158,17 +162,17 @@ const CHAPTERS: {
     cta: "See my snapshot",
   },
   {
-    tab: "money",
+    tab: "plan",
     chapter: "Chapter 2",
-    emoji: "💸",
-    title: "Every rupee has a job.",
+    emoji: "🧭",
+    title: "Every rupee has a job. Every year has a plan.",
     story:
-      "Salary lands. Then rent, groceries, that one subscription you forgot. When money flows on autopilot, months blur. When you see the flow, you take back the steering wheel.",
+      "Salary lands, rent leaves, SIPs run. Map the flow, pick a tax regime, set goals, and see the year you're financially free — all on one page that agrees with itself.",
     quote: "Do not save what is left after spending; spend what is left after saving.",
     quoteBy: "Warren Buffett",
     tint: "from-butter/25 to-cream-2",
     accent: "text-terracotta",
-    cta: "Map my money flow",
+    cta: "Build my plan",
   },
   {
     tab: "invest",
@@ -184,17 +188,17 @@ const CHAPTERS: {
     cta: "Grow my money",
   },
   {
-    tab: "plan",
+    tab: "insights",
     chapter: "Chapter 4",
-    emoji: "🧭",
-    title: "Retire when you want. Not when you're forced.",
+    emoji: "✨",
+    title: "Meet your Vybe Score.",
     story:
-      "The FIRE number isn't magic — it's 25× your yearly expense. Add a goal or two, pick a regime for taxes, and see the year you're financially free.",
-    quote: "Financial freedom is freedom of time.",
-    quoteBy: "Naval Ravikant",
+      "One 0–100 number that answers the real question: am I doing okay? Seven benchmarks — savings rate, SIP rate, emergency fund, debt, retirement readiness, equity mix, life cover — each with a rating and a note on what to fix next.",
+    quote: "What gets measured, gets managed.",
+    quoteBy: "Peter Drucker",
     tint: "from-terracotta/15 to-cream-2",
     accent: "text-terracotta",
-    cta: "Plan my freedom",
+    cta: "Check my score",
   },
   {
     tab: "more",

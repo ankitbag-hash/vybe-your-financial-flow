@@ -81,11 +81,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
     const scripts: Array<Record<string, unknown>> = [
       {
-        async: true,
-        crossOrigin: "anonymous",
-        src: "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2641009108622183",
-      },
-      {
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
@@ -201,6 +196,16 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   useCloudSync();
+
+  useEffect(() => {
+    if (document.querySelector('script[data-vybe-adsense]')) return;
+    const s = document.createElement("script");
+    s.async = true;
+    s.crossOrigin = "anonymous";
+    s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2641009108622183";
+    s.setAttribute("data-vybe-adsense", "1");
+    document.head.appendChild(s);
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>
