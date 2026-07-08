@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as VybeScoreRouteImport } from './routes/vybe-score'
 import { Route as TaxPlannerRouteImport } from './routes/tax-planner'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SipCalculatorRouteImport } from './routes/sip-calculator'
@@ -23,6 +24,11 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
 
+const VybeScoreRoute = VybeScoreRouteImport.update({
+  id: '/vybe-score',
+  path: '/vybe-score',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TaxPlannerRoute = TaxPlannerRouteImport.update({
   id: '/tax-planner',
   path: '/tax-planner',
@@ -100,6 +106,7 @@ export interface FileRoutesByFullPath {
   '/sip-calculator': typeof SipCalculatorRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tax-planner': typeof TaxPlannerRoute
+  '/vybe-score': typeof VybeScoreRoute
   '/account': typeof AuthenticatedAccountRoute
 }
 export interface FileRoutesByTo {
@@ -114,6 +121,7 @@ export interface FileRoutesByTo {
   '/sip-calculator': typeof SipCalculatorRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tax-planner': typeof TaxPlannerRoute
+  '/vybe-score': typeof VybeScoreRoute
   '/account': typeof AuthenticatedAccountRoute
 }
 export interface FileRoutesById {
@@ -130,6 +138,7 @@ export interface FileRoutesById {
   '/sip-calculator': typeof SipCalculatorRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tax-planner': typeof TaxPlannerRoute
+  '/vybe-score': typeof VybeScoreRoute
   '/_authenticated/account': typeof AuthenticatedAccountRoute
 }
 export interface FileRouteTypes {
@@ -146,6 +155,7 @@ export interface FileRouteTypes {
     | '/sip-calculator'
     | '/sitemap.xml'
     | '/tax-planner'
+    | '/vybe-score'
     | '/account'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -160,6 +170,7 @@ export interface FileRouteTypes {
     | '/sip-calculator'
     | '/sitemap.xml'
     | '/tax-planner'
+    | '/vybe-score'
     | '/account'
   id:
     | '__root__'
@@ -175,6 +186,7 @@ export interface FileRouteTypes {
     | '/sip-calculator'
     | '/sitemap.xml'
     | '/tax-planner'
+    | '/vybe-score'
     | '/_authenticated/account'
   fileRoutesById: FileRoutesById
 }
@@ -191,10 +203,18 @@ export interface RootRouteChildren {
   SipCalculatorRoute: typeof SipCalculatorRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TaxPlannerRoute: typeof TaxPlannerRoute
+  VybeScoreRoute: typeof VybeScoreRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/vybe-score': {
+      id: '/vybe-score'
+      path: '/vybe-score'
+      fullPath: '/vybe-score'
+      preLoaderRoute: typeof VybeScoreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tax-planner': {
       id: '/tax-planner'
       path: '/tax-planner'
@@ -313,6 +333,7 @@ const rootRouteChildren: RootRouteChildren = {
   SipCalculatorRoute: SipCalculatorRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TaxPlannerRoute: TaxPlannerRoute,
+  VybeScoreRoute: VybeScoreRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

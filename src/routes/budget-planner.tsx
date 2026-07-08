@@ -36,7 +36,7 @@ function BudgetCalc() {
       eyebrow="Budget Planner · India"
       title="Every rupee has a job. Give it one."
       intro="Vybe Money's budget planner applies the 50/30/20 framework — 50% needs, 30% wants, 20% savings — to your Indian salary. Adjust the split, track your actual savings rate, and see how it maps directly to your retirement date."
-      plannerTab="money"
+      plannerTab="plan"
       cta="Open the budget planner"
       related={[
         { to: "/net-worth-calculator", label: "Net Worth Tracker" },
