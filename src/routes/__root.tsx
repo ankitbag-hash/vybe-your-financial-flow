@@ -140,6 +140,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         },
         { name: "author", content: "Vybe Money" },
         { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1" },
+        { name: "google-adsense-account", content: "ca-pub-2641009108622183" },
+        {
+          name: "keywords",
+          content:
+            "vybe money, vybemoney, vibe money, wealth planner india, financial planner india, personal finance india, sip calculator, fire calculator, retirement calculator, tax planner, portfolio tracker, net worth tracker, budget planner",
+        },
         { property: "og:site_name", content: "Vybe Money" },
         { property: "og:locale", content: "en_IN" },
         { property: "og:title", content: "Vybe Money — Personal Finance & Wealth Planner for India" },
