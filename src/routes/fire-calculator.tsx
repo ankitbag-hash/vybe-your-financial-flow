@@ -26,8 +26,19 @@ export const Route = createFileRoute("/fire-calculator")({
       name: NAME,
       description: DESC,
       breadcrumbLabel: "FIRE Calculator",
+      howTo: {
+        name: "How to calculate your FIRE number",
+        steps: [
+          { name: "Enter your annual expenses", text: "Estimate the yearly spend that sustains your lifestyle in today's rupees." },
+          { name: "Apply the 25× rule", text: "Multiply annual expenses by 25 (a 4% safe withdrawal rate) for the base FIRE corpus." },
+          { name: "Adjust for inflation", text: "Inflate expenses to your target retirement year — India averages 6% CPI." },
+          { name: "Compare current corpus and SIP", text: "The calculator projects your existing corpus and monthly SIP forward to see whether you close the gap." },
+          { name: "Iterate", text: "Bump SIP, delay retirement or trim spend to see the FIRE date shift live." },
+        ],
+      },
     }),
   }),
+
   component: FireCalc,
 });
 
