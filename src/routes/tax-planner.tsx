@@ -77,6 +77,16 @@ function TaxCalc() {
         Equity LTCG is 12.5% above a ₹1.25L exemption; equity STCG is 20%. Other assets (debt funds bought after April 2023, gold, real estate) are taxed as LTCG at 12.5% without indexation, or at your slab rate as STCG depending on holding period. The tax planner includes a separate capital gains block.
       </p>
 
+      <h2 className="font-display text-2xl mt-8">Looking ahead: FY 2026-27</h2>
+      <p className="text-ink-soft">
+        The Union Budget 2025 kept the FY 2026-27 (AY 2027-28) framework aligned with FY 2025-26: 
+        the same new-regime slabs (0/5/10/15/20/25/30% up to and above ₹24L), the same ₹75,000 standard deduction, 
+        the 87A rebate keeping tax effectively nil up to ₹12L taxable income, and NPS 80CCD(2) intact. 
+        Vybe Money's planner will roll forward automatically as the Finance Bill 2026 is enacted — 
+        if the slabs or surcharge thresholds change, you'll see the updated numbers here without any switch to flip. 
+        For now, planning your FY 2026-27 SIPs, tax-savers and NPS contributions with today's assumptions is safe.
+      </p>
+
       <h2 className="font-display text-2xl mt-8">Not a substitute for a CA</h2>
       <p className="text-ink-soft">
         These calculations are for planning. For your actual filing, especially with foreign income, ESOPs, partnership income or NRI status, please consult a chartered accountant.
