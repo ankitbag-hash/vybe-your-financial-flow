@@ -18,6 +18,7 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as NetWorthCalculatorRouteImport } from './routes/net-worth-calculator'
 import { Route as InvestmentTrackerRouteImport } from './routes/investment-tracker'
 import { Route as FireCalculatorRouteImport } from './routes/fire-calculator'
+import { Route as ConsultationRouteImport } from './routes/consultation'
 import { Route as BudgetPlannerRouteImport } from './routes/budget-planner'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
@@ -69,6 +70,11 @@ const FireCalculatorRoute = FireCalculatorRouteImport.update({
   path: '/fire-calculator',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ConsultationRoute = ConsultationRouteImport.update({
+  id: '/consultation',
+  path: '/consultation',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BudgetPlannerRoute = BudgetPlannerRouteImport.update({
   id: '/budget-planner',
   path: '/budget-planner',
@@ -98,6 +104,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/budget-planner': typeof BudgetPlannerRoute
+  '/consultation': typeof ConsultationRoute
   '/fire-calculator': typeof FireCalculatorRoute
   '/investment-tracker': typeof InvestmentTrackerRoute
   '/net-worth-calculator': typeof NetWorthCalculatorRoute
@@ -113,6 +120,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/budget-planner': typeof BudgetPlannerRoute
+  '/consultation': typeof ConsultationRoute
   '/fire-calculator': typeof FireCalculatorRoute
   '/investment-tracker': typeof InvestmentTrackerRoute
   '/net-worth-calculator': typeof NetWorthCalculatorRoute
@@ -130,6 +138,7 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
   '/budget-planner': typeof BudgetPlannerRoute
+  '/consultation': typeof ConsultationRoute
   '/fire-calculator': typeof FireCalculatorRoute
   '/investment-tracker': typeof InvestmentTrackerRoute
   '/net-worth-calculator': typeof NetWorthCalculatorRoute
@@ -147,6 +156,7 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/budget-planner'
+    | '/consultation'
     | '/fire-calculator'
     | '/investment-tracker'
     | '/net-worth-calculator'
@@ -162,6 +172,7 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/budget-planner'
+    | '/consultation'
     | '/fire-calculator'
     | '/investment-tracker'
     | '/net-worth-calculator'
@@ -178,6 +189,7 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/auth'
     | '/budget-planner'
+    | '/consultation'
     | '/fire-calculator'
     | '/investment-tracker'
     | '/net-worth-calculator'
@@ -195,6 +207,7 @@ export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
   BudgetPlannerRoute: typeof BudgetPlannerRoute
+  ConsultationRoute: typeof ConsultationRoute
   FireCalculatorRoute: typeof FireCalculatorRoute
   InvestmentTrackerRoute: typeof InvestmentTrackerRoute
   NetWorthCalculatorRoute: typeof NetWorthCalculatorRoute
@@ -271,6 +284,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FireCalculatorRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/consultation': {
+      id: '/consultation'
+      path: '/consultation'
+      fullPath: '/consultation'
+      preLoaderRoute: typeof ConsultationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/budget-planner': {
       id: '/budget-planner'
       path: '/budget-planner'
@@ -325,6 +345,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
   BudgetPlannerRoute: BudgetPlannerRoute,
+  ConsultationRoute: ConsultationRoute,
   FireCalculatorRoute: FireCalculatorRoute,
   InvestmentTrackerRoute: InvestmentTrackerRoute,
   NetWorthCalculatorRoute: NetWorthCalculatorRoute,

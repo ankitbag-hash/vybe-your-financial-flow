@@ -86,10 +86,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "@context": "https://schema.org",
           "@type": "Organization",
           name: "Vybe Money",
+          alternateName: ["VybeMoney", "Vibe Money", "Vybe", "vybemoney"],
           url: "https://vybemoney.co.in",
           logo: "https://vybemoney.co.in/icon-512.png",
+          email: "contact@vybemoney.co.in",
           description:
-            "A calm, private personal finance and wealth planner for India — covering income, investing, retirement, tax, FIRE and cards.",
+            "A calm, private personal finance and wealth planner for India — covering income, investing, retirement, tax, FIRE and cards. (Also searched as 'Vibe Money'.)",
           areaServed: "IN",
           sameAs: [],
         }),
