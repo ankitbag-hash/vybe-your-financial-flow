@@ -1949,7 +1949,7 @@ function ScoreDial({ score, size = 168 }: { score: number; size?: number }) {
   );
 }
 
-function RatingPill({ rating }: { rating: import("./insights").Rating }) {
+function RatingPill({ rating }: { rating: Rating }) {
   return (
     <span
       className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-widest ring-1 ${ratingBg(
@@ -1961,7 +1961,7 @@ function RatingPill({ rating }: { rating: import("./insights").Rating }) {
   );
 }
 
-function BenchmarkChip({ label, actual, benchmark, rating }: { label?: string; actual: string; benchmark: string; rating: import("./insights").Rating }) {
+function BenchmarkChip({ label, actual, benchmark, rating }: { label?: string; actual: string; benchmark: string; rating: Rating }) {
   return (
     <div className={`inline-flex items-center gap-2 rounded-full px-2.5 py-1 text-[11px] ring-1 ${ratingBg(rating)}`}>
       {label && <span className="opacity-70">{label}</span>}
