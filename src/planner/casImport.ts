@@ -108,8 +108,7 @@ export function extractHoldingsFromText(text: string): ParsedHolding[] {
 export async function extractTextFromPdf(file: File, password?: string): Promise<string> {
   const pdfjs = await import("pdfjs-dist");
   // Use a same-origin worker so no external CDN is required.
-  // @ts-expect-error - pdfjs worker resolution via Vite ?url
-  const workerUrl = (await import("pdfjs-dist/build/pdf.worker.min.mjs?url")).default;
+  const workerUrl = (await import("pdfjs-dist/build/pdf.worker.min.mjs?url" as string)).default;
   pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
 
   const buf = await file.arrayBuffer();
