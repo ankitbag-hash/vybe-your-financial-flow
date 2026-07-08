@@ -38,14 +38,14 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Free on-device personal finance planner for India. SIP calculator, FIRE number, retirement corpus, income tax (new vs old regime), portfolio tracker, budget planner and net worth — one calm app, no login.",
+          "Free on-device personal finance planner for India. Get your Vybe Score, SIP & FIRE calculators, retirement corpus, tax planner (new vs old regime FY 2025-26), portfolio tracker, budget and net worth — one calm connected app, no login.",
       },
-      { name: "keywords", content: "personal finance india, wealth management, sip calculator, fire calculator, retirement planning, tax planner, portfolio tracker, net worth tracker, budget planner, expense tracker, money management, investment tracker" },
+      { name: "keywords", content: "personal finance india, vybe score, financial health score, sip calculator, fire calculator, retirement planning, tax planner new vs old regime, portfolio tracker, net worth tracker, budget planner, xirr calculator, wealth management india" },
       { property: "og:title", content: "Vybe Money — Personal Finance, SIP, FIRE & Retirement Planner India" },
       {
         property: "og:description",
         content:
-          "One calm home for your money — SIP, FIRE, retirement, tax and portfolio. Private and on-device, built for India.",
+          "Your Vybe Score in one number. SIP, FIRE, retirement, tax and portfolio in one calm connected app. Private and on-device, built for India.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: `${SITE}/` },
@@ -53,7 +53,7 @@ export const Route = createFileRoute("/")({
       { name: "twitter:title", content: "Vybe Money — Personal Finance & Wealth Planner India" },
       {
         name: "twitter:description",
-        content: "SIP, FIRE, retirement, tax, portfolio and net worth in one private, on-device app.",
+        content: "Your Vybe Score, SIP, FIRE, retirement, tax and portfolio in one private on-device app.",
       },
     ],
     links: [{ rel: "canonical", href: `${SITE}/` }],
