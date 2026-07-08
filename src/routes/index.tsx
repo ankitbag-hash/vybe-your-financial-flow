@@ -55,6 +55,11 @@ export const Route = createFileRoute("/")({
         name: "twitter:description",
         content: "Your Vybe Score, SIP, FIRE, retirement, tax and portfolio in one private on-device app.",
       },
+      { property: "og:image", content: `${SITE}/og.jpg` },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "Vybe Money — personal finance planner for India" },
+      { name: "twitter:image", content: `${SITE}/og.jpg` },
     ],
     links: [{ rel: "canonical", href: `${SITE}/` }],
     scripts: [
