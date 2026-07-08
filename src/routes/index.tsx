@@ -315,6 +315,9 @@ function Vybe() {
           <Link to="/playbooks" className="whitespace-nowrap inline-flex items-center gap-1.5 rounded-full bg-cream-2 border border-line px-3.5 py-1.5 text-xs font-medium text-ink-soft hover:text-ink hover:border-sage/40 transition-colors">
             📖 Playbooks
           </Link>
+          <Link to="/life-os" className="whitespace-nowrap inline-flex items-center gap-1.5 rounded-full bg-cream-2 border border-line px-3.5 py-1.5 text-xs font-medium text-ink-soft hover:text-ink hover:border-sage/40 transition-colors">
+            🗝️ Life OS
+          </Link>
           <Link
             to="/consultation"
             className="whitespace-nowrap inline-flex items-center gap-1.5 rounded-full bg-sage/10 border border-sage/30 px-3.5 py-1.5 text-xs font-semibold text-sage hover:bg-sage/15 transition-colors"

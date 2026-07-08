@@ -18,6 +18,7 @@ import { Route as RetirementCalculatorRouteImport } from './routes/retirement-ca
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as PlaybooksRouteImport } from './routes/playbooks'
 import { Route as NetWorthCalculatorRouteImport } from './routes/net-worth-calculator'
+import { Route as LifeOsRouteImport } from './routes/life-os'
 import { Route as InvestmentTrackerRouteImport } from './routes/investment-tracker'
 import { Route as FireCalculatorRouteImport } from './routes/fire-calculator'
 import { Route as CreditCardsRouteImport } from './routes/credit-cards'
@@ -73,6 +74,11 @@ const PlaybooksRoute = PlaybooksRouteImport.update({
 const NetWorthCalculatorRoute = NetWorthCalculatorRouteImport.update({
   id: '/net-worth-calculator',
   path: '/net-worth-calculator',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LifeOsRoute = LifeOsRouteImport.update({
+  id: '/life-os',
+  path: '/life-os',
   getParentRoute: () => rootRouteImport,
 } as any)
 const InvestmentTrackerRoute = InvestmentTrackerRouteImport.update({
@@ -139,6 +145,7 @@ export interface FileRoutesByFullPath {
   '/credit-cards': typeof CreditCardsRoute
   '/fire-calculator': typeof FireCalculatorRoute
   '/investment-tracker': typeof InvestmentTrackerRoute
+  '/life-os': typeof LifeOsRoute
   '/net-worth-calculator': typeof NetWorthCalculatorRoute
   '/playbooks': typeof PlaybooksRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -160,6 +167,7 @@ export interface FileRoutesByTo {
   '/credit-cards': typeof CreditCardsRoute
   '/fire-calculator': typeof FireCalculatorRoute
   '/investment-tracker': typeof InvestmentTrackerRoute
+  '/life-os': typeof LifeOsRoute
   '/net-worth-calculator': typeof NetWorthCalculatorRoute
   '/playbooks': typeof PlaybooksRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -183,6 +191,7 @@ export interface FileRoutesById {
   '/credit-cards': typeof CreditCardsRoute
   '/fire-calculator': typeof FireCalculatorRoute
   '/investment-tracker': typeof InvestmentTrackerRoute
+  '/life-os': typeof LifeOsRoute
   '/net-worth-calculator': typeof NetWorthCalculatorRoute
   '/playbooks': typeof PlaybooksRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -206,6 +215,7 @@ export interface FileRouteTypes {
     | '/credit-cards'
     | '/fire-calculator'
     | '/investment-tracker'
+    | '/life-os'
     | '/net-worth-calculator'
     | '/playbooks'
     | '/reset-password'
@@ -227,6 +237,7 @@ export interface FileRouteTypes {
     | '/credit-cards'
     | '/fire-calculator'
     | '/investment-tracker'
+    | '/life-os'
     | '/net-worth-calculator'
     | '/playbooks'
     | '/reset-password'
@@ -249,6 +260,7 @@ export interface FileRouteTypes {
     | '/credit-cards'
     | '/fire-calculator'
     | '/investment-tracker'
+    | '/life-os'
     | '/net-worth-calculator'
     | '/playbooks'
     | '/reset-password'
@@ -272,6 +284,7 @@ export interface RootRouteChildren {
   CreditCardsRoute: typeof CreditCardsRoute
   FireCalculatorRoute: typeof FireCalculatorRoute
   InvestmentTrackerRoute: typeof InvestmentTrackerRoute
+  LifeOsRoute: typeof LifeOsRoute
   NetWorthCalculatorRoute: typeof NetWorthCalculatorRoute
   PlaybooksRoute: typeof PlaybooksRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
@@ -347,6 +360,13 @@ declare module '@tanstack/react-router' {
       path: '/net-worth-calculator'
       fullPath: '/net-worth-calculator'
       preLoaderRoute: typeof NetWorthCalculatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/life-os': {
+      id: '/life-os'
+      path: '/life-os'
+      fullPath: '/life-os'
+      preLoaderRoute: typeof LifeOsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/investment-tracker': {
@@ -450,6 +470,7 @@ const rootRouteChildren: RootRouteChildren = {
   CreditCardsRoute: CreditCardsRoute,
   FireCalculatorRoute: FireCalculatorRoute,
   InvestmentTrackerRoute: InvestmentTrackerRoute,
+  LifeOsRoute: LifeOsRoute,
   NetWorthCalculatorRoute: NetWorthCalculatorRoute,
   PlaybooksRoute: PlaybooksRoute,
   ResetPasswordRoute: ResetPasswordRoute,
@@ -464,13 +485,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}

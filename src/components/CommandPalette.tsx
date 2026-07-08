@@ -17,6 +17,7 @@ const COMMANDS: Cmd[] = [
   { label: "Playbooks", hint: "Life-stage money guides", to: "/playbooks", keywords: "playbook student first job parent retire" },
   { label: "What-if Simulator", hint: "Rule-based scenarios", to: "/what-if", keywords: "what if simulate sabbatical" },
   { label: "Vybe Coach (AI)", hint: "Ask a money question", to: "/coach", keywords: "ai coach chat ask" },
+  { label: "Financial Life OS", hint: "Vault, nominees, dates", to: "/life-os", keywords: "vault nominee will locker documents insurance" },
   { label: "Consultation · ₹199", hint: "Book a 1:1", to: "/consultation", keywords: "consult book 1:1 razorpay" },
 ];
 
