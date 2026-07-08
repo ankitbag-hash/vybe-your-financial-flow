@@ -26,8 +26,16 @@ const FAQS: { q: string; a: string }[] = [
     a: "No. Vybe Money is a planning aid. The calculators use standard financial formulas (SIP FV, XIRR, EMI, FIRE, tax slabs) to help you think clearly about money. Please consult a SEBI-registered advisor for personalised advice.",
   },
   {
+    q: "Is VybeMoney the same as 'Vibe Money'?",
+    a: "Yes. The official spelling of our platform is VybeMoney (also written as Vybe Money), but many people search for it as 'Vibe Money', 'vibe money india' or 'vibe finance'. Same product, same team.",
+  },
+  {
     q: "What is a SIP and how does the SIP calculator work?",
     a: "A Systematic Investment Plan (SIP) invests a fixed amount every month into mutual funds. The SIP calculator projects the future value using compound growth, supports annual step-up (say 10%) and blended expected returns across equity, debt and gold.",
+  },
+  {
+    q: "Do you offer 1:1 consultations?",
+    a: "Yes. A 15-minute private money consultation is available for a limited-period introductory price of ₹199 (regular ₹1,999). Book from the consultation page — payment is handled by Razorpay and a Google Meet link is shared within 24 hours.",
   },
 ];
 
@@ -40,7 +48,7 @@ export const Route = createFileRoute("/")({
         content:
           "Free on-device personal finance planner for India. Get your Vybe Score, SIP & FIRE calculators, retirement corpus, tax planner (new vs old regime FY 2025-26), portfolio tracker, budget and net worth — one calm connected app, no login.",
       },
-      { name: "keywords", content: "personal finance india, vybe score, financial health score, sip calculator, fire calculator, retirement planning, tax planner new vs old regime, portfolio tracker, net worth tracker, budget planner, xirr calculator, wealth management india" },
+      { name: "keywords", content: "vybe money, vybemoney, vibe money, vibe money india, wealth planner india, financial planner india, financial consultant india, personal finance india, vybe score, financial health score, sip calculator, fire calculator, retirement planning, tax planner new vs old regime, portfolio tracker, net worth tracker, budget planner, xirr calculator, wealth management india" },
       { property: "og:title", content: "Vybe Money — Personal Finance, SIP, FIRE & Retirement Planner India" },
       {
         property: "og:description",
@@ -260,8 +268,49 @@ function Vybe() {
         <a href="#top" className="font-display text-2xl text-sage leading-none">
           vybe<span className="text-terracotta">.</span>
         </a>
-        <AuthMenu />
+        <div className="flex items-center gap-2">
+          <Link
+            to="/consultation"
+            className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-terracotta/10 border border-terracotta/30 text-terracotta text-[11px] font-mono uppercase tracking-widest px-3 py-1.5 hover:bg-terracotta/15 transition-colors"
+          >
+            <span className="w-1.5 h-1.5 rounded-full bg-terracotta animate-pulse" />
+            Book · ₹199
+          </Link>
+          <AuthMenu />
+        </div>
       </header>
+
+      {/* App-tabs pill strip — signals "this is an app, not just a blog" */}
+      <nav
+        aria-label="App sections"
+        className="px-4 sm:px-6 max-w-6xl mx-auto mt-2 overflow-x-auto"
+      >
+        <div className="flex items-center gap-2 min-w-max py-2">
+          {[
+            { tab: "home", label: "Snapshot", emoji: "🏠" },
+            { tab: "plan", label: "Plan", emoji: "🧭" },
+            { tab: "invest", label: "Invest", emoji: "📈" },
+            { tab: "insights", label: "Vybe Score", emoji: "✨" },
+            { tab: "more", label: "Cards & Docs", emoji: "💳" },
+          ].map((t) => (
+            <button
+              key={t.tab}
+              onClick={() => goTab(t.tab)}
+              className="whitespace-nowrap inline-flex items-center gap-1.5 rounded-full bg-cream-2 border border-line px-3.5 py-1.5 text-xs font-medium text-ink-soft hover:text-ink hover:border-sage/40 transition-colors"
+            >
+              <span aria-hidden>{t.emoji}</span>
+              {t.label}
+            </button>
+          ))}
+          <Link
+            to="/consultation"
+            className="whitespace-nowrap inline-flex items-center gap-1.5 rounded-full bg-sage/10 border border-sage/30 px-3.5 py-1.5 text-xs font-semibold text-sage hover:bg-sage/15 transition-colors"
+          >
+            💬 1:1 · ₹199
+          </Link>
+        </div>
+      </nav>
+
 
       {/* HERO */}
       <section id="top" className="px-4 sm:px-6 pt-10 pb-14 max-w-4xl mx-auto text-center">
@@ -540,6 +589,42 @@ function Vybe() {
           Vybe Money does not require an account. There is no email, no OTP, no server-side profile. Every number you enter is stored in your browser's local storage on this device, and only there. You can export a JSON backup from the Planner and restore it later, on any device. If you clear browser data, your Vybe Money data is cleared too — which is exactly the trade-off if privacy is what you want.
         </p>
 
+        <h3 className="mt-10 font-display text-2xl">A note on the name</h3>
+        <p className="mt-3 text-ink-soft">
+          VybeMoney (sometimes searched as <strong>"Vibe Money"</strong> or <em>vibe money india</em>) is
+          a personal finance and wealth planning platform built for India. Whether you type it as
+          <em> vybe</em> or <em>vibe</em>, you're in the right place — one calm home for SIP, FIRE,
+          retirement, tax and portfolio planning.
+        </p>
+
+        {/* Consultation CTA — homepage entry point into paid 1:1 */}
+        <div className="mt-12 rounded-3xl border border-sage/30 bg-gradient-to-br from-sage/10 to-butter/20 p-6 sm:p-8">
+          <div className="text-[11px] font-mono uppercase tracking-widest text-sage">
+            1:1 · limited-period offer
+          </div>
+          <h3 className="mt-2 font-display text-2xl sm:text-3xl">
+            Stuck on one money decision? Book a 15-min call.
+          </h3>
+          <p className="mt-3 text-ink-soft max-w-xl">
+            SIP restructure, tax regime, credit card confusion, retirement gap — one clear opinion,
+            no product pitch. <strong>₹199</strong> introductory (regular ₹1,999).
+          </p>
+          <div className="mt-5 flex flex-wrap gap-3">
+            <Link
+              to="/consultation"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-sage text-cream font-semibold text-sm hover:bg-sage/90 transition-colors"
+            >
+              Book for ₹199 →
+            </Link>
+            <a
+              href="mailto:contact@vybemoney.co.in"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-ink/15 font-semibold text-sm hover:bg-cream-2 transition-colors"
+            >
+              contact@vybemoney.co.in
+            </a>
+          </div>
+        </div>
+
         <h3 id="faq" className="mt-12 font-display text-2xl">Frequently asked questions</h3>
         <div className="mt-4 space-y-3">
           {FAQS.map((f) => (
@@ -561,9 +646,14 @@ function Vybe() {
           <Link to="/budget-planner" className="hover:text-sage">Budget</Link>
           <Link to="/tax-planner" className="hover:text-sage">Tax</Link>
           <Link to="/investment-tracker" className="hover:text-sage">Portfolio</Link>
+          <Link to="/consultation" className="hover:text-sage">Consultation</Link>
         </nav>
+        <div className="mb-2">
+          <a href="mailto:contact@vybemoney.co.in" className="hover:text-sage">contact@vybemoney.co.in</a>
+        </div>
         <div>© {new Date().getFullYear()} Vybe Money · on your device · not financial advice</div>
       </footer>
+
     </div>
   );
 }

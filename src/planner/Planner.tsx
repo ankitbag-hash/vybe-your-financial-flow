@@ -125,21 +125,83 @@ export function NumInput({
   suffix?: string;
   className?: string;
 }) {
+  const safe = Number.isFinite(value) ? value : 0;
+  const [raw, setRaw] = useState<string>(safe ? safe.toLocaleString("en-IN") : "");
+  const [focused, setFocused] = useState(false);
+
+  useEffect(() => {
+    if (!focused) setRaw(safe ? safe.toLocaleString("en-IN") : "");
+  }, [safe, focused]);
+
+  const parse = (s: string) => {
+    const clean = s.replace(/[,\s₹]/g, "");
+    if (clean === "" || clean === "-") return 0;
+    const n = Number(clean);
+    return isFinite(n) ? n : 0;
+  };
+
+  const caption =
+    safe >= 1e7
+      ? `= ₹${(safe / 1e7).toFixed(2)} Cr`
+      : safe >= 1e5
+        ? `= ₹${(safe / 1e5).toFixed(2)} Lakh`
+        : "";
+
+  const bump = (delta: number) => {
+    const next = Math.max(min ?? -Infinity, safe + delta);
+    onChange(next);
+  };
+
   return (
-    <div
-      className={`flex items-center rounded-lg bg-cream ring-1 ring-line/70 focus-within:ring-sage transition ${className}`}
-    >
-      {prefix && <span className="pl-3 text-ink-soft text-sm">{prefix}</span>}
-      <input
-        type="number"
-        inputMode="decimal"
-        step={step}
-        min={min}
-        value={Number.isFinite(value) ? value : 0}
-        onChange={(e) => onChange(num(e.target.value))}
-        className="w-full bg-transparent px-3 py-2.5 text-sm tabular-nums outline-none"
-      />
-      {suffix && <span className="pr-3 text-ink-soft text-sm">{suffix}</span>}
+    <div className={className}>
+      <div className="flex items-center rounded-lg bg-cream ring-1 ring-line/70 focus-within:ring-sage transition">
+        {prefix && <span className="pl-3 text-ink-soft text-sm">{prefix}</span>}
+        <input
+          type="text"
+          inputMode="numeric"
+          autoComplete="off"
+          value={focused ? raw : safe.toLocaleString("en-IN")}
+          onFocus={(e) => {
+            setFocused(true);
+            setRaw(safe ? String(safe) : "");
+            requestAnimationFrame(() => e.target.select());
+          }}
+          onBlur={() => {
+            setFocused(false);
+            setRaw(safe ? safe.toLocaleString("en-IN") : "");
+          }}
+          onChange={(e) => {
+            setRaw(e.target.value);
+            onChange(parse(e.target.value));
+          }}
+          className="w-full bg-transparent px-3 py-2.5 text-sm tabular-nums outline-none"
+          aria-label={prefix ? `${prefix} amount` : "amount"}
+        />
+        {suffix && <span className="pr-3 text-ink-soft text-sm">{suffix}</span>}
+        <div className="flex flex-col border-l border-line/60">
+          <button
+            type="button"
+            tabIndex={-1}
+            onClick={() => bump(step)}
+            aria-label="increase"
+            className="px-2 text-ink-soft hover:text-sage text-[9px] leading-none py-0.5"
+          >
+            ▲
+          </button>
+          <button
+            type="button"
+            tabIndex={-1}
+            onClick={() => bump(-step)}
+            aria-label="decrease"
+            className="px-2 text-ink-soft hover:text-sage text-[9px] leading-none py-0.5"
+          >
+            ▼
+          </button>
+        </div>
+      </div>
+      {caption && (
+        <div className="mt-1 text-[10px] font-mono text-ink-soft/80 tabular-nums">{caption}</div>
+      )}
     </div>
   );
 }
@@ -185,14 +247,43 @@ export function Slider({
   suffix?: string;
   tone?: "sage" | "terracotta";
 }) {
+  const clamp = (n: number) => Math.min(max, Math.max(min, n));
+  const [txt, setTxt] = useState(String(value));
+  const [focused, setFocused] = useState(false);
+  useEffect(() => {
+    if (!focused) setTxt(String(value));
+  }, [value, focused]);
+  const toneColor = tone === "sage" ? "text-sage" : "text-terracotta";
   return (
     <div>
-      <div className="flex justify-between text-[11px] mb-1.5">
+      <div className="flex items-center justify-between gap-2 text-[11px] mb-1.5">
         <span className="text-ink-soft font-medium">{label}</span>
-        <span className={`font-mono tabular-nums font-semibold ${tone === "sage" ? "text-sage" : "text-terracotta"}`}>
-          {value}
-          {suffix}
-        </span>
+        <div className="flex items-center gap-1">
+          <input
+            type="text"
+            inputMode="decimal"
+            value={focused ? txt : String(value)}
+            onFocus={(e) => {
+              setFocused(true);
+              setTxt(String(value));
+              requestAnimationFrame(() => e.target.select());
+            }}
+            onBlur={() => {
+              setFocused(false);
+              const n = clamp(num(txt));
+              onChange(n);
+              setTxt(String(n));
+            }}
+            onChange={(e) => {
+              setTxt(e.target.value);
+              const n = Number(e.target.value.replace(/[,\s]/g, ""));
+              if (isFinite(n)) onChange(clamp(n));
+            }}
+            aria-label={label}
+            className={`w-16 text-right rounded bg-cream ring-1 ring-line/70 focus:ring-sage px-1.5 py-0.5 font-mono tabular-nums text-xs font-semibold ${toneColor} outline-none`}
+          />
+          <span className={`font-mono tabular-nums text-xs ${toneColor}`}>{suffix}</span>
+        </div>
       </div>
       <input
         type="range"
@@ -201,7 +292,7 @@ export function Slider({
         max={max}
         step={step}
         value={value}
-        onChange={(e) => onChange(num(e.target.value))}
+        onChange={(e) => onChange(clamp(num(e.target.value)))}
       />
     </div>
   );
