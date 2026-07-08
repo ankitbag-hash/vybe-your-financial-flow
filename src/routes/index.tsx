@@ -268,8 +268,49 @@ function Vybe() {
         <a href="#top" className="font-display text-2xl text-sage leading-none">
           vybe<span className="text-terracotta">.</span>
         </a>
-        <AuthMenu />
+        <div className="flex items-center gap-2">
+          <Link
+            to="/consultation"
+            className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-terracotta/10 border border-terracotta/30 text-terracotta text-[11px] font-mono uppercase tracking-widest px-3 py-1.5 hover:bg-terracotta/15 transition-colors"
+          >
+            <span className="w-1.5 h-1.5 rounded-full bg-terracotta animate-pulse" />
+            Book · ₹199
+          </Link>
+          <AuthMenu />
+        </div>
       </header>
+
+      {/* App-tabs pill strip — signals "this is an app, not just a blog" */}
+      <nav
+        aria-label="App sections"
+        className="px-4 sm:px-6 max-w-6xl mx-auto mt-2 overflow-x-auto"
+      >
+        <div className="flex items-center gap-2 min-w-max py-2">
+          {[
+            { tab: "home", label: "Snapshot", emoji: "🏠" },
+            { tab: "plan", label: "Plan", emoji: "🧭" },
+            { tab: "invest", label: "Invest", emoji: "📈" },
+            { tab: "insights", label: "Vybe Score", emoji: "✨" },
+            { tab: "more", label: "Cards & Docs", emoji: "💳" },
+          ].map((t) => (
+            <button
+              key={t.tab}
+              onClick={() => goTab(t.tab)}
+              className="whitespace-nowrap inline-flex items-center gap-1.5 rounded-full bg-cream-2 border border-line px-3.5 py-1.5 text-xs font-medium text-ink-soft hover:text-ink hover:border-sage/40 transition-colors"
+            >
+              <span aria-hidden>{t.emoji}</span>
+              {t.label}
+            </button>
+          ))}
+          <Link
+            to="/consultation"
+            className="whitespace-nowrap inline-flex items-center gap-1.5 rounded-full bg-sage/10 border border-sage/30 px-3.5 py-1.5 text-xs font-semibold text-sage hover:bg-sage/15 transition-colors"
+          >
+            💬 1:1 · ₹199
+          </Link>
+        </div>
+      </nav>
+
 
       {/* HERO */}
       <section id="top" className="px-4 sm:px-6 pt-10 pb-14 max-w-4xl mx-auto text-center">
