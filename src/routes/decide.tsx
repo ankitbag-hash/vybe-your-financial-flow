@@ -120,13 +120,12 @@ function VerdictCard({
           </div>
         ))}
       </div>
-      <Link
-        to="/coach"
-        search={{ q: askCoach } as never}
+      <a
+        href={`/coach?q=${encodeURIComponent(askCoach)}`}
         className="inline-flex mt-4 items-center gap-2 text-xs font-semibold text-sage hover:underline"
       >
         🤖 Ask Vybe Coach to explain →
-      </Link>
+      </a>
     </div>
   );
 }
