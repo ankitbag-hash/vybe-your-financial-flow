@@ -2028,11 +2028,167 @@ function InsightsModule() {
   );
 }
 
+function WhatIfModule() {
+  const s = usePlanner();
+  const baseScore = useMemo(() => computeVybeScore(s), [s]);
+  const baseBlended = useMemo(() => blendedReturn(s), [s]);
+  const baseSip = totalMonthlySip(s);
+
+  const [sipDelta, setSipDelta] = useState(0); // % change to total monthly SIP
+  const [retireDelta, setRetireDelta] = useState(0); // years shifted
+  const [returnDelta, setReturnDelta] = useState(0); // pp added to expected return
+  const [expenseDelta, setExpenseDelta] = useState(0); // % change to monthly expense
+
+  const scenario = useMemo(() => {
+    // Build a shadow PlannerState: same shape, tweaked numbers.
+    const sipMult = 1 + sipDelta / 100;
+    const expMult = 1 + expenseDelta / 100;
+    const tweakedAssets = s.assets.map((a) => ({
+      ...a,
+      monthlySip: a.monthlySip * sipMult,
+      expectedReturn: Math.max(0, a.expectedReturn + returnDelta),
+    }));
+    const shadow = {
+      ...s,
+      assets: tweakedAssets,
+      retireAge: Math.max(s.age + 1, s.retireAge + retireDelta),
+      monthlyExpense: Math.max(0, s.monthlyExpense * expMult),
+    } as typeof s;
+    const score = computeVybeScore(shadow);
+    const blended = tweakedAssets.reduce((a, x) => a + x.value * x.expectedReturn, 0) /
+      Math.max(1, tweakedAssets.reduce((a, x) => a + x.value, 0));
+    const yrs = Math.max(0, shadow.retireAge - shadow.age);
+    const proj = corpusAtAge(
+      tweakedAssets.reduce((a, x) => a + x.value, 0),
+      tweakedAssets.reduce((a, x) => a + x.monthlySip, 0),
+      shadow.sipStepup,
+      blended || 12,
+      yrs,
+    );
+    const need = corpusNeeded(
+      shadow.monthlyExpense, shadow.age, shadow.retireAge,
+      shadow.lifeExpectancy, shadow.inflation, shadow.postRetReturn,
+    );
+    const fireAge = achievableAge(
+      need,
+      shadow.age,
+      tweakedAssets.reduce((a, x) => a + x.value, 0),
+      tweakedAssets.reduce((a, x) => a + x.monthlySip, 0),
+      shadow.sipStepup,
+      blended || 12,
+    );
+    return { score, blended, proj, need, fireAge, sipTotal: baseSip * sipMult };
+  }, [s, sipDelta, retireDelta, returnDelta, expenseDelta, baseSip]);
+
+  // Baseline for comparison.
+  const baseNeed = useMemo(
+    () => corpusNeeded(s.monthlyExpense, s.age, s.retireAge, s.lifeExpectancy, s.inflation, s.postRetReturn),
+    [s],
+  );
+  const baseProj = useMemo(
+    () => corpusAtAge(totalAssets(s), baseSip, s.sipStepup, baseBlended || 12, Math.max(0, s.retireAge - s.age)),
+    [s, baseSip, baseBlended],
+  );
+  const baseFireAge = useMemo(
+    () => achievableAge(baseNeed, s.age, totalAssets(s), baseSip, s.sipStepup, baseBlended || 12),
+    [s, baseNeed, baseSip, baseBlended],
+  );
+
+  const scoreDelta = scenario.score.overall - baseScore.overall;
+  const fireDelta = (scenario.fireAge ?? 100) - (baseFireAge ?? 100);
+  const covBase = baseNeed > 0 ? (baseProj / baseNeed) * 100 : 0;
+  const covScen = scenario.need > 0 ? (scenario.proj / scenario.need) * 100 : 0;
+
+  const reset = () => {
+    setSipDelta(0); setRetireDelta(0); setReturnDelta(0); setExpenseDelta(0);
+  };
+
+  return (
+    <ModuleWrap>
+      <ModuleHead emoji="🔮" title="What-If scenarios" desc="Nudge four levers. See how your Vybe Score, retirement corpus and FIRE year shift — without changing your saved plan." />
+
+      <Card className="mb-4">
+        <CardTitle>Move the levers</CardTitle>
+        <div className="grid gap-5 md:grid-cols-2">
+          <Slider label="Monthly SIP" min={-50} max={200} step={5} value={sipDelta} onChange={setSipDelta} suffix="%" />
+          <Slider label="Retire age shift" min={-10} max={15} step={1} value={retireDelta} onChange={setRetireDelta} suffix=" yr" tone="terracotta" />
+          <Slider label="Expected return" min={-5} max={5} step={0.5} value={returnDelta} onChange={setReturnDelta} suffix=" pp" />
+          <Slider label="Monthly expense" min={-40} max={60} step={5} value={expenseDelta} onChange={setExpenseDelta} suffix="%" tone="terracotta" />
+        </div>
+        <div className="mt-4 flex items-center justify-between text-[11px] text-ink-soft">
+          <span>Baseline stays untouched — this is a sandbox.</span>
+          <button onClick={reset} className="px-3 py-1 rounded-full ring-1 ring-line/70 hover:bg-cream-2 cursor-pointer font-semibold">
+            Reset levers
+          </button>
+        </div>
+      </Card>
+
+      <div className="grid gap-3 md:grid-cols-3">
+        <Card>
+          <CardTitle>Vybe Score</CardTitle>
+          <div className="flex items-baseline gap-3">
+            <span className="font-display text-4xl tabular-nums text-sage">{Math.round(scenario.score.overall)}</span>
+            <span className="text-sm text-ink-soft">vs {Math.round(baseScore.overall)}</span>
+          </div>
+          <div className={`mt-2 inline-flex items-center gap-1 text-xs font-mono ${scoreDelta >= 0 ? "text-sage" : "text-terracotta"}`}>
+            {scoreDelta >= 0 ? "▲" : "▼"} {Math.abs(scoreDelta).toFixed(1)} pts
+          </div>
+          <Bar pct={scenario.score.overall} tone={scoreDelta >= 0 ? "sage" : "terracotta"} />
+        </Card>
+        <Card>
+          <CardTitle>Retirement corpus</CardTitle>
+          <div className="text-[11px] text-ink-soft">Projected at retire age</div>
+          <div className="font-display text-2xl tabular-nums mt-1">{fmtINR(scenario.proj)}</div>
+          <div className="text-[11px] text-ink-soft mt-1">Need: {fmtINR(scenario.need)}</div>
+          <div className={`text-xs font-mono mt-1 ${covScen >= covBase ? "text-sage" : "text-terracotta"}`}>
+            {covScen.toFixed(0)}% covered (was {covBase.toFixed(0)}%)
+          </div>
+          <Bar pct={covScen} tone={covScen >= 100 ? "sage" : "butter"} />
+        </Card>
+        <Card>
+          <CardTitle>FIRE year</CardTitle>
+          <div className="text-[11px] text-ink-soft">Age you hit your number</div>
+          <div className="font-display text-2xl tabular-nums mt-1">
+            {scenario.fireAge != null ? `Age ${scenario.fireAge}` : "Beyond 100"}
+          </div>
+          <div className="text-[11px] text-ink-soft mt-1">
+            Baseline: {baseFireAge != null ? `Age ${baseFireAge}` : "—"}
+          </div>
+          <div className={`text-xs font-mono mt-1 ${fireDelta <= 0 ? "text-sage" : "text-terracotta"}`}>
+            {fireDelta === 0 ? "no change" : `${fireDelta < 0 ? "▼" : "▲"} ${Math.abs(fireDelta)} yr${Math.abs(fireDelta) === 1 ? "" : "s"}`}
+          </div>
+        </Card>
+      </div>
+
+      <Card className="mt-4">
+        <CardTitle>Sub-score impact</CardTitle>
+        <div className="grid gap-2 md:grid-cols-2">
+          {scenario.score.subs.map((sub, i) => {
+            const b = baseScore.subs[i];
+            const d = sub.score - b.score;
+            return (
+              <div key={sub.key} className="flex items-center justify-between rounded-lg ring-1 ring-line/70 px-3 py-2 bg-cream-2/40">
+                <div className="flex items-center gap-2">
+                  <span>{sub.emoji}</span>
+                  <span className="text-sm font-medium">{sub.label}</span>
+                </div>
+                <div className={`text-xs font-mono tabular-nums ${d > 0.5 ? "text-sage" : d < -0.5 ? "text-terracotta" : "text-ink-soft"}`}>
+                  {Math.round(b.score)} → {Math.round(sub.score)}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </Card>
+    </ModuleWrap>
+  );
+}
+
 const TABS: { key: string; label: string; emoji: string; modules: (() => ReactElement)[] }[] = [
   { key: "home", label: "Home", emoji: "🏠", modules: [DashboardModule, OverviewModule] },
   { key: "plan", label: "Plan", emoji: "🧭", modules: [CashflowModule, SpendingModule, RetirementModule, GoalsModule, TaxModule, ProjectionsModule] },
   { key: "invest", label: "Invest", emoji: "📈", modules: [PortfolioModule, StocksModule, MfInsightsModule, CalculatorsModule] },
-  { key: "insights", label: "Insights", emoji: "✨", modules: [InsightsModule, HealthModule, XirrModule] },
+  { key: "insights", label: "Insights", emoji: "✨", modules: [InsightsModule, WhatIfModule, HealthModule, XirrModule] },
   { key: "more", label: "Cards", emoji: "💳", modules: [CardsModule, BankingModule, DocumentsModule, LifeModule, WrappedModule, SettingsModule] },
 ];
 
