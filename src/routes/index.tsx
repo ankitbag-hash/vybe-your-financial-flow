@@ -528,6 +528,7 @@ function Vybe() {
 
       <footer className="border-t border-ink/10 px-6 py-10 text-center text-xs text-ink-soft">
         <nav aria-label="Footer" className="mb-4 flex flex-wrap justify-center gap-x-4 gap-y-2">
+          <Link to="/vybe-score" className="hover:text-sage">Vybe Score</Link>
           <Link to="/sip-calculator" className="hover:text-sage">SIP</Link>
           <Link to="/fire-calculator" className="hover:text-sage">FIRE</Link>
           <Link to="/retirement-calculator" className="hover:text-sage">Retirement</Link>
