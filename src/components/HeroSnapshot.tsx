@@ -1,0 +1,357 @@
+import { useEffect, useMemo, useState } from "react";
+import { Link } from "@tanstack/react-router";
+
+// ---------- helpers ----------
+function fmtINR(n: number): string {
+  const abs = Math.abs(Math.round(n));
+  if (abs >= 1_00_00_000) return `₹${(n / 1_00_00_000).toFixed(2)} Cr`;
+  if (abs >= 1_00_000) return `₹${(n / 1_00_000).toFixed(2)} L`;
+  return `₹${abs.toLocaleString("en-IN")}`;
+}
+function fmtCompact(n: number): string {
+  return n.toLocaleString("en-IN");
+}
+
+// Score model — savings rate does the heavy lifting; small boost for a healthy emergency runway (implied from savings pool).
+function scoreFrom(income: number, expensePct: number): { score: number; band: string; blurb: string } {
+  const rate = Math.max(0, 1 - expensePct); // 0..1
+  // 0% -> 20, 50% -> 90+
+  let s = Math.round(20 + rate * 145);
+  s = Math.max(15, Math.min(98, s));
+  const savings = income * rate;
+  let band = "Getting started";
+  let blurb = `You save about ${fmtINR(savings)}/month. Small steps compound loudly.`;
+  if (rate >= 0.4) { band = "Wealth-building"; blurb = `You save ${fmtINR(savings)}/month — you're in the top ~10% of Indian earners by savings rate.`; }
+  else if (rate >= 0.3) { band = "Strong"; blurb = `You save ${fmtINR(savings)}/month. Automate one more SIP and you're in wealth-building territory.`; }
+  else if (rate >= 0.2) { band = "Healthy"; blurb = `You save ${fmtINR(savings)}/month. Push this to 30% and your FIRE year moves ~5 years closer.`; }
+  else if (rate >= 0.1) { band = "Fragile"; blurb = `You save ${fmtINR(savings)}/month. Any shock — job, medical, wedding — could unbalance you.`; }
+  else { band = "Exposed"; blurb = `You save ${fmtINR(savings)}/month. First priority: a ₹1L emergency cushion before any investing.`; }
+  return { score: s, band, blurb };
+}
+
+// Animated number tween
+function useTween(target: number, ms = 900) {
+  const [v, setV] = useState(target);
+  useEffect(() => {
+    const start = performance.now();
+    const from = v;
+    const delta = target - from;
+    if (delta === 0) return;
+    let raf = 0;
+    const step = (t: number) => {
+      const p = Math.min(1, (t - start) / ms);
+      const eased = 1 - Math.pow(1 - p, 3);
+      setV(from + delta * eased);
+      if (p < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [target]);
+  return v;
+}
+
+// ---------- gauge ----------
+function Gauge({ score }: { score: number }) {
+  const shown = useTween(score);
+  // Semicircle from -90 to 90 degrees; convert score 0..100 to angle
+  const angle = (Math.max(0, Math.min(100, shown)) / 100) * 180 - 90;
+  const rad = (angle * Math.PI) / 180;
+  const cx = 140, cy = 140, r = 110;
+  const nx = cx + r * Math.sin(rad);
+  const ny = cy - r * Math.cos(rad);
+  // arc stroke (semi)
+  const dash = 2 * Math.PI * r * 0.5;
+  const filled = (shown / 100) * dash;
+  return (
+    <div className="relative w-full max-w-[300px] mx-auto">
+      <svg viewBox="0 0 280 170" className="w-full h-auto">
+        <defs>
+          <linearGradient id="scoreGrad" x1="0" x2="1">
+            <stop offset="0" stopColor="#C77A5A" />
+            <stop offset="0.5" stopColor="#E8B84A" />
+            <stop offset="1" stopColor="#4E7A5F" />
+          </linearGradient>
+        </defs>
+        {/* track */}
+        <path
+          d={`M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}`}
+          stroke="rgba(60,50,40,0.08)"
+          strokeWidth="14"
+          fill="none"
+          strokeLinecap="round"
+        />
+        {/* filled */}
+        <path
+          d={`M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}`}
+          stroke="url(#scoreGrad)"
+          strokeWidth="14"
+          fill="none"
+          strokeLinecap="round"
+          strokeDasharray={`${filled} ${dash}`}
+          style={{ transition: "stroke-dasharray 60ms linear" }}
+        />
+        {/* needle */}
+        <line x1={cx} y1={cy} x2={nx} y2={ny} stroke="#2B241F" strokeWidth="3" strokeLinecap="round" />
+        <circle cx={cx} cy={cy} r="7" fill="#2B241F" />
+      </svg>
+      <div className="absolute inset-x-0 bottom-4 text-center">
+        <div className="font-display text-5xl tabular-nums text-ink leading-none">
+          {Math.round(shown)}
+        </div>
+        <div className="mt-1 text-[10px] font-mono uppercase tracking-widest text-ink-soft">Vybe Score · out of 100</div>
+      </div>
+    </div>
+  );
+}
+
+// ---------- returning user detection ----------
+function useReturningSnapshot() {
+  const [snap, setSnap] = useState<{
+    income: number;
+    expense: number;
+    savings: number;
+    streak: number;
+    lastCheckin: number | null;
+  } | null>(null);
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem("vybe-planner-v1");
+      if (!raw) return;
+      const parsed = JSON.parse(raw) as { state?: Record<string, unknown> };
+      const st = parsed?.state ?? parsed;
+      const income = Number((st as { monthlyIncome?: number }).monthlyIncome ?? 0);
+      const expense = Number((st as { monthlyExpense?: number }).monthlyExpense ?? 0);
+      const streak = Number((st as { streak?: number }).streak ?? 0);
+      if (income > 0 || expense > 0) {
+        const lc = localStorage.getItem("vybe-last-checkin");
+        setSnap({
+          income,
+          expense,
+          savings: Math.max(0, income - expense),
+          streak,
+          lastCheckin: lc ? Number(lc) : null,
+        });
+      }
+    } catch {
+      /* ignore */
+    }
+  }, []);
+  return snap;
+}
+
+// ---------- HERO ----------
+export function HeroSnapshot() {
+  const returning = useReturningSnapshot();
+  const [income, setIncome] = useState<number>(returning?.income || 100000);
+  const [expenseRatio, setExpenseRatio] = useState<number>(
+    returning && returning.income > 0 ? Math.min(0.95, returning.expense / returning.income) : 0.6,
+  );
+  const [touched, setTouched] = useState(false);
+
+  const { score, band, blurb } = useMemo(() => scoreFrom(income, expenseRatio), [income, expenseRatio]);
+  const savings = Math.round(income * (1 - expenseRatio));
+  const fireCorpus = Math.round(income * expenseRatio * 12 * 25);
+
+  const shareText = `My Vybe Score is ${score}/100 — "${band}". Get yours in 15 seconds → https://vybemoney.co.in`;
+
+  return (
+    <section id="snapshot" className="px-4 sm:px-6 pt-8 pb-6 max-w-6xl mx-auto">
+      {returning && (
+        <div className="mb-5 rounded-2xl bg-sage/10 border border-sage/30 px-4 py-3 flex items-center justify-between gap-3">
+          <div className="text-sm text-ink">
+            👋 <span className="font-medium">Welcome back.</span>{" "}
+            <span className="text-ink-soft">
+              Your saved plan is ready — ₹{fmtCompact(returning.savings)}/mo savings,
+              {returning.streak > 0 ? ` ${returning.streak}-day streak.` : " let's keep it going."}
+            </span>
+          </div>
+          <a
+            href="#planner"
+            className="shrink-0 rounded-full bg-sage text-cream text-xs font-semibold px-4 py-2 hover:bg-sage/90 transition-colors"
+          >
+            Open my plan →
+          </a>
+        </div>
+      )}
+
+      <div className="grid gap-6 md:grid-cols-2 items-center rounded-3xl bg-cream-2 border border-line p-6 sm:p-8">
+        {/* LEFT: input */}
+        <div>
+          <div className="inline-flex items-center gap-2 rounded-full border border-line px-3 py-1 text-[11px] uppercase tracking-widest text-ink-soft font-mono">
+            <span className="w-1.5 h-1.5 rounded-full bg-terracotta animate-pulse" />
+            15-second Vybe Score
+          </div>
+          <h2 className="mt-4 font-display text-3xl sm:text-4xl leading-tight">
+            Type <span className="italic text-terracotta">one number</span>. Meet your money.
+          </h2>
+          <p className="mt-2 text-sm text-ink-soft">
+            No sign-up. No cookies. Just your number in, your score out.
+          </p>
+
+          <label className="block mt-6 text-xs text-ink-soft font-medium">Your monthly in-hand income</label>
+          <div className="mt-2 relative">
+            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-ink-soft">₹</span>
+            <input
+              type="text"
+              inputMode="numeric"
+              value={income ? income.toLocaleString("en-IN") : ""}
+              onChange={(e) => {
+                setTouched(true);
+                const digits = e.target.value.replace(/[^\d]/g, "");
+                const n = Math.min(50_000_000, Number(digits) || 0);
+                setIncome(n);
+              }}
+              placeholder="1,00,000"
+              className="w-full rounded-2xl border border-line bg-cream pl-9 pr-4 py-3 text-lg font-medium tabular-nums focus:outline-none focus:border-sage/60 focus:ring-2 focus:ring-sage/15"
+            />
+          </div>
+          {income > 0 && (
+            <div className="mt-1.5 text-[11px] font-mono text-ink-soft">
+              ≈ {income >= 1_00_000 ? `${(income / 1_00_000).toFixed(2)} lakh` : `${income.toLocaleString("en-IN")}`}/month
+            </div>
+          )}
+
+          <div className="mt-5">
+            <div className="flex items-baseline justify-between">
+              <label className="text-xs text-ink-soft font-medium">Monthly expenses (rent, EMIs, food…)</label>
+              <span className="text-xs font-mono text-ink tabular-nums">
+                {Math.round(expenseRatio * 100)}% · ₹{fmtCompact(Math.round(income * expenseRatio))}
+              </span>
+            </div>
+            <input
+              type="range"
+              min={20}
+              max={95}
+              value={Math.round(expenseRatio * 100)}
+              onChange={(e) => setExpenseRatio(Number(e.target.value) / 100)}
+              className="w-full accent-terracotta mt-1"
+            />
+            <div className="flex justify-between text-[10px] text-ink-soft font-mono mt-0.5">
+              <span>lean</span>
+              <span>typical India metro</span>
+              <span>stretched</span>
+            </div>
+          </div>
+
+          <div className="mt-5 flex flex-wrap gap-2">
+            <a
+              href="#planner"
+              className="inline-flex items-center gap-1 rounded-full bg-ink text-cream text-sm font-semibold px-5 py-2.5 hover:bg-ink/90 transition-colors"
+            >
+              Build my full plan →
+            </a>
+            <button
+              onClick={async () => {
+                try {
+                  if (navigator.share) await navigator.share({ text: shareText, url: "https://vybemoney.co.in" });
+                  else {
+                    await navigator.clipboard.writeText(shareText);
+                    alert("Copied — paste anywhere.");
+                  }
+                } catch { /* cancelled */ }
+              }}
+              className="inline-flex items-center gap-1 rounded-full border border-ink/15 bg-cream text-ink text-sm font-medium px-4 py-2.5 hover:bg-cream-2 transition-colors"
+            >
+              📸 Share my score
+            </button>
+          </div>
+        </div>
+
+        {/* RIGHT: result */}
+        <div className="rounded-2xl bg-cream p-5 border border-line">
+          <Gauge score={score} />
+          <div className="mt-2 text-center">
+            <div className={`inline-block text-[10px] font-mono uppercase tracking-widest px-2.5 py-1 rounded-full ${
+              score >= 75 ? "bg-sage/15 text-sage" : score >= 55 ? "bg-butter/40 text-ink" : "bg-terracotta/15 text-terracotta"
+            }`}>
+              {band}
+            </div>
+            <p className="mt-3 text-sm text-ink leading-relaxed max-w-sm mx-auto">
+              {blurb}
+            </p>
+          </div>
+
+          <div className="mt-4 grid grid-cols-2 gap-3">
+            <div className="rounded-xl bg-cream-2 px-3 py-2.5 text-center">
+              <div className="text-[10px] font-mono uppercase tracking-widest text-ink-soft">Savings/yr</div>
+              <div className="mt-0.5 font-display text-lg text-ink tabular-nums">{fmtINR(savings * 12)}</div>
+            </div>
+            <div className="rounded-xl bg-cream-2 px-3 py-2.5 text-center">
+              <div className="text-[10px] font-mono uppercase tracking-widest text-ink-soft">FIRE target</div>
+              <div className="mt-0.5 font-display text-lg text-ink tabular-nums">{fmtINR(fireCorpus)}</div>
+            </div>
+          </div>
+
+          {touched && (
+            <p className="mt-3 text-[11px] text-center text-ink-soft">
+              This is a snapshot. <Link to="/coach" className="underline text-sage">Ask the coach</Link> or{" "}
+              <a href="#planner" className="underline text-sage">build the full plan</a> for goals, tax, retirement.
+            </p>
+          )}
+        </div>
+      </div>
+
+      {/* Weekly check-in — retention hook */}
+      {returning && <WeeklyCheckin returning={returning} />}
+    </section>
+  );
+}
+
+// ---------- Weekly Check-in ----------
+function WeeklyCheckin({ returning }: { returning: { lastCheckin: number | null; streak: number } }) {
+  const now = Date.now();
+  const daysSince = returning.lastCheckin ? Math.floor((now - returning.lastCheckin) / 86_400_000) : 999;
+  const [done, setDone] = useState(false);
+  const [mood, setMood] = useState<string | null>(null);
+
+  if (daysSince < 7 && !done) return null;
+  if (done && !mood) return null;
+
+  const moods = [
+    { m: "calm", label: "Calm", emoji: "😌", note: "Nothing broken. Boring is the goal." },
+    { m: "curious", label: "Curious", emoji: "🤔", note: "Try the What-if simulator or ask the coach." },
+    { m: "anxious", label: "Anxious", emoji: "😬", note: "Check your emergency fund and insurance first." },
+    { m: "excited", label: "Excited", emoji: "🚀", note: "Great — but automate it before the feeling fades." },
+    { m: "stuck", label: "Stuck", emoji: "🌀", note: "Book a 15-min 1:1 — sometimes one call unblocks a year." },
+  ];
+
+  return (
+    <div className="mt-5 rounded-2xl bg-butter/25 border border-butter/50 px-5 py-4">
+      {!mood ? (
+        <>
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <div className="text-[11px] font-mono uppercase tracking-widest text-ink-soft">Weekly check-in</div>
+              <div className="mt-1 text-sm text-ink">
+                It's been <span className="font-semibold">{Math.min(daysSince, 99)} days</span>.
+                60-second mood check to keep your {returning.streak > 0 ? `${returning.streak}-day streak alive.` : "money in view."}
+              </div>
+            </div>
+          </div>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {moods.map((x) => (
+              <button
+                key={x.m}
+                onClick={() => {
+                  setMood(x.m);
+                  setDone(true);
+                  try { localStorage.setItem("vybe-last-checkin", String(Date.now())); } catch { /* ignore */ }
+                }}
+                className="rounded-full bg-cream border border-line px-3 py-1.5 text-xs font-medium hover:border-sage/40 transition-colors"
+              >
+                <span className="mr-1.5">{x.emoji}</span>
+                {x.label}
+              </button>
+            ))}
+          </div>
+        </>
+      ) : (
+        <div className="text-sm text-ink">
+          <span className="font-medium">{moods.find((x) => x.m === mood)?.emoji} Noted.</span>{" "}
+          <span className="text-ink-soft">{moods.find((x) => x.m === mood)?.note}</span>
+        </div>
+      )}
+    </div>
+  );
+}
