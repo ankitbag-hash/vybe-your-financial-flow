@@ -197,6 +197,16 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   useCloudSync();
 
+  useEffect(() => {
+    if (document.querySelector('script[data-vybe-adsense]')) return;
+    const s = document.createElement("script");
+    s.async = true;
+    s.crossOrigin = "anonymous";
+    s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2641009108622183";
+    s.setAttribute("data-vybe-adsense", "1");
+    document.head.appendChild(s);
+  }, []);
+
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
