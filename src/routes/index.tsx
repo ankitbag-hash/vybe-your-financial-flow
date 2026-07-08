@@ -589,6 +589,42 @@ function Vybe() {
           Vybe Money does not require an account. There is no email, no OTP, no server-side profile. Every number you enter is stored in your browser's local storage on this device, and only there. You can export a JSON backup from the Planner and restore it later, on any device. If you clear browser data, your Vybe Money data is cleared too — which is exactly the trade-off if privacy is what you want.
         </p>
 
+        <h3 className="mt-10 font-display text-2xl">A note on the name</h3>
+        <p className="mt-3 text-ink-soft">
+          VybeMoney (sometimes searched as <strong>"Vibe Money"</strong> or <em>vibe money india</em>) is
+          a personal finance and wealth planning platform built for India. Whether you type it as
+          <em> vybe</em> or <em>vibe</em>, you're in the right place — one calm home for SIP, FIRE,
+          retirement, tax and portfolio planning.
+        </p>
+
+        {/* Consultation CTA — homepage entry point into paid 1:1 */}
+        <div className="mt-12 rounded-3xl border border-sage/30 bg-gradient-to-br from-sage/10 to-butter/20 p-6 sm:p-8">
+          <div className="text-[11px] font-mono uppercase tracking-widest text-sage">
+            1:1 · limited-period offer
+          </div>
+          <h3 className="mt-2 font-display text-2xl sm:text-3xl">
+            Stuck on one money decision? Book a 15-min call.
+          </h3>
+          <p className="mt-3 text-ink-soft max-w-xl">
+            SIP restructure, tax regime, credit card confusion, retirement gap — one clear opinion,
+            no product pitch. <strong>₹199</strong> introductory (regular ₹1,999).
+          </p>
+          <div className="mt-5 flex flex-wrap gap-3">
+            <Link
+              to="/consultation"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-sage text-cream font-semibold text-sm hover:bg-sage/90 transition-colors"
+            >
+              Book for ₹199 →
+            </Link>
+            <a
+              href="mailto:contact@vybemoney.co.in"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-ink/15 font-semibold text-sm hover:bg-cream-2 transition-colors"
+            >
+              contact@vybemoney.co.in
+            </a>
+          </div>
+        </div>
+
         <h3 id="faq" className="mt-12 font-display text-2xl">Frequently asked questions</h3>
         <div className="mt-4 space-y-3">
           {FAQS.map((f) => (
@@ -610,9 +646,14 @@ function Vybe() {
           <Link to="/budget-planner" className="hover:text-sage">Budget</Link>
           <Link to="/tax-planner" className="hover:text-sage">Tax</Link>
           <Link to="/investment-tracker" className="hover:text-sage">Portfolio</Link>
+          <Link to="/consultation" className="hover:text-sage">Consultation</Link>
         </nav>
+        <div className="mb-2">
+          <a href="mailto:contact@vybemoney.co.in" className="hover:text-sage">contact@vybemoney.co.in</a>
+        </div>
         <div>© {new Date().getFullYear()} Vybe Money · on your device · not financial advice</div>
       </footer>
+
     </div>
   );
 }
