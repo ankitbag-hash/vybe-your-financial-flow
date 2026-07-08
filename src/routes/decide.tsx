@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState, type ReactNode } from "react";
 import { CalcPage, calcSchemas, ogImageMeta, SITE } from "@/components/CalcPage";
 
