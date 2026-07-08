@@ -29,6 +29,13 @@ import {
   fmtFull,
   num,
 } from "./math";
+import {
+  computeVybeScore,
+  ratingBg,
+  ratingLabel,
+  ratingTone,
+  type Rating,
+} from "./insights";
 
 /* ═══════════════════════════════ SHARED UI ═══════════════════════════════ */
 
