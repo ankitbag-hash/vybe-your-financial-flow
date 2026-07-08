@@ -1659,6 +1659,7 @@ function MfInsightsModule() {
           </div>
         </Card>
       </div>
+      <CasImportCard />
       <Card>
         <CardTitle>Holdings</CardTitle>
         <table className="w-full text-sm">
