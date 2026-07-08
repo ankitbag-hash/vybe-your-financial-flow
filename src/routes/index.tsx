@@ -302,6 +302,18 @@ function Vybe() {
               {t.label}
             </button>
           ))}
+          <Link to="/coach" className="whitespace-nowrap inline-flex items-center gap-1.5 rounded-full bg-cream-2 border border-line px-3.5 py-1.5 text-xs font-medium text-ink-soft hover:text-ink hover:border-sage/40 transition-colors">
+            🤖 Coach
+          </Link>
+          <Link to="/what-if" className="whitespace-nowrap inline-flex items-center gap-1.5 rounded-full bg-cream-2 border border-line px-3.5 py-1.5 text-xs font-medium text-ink-soft hover:text-ink hover:border-sage/40 transition-colors">
+            🔮 What-if
+          </Link>
+          <Link to="/credit-cards" className="whitespace-nowrap inline-flex items-center gap-1.5 rounded-full bg-cream-2 border border-line px-3.5 py-1.5 text-xs font-medium text-ink-soft hover:text-ink hover:border-sage/40 transition-colors">
+            💳 Cards
+          </Link>
+          <Link to="/playbooks" className="whitespace-nowrap inline-flex items-center gap-1.5 rounded-full bg-cream-2 border border-line px-3.5 py-1.5 text-xs font-medium text-ink-soft hover:text-ink hover:border-sage/40 transition-colors">
+            📖 Playbooks
+          </Link>
           <Link
             to="/consultation"
             className="whitespace-nowrap inline-flex items-center gap-1.5 rounded-full bg-sage/10 border border-sage/30 px-3.5 py-1.5 text-xs font-semibold text-sage hover:bg-sage/15 transition-colors"
