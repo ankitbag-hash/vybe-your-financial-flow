@@ -1807,7 +1807,7 @@ function MfInsightsModule() {
           </div>
         </Card>
       </div>
-      <CasImportCard />
+      <div className="mb-4"><CasImportCard /></div>
       <Card>
         <CardTitle>Holdings</CardTitle>
         <table className="w-full text-sm">
