@@ -13,6 +13,7 @@ Vybe Money is aimed at Gen Z, millennials and salaried professionals in India wh
 - [Budget Planner](https://vybemoney.co.in/budget-planner): Map salary, spending and savings rate using the 50/30/20 framework adapted for India.
 - [Tax Planner](https://vybemoney.co.in/tax-planner): Compare the new vs old tax regime (FY 2025-26) with 80C, 80D, HRA and capital gains.
 - [Investment / Portfolio Tracker](https://vybemoney.co.in/investment-tracker): Track equity, debt, gold, real estate and cash across a single dashboard with XIRR.
+- [Vybe Score](https://vybemoney.co.in/vybe-score): Financial health score from 0–100 combining savings rate, SIP rate, emergency fund, debt load, retirement readiness, equity mix and life cover.
 
 ## Principles
 
