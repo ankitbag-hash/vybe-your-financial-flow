@@ -7,7 +7,7 @@ export interface CalcPageProps {
   eyebrow: string;
   title: string;
   intro: string;
-  plannerTab: "home" | "money" | "invest" | "plan" | "more";
+  plannerTab: "home" | "plan" | "invest" | "insights" | "more";
   cta: string;
   children: ReactNode;
   related?: { to: string; label: string }[];
