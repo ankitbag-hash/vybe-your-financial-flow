@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { CalcPage, calcSchemas, SITE } from "@/components/CalcPage";
+import { CalcPage, calcSchemas, ogImageMeta, SITE } from "@/components/CalcPage";
 
 const PATH = "/tax-planner";
 const NAME = "Income Tax Planner (FY 2025-26) — Vybe Money";
@@ -18,6 +18,7 @@ export const Route = createFileRoute("/tax-planner")({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Income Tax Calculator FY 2025-26 India | Vybe Money" },
       { name: "twitter:description", content: DESC },
+      ...ogImageMeta(),
     ],
     links: [{ rel: "canonical", href: `${SITE}${PATH}` }],
     scripts: calcSchemas({
@@ -25,8 +26,19 @@ export const Route = createFileRoute("/tax-planner")({
       name: NAME,
       description: DESC,
       breadcrumbLabel: "Tax Planner",
+      howTo: {
+        name: "How to compare new vs old tax regime (FY 2025-26)",
+        steps: [
+          { name: "Enter gross annual income", text: "Include salary, other income and HRA components separately for the old regime." },
+          { name: "Add old-regime deductions", text: "80C (up to ₹1.5L), 80D health premium, HRA exemption, NPS 80CCD(1B) up to ₹50k and 80CCD(2) employer NPS." },
+          { name: "Apply standard deduction", text: "₹75,000 under new regime, ₹50,000 under old regime for salaried taxpayers." },
+          { name: "Compute slab tax", text: "The planner applies FY 2025-26 slabs, 87A rebate, surcharge with marginal relief and 4% cess for both regimes." },
+          { name: "Pick the winner", text: "Compare total tax outgo side-by-side and choose the regime that leaves more take-home." },
+        ],
+      },
     }),
   }),
+
   component: TaxCalc,
 });
 

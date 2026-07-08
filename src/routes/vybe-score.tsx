@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { CalcPage, calcSchemas, SITE } from "@/components/CalcPage";
+import { CalcPage, calcSchemas, ogImageMeta, SITE } from "@/components/CalcPage";
 
 const PATH = "/vybe-score";
 const NAME = "Vybe Score — Your Financial Health in One Number";
@@ -19,6 +19,7 @@ export const Route = createFileRoute("/vybe-score")({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Vybe Score — Financial Health 0–100 | Vybe Money" },
       { name: "twitter:description", content: DESC },
+      ...ogImageMeta(),
     ],
     links: [{ rel: "canonical", href: `${SITE}${PATH}` }],
     scripts: calcSchemas({

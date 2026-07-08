@@ -17,7 +17,7 @@ Vybe Money is aimed at Gen Z, millennials and salaried professionals in India wh
 
 ## Principles
 
-- Runs 100% on device (browser local storage). No sign-up, no cloud sync, no tracking of your financial data.
+- Runs on device by default (browser local storage). Optional account sign-in enables encrypted cross-device sync; no analytics on your financial numbers.
 - Focused on Indian users: INR formatting, FY26 tax slabs, HRA, EPF/NPS, PPF, SIPs.
 - Long-term planning tool, not a trading or spend-tracking app.
 

@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { CalcPage, calcSchemas, SITE } from "@/components/CalcPage";
+import { CalcPage, calcSchemas, ogImageMeta, SITE } from "@/components/CalcPage";
 
 const PATH = "/retirement-calculator";
 const NAME = "Retirement Calculator — Vybe Money";
@@ -18,6 +18,7 @@ export const Route = createFileRoute("/retirement-calculator")({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Retirement Calculator India | Vybe Money" },
       { name: "twitter:description", content: DESC },
+      ...ogImageMeta(),
     ],
     links: [{ rel: "canonical", href: `${SITE}${PATH}` }],
     scripts: calcSchemas({
@@ -25,8 +26,19 @@ export const Route = createFileRoute("/retirement-calculator")({
       name: NAME,
       description: DESC,
       breadcrumbLabel: "Retirement Calculator",
+      howTo: {
+        name: "How to plan retirement corpus in India",
+        steps: [
+          { name: "Set your ages", text: "Enter current age, target retire age and life expectancy." },
+          { name: "Enter monthly expenses", text: "The lifestyle spend you want to sustain in retirement (today's rupees)." },
+          { name: "Set inflation and post-retirement return", text: "India defaults: 6% inflation, 8% conservative post-retire return." },
+          { name: "Add current corpus and monthly SIP", text: "Existing savings and ongoing investment. Blended returns come from your asset mix." },
+          { name: "Read corpus needed vs projected", text: "See the shortfall or surplus and adjust SIP / retire age to close the gap." },
+        ],
+      },
     }),
   }),
+
   component: RetireCalc,
 });
 

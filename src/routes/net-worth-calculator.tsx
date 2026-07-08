@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { CalcPage, calcSchemas, SITE } from "@/components/CalcPage";
+import { CalcPage, calcSchemas, ogImageMeta, SITE } from "@/components/CalcPage";
 
 const PATH = "/net-worth-calculator";
 const NAME = "Net Worth Calculator — Vybe Money";
@@ -18,6 +18,7 @@ export const Route = createFileRoute("/net-worth-calculator")({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Net Worth Calculator India | Vybe Money" },
       { name: "twitter:description", content: DESC },
+      ...ogImageMeta(),
     ],
     links: [{ rel: "canonical", href: `${SITE}${PATH}` }],
     scripts: calcSchemas({

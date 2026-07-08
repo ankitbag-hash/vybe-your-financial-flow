@@ -96,9 +96,11 @@ export function calcSchemas(opts: {
   name: string;
   description: string;
   breadcrumbLabel: string;
+  howTo?: { name: string; steps: { name: string; text: string }[] };
+  faqs?: { q: string; a: string }[];
 }) {
   const url = `${SITE}${opts.path}`;
-  return [
+  const scripts: Array<Record<string, unknown>> = [
     {
       type: "application/ld+json",
       children: JSON.stringify({
@@ -124,5 +126,49 @@ export function calcSchemas(opts: {
         ],
       }),
     },
+  ];
+  if (opts.howTo) {
+    scripts.push({
+      type: "application/ld+json",
+      children: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "HowTo",
+        name: opts.howTo.name,
+        step: opts.howTo.steps.map((s, i) => ({
+          "@type": "HowToStep",
+          position: i + 1,
+          name: s.name,
+          text: s.text,
+        })),
+      }),
+    });
+  }
+  if (opts.faqs?.length) {
+    scripts.push({
+      type: "application/ld+json",
+      children: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: opts.faqs.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      }),
+    });
+  }
+  return scripts;
+}
+
+export const OG_IMAGE = `${SITE}/og.jpg`;
+
+/** Standard og:image + twitter:image meta tags — spread into a route's meta array. */
+export function ogImageMeta() {
+  return [
+    { property: "og:image", content: OG_IMAGE },
+    { property: "og:image:width", content: "1200" },
+    { property: "og:image:height", content: "630" },
+    { property: "og:image:alt", content: "Vybe Money — personal finance planner for India" },
+    { name: "twitter:image", content: OG_IMAGE },
   ];
 }
