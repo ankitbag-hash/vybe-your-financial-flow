@@ -29,6 +29,13 @@ import {
   fmtFull,
   num,
 } from "./math";
+import {
+  computeVybeScore,
+  ratingBg,
+  ratingLabel,
+  ratingTone,
+  type Rating,
+} from "./insights";
 
 /* ═══════════════════════════════ SHARED UI ═══════════════════════════════ */
 
@@ -1897,13 +1904,138 @@ function SettingsModule() {
 
 /* ═══════════════════════════════ TAB SHELL ═══════════════════════════════ */
 
+/* ═══════════════════════════════ INSIGHTS · VYBE SCORE ═══════════════════════════════ */
+
+function ScoreDial({ score, size = 168 }: { score: number; size?: number }) {
+  const r = size / 2 - 12;
+  const c = 2 * Math.PI * r;
+  const pct = Math.max(0, Math.min(100, score));
+  const dash = (pct / 100) * c;
+  const color = pct >= 70 ? "#4E7A5F" : pct >= 50 ? "#D89A5C" : "#C77A5A";
+  return (
+    <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="block">
+      <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#E6EAE4" strokeWidth={12} />
+      <circle
+        cx={size / 2}
+        cy={size / 2}
+        r={r}
+        fill="none"
+        stroke={color}
+        strokeWidth={12}
+        strokeLinecap="round"
+        strokeDasharray={`${dash} ${c - dash}`}
+        transform={`rotate(-90 ${size / 2} ${size / 2})`}
+        style={{ transition: "stroke-dasharray 600ms ease" }}
+      />
+      <text
+        x="50%"
+        y="46%"
+        textAnchor="middle"
+        className="font-display fill-ink"
+        style={{ fontSize: size * 0.28, fontWeight: 700 }}
+      >
+        {Math.round(pct)}
+      </text>
+      <text
+        x="50%"
+        y="66%"
+        textAnchor="middle"
+        className="fill-ink-soft"
+        style={{ fontSize: 11, letterSpacing: 2, textTransform: "uppercase" }}
+      >
+        Vybe Score
+      </text>
+    </svg>
+  );
+}
+
+function RatingPill({ rating }: { rating: Rating }) {
+  return (
+    <span
+      className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-widest ring-1 ${ratingBg(
+        rating,
+      )}`}
+    >
+      {ratingLabel(rating)}
+    </span>
+  );
+}
+
+function BenchmarkChip({ label, actual, benchmark, rating }: { label?: string; actual: string; benchmark: string; rating: Rating }) {
+  return (
+    <div className={`inline-flex items-center gap-2 rounded-full px-2.5 py-1 text-[11px] ring-1 ${ratingBg(rating)}`}>
+      {label && <span className="opacity-70">{label}</span>}
+      <span className="font-mono tabular-nums">{actual}</span>
+      <span className="opacity-60">vs {benchmark}</span>
+    </div>
+  );
+}
+
+function InsightsModule() {
+  const s = usePlanner();
+  const score = computeVybeScore(s);
+  return (
+    <ModuleWrap>
+      <ModuleHead emoji="✨" title="Vybe Score & insights" desc="One number that reflects your money health, plus what's driving it." />
+      <Card className="mb-4">
+        <div className="grid gap-6 md:grid-cols-[auto_1fr] items-center">
+          <div className="flex justify-center md:justify-start">
+            <ScoreDial score={score.overall} />
+          </div>
+          <div>
+            <div className="flex items-center gap-3 flex-wrap">
+              <h3 className="font-display text-2xl md:text-3xl">Your money is {ratingLabel(score.rating).toLowerCase()}</h3>
+              <RatingPill rating={score.rating} />
+            </div>
+            <p className="text-sm text-ink-soft mt-2">
+              Score blends 7 health checks — savings, SIP rate, emergency fund, debt, retirement, allocation, and life cover.
+              Every input on other tabs feeds this number live.
+            </p>
+            <div className="grid grid-cols-2 gap-3 mt-4">
+              <Stat label="Net worth" value={fmtINR(score.netWorth)} tone="sage" />
+              <Stat label="Savings /mo" value={fmtINR(monthlySavings(s))} tone="sky" />
+            </div>
+          </div>
+        </div>
+      </Card>
+
+      <Card>
+        <CardTitle>What's driving your score</CardTitle>
+        <div className="grid gap-3 md:grid-cols-2">
+          {score.subs.map((sub) => (
+            <div key={sub.key} className="rounded-xl ring-1 ring-line/70 p-4 bg-cream-2/40">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <span className="text-lg">{sub.emoji}</span>
+                  <span className="font-semibold text-sm">{sub.label}</span>
+                </div>
+                <RatingPill rating={sub.rating} />
+              </div>
+              <div className="mt-2 flex items-baseline gap-2">
+                <span className={`font-display text-xl tabular-nums ${ratingTone(sub.rating)}`}>{sub.actual}</span>
+                <span className="text-[11px] text-ink-soft">target {sub.benchmark}</span>
+              </div>
+              <Bar pct={sub.score} tone={sub.rating === "excellent" || sub.rating === "good" ? "sage" : sub.rating === "okay" ? "butter" : "terracotta"} />
+              <p className="text-[11px] text-ink-soft mt-2 leading-snug">{sub.note}</p>
+            </div>
+          ))}
+        </div>
+        <p className="text-[11px] text-ink-soft mt-4">
+          Benchmarks blend common Indian personal-finance thumb rules (30% savings, 25% SIP, 6-month emergency fund, 10× life cover, age-based equity mix).
+        </p>
+      </Card>
+    </ModuleWrap>
+  );
+}
+
 const TABS: { key: string; label: string; emoji: string; modules: (() => ReactElement)[] }[] = [
   { key: "home", label: "Home", emoji: "🏠", modules: [DashboardModule, OverviewModule] },
-  { key: "money", label: "Money", emoji: "💸", modules: [CashflowModule, SpendingModule] },
-  { key: "invest", label: "Invest", emoji: "📈", modules: [PortfolioModule, StocksModule, CalculatorsModule] },
-  { key: "plan", label: "Plan", emoji: "🧭", modules: [RetirementModule, GoalsModule, TaxModule, ProjectionsModule] },
-  { key: "more", label: "Cards", emoji: "💳", modules: [CardsModule, BankingModule, DocumentsModule, SettingsModule] },
+  { key: "plan", label: "Plan", emoji: "🧭", modules: [CashflowModule, SpendingModule, RetirementModule, GoalsModule, TaxModule, ProjectionsModule] },
+  { key: "invest", label: "Invest", emoji: "📈", modules: [PortfolioModule, StocksModule, MfInsightsModule, CalculatorsModule] },
+  { key: "insights", label: "Insights", emoji: "✨", modules: [InsightsModule, HealthModule, XirrModule] },
+  { key: "more", label: "Cards", emoji: "💳", modules: [CardsModule, BankingModule, DocumentsModule, LifeModule, WrappedModule, SettingsModule] },
 ];
+
 
 
 export function Planner() {
