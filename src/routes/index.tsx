@@ -69,6 +69,8 @@ export const Route = createFileRoute("/")({
           isPartOf: { "@type": "WebSite", url: SITE, name: "Vybe Money" },
           about: [
             "Personal finance",
+            "Vybe Score",
+            "Financial health score",
             "Wealth management",
             "SIP calculator",
             "FIRE calculator",
