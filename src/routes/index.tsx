@@ -439,6 +439,7 @@ function Vybe() {
 
         <ul className="mt-8 grid sm:grid-cols-2 gap-3">
           {[
+            { to: "/vybe-score", t: "Vybe Score", d: "Rate your money health 0–100 across seven benchmarks." },
             { to: "/sip-calculator", t: "SIP Calculator", d: "Project SIP future value with step-up and blended returns." },
             { to: "/fire-calculator", t: "FIRE Calculator", d: "Your Financial Independence, Retire Early number, 25× rule." },
             { to: "/retirement-calculator", t: "Retirement Calculator", d: "Corpus needed to retire in India + monthly SIP." },
