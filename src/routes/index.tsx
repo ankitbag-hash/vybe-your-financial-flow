@@ -96,6 +96,8 @@ export const Route = createFileRoute("/")({
           offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
           aggregateRating: { "@type": "AggregateRating", ratingValue: "4.8", ratingCount: "128" },
           featureList: [
+            "Vybe Score — 0 to 100 financial health rating",
+            "Seven benchmark insights (savings, SIP, emergency fund, debt, retirement, equity mix, life cover)",
             "SIP calculator with step-up",
             "FIRE and Coast FIRE calculator",
             "Retirement corpus projection",
