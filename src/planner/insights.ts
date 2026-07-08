@@ -156,18 +156,21 @@ export function debtLoad(s: PlannerState): SubScore {
 export function retirementReadiness(s: PlannerState): SubScore {
   const need = corpusNeeded(
     s.monthlyExpense,
+    s.age,
+    s.retireAge,
+    s.lifeExpectancy,
     s.inflation,
-    Math.max(0, s.retireAge - s.age),
-    Math.max(0, s.lifeExpectancy - s.retireAge),
     s.postRetReturn,
   );
+  const blended =
+    (s.assets.reduce((a, x) => a + x.value * x.expectedReturn, 0) /
+      Math.max(1, totalAssets(s))) || 12;
   const proj = corpusAtAge(
     totalAssets(s),
     totalMonthlySip(s),
-    Math.max(0, s.retireAge - s.age),
-    (s.assets.reduce((a, x) => a + x.value * x.expectedReturn, 0) /
-      Math.max(1, totalAssets(s))) || 12,
     s.sipStepup,
+    blended,
+    Math.max(0, s.retireAge - s.age),
   );
   const cov = need > 0 ? (proj / need) * 100 : 0;
   const score = clamp(cov);
