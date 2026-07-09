@@ -186,7 +186,7 @@ export function HeroSnapshot() {
             Type <span className="italic text-terracotta">one number</span>. Meet your money.
           </h2>
           <p className="mt-2 text-sm text-ink-soft">
-            No sign-up. No cookies. Just your number in, your score out.
+            No forms. Your number in, your score out — encrypted on your device.
           </p>
 
           <label className="block mt-6 text-xs text-ink-soft font-medium">Your monthly in-hand income</label>
