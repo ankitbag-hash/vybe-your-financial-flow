@@ -134,7 +134,7 @@ function LifeOS() {
   };
 
   return (
-    <div className="min-h-screen bg-canvas text-ink">
+    <div className="min-h-screen bg-cream text-ink">
       <header className="mx-auto max-w-6xl px-6 py-8 flex items-center justify-between">
         <Link to="/" className="font-display text-xl">Vybe Money</Link>
         <nav className="flex gap-4 text-sm text-ink-soft">
@@ -176,7 +176,7 @@ function LifeOS() {
           </div>
           <div className="rounded-2xl border border-ink/10 p-5 flex flex-col gap-2">
             <div className="text-sm text-ink-soft">Backup</div>
-            <button onClick={exportJson} className="rounded-full bg-ink text-canvas px-4 py-2 text-sm">Export JSON</button>
+            <button onClick={exportJson} className="rounded-full bg-ink text-cream px-4 py-2 text-sm">Export JSON</button>
             <label className="rounded-full border border-ink/20 px-4 py-2 text-sm text-center cursor-pointer">
               Import JSON
               <input type="file" accept="application/json" className="hidden" onChange={(e) => {
@@ -321,7 +321,7 @@ function ListSection<T extends { id: string }>({
           <h2 className="font-display text-2xl">{title}</h2>
           <p className="text-ink-soft text-sm">{subtitle}</p>
         </div>
-        <button onClick={add} className="rounded-full bg-ink text-canvas px-4 py-2 text-sm">+ Add</button>
+        <button onClick={add} className="rounded-full bg-ink text-cream px-4 py-2 text-sm">+ Add</button>
       </div>
 
       {rows.length === 0 ? (
