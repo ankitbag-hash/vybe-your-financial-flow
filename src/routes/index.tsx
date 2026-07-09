@@ -252,7 +252,7 @@ const CHAPTERS: {
 const TRUTHS: { big: string; label: string }[] = [
   { big: "25×", label: "your yearly expense = financial independence" },
   { big: "72÷r", label: "years for your money to double" },
-  { big: "8%", label: "avg. yearly SIP step-up that quietly doubles corpus" },
+  { big: "8%", label: "avg. yearly SIP step-up that quietly doubles your total" },
   { big: "🔒", label: "Encrypted on your device. We see your email, never your numbers." },
 ];
 
