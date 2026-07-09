@@ -113,9 +113,9 @@ function VybeScorePage() {
         Inside the Insights tab, four sliders let you simulate a SIP bump, a delayed retirement, a higher expected return, or a lower spend — and see the projected impact on your Vybe Score, retirement corpus and FIRE age instantly. Your saved plan never changes; it's a sandbox for the "what if I just…" questions everyone asks.
       </p>
 
-      <h2 className="font-display text-2xl mt-8">Private and on-device</h2>
+      <h2 className="font-display text-2xl mt-8">How your data stays yours</h2>
       <p className="text-ink-soft">
-        Your inputs stay in your browser. No server-side profile of your finances, no analytics on your numbers, no email required to see your score. Sign in only if you want the plan to follow you across devices — even then, only you can read your data.
+        Your numbers are encrypted on this device before they're stored. We hold your email — never your salary, savings or holdings. Sign in only if you want your plan to follow you across devices and your score history to track over time; even then, only you can read your data.
       </p>
     </CalcPage>
   );
