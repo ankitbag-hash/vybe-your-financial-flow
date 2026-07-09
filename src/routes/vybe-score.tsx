@@ -37,7 +37,7 @@ const BENCHMARKS: { emoji: string; label: string; target: string; note: string }
   { emoji: "📈", label: "SIP rate", target: "≥ 25% of income", note: "Actual monthly SIP as a share of income — investing muscle." },
   { emoji: "🛟", label: "Emergency fund", target: "6 months of expenses", note: "Cash & FD to weather job loss or a medical shock." },
   { emoji: "⛓️", label: "Debt load", target: "< 100% of annual income", note: "Lower is better. Prepay high-interest debt first." },
-  { emoji: "🏖️", label: "Retirement readiness", target: "100% of target corpus", note: "Projected corpus vs the corpus you'll actually need." },
+  { emoji: "🏖️", label: "Retirement readiness", target: "100% of target amount", note: "Projected total vs the total amount you'll actually need." },
   { emoji: "⚖️", label: "Equity mix", target: "≈ (100 − age)% in equity", note: "Age-appropriate allocation between equity, debt and gold." },
   { emoji: "🛡️", label: "Life cover", target: "≥ 10× annual income", note: "Pure term insurance so your family isn't stranded." },
 ];
