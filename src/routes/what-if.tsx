@@ -93,9 +93,10 @@ function WhatIfPage() {
           One knob at a time. See what your <span className="italic text-terracotta">future</span> does.
         </h1>
         <p className="mt-4 text-ink-soft max-w-2xl">
-          Change one number — extra SIP, pay cut, sabbatical, home loan. See how your FIRE year moves.
-          All rule-based, all on your device.
+          Change one number — extra SIP, pay cut, sabbatical, home loan. See how your Financial Freedom (FIRE) year moves.
+          All rule-based, and encrypted on your device.
         </p>
+
       </section>
 
       <section className="px-4 sm:px-6 max-w-6xl mx-auto grid gap-6 md:grid-cols-2">
