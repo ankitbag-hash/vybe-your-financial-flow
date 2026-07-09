@@ -137,7 +137,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         {
           name: "description",
           content:
-            "Vybe Money is a private, on-device personal finance & wealth planner for India — SIP, FIRE, retirement, tax, portfolio and net worth in one calm place.",
+            "Vybe Money is a private, encrypted personal finance & wealth planner for India — SIP, Financial Freedom (FIRE), retirement, tax, portfolio and net worth in one calm place.",
         },
         { name: "author", content: "Vybe Money" },
         { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1" },
