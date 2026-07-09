@@ -47,22 +47,22 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Free on-device personal finance planner for India. Get your Vybe Score, SIP & FIRE calculators, retirement corpus, tax planner (new vs old regime FY 2025-26), portfolio tracker, budget and net worth — one calm connected app, no login.",
+          "Money is complicated. Your plan doesn't have to be. Plan, invest, tax and goals — one calm app for India. Get your Vybe Score, SIP, FIRE, retirement and tax planner (FY 2025-26 & FY 2026-27). Encrypted on your device before it's stored.",
       },
       { name: "keywords", content: "vybe money, vybemoney, vibe money, vibe money india, wealth planner india, financial planner india, financial consultant india, personal finance india, vybe score, financial health score, sip calculator, fire calculator, retirement planning, tax planner new vs old regime, portfolio tracker, net worth tracker, budget planner, xirr calculator, wealth management india" },
-      { property: "og:title", content: "Vybe Money — Personal Finance, SIP, FIRE & Retirement Planner India" },
+      { property: "og:title", content: "Vybe Money — Money is complicated. Your plan doesn't have to be." },
       {
         property: "og:description",
         content:
-          "Your Vybe Score in one number. SIP, FIRE, retirement, tax and portfolio in one calm connected app. Private and on-device, built for India.",
+          "Plan, invest, tax and goals — everything in one place for India. Vybe Score, SIP, FIRE, retirement and tax planner (FY 2025-26 & FY 2026-27). Encrypted on your device.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: `${SITE}/` },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Vybe Money — Personal Finance & Wealth Planner India" },
+      { name: "twitter:title", content: "Vybe Money — Money is complicated. Your plan doesn't have to be." },
       {
         name: "twitter:description",
-        content: "Your Vybe Score, SIP, FIRE, retirement, tax and portfolio in one private on-device app.",
+        content: "Plan, invest, tax and goals in one calm app for India. Vybe Score in 60 seconds. Encrypted on your device.",
       },
       { property: "og:image", content: `${SITE}/og.jpg` },
       { property: "og:image:width", content: "1200" },
