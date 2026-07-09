@@ -647,7 +647,7 @@ function OverviewModule() {
         <Stat label="Net worth" value={fmtINR(netWorth(s))} tone="sky" />
         <Stat label="Monthly SIP" value={fmtINR(totalMonthlySip(s))} tone="butter" />
         <Stat label="Blended return" value={`${bReturn.toFixed(1)}%`} sub="Across all asset classes" />
-        <Stat label="Retirement corpus need" value={fmtINR(corpusReq)} tone="terracotta" />
+        <Stat label="Retirement target" value={fmtINR(corpusReq)} sub="Total amount you'll need" tone="terracotta" />
         <Stat label="Projected at retirement" value={fmtINR(projected)} tone="sky" />
         <Stat label="Tax (new)" value={fmtINR(tax.newR.total)} sub={`Effective ${tax.newR.eff.toFixed(1)}%`} />
         <Stat label="Tax (old)" value={fmtINR(tax.oldR.total)} sub={`Effective ${tax.oldR.eff.toFixed(1)}%`} />
