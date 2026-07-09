@@ -153,7 +153,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         {
           property: "og:description",
           content:
-            "One calm home for SIP, FIRE, retirement, tax, portfolio and net worth. Runs 100% on your device.",
+            "One calm home for SIP, Financial Freedom (FIRE), retirement, tax, portfolio and net worth. Encrypted on your device.",
         },
         { property: "og:type", content: "website" },
         { property: "og:url", content: "https://vybemoney.co.in" },
