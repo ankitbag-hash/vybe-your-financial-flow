@@ -321,7 +321,9 @@ export function computeTax(inp: TaxInput): TaxOut {
       cess: oCess,
       total: oAfter + oSur + oCess,
       eff: total > 0 ? ((oAfter + oSur + oCess) / total) * 100 : 0,
+      hraExempt: hraEx,
     },
+
   };
 }
 
