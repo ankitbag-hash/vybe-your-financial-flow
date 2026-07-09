@@ -709,7 +709,8 @@ function RetirementModule() {
           </div>
 
           <div className="mt-4 space-y-2 text-xs">
-            <div className="text-ink-soft font-medium mb-1">FIRE numbers (× annual expense)</div>
+            <div className="text-ink-soft font-medium mb-1" title="FIRE = Financial Independence, Retire Early. The multiplier shows how many years of expenses your saved amount can cover.">Financial Freedom targets (× yearly expense)</div>
+
             {[
               ["Lean · 20×", fireLean, "sage"],
               ["Standard · 25×", fireStd, "sky"],
