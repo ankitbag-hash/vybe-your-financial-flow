@@ -330,11 +330,8 @@ function Vybe() {
         </div>
       </nav>
 
-      {/* Instant Vybe Score — one input, above the fold */}
-      <HeroSnapshot />
-
-      {/* HERO — story */}
-      <section id="top" className="px-4 sm:px-6 pt-10 pb-14 max-w-4xl mx-auto text-center">
+      {/* HERO — story (headline now sits above the 15-second Vybe Score) */}
+      <section id="top" className="px-4 sm:px-6 pt-10 pb-6 max-w-4xl mx-auto text-center">
         <div className="inline-flex items-center gap-2 rounded-full border border-line px-3 py-1 text-[11px] uppercase tracking-widest text-ink-soft font-mono">
           <span className="w-1.5 h-1.5 rounded-full bg-sage animate-pulse" />
           A quieter way to think about money
@@ -346,7 +343,14 @@ function Vybe() {
         </h1>
         <p className="mt-5 text-ink-soft text-base sm:text-lg max-w-xl mx-auto">
           Most apps show you charts. Vybe walks you through the plot — from your first salary to
-          the year you stop needing one. One private, on-device home for the whole arc.
+          the year you stop needing one. One private, encrypted home for the whole arc.
+        </p>
+        <p className="mt-4 text-ink text-base sm:text-lg max-w-xl mx-auto font-medium">
+          Plan, invest, tax, goals — everything in one place.{" "}
+          <span className="text-ink-soft italic">Money is complicated. Your plan doesn't have to be.</span>
+        </p>
+        <p className="mt-3 text-xs sm:text-sm text-ink-soft max-w-lg mx-auto">
+          🔒 Encrypted on your device before it's stored — we see your email, never your numbers. No spam. No sales calls.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <button
@@ -402,6 +406,120 @@ function Vybe() {
           </svg>
         </div>
       </section>
+
+      {/* Instant Vybe Score — one input, now BELOW the headline */}
+      <HeroSnapshot />
+
+      {/* Vybe Score — what it actually means (first-time explainer) */}
+      <section className="px-4 sm:px-6 pt-4 pb-10 max-w-4xl mx-auto">
+        <div className="rounded-3xl border border-line bg-cream-2 p-6 sm:p-8">
+          <div className="text-[11px] font-mono uppercase tracking-widest text-terracotta">
+            Vybe Score — your financial health, measured
+          </div>
+          <p className="mt-3 text-ink text-base sm:text-lg leading-relaxed">
+            One number from 0 to 100, built from seven things that matter: savings rate, emergency cover, debt load, insurance, investments, tax efficiency and goal progress. Sixty seconds.
+          </p>
+          <p className="mt-3 font-display text-lg sm:text-xl italic text-ink-soft leading-snug">
+            You know your weight. You know your CIBIL score. This is the number in between — how healthy your money actually is.
+          </p>
+
+          <div className="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] font-mono uppercase tracking-widest">
+            <div className="rounded-full bg-terracotta/15 text-terracotta px-3 py-1.5 text-center">0–40 · Fragile</div>
+            <div className="rounded-full bg-butter/50 text-ink px-3 py-1.5 text-center">41–65 · Building</div>
+            <div className="rounded-full bg-sage/20 text-sage px-3 py-1.5 text-center">66–85 · On track</div>
+            <div className="rounded-full bg-sage/40 text-cream px-3 py-1.5 text-center">86–100 · Secure</div>
+          </div>
+
+          <div className="mt-5 grid sm:grid-cols-2 gap-3">
+            <div className="rounded-2xl bg-cream border border-line p-4">
+              <div className="text-sm text-ink-soft">Earning ₹60k/mo · saving ₹8k · no emergency fund</div>
+              <div className="mt-2 font-display text-2xl text-terracotta">41 · Building</div>
+            </div>
+            <div className="rounded-2xl bg-cream border border-line p-4">
+              <div className="text-sm text-ink-soft">Earning ₹90k/mo · saving ₹25k · four months of runway</div>
+              <div className="mt-2 font-display text-2xl text-sage">78 · On track</div>
+            </div>
+          </div>
+
+          <div className="mt-4 text-[11px] text-ink-soft">
+            <Link to="/vybe-score" className="text-sage underline">How the score is calculated →</Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Persona tiles — wherever you are, start there */}
+      <section className="px-4 sm:px-6 pb-14 max-w-6xl mx-auto">
+        <div className="text-center mb-8">
+          <div className="text-[11px] font-mono uppercase tracking-widest text-ink-soft">
+            Six lives · one planner
+          </div>
+          <h2 className="mt-3 font-display text-3xl sm:text-4xl">
+            Wherever you are, <span className="italic text-sage">start there</span>.
+          </h2>
+        </div>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          {[
+            {
+              emoji: "🎓",
+              label: "Student",
+              insight: "Time is the one asset you have more of than anyone. A ₹500 monthly SIP started at 20 outgrows a ₹5,000 one started at 35.",
+              to: "/sip-calculator",
+              cta: "Try the SIP calculator",
+            },
+            {
+              emoji: "💼",
+              label: "First salary",
+              insight: "The habits you set in year one compound for forty. Automate 20% of your salary into savings before you ever see it.",
+              to: "/vybe-score",
+              cta: "Check my Vybe Score",
+            },
+            {
+              emoji: "🏠",
+              label: "Managing the household",
+              insight: "You already run a budget most CFOs would respect. Put a number on it — and see where a spare ₹2,000 a month can quietly grow.",
+              to: "/budget-planner",
+              cta: "Open the budget planner",
+            },
+            {
+              emoji: "🧭",
+              label: "Mid-career",
+              insight: "EMIs, school fees, ageing parents, retirement — all pulling at once. Start with one question: how many months could you last if income stopped?",
+              to: "/net-worth-calculator",
+              cta: "See my runway",
+            },
+            {
+              emoji: "👶",
+              label: "New parent",
+              insight: "An 18-year goal can afford to be ambitious. See what ₹5,000 a month becomes by their first day of college.",
+              to: "/sip-calculator",
+              cta: "Plan the goal",
+            },
+            {
+              emoji: "🌅",
+              label: "Approaching retirement",
+              insight: "The question shifts from 'how much have I saved' to 'how long will it last.' Model your drawdown honestly.",
+              to: "/retirement-calculator",
+              cta: "Open the retirement planner",
+            },
+          ].map((p) => (
+            <Link
+              key={p.label}
+              to={p.to}
+              className="group rounded-3xl border border-line bg-cream-2 p-5 hover:border-sage/40 hover:bg-cream transition-colors flex flex-col"
+            >
+              <div className="flex items-center gap-2">
+                <span className="text-xl" aria-hidden>{p.emoji}</span>
+                <span className="font-display text-lg">{p.label}</span>
+              </div>
+              <p className="mt-3 text-sm text-ink-soft leading-relaxed flex-1">{p.insight}</p>
+              <div className="mt-4 text-xs font-semibold text-sage group-hover:text-terracotta transition-colors">
+                {p.cta} →
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
 
       {/* TRUTHS strip */}
       <section className="px-4 sm:px-6 max-w-6xl mx-auto">
