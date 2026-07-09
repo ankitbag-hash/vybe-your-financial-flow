@@ -116,14 +116,15 @@ function WhatIfPage() {
         <div className="rounded-3xl bg-ink text-cream p-6 flex flex-col justify-center">
           <div className="text-[11px] font-mono uppercase tracking-widest text-butter">Base result</div>
           <div className="mt-2 font-display text-3xl">
-            FIRE at age <span className="text-butter">{(age + scenarios[0].result.years).toFixed(1)}</span>
+            Financial Freedom at age <span className="text-butter">{(age + scenarios[0].result.years).toFixed(1)}</span>
           </div>
           <p className="mt-3 text-sm text-cream/70">
-            Target corpus: {fmtINR(scenarios[0].result.target)} · You reach it in ~{scenarios[0].result.years.toFixed(1)} yrs.
+            Target amount: {fmtINR(scenarios[0].result.target)} · You reach it in ~{scenarios[0].result.years.toFixed(1)} yrs.
           </p>
           <div className="mt-4 text-xs text-cream/60">
-            Assumes {(equityReturn * 100).toFixed(0)}% CAGR, 6% inflation, 25× yearly-expense FIRE target.
+            Assumes {(equityReturn * 100).toFixed(0)}% CAGR, 6% inflation, 25× yearly-expense target (a.k.a. FIRE).
           </div>
+
         </div>
       </section>
 
