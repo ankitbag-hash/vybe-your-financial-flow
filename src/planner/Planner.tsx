@@ -50,12 +50,13 @@ export function Card({ children, className = "" }: { children: ReactNode; classN
   );
 }
 
-export function CardTitle({ children }: { children: ReactNode }) {
+export function CardTitle({ children, title }: { children: ReactNode; title?: string }) {
   return (
-    <h4 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-sage mb-4">
+    <h4 title={title} className="text-[11px] font-semibold uppercase tracking-[0.14em] text-sage mb-4">
       {children}
     </h4>
   );
+
 }
 
 export function Stat({
@@ -647,7 +648,7 @@ function OverviewModule() {
         <Stat label="Net worth" value={fmtINR(netWorth(s))} tone="sky" />
         <Stat label="Monthly SIP" value={fmtINR(totalMonthlySip(s))} tone="butter" />
         <Stat label="Blended return" value={`${bReturn.toFixed(1)}%`} sub="Across all asset classes" />
-        <Stat label="Retirement corpus need" value={fmtINR(corpusReq)} tone="terracotta" />
+        <Stat label="Retirement target" value={fmtINR(corpusReq)} sub="Total amount you'll need" tone="terracotta" />
         <Stat label="Projected at retirement" value={fmtINR(projected)} tone="sky" />
         <Stat label="Tax (new)" value={fmtINR(tax.newR.total)} sub={`Effective ${tax.newR.eff.toFixed(1)}%`} />
         <Stat label="Tax (old)" value={fmtINR(tax.oldR.total)} sub={`Effective ${tax.oldR.eff.toFixed(1)}%`} />
@@ -709,7 +710,8 @@ function RetirementModule() {
           </div>
 
           <div className="mt-4 space-y-2 text-xs">
-            <div className="text-ink-soft font-medium mb-1">FIRE numbers (× annual expense)</div>
+            <div className="text-ink-soft font-medium mb-1" title="FIRE = Financial Independence, Retire Early. The multiplier shows how many years of expenses your saved amount can cover.">Financial Freedom targets (× yearly expense)</div>
+
             {[
               ["Lean · 20×", fireLean, "sage"],
               ["Standard · 25×", fireStd, "sky"],
@@ -2346,7 +2348,7 @@ function WhatIfModule() {
 
   return (
     <ModuleWrap>
-      <ModuleHead emoji="🔮" title="What-If scenarios" desc="Nudge four levers. See how your Vybe Score, retirement corpus and FIRE year shift — without changing your saved plan." />
+      <ModuleHead emoji="🔮" title="What-If scenarios" desc="Nudge four levers. See how your Vybe Score, retirement target amount and Financial Freedom (FIRE) year shift — without changing your saved plan." />
 
       <Card className="mb-4">
         <CardTitle>Move the levers</CardTitle>
@@ -2377,8 +2379,8 @@ function WhatIfModule() {
           <Bar pct={scenario.score.overall} tone={scoreDelta >= 0 ? "sage" : "terracotta"} />
         </Card>
         <Card>
-          <CardTitle>Retirement corpus</CardTitle>
-          <div className="text-[11px] text-ink-soft">Projected at retire age</div>
+          <CardTitle title="The total amount you'll need at retirement so it can generate income for life.">Retirement target amount</CardTitle>
+          <div className="text-[11px] text-ink-soft">Projected at retirement age</div>
           <div className="font-display text-2xl tabular-nums mt-1">{fmtINR(scenario.proj)}</div>
           <div className="text-[11px] text-ink-soft mt-1">Need: {fmtINR(scenario.need)}</div>
           <div className={`text-xs font-mono mt-1 ${covScen >= covBase ? "text-sage" : "text-terracotta"}`}>
@@ -2387,8 +2389,9 @@ function WhatIfModule() {
           <Bar pct={covScen} tone={covScen >= 100 ? "sage" : "butter"} />
         </Card>
         <Card>
-          <CardTitle>FIRE year</CardTitle>
+          <CardTitle title="FIRE = Financial Independence, Retire Early. The age you hit 25× yearly expense.">Financial Freedom year</CardTitle>
           <div className="text-[11px] text-ink-soft">Age you hit your number</div>
+
           <div className="font-display text-2xl tabular-nums mt-1">
             {scenario.fireAge != null ? `Age ${scenario.fireAge}` : "Beyond 100"}
           </div>

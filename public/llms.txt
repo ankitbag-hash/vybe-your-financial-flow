@@ -1,6 +1,6 @@
 # Vybe Money
 
-> Vybe Money is a private, on-device personal finance and wealth planning platform for India. It brings together income and expense tracking, investment and portfolio management, SIP planning, retirement and FIRE calculators, tax planning (new vs old regime), credit card management and net worth tracking — all running fully in the browser, with no login and no data upload.
+> Vybe Money is a private, encrypted personal finance and wealth planning platform for India. It brings together income and expense tracking, investment and portfolio management, SIP planning, retirement and Financial Freedom (FIRE) calculators, tax planning (new vs old regime), credit card management and net worth tracking — all encrypted on your device, with an optional sign-in for encrypted cross-device sync. We see your email, never your numbers.
 
 Vybe Money is aimed at Gen Z, millennials and salaried professionals in India who want a calm, unified place to plan and understand their money — instead of juggling a dozen apps and spreadsheets.
 
@@ -8,7 +8,7 @@ Vybe Money is aimed at Gen Z, millennials and salaried professionals in India wh
 
 - [FIRE Calculator](https://vybemoney.co.in/fire-calculator): Calculate your Financial Independence, Retire Early number using the 25× annual expense rule with inflation-adjusted returns.
 - [SIP Calculator](https://vybemoney.co.in/sip-calculator): Project the future value of monthly SIPs with step-up, compounding and blended returns.
-- [Retirement Calculator](https://vybemoney.co.in/retirement-calculator): Estimate the corpus you need to retire in India and the monthly SIP required to reach it.
+- [Retirement Calculator](https://vybemoney.co.in/retirement-calculator): Estimate the total amount you need to retire in India and the monthly SIP required to reach it.
 - [Net Worth Tracker](https://vybemoney.co.in/net-worth-calculator): Consolidate assets and liabilities into one honest net worth number.
 - [Budget Planner](https://vybemoney.co.in/budget-planner): Map salary, spending and savings rate using the 50/30/20 framework adapted for India.
 - [Tax Planner](https://vybemoney.co.in/tax-planner): Compare the new vs old tax regime (FY 2025-26) with 80C, 80D, HRA and capital gains.

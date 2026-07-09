@@ -37,7 +37,7 @@ const BENCHMARKS: { emoji: string; label: string; target: string; note: string }
   { emoji: "📈", label: "SIP rate", target: "≥ 25% of income", note: "Actual monthly SIP as a share of income — investing muscle." },
   { emoji: "🛟", label: "Emergency fund", target: "6 months of expenses", note: "Cash & FD to weather job loss or a medical shock." },
   { emoji: "⛓️", label: "Debt load", target: "< 100% of annual income", note: "Lower is better. Prepay high-interest debt first." },
-  { emoji: "🏖️", label: "Retirement readiness", target: "100% of target corpus", note: "Projected corpus vs the corpus you'll actually need." },
+  { emoji: "🏖️", label: "Retirement readiness", target: "100% of target amount", note: "Projected total vs the total amount you'll actually need." },
   { emoji: "⚖️", label: "Equity mix", target: "≈ (100 − age)% in equity", note: "Age-appropriate allocation between equity, debt and gold." },
   { emoji: "🛡️", label: "Life cover", target: "≥ 10× annual income", note: "Pure term insurance so your family isn't stranded." },
 ];
@@ -110,7 +110,7 @@ function VybeScorePage() {
 
       <h2 className="font-display text-2xl mt-8">Live "what-if" scenarios</h2>
       <p className="text-ink-soft">
-        Inside the Insights tab, four sliders let you simulate a SIP bump, a delayed retirement, a higher expected return, or a lower spend — and see the projected impact on your Vybe Score, retirement corpus and FIRE age instantly. Your saved plan never changes; it's a sandbox for the "what if I just…" questions everyone asks.
+        Inside the Insights tab, four sliders let you simulate a SIP bump, a delayed retirement, a higher expected return, or a lower spend — and see the projected impact on your Vybe Score, retirement target amount and Financial Freedom (FIRE) age instantly. Your saved plan never changes; it's a sandbox for the "what if I just…" questions everyone asks.
       </p>
 
       <h2 className="font-display text-2xl mt-8">How your data stays yours</h2>

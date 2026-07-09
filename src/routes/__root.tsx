@@ -137,7 +137,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         {
           name: "description",
           content:
-            "Vybe Money is a private, on-device personal finance & wealth planner for India — SIP, FIRE, retirement, tax, portfolio and net worth in one calm place.",
+            "Vybe Money is a private, encrypted personal finance & wealth planner for India — SIP, Financial Freedom (FIRE), retirement, tax, portfolio and net worth in one calm place.",
         },
         { name: "author", content: "Vybe Money" },
         { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1" },
@@ -153,7 +153,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         {
           property: "og:description",
           content:
-            "One calm home for SIP, FIRE, retirement, tax, portfolio and net worth. Runs 100% on your device.",
+            "One calm home for SIP, Financial Freedom (FIRE), retirement, tax, portfolio and net worth. Encrypted on your device.",
         },
         { property: "og:type", content: "website" },
         { property: "og:url", content: "https://vybemoney.co.in" },
@@ -162,7 +162,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         {
           name: "twitter:description",
           content:
-            "SIP, FIRE, retirement, tax, portfolio and net worth — private and on-device, made for India.",
+            "SIP, Financial Freedom (FIRE), retirement, tax, portfolio and net worth — private and encrypted, made for India.",
         },
       ],
       links: [

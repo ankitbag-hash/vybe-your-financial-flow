@@ -61,10 +61,11 @@ function TrackerPage() {
         A tracker that just shows current value isn't very useful. Vybe Money highlights allocation <em>drift</em> — how far each bucket has moved from your target — and suggests where new SIPs should flow to nudge you back, no forced selling required. Rebalancing this way is tax-efficient and behaviourally sustainable.
       </p>
 
-      <h2 className="font-display text-2xl mt-8">Private, on-device wealth management</h2>
+      <h2 className="font-display text-2xl mt-8">Private, encrypted wealth management</h2>
       <p className="text-ink-soft">
-        Your holdings never leave the browser. There is no cloud database, no login, no scraping of your broker or CAMS accounts. You maintain the portfolio by hand (or by JSON import) — which sounds like more work, but is the only guaranteed way to keep your positions genuinely private.
+        Your holdings are encrypted on your device. If you sign in, an encrypted copy syncs to your account so you can pick up on another device — we see your email, never your numbers. You maintain the portfolio by hand (or by CAS/JSON import); no scraping of your broker accounts.
       </p>
+
     </CalcPage>
   );
 }

@@ -93,9 +93,10 @@ function WhatIfPage() {
           One knob at a time. See what your <span className="italic text-terracotta">future</span> does.
         </h1>
         <p className="mt-4 text-ink-soft max-w-2xl">
-          Change one number — extra SIP, pay cut, sabbatical, home loan. See how your FIRE year moves.
-          All rule-based, all on your device.
+          Change one number — extra SIP, pay cut, sabbatical, home loan. See how your Financial Freedom (FIRE) year moves.
+          All rule-based, and encrypted on your device.
         </p>
+
       </section>
 
       <section className="px-4 sm:px-6 max-w-6xl mx-auto grid gap-6 md:grid-cols-2">
@@ -103,7 +104,7 @@ function WhatIfPage() {
           <h2 className="font-display text-xl">Your base case</h2>
           <NumberField label="Current age" value={age} onChange={setAge} min={20} max={60} />
           <NumberField label="Monthly SIP (₹)" value={sip} onChange={setSip} min={0} max={500000} step={1000} format="inr" />
-          <NumberField label="Current corpus (₹)" value={corpus} onChange={setCorpus} min={0} max={50000000} step={10000} format="inr" />
+          <NumberField label="Total savings & investments today (₹)" value={corpus} onChange={setCorpus} min={0} max={50000000} step={10000} format="inr" />
           <NumberField label="Monthly expense (₹)" value={expense} onChange={setExpense} min={5000} max={500000} step={1000} format="inr" />
           <NumberField label="Target retirement age" value={retAge} onChange={setRetAge} min={35} max={70} />
           <div>
@@ -115,14 +116,15 @@ function WhatIfPage() {
         <div className="rounded-3xl bg-ink text-cream p-6 flex flex-col justify-center">
           <div className="text-[11px] font-mono uppercase tracking-widest text-butter">Base result</div>
           <div className="mt-2 font-display text-3xl">
-            FIRE at age <span className="text-butter">{(age + scenarios[0].result.years).toFixed(1)}</span>
+            Financial Freedom at age <span className="text-butter">{(age + scenarios[0].result.years).toFixed(1)}</span>
           </div>
           <p className="mt-3 text-sm text-cream/70">
-            Target corpus: {fmtINR(scenarios[0].result.target)} · You reach it in ~{scenarios[0].result.years.toFixed(1)} yrs.
+            Target amount: {fmtINR(scenarios[0].result.target)} · You reach it in ~{scenarios[0].result.years.toFixed(1)} yrs.
           </p>
           <div className="mt-4 text-xs text-cream/60">
-            Assumes {(equityReturn * 100).toFixed(0)}% CAGR, 6% inflation, 25× yearly-expense FIRE target.
+            Assumes {(equityReturn * 100).toFixed(0)}% CAGR, 6% inflation, 25× yearly-expense target (a.k.a. FIRE).
           </div>
+
         </div>
       </section>
 
@@ -138,8 +140,9 @@ function WhatIfPage() {
                   <div className="font-medium text-ink">{v.label}</div>
                   <div className="text-xs text-ink-soft mt-0.5">{v.note}</div>
                   <div className="text-xs mt-1 text-ink-soft">
-                    FIRE at age <span className="text-ink font-medium">{(age + v.result.years).toFixed(1)}</span>
+                    Financial Freedom at age <span className="text-ink font-medium">{(age + v.result.years).toFixed(1)}</span>
                   </div>
+
                 </div>
                 <div
                   className={`text-sm font-mono tabular-nums rounded-full px-3 py-1 ${
