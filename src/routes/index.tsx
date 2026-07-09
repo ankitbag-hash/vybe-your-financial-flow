@@ -520,6 +520,86 @@ function Vybe() {
         </div>
       </section>
 
+      {/* Money, Explained — weekly micro-lessons */}
+      <section className="px-4 sm:px-6 pb-14 max-w-6xl mx-auto">
+        <div className="text-center mb-8">
+          <div className="text-[11px] font-mono uppercase tracking-widest text-ink-soft">
+            Money, explained
+          </div>
+          <h2 className="mt-3 font-display text-3xl sm:text-4xl">
+            One small idea, <span className="italic text-sage">every week</span>.
+          </h2>
+          <p className="mt-3 text-ink-soft max-w-xl mx-auto text-sm">
+            Two-minute reads that turn jargon into decisions. No newsletter, no signup — read, close, apply.
+          </p>
+        </div>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          {[
+            {
+              tag: "This week",
+              title: "Why the 4% rule is a starting line, not a finish",
+              body: "It says you can withdraw 4% of your retirement pot each year, adjusted for inflation, and probably not run out for 30 years. Probably. In India, that number is closer to 3.5% — because inflation is higher and your retirement may be longer.",
+              to: "/fire-calculator",
+              read: "3 min",
+            },
+            {
+              tag: "Last week",
+              title: "SIP vs lump sum — the honest answer",
+              body: "If you have the money today and a long horizon, lump sum wins most of the time. SIPs win when you don't have the money today, or when the market has just made you nervous. That's not math — that's biology.",
+              to: "/sip-calculator",
+              read: "2 min",
+            },
+            {
+              tag: "Two weeks ago",
+              title: "New regime vs old — a 90-second test",
+              body: "Add up your 80C, 80D, HRA, home loan interest and NPS. If that total is above about ₹4 lakh a year, the old regime is often still the cheaper choice. Below that, the new regime almost always wins.",
+              to: "/tax-planner",
+              read: "2 min",
+            },
+            {
+              tag: "Earlier",
+              title: "The emergency fund isn't an investment",
+              body: "It's insurance you pay for with lost returns. Six months of expenses in a liquid fund or sweep FD isn't lazy money — it's the reason a bad month doesn't turn into a broken decade.",
+              to: "/budget-planner",
+              read: "2 min",
+            },
+            {
+              tag: "Earlier",
+              title: "Credit cards are a tool, not a trap",
+              body: "Used badly, 42% interest. Used well, 1–5% cashback on money you were going to spend anyway. The switch happens on one habit: full payment, every month, no exceptions.",
+              to: "/credit-cards",
+              read: "3 min",
+            },
+            {
+              tag: "Earlier",
+              title: "Your Vybe Score in 60 seconds",
+              body: "Seven inputs, one number. Not a credit score — a life score. Savings rate, runway, debt, cover, investments, tax, goals. It tells you what to fix next, in order.",
+              to: "/vybe-score",
+              read: "1 min",
+            },
+          ].map((c) => (
+            <Link
+              key={c.title}
+              to={c.to}
+              className="group rounded-3xl border border-line bg-cream-2 p-5 hover:border-sage/40 hover:bg-cream transition-colors flex flex-col"
+            >
+              <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-widest text-ink-soft">
+                <span>{c.tag}</span>
+                <span>{c.read}</span>
+              </div>
+              <h3 className="mt-3 font-display text-lg leading-snug">{c.title}</h3>
+              <p className="mt-3 text-sm text-ink-soft leading-relaxed flex-1">{c.body}</p>
+              <div className="mt-4 text-xs font-semibold text-sage group-hover:text-terracotta transition-colors">
+                Try it in the calculator →
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+
+
+
 
       {/* TRUTHS strip */}
       <section className="px-4 sm:px-6 max-w-6xl mx-auto">

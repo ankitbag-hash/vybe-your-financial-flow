@@ -231,6 +231,10 @@ export interface TaxInput {
   d80d: number;
   dccd1b: number;
   dccd2: number;
+  hraRent?: number;   // monthly rent
+  hraBasic?: number;  // monthly basic
+  metro?: boolean;
+  fy?: "2025-26" | "2026-27";
 }
 export interface TaxRegimeResult {
   taxable: number;
@@ -240,10 +244,27 @@ export interface TaxRegimeResult {
   cess: number;
   total: number;
   eff: number;
+  hraExempt?: number;
 }
 export interface TaxOut {
   newR: TaxRegimeResult;
   oldR: TaxRegimeResult;
+}
+
+/**
+ * HRA exemption (old regime, salaried) — annual.
+ * Minimum of: annual HRA received, rent - 10% basic, city% of basic.
+ * We approximate HRA received as the same city% of basic (typical CTC structure).
+ */
+export function hraExemption(rentMonthly: number, basicMonthly: number, metro: boolean): number {
+  const rent = num(rentMonthly) * 12;
+  const basic = num(basicMonthly) * 12;
+  if (rent <= 0 || basic <= 0) return 0;
+  const cityPct = metro ? 0.5 : 0.4;
+  const cityCap = basic * cityPct;
+  const rentMinus10 = Math.max(0, rent - basic * 0.1);
+  const hraReceivedApprox = cityCap; // assume CTC structures HRA at the cap
+  return Math.max(0, Math.min(hraReceivedApprox, rentMinus10, cityCap));
 }
 
 export function computeTax(inp: TaxInput): TaxOut {
@@ -251,6 +272,7 @@ export function computeTax(inp: TaxInput): TaxOut {
   const other = num(inp.other);
   const total = gross + other;
 
+  // FY 2025-26 and FY 2026-27 share the same new-regime framework (Budget 2025).
   const nTaxable = Math.max(0, total - (gross > 0 ? 75000 : 0) - num(inp.dccd2));
   const nBase = slabTax(nTaxable, NEW_SLABS);
   let nRebate = 0;
@@ -263,6 +285,7 @@ export function computeTax(inp: TaxInput): TaxOut {
   const nSur = surchargeWithRelief(nAfter, nTaxable, "new");
   const nCess = (nAfter + nSur) * 0.04;
 
+  const hraEx = hraExemption(num(inp.hraRent), num(inp.hraBasic), inp.metro ?? true);
   const oTaxable = Math.max(
     0,
     total -
@@ -270,8 +293,10 @@ export function computeTax(inp: TaxInput): TaxOut {
       Math.min(num(inp.d80c), 150000) -
       Math.min(num(inp.d80d), 75000) -
       Math.min(num(inp.dccd1b), 50000) -
-      num(inp.dccd2),
+      num(inp.dccd2) -
+      hraEx,
   );
+
   const oBase = slabTax(oTaxable, OLD_SLABS);
   const oRebate = oTaxable <= 5e5 ? Math.min(oBase, 12500) : 0;
   const oAfter = Math.max(0, oBase - oRebate);
@@ -296,7 +321,9 @@ export function computeTax(inp: TaxInput): TaxOut {
       cess: oCess,
       total: oAfter + oSur + oCess,
       eff: total > 0 ? ((oAfter + oSur + oCess) / total) * 100 : 0,
+      hraExempt: hraEx,
     },
+
   };
 }
 
