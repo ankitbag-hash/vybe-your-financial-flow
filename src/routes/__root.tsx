@@ -180,12 +180,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         { property: "og:type", content: "website" },
         { property: "og:url", content: "https://vybemoney.co.in" },
         { name: "twitter:card", content: "summary_large_image" },
-        { name: "twitter:title", content: "Vybe Money — Personal Finance & Wealth Planner for India" },
+        { name: "twitter:title", content: "Vybe Money — Personal Finance Planner for India" },
         {
           name: "twitter:description",
           content:
-            "SIP, Financial Freedom (FIRE), retirement, tax, portfolio and net worth — private and encrypted, made for India.",
+            "SIP, FIRE, retirement, tax and net worth in one calm, encrypted planner for India.",
         },
+
       ],
       links: [
         { rel: "stylesheet", href: appCss },
