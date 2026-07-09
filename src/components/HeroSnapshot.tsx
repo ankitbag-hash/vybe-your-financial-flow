@@ -167,12 +167,12 @@ export function HeroSnapshot() {
               {returning.streak > 0 ? ` ${returning.streak}-day streak.` : " let's keep it going."}
             </span>
           </div>
-          <a
-            href="#planner"
+          <Link
+            to="/app"
             className="shrink-0 rounded-full bg-sage text-cream text-xs font-semibold px-4 py-2 hover:bg-sage/90 transition-colors"
           >
             Open my plan →
-          </a>
+          </Link>
         </div>
       )}
 
@@ -236,12 +236,12 @@ export function HeroSnapshot() {
           </div>
 
           <div className="mt-5 flex flex-wrap gap-2">
-            <a
-              href="#planner"
+            <Link
+              to="/app"
               className="inline-flex items-center gap-1 rounded-full bg-ink text-cream text-sm font-semibold px-5 py-2.5 hover:bg-ink/90 transition-colors"
             >
               Build my full plan →
-            </a>
+            </Link>
             <button
               onClick={async () => {
                 try {
@@ -304,7 +304,7 @@ export function HeroSnapshot() {
               </div>
               <p className="mt-3 text-[11px] text-center text-ink-soft">
                 This is a snapshot. <Link to="/coach" className="underline text-sage">Ask the coach</Link> or{" "}
-                <a href="#planner" className="underline text-sage">build the full plan</a> for goals, tax, retirement.
+                <Link to="/app" className="underline text-sage">build the full plan</Link> for goals, tax, retirement.
               </p>
             </>
           )}

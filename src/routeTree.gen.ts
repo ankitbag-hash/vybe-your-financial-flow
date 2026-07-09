@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as WhatIfRouteImport } from './routes/what-if'
 import { Route as VybeScoreRouteImport } from './routes/vybe-score'
 import { Route as TaxPlannerRouteImport } from './routes/tax-planner'
+import { Route as StoryRouteImport } from './routes/story'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SipCalculatorRouteImport } from './routes/sip-calculator'
 import { Route as RetirementCalculatorRouteImport } from './routes/retirement-calculator'
@@ -19,6 +20,7 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as PlaybooksRouteImport } from './routes/playbooks'
 import { Route as NetWorthCalculatorRouteImport } from './routes/net-worth-calculator'
 import { Route as LifeOsRouteImport } from './routes/life-os'
+import { Route as LearnRouteImport } from './routes/learn'
 import { Route as InvestmentTrackerRouteImport } from './routes/investment-tracker'
 import { Route as FireCalculatorRouteImport } from './routes/fire-calculator'
 import { Route as DecideRouteImport } from './routes/decide'
@@ -27,6 +29,8 @@ import { Route as ConsultationRouteImport } from './routes/consultation'
 import { Route as CoachRouteImport } from './routes/coach'
 import { Route as BudgetPlannerRouteImport } from './routes/budget-planner'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as AppRouteImport } from './routes/app'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ApiCoachRouteImport } from './routes/api/coach'
@@ -45,6 +49,11 @@ const VybeScoreRoute = VybeScoreRouteImport.update({
 const TaxPlannerRoute = TaxPlannerRouteImport.update({
   id: '/tax-planner',
   path: '/tax-planner',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StoryRoute = StoryRouteImport.update({
+  id: '/story',
+  path: '/story',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -80,6 +89,11 @@ const NetWorthCalculatorRoute = NetWorthCalculatorRouteImport.update({
 const LifeOsRoute = LifeOsRouteImport.update({
   id: '/life-os',
   path: '/life-os',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LearnRoute = LearnRouteImport.update({
+  id: '/learn',
+  path: '/learn',
   getParentRoute: () => rootRouteImport,
 } as any)
 const InvestmentTrackerRoute = InvestmentTrackerRouteImport.update({
@@ -122,6 +136,16 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppRoute = AppRouteImport.update({
+  id: '/app',
+  path: '/app',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
   id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
@@ -144,6 +168,8 @@ const AuthenticatedAccountRoute = AuthenticatedAccountRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/app': typeof AppRoute
   '/auth': typeof AuthRoute
   '/budget-planner': typeof BudgetPlannerRoute
   '/coach': typeof CoachRoute
@@ -152,6 +178,7 @@ export interface FileRoutesByFullPath {
   '/decide': typeof DecideRoute
   '/fire-calculator': typeof FireCalculatorRoute
   '/investment-tracker': typeof InvestmentTrackerRoute
+  '/learn': typeof LearnRoute
   '/life-os': typeof LifeOsRoute
   '/net-worth-calculator': typeof NetWorthCalculatorRoute
   '/playbooks': typeof PlaybooksRoute
@@ -159,6 +186,7 @@ export interface FileRoutesByFullPath {
   '/retirement-calculator': typeof RetirementCalculatorRoute
   '/sip-calculator': typeof SipCalculatorRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/story': typeof StoryRoute
   '/tax-planner': typeof TaxPlannerRoute
   '/vybe-score': typeof VybeScoreRoute
   '/what-if': typeof WhatIfRoute
@@ -167,6 +195,8 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/app': typeof AppRoute
   '/auth': typeof AuthRoute
   '/budget-planner': typeof BudgetPlannerRoute
   '/coach': typeof CoachRoute
@@ -175,6 +205,7 @@ export interface FileRoutesByTo {
   '/decide': typeof DecideRoute
   '/fire-calculator': typeof FireCalculatorRoute
   '/investment-tracker': typeof InvestmentTrackerRoute
+  '/learn': typeof LearnRoute
   '/life-os': typeof LifeOsRoute
   '/net-worth-calculator': typeof NetWorthCalculatorRoute
   '/playbooks': typeof PlaybooksRoute
@@ -182,6 +213,7 @@ export interface FileRoutesByTo {
   '/retirement-calculator': typeof RetirementCalculatorRoute
   '/sip-calculator': typeof SipCalculatorRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/story': typeof StoryRoute
   '/tax-planner': typeof TaxPlannerRoute
   '/vybe-score': typeof VybeScoreRoute
   '/what-if': typeof WhatIfRoute
@@ -192,6 +224,8 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/about': typeof AboutRoute
+  '/app': typeof AppRoute
   '/auth': typeof AuthRoute
   '/budget-planner': typeof BudgetPlannerRoute
   '/coach': typeof CoachRoute
@@ -200,6 +234,7 @@ export interface FileRoutesById {
   '/decide': typeof DecideRoute
   '/fire-calculator': typeof FireCalculatorRoute
   '/investment-tracker': typeof InvestmentTrackerRoute
+  '/learn': typeof LearnRoute
   '/life-os': typeof LifeOsRoute
   '/net-worth-calculator': typeof NetWorthCalculatorRoute
   '/playbooks': typeof PlaybooksRoute
@@ -207,6 +242,7 @@ export interface FileRoutesById {
   '/retirement-calculator': typeof RetirementCalculatorRoute
   '/sip-calculator': typeof SipCalculatorRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/story': typeof StoryRoute
   '/tax-planner': typeof TaxPlannerRoute
   '/vybe-score': typeof VybeScoreRoute
   '/what-if': typeof WhatIfRoute
@@ -217,6 +253,8 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/about'
+    | '/app'
     | '/auth'
     | '/budget-planner'
     | '/coach'
@@ -225,6 +263,7 @@ export interface FileRouteTypes {
     | '/decide'
     | '/fire-calculator'
     | '/investment-tracker'
+    | '/learn'
     | '/life-os'
     | '/net-worth-calculator'
     | '/playbooks'
@@ -232,6 +271,7 @@ export interface FileRouteTypes {
     | '/retirement-calculator'
     | '/sip-calculator'
     | '/sitemap.xml'
+    | '/story'
     | '/tax-planner'
     | '/vybe-score'
     | '/what-if'
@@ -240,6 +280,8 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/about'
+    | '/app'
     | '/auth'
     | '/budget-planner'
     | '/coach'
@@ -248,6 +290,7 @@ export interface FileRouteTypes {
     | '/decide'
     | '/fire-calculator'
     | '/investment-tracker'
+    | '/learn'
     | '/life-os'
     | '/net-worth-calculator'
     | '/playbooks'
@@ -255,6 +298,7 @@ export interface FileRouteTypes {
     | '/retirement-calculator'
     | '/sip-calculator'
     | '/sitemap.xml'
+    | '/story'
     | '/tax-planner'
     | '/vybe-score'
     | '/what-if'
@@ -264,6 +308,8 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/_authenticated'
+    | '/about'
+    | '/app'
     | '/auth'
     | '/budget-planner'
     | '/coach'
@@ -272,6 +318,7 @@ export interface FileRouteTypes {
     | '/decide'
     | '/fire-calculator'
     | '/investment-tracker'
+    | '/learn'
     | '/life-os'
     | '/net-worth-calculator'
     | '/playbooks'
@@ -279,6 +326,7 @@ export interface FileRouteTypes {
     | '/retirement-calculator'
     | '/sip-calculator'
     | '/sitemap.xml'
+    | '/story'
     | '/tax-planner'
     | '/vybe-score'
     | '/what-if'
@@ -289,6 +337,8 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AboutRoute: typeof AboutRoute
+  AppRoute: typeof AppRoute
   AuthRoute: typeof AuthRoute
   BudgetPlannerRoute: typeof BudgetPlannerRoute
   CoachRoute: typeof CoachRoute
@@ -297,6 +347,7 @@ export interface RootRouteChildren {
   DecideRoute: typeof DecideRoute
   FireCalculatorRoute: typeof FireCalculatorRoute
   InvestmentTrackerRoute: typeof InvestmentTrackerRoute
+  LearnRoute: typeof LearnRoute
   LifeOsRoute: typeof LifeOsRoute
   NetWorthCalculatorRoute: typeof NetWorthCalculatorRoute
   PlaybooksRoute: typeof PlaybooksRoute
@@ -304,6 +355,7 @@ export interface RootRouteChildren {
   RetirementCalculatorRoute: typeof RetirementCalculatorRoute
   SipCalculatorRoute: typeof SipCalculatorRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  StoryRoute: typeof StoryRoute
   TaxPlannerRoute: typeof TaxPlannerRoute
   VybeScoreRoute: typeof VybeScoreRoute
   WhatIfRoute: typeof WhatIfRoute
@@ -331,6 +383,13 @@ declare module '@tanstack/react-router' {
       path: '/tax-planner'
       fullPath: '/tax-planner'
       preLoaderRoute: typeof TaxPlannerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/story': {
+      id: '/story'
+      path: '/story'
+      fullPath: '/story'
+      preLoaderRoute: typeof StoryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -380,6 +439,13 @@ declare module '@tanstack/react-router' {
       path: '/life-os'
       fullPath: '/life-os'
       preLoaderRoute: typeof LifeOsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/learn': {
+      id: '/learn'
+      path: '/learn'
+      fullPath: '/learn'
+      preLoaderRoute: typeof LearnRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/investment-tracker': {
@@ -438,6 +504,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/app': {
+      id: '/app'
+      path: '/app'
+      fullPath: '/app'
+      preLoaderRoute: typeof AppRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated': {
       id: '/_authenticated'
       path: ''
@@ -483,6 +563,8 @@ const AuthenticatedRouteRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AboutRoute: AboutRoute,
+  AppRoute: AppRoute,
   AuthRoute: AuthRoute,
   BudgetPlannerRoute: BudgetPlannerRoute,
   CoachRoute: CoachRoute,
@@ -491,6 +573,7 @@ const rootRouteChildren: RootRouteChildren = {
   DecideRoute: DecideRoute,
   FireCalculatorRoute: FireCalculatorRoute,
   InvestmentTrackerRoute: InvestmentTrackerRoute,
+  LearnRoute: LearnRoute,
   LifeOsRoute: LifeOsRoute,
   NetWorthCalculatorRoute: NetWorthCalculatorRoute,
   PlaybooksRoute: PlaybooksRoute,
@@ -498,6 +581,7 @@ const rootRouteChildren: RootRouteChildren = {
   RetirementCalculatorRoute: RetirementCalculatorRoute,
   SipCalculatorRoute: SipCalculatorRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  StoryRoute: StoryRoute,
   TaxPlannerRoute: TaxPlannerRoute,
   VybeScoreRoute: VybeScoreRoute,
   WhatIfRoute: WhatIfRoute,
