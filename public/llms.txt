@@ -1,6 +1,6 @@
 # Vybe Money
 
-> Vybe Money is a private, on-device personal finance and wealth planning platform for India. It brings together income and expense tracking, investment and portfolio management, SIP planning, retirement and FIRE calculators, tax planning (new vs old regime), credit card management and net worth tracking — all running fully in the browser, with no login and no data upload.
+> Vybe Money is a private, encrypted personal finance and wealth planning platform for India. It brings together income and expense tracking, investment and portfolio management, SIP planning, retirement and Financial Freedom (FIRE) calculators, tax planning (new vs old regime), credit card management and net worth tracking — all encrypted on your device, with an optional sign-in for encrypted cross-device sync. We see your email, never your numbers.
 
 Vybe Money is aimed at Gen Z, millennials and salaried professionals in India who want a calm, unified place to plan and understand their money — instead of juggling a dozen apps and spreadsheets.
 
