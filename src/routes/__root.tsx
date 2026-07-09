@@ -101,6 +101,26 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
+          "@type": "FinancialService",
+          name: "Vybe Money",
+          url: "https://vybemoney.co.in",
+          logo: "https://vybemoney.co.in/icon-512.png",
+          image: "https://vybemoney.co.in/og.jpg",
+          email: "contact@vybemoney.co.in",
+          areaServed: { "@type": "Country", name: "India" },
+          serviceType: [
+            "Personal finance planning",
+            "Retirement planning",
+            "Tax planning",
+            "Investment tracking",
+          ],
+          priceRange: "Free",
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
           "@type": "WebSite",
           name: "Vybe Money",
           url: "https://vybemoney.co.in",
@@ -113,6 +133,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         }),
       },
     ];
+
 
     if (gaId) {
       scripts.push(
