@@ -113,7 +113,12 @@ function AuthPage() {
           <Link to="/" className="font-display text-3xl text-sage">
             vybe<span className="text-terracotta">.</span>
           </Link>
-          <p className="mt-2 text-sm text-ink-soft">Sync your plan across every device.</p>
+          <p className="mt-3 text-sm text-ink">
+            Sign in with Google to keep your plan on all your devices.
+          </p>
+          <p className="mt-2 text-xs text-ink-soft leading-relaxed max-w-sm mx-auto">
+            🔒 Your financial details are encrypted on this device before they're stored. We hold your email — never your numbers.
+          </p>
         </div>
 
         <div className="bg-white border border-line rounded-2xl p-6 shadow-sm">
