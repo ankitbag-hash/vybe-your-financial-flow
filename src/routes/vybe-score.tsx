@@ -45,9 +45,9 @@ const BENCHMARKS: { emoji: string; label: string; target: string; note: string }
 function VybeScorePage() {
   return (
     <CalcPage
-      eyebrow="Vybe Score · India"
+      eyebrow="Vybe Score · your financial health, measured"
       title="Your money, rated 0 to 100."
-      intro="One honest number that answers the real question: am I doing okay with money? The Vybe Score blends seven benchmarks used by Indian personal-finance planners into a single, live score that reacts as you tweak your plan."
+      intro="One number from 0 to 100, built from seven things that matter: savings rate, emergency cover, debt load, insurance, investments, tax efficiency and goal progress. Sixty seconds."
       plannerTab="insights"
       cta="Check my Vybe Score"
       related={[
@@ -57,7 +57,29 @@ function VybeScorePage() {
         { to: "/net-worth-calculator", label: "Net Worth Tracker" },
       ]}
     >
-      <h2 className="font-display text-2xl">The seven benchmarks</h2>
+      <div className="rounded-3xl bg-cream-2 border border-line p-5 sm:p-6 not-prose">
+        <p className="font-display italic text-lg sm:text-xl text-ink leading-snug">
+          You know your weight. You know your CIBIL score. This is the number in between — how healthy your money actually is.
+        </p>
+        <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] font-mono uppercase tracking-widest">
+          <div className="rounded-full bg-terracotta/15 text-terracotta px-3 py-1.5 text-center">0–40 · Fragile</div>
+          <div className="rounded-full bg-butter/50 text-ink px-3 py-1.5 text-center">41–65 · Building</div>
+          <div className="rounded-full bg-sage/20 text-sage px-3 py-1.5 text-center">66–85 · On track</div>
+          <div className="rounded-full bg-sage/40 text-cream px-3 py-1.5 text-center">86–100 · Secure</div>
+        </div>
+        <div className="mt-4 grid sm:grid-cols-2 gap-3">
+          <div className="rounded-2xl bg-cream border border-line p-4">
+            <div className="text-sm text-ink-soft">Earning ₹60k/mo · saving ₹8k · no emergency fund</div>
+            <div className="mt-2 font-display text-2xl text-terracotta">41 · Building</div>
+          </div>
+          <div className="rounded-2xl bg-cream border border-line p-4">
+            <div className="text-sm text-ink-soft">Earning ₹90k/mo · saving ₹25k · four months of runway</div>
+            <div className="mt-2 font-display text-2xl text-sage">78 · On track</div>
+          </div>
+        </div>
+      </div>
+
+      <h2 className="font-display text-2xl mt-10">The seven benchmarks</h2>
       <p className="text-ink-soft">
         Each check maps to a widely used Indian personal-finance thumb rule. You get a 0–100 sub-score and a rating (excellent, good, okay, needs work, critical), plus a note on what to fix next.
       </p>
