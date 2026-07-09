@@ -592,12 +592,15 @@ function DashboardModule() {
               <button
                 key={m}
                 onClick={() => s.set("mood", m)}
+                aria-label={`Set money mood to ${m}`}
+                aria-pressed={s.mood === m}
                 className={`text-3xl px-3.5 py-2 rounded-2xl transition-transform hover:scale-110 ${
                   s.mood === m ? "bg-sage/15 ring-2 ring-sage" : "bg-cream-2"
                 }`}
               >
                 {m === "calm" ? "🌊" : m === "stressed" ? "😮‍💨" : "🚀"}
               </button>
+
             ))}
             <div className="ml-auto text-right">
               <div className="text-[10px] uppercase tracking-widest text-ink-soft">Streak</div>
