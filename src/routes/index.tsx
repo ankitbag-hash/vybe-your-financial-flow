@@ -8,7 +8,7 @@ const SITE = "https://vybemoney.co.in";
 const FAQS: { q: string; a: string }[] = [
   {
     q: "What is Vybe Money?",
-    a: "Vybe Money is a private, on-device personal finance and wealth planner for India. It combines SIP, FIRE, retirement, tax and portfolio calculators into a single connected app that runs entirely in your browser — no sign-up, no cloud, no tracking of your financial data.",
+    a: "Vybe Money is a personal finance and wealth planner for India. It combines SIP, FIRE, retirement, tax and portfolio calculators into a single connected app. Your financial numbers are encrypted on your device before they're stored — sign in with Google if you want your plan to sync across devices.",
   },
   {
     q: "How is the FIRE number calculated?",
