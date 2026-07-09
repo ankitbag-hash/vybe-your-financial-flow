@@ -592,12 +592,15 @@ function DashboardModule() {
               <button
                 key={m}
                 onClick={() => s.set("mood", m)}
+                aria-label={`Set money mood to ${m}`}
+                aria-pressed={s.mood === m}
                 className={`text-3xl px-3.5 py-2 rounded-2xl transition-transform hover:scale-110 ${
                   s.mood === m ? "bg-sage/15 ring-2 ring-sage" : "bg-cream-2"
                 }`}
               >
                 {m === "calm" ? "🌊" : m === "stressed" ? "😮‍💨" : "🚀"}
               </button>
+
             ))}
             <div className="ml-auto text-right">
               <div className="text-[10px] uppercase tracking-widest text-ink-soft">Streak</div>
@@ -1446,7 +1449,7 @@ function StocksModule() {
                     <td className="py-2 text-right tabular-nums">₹{x.ltp}</td>
                     <td className={`py-2 text-right tabular-nums ${p >= 0 ? "text-sage" : "text-terracotta"}`}>{fmtINR(p)}</td>
                     <td className="py-2 text-right">
-                      <button onClick={() => s.removeStock(x.id)} className="text-terracotta text-xs">✕</button>
+                      <button onClick={() => s.removeStock(x.id)} aria-label="Remove" className="text-terracotta text-xs">✕</button>
                     </td>
                   </tr>
                 );
@@ -1510,7 +1513,7 @@ function BankingModule() {
                 <td className="py-2 text-right tabular-nums">{fmtINR(b.balance)}</td>
                 <td className="py-2 text-right tabular-nums">{b.rate}%</td>
                 <td className="py-2 text-right">
-                  <button onClick={() => s.removeBank(b.id)} className="text-terracotta text-xs">✕</button>
+                  <button onClick={() => s.removeBank(b.id)} aria-label="Remove" className="text-terracotta text-xs">✕</button>
                 </td>
               </tr>
             ))}
@@ -1563,7 +1566,7 @@ function CardsModule() {
                   <div className="font-display text-xl truncate">{c.name}</div>
                   <div className="text-[11px] text-ink-soft">{c.network} · Bill on {c.billDay}</div>
                 </div>
-                <button onClick={() => s.removeCard(c.id)} className="text-terracotta text-xs">✕</button>
+                <button onClick={() => s.removeCard(c.id)} aria-label="Remove" className="text-terracotta text-xs">✕</button>
               </div>
               <div className="mt-3">
                 <div className="flex justify-between text-[11px] mb-1">
@@ -1871,7 +1874,7 @@ function MfInsightsModule() {
                 <td className="py-2 text-right tabular-nums">{fmtINR(m.value)}</td>
                 <td className="py-2 text-right tabular-nums">{total > 0 ? ((m.value / total) * 100).toFixed(1) : "0"}%</td>
                 <td className="py-2 text-[11px]">{m.isDirect ? <span className="text-sage">Direct</span> : <span className="text-terracotta">Regular +{m.extraER}%</span>}</td>
-                <td className="py-2 text-right"><button onClick={() => s.removeMF(m.id)} className="text-terracotta text-xs">✕</button></td>
+                <td className="py-2 text-right"><button onClick={() => s.removeMF(m.id)} aria-label="Remove" className="text-terracotta text-xs">✕</button></td>
               </tr>
             ))}
           </tbody>
@@ -1959,7 +1962,7 @@ function XirrModule() {
               <div key={f.id} className="flex items-center gap-3 text-sm">
                 <span className="font-mono text-xs w-24">{f.date}</span>
                 <span className={`font-mono tabular-nums flex-1 ${f.amount < 0 ? "text-terracotta" : "text-sage"}`}>{fmtFull(f.amount)}</span>
-                <button onClick={() => s.removeXirrFlow(f.id)} className="text-terracotta text-xs">✕</button>
+                <button onClick={() => s.removeXirrFlow(f.id)} aria-label="Remove" className="text-terracotta text-xs">✕</button>
               </div>
             ))}
           </div>
@@ -2065,7 +2068,7 @@ function DocumentsModule() {
                   <td className="py-2 text-[11px]">{d.kind}</td>
                   <td className={`py-2 font-mono text-xs ${soon ? "text-terracotta" : ""}`}>{d.expiry || "—"}</td>
                   <td className="py-2 text-[11px] text-ink-soft">{d.notes}</td>
-                  <td className="py-2 text-right"><button onClick={() => s.removeDoc(d.id)} className="text-terracotta text-xs">✕</button></td>
+                  <td className="py-2 text-right"><button onClick={() => s.removeDoc(d.id)} aria-label="Remove" className="text-terracotta text-xs">✕</button></td>
                 </tr>
               );
             })}
@@ -2110,7 +2113,7 @@ function LifeModule() {
               <div className="w-14 text-center font-mono text-xs text-ink-soft">{e.when}</div>
               <div className="flex-1 font-display text-lg">{e.label}</div>
               <div className="font-mono tabular-nums text-terracotta">{fmtINR(e.cost)}</div>
-              <button onClick={() => s.removeLifeEvent(e.id)} className="text-terracotta text-xs">✕</button>
+              <button onClick={() => s.removeLifeEvent(e.id)} aria-label="Remove" className="text-terracotta text-xs">✕</button>
             </li>
           ))}
         </ul>
