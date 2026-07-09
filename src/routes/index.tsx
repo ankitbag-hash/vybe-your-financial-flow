@@ -16,7 +16,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "Does Vybe Money store my data?",
-    a: "No. All data lives in your browser's local storage on this device. There is no login, no server-side database and no analytics on your financial numbers. You can export a JSON backup at any time.",
+    a: "Your financial numbers are encrypted on this device before anything is stored. If you sign in with Google, an encrypted copy syncs to our backend so your plan follows you across devices — we hold your email for your account, never your salary, savings or holdings. If you don't sign in, everything stays in your browser. You can export a JSON backup at any time.",
   },
   {
     q: "Which tax regime does the tax planner support?",
