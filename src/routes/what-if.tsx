@@ -140,8 +140,9 @@ function WhatIfPage() {
                   <div className="font-medium text-ink">{v.label}</div>
                   <div className="text-xs text-ink-soft mt-0.5">{v.note}</div>
                   <div className="text-xs mt-1 text-ink-soft">
-                    FIRE at age <span className="text-ink font-medium">{(age + v.result.years).toFixed(1)}</span>
+                    Financial Freedom at age <span className="text-ink font-medium">{(age + v.result.years).toFixed(1)}</span>
                   </div>
+
                 </div>
                 <div
                   className={`text-sm font-mono tabular-nums rounded-full px-3 py-1 ${
