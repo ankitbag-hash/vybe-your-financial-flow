@@ -152,11 +152,15 @@ const DEFAULT_STATE = {
   postRetReturn: 8,
   sipStepup: 8,
   taxRegime: "new" as const,
+  taxFY: "2025-26" as const,
   d80c: 150000,
   d80d: 25000,
   dccd1b: 50000,
   dccd2: 0,
   otherIncome: 0,
+  hraRent: 0,
+  hraBasic: 0,
+
   liabilities: 0,
   goals: [
     { id: uid(), name: "Home down payment", targetToday: 2000000, years: 5, inflation: 6, currentSaved: 300000 },
