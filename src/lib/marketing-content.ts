@@ -1,0 +1,199 @@
+// Shared marketing copy used across /, /story, /learn, /about.
+
+export const CHAPTERS: {
+  tab: string;
+  chapter: string;
+  emoji: string;
+  title: string;
+  story: string;
+  quote: string;
+  quoteBy: string;
+  tint: string;
+  accent: string;
+  cta: string;
+}[] = [
+  {
+    tab: "home",
+    chapter: "Chapter 1",
+    emoji: "🏠",
+    title: "Know where you stand — today.",
+    story:
+      "Before anything else, you need one honest number. Net worth, savings rate, a health score. Not a dashboard for a stranger — a mirror for you.",
+    quote: "You cannot manage what you do not measure.",
+    quoteBy: "Peter Drucker",
+    tint: "from-sage/15 to-cream-2",
+    accent: "text-sage",
+    cta: "See my snapshot",
+  },
+  {
+    tab: "plan",
+    chapter: "Chapter 2",
+    emoji: "🧭",
+    title: "Every rupee has a job. Every year has a plan.",
+    story:
+      "Salary lands, rent leaves, SIPs run. Map the flow, pick a tax regime, set goals, and see the year you're financially free — all on one page that agrees with itself.",
+    quote: "Do not save what is left after spending; spend what is left after saving.",
+    quoteBy: "Warren Buffett",
+    tint: "from-butter/25 to-cream-2",
+    accent: "text-terracotta",
+    cta: "Build my plan",
+  },
+  {
+    tab: "invest",
+    chapter: "Chapter 3",
+    emoji: "📈",
+    title: "Small SIPs. Long compounding. Quiet wealth.",
+    story:
+      "₹15,000 a month at 12% becomes ₹5.3 crore in 30 years. Boring in month 6. Life-changing in year 25. Track your portfolio, run SIPs, watch compounding do its slow magic.",
+    quote: "Compound interest is the eighth wonder of the world.",
+    quoteBy: "Attributed to Einstein",
+    tint: "from-sky/25 to-cream-2",
+    accent: "text-sage",
+    cta: "Grow my money",
+  },
+  {
+    tab: "insights",
+    chapter: "Chapter 4",
+    emoji: "✨",
+    title: "Meet your Vybe Score.",
+    story:
+      "One 0–100 number that answers the real question: am I doing okay? Seven benchmarks — savings rate, SIP rate, emergency fund, debt, retirement readiness, equity mix, life cover — each with a rating and a note on what to fix next.",
+    quote: "What gets measured, gets managed.",
+    quoteBy: "Peter Drucker",
+    tint: "from-terracotta/15 to-cream-2",
+    accent: "text-terracotta",
+    cta: "Check my score",
+  },
+  {
+    tab: "more",
+    chapter: "Chapter 5",
+    emoji: "💳",
+    title: "The small stuff that quietly adds up.",
+    story:
+      "Card waivers, bank rates, expiring documents. None of it is glamorous. All of it saves you a weekend of stress — and often, real money.",
+    quote: "Beware of little expenses; a small leak will sink a great ship.",
+    quoteBy: "Benjamin Franklin",
+    tint: "from-sage-soft to-cream-2",
+    accent: "text-sage",
+    cta: "Tidy up cards & docs",
+  },
+];
+
+export const TRUTHS: { big: string; label: string }[] = [
+  { big: "25×", label: "your yearly expense = financial independence" },
+  { big: "72÷r", label: "years for your money to double" },
+  { big: "8%", label: "avg. yearly SIP step-up that quietly doubles your total" },
+  { big: "🔒", label: "Encrypted on your device. We see your email, never your numbers." },
+];
+
+export const WHY_CARDS = [
+  {
+    h: "One brain, not twelve tabs",
+    p: "Change your salary once. Retirement, tax, SIPs — everything updates. Your numbers finally agree with each other.",
+  },
+  {
+    h: "Private by design",
+    p: "Your numbers are encrypted on this device before they're stored. We see your email — never your salary, savings or holdings.",
+  },
+  {
+    h: "Made for the long game",
+    p: "Not a trading app. Not a spend-tracker. A calm place to plan the next 30 years without hype.",
+  },
+];
+
+export const LESSONS: {
+  tag: string;
+  title: string;
+  body: string;
+  to: string;
+  read: string;
+}[] = [
+  {
+    tag: "This week",
+    title: "Why the 4% rule is a starting line, not a finish",
+    body: "It says you can withdraw 4% of your retirement pot each year, adjusted for inflation, and probably not run out for 30 years. Probably. In India, that number is closer to 3.5% — because inflation is higher and your retirement may be longer.",
+    to: "/fire-calculator",
+    read: "3 min",
+  },
+  {
+    tag: "Last week",
+    title: "SIP vs lump sum — the honest answer",
+    body: "If you have the money today and a long horizon, lump sum wins most of the time. SIPs win when you don't have the money today, or when the market has just made you nervous. That's not math — that's biology.",
+    to: "/sip-calculator",
+    read: "2 min",
+  },
+  {
+    tag: "Two weeks ago",
+    title: "New regime vs old — a 90-second test",
+    body: "Add up your 80C, 80D, HRA, home loan interest and NPS. If that total is above about ₹4 lakh a year, the old regime is often still the cheaper choice. Below that, the new regime almost always wins.",
+    to: "/tax-planner",
+    read: "2 min",
+  },
+  {
+    tag: "Earlier",
+    title: "The emergency fund isn't an investment",
+    body: "It's insurance you pay for with lost returns. Six months of expenses in a liquid fund or sweep FD isn't lazy money — it's the reason a bad month doesn't turn into a broken decade.",
+    to: "/budget-planner",
+    read: "2 min",
+  },
+  {
+    tag: "Earlier",
+    title: "Credit cards are a tool, not a trap",
+    body: "Used badly, 42% interest. Used well, 1–5% cashback on money you were going to spend anyway. The switch happens on one habit: full payment, every month, no exceptions.",
+    to: "/credit-cards",
+    read: "3 min",
+  },
+  {
+    tag: "Earlier",
+    title: "Your Vybe Score in 60 seconds",
+    body: "Seven inputs, one number. Not a credit score — a life score. Savings rate, runway, debt, cover, investments, tax, goals. It tells you what to fix next, in order.",
+    to: "/vybe-score",
+    read: "1 min",
+  },
+];
+
+export const FAQS: { q: string; a: string }[] = [
+  {
+    q: "What is Vybe Money?",
+    a: "Vybe Money is a personal finance and wealth planner for India. It combines SIP, FIRE, retirement, tax and portfolio calculators into a single connected app. Your financial numbers are encrypted on your device before they're stored — sign in with Google if you want your plan to sync across devices.",
+  },
+  {
+    q: "How is the FIRE number calculated?",
+    a: "Financial Independence, Retire Early (FIRE) uses the 25× rule: your target amount is roughly 25 times your yearly expenses, based on a safe withdrawal rate of about 4%. Vybe Money adjusts this for Indian inflation, your current age and target retirement age.",
+  },
+  {
+    q: "Does Vybe Money store my data?",
+    a: "Your financial numbers are encrypted on this device before anything is stored. If you sign in with Google, an encrypted copy syncs to our backend so your plan follows you across devices — we hold your email for your account, never your salary, savings or holdings. If you don't sign in, everything stays in your browser. You can export a JSON backup at any time.",
+  },
+  {
+    q: "Which tax regime does the tax planner support?",
+    a: "The tax planner supports both the new and old Indian income tax regimes for FY 2025-26 & FY 2026-27, including standard deduction, 80C, 80D, HRA exemption, NPS (80CCD-1B and 80CCD-2), rebate under 87A, surcharge with marginal relief and 4% health & education cess.",
+  },
+  {
+    q: "Is this financial advice?",
+    a: "No. Vybe Money is a planning aid. The calculators use standard financial formulas (SIP FV, XIRR, EMI, FIRE, tax slabs) to help you think clearly about money. Please consult a SEBI-registered advisor for personalised advice.",
+  },
+  {
+    q: "Is VybeMoney the same as 'Vibe Money'?",
+    a: "Yes. The official spelling of our platform is VybeMoney (also written as Vybe Money), but many people search for it as 'Vibe Money', 'vibe money india' or 'vibe finance'. Same product, same team.",
+  },
+  {
+    q: "What is a SIP and how does the SIP calculator work?",
+    a: "A Systematic Investment Plan (SIP) invests a fixed amount every month into mutual funds. The SIP calculator projects the future value using compound growth, supports annual step-up (say 10%) and blended expected returns across equity, debt and gold.",
+  },
+  {
+    q: "Do you offer 1:1 consultations?",
+    a: "Yes. A 15-minute private money consultation is available for a limited-period introductory price of ₹199 (regular ₹1,999). Book from the consultation page — payment is handled by Razorpay and a Google Meet link is shared within 24 hours.",
+  },
+];
+
+export const CALCULATORS: { to: string; t: string }[] = [
+  { to: "/vybe-score", t: "Vybe Score" },
+  { to: "/sip-calculator", t: "SIP Calculator" },
+  { to: "/fire-calculator", t: "Financial Freedom (FIRE)" },
+  { to: "/retirement-calculator", t: "Retirement Calculator" },
+  { to: "/net-worth-calculator", t: "Net Worth Tracker" },
+  { to: "/budget-planner", t: "Budget Planner" },
+  { to: "/tax-planner", t: "Tax Planner (FY 2025-26 & 2026-27)" },
+  { to: "/investment-tracker", t: "Portfolio / Investment Tracker" },
+];
