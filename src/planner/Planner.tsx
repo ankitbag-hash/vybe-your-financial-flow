@@ -832,12 +832,31 @@ function TaxModule() {
     d80d: s.d80d,
     dccd1b: s.dccd1b,
     dccd2: s.dccd2,
+    hraRent: s.hraRent,
+    hraBasic: s.hraBasic,
+    metro: s.metro,
+    fy: s.taxFY,
   });
   const better = t.newR.total <= t.oldR.total ? "new" : "old";
 
   return (
     <ModuleWrap>
-      <ModuleHead emoji="📋" title="Taxes" desc="Old vs new regime · FY 25-26 · surcharge, cess & 87A rebate baked in" />
+      <ModuleHead emoji="📋" title="Taxes" desc={`Old vs new regime · FY ${s.taxFY} · surcharge, cess, 87A rebate & HRA baked in`} />
+
+      <div className="mb-4 flex flex-wrap items-center gap-2">
+        <span className="text-[11px] font-mono uppercase tracking-widest text-ink-soft">Financial year</span>
+        <Chip active={s.taxFY === "2025-26"} onClick={() => s.set("taxFY", "2025-26")}>
+          FY 2025-26
+        </Chip>
+        <Chip active={s.taxFY === "2026-27"} onClick={() => s.set("taxFY", "2026-27")}>
+          FY 2026-27
+        </Chip>
+        <span className="text-[11px] text-ink-soft">
+          {s.taxFY === "2026-27"
+            ? "Budget 2025 kept the new-regime slabs unchanged for FY 26-27."
+            : "Current filing year."}
+        </span>
+      </div>
 
       <div className="grid gap-4 lg:grid-cols-2">
         <Card>
@@ -861,6 +880,21 @@ function TaxModule() {
             <Field label="80CCD(2) employer NPS" hint="Both regimes">
               <NumInput value={s.dccd2} onChange={(v) => s.set("dccd2", v)} step={5000} prefix="₹" />
             </Field>
+            <Field label="Monthly rent paid" hint="Old only · HRA">
+              <NumInput value={s.hraRent} onChange={(v) => s.set("hraRent", v)} step={1000} prefix="₹" />
+            </Field>
+            <Field label="Monthly basic salary" hint="Old only · HRA">
+              <NumInput value={s.hraBasic} onChange={(v) => s.set("hraBasic", v)} step={2000} prefix="₹" />
+            </Field>
+          </div>
+          <div className="mt-3 flex items-center gap-2">
+            <Chip active={s.metro} onClick={() => s.set("metro", true)}>Metro (50%)</Chip>
+            <Chip active={!s.metro} onClick={() => s.set("metro", false)}>Non-metro (40%)</Chip>
+            {t.oldR.hraExempt ? (
+              <span className="text-[11px] text-ink-soft">
+                HRA exemption: <span className="tabular-nums font-semibold">{fmtINR(t.oldR.hraExempt)}</span>/yr
+              </span>
+            ) : null}
           </div>
           <div className="mt-4 flex gap-2">
             <Chip active={s.taxRegime === "new"} onClick={() => s.set("taxRegime", "new")}>
@@ -871,6 +905,7 @@ function TaxModule() {
             </Chip>
           </div>
         </Card>
+
 
         <Card>
           <CardTitle>Verdict</CardTitle>
