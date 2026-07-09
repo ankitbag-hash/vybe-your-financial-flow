@@ -195,7 +195,7 @@ const DEFAULT_STATE = {
     { id: uid(), when: "2027-06", label: "Marriage", cost: 1500000 },
   ] as LifeEvent[],
   mood: "calm" as const,
-  streak: 12,
+  streak: 0,
 };
 
 export const usePlanner = create<PlannerState>()(

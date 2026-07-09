@@ -153,7 +153,8 @@ export function HeroSnapshot() {
   const savings = Math.round(income * (1 - expenseRatio));
   const fireCorpus = Math.round(income * expenseRatio * 12 * 25);
 
-  const shareText = `My Vybe Score: ${score}/100 — ${band}. Took 60 seconds. Worth checking yours: vybemoney.co.in`;
+  const rateLabel = `${Math.round((1 - expenseRatio) * 100)}%`;
+  const shareText = `My Vybe Score is ${score}/100 — ${band}. Saving ${rateLabel} of my income (${fmtINR(savings)}/mo). What's yours? Check in 15 seconds → vybemoney.co.in`;
 
   return (
     <section id="snapshot" className="px-4 sm:px-6 pt-8 pb-6 max-w-6xl mx-auto">
