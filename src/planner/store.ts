@@ -71,11 +71,15 @@ export interface PlannerState {
 
   // Tax
   taxRegime: "new" | "old";
+  taxFY: "2025-26" | "2026-27";
   d80c: number;
   d80d: number;
   dccd1b: number;
   dccd2: number;
   otherIncome: number;
+  hraRent: number;     // monthly rent paid
+  hraBasic: number;    // monthly basic salary
+
 
   // Liabilities
   liabilities: number;
