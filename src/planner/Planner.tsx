@@ -50,12 +50,13 @@ export function Card({ children, className = "" }: { children: ReactNode; classN
   );
 }
 
-export function CardTitle({ children }: { children: ReactNode }) {
+export function CardTitle({ children, title }: { children: ReactNode; title?: string }) {
   return (
-    <h4 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-sage mb-4">
+    <h4 title={title} className="text-[11px] font-semibold uppercase tracking-[0.14em] text-sage mb-4">
       {children}
     </h4>
   );
+
 }
 
 export function Stat({
