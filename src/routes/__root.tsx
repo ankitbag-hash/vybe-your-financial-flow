@@ -162,7 +162,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         {
           name: "twitter:description",
           content:
-            "SIP, FIRE, retirement, tax, portfolio and net worth — private and on-device, made for India.",
+            "SIP, Financial Freedom (FIRE), retirement, tax, portfolio and net worth — private and encrypted, made for India.",
         },
       ],
       links: [
