@@ -104,7 +104,7 @@ function WhatIfPage() {
           <h2 className="font-display text-xl">Your base case</h2>
           <NumberField label="Current age" value={age} onChange={setAge} min={20} max={60} />
           <NumberField label="Monthly SIP (₹)" value={sip} onChange={setSip} min={0} max={500000} step={1000} format="inr" />
-          <NumberField label="Current corpus (₹)" value={corpus} onChange={setCorpus} min={0} max={50000000} step={10000} format="inr" />
+          <NumberField label="Total savings & investments today (₹)" value={corpus} onChange={setCorpus} min={0} max={50000000} step={10000} format="inr" />
           <NumberField label="Monthly expense (₹)" value={expense} onChange={setExpense} min={5000} max={500000} step={1000} format="inr" />
           <NumberField label="Target retirement age" value={retAge} onChange={setRetAge} min={35} max={70} />
           <div>
