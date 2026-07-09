@@ -637,7 +637,12 @@ function OverviewModule() {
     d80d: s.d80d,
     dccd1b: s.dccd1b,
     dccd2: s.dccd2,
+    hraRent: s.hraRent,
+    hraBasic: s.hraBasic,
+    metro: s.metro,
+    fy: s.taxFY,
   });
+
 
   return (
     <ModuleWrap>
