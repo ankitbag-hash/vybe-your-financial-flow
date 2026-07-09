@@ -723,9 +723,9 @@ function Vybe() {
           The <Link to="/budget-planner" className="text-sage underline">budget planner</Link> uses the 50 / 30 / 20 framework — 50% needs, 30% wants, 20% savings — as a soft anchor rather than a rigid rule. It ties directly into your savings rate, which is the single most predictive number for when you'll reach financial independence. A household saving 40% of take-home pay reaches FI in roughly 22 years, versus almost 50 years at a 10% savings rate. That gap is the actual point of budgeting.
         </p>
 
-        <h3 className="mt-10 font-display text-2xl">Privacy is the default, not a feature</h3>
+        <h3 className="mt-10 font-display text-2xl">How your data stays yours</h3>
         <p className="mt-3 text-ink-soft">
-          Vybe Money does not require an account. There is no email, no OTP, no server-side profile. Every number you enter is stored in your browser's local storage on this device, and only there. You can export a JSON backup from the Planner and restore it later, on any device. If you clear browser data, your Vybe Money data is cleared too — which is exactly the trade-off if privacy is what you want.
+          Your financial numbers — salary, savings, holdings, goals — are encrypted on this device before anything is stored. We hold your email for your account; nothing about your money is readable to us. No data is ever sold, shared or used to sell you products. If you don't sign in, everything stays in your browser and you can export a JSON backup any time. Signing in only adds cross-device sync — the encryption stays.
         </p>
 
         <h3 className="mt-10 font-display text-2xl">A note on the name</h3>
