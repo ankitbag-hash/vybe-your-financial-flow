@@ -284,10 +284,28 @@ export function HeroSnapshot() {
           </div>
 
           {touched && (
-            <p className="mt-3 text-[11px] text-center text-ink-soft">
-              This is a snapshot. <Link to="/coach" className="underline text-sage">Ask the coach</Link> or{" "}
-              <a href="#planner" className="underline text-sage">build the full plan</a> for goals, tax, retirement.
-            </p>
+            <>
+              <div className="mt-4 flex flex-wrap justify-center gap-2">
+                <a
+                  href={`https://wa.me/?text=${encodeURIComponent(shareText)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-sage/15 border border-sage/30 text-sage text-xs font-semibold px-3 py-1.5 hover:bg-sage/25 transition-colors"
+                >
+                  💬 Share on WhatsApp
+                </a>
+                <Link
+                  to="/auth"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-cream-2 border border-line text-ink text-xs font-medium px-3 py-1.5 hover:border-sage/40 transition-colors"
+                >
+                  🔒 Sign in to track this score over time
+                </Link>
+              </div>
+              <p className="mt-3 text-[11px] text-center text-ink-soft">
+                This is a snapshot. <Link to="/coach" className="underline text-sage">Ask the coach</Link> or{" "}
+                <a href="#planner" className="underline text-sage">build the full plan</a> for goals, tax, retirement.
+              </p>
+            </>
           )}
         </div>
       </div>
