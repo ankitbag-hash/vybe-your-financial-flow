@@ -110,7 +110,7 @@ function VybeScorePage() {
 
       <h2 className="font-display text-2xl mt-8">Live "what-if" scenarios</h2>
       <p className="text-ink-soft">
-        Inside the Insights tab, four sliders let you simulate a SIP bump, a delayed retirement, a higher expected return, or a lower spend — and see the projected impact on your Vybe Score, retirement corpus and FIRE age instantly. Your saved plan never changes; it's a sandbox for the "what if I just…" questions everyone asks.
+        Inside the Insights tab, four sliders let you simulate a SIP bump, a delayed retirement, a higher expected return, or a lower spend — and see the projected impact on your Vybe Score, retirement target amount and Financial Freedom (FIRE) age instantly. Your saved plan never changes; it's a sandbox for the "what if I just…" questions everyone asks.
       </p>
 
       <h2 className="font-display text-2xl mt-8">How your data stays yours</h2>
