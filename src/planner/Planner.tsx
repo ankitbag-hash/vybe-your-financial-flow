@@ -2347,7 +2347,7 @@ function WhatIfModule() {
 
   return (
     <ModuleWrap>
-      <ModuleHead emoji="🔮" title="What-If scenarios" desc="Nudge four levers. See how your Vybe Score, retirement corpus and FIRE year shift — without changing your saved plan." />
+      <ModuleHead emoji="🔮" title="What-If scenarios" desc="Nudge four levers. See how your Vybe Score, retirement target amount and Financial Freedom (FIRE) year shift — without changing your saved plan." />
 
       <Card className="mb-4">
         <CardTitle>Move the levers</CardTitle>
