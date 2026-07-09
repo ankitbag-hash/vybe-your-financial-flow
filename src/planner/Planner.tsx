@@ -2378,8 +2378,8 @@ function WhatIfModule() {
           <Bar pct={scenario.score.overall} tone={scoreDelta >= 0 ? "sage" : "terracotta"} />
         </Card>
         <Card>
-          <CardTitle>Retirement corpus</CardTitle>
-          <div className="text-[11px] text-ink-soft">Projected at retire age</div>
+          <CardTitle title="The total amount you'll need at retirement so it can generate income for life.">Retirement target amount</CardTitle>
+          <div className="text-[11px] text-ink-soft">Projected at retirement age</div>
           <div className="font-display text-2xl tabular-nums mt-1">{fmtINR(scenario.proj)}</div>
           <div className="text-[11px] text-ink-soft mt-1">Need: {fmtINR(scenario.need)}</div>
           <div className={`text-xs font-mono mt-1 ${covScen >= covBase ? "text-sage" : "text-terracotta"}`}>
@@ -2388,8 +2388,9 @@ function WhatIfModule() {
           <Bar pct={covScen} tone={covScen >= 100 ? "sage" : "butter"} />
         </Card>
         <Card>
-          <CardTitle>FIRE year</CardTitle>
+          <CardTitle title="FIRE = Financial Independence, Retire Early. The age you hit 25× yearly expense.">Financial Freedom year</CardTitle>
           <div className="text-[11px] text-ink-soft">Age you hit your number</div>
+
           <div className="font-display text-2xl tabular-nums mt-1">
             {scenario.fireAge != null ? `Age ${scenario.fireAge}` : "Beyond 100"}
           </div>
