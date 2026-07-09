@@ -597,8 +597,8 @@ function Vybe() {
               p: "Change your salary once. Retirement, tax, SIPs — everything updates. Your numbers finally agree with each other.",
             },
             {
-              h: "Private by default",
-              p: "No signup. No cloud. Data lives in your browser. Close the tab, and it's still yours.",
+              h: "Private by design",
+              p: "Your numbers are encrypted on this device before they're stored. We see your email — never your salary, savings or holdings.",
             },
             {
               h: "Made for the long game",
