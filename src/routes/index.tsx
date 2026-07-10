@@ -267,23 +267,8 @@ function Landing() {
         </ul>
       </section>
 
-      {/* Story teaser — single band */}
-      <section className="px-4 sm:px-6 pb-14 max-w-4xl mx-auto">
-        <Link
-          to="/story"
-          className="group block rounded-3xl bg-gradient-to-br from-sage/10 to-butter/25 border border-line px-6 py-8 sm:px-10 sm:py-10 text-center hover:from-sage/15 transition-colors"
-        >
-          <div className="text-[11px] font-mono uppercase tracking-widest text-sage">
-            The money story, in five moves
-          </div>
-          <p className="mt-3 font-display text-xl sm:text-2xl leading-snug text-ink">
-            From your first salary to the year you stop needing one.
-          </p>
-          <div className="mt-4 text-sm font-semibold text-terracotta group-hover:underline">
-            Read the story →
-          </div>
-        </Link>
-      </section>
+
+
 
       {/* Consultation strip — one line */}
       <section className="px-4 sm:px-6 pb-14 max-w-4xl mx-auto text-center">
