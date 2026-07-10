@@ -3,7 +3,9 @@ import { useEffect } from "react";
 import { HeroSnapshot } from "@/components/HeroSnapshot";
 import { MarketingNav } from "@/components/MarketingNav";
 import { MarketingFooter } from "@/components/MarketingFooter";
-import { LESSONS, FAQS, CALCULATORS } from "@/lib/marketing-content";
+import { Chapters } from "@/components/Chapters";
+import { LESSONS, FAQS, CALCULATORS, WHY_CARDS } from "@/lib/marketing-content";
+
 
 const SITE = "https://vybemoney.co.in";
 
