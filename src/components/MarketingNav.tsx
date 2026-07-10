@@ -76,14 +76,16 @@ export function MarketingNav() {
           <nav className="max-w-6xl mx-auto px-4 py-3 flex flex-col gap-1 text-sm">
             {links.map((l) => (
               <Link
-                key={l.to}
+                key={`${l.to}${l.hash ?? ""}`}
                 to={l.to}
+                hash={l.hash}
                 onClick={() => setOpen(false)}
                 className="px-3 py-2 rounded-lg text-ink hover:bg-cream-2 transition-colors"
               >
                 {l.label}
               </Link>
             ))}
+
             <div className="mt-1 border-t border-line/70 pt-2">
               <div className="px-3 pb-1 text-[10px] font-mono uppercase tracking-widest text-ink-soft">
                 Calculators
