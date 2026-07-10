@@ -33,10 +33,11 @@ export function MarketingFooter() {
 
           <div className="mt-6 text-[10px] font-mono uppercase tracking-widest text-ink-soft mb-3">Product</div>
           <ul className="space-y-1.5 text-ink">
-            <li><Link to="/app" className="hover:text-sage transition-colors">Open the app</Link></li>
+            <li><Link to="/" hash="chapters" className="hover:text-sage transition-colors">The five chapters</Link></li>
             <li><Link to="/vybe-score" className="hover:text-sage transition-colors">Vybe Score</Link></li>
             <li><Link to="/about" hash="privacy" className="hover:text-sage transition-colors">How your data stays yours</Link></li>
           </ul>
+
         </div>
 
         <div>

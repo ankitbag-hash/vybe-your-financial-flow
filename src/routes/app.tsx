@@ -1,37 +1,25 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { Planner } from "@/planner/Planner";
-import { MarketingNav } from "@/components/MarketingNav";
-import { MarketingFooter } from "@/components/MarketingFooter";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
-const SITE = "https://vybemoney.co.in";
-
+/**
+ * The connected planner used to live here. It now lives inside the five
+ * chapters on the homepage. Any legacy /app URL (with or without a
+ * #tab=... hash) redirects to the matching chapter so indexed links and
+ * external bookmarks keep working.
+ */
 export const Route = createFileRoute("/app")({
-  head: () => ({
-    meta: [
-      { title: "Open the app — Vybe Money" },
-      {
-        name: "description",
-        content:
-          "The connected Vybe Money planner — Home, Plan, Invest, Insights and Cards in one calm, encrypted app for India.",
-      },
-      { property: "og:title", content: "Open the app — Vybe Money" },
-      { property: "og:description", content: "Your full connected planner: Home, Plan, Invest, Insights, Cards." },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: `${SITE}/app` },
-    ],
-    links: [{ rel: "canonical", href: `${SITE}/app` }],
-  }),
-  component: AppPage,
+  beforeLoad: ({ location }) => {
+    const tabToChapter: Record<string, string> = {
+      home: "chapter-1",
+      plan: "chapter-2",
+      invest: "chapter-3",
+      insights: "chapter-4",
+      more: "chapter-5",
+      cards: "chapter-5",
+    };
+    const h = (location.hash ?? "").replace(/^#/, "");
+    const tabMatch = /^tab=([a-z]+)$/.exec(h);
+    const hash = tabMatch && tabToChapter[tabMatch[1]] ? tabToChapter[tabMatch[1]] : "chapter-1";
+    throw redirect({ to: "/", hash, replace: true });
+  },
+  component: () => null,
 });
-
-function AppPage() {
-  return (
-    <div className="min-h-screen bg-cream text-ink selection:bg-sage/20">
-      <MarketingNav />
-      <main className="px-3 sm:px-6 pt-6 pb-16 max-w-6xl mx-auto">
-        <Planner />
-      </main>
-      <MarketingFooter />
-    </div>
-  );
-}

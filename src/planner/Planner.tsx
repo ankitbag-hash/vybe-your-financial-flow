@@ -2471,13 +2471,14 @@ function WhatIfModule() {
   );
 }
 
-const TABS: { key: string; label: string; emoji: string; modules: (() => ReactElement)[] }[] = [
+export const TABS: { key: string; label: string; emoji: string; modules: (() => ReactElement)[] }[] = [
   { key: "home", label: "Home", emoji: "🏠", modules: [DashboardModule, OverviewModule] },
   { key: "plan", label: "Plan", emoji: "🧭", modules: [CashflowModule, SpendingModule, RetirementModule, GoalsModule, TaxModule, ProjectionsModule] },
   { key: "invest", label: "Invest", emoji: "📈", modules: [PortfolioModule, StocksModule, MfInsightsModule, CalculatorsModule] },
   { key: "insights", label: "Insights", emoji: "✨", modules: [InsightsModule, WhatIfModule, HealthModule, XirrModule] },
   { key: "more", label: "Cards", emoji: "💳", modules: [CardsModule, BankingModule, DocumentsModule, LifeModule, WrappedModule, SettingsModule] },
 ];
+
 
 
 

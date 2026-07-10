@@ -3,7 +3,9 @@ import { useEffect } from "react";
 import { HeroSnapshot } from "@/components/HeroSnapshot";
 import { MarketingNav } from "@/components/MarketingNav";
 import { MarketingFooter } from "@/components/MarketingFooter";
-import { LESSONS, FAQS, CALCULATORS } from "@/lib/marketing-content";
+import { Chapters } from "@/components/Chapters";
+import { LESSONS, FAQS, CALCULATORS, WHY_CARDS } from "@/lib/marketing-content";
+
 
 const SITE = "https://vybemoney.co.in";
 
@@ -73,16 +75,27 @@ export const Route = createFileRoute("/")({
 });
 
 function Landing() {
-  // Legacy hash URLs (#tab=plan etc.) used to switch the embedded planner.
-  // The planner now lives at /app — redirect any legacy anchor there so
-  // indexed links keep working.
+  // Legacy hash URLs used to switch between the embedded planner tabs.
+  // The planner now lives inside the five chapters on this page, so
+  // rewrite legacy anchors to the matching #chapter-N.
   useEffect(() => {
     if (typeof window === "undefined") return;
     const h = window.location.hash;
-    if (h && /^#tab=/.test(h)) {
-      window.location.replace(`/app${h}`);
+    const tabToChapter: Record<string, string> = {
+      home: "chapter-1",
+      plan: "chapter-2",
+      invest: "chapter-3",
+      insights: "chapter-4",
+      more: "chapter-5",
+      cards: "chapter-5",
+    };
+    const m = /^#tab=([a-z]+)$/.exec(h);
+    if (m && tabToChapter[m[1]]) {
+      window.history.replaceState(null, "", `#${tabToChapter[m[1]]}`);
+      window.dispatchEvent(new HashChangeEvent("hashchange"));
     } else if (h === "#planner") {
-      window.location.replace("/app");
+      window.history.replaceState(null, "", "#chapter-1");
+      window.dispatchEvent(new HashChangeEvent("hashchange"));
     }
   }, []);
 
@@ -112,19 +125,22 @@ function Landing() {
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link
-            to="/app"
+            to="/"
+            hash="chapter-1"
             className="px-6 py-3 rounded-full bg-sage text-cream font-semibold text-sm hover:bg-sage/90 transition-colors"
           >
             Start with my snapshot →
           </Link>
           <Link
-            to="/story"
+            to="/"
+            hash="chapters"
             className="px-6 py-3 rounded-full border border-ink/15 text-ink font-semibold text-sm hover:bg-cream-2 transition-colors"
           >
             Read the story first
           </Link>
         </div>
       </section>
+
 
       {/* 15-second Vybe Score */}
       <HeroSnapshot />
@@ -162,16 +178,17 @@ function Landing() {
         </div>
         <div className="grid grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-3">
           {[
-            { emoji: "🎓", label: "Student", to: "/sip-calculator" },
-            { emoji: "💼", label: "First salary", to: "/vybe-score" },
-            { emoji: "🏠", label: "Household", to: "/budget-planner" },
-            { emoji: "🧭", label: "Mid-career", to: "/net-worth-calculator" },
-            { emoji: "👶", label: "New parent", to: "/sip-calculator" },
-            { emoji: "🌅", label: "Retirement", to: "/retirement-calculator" },
+            { emoji: "🎓", label: "Student", to: "/sip-calculator" as const, hash: undefined },
+            { emoji: "💼", label: "First salary", to: "/" as const, hash: "chapter-4" },
+            { emoji: "🏠", label: "Household", to: "/budget-planner" as const, hash: undefined },
+            { emoji: "🧭", label: "Mid-career", to: "/" as const, hash: "chapter-1" },
+            { emoji: "👶", label: "New parent", to: "/" as const, hash: "chapter-2" },
+            { emoji: "🌅", label: "Retirement", to: "/retirement-calculator" as const, hash: undefined },
           ].map((p) => (
             <Link
               key={p.label}
               to={p.to}
+              hash={p.hash}
               className="rounded-2xl border border-line bg-cream-2 px-3 py-3 sm:px-4 sm:py-4 hover:border-sage/40 hover:bg-cream transition-colors flex items-center gap-2"
             >
               <span className="text-lg shrink-0" aria-hidden>{p.emoji}</span>
@@ -181,6 +198,22 @@ function Landing() {
           ))}
         </div>
       </section>
+
+      {/* Why Vybe — slim strip directly above the chapters */}
+      <section className="px-4 sm:px-6 pb-8 max-w-6xl mx-auto">
+        <div className="grid md:grid-cols-3 gap-3">
+          {WHY_CARDS.map((b) => (
+            <div key={b.h} className="rounded-2xl border border-line bg-cream-2 p-5">
+              <h3 className="font-display text-lg">{b.h}</h3>
+              <p className="mt-1.5 text-sm text-ink-soft leading-relaxed">{b.p}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* THE FIVE CHAPTERS — planner embedded, one accordion per chapter */}
+      <Chapters />
+
 
       {/* Money, Explained — featured only */}
       <section className="px-4 sm:px-6 pb-14 max-w-4xl mx-auto">
@@ -234,23 +267,8 @@ function Landing() {
         </ul>
       </section>
 
-      {/* Story teaser — single band */}
-      <section className="px-4 sm:px-6 pb-14 max-w-4xl mx-auto">
-        <Link
-          to="/story"
-          className="group block rounded-3xl bg-gradient-to-br from-sage/10 to-butter/25 border border-line px-6 py-8 sm:px-10 sm:py-10 text-center hover:from-sage/15 transition-colors"
-        >
-          <div className="text-[11px] font-mono uppercase tracking-widest text-sage">
-            The money story, in five moves
-          </div>
-          <p className="mt-3 font-display text-xl sm:text-2xl leading-snug text-ink">
-            From your first salary to the year you stop needing one.
-          </p>
-          <div className="mt-4 text-sm font-semibold text-terracotta group-hover:underline">
-            Read the story →
-          </div>
-        </Link>
-      </section>
+
+
 
       {/* Consultation strip — one line */}
       <section className="px-4 sm:px-6 pb-14 max-w-4xl mx-auto text-center">
@@ -276,7 +294,10 @@ function Landing() {
         </div>
       </section>
 
+      {/* Spacer so the fixed mobile chapter-jumper never covers the footer. */}
+      <div className="md:hidden h-16" aria-hidden />
       <MarketingFooter />
+
     </div>
   );
 }
