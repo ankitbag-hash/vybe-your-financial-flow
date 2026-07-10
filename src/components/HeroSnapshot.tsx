@@ -308,8 +308,9 @@ export function HeroSnapshot() {
               </div>
               <p className="mt-3 text-[11px] text-center text-ink-soft">
                 This is a snapshot. <Link to="/coach" className="underline text-sage">Ask the coach</Link> or{" "}
-                <Link to="/app" className="underline text-sage">build the full plan</Link> for goals, tax, retirement.
+                <Link to="/" hash="chapter-2" className="underline text-sage">build the full plan</Link> for goals, tax, retirement.
               </p>
+
             </>
           )}
         </div>
