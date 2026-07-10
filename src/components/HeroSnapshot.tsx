@@ -168,11 +168,13 @@ export function HeroSnapshot() {
             </span>
           </div>
           <Link
-            to="/app"
+            to="/"
+            hash="chapter-1"
             className="shrink-0 rounded-full bg-sage text-cream text-xs font-semibold px-4 py-2 hover:bg-sage/90 transition-colors"
           >
             Open my plan →
           </Link>
+
         </div>
       )}
 
