@@ -178,16 +178,17 @@ function Landing() {
         </div>
         <div className="grid grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-3">
           {[
-            { emoji: "🎓", label: "Student", to: "/sip-calculator" },
-            { emoji: "💼", label: "First salary", to: "/vybe-score" },
-            { emoji: "🏠", label: "Household", to: "/budget-planner" },
-            { emoji: "🧭", label: "Mid-career", to: "/net-worth-calculator" },
-            { emoji: "👶", label: "New parent", to: "/sip-calculator" },
-            { emoji: "🌅", label: "Retirement", to: "/retirement-calculator" },
+            { emoji: "🎓", label: "Student", to: "/sip-calculator" as const, hash: undefined },
+            { emoji: "💼", label: "First salary", to: "/" as const, hash: "chapter-4" },
+            { emoji: "🏠", label: "Household", to: "/budget-planner" as const, hash: undefined },
+            { emoji: "🧭", label: "Mid-career", to: "/" as const, hash: "chapter-1" },
+            { emoji: "👶", label: "New parent", to: "/" as const, hash: "chapter-2" },
+            { emoji: "🌅", label: "Retirement", to: "/retirement-calculator" as const, hash: undefined },
           ].map((p) => (
             <Link
               key={p.label}
               to={p.to}
+              hash={p.hash}
               className="rounded-2xl border border-line bg-cream-2 px-3 py-3 sm:px-4 sm:py-4 hover:border-sage/40 hover:bg-cream transition-colors flex items-center gap-2"
             >
               <span className="text-lg shrink-0" aria-hidden>{p.emoji}</span>
@@ -197,6 +198,22 @@ function Landing() {
           ))}
         </div>
       </section>
+
+      {/* Why Vybe — slim strip directly above the chapters */}
+      <section className="px-4 sm:px-6 pb-8 max-w-6xl mx-auto">
+        <div className="grid md:grid-cols-3 gap-3">
+          {WHY_CARDS.map((b) => (
+            <div key={b.h} className="rounded-2xl border border-line bg-cream-2 p-5">
+              <h3 className="font-display text-lg">{b.h}</h3>
+              <p className="mt-1.5 text-sm text-ink-soft leading-relaxed">{b.p}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* THE FIVE CHAPTERS — planner embedded, one accordion per chapter */}
+      <Chapters />
+
 
       {/* Money, Explained — featured only */}
       <section className="px-4 sm:px-6 pb-14 max-w-4xl mx-auto">
