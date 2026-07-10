@@ -11,11 +11,10 @@ import { CALCULATORS } from "@/lib/marketing-content";
 export function MarketingNav() {
   const [open, setOpen] = useState(false);
 
-  const links: { to: string; label: string }[] = [
-    { to: "/app", label: "Open the app" },
+  const links: { to: string; hash?: string; label: string }[] = [
+    { to: "/", hash: "chapters", label: "The story" },
     { to: "/vybe-score", label: "Vybe Score" },
     { to: "/learn", label: "Learn" },
-    { to: "/story", label: "The story" },
     { to: "/about", label: "About" },
   ];
 
@@ -28,7 +27,7 @@ export function MarketingNav() {
 
         {/* Desktop nav */}
         <nav className="hidden md:flex items-center gap-5 text-sm text-ink-soft">
-          <Link to="/app" className="hover:text-ink transition-colors">Open the app</Link>
+          <Link to="/" hash="chapters" className="hover:text-ink transition-colors">The story</Link>
           <Link to="/vybe-score" className="hover:text-ink transition-colors">Vybe Score</Link>
           <details className="relative group">
             <summary className="list-none cursor-pointer hover:text-ink transition-colors select-none">
@@ -47,9 +46,9 @@ export function MarketingNav() {
             </div>
           </details>
           <Link to="/learn" className="hover:text-ink transition-colors">Learn</Link>
-          <Link to="/story" className="hover:text-ink transition-colors">The story</Link>
           <Link to="/about" className="hover:text-ink transition-colors">About</Link>
         </nav>
+
 
         <div className="flex items-center gap-2 shrink-0">
           <Link
