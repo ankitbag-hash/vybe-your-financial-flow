@@ -75,16 +75,27 @@ export const Route = createFileRoute("/")({
 });
 
 function Landing() {
-  // Legacy hash URLs (#tab=plan etc.) used to switch the embedded planner.
-  // The planner now lives at /app — redirect any legacy anchor there so
-  // indexed links keep working.
+  // Legacy hash URLs used to switch between the embedded planner tabs.
+  // The planner now lives inside the five chapters on this page, so
+  // rewrite legacy anchors to the matching #chapter-N.
   useEffect(() => {
     if (typeof window === "undefined") return;
     const h = window.location.hash;
-    if (h && /^#tab=/.test(h)) {
-      window.location.replace(`/app${h}`);
+    const tabToChapter: Record<string, string> = {
+      home: "chapter-1",
+      plan: "chapter-2",
+      invest: "chapter-3",
+      insights: "chapter-4",
+      more: "chapter-5",
+      cards: "chapter-5",
+    };
+    const m = /^#tab=([a-z]+)$/.exec(h);
+    if (m && tabToChapter[m[1]]) {
+      window.history.replaceState(null, "", `#${tabToChapter[m[1]]}`);
+      window.dispatchEvent(new HashChangeEvent("hashchange"));
     } else if (h === "#planner") {
-      window.location.replace("/app");
+      window.history.replaceState(null, "", "#chapter-1");
+      window.dispatchEvent(new HashChangeEvent("hashchange"));
     }
   }, []);
 
@@ -114,19 +125,22 @@ function Landing() {
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link
-            to="/app"
+            to="/"
+            hash="chapter-1"
             className="px-6 py-3 rounded-full bg-sage text-cream font-semibold text-sm hover:bg-sage/90 transition-colors"
           >
             Start with my snapshot →
           </Link>
           <Link
-            to="/story"
+            to="/"
+            hash="chapters"
             className="px-6 py-3 rounded-full border border-ink/15 text-ink font-semibold text-sm hover:bg-cream-2 transition-colors"
           >
             Read the story first
           </Link>
         </div>
       </section>
+
 
       {/* 15-second Vybe Score */}
       <HeroSnapshot />
