@@ -239,11 +239,13 @@ export function HeroSnapshot() {
 
           <div className="mt-5 flex flex-wrap gap-2">
             <Link
-              to="/app"
+              to="/"
+              hash="chapter-2"
               className="inline-flex items-center gap-1 rounded-full bg-ink text-cream text-sm font-semibold px-5 py-2.5 hover:bg-ink/90 transition-colors"
             >
               Build my full plan →
             </Link>
+
             <button
               onClick={async () => {
                 try {
