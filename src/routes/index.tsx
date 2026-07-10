@@ -294,7 +294,10 @@ function Landing() {
         </div>
       </section>
 
+      {/* Spacer so the fixed mobile chapter-jumper never covers the footer. */}
+      <div className="md:hidden h-16" aria-hidden />
       <MarketingFooter />
+
     </div>
   );
 }
