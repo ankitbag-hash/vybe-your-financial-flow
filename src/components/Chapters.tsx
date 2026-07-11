@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useRef, useState, type ReactElement } from "react";
-import { TABS } from "@/planner/Planner";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { TAB_META } from "@/planner/tabs-meta";
 import { CHAPTERS, TRUTHS } from "@/lib/marketing-content";
 import {
   usePlanner,
@@ -8,6 +8,24 @@ import {
   netWorth,
   monthlySavings,
 } from "@/planner/store";
+
+// The full planner is a large module (~2.5k lines). Load it lazily,
+// only after a user opens their first chapter. The dynamic import is
+// cached by the browser/bundler, so subsequent chapter opens reuse it.
+const ChapterPanel = lazy(() =>
+  import("@/planner/Planner").then((m) => ({
+    default: ({ index }: { index: number }) => {
+      const modules = m.TABS[index]?.modules ?? [];
+      return (
+        <div className="px-1 md:px-2 py-5 space-y-2">
+          {modules.map((M, i) => (
+            <M key={i} />
+          ))}
+        </div>
+      );
+    },
+  })),
+);
 
 // Map old tab keys → chapter index (1-based).
 const TAB_TO_CHAPTER: Record<string, number> = {
@@ -51,16 +69,6 @@ function useChapterStatus(): string[] {
       `${cardsCount} card${cardsCount === 1 ? "" : "s"} · ${docsCount} document${docsCount === 1 ? "" : "s"} tracked`,
     ];
   }, [s]);
-}
-
-function ChapterModules({ modules }: { modules: (() => ReactElement)[] }) {
-  return (
-    <div className="px-1 md:px-2 py-5 space-y-2">
-      {modules.map((M, i) => (
-        <M key={i} />
-      ))}
-    </div>
-  );
 }
 
 export function Chapters() {
@@ -123,7 +131,6 @@ export function Chapters() {
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
-          // visible if the section top is above the viewport bottom (i.e. we've reached or passed it).
           setShowJumper(e.boundingClientRect.top < window.innerHeight);
         }
       },
@@ -160,7 +167,7 @@ export function Chapters() {
         {CHAPTERS.map((c, idx) => {
           const n = idx + 1;
           const isOpen = open === n;
-          const tab = TABS.find((t) => t.key === c.tab);
+          const tabIndex = TAB_META.findIndex((t) => t.key === c.tab);
           const hasBeenMounted = mounted.has(n);
 
           return (
@@ -229,15 +236,23 @@ export function Chapters() {
                 </div>
               )}
 
-              {/* Expanded module panel — mounted lazily, hidden when collapsed (keeps state). */}
-              {hasBeenMounted && tab && (
+              {/* Expanded module panel — planner code is dynamically imported on first open. */}
+              {hasBeenMounted && tabIndex >= 0 && (
                 <div
                   id={`chapter-${n}-panel`}
                   role="region"
                   aria-label={`${c.chapter} — ${c.title}`}
                   className={`border-t border-line/60 bg-cream/80 backdrop-blur-sm px-3 sm:px-5 ${isOpen ? "block" : "hidden"}`}
                 >
-                  <ChapterModules modules={tab.modules} />
+                  <Suspense
+                    fallback={
+                      <div className="px-1 md:px-2 py-8 text-center text-sm text-ink-soft">
+                        Loading chapter…
+                      </div>
+                    }
+                  >
+                    <ChapterPanel index={tabIndex} />
+                  </Suspense>
                 </div>
               )}
             </article>
@@ -252,7 +267,7 @@ export function Chapters() {
           showJumper ? "translate-y-0" : "translate-y-full"
         }`}
       >
-        {TABS.map((t, i) => {
+        {TAB_META.map((t, i) => {
           const n = i + 1;
           const isActive = open === n;
           return (
