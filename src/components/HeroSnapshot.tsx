@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
+import { usePlanner } from "@/planner/store";
 
 // ---------- helpers ----------
 function fmtINR(n: number): string {
@@ -143,15 +144,24 @@ function useReturningSnapshot() {
 // ---------- HERO ----------
 export function HeroSnapshot() {
   const returning = useReturningSnapshot();
-  const [income, setIncome] = useState<number>(returning?.income || 100000);
-  const [expenseRatio, setExpenseRatio] = useState<number>(
-    returning && returning.income > 0 ? Math.min(0.95, returning.expense / returning.income) : 0.6,
-  );
+  // Read/write directly from the planner store so Hero and Chapter 2
+  // (Money flow) stay in sync — change income here, it updates the plan,
+  // and vice versa.
+  const income = usePlanner((s) => s.monthlyIncome);
+  const expense = usePlanner((s) => s.monthlyExpense);
+  const setKey = usePlanner((s) => s.set);
+  const setIncome = (n: number) => setKey("monthlyIncome", n);
+  const displayIncome = income || 0;
+  const expenseRatio = displayIncome > 0 ? Math.min(0.95, expense / displayIncome) : 0.6;
+  const setExpenseRatio = (r: number) => setKey("monthlyExpense", Math.round(displayIncome * r));
   const [touched, setTouched] = useState(false);
 
-  const { score, band, blurb } = useMemo(() => scoreFrom(income, expenseRatio), [income, expenseRatio]);
-  const savings = Math.round(income * (1 - expenseRatio));
-  const fireCorpus = Math.round(income * expenseRatio * 12 * 25);
+  const { score, band, blurb } = useMemo(
+    () => scoreFrom(displayIncome, expenseRatio),
+    [displayIncome, expenseRatio],
+  );
+  const savings = Math.round(displayIncome * (1 - expenseRatio));
+  const fireCorpus = Math.round(displayIncome * expenseRatio * 12 * 25);
 
   const rateLabel = `${Math.round((1 - expenseRatio) * 100)}%`;
   const shareText = `My Vybe Score is ${score}/100 — ${band}. Saving ${rateLabel} of my income (${fmtINR(savings)}/mo). What's yours? Check in 15 seconds → vybemoney.co.in`;
@@ -182,14 +192,14 @@ export function HeroSnapshot() {
         {/* LEFT: input */}
         <div>
           <div className="inline-flex items-center gap-2 rounded-full border border-line px-3 py-1 text-[11px] uppercase tracking-widest text-ink-soft font-mono">
-            <span className="w-1.5 h-1.5 rounded-full bg-terracotta animate-pulse" />
+            <span className="text-terracotta">★</span>
             15-second Vybe Score
           </div>
-          <h2 className="mt-4 font-display text-3xl sm:text-4xl leading-tight">
-            Type <span className="italic text-terracotta">one number</span>. Meet your money.
-          </h2>
-          <p className="mt-2 text-sm text-ink-soft">
-            No forms. Your number in, your score out — encrypted on your device.
+          <h1 className="mt-4 font-display text-3xl sm:text-4xl md:text-5xl leading-tight text-balance">
+            Type one number. <span className="italic text-terracotta">Meet your money.</span>
+          </h1>
+          <p className="mt-3 text-sm sm:text-base text-ink-soft max-w-md">
+            Your money isn't a spreadsheet. It's a story — and it starts with one number.
           </p>
 
           <label className="block mt-6 text-xs text-ink-soft font-medium">Your monthly in-hand income</label>
@@ -241,26 +251,23 @@ export function HeroSnapshot() {
             <Link
               to="/"
               hash="chapter-2"
-              className="inline-flex items-center gap-1 rounded-full bg-ink text-cream text-sm font-semibold px-5 py-2.5 hover:bg-ink/90 transition-colors"
+              className="inline-flex items-center gap-1 rounded-full bg-sage text-cream text-sm font-semibold px-5 py-2.5 hover:bg-sage/90 transition-colors"
             >
               Build my full plan →
             </Link>
 
-            <button
-              onClick={async () => {
-                try {
-                  if (navigator.share) await navigator.share({ text: shareText, url: "https://vybemoney.co.in" });
-                  else {
-                    await navigator.clipboard.writeText(shareText);
-                    alert("Copied — paste anywhere.");
-                  }
-                } catch { /* cancelled */ }
-              }}
-              className="inline-flex items-center gap-1 rounded-full border border-ink/15 bg-cream text-ink text-sm font-medium px-4 py-2.5 hover:bg-cream-2 transition-colors"
+            <a
+              href={`https://wa.me/?text=${encodeURIComponent(shareText)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 rounded-full border border-sage/40 bg-cream text-sage text-sm font-medium px-4 py-2.5 hover:bg-sage/10 transition-colors"
             >
-              📸 Share my score
-            </button>
+              ⤴ Share my score
+            </a>
           </div>
+          <p className="mt-4 text-[11px] text-ink-soft">
+            🔒 Encrypted on your device — we see your email, never your numbers.
+          </p>
         </div>
 
         {/* RIGHT: result */}

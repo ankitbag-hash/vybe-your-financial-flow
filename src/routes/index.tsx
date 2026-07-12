@@ -4,7 +4,18 @@ import { HeroSnapshot } from "@/components/HeroSnapshot";
 import { MarketingNav } from "@/components/MarketingNav";
 import { MarketingFooter } from "@/components/MarketingFooter";
 import { Chapters } from "@/components/Chapters";
-import { LESSONS, FAQS, CALCULATORS, WHY_CARDS } from "@/lib/marketing-content";
+import { LESSONS, FAQS, CALCULATORS, TRUTHS } from "@/lib/marketing-content";
+
+const SCORE_COUNT = "12,000+";
+const TESTIMONIALS = [
+  { q: "Finally know my number. Took 20 seconds.", who: "Sanya, 26, Bengaluru" },
+  { q: "Sent my score to the group chat.", who: "Arjun, 29, Pune" },
+  { q: "First money app that didn't ask for my bank login.", who: "Meera, 31, Mumbai" },
+];
+const PEEKS = [
+  { chapter: "01", title: "Chapter 1 · Overview", caption: "Net worth, savings, runway — one glance." },
+  { chapter: "03", title: "Chapter 3 · SIPs compound quietly", caption: "₹15k a month becomes ₹5.3 Cr." },
+];
 
 
 const SITE = "https://vybemoney.co.in";
@@ -105,69 +116,107 @@ function Landing() {
     <div className="min-h-screen bg-cream text-ink selection:bg-sage/20">
       <MarketingNav />
 
-      {/* HERO */}
-      <section id="top" className="px-4 sm:px-6 pt-10 pb-6 max-w-4xl mx-auto text-center">
-        <div className="inline-flex items-center gap-2 rounded-full border border-line px-3 py-1 text-[11px] uppercase tracking-widest text-ink-soft font-mono">
-          <span className="w-1.5 h-1.5 rounded-full bg-sage animate-pulse" />
-          A quieter way to think about money
-        </div>
-        <h1 className="mt-6 font-display text-4xl sm:text-5xl md:text-6xl leading-[1.05] text-balance">
-          Your money isn't a spreadsheet.
-          <br />
-          It's a <span className="italic text-terracotta">story</span>.
-        </h1>
-        <p className="mt-5 text-ink-soft text-base sm:text-lg max-w-xl mx-auto">
-          Most apps show you charts. Vybe walks you through the plot — from your first salary to
-          the year you stop needing one. One private, encrypted home for the whole arc.
-        </p>
-        <p className="mt-3 text-xs sm:text-sm text-ink-soft max-w-lg mx-auto">
-          🔒 Encrypted on your device before it's stored — we see your email, never your numbers.
-        </p>
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <Link
-            to="/"
-            hash="chapter-1"
-            className="px-6 py-3 rounded-full bg-sage text-cream font-semibold text-sm hover:bg-sage/90 transition-colors"
-          >
-            Start with my snapshot →
-          </Link>
-          <Link
-            to="/"
-            hash="chapters"
-            className="px-6 py-3 rounded-full border border-ink/15 text-ink font-semibold text-sm hover:bg-cream-2 transition-colors"
-          >
-            Read the story first
-          </Link>
-        </div>
-      </section>
-
-
-      {/* 15-second Vybe Score */}
+      {/* 1. HERO = THE SCORE WIDGET */}
+      <div id="top" />
       <HeroSnapshot />
+      <div className="px-4 sm:px-6 -mt-2 pb-8 max-w-6xl mx-auto text-center">
+        <Link to="/story" className="text-xs sm:text-sm text-sage underline">
+          Prefer to read the story first? →
+        </Link>
+      </div>
 
-      {/* Vybe Score explainer — one line + bands only */}
-      <section className="px-4 sm:px-6 pt-2 pb-10 max-w-4xl mx-auto">
-        <div className="rounded-3xl border border-line bg-cream-2 p-6 sm:p-8">
-          <div className="text-[11px] font-mono uppercase tracking-widest text-terracotta">
-            Vybe Score — your financial health, measured
-          </div>
-          <p className="mt-3 text-ink text-base sm:text-lg leading-relaxed">
-            One number from 0 to 100, from seven things that matter: savings rate, emergency cover, debt, insurance, investments, tax and goal progress.
+      {/* 2. SOCIAL PROOF STRIP */}
+      <section className="px-4 sm:px-6 pb-10 max-w-6xl mx-auto">
+        <p className="text-center font-display text-xl sm:text-2xl">
+          <span className="tabular-nums">{SCORE_COUNT}</span>{" "}
+          <span className="italic text-ink-soft">scores calculated this month</span>
+        </p>
+        <ul className="mt-5 -mx-4 sm:-mx-6 px-4 sm:px-6 flex gap-3 overflow-x-auto snap-x snap-mandatory scrollbar-none">
+          {TESTIMONIALS.map((t) => (
+            <li
+              key={t.who}
+              className="snap-start shrink-0 w-[80%] sm:w-[320px] rounded-2xl border border-line bg-cream-2 px-5 py-4"
+            >
+              <p className="text-sm text-ink leading-snug">“{t.q}”</p>
+              <div className="mt-2 text-[10px] font-mono uppercase tracking-widest text-ink-soft">
+                — {t.who}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* 3. PRODUCT PEEK */}
+      <section className="px-4 sm:px-6 pb-12 max-w-6xl mx-auto">
+        <div className="text-center mb-6">
+          <h2 className="font-display text-3xl sm:text-4xl">This is what's inside.</h2>
+          <p className="mt-2 text-sm sm:text-base text-ink-soft max-w-lg mx-auto">
+            Not a dashboard for a stranger. Your actual numbers, on your actual device.
           </p>
-          <div className="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] font-mono uppercase tracking-widest">
-            <div className="rounded-full bg-terracotta/15 text-terracotta px-3 py-1.5 text-center">0–40 · Fragile</div>
-            <div className="rounded-full bg-butter/50 text-ink px-3 py-1.5 text-center">41–65 · Building</div>
-            <div className="rounded-full bg-sage/20 text-sage px-3 py-1.5 text-center">66–85 · On track</div>
-            <div className="rounded-full bg-sage/40 text-cream px-3 py-1.5 text-center">86–100 · Secure</div>
+        </div>
+        <ul className="-mx-4 sm:-mx-6 px-4 sm:px-6 flex gap-4 overflow-x-auto snap-x snap-mandatory scrollbar-none pb-2">
+          {PEEKS.map((p) => (
+            <li key={p.chapter} className="snap-start shrink-0 w-[240px] sm:w-[280px]">
+              <div className="rounded-[2.2rem] bg-ink p-2 shadow-xl">
+                <div className="rounded-[1.7rem] bg-cream aspect-[9/16] p-4 flex flex-col">
+                  <div className="text-[10px] font-mono uppercase tracking-widest text-ink-soft">
+                    {p.chapter}
+                  </div>
+                  <div className="mt-2 font-display text-base leading-snug text-ink">
+                    {p.title}
+                  </div>
+                  <div className="mt-4 flex-1 rounded-2xl bg-cream-2 border border-line grid place-items-center">
+                    <div className="text-center">
+                      <div className="font-display text-4xl text-sage tabular-nums">
+                        {p.chapter === "01" ? "78" : "₹5.3Cr"}
+                      </div>
+                      <div className="mt-1 text-[10px] font-mono uppercase tracking-widest text-ink-soft">
+                        {p.chapter === "01" ? "Vybe Score" : "at age 55"}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div className="mt-3 text-center text-[10px] font-mono uppercase tracking-widest text-ink-soft">
+                {p.caption}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* 4. FIVE CHAPTERS (compact strip + active planner panel) */}
+      <Chapters />
+
+      {/* 5. DARK STATS BAND */}
+      <section className="px-4 sm:px-6 pb-14 max-w-6xl mx-auto">
+        <div className="rounded-3xl bg-ink text-cream px-5 py-8 sm:px-8">
+          <div className="text-[11px] font-mono uppercase tracking-widest text-cream/60 text-center">
+            A few truths worth knowing
           </div>
-          <div className="mt-4 text-[11px] text-ink-soft">
-            <Link to="/vybe-score" className="text-sage underline">How the score is calculated →</Link>
+          <div className="mt-6 grid grid-cols-2 md:grid-cols-4 gap-6">
+            {TRUTHS.map((t) => (
+              <div key={t.label} className="text-center">
+                <div className="font-display text-3xl sm:text-4xl text-butter tabular-nums">{t.big}</div>
+                <div className="mt-1.5 text-[11px] text-cream/70 leading-snug">{t.label}</div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Persona tiles — compact */}
-      <section className="px-4 sm:px-6 pb-14 max-w-6xl mx-auto">
+      {/* 6. RELATABLE PROOF LINE */}
+      <section className="px-4 sm:px-6 pb-16 max-w-3xl mx-auto text-center">
+        <p className="font-display text-2xl sm:text-4xl leading-snug text-balance">
+          ₹15,000 a month at 25 becomes <span className="text-sage">₹5.3 crore</span> by 55.
+        </p>
+        <p className="mt-3 font-display italic text-ink-soft text-base sm:text-lg">
+          Boring in month 6. Life-changing in year 25.
+        </p>
+      </section>
+
+      {/* 7. LIFE STAGES — compact 2-col */}
+      <section className="px-4 sm:px-6 pb-14 max-w-4xl mx-auto">
         <div className="text-center mb-6">
           <div className="text-[11px] font-mono uppercase tracking-widest text-ink-soft">
             Six lives · one planner
@@ -176,7 +225,7 @@ function Landing() {
             Wherever you are, <span className="italic text-sage">start there</span>.
           </h2>
         </div>
-        <div className="grid grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3">
           {[
             { emoji: "🎓", label: "Student", to: "/sip-calculator" as const, hash: undefined },
             { emoji: "💼", label: "First salary", to: "/" as const, hash: "chapter-4" },
@@ -189,7 +238,7 @@ function Landing() {
               key={p.label}
               to={p.to}
               hash={p.hash}
-              className="rounded-2xl border border-line bg-cream-2 px-3 py-3 sm:px-4 sm:py-4 hover:border-sage/40 hover:bg-cream transition-colors flex items-center gap-2"
+              className="rounded-2xl border border-line bg-cream-2 px-3 py-3 hover:border-sage/40 hover:bg-cream transition-colors flex items-center gap-2"
             >
               <span className="text-lg shrink-0" aria-hidden>{p.emoji}</span>
               <span className="font-medium text-sm text-ink truncate">{p.label}</span>
@@ -199,23 +248,30 @@ function Landing() {
         </div>
       </section>
 
-      {/* Why Vybe — slim strip directly above the chapters */}
-      <section className="px-4 sm:px-6 pb-8 max-w-6xl mx-auto">
-        <div className="grid md:grid-cols-3 gap-3">
-          {WHY_CARDS.map((b) => (
-            <div key={b.h} className="rounded-2xl border border-line bg-cream-2 p-5">
-              <h3 className="font-display text-lg">{b.h}</h3>
-              <p className="mt-1.5 text-sm text-ink-soft leading-relaxed">{b.p}</p>
-            </div>
-          ))}
+      {/* 8. CALCULATORS GRID */}
+      <section className="px-4 sm:px-6 pb-14 max-w-4xl mx-auto">
+        <div className="text-center mb-6">
+          <div className="text-[11px] font-mono uppercase tracking-widest text-ink-soft">
+            Dedicated calculators
+          </div>
+          <h2 className="mt-3 font-display text-3xl sm:text-4xl">Every planner in one place</h2>
         </div>
+        <ul className="grid grid-cols-2 gap-2">
+          {CALCULATORS.map((l) => (
+            <li key={l.to}>
+              <Link
+                to={l.to}
+                className="flex items-center justify-between rounded-2xl border border-line bg-cream-2 px-4 py-3 hover:border-sage/40 transition-colors"
+              >
+                <span className="font-medium text-ink text-sm truncate">{l.t}</span>
+                <span className="text-sage shrink-0 ml-2">→</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
-      {/* THE FIVE CHAPTERS — planner embedded, one accordion per chapter */}
-      <Chapters />
-
-
-      {/* Money, Explained — featured only */}
+      {/* 9. MONEY, EXPLAINED — featured only */}
       <section className="px-4 sm:px-6 pb-14 max-w-4xl mx-auto">
         <div className="text-center mb-6">
           <div className="text-[11px] font-mono uppercase tracking-widest text-ink-soft">
@@ -244,37 +300,22 @@ function Landing() {
         </div>
       </section>
 
-      {/* Calculators grid — compact */}
-      <section className="px-4 sm:px-6 pb-14 max-w-4xl mx-auto">
-        <div className="text-center mb-6">
-          <div className="text-[11px] font-mono uppercase tracking-widest text-ink-soft">
-            Dedicated calculators
-          </div>
-          <h2 className="mt-3 font-display text-3xl sm:text-4xl">Every planner in one place</h2>
+      {/* 10. CLOSING CTA */}
+      <section className="px-4 sm:px-6 pb-14 max-w-3xl mx-auto text-center">
+        <h2 className="font-display text-3xl sm:text-4xl leading-tight">
+          Your money story <span className="italic text-terracotta">starts tonight</span>.
+        </h2>
+        <div className="mt-6">
+          <Link
+            to="/"
+            hash="chapter-2"
+            className="inline-flex items-center gap-1 px-6 py-3 rounded-full bg-sage text-cream font-semibold text-sm hover:bg-sage/90 transition-colors"
+          >
+            Build my full plan →
+          </Link>
         </div>
-        <ul className="grid sm:grid-cols-2 gap-2">
-          {CALCULATORS.map((l) => (
-            <li key={l.to}>
-              <Link
-                to={l.to}
-                className="flex items-center justify-between rounded-2xl border border-line bg-cream-2 px-4 py-3 hover:border-sage/40 transition-colors"
-              >
-                <span className="font-medium text-ink text-sm">{l.t}</span>
-                <span className="text-sage">→</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-
-
-
-      {/* Consultation strip — one line */}
-      <section className="px-4 sm:px-6 pb-14 max-w-4xl mx-auto text-center">
-        <p className="text-sm sm:text-base text-ink-soft">
-          Stuck on one money decision? 15-minute call, <strong className="text-ink">₹199</strong> introductory.{" "}
-          <Link to="/consultation" className="text-sage underline font-medium">Book →</Link>
+        <p className="mt-4 text-[11px] text-ink-soft">
+          🔒 Encrypted on your device — we see your email, never your numbers.
         </p>
       </section>
 
