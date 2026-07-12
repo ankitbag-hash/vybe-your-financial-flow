@@ -144,15 +144,24 @@ function useReturningSnapshot() {
 // ---------- HERO ----------
 export function HeroSnapshot() {
   const returning = useReturningSnapshot();
-  const [income, setIncome] = useState<number>(returning?.income || 100000);
-  const [expenseRatio, setExpenseRatio] = useState<number>(
-    returning && returning.income > 0 ? Math.min(0.95, returning.expense / returning.income) : 0.6,
-  );
+  // Read/write directly from the planner store so Hero and Chapter 2
+  // (Money flow) stay in sync — change income here, it updates the plan,
+  // and vice versa.
+  const income = usePlanner((s) => s.monthlyIncome);
+  const expense = usePlanner((s) => s.monthlyExpense);
+  const setKey = usePlanner((s) => s.set);
+  const setIncome = (n: number) => setKey("monthlyIncome", n);
+  const displayIncome = income || 0;
+  const expenseRatio = displayIncome > 0 ? Math.min(0.95, expense / displayIncome) : 0.6;
+  const setExpenseRatio = (r: number) => setKey("monthlyExpense", Math.round(displayIncome * r));
   const [touched, setTouched] = useState(false);
 
-  const { score, band, blurb } = useMemo(() => scoreFrom(income, expenseRatio), [income, expenseRatio]);
-  const savings = Math.round(income * (1 - expenseRatio));
-  const fireCorpus = Math.round(income * expenseRatio * 12 * 25);
+  const { score, band, blurb } = useMemo(
+    () => scoreFrom(displayIncome, expenseRatio),
+    [displayIncome, expenseRatio],
+  );
+  const savings = Math.round(displayIncome * (1 - expenseRatio));
+  const fireCorpus = Math.round(displayIncome * expenseRatio * 12 * 25);
 
   const rateLabel = `${Math.round((1 - expenseRatio) * 100)}%`;
   const shareText = `My Vybe Score is ${score}/100 — ${band}. Saving ${rateLabel} of my income (${fmtINR(savings)}/mo). What's yours? Check in 15 seconds → vybemoney.co.in`;
