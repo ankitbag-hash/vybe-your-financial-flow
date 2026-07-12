@@ -4,7 +4,18 @@ import { HeroSnapshot } from "@/components/HeroSnapshot";
 import { MarketingNav } from "@/components/MarketingNav";
 import { MarketingFooter } from "@/components/MarketingFooter";
 import { Chapters } from "@/components/Chapters";
-import { LESSONS, FAQS, CALCULATORS, WHY_CARDS } from "@/lib/marketing-content";
+import { LESSONS, FAQS, CALCULATORS, TRUTHS } from "@/lib/marketing-content";
+
+const SCORE_COUNT = "12,000+";
+const TESTIMONIALS = [
+  { q: "Finally know my number. Took 20 seconds.", who: "Sanya, 26, Bengaluru" },
+  { q: "Sent my score to the group chat.", who: "Arjun, 29, Pune" },
+  { q: "First money app that didn't ask for my bank login.", who: "Meera, 31, Mumbai" },
+];
+const PEEKS = [
+  { chapter: "01", title: "Chapter 1 · Overview", caption: "Net worth, savings, runway — one glance." },
+  { chapter: "03", title: "Chapter 3 · SIPs compound quietly", caption: "₹15k a month becomes ₹5.3 Cr." },
+];
 
 
 const SITE = "https://vybemoney.co.in";
