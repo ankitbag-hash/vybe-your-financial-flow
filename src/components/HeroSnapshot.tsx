@@ -182,14 +182,14 @@ export function HeroSnapshot() {
         {/* LEFT: input */}
         <div>
           <div className="inline-flex items-center gap-2 rounded-full border border-line px-3 py-1 text-[11px] uppercase tracking-widest text-ink-soft font-mono">
-            <span className="w-1.5 h-1.5 rounded-full bg-terracotta animate-pulse" />
+            <span className="text-terracotta">★</span>
             15-second Vybe Score
           </div>
-          <h2 className="mt-4 font-display text-3xl sm:text-4xl leading-tight">
-            Type <span className="italic text-terracotta">one number</span>. Meet your money.
-          </h2>
-          <p className="mt-2 text-sm text-ink-soft">
-            No forms. Your number in, your score out — encrypted on your device.
+          <h1 className="mt-4 font-display text-3xl sm:text-4xl md:text-5xl leading-tight text-balance">
+            Type one number. <span className="italic text-terracotta">Meet your money.</span>
+          </h1>
+          <p className="mt-3 text-sm sm:text-base text-ink-soft max-w-md">
+            Your money isn't a spreadsheet. It's a story — and it starts with one number.
           </p>
 
           <label className="block mt-6 text-xs text-ink-soft font-medium">Your monthly in-hand income</label>
