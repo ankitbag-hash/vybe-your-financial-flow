@@ -241,26 +241,23 @@ export function HeroSnapshot() {
             <Link
               to="/"
               hash="chapter-2"
-              className="inline-flex items-center gap-1 rounded-full bg-ink text-cream text-sm font-semibold px-5 py-2.5 hover:bg-ink/90 transition-colors"
+              className="inline-flex items-center gap-1 rounded-full bg-sage text-cream text-sm font-semibold px-5 py-2.5 hover:bg-sage/90 transition-colors"
             >
               Build my full plan →
             </Link>
 
-            <button
-              onClick={async () => {
-                try {
-                  if (navigator.share) await navigator.share({ text: shareText, url: "https://vybemoney.co.in" });
-                  else {
-                    await navigator.clipboard.writeText(shareText);
-                    alert("Copied — paste anywhere.");
-                  }
-                } catch { /* cancelled */ }
-              }}
-              className="inline-flex items-center gap-1 rounded-full border border-ink/15 bg-cream text-ink text-sm font-medium px-4 py-2.5 hover:bg-cream-2 transition-colors"
+            <a
+              href={`https://wa.me/?text=${encodeURIComponent(shareText)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 rounded-full border border-sage/40 bg-cream text-sage text-sm font-medium px-4 py-2.5 hover:bg-sage/10 transition-colors"
             >
-              📸 Share my score
-            </button>
+              ⤴ Share my score
+            </a>
           </div>
+          <p className="mt-4 text-[11px] text-ink-soft">
+            🔒 Encrypted on your device — we see your email, never your numbers.
+          </p>
         </div>
 
         {/* RIGHT: result */}
