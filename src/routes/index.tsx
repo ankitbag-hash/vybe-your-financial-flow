@@ -317,6 +317,7 @@ function Landing() {
           <Link
             to="/"
             hash="chapter-2"
+            onClick={() => track("plan_started")}
             className="inline-flex items-center gap-1 px-6 py-3 rounded-full bg-sage text-cream font-semibold text-sm hover:bg-sage/90 transition-colors"
           >
             Build my full plan →
