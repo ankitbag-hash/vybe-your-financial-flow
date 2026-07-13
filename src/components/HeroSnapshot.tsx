@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { usePlanner } from "@/planner/store";
+import { track, trackOncePerSession, prefersReducedMotion } from "@/lib/analytics";
 
 // ---------- helpers ----------
 function fmtINR(n: number): string {
