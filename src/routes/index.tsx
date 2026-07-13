@@ -5,6 +5,7 @@ import { MarketingNav } from "@/components/MarketingNav";
 import { MarketingFooter } from "@/components/MarketingFooter";
 import { Chapters } from "@/components/Chapters";
 import { LESSONS, FAQS, CALCULATORS, TRUTHS } from "@/lib/marketing-content";
+import { track } from "@/lib/analytics";
 
 const SCORE_COUNT = "12,000+";
 const TESTIMONIALS = [
