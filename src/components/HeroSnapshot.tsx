@@ -248,10 +248,10 @@ export function HeroSnapshot() {
             15-second Vybe Score
           </div>
           <h1 className="mt-4 font-display text-3xl sm:text-4xl md:text-5xl leading-tight text-balance">
-            Type one number. <span className="italic text-terracotta">Meet your money.</span>
+            Your money isn't a spreadsheet. <span className="italic text-terracotta">It's a story.</span>
           </h1>
           <p className="mt-3 text-sm sm:text-base text-ink-soft max-w-md">
-            Your money isn't a spreadsheet. It's a story — and it starts with one number.
+            Type one number. Meet your money.
           </p>
 
           <label className="block mt-6 text-xs text-ink-soft font-medium">Your monthly in-hand income</label>
