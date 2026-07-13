@@ -86,15 +86,13 @@ function analyticsBand(score: number): "FRAGILE" | "BUILDING" | "ON TRACK" | "SE
 }
 
 // ---------- gauge ----------
-function Gauge({ score }: { score: number }) {
+function Gauge({ score, flourish }: { score: number; flourish: boolean }) {
   const shown = useTween(score);
-  // Semicircle from -90 to 90 degrees; convert score 0..100 to angle
   const angle = (Math.max(0, Math.min(100, shown)) / 100) * 180 - 90;
   const rad = (angle * Math.PI) / 180;
   const cx = 140, cy = 140, r = 110;
   const nx = cx + r * Math.sin(rad);
   const ny = cy - r * Math.cos(rad);
-  // arc stroke (semi)
   const dash = 2 * Math.PI * r * 0.5;
   const filled = (shown / 100) * dash;
   return (
@@ -107,7 +105,6 @@ function Gauge({ score }: { score: number }) {
             <stop offset="1" stopColor="#4E7A5F" />
           </linearGradient>
         </defs>
-        {/* track */}
         <path
           d={`M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}`}
           stroke="rgba(60,50,40,0.08)"
@@ -115,7 +112,6 @@ function Gauge({ score }: { score: number }) {
           fill="none"
           strokeLinecap="round"
         />
-        {/* filled */}
         <path
           d={`M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}`}
           stroke="url(#scoreGrad)"
@@ -125,16 +121,19 @@ function Gauge({ score }: { score: number }) {
           strokeDasharray={`${filled} ${dash}`}
           style={{ transition: "stroke-dasharray 60ms linear" }}
         />
-        {/* needle */}
         <line x1={cx} y1={cy} x2={nx} y2={ny} stroke="#2B241F" strokeWidth="3" strokeLinecap="round" />
         <circle cx={cx} cy={cy} r="7" fill="#2B241F" />
       </svg>
       <div className="absolute inset-x-0 bottom-4 text-center">
-        <div className="font-display text-5xl tabular-nums text-ink leading-none">
+        <div
+          className="font-display text-5xl tabular-nums text-ink leading-none inline-block"
+          style={flourish ? { animation: "vybe-flourish 300ms ease-out" } : undefined}
+        >
           {Math.round(shown)}
         </div>
         <div className="mt-1 text-[10px] font-mono uppercase tracking-widest text-ink-soft">Vybe Score · out of 100</div>
       </div>
+      <style>{`@keyframes vybe-flourish { 0%{transform:scale(1)} 50%{transform:scale(1.06)} 100%{transform:scale(1)} } @media (prefers-reduced-motion: reduce){ [style*="vybe-flourish"]{animation:none!important} }`}</style>
     </div>
   );
 }
