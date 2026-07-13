@@ -326,14 +326,17 @@ export function HeroSnapshot() {
 
         {/* RIGHT: result */}
         <div className="rounded-2xl bg-cream p-5 border border-line">
-          <Gauge score={score} />
-          <div className="mt-2 text-center">
-            <div className={`inline-block text-[10px] font-mono uppercase tracking-widest px-2.5 py-1 rounded-full ${
-              score >= 75 ? "bg-sage/15 text-sage" : score >= 55 ? "bg-butter/40 text-ink" : "bg-terracotta/15 text-terracotta"
-            }`}>
+          <Gauge score={score} flourish={flourishKey > 0} key={`g-${flourishKey}`} />
+          <div className="mt-2 text-center" key={`b-${score}-${band}`}>
+            <div
+              style={revealStyle(0)}
+              className={`inline-block text-[10px] font-mono uppercase tracking-widest px-2.5 py-1 rounded-full ${
+                score >= 75 ? "bg-sage/15 text-sage" : score >= 55 ? "bg-butter/40 text-ink" : "bg-terracotta/15 text-terracotta"
+              }`}
+            >
               {band}
             </div>
-            <p className="mt-3 text-sm text-ink leading-relaxed max-w-sm mx-auto">
+            <p style={revealStyle(1)} className="mt-3 text-sm text-ink leading-relaxed max-w-sm mx-auto">
               {blurb}
             </p>
           </div>
@@ -348,6 +351,32 @@ export function HeroSnapshot() {
               <div className="mt-0.5 font-display text-lg text-ink tabular-nums">{fmtINR(fireCorpus)}</div>
             </div>
           </div>
+
+          {/* Outcome lines */}
+          <div className="mt-4 text-center max-w-sm mx-auto" key={`o-${outcome.empty ? "e" : `${outcome.N}-${outcome.Y}`}`}>
+            {outcome.empty ? (
+              <p style={revealStyle(2)} className="font-display italic text-base text-ink-soft leading-snug">
+                Right now every rupee is spoken for — <Link to="/" hash="chapter-2" className="text-sage underline">Chapter 2</Link> is where that changes.
+              </p>
+            ) : outcome.N <= 5 ? (
+              <p style={revealStyle(2)} className="font-display italic text-base sm:text-lg text-ink leading-snug">
+                At this pace, you're financially free in under 5 years.
+              </p>
+            ) : (
+              <>
+                <p style={revealStyle(2)} className="font-display italic text-base sm:text-lg text-ink leading-snug">
+                  At this pace, you're on track for financial freedom in ~{outcome.N} years.
+                </p>
+                {outcome.Y >= 1 && (
+                  <p style={revealStyle(3)} className="mt-1.5 font-display italic text-sm sm:text-base text-terracotta leading-snug">
+                    {fmtINR(outcome.D)} more a month gets you there ~{outcome.Y} year{outcome.Y === 1 ? "" : "s"} sooner.
+                  </p>
+                )}
+              </>
+            )}
+          </div>
+
+          <style>{`@keyframes vybe-reveal { from{opacity:0;transform:translateY(4px)} to{opacity:1;transform:none} } @media (prefers-reduced-motion: reduce){ [style*="vybe-reveal"]{animation:none!important;opacity:1!important;transform:none!important} }`}</style>
 
           {touched && (
             <>
