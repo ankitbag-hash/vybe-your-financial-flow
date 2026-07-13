@@ -187,6 +187,8 @@ export function HeroSnapshot() {
   const expenseRatio = displayIncome > 0 ? Math.min(0.95, expense / displayIncome) : 0.6;
   const setExpenseRatio = (r: number) => setKey("monthlyExpense", Math.round(displayIncome * r));
   const [touched, setTouched] = useState(false);
+  const firstFlourishRef = useRef(false);
+  const [flourishKey, setFlourishKey] = useState(0);
 
   const { score, band, blurb } = useMemo(
     () => scoreFrom(displayIncome, expenseRatio),
@@ -194,6 +196,24 @@ export function HeroSnapshot() {
   );
   const savings = Math.round(displayIncome * (1 - expenseRatio));
   const fireCorpus = Math.round(displayIncome * expenseRatio * 12 * 25);
+  const outcome = useMemo(
+    () => computeOutcome(displayIncome, Math.round(displayIncome * expenseRatio)),
+    [displayIncome, expenseRatio],
+  );
+
+  // Analytics + first-calc flourish on user-driven change.
+  useEffect(() => {
+    if (!touched) return;
+    trackOncePerSession("vybe-score-completed", "score_completed", { band: analyticsBand(score) });
+    if (!firstFlourishRef.current) {
+      firstFlourishRef.current = true;
+      setFlourishKey((k) => k + 1);
+    }
+  }, [touched, score]);
+
+  const reduce = typeof window !== "undefined" && prefersReducedMotion();
+  const revealStyle = (i: number): React.CSSProperties | undefined =>
+    reduce ? undefined : { animation: `vybe-reveal 300ms ease-out both`, animationDelay: `${i * 150}ms` };
 
   const rateLabel = `${Math.round((1 - expenseRatio) * 100)}%`;
   const shareText = `My Vybe Score is ${score}/100 — ${band}. Saving ${rateLabel} of my income (${fmtINR(savings)}/mo). What's yours? Check in 15 seconds → vybemoney.co.in`;
