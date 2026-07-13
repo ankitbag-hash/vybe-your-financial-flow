@@ -303,6 +303,7 @@ export function HeroSnapshot() {
             <Link
               to="/"
               hash="chapter-2"
+              onClick={() => track("plan_started")}
               className="inline-flex items-center gap-1 rounded-full bg-sage text-cream text-sm font-semibold px-5 py-2.5 hover:bg-sage/90 transition-colors"
             >
               Build my full plan →
@@ -312,6 +313,7 @@ export function HeroSnapshot() {
               href={`https://wa.me/?text=${encodeURIComponent(shareText)}`}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => track("score_shared")}
               className="inline-flex items-center gap-1 rounded-full border border-sage/40 bg-cream text-sage text-sm font-medium px-4 py-2.5 hover:bg-sage/10 transition-colors"
             >
               ⤴ Share my score
