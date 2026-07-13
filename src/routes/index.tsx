@@ -5,6 +5,7 @@ import { MarketingNav } from "@/components/MarketingNav";
 import { MarketingFooter } from "@/components/MarketingFooter";
 import { Chapters } from "@/components/Chapters";
 import { LESSONS, FAQS, CALCULATORS, TRUTHS } from "@/lib/marketing-content";
+import { track } from "@/lib/analytics";
 
 const SCORE_COUNT = "12,000+";
 const TESTIMONIALS = [
@@ -261,10 +262,17 @@ function Landing() {
             <li key={l.to}>
               <Link
                 to={l.to}
-                className="flex items-center justify-between rounded-2xl border border-line bg-cream-2 px-4 py-3 hover:border-sage/40 transition-colors"
+                className="block rounded-2xl border border-line bg-cream-2 px-4 py-3 hover:border-sage/40 transition-colors"
               >
-                <span className="font-medium text-ink text-sm truncate">{l.t}</span>
-                <span className="text-sage shrink-0 ml-2">→</span>
+                <div className="flex items-center justify-between">
+                  <span className="font-medium text-ink text-sm truncate">{l.t}</span>
+                  <span className="text-sage shrink-0 ml-2">→</span>
+                </div>
+                <div className="mt-1.5 flex items-center gap-2 text-[10px] font-mono uppercase tracking-widest text-ink-soft">
+                  <span>{l.time}</span>
+                  <span aria-hidden>·</span>
+                  <span className="truncate">{l.benefit}</span>
+                </div>
               </Link>
             </li>
           ))}
@@ -309,6 +317,7 @@ function Landing() {
           <Link
             to="/"
             hash="chapter-2"
+            onClick={() => track("plan_started")}
             className="inline-flex items-center gap-1 px-6 py-3 rounded-full bg-sage text-cream font-semibold text-sm hover:bg-sage/90 transition-colors"
           >
             Build my full plan →

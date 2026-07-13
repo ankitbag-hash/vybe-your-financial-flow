@@ -135,6 +135,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ];
 
 
+    scripts.push({
+      src: "https://plausible.io/js/script.js",
+      defer: true,
+      "data-domain": "vybemoney.co.in",
+    });
+
     if (gaId) {
       scripts.push(
         { src: `https://www.googletagmanager.com/gtag/js?id=${gaId}`, async: true },

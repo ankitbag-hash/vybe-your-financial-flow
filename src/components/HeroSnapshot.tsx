@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { Link } from "@tanstack/react-router";
 import { usePlanner } from "@/planner/store";
+import { track, trackOncePerSession, prefersReducedMotion } from "@/lib/analytics";
 
 // ---------- helpers ----------
 function fmtINR(n: number): string {
@@ -30,10 +31,11 @@ function scoreFrom(income: number, expensePct: number): { score: number; band: s
   return { score: s, band, blurb };
 }
 
-// Animated number tween
+// Animated number tween (respects prefers-reduced-motion)
 function useTween(target: number, ms = 900) {
   const [v, setV] = useState(target);
   useEffect(() => {
+    if (prefersReducedMotion()) { setV(target); return; }
     const start = performance.now();
     const from = v;
     const delta = target - from;
@@ -52,16 +54,45 @@ function useTween(target: number, ms = 900) {
   return v;
 }
 
+// ---------- outcomes ----------
+function yearsToReach(monthly: number, target: number): number {
+  if (monthly <= 0 || target <= 0) return 40;
+  const r = 0.01;
+  for (let y = 1; y <= 40; y++) {
+    const n = y * 12;
+    const fv = monthly * ((Math.pow(1 + r, n) - 1) / r);
+    if (fv >= target) return y;
+  }
+  return 40;
+}
+function computeOutcome(income: number, expense: number) {
+  const S = Math.max(0, income - expense);
+  if (S <= 0 || expense <= 0) {
+    return { empty: true as const };
+  }
+  const C = 300 * expense;
+  const rawN = yearsToReach(S, C);
+  const N = Math.max(1, Math.min(40, rawN));
+  const D = Math.max(2000, Math.round((0.1 * S) / 1000) * 1000);
+  const N2 = Math.max(1, Math.min(40, yearsToReach(S + D, C)));
+  const Y = Math.max(0, N - N2);
+  return { empty: false as const, S, N, D, Y };
+}
+function analyticsBand(score: number): "FRAGILE" | "BUILDING" | "ON TRACK" | "SECURE" {
+  if (score < 40) return "FRAGILE";
+  if (score < 60) return "BUILDING";
+  if (score < 80) return "ON TRACK";
+  return "SECURE";
+}
+
 // ---------- gauge ----------
-function Gauge({ score }: { score: number }) {
+function Gauge({ score, flourish }: { score: number; flourish: boolean }) {
   const shown = useTween(score);
-  // Semicircle from -90 to 90 degrees; convert score 0..100 to angle
   const angle = (Math.max(0, Math.min(100, shown)) / 100) * 180 - 90;
   const rad = (angle * Math.PI) / 180;
   const cx = 140, cy = 140, r = 110;
   const nx = cx + r * Math.sin(rad);
   const ny = cy - r * Math.cos(rad);
-  // arc stroke (semi)
   const dash = 2 * Math.PI * r * 0.5;
   const filled = (shown / 100) * dash;
   return (
@@ -74,7 +105,6 @@ function Gauge({ score }: { score: number }) {
             <stop offset="1" stopColor="#4E7A5F" />
           </linearGradient>
         </defs>
-        {/* track */}
         <path
           d={`M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}`}
           stroke="rgba(60,50,40,0.08)"
@@ -82,7 +112,6 @@ function Gauge({ score }: { score: number }) {
           fill="none"
           strokeLinecap="round"
         />
-        {/* filled */}
         <path
           d={`M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}`}
           stroke="url(#scoreGrad)"
@@ -92,16 +121,19 @@ function Gauge({ score }: { score: number }) {
           strokeDasharray={`${filled} ${dash}`}
           style={{ transition: "stroke-dasharray 60ms linear" }}
         />
-        {/* needle */}
         <line x1={cx} y1={cy} x2={nx} y2={ny} stroke="#2B241F" strokeWidth="3" strokeLinecap="round" />
         <circle cx={cx} cy={cy} r="7" fill="#2B241F" />
       </svg>
       <div className="absolute inset-x-0 bottom-4 text-center">
-        <div className="font-display text-5xl tabular-nums text-ink leading-none">
+        <div
+          className="font-display text-5xl tabular-nums text-ink leading-none inline-block"
+          style={flourish ? { animation: "vybe-flourish 300ms ease-out" } : undefined}
+        >
           {Math.round(shown)}
         </div>
         <div className="mt-1 text-[10px] font-mono uppercase tracking-widest text-ink-soft">Vybe Score · out of 100</div>
       </div>
+      <style>{`@keyframes vybe-flourish { 0%{transform:scale(1)} 50%{transform:scale(1.06)} 100%{transform:scale(1)} } @media (prefers-reduced-motion: reduce){ [style*="vybe-flourish"]{animation:none!important} }`}</style>
     </div>
   );
 }
@@ -155,6 +187,8 @@ export function HeroSnapshot() {
   const expenseRatio = displayIncome > 0 ? Math.min(0.95, expense / displayIncome) : 0.6;
   const setExpenseRatio = (r: number) => setKey("monthlyExpense", Math.round(displayIncome * r));
   const [touched, setTouched] = useState(false);
+  const firstFlourishRef = useRef(false);
+  const [flourishKey, setFlourishKey] = useState(0);
 
   const { score, band, blurb } = useMemo(
     () => scoreFrom(displayIncome, expenseRatio),
@@ -162,6 +196,24 @@ export function HeroSnapshot() {
   );
   const savings = Math.round(displayIncome * (1 - expenseRatio));
   const fireCorpus = Math.round(displayIncome * expenseRatio * 12 * 25);
+  const outcome = useMemo(
+    () => computeOutcome(displayIncome, Math.round(displayIncome * expenseRatio)),
+    [displayIncome, expenseRatio],
+  );
+
+  // Analytics + first-calc flourish on user-driven change.
+  useEffect(() => {
+    if (!touched) return;
+    trackOncePerSession("vybe-score-completed", "score_completed", { band: analyticsBand(score) });
+    if (!firstFlourishRef.current) {
+      firstFlourishRef.current = true;
+      setFlourishKey((k) => k + 1);
+    }
+  }, [touched, score]);
+
+  const reduce = typeof window !== "undefined" && prefersReducedMotion();
+  const revealStyle = (i: number): React.CSSProperties | undefined =>
+    reduce ? undefined : { animation: `vybe-reveal 300ms ease-out both`, animationDelay: `${i * 150}ms` } as CSSProperties;
 
   const rateLabel = `${Math.round((1 - expenseRatio) * 100)}%`;
   const shareText = `My Vybe Score is ${score}/100 — ${band}. Saving ${rateLabel} of my income (${fmtINR(savings)}/mo). What's yours? Check in 15 seconds → vybemoney.co.in`;
@@ -196,10 +248,10 @@ export function HeroSnapshot() {
             15-second Vybe Score
           </div>
           <h1 className="mt-4 font-display text-3xl sm:text-4xl md:text-5xl leading-tight text-balance">
-            Type one number. <span className="italic text-terracotta">Meet your money.</span>
+            Your money isn't a spreadsheet. <span className="italic text-terracotta">It's a story.</span>
           </h1>
           <p className="mt-3 text-sm sm:text-base text-ink-soft max-w-md">
-            Your money isn't a spreadsheet. It's a story — and it starts with one number.
+            Type one number. Meet your money.
           </p>
 
           <label className="block mt-6 text-xs text-ink-soft font-medium">Your monthly in-hand income</label>
@@ -251,6 +303,7 @@ export function HeroSnapshot() {
             <Link
               to="/"
               hash="chapter-2"
+              onClick={() => track("plan_started")}
               className="inline-flex items-center gap-1 rounded-full bg-sage text-cream text-sm font-semibold px-5 py-2.5 hover:bg-sage/90 transition-colors"
             >
               Build my full plan →
@@ -260,6 +313,7 @@ export function HeroSnapshot() {
               href={`https://wa.me/?text=${encodeURIComponent(shareText)}`}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => track("score_shared")}
               className="inline-flex items-center gap-1 rounded-full border border-sage/40 bg-cream text-sage text-sm font-medium px-4 py-2.5 hover:bg-sage/10 transition-colors"
             >
               ⤴ Share my score
@@ -272,14 +326,17 @@ export function HeroSnapshot() {
 
         {/* RIGHT: result */}
         <div className="rounded-2xl bg-cream p-5 border border-line">
-          <Gauge score={score} />
-          <div className="mt-2 text-center">
-            <div className={`inline-block text-[10px] font-mono uppercase tracking-widest px-2.5 py-1 rounded-full ${
-              score >= 75 ? "bg-sage/15 text-sage" : score >= 55 ? "bg-butter/40 text-ink" : "bg-terracotta/15 text-terracotta"
-            }`}>
+          <Gauge score={score} flourish={flourishKey > 0} key={`g-${flourishKey}`} />
+          <div className="mt-2 text-center" key={`b-${score}-${band}`}>
+            <div
+              style={revealStyle(0)}
+              className={`inline-block text-[10px] font-mono uppercase tracking-widest px-2.5 py-1 rounded-full ${
+                score >= 75 ? "bg-sage/15 text-sage" : score >= 55 ? "bg-butter/40 text-ink" : "bg-terracotta/15 text-terracotta"
+              }`}
+            >
               {band}
             </div>
-            <p className="mt-3 text-sm text-ink leading-relaxed max-w-sm mx-auto">
+            <p style={revealStyle(1)} className="mt-3 text-sm text-ink leading-relaxed max-w-sm mx-auto">
               {blurb}
             </p>
           </div>
@@ -294,6 +351,32 @@ export function HeroSnapshot() {
               <div className="mt-0.5 font-display text-lg text-ink tabular-nums">{fmtINR(fireCorpus)}</div>
             </div>
           </div>
+
+          {/* Outcome lines */}
+          <div className="mt-4 text-center max-w-sm mx-auto" key={`o-${outcome.empty ? "e" : `${outcome.N}-${outcome.Y}`}`}>
+            {outcome.empty ? (
+              <p style={revealStyle(2)} className="font-display italic text-base text-ink-soft leading-snug">
+                Right now every rupee is spoken for — <Link to="/" hash="chapter-2" className="text-sage underline">Chapter 2</Link> is where that changes.
+              </p>
+            ) : outcome.N <= 5 ? (
+              <p style={revealStyle(2)} className="font-display italic text-base sm:text-lg text-ink leading-snug">
+                At this pace, you're financially free in under 5 years.
+              </p>
+            ) : (
+              <>
+                <p style={revealStyle(2)} className="font-display italic text-base sm:text-lg text-ink leading-snug">
+                  At this pace, you're on track for financial freedom in ~{outcome.N} years.
+                </p>
+                {outcome.Y >= 1 && (
+                  <p style={revealStyle(3)} className="mt-1.5 font-display italic text-sm sm:text-base text-terracotta leading-snug">
+                    {fmtINR(outcome.D)} more a month gets you there ~{outcome.Y} year{outcome.Y === 1 ? "" : "s"} sooner.
+                  </p>
+                )}
+              </>
+            )}
+          </div>
+
+          <style>{`@keyframes vybe-reveal { from{opacity:0;transform:translateY(4px)} to{opacity:1;transform:none} } @media (prefers-reduced-motion: reduce){ [style*="vybe-reveal"]{animation:none!important;opacity:1!important;transform:none!important} }`}</style>
 
           {touched && (
             <>
