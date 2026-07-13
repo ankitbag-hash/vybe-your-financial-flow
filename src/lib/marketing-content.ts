@@ -187,13 +187,13 @@ export const FAQS: { q: string; a: string }[] = [
   },
 ];
 
-export const CALCULATORS: { to: string; t: string }[] = [
-  { to: "/vybe-score", t: "Vybe Score" },
-  { to: "/sip-calculator", t: "SIP Calculator" },
-  { to: "/fire-calculator", t: "Financial Freedom (FIRE)" },
-  { to: "/retirement-calculator", t: "Retirement Calculator" },
-  { to: "/net-worth-calculator", t: "Net Worth Tracker" },
-  { to: "/budget-planner", t: "Budget Planner" },
-  { to: "/tax-planner", t: "Tax Planner (FY 2025-26 & 2026-27)" },
-  { to: "/investment-tracker", t: "Portfolio / Investment Tracker" },
+export const CALCULATORS: { to: string; t: string; time: string; benefit: string }[] = [
+  { to: "/vybe-score", t: "Vybe Score", time: "~1 MIN", benefit: "YOUR MONEY IN ONE NUMBER" },
+  { to: "/sip-calculator", t: "SIP Calculator", time: "~2 MIN", benefit: "SEE COMPOUNDING WORK" },
+  { to: "/fire-calculator", t: "Financial Freedom (FIRE)", time: "~2 MIN", benefit: "KNOW YOUR FREEDOM NUMBER" },
+  { to: "/retirement-calculator", t: "Retirement Calculator", time: "~3 MIN", benefit: "WILL IT BE ENOUGH" },
+  { to: "/net-worth-calculator", t: "Net Worth Tracker", time: "~3 MIN", benefit: "YOUR HONEST STARTING POINT" },
+  { to: "/budget-planner", t: "Budget Planner", time: "~3 MIN", benefit: "GIVE EVERY RUPEE A JOB" },
+  { to: "/tax-planner", t: "Tax Planner (FY 2025-26 & 2026-27)", time: "~4 MIN", benefit: "PICK THE RIGHT REGIME" },
+  { to: "/investment-tracker", t: "Portfolio / Investment Tracker", time: "~3 MIN", benefit: "ALL HOLDINGS, ONE VIEW" },
 ];
