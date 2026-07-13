@@ -213,7 +213,7 @@ export function HeroSnapshot() {
 
   const reduce = typeof window !== "undefined" && prefersReducedMotion();
   const revealStyle = (i: number): React.CSSProperties | undefined =>
-    reduce ? undefined : { animation: `vybe-reveal 300ms ease-out both`, animationDelay: `${i * 150}ms` };
+    reduce ? undefined : { animation: `vybe-reveal 300ms ease-out both`, animationDelay: `${i * 150}ms` } as CSSProperties;
 
   const rateLabel = `${Math.round((1 - expenseRatio) * 100)}%`;
   const shareText = `My Vybe Score is ${score}/100 — ${band}. Saving ${rateLabel} of my income (${fmtINR(savings)}/mo). What's yours? Check in 15 seconds → vybemoney.co.in`;
