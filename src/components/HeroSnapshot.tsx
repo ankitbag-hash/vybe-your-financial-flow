@@ -31,10 +31,11 @@ function scoreFrom(income: number, expensePct: number): { score: number; band: s
   return { score: s, band, blurb };
 }
 
-// Animated number tween
+// Animated number tween (respects prefers-reduced-motion)
 function useTween(target: number, ms = 900) {
   const [v, setV] = useState(target);
   useEffect(() => {
+    if (prefersReducedMotion()) { setV(target); return; }
     const start = performance.now();
     const from = v;
     const delta = target - from;
@@ -51,6 +52,37 @@ function useTween(target: number, ms = 900) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [target]);
   return v;
+}
+
+// ---------- outcomes ----------
+function yearsToReach(monthly: number, target: number): number {
+  if (monthly <= 0 || target <= 0) return 40;
+  const r = 0.01;
+  for (let y = 1; y <= 40; y++) {
+    const n = y * 12;
+    const fv = monthly * ((Math.pow(1 + r, n) - 1) / r);
+    if (fv >= target) return y;
+  }
+  return 40;
+}
+function computeOutcome(income: number, expense: number) {
+  const S = Math.max(0, income - expense);
+  if (S <= 0 || expense <= 0) {
+    return { empty: true as const };
+  }
+  const C = 300 * expense;
+  const rawN = yearsToReach(S, C);
+  const N = Math.max(1, Math.min(40, rawN));
+  const D = Math.max(2000, Math.round((0.1 * S) / 1000) * 1000);
+  const N2 = Math.max(1, Math.min(40, yearsToReach(S + D, C)));
+  const Y = Math.max(0, N - N2);
+  return { empty: false as const, S, N, D, Y };
+}
+function analyticsBand(score: number): "FRAGILE" | "BUILDING" | "ON TRACK" | "SECURE" {
+  if (score < 40) return "FRAGILE";
+  if (score < 60) return "BUILDING";
+  if (score < 80) return "ON TRACK";
+  return "SECURE";
 }
 
 // ---------- gauge ----------
