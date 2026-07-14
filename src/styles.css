@@ -90,6 +90,46 @@
   --ring: var(--sage);
 }
 
+/* Dark mode — auto via OS preference. Warm charcoal (not pure black); coral + sage retained; serif unchanged. */
+/* [OWNER DECISION] Some marketing screenshots are light-only by design; ship in light in dark contexts. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --cream: oklch(0.22 0.012 60);
+    --cream-2: oklch(0.27 0.014 60);
+    --sage: oklch(0.72 0.09 155);
+    --sage-soft: oklch(0.32 0.03 155);
+    --sage-glow: oklch(0.78 0.13 152);
+    --terracotta: oklch(0.75 0.14 40);
+    --terracotta-soft: oklch(0.32 0.05 40);
+    --butter: oklch(0.42 0.08 92);
+    --blush: oklch(0.35 0.05 20);
+    --sky: oklch(0.4 0.05 220);
+    --ink: oklch(0.95 0.01 90);
+    --ink-soft: oklch(0.75 0.012 90);
+    --line: oklch(0.36 0.012 80);
+
+    --background: var(--cream);
+    --foreground: var(--ink);
+    --card: oklch(0.28 0.014 60);
+    --card-foreground: var(--ink);
+    --popover: oklch(0.28 0.014 60);
+    --popover-foreground: var(--ink);
+    --primary: var(--sage);
+    --primary-foreground: oklch(0.18 0.01 60);
+    --secondary: var(--sage-soft);
+    --secondary-foreground: var(--sage);
+    --muted: var(--cream-2);
+    --muted-foreground: var(--ink-soft);
+    --accent: var(--terracotta-soft);
+    --accent-foreground: var(--terracotta);
+    --destructive: oklch(0.65 0.2 27);
+    --destructive-foreground: oklch(0.16 0.01 60);
+    --border: var(--line);
+    --input: var(--line);
+    --ring: var(--sage);
+  }
+
+
 @layer base {
   * {
     border-color: var(--color-border);
