@@ -52,6 +52,8 @@ function SipCalc() {
       intro="Enter your monthly SIP, expected return and horizon. Vybe Money's SIP calculator uses accurate monthly compounding, supports annual step-up and blends returns across your actual mutual fund and ETF mix."
       plannerTab="invest"
       cta="Open the SIP planner"
+      interactive={<SipComparator />}
+
       related={[
         { to: "/fire-calculator", label: "FIRE Calculator" },
         { to: "/retirement-calculator", label: "Retirement Calculator" },
