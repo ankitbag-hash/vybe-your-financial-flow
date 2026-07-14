@@ -52,6 +52,8 @@ function TaxCalc() {
       intro="Enter your gross salary, other income, 80C, 80D, HRA and NPS. Vybe Money computes your tax under both the new and old regimes for FY 2025-26, including 87A rebate, surcharge with marginal relief and 4% cess."
       plannerTab="plan"
       cta="Open the tax planner"
+      interactive={<TaxComparator />}
+
       related={[
         { to: "/sip-calculator", label: "SIP Calculator" },
         { to: "/budget-planner", label: "Budget Planner" },
