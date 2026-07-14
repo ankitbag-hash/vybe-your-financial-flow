@@ -1,63 +1,65 @@
+# Vybe Money — Trust, Onboarding, Insights & Calm Retention Pass
 
-# Rebuild: One consistent app, calculators that talk to each other
+Preserves cream / Instrument Serif / coral italic / mono-caps identity. No fabricated metrics, no seals, no advice, no bank/AA integrations, no LLM.
 
-The current setup ships two apps stitched together — the React landing site and an iframed `public/app.html` (vanilla JS, its own state, its own layout system). That's why the look breaks between sections and why calculators can't share data. To fix it properly, I'll rebuild the entire planner natively in React so every module lives inside the same design system and reads from a single shared store.
+## 1. Trust architecture
+- **New route** `src/routes/how-your-data-is-stored.tsx` — serif H1, plain-language body, three mono-caps cards (ON-DEVICE ENCRYPTION · NO BANK ACCESS · NO ACCOUNT AGGREGATOR), outbound MDN localStorage link + `[CHANGELOG_URL]` placeholder. Route-level `head()` with title/description/canonical.
+- **`public/.well-known/security.txt`** with `Contact: [SECURITY_EMAIL]` placeholder + expiry.
+- **Footer** (`MarketingFooter.tsx`): add "How your data is stored" link under Company.
+- **Score widget microcopy** (`HeroSnapshot.tsx`): small mono-caps line under income + expense inputs — "STORED ONLY ON THIS DEVICE · WE NEVER SEE YOUR NUMBERS", with "device" as Link to the new page. Small lock icon (lucide `Lock`) beside widget heading linking there.
 
-## What the rebuild delivers
+## 2. Progressive plan-builder
+- New component `src/components/PlanBuilder.tsx` — renders after score reveal in `HeroSnapshot`. Coral pill "Build your plan →" opens 3-step flow (own local state, thin coral progress bar "Step N of 3"):
+  1. Goal — 4 radio cards
+  2. Timeline — slider 1–30 years (reuses existing `NumInput`/slider primitives)
+  3. Monthly investable — ₹ numeric input with on-device microcopy
+- On completion → "Your plan" summary card: uses existing planner math (`src/planner/math.ts`) to compute FV, freedom year, gap. Writes goal into `usePlanner` store.
+- Only after card renders → show `AuthMenu` "Save your plan" prompt (reuse existing component, gated by local state).
+- Fires Plausible `plan_builder_completed` (prop: goal category only).
 
-**One shared money profile.** All calculators read/write to a single Zustand store (persisted to `localStorage`, on-device only). Change your income once → cashflow, tax, retirement, FIRE, HRA and health-score all update. Change your monthly SIP once → portfolio projection, FIRE date and goals all shift.
+## 3. Monetization placement
+- `MarketingNav.tsx`: replace "★ BOOK · ₹199" chip with plain text link "Talk to the founder" → `/consultation`.
+- "Your plan" card CTA at bottom: "Want a 15-minute review of this plan with the CFO who built Vybe? [Book a call]" → `/consultation`.
+- `/consultation` page keeps ₹199 display; no price shown before.
 
-**One design system, everywhere.** Same cream/sage/terracotta palette, same Instrument Serif + Inter typography, same card/stat/chart styling as the landing page. No more iframe. No visual breaks between sections.
+## 4. Rule-based insights engine
+- New `src/lib/insights-templates.ts` — pure deterministic functions returning `{title, body}[]` from user numbers:
+  - FV at ₹X SIP for Y years @ 8%
+  - Expense ratio vs 70% calm zone
+  - "Small stuff adds up" ₹/day → ₹/year
+- New component `src/components/InsightCard.tsx` — serif headline, body, mandatory mono-caps footer "EDUCATION ONLY · NOT INVESTMENT ADVICE".
+- Rendered on "Your plan" card and appended to each calculator's result panel (1–3 cards, no fund/stock names — enforced by template design).
+- Fires `insight_viewed` on first render per session.
 
-**Same tab-switching UX you liked.** Five tabs across the top (Home · Plan · Track · Discover · More). Tap a tab, that tab's modules render open and inline (as you asked). Fluid switching, no drilling.
+## 5. Live calculators + SEO + share
+- Sweep all 8 calc routes (`sip-`, `fire-`, `retirement-`, `net-worth-`, `budget-planner`, `tax-planner`, `investment-tracker`, `vybe-score`): remove any "Calculate" buttons; ensure results/charts derive from state directly (most already are — audit + fix stragglers).
+- SIP: add second SIP input for side-by-side comparison chart.
+- Tax Planner: old vs new regime displayed side by side; delta chip in coral.
+- New `src/lib/share-card.ts` — canvas-based image generator (cream bg, serif headline via `document.fonts`, key number, mono-caps footer). Downloads PNG client-side. "Share result" button added to each calc; fires `calc_shared` (prop: calc name).
+- Per-route `head()` audit: unique title + meta description with target keyword; FAQPage JSON-LD (3–5 Q&As each, education-only); 150–250 word editorial explainer block rendered above FAQ on each calc page.
 
-## The 20 modules, grouped
+## 6. Retention ritual
+- New `src/hooks/use-money-date.ts` — reads/writes `vybe.moneyDate` in localStorage `{cadence: 'weekly'|'monthly', lastCheckin, streak}`.
+- Setting UI in `_authenticated/account.tsx` + on planner "Home" tab: cadence picker.
+- On plan/net-worth view: "Nothing changed this month" button — timestamps checkin, increments streak, shows quiet mono-caps "Last reviewed · N-week streak". No emoji/badges.
+- Email template scaffold `src/emails/money-date-digest.tsx` (JSX-as-HTML string, not wired) with `// [OWNER TASK: email API key later.]` comment.
+- Fires `money_date_checkin`.
 
-```text
-HOME       Dashboard · Overview
-PLAN       Retirement · Goals · Taxes · Calculators
-TRACK      Money flow · Spending · Portfolio · Stocks · Banking · Cards
-DISCOVER   Health check · MF Insights · Projections · True returns (XIRR) · Wrapped
-MORE       Documents · Life events · Settings
-```
+## 7. Calm progress visualization
+- Goal progress bar in "Your plan" card: thin coral fill toward target, serif milestone label. Quiet 25/50/75/100% one-liners.
+- Asset-accumulation curve: reuse recharts area chart already in planner with staggered draw-on via existing animation utilities; honors `prefers-reduced-motion` (already respected in `analytics.ts` helper).
 
-## How calculators will "talk to each other"
+## 8. Dark mode (auto)
+- Extend `src/styles.css`: `@media (prefers-color-scheme: dark)` block redefining the cream tokens to warm charcoal equivalents (`--bg`, `--cream-2`, `--ink`, `--ink-soft`, `--line`); coral + sage retained. Serif unchanged. No toggle. Leave `[OWNER DECISION]` CSS comment on any surface deferred to light-only.
 
-Shared inputs (income, expenses, age, current corpus, monthly SIP, asset allocation, expected returns per asset class, inflation, tax regime) live in one place. Each module derives its numbers from that store:
+## 9. Analytics
+- Extend `src/lib/analytics.ts` usage sites to fire the 4 new events. No numeric props ever — only category strings.
 
-- **Money flow** → income − expenses feeds **Retirement**, **Goals**, **FIRE**, **Health score**
-- **Portfolio** allocation + per-asset returns feed **Projections**, **Retirement corpus**, **XIRR**
-- **Tax regime** feeds **Cashflow take-home** and **Health score**
-- **Spending categories** feed **Money flow** and **Wrapped**
-- **Banking + Cards + Stocks** balances aggregate into **Portfolio → Net worth → Dashboard**
+## Technical notes
+- Zero new backend routes; everything client-side. localStorage remains authoritative; existing cloud sync unchanged.
+- No new npm deps expected (canvas share card uses browser Canvas API; PlanBuilder uses existing Radix + shadcn primitives).
+- Route tree autogenerates from new file.
+- All copy passes: no fabricated metrics, no seals, no buy/sell language.
 
-## Portfolio module (called out — was missing visually)
-
-Full asset-class breakdown with a live donut + table:
-Equity (India), Equity (Global), Debt/Bonds, Gold, Real Estate, Cash/FD, Crypto. Each row: current value, monthly SIP, expected return %, actual XIRR. Rebalance suggestions. Feeds every other planner.
-
-## Retirement page (fuller)
-
-Current age, retire age, life expectancy, current corpus, monthly savings, per-asset expected returns, inflation, post-retirement return, desired lifestyle spend. Outputs: corpus at retirement, monthly income sustainable, shortfall/surplus, three FIRE numbers side-by-side (Lean · Regular · Fat FIRE), years-to-FI countdown, drawdown chart.
-
-## Delivery plan (in order)
-
-1. **Foundation** — shared Zustand store + design tokens audit + tab shell that replaces the iframe.
-2. **Home** — Dashboard (net worth, health score, alerts) + Overview (every number on one page).
-3. **Plan** — Retirement, Goals, Taxes (old vs new FY24-25), Calculators (SIP, lumpsum, EMI, HRA, capital gains, gratuity, rent-vs-buy, prepay, FD, SWR, insurance).
-4. **Track** — Money flow (Sankey), Spending, Portfolio (donut + table), Stocks, Banking, Cards.
-5. **Discover** — Health check, MF Insights, Projections (long-range), XIRR, Wrapped.
-6. **More** — Documents (with expiry alerts), Life events, Settings (export/import JSON backup, reset).
-
-Between each step you can review and steer. Everything stays on-device, no login, no upload — same promise as today.
-
-## Technical notes (for reference)
-
-- State: Zustand + `persist` middleware → `localStorage`.
-- Charts: lightweight SVG components in the site's palette (already the pattern in `WrappedSection`); no heavy chart library.
-- Math is ported line-for-line from the current `public/app.html` — same numbers, same formulas, verified against the existing calculators.
-- The old `public/app.html` will be kept as a fallback download link so nothing is lost during the rebuild.
-
-## What to confirm before I start
-
-Building all 20 modules natively is a lot of code. Two decisions from you would help me sequence it right — please answer with the questions I'll ask next.
+## Out of scope (explicit)
+- No LLM chat, no AA/bank pulls, no live email provider, no manual dark toggle, no confetti/badges/points, no third-party security seals.

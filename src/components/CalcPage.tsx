@@ -1,5 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
+import { ShareResultButton } from "@/components/ShareResultButton";
+import type { ShareCardInput } from "@/lib/share-card";
 
 export const SITE = "https://vybemoney.co.in";
 
@@ -11,6 +13,12 @@ export interface CalcPageProps {
   cta: string;
   children: ReactNode;
   related?: { to: string; label: string }[];
+  /** Optional interactive block rendered above the editorial content. */
+  interactive?: ReactNode;
+  /** Optional deterministic insight cards. */
+  insights?: ReactNode;
+  /** Enables the "Share result" download button. */
+  share?: { calc: string; card: ShareCardInput };
 }
 
 /**
@@ -26,6 +34,9 @@ export function CalcPage({
   cta,
   children,
   related,
+  interactive,
+  insights,
+  share,
 }: CalcPageProps) {
   return (
     <div className="min-h-screen bg-cream text-ink">
@@ -50,7 +61,7 @@ export function CalcPage({
         </h1>
         <p className="mt-5 text-lg text-ink-soft leading-relaxed">{intro}</p>
 
-        <div className="mt-8">
+        <div className="mt-8 flex flex-wrap gap-2">
           <Link
             to="/"
             hash={`tab=${plannerTab}`}
@@ -58,7 +69,11 @@ export function CalcPage({
           >
             {cta} →
           </Link>
+          {share && <ShareResultButton calc={share.calc} card={share.card} />}
         </div>
+
+        {interactive && <div className="mt-10">{interactive}</div>}
+        {insights && <div className="mt-8">{insights}</div>}
 
         <div className="mt-12 space-y-6 text-ink leading-relaxed">{children}</div>
 
@@ -90,6 +105,7 @@ export function CalcPage({
     </div>
   );
 }
+
 
 export function calcSchemas(opts: {
   path: string;

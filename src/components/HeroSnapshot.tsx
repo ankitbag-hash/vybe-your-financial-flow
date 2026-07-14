@@ -1,7 +1,10 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { Link } from "@tanstack/react-router";
+import { Lock } from "lucide-react";
 import { usePlanner } from "@/planner/store";
 import { track, trackOncePerSession, prefersReducedMotion } from "@/lib/analytics";
+import { PlanBuilder } from "@/components/PlanBuilder";
+
 
 // ---------- helpers ----------
 function fmtINR(n: number): string {
@@ -246,6 +249,13 @@ export function HeroSnapshot() {
           <div className="inline-flex items-center gap-2 rounded-full border border-line px-3 py-1 text-[11px] uppercase tracking-widest text-ink-soft font-mono">
             <span className="text-terracotta">★</span>
             15-second Vybe Score
+            <Link
+              to="/how-your-data-is-stored"
+              aria-label="How your data is stored"
+              className="ml-1 inline-flex items-center text-ink-soft hover:text-sage"
+            >
+              <Lock className="w-3 h-3" />
+            </Link>
           </div>
           <h1 className="mt-4 font-display text-3xl sm:text-4xl md:text-5xl leading-tight text-balance">
             Your money isn't a spreadsheet. <span className="italic text-terracotta">It's a story.</span>
@@ -253,6 +263,7 @@ export function HeroSnapshot() {
           <p className="mt-3 text-sm sm:text-base text-ink-soft max-w-md">
             Type one number. Meet your money.
           </p>
+
 
           <label className="block mt-6 text-xs text-ink-soft font-medium">Your monthly in-hand income</label>
           <div className="mt-2 relative">
@@ -276,6 +287,9 @@ export function HeroSnapshot() {
               ≈ {income >= 1_00_000 ? `${(income / 1_00_000).toFixed(2)} lakh` : `${income.toLocaleString("en-IN")}`}/month
             </div>
           )}
+          <p className="mt-1.5 text-[10px] font-mono uppercase tracking-widest text-ink-soft">
+            Stored only on this <Link to="/how-your-data-is-stored" className="underline hover:text-sage">device</Link> · we never see your numbers
+          </p>
 
           <div className="mt-5">
             <div className="flex items-baseline justify-between">
@@ -297,7 +311,11 @@ export function HeroSnapshot() {
               <span>typical India metro</span>
               <span>stretched</span>
             </div>
+            <p className="mt-1.5 text-[10px] font-mono uppercase tracking-widest text-ink-soft">
+              Stored only on this <Link to="/how-your-data-is-stored" className="underline hover:text-sage">device</Link> · we never see your numbers
+            </p>
           </div>
+
 
           <div className="mt-5 flex flex-wrap gap-2">
             <Link
@@ -406,8 +424,12 @@ export function HeroSnapshot() {
         </div>
       </div>
 
+      {/* Progressive plan-builder — appears after the score reveal */}
+      {touched && <PlanBuilder />}
+
       {/* Weekly check-in — retention hook */}
       {returning && <WeeklyCheckin returning={returning} />}
+
     </section>
   );
 }

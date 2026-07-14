@@ -44,7 +44,8 @@ export function MarketingFooter() {
           <div className="text-[10px] font-mono uppercase tracking-widest text-ink-soft mb-3">Company</div>
           <ul className="space-y-1.5 text-ink">
             <li><Link to="/about" className="hover:text-sage transition-colors">About</Link></li>
-            <li><Link to="/consultation" className="hover:text-sage transition-colors">Consultation</Link></li>
+            <li><Link to="/consultation" className="hover:text-sage transition-colors">Talk to the founder</Link></li>
+            <li><Link to="/how-your-data-is-stored" className="hover:text-sage transition-colors">How your data is stored</Link></li>
             <li>
               <a href="mailto:contact@vybemoney.co.in" className="hover:text-sage transition-colors">
                 contact@vybemoney.co.in
@@ -52,6 +53,7 @@ export function MarketingFooter() {
             </li>
           </ul>
         </div>
+
       </div>
 
       <div className="border-t border-line/60 px-6 py-5 text-center text-[11px] text-ink-soft">
