@@ -22,6 +22,7 @@ import { Route as NetWorthCalculatorRouteImport } from './routes/net-worth-calcu
 import { Route as LifeOsRouteImport } from './routes/life-os'
 import { Route as LearnRouteImport } from './routes/learn'
 import { Route as InvestmentTrackerRouteImport } from './routes/investment-tracker'
+import { Route as HowYourDataIsStoredRouteImport } from './routes/how-your-data-is-stored'
 import { Route as FireCalculatorRouteImport } from './routes/fire-calculator'
 import { Route as DecideRouteImport } from './routes/decide'
 import { Route as CreditCardsRouteImport } from './routes/credit-cards'
@@ -101,6 +102,11 @@ const InvestmentTrackerRoute = InvestmentTrackerRouteImport.update({
   path: '/investment-tracker',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HowYourDataIsStoredRoute = HowYourDataIsStoredRouteImport.update({
+  id: '/how-your-data-is-stored',
+  path: '/how-your-data-is-stored',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FireCalculatorRoute = FireCalculatorRouteImport.update({
   id: '/fire-calculator',
   path: '/fire-calculator',
@@ -177,6 +183,7 @@ export interface FileRoutesByFullPath {
   '/credit-cards': typeof CreditCardsRoute
   '/decide': typeof DecideRoute
   '/fire-calculator': typeof FireCalculatorRoute
+  '/how-your-data-is-stored': typeof HowYourDataIsStoredRoute
   '/investment-tracker': typeof InvestmentTrackerRoute
   '/learn': typeof LearnRoute
   '/life-os': typeof LifeOsRoute
@@ -204,6 +211,7 @@ export interface FileRoutesByTo {
   '/credit-cards': typeof CreditCardsRoute
   '/decide': typeof DecideRoute
   '/fire-calculator': typeof FireCalculatorRoute
+  '/how-your-data-is-stored': typeof HowYourDataIsStoredRoute
   '/investment-tracker': typeof InvestmentTrackerRoute
   '/learn': typeof LearnRoute
   '/life-os': typeof LifeOsRoute
@@ -233,6 +241,7 @@ export interface FileRoutesById {
   '/credit-cards': typeof CreditCardsRoute
   '/decide': typeof DecideRoute
   '/fire-calculator': typeof FireCalculatorRoute
+  '/how-your-data-is-stored': typeof HowYourDataIsStoredRoute
   '/investment-tracker': typeof InvestmentTrackerRoute
   '/learn': typeof LearnRoute
   '/life-os': typeof LifeOsRoute
@@ -262,6 +271,7 @@ export interface FileRouteTypes {
     | '/credit-cards'
     | '/decide'
     | '/fire-calculator'
+    | '/how-your-data-is-stored'
     | '/investment-tracker'
     | '/learn'
     | '/life-os'
@@ -289,6 +299,7 @@ export interface FileRouteTypes {
     | '/credit-cards'
     | '/decide'
     | '/fire-calculator'
+    | '/how-your-data-is-stored'
     | '/investment-tracker'
     | '/learn'
     | '/life-os'
@@ -317,6 +328,7 @@ export interface FileRouteTypes {
     | '/credit-cards'
     | '/decide'
     | '/fire-calculator'
+    | '/how-your-data-is-stored'
     | '/investment-tracker'
     | '/learn'
     | '/life-os'
@@ -346,6 +358,7 @@ export interface RootRouteChildren {
   CreditCardsRoute: typeof CreditCardsRoute
   DecideRoute: typeof DecideRoute
   FireCalculatorRoute: typeof FireCalculatorRoute
+  HowYourDataIsStoredRoute: typeof HowYourDataIsStoredRoute
   InvestmentTrackerRoute: typeof InvestmentTrackerRoute
   LearnRoute: typeof LearnRoute
   LifeOsRoute: typeof LifeOsRoute
@@ -453,6 +466,13 @@ declare module '@tanstack/react-router' {
       path: '/investment-tracker'
       fullPath: '/investment-tracker'
       preLoaderRoute: typeof InvestmentTrackerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/how-your-data-is-stored': {
+      id: '/how-your-data-is-stored'
+      path: '/how-your-data-is-stored'
+      fullPath: '/how-your-data-is-stored'
+      preLoaderRoute: typeof HowYourDataIsStoredRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/fire-calculator': {
@@ -572,6 +592,7 @@ const rootRouteChildren: RootRouteChildren = {
   CreditCardsRoute: CreditCardsRoute,
   DecideRoute: DecideRoute,
   FireCalculatorRoute: FireCalculatorRoute,
+  HowYourDataIsStoredRoute: HowYourDataIsStoredRoute,
   InvestmentTrackerRoute: InvestmentTrackerRoute,
   LearnRoute: LearnRoute,
   LifeOsRoute: LifeOsRoute,

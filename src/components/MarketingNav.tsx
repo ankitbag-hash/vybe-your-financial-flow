@@ -50,15 +50,15 @@ export function MarketingNav() {
         </nav>
 
 
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-3 shrink-0">
           <Link
             to="/consultation"
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-terracotta/10 border border-terracotta/30 text-terracotta text-[11px] font-mono uppercase tracking-widest px-3 py-1.5 hover:bg-terracotta/15 transition-colors"
+            className="hidden sm:inline-flex items-center text-sm text-ink-soft hover:text-ink transition-colors"
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-terracotta animate-pulse" />
-            Book · ₹199
+            Talk to the founder
           </Link>
           <AuthMenu />
+
           <button
             type="button"
             aria-label="Toggle navigation"
@@ -104,10 +104,11 @@ export function MarketingNav() {
             <Link
               to="/consultation"
               onClick={() => setOpen(false)}
-              className="mt-2 mx-3 mb-1 text-center rounded-full bg-terracotta/10 border border-terracotta/30 text-terracotta text-xs font-semibold px-3 py-2"
+              className="mt-2 px-3 py-2 text-sm text-ink-soft hover:text-ink"
             >
-              Book · ₹199
+              Talk to the founder
             </Link>
+
           </nav>
         </div>
       )}
