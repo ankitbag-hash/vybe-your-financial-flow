@@ -424,8 +424,12 @@ export function HeroSnapshot() {
         </div>
       </div>
 
+      {/* Progressive plan-builder — appears after the score reveal */}
+      {touched && <PlanBuilder />}
+
       {/* Weekly check-in — retention hook */}
       {returning && <WeeklyCheckin returning={returning} />}
+
     </section>
   );
 }
