@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CalcPage, calcSchemas, ogImageMeta, SITE } from "@/components/CalcPage";
+import { SipComparator } from "@/components/SipComparator";
+
 
 const PATH = "/sip-calculator";
 const NAME = "SIP Calculator — Vybe Money";
