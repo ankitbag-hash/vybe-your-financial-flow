@@ -287,6 +287,9 @@ export function HeroSnapshot() {
               ≈ {income >= 1_00_000 ? `${(income / 1_00_000).toFixed(2)} lakh` : `${income.toLocaleString("en-IN")}`}/month
             </div>
           )}
+          <p className="mt-1.5 text-[10px] font-mono uppercase tracking-widest text-ink-soft">
+            Stored only on this <Link to="/how-your-data-is-stored" className="underline hover:text-sage">device</Link> · we never see your numbers
+          </p>
 
           <div className="mt-5">
             <div className="flex items-baseline justify-between">
@@ -308,7 +311,11 @@ export function HeroSnapshot() {
               <span>typical India metro</span>
               <span>stretched</span>
             </div>
+            <p className="mt-1.5 text-[10px] font-mono uppercase tracking-widest text-ink-soft">
+              Stored only on this <Link to="/how-your-data-is-stored" className="underline hover:text-sage">device</Link> · we never see your numbers
+            </p>
           </div>
+
 
           <div className="mt-5 flex flex-wrap gap-2">
             <Link
