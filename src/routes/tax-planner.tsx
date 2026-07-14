@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CalcPage, calcSchemas, ogImageMeta, SITE } from "@/components/CalcPage";
+import { TaxComparator } from "@/components/TaxComparator";
+
 
 const PATH = "/tax-planner";
 const NAME = "Income Tax Planner (FY 2025-26) — Vybe Money";
