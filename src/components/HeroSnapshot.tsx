@@ -26,7 +26,7 @@ function scoreFrom(income: number, expensePct: number): { score: number; band: s
   const savings = income * rate;
   let band = "Getting started";
   let blurb = `You save about ${fmtINR(savings)}/month. Small steps compound loudly.`;
-  if (rate >= 0.4) { band = "Wealth-building"; blurb = `You save ${fmtINR(savings)}/month — you're in the top ~10% of Indian earners by savings rate.`; }
+  if (rate >= 0.4) { band = "Wealth-building"; blurb = `You save ${fmtINR(savings)}/month — a healthy savings rate for your income.`; }
   else if (rate >= 0.3) { band = "Strong"; blurb = `You save ${fmtINR(savings)}/month. Automate one more SIP and you're in wealth-building territory.`; }
   else if (rate >= 0.2) { band = "Healthy"; blurb = `You save ${fmtINR(savings)}/month. Push this to 30% and your FIRE year moves ~5 years closer.`; }
   else if (rate >= 0.1) { band = "Fragile"; blurb = `You save ${fmtINR(savings)}/month. Any shock — job, medical, wedding — could unbalance you.`; }

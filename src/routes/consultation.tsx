@@ -11,12 +11,12 @@ export const Route = createFileRoute("/consultation")({
       {
         name: "description",
         content:
-          "Book a 15-minute private money consultation with Vybe Money. SIP, tax, retirement, credit cards or portfolio — one focused conversation, ₹199 introductory price (regular ₹1,999).",
+          "Book a 15-minute private money consultation with Vybe Money. SIP, tax, retirement, credit cards or portfolio — one focused conversation, ₹199 introductory price.",
       },
       { property: "og:title", content: "1:1 Money Consultation — ₹199 · Vybe Money" },
       {
         property: "og:description",
-        content: "15 minutes, one focused money conversation. Book for ₹199 (regular ₹1,999).",
+        content: "15 minutes, one focused money conversation. Book for ₹199 introductory.",
       },
       { property: "og:type", content: "product" },
       { property: "og:url", content: `${SITE}/consultation` },
@@ -75,9 +75,8 @@ function ConsultationPage() {
         <div className="mt-10 rounded-3xl border border-line bg-white p-8 shadow-[0_20px_60px_-30px_rgba(20,32,26,0.25)]">
           <div className="flex flex-wrap items-baseline gap-3">
             <div className="font-display text-5xl text-sage">₹199</div>
-            <div className="text-ink-soft line-through text-lg font-mono">₹1,999</div>
-            <div className="rounded-full bg-butter/60 text-ink text-[11px] font-semibold px-2.5 py-1 uppercase tracking-widest">
-              Save 90%
+            <div className="text-ink-soft text-sm font-mono uppercase tracking-widest">
+              Introductory
             </div>
           </div>
           <div className="mt-2 text-xs font-mono text-ink-soft uppercase tracking-widest">

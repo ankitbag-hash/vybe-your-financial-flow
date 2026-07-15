@@ -47,7 +47,7 @@ function VybeScorePage() {
     <CalcPage
       eyebrow="Vybe Score · your financial health, measured"
       title="Your money, rated 0 to 100."
-      intro="One number from 0 to 100, built from seven things that matter: savings rate, emergency cover, debt load, insurance, investments, tax efficiency and goal progress. Sixty seconds."
+      intro="One number from 0 to 100, built from seven things that matter: savings rate, SIP rate, emergency fund, debt load, retirement readiness, equity mix and life cover. Sixty seconds."
       plannerTab="insights"
       cta="Check my Vybe Score"
       related={[

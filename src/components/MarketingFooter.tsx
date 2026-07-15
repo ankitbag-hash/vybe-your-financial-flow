@@ -27,7 +27,7 @@ export function MarketingFooter() {
           <div className="text-[10px] font-mono uppercase tracking-widest text-ink-soft mb-3">Learn</div>
           <ul className="space-y-1.5 text-ink">
             <li><Link to="/learn" className="hover:text-sage transition-colors">Money, Explained</Link></li>
-            <li><Link to="/story" className="hover:text-sage transition-colors">The story</Link></li>
+            <li><Link to="/" hash="chapters" className="hover:text-sage transition-colors">The story</Link></li>
             <li><Link to="/about" hash="faq" className="hover:text-sage transition-colors">Money words (FAQ)</Link></li>
           </ul>
 
