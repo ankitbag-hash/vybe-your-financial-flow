@@ -11,12 +11,12 @@ export const Route = createFileRoute("/consultation")({
       {
         name: "description",
         content:
-          "Book a 15-minute private money consultation with Vybe Money. SIP, tax, retirement, credit cards or portfolio — one focused conversation, ₹199 introductory price (regular ₹1,999).",
+          "Book a 15-minute private money consultation with Vybe Money. SIP, tax, retirement, credit cards or portfolio — one focused conversation, ₹199 introductory price.",
       },
       { property: "og:title", content: "1:1 Money Consultation — ₹199 · Vybe Money" },
       {
         property: "og:description",
-        content: "15 minutes, one focused money conversation. Book for ₹199 (regular ₹1,999).",
+        content: "15 minutes, one focused money conversation. Book for ₹199 introductory.",
       },
       { property: "og:type", content: "product" },
       { property: "og:url", content: `${SITE}/consultation` },
