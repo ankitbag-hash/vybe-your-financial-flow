@@ -7,8 +7,7 @@ const PATH = "/how-your-data-is-stored";
 const DESC =
   "Your Vybe Money numbers are encrypted and stored only in your browser, on this device. No bank logins. No Account Aggregator. Nothing on a server to leak.";
 
-// [OWNER TASK: replace [CHANGELOG_URL] once a public changelog exists.]
-const CHANGELOG_URL = "[CHANGELOG_URL]";
+
 
 export const Route = createFileRoute("/how-your-data-is-stored")({
   head: () => ({
