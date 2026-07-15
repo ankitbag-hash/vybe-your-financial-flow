@@ -1,4 +1,4 @@
-Contact: mailto:[SECURITY_EMAIL]
+Contact: mailto:contact@vybemoney.co.in
 Expires: 2027-12-31T23:59:59.000Z
 Preferred-Languages: en
 Canonical: https://vybemoney.co.in/.well-known/security.txt
