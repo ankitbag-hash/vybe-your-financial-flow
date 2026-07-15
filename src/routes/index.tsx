@@ -7,11 +7,10 @@ import { Chapters } from "@/components/Chapters";
 import { LESSONS, FAQS, CALCULATORS, TRUTHS } from "@/lib/marketing-content";
 import { track } from "@/lib/analytics";
 
-const SCORE_COUNT = "12,000+";
-const TESTIMONIALS = [
-  { q: "Finally know my number. Took 20 seconds.", who: "Sanya, 26, Bengaluru" },
-  { q: "Sent my score to the group chat.", who: "Arjun, 29, Pune" },
-  { q: "First money app that didn't ask for my bank login.", who: "Meera, 31, Mumbai" },
+const PRINCIPLES = [
+  "Know your number in 15 seconds.",
+  "No bank login. Ever.",
+  "Your numbers stay on your device.",
 ];
 const PEEKS = [
   { chapter: "01", title: "Chapter 1 · Overview", caption: "Net worth, savings, runway — one glance." },
