@@ -120,27 +120,20 @@ function Landing() {
       <div id="top" />
       <HeroSnapshot />
       <div className="px-4 sm:px-6 -mt-2 pb-8 max-w-6xl mx-auto text-center">
-        <Link to="/story" className="text-xs sm:text-sm text-sage underline">
+        <Link to="/" hash="chapters" className="text-xs sm:text-sm text-sage underline">
           Prefer to read the story first? →
         </Link>
       </div>
 
-      {/* 2. SOCIAL PROOF STRIP */}
+      {/* 2. PRODUCT PRINCIPLES STRIP */}
       <section className="px-4 sm:px-6 pb-10 max-w-6xl mx-auto">
-        <p className="text-center font-display text-xl sm:text-2xl">
-          <span className="tabular-nums">{SCORE_COUNT}</span>{" "}
-          <span className="italic text-ink-soft">scores calculated this month</span>
-        </p>
-        <ul className="mt-5 -mx-4 sm:-mx-6 px-4 sm:px-6 flex gap-3 overflow-x-auto snap-x snap-mandatory scrollbar-none">
-          {TESTIMONIALS.map((t) => (
+        <ul className="grid gap-3 sm:grid-cols-3">
+          {PRINCIPLES.map((p) => (
             <li
-              key={t.who}
-              className="snap-start shrink-0 w-[80%] sm:w-[320px] rounded-2xl border border-line bg-cream-2 px-5 py-4"
+              key={p}
+              className="rounded-2xl border border-line bg-cream-2 px-5 py-4 text-center"
             >
-              <p className="text-sm text-ink leading-snug">“{t.q}”</p>
-              <div className="mt-2 text-[10px] font-mono uppercase tracking-widest text-ink-soft">
-                — {t.who}
-              </div>
+              <p className="font-display italic text-lg text-ink leading-snug">{p}</p>
             </li>
           ))}
         </ul>
