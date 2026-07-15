@@ -75,9 +75,8 @@ function ConsultationPage() {
         <div className="mt-10 rounded-3xl border border-line bg-white p-8 shadow-[0_20px_60px_-30px_rgba(20,32,26,0.25)]">
           <div className="flex flex-wrap items-baseline gap-3">
             <div className="font-display text-5xl text-sage">₹199</div>
-            <div className="text-ink-soft line-through text-lg font-mono">₹1,999</div>
-            <div className="rounded-full bg-butter/60 text-ink text-[11px] font-semibold px-2.5 py-1 uppercase tracking-widest">
-              Save 90%
+            <div className="text-ink-soft text-sm font-mono uppercase tracking-widest">
+              Introductory
             </div>
           </div>
           <div className="mt-2 text-xs font-mono text-ink-soft uppercase tracking-widest">
