@@ -205,17 +205,17 @@ function Landing() {
 
 
       {/* 6. RELATABLE PROOF LINE */}
-      <section className="px-4 sm:px-6 pb-16 max-w-3xl mx-auto text-center">
+      <Reveal as="section" className="px-4 sm:px-6 pb-16 max-w-3xl mx-auto text-center">
         <p className="font-display text-2xl sm:text-4xl leading-snug text-balance">
           ₹15,000 a month at 25 becomes <span className="text-sage">₹5.3 crore</span> by 55.
         </p>
         <p className="mt-3 font-display italic text-ink-soft text-base sm:text-lg">
           Boring in month 6. Life-changing in year 25.
         </p>
-      </section>
+      </Reveal>
 
       {/* 7. LIFE STAGES — compact 2-col */}
-      <section className="px-4 sm:px-6 pb-14 max-w-4xl mx-auto">
+      <Reveal as="section" className="px-4 sm:px-6 pb-14 max-w-4xl mx-auto">
         <div className="text-center mb-6">
           <div className="text-[11px] font-mono uppercase tracking-widest text-ink-soft">
             Six lives · one planner
@@ -232,23 +232,24 @@ function Landing() {
             { emoji: "🧭", label: "Mid-career", to: "/" as const, hash: "chapter-1" },
             { emoji: "👶", label: "New parent", to: "/" as const, hash: "chapter-2" },
             { emoji: "🌅", label: "Retirement", to: "/retirement-calculator" as const, hash: undefined },
-          ].map((p) => (
-            <Link
-              key={p.label}
-              to={p.to}
-              hash={p.hash}
-              className="rounded-2xl border border-line bg-cream-2 px-3 py-3 hover:border-sage/40 hover:bg-cream transition-colors flex items-center gap-2"
-            >
-              <span className="text-lg shrink-0" aria-hidden>{p.emoji}</span>
-              <span className="font-medium text-sm text-ink truncate">{p.label}</span>
-              <span className="ml-auto text-sage text-xs">→</span>
-            </Link>
+          ].map((p, i) => (
+            <Reveal key={p.label} delay={i * 0.05}>
+              <Link
+                to={p.to}
+                hash={p.hash}
+                className="rounded-2xl border border-line bg-cream-2 px-3 py-3 hover:border-sage/40 hover:bg-cream transition-colors flex items-center gap-2"
+              >
+                <span className="text-lg shrink-0" aria-hidden>{p.emoji}</span>
+                <span className="font-medium text-sm text-ink truncate">{p.label}</span>
+                <span className="ml-auto text-sage text-xs">→</span>
+              </Link>
+            </Reveal>
           ))}
         </div>
-      </section>
+      </Reveal>
 
       {/* 8. CALCULATORS GRID */}
-      <section className="px-4 sm:px-6 pb-14 max-w-4xl mx-auto">
+      <Reveal as="section" className="px-4 sm:px-6 pb-14 max-w-4xl mx-auto">
         <div className="text-center mb-6">
           <div className="text-[11px] font-mono uppercase tracking-widest text-ink-soft">
             Dedicated calculators
@@ -256,8 +257,8 @@ function Landing() {
           <h2 className="mt-3 font-display text-3xl sm:text-4xl">Every planner in one place</h2>
         </div>
         <ul className="grid grid-cols-2 gap-2">
-          {CALCULATORS.map((l) => (
-            <li key={l.to}>
+          {CALCULATORS.map((l, i) => (
+            <Reveal as="li" key={l.to} delay={i * 0.05}>
               <Link
                 to={l.to}
                 className="block rounded-2xl border border-line bg-cream-2 px-4 py-3 hover:border-sage/40 transition-colors"
@@ -272,13 +273,13 @@ function Landing() {
                   <span className="truncate">{l.benefit}</span>
                 </div>
               </Link>
-            </li>
+            </Reveal>
           ))}
         </ul>
-      </section>
+      </Reveal>
 
       {/* 9. MONEY, EXPLAINED — featured only */}
-      <section className="px-4 sm:px-6 pb-14 max-w-4xl mx-auto">
+      <Reveal as="section" className="px-4 sm:px-6 pb-14 max-w-4xl mx-auto">
         <div className="text-center mb-6">
           <div className="text-[11px] font-mono uppercase tracking-widest text-ink-soft">
             Money, explained
@@ -304,10 +305,10 @@ function Landing() {
         <div className="mt-4 text-center">
           <Link to="/learn" className="text-sm text-sage underline">All lessons →</Link>
         </div>
-      </section>
+      </Reveal>
 
       {/* 10. CLOSING CTA */}
-      <section className="px-4 sm:px-6 pb-14 max-w-3xl mx-auto text-center">
+      <Reveal as="section" className="px-4 sm:px-6 pb-14 max-w-3xl mx-auto text-center">
         <h2 className="font-display text-3xl sm:text-4xl leading-tight">
           Your money story <span className="italic text-terracotta">starts tonight</span>.
         </h2>
@@ -324,7 +325,8 @@ function Landing() {
         <p className="mt-4 text-[11px] text-ink-soft">
           🔒 Encrypted on your device — we see your email, never your numbers.
         </p>
-      </section>
+      </Reveal>
+
 
       {/* FAQ — homepage subset */}
       <section className="px-4 sm:px-6 pb-16 max-w-3xl mx-auto">
