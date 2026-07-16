@@ -127,21 +127,20 @@ function Landing() {
       </div>
 
       {/* 2. PRODUCT PRINCIPLES STRIP */}
-      <section className="px-4 sm:px-6 pb-10 max-w-6xl mx-auto">
+      <Reveal as="section" className="px-4 sm:px-6 pb-10 max-w-6xl mx-auto">
         <ul className="grid gap-3 sm:grid-cols-3">
-          {PRINCIPLES.map((p) => (
-            <li
-              key={p}
+          {PRINCIPLES.map((p, i) => (
+            <Reveal as="li" key={p} delay={i * 0.08}
               className="rounded-2xl border border-line bg-cream-2 px-5 py-4 text-center"
             >
               <p className="font-display italic text-lg text-ink leading-snug">{p}</p>
-            </li>
+            </Reveal>
           ))}
         </ul>
-      </section>
+      </Reveal>
 
       {/* 3. PRODUCT PEEK */}
-      <section className="px-4 sm:px-6 pb-12 max-w-6xl mx-auto">
+      <Reveal as="section" className="px-4 sm:px-6 pb-12 max-w-6xl mx-auto">
         <div className="text-center mb-6">
           <h2 className="font-display text-3xl sm:text-4xl">This is what's inside.</h2>
           <p className="mt-2 text-sm sm:text-base text-ink-soft max-w-lg mx-auto">
@@ -162,7 +161,7 @@ function Landing() {
                   <div className="mt-4 flex-1 rounded-2xl bg-cream-2 border border-line grid place-items-center">
                     <div className="text-center">
                       <div className="font-display text-4xl text-sage tabular-nums">
-                        {p.chapter === "01" ? "78" : "₹5.3Cr"}
+                        {p.chapter === "01" ? <CountUp to={78} /> : "₹5.3Cr"}
                       </div>
                       <div className="mt-1 text-[10px] font-mono uppercase tracking-widest text-ink-soft">
                         {p.chapter === "01" ? "Vybe Score" : "at age 55"}
@@ -177,27 +176,33 @@ function Landing() {
             </li>
           ))}
         </ul>
-      </section>
+      </Reveal>
 
       {/* 4. FIVE CHAPTERS (compact strip + active planner panel) */}
       <Chapters />
 
       {/* 5. DARK STATS BAND */}
-      <section className="px-4 sm:px-6 pb-14 max-w-6xl mx-auto">
+      <Reveal as="section" className="px-4 sm:px-6 pb-14 max-w-6xl mx-auto">
         <div className="rounded-3xl bg-ink text-cream px-5 py-8 sm:px-8">
           <div className="text-[11px] font-mono uppercase tracking-widest text-cream/60 text-center">
             A few truths worth knowing
           </div>
           <div className="mt-6 grid grid-cols-2 md:grid-cols-4 gap-6">
-            {TRUTHS.map((t) => (
-              <div key={t.label} className="text-center">
-                <div className="font-display text-3xl sm:text-4xl text-butter tabular-nums">{t.big}</div>
-                <div className="mt-1.5 text-[11px] text-cream/70 leading-snug">{t.label}</div>
-              </div>
-            ))}
+            {TRUTHS.map((t) => {
+              const m = /^(\d+)(.*)$/.exec(t.big);
+              return (
+                <div key={t.label} className="text-center">
+                  <div className="font-display text-3xl sm:text-4xl text-butter tabular-nums">
+                    {m ? <><CountUp to={Number(m[1])} />{m[2]}</> : t.big}
+                  </div>
+                  <div className="mt-1.5 text-[11px] text-cream/70 leading-snug">{t.label}</div>
+                </div>
+              );
+            })}
           </div>
         </div>
-      </section>
+      </Reveal>
+
 
       {/* 6. RELATABLE PROOF LINE */}
       <section className="px-4 sm:px-6 pb-16 max-w-3xl mx-auto text-center">
