@@ -178,10 +178,15 @@ export function Chapters() {
             >
               <div className="flex items-center justify-between gap-3 px-5 sm:px-7 pt-5">
                 <div>
-                  <div className="text-[11px] font-mono uppercase tracking-widest text-ink-soft">
-                    {c.chapter}
+                  <div className="flex items-center gap-3 text-[11px] font-mono uppercase tracking-widest text-ink-soft">
+                    <span>{c.chapter}</span>
+                    <span aria-hidden>·</span>
+                    <span>{open} / 5</span>
                   </div>
-                  <h3 className="mt-1 font-display text-xl sm:text-2xl leading-tight">
+                  <div className="mt-2 h-0.5 w-32 bg-line rounded-full overflow-hidden" aria-hidden>
+                    <div className="h-full bg-sage transition-all duration-500" style={{ width: `${(open / 5) * 100}%` }} />
+                  </div>
+                  <h3 className="mt-2 font-display text-xl sm:text-2xl leading-tight">
                     <span className="mr-2" aria-hidden>{c.emoji}</span>
                     {c.title}
                   </h3>
@@ -194,6 +199,7 @@ export function Chapters() {
                   Close ▲
                 </button>
               </div>
+
 
               {mounted.has(open) && tabIndex >= 0 && (
                 <div className="mt-4 border-t border-line/60 bg-cream/80 backdrop-blur-sm px-3 sm:px-5">
