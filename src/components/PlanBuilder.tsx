@@ -222,6 +222,14 @@ function PlanSummary({
         <p className="mt-2 font-display italic text-base text-ink-soft">{milestone}</p>
       </div>
 
+      <div className="mt-6">
+        <div className="text-[10px] font-mono uppercase tracking-widest text-ink-soft mb-2">
+          Projected accumulation
+        </div>
+        <AssetCurve monthly={monthly} years={years} className="w-full h-40" />
+      </div>
+
+
       {insights.length > 0 && (
         <div className="mt-6">
           <InsightList insights={insights} source="plan-builder" />
