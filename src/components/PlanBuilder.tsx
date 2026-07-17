@@ -4,6 +4,7 @@ import { usePlanner } from "@/planner/store";
 import { InsightList } from "@/components/InsightCard";
 import { planInsights } from "@/lib/insights-templates";
 import { ShareResultButton } from "@/components/ShareResultButton";
+import { AssetCurve } from "@/components/AssetCurve";
 import { track, trackOncePerSession } from "@/lib/analytics";
 
 type Goal = "emergency" | "invest" | "fire" | "debt";
