@@ -1,7 +1,9 @@
 import { Link } from "@tanstack/react-router";
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import { ShareResultButton } from "@/components/ShareResultButton";
 import type { ShareCardInput } from "@/lib/share-card";
+import { recordCalculatorVisit } from "@/hooks/use-badges";
+import { track } from "@/lib/analytics";
 
 export const SITE = "https://vybemoney.co.in";
 
