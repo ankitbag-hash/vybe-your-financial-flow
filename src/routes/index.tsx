@@ -269,7 +269,8 @@ function Landing() {
       </Reveal>
 
       {/* 8. CALCULATORS GRID */}
-      <Reveal as="section" className="px-4 sm:px-6 pb-14 max-w-4xl mx-auto">
+      <Parallax offset={20}>
+      <Reveal as="section" data-tour="calculators" className="px-4 sm:px-6 pb-14 max-w-4xl mx-auto">
         <div className="text-center mb-6">
           <div className="text-[11px] font-mono uppercase tracking-widest text-ink-soft">
             Dedicated calculators
