@@ -208,6 +208,8 @@ export function HeroSnapshot() {
   useEffect(() => {
     if (!touched) return;
     trackOncePerSession("vybe-score-completed", "score_completed", { band: analyticsBand(score) });
+    // Fire once per session so the badge + ticker light up on genuine engagement.
+    trackOncePerSession("vybe-score-updated", "score_updated", { band: analyticsBand(score) });
     if (!firstFlourishRef.current) {
       firstFlourishRef.current = true;
       setFlourishKey((k) => k + 1);
