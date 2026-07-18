@@ -269,8 +269,8 @@ function Landing() {
       </Reveal>
 
       {/* 8. CALCULATORS GRID */}
-      <Parallax offset={20}>
-      <Reveal as="section" data-tour="calculators" className="px-4 sm:px-6 pb-14 max-w-4xl mx-auto">
+      <div data-tour="calculators">
+      <Reveal as="section" className="px-4 sm:px-6 pb-14 max-w-4xl mx-auto">
         <div className="text-center mb-6">
           <div className="text-[11px] font-mono uppercase tracking-widest text-ink-soft">
             Dedicated calculators
@@ -297,6 +297,14 @@ function Landing() {
             </Reveal>
           ))}
         </ul>
+      </Reveal>
+      </div>
+
+      {/* 8b. MONEY DATE — quiet retention ritual */}
+      <Reveal as="section" className="px-4 sm:px-6 pb-14 max-w-2xl mx-auto">
+        <div data-tour="money-date">
+          <MoneyDatePanel />
+        </div>
       </Reveal>
 
       {/* 9. MONEY, EXPLAINED — featured only */}
