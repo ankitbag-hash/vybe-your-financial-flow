@@ -123,10 +123,22 @@ function Landing() {
       {/* 1. HERO = THE SCORE WIDGET */}
       <div id="top" />
       <HeroSnapshot />
-      <div className="px-4 sm:px-6 -mt-2 pb-8 max-w-6xl mx-auto text-center">
+      <div className="px-4 sm:px-6 -mt-2 pb-8 max-w-6xl mx-auto flex flex-wrap items-center justify-center gap-3">
         <Link to="/" hash="chapters" className="text-xs sm:text-sm text-sage underline">
           Prefer to read the story first? →
         </Link>
+        <span className="text-ink-soft/50 hidden sm:inline">·</span>
+        <button
+          type="button"
+          onClick={() => {
+            if (typeof window !== "undefined") {
+              window.dispatchEvent(new CustomEvent("vybe:tour:open"));
+            }
+          }}
+          className="text-xs sm:text-sm text-terracotta underline"
+        >
+          Take a 30-second tour ↗
+        </button>
       </div>
 
       {/* 2. PRODUCT PRINCIPLES STRIP */}
@@ -140,6 +152,11 @@ function Landing() {
             </Reveal>
           ))}
         </ul>
+      </Reveal>
+
+      {/* 2b. QUIET PROGRESS — badges rail */}
+      <Reveal as="section" className="px-4 sm:px-6 pb-10 max-w-6xl mx-auto">
+        <BadgesRail />
       </Reveal>
 
       {/* 3. PRODUCT PEEK */}
