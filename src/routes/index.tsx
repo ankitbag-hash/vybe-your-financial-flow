@@ -8,7 +8,6 @@ import { LESSONS, FAQS, CALCULATORS, TRUTHS } from "@/lib/marketing-content";
 import { track } from "@/lib/analytics";
 import { Reveal, CountUp } from "@/components/Reveal";
 import { BadgesRail } from "@/components/BadgesRail";
-import { Parallax } from "@/components/ScrollProgress";
 import { MoneyDatePanel } from "@/components/MoneyDate";
 
 const PRINCIPLES = [
