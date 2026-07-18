@@ -40,6 +40,12 @@ export function CalcPage({
   insights,
   share,
 }: CalcPageProps) {
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const path = window.location.pathname;
+    recordCalculatorVisit(path);
+    track("calculator_visited", { path });
+  }, []);
   return (
     <div className="min-h-screen bg-cream text-ink">
       <header className="px-4 sm:px-6 pt-6 pb-2 max-w-4xl mx-auto flex items-center justify-between">
