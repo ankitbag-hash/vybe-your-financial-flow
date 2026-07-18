@@ -117,7 +117,7 @@ export function Chapters() {
   }, []);
 
   return (
-    <section ref={sectionRef} id="chapters" className="px-4 sm:px-6 pb-12 max-w-6xl mx-auto scroll-mt-20">
+    <section ref={sectionRef} id="chapters" data-tour="chapters" className="px-4 sm:px-6 pb-12 max-w-6xl mx-auto scroll-mt-20">
       <div className="text-center mb-6">
         <div className="text-[11px] font-mono uppercase tracking-widest text-ink-soft">
           Five chapters · one calm plan
