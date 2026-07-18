@@ -208,6 +208,8 @@ export function HeroSnapshot() {
   useEffect(() => {
     if (!touched) return;
     trackOncePerSession("vybe-score-completed", "score_completed", { band: analyticsBand(score) });
+    // Fire once per session so the badge + ticker light up on genuine engagement.
+    trackOncePerSession("vybe-score-updated", "score_updated", { band: analyticsBand(score) });
     if (!firstFlourishRef.current) {
       firstFlourishRef.current = true;
       setFlourishKey((k) => k + 1);
@@ -222,7 +224,7 @@ export function HeroSnapshot() {
   const shareText = `My Vybe Score is ${score}/100 — ${band}. Saving ${rateLabel} of my income (${fmtINR(savings)}/mo). What's yours? Check in 15 seconds → vybemoney.co.in`;
 
   return (
-    <section id="snapshot" className="px-4 sm:px-6 pt-8 pb-6 max-w-6xl mx-auto">
+    <section id="snapshot" data-tour="hero-score" className="px-4 sm:px-6 pt-8 pb-6 max-w-6xl mx-auto">
       {returning && (
         <div className="mb-5 rounded-2xl bg-sage/10 border border-sage/30 px-4 py-3 flex items-center justify-between gap-3">
           <div className="text-sm text-ink">

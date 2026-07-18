@@ -5,6 +5,12 @@ type PlausibleFn = (event: string, opts?: { props?: Record<string, string> }) =>
 
 export function track(event: string, props?: Record<string, string>) {
   if (typeof window === "undefined") return;
+  // Broadcast to in-app listeners (activity ticker, tour, badges) regardless of plausible.
+  try {
+    window.dispatchEvent(new CustomEvent("vybe:event", { detail: { event, props } }));
+  } catch {
+    /* ignore */
+  }
   const p = (window as unknown as { plausible?: PlausibleFn }).plausible;
   if (typeof p !== "function") return;
   try {

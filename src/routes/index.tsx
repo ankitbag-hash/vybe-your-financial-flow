@@ -7,6 +7,8 @@ import { Chapters } from "@/components/Chapters";
 import { LESSONS, FAQS, CALCULATORS, TRUTHS } from "@/lib/marketing-content";
 import { track } from "@/lib/analytics";
 import { Reveal, CountUp } from "@/components/Reveal";
+import { BadgesRail } from "@/components/BadgesRail";
+import { MoneyDatePanel } from "@/components/MoneyDate";
 
 const PRINCIPLES = [
   "Know your number in 15 seconds.",
@@ -120,10 +122,22 @@ function Landing() {
       {/* 1. HERO = THE SCORE WIDGET */}
       <div id="top" />
       <HeroSnapshot />
-      <div className="px-4 sm:px-6 -mt-2 pb-8 max-w-6xl mx-auto text-center">
+      <div className="px-4 sm:px-6 -mt-2 pb-8 max-w-6xl mx-auto flex flex-wrap items-center justify-center gap-3">
         <Link to="/" hash="chapters" className="text-xs sm:text-sm text-sage underline">
           Prefer to read the story first? →
         </Link>
+        <span className="text-ink-soft/50 hidden sm:inline">·</span>
+        <button
+          type="button"
+          onClick={() => {
+            if (typeof window !== "undefined") {
+              window.dispatchEvent(new CustomEvent("vybe:tour:open"));
+            }
+          }}
+          className="text-xs sm:text-sm text-terracotta underline"
+        >
+          Take a 30-second tour ↗
+        </button>
       </div>
 
       {/* 2. PRODUCT PRINCIPLES STRIP */}
@@ -137,6 +151,11 @@ function Landing() {
             </Reveal>
           ))}
         </ul>
+      </Reveal>
+
+      {/* 2b. QUIET PROGRESS — badges rail */}
+      <Reveal as="section" className="px-4 sm:px-6 pb-10 max-w-6xl mx-auto">
+        <BadgesRail />
       </Reveal>
 
       {/* 3. PRODUCT PEEK */}
@@ -249,6 +268,7 @@ function Landing() {
       </Reveal>
 
       {/* 8. CALCULATORS GRID */}
+      <div data-tour="calculators">
       <Reveal as="section" className="px-4 sm:px-6 pb-14 max-w-4xl mx-auto">
         <div className="text-center mb-6">
           <div className="text-[11px] font-mono uppercase tracking-widest text-ink-soft">
@@ -276,6 +296,14 @@ function Landing() {
             </Reveal>
           ))}
         </ul>
+      </Reveal>
+      </div>
+
+      {/* 8b. MONEY DATE — quiet retention ritual */}
+      <Reveal as="section" className="px-4 sm:px-6 pb-14 max-w-2xl mx-auto">
+        <div data-tour="money-date">
+          <MoneyDatePanel />
+        </div>
       </Reveal>
 
       {/* 9. MONEY, EXPLAINED — featured only */}
