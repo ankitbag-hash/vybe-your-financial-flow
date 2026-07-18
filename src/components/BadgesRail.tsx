@@ -63,8 +63,24 @@ export function BadgeToaster() {
       setCurrent(id);
       window.setTimeout(() => setCurrent((c) => (c === id ? null : c)), 3600);
     }
+    // Award badges automatically from tracked events.
+    function onEvent(e: Event) {
+      const detail = (e as CustomEvent<{ event?: string }>).detail;
+      const ev = detail?.event;
+      if (!ev) return;
+      import("@/hooks/use-badges").then(({ awardBadge }) => {
+        if (ev === "score_updated") awardBadge("first-score");
+        else if (ev === "plan_started") awardBadge("planner-opened");
+        else if (ev === "plan_builder_completed") awardBadge("plan-built");
+        else if (ev === "money_date_checkin") awardBadge("money-date");
+      });
+    }
     window.addEventListener("vybe:badge", onBadge as EventListener);
-    return () => window.removeEventListener("vybe:badge", onBadge as EventListener);
+    window.addEventListener("vybe:event", onEvent as EventListener);
+    return () => {
+      window.removeEventListener("vybe:badge", onBadge as EventListener);
+      window.removeEventListener("vybe:event", onEvent as EventListener);
+    };
   }, []);
 
   const meta = current ? BADGES.find((b) => b.id === current) : null;
