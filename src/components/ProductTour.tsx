@@ -108,8 +108,8 @@ export function ProductTour() {
   const rect = el?.getBoundingClientRect();
   const highlight = rect
     ? {
-        top: rect.top + window.scrollY - 8,
-        left: rect.left + window.scrollX - 8,
+        top: rect.top - 8,
+        left: rect.left - 8,
         width: rect.width + 16,
         height: rect.height + 16,
       }
@@ -118,10 +118,10 @@ export function ProductTour() {
   // Position tooltip below highlight, or centered if no target found.
   const tooltipStyle: React.CSSProperties = highlight
     ? {
-        top: Math.min(highlight.top + highlight.height + 12, window.scrollY + window.innerHeight - 220),
+        top: Math.max(12, Math.min(highlight.top + highlight.height + 12, window.innerHeight - 220)),
         left: Math.max(12, Math.min(highlight.left, window.innerWidth - 340)),
       }
-    : { top: window.scrollY + window.innerHeight / 2 - 100, left: 12, right: 12 };
+    : { top: window.innerHeight / 2 - 100, left: 12, right: 12 };
 
   return (
     <AnimatePresence>
