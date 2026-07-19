@@ -113,7 +113,7 @@ function Landing() {
     }
   }, []);
 
-  const featured = LESSONS[0];
+  
 
   return (
     <div className="min-h-screen bg-cream text-ink selection:bg-sage/20">
