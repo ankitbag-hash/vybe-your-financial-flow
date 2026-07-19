@@ -4,21 +4,21 @@ import { HeroSnapshot } from "@/components/HeroSnapshot";
 import { MarketingNav } from "@/components/MarketingNav";
 import { MarketingFooter } from "@/components/MarketingFooter";
 import { Chapters } from "@/components/Chapters";
-import { LESSONS, FAQS, CALCULATORS, TRUTHS } from "@/lib/marketing-content";
+import { FAQS, CALCULATORS, TRUTHS } from "@/lib/marketing-content";
 import { track } from "@/lib/analytics";
 import { Reveal, CountUp } from "@/components/Reveal";
 import { BadgesRail } from "@/components/BadgesRail";
 import { MoneyDatePanel } from "@/components/MoneyDate";
+import { LivePeek } from "@/components/LivePeek";
+import { BenchmarkMarquee } from "@/components/BenchmarkMarquee";
+import { ChapterScrollChart } from "@/components/ChapterScrollChart";
 
 const PRINCIPLES = [
   "Know your number in 15 seconds.",
   "No bank login. Ever.",
   "Your numbers stay on your device.",
 ];
-const PEEKS = [
-  { chapter: "01", title: "Chapter 1 · Overview", caption: "Net worth, savings, runway — one glance." },
-  { chapter: "03", title: "Chapter 3 · SIPs compound quietly", caption: "₹15k a month becomes ₹5.3 Cr." },
-];
+
 
 
 const SITE = "https://vybemoney.co.in";
