@@ -39,14 +39,21 @@ const KEY = "vybe.tour.v1";
 
 function useElement(target: string) {
   const [el, setEl] = useState<HTMLElement | null>(null);
+  const [, setTick] = useState(0);
   useLayoutEffect(() => {
-    const q = document.querySelector<HTMLElement>(`[data-tour="${target}"]`);
-    setEl(q);
-    if (!q) return;
-    // Rescan on resize/scroll for position updates
-    const rescan = () => setEl(document.querySelector<HTMLElement>(`[data-tour="${target}"]`));
+    const rescan = () => {
+      setEl(document.querySelector<HTMLElement>(`[data-tour="${target}"]`));
+      setTick((n) => n + 1);
+    };
+    rescan();
     window.addEventListener("resize", rescan);
-    return () => window.removeEventListener("resize", rescan);
+    window.addEventListener("scroll", rescan, { passive: true });
+    const id = window.setInterval(rescan, 250);
+    return () => {
+      window.removeEventListener("resize", rescan);
+      window.removeEventListener("scroll", rescan);
+      window.clearInterval(id);
+    };
   }, [target]);
   return el;
 }
