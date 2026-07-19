@@ -4,6 +4,8 @@ import { ShareResultButton } from "@/components/ShareResultButton";
 import type { ShareCardInput } from "@/lib/share-card";
 import { recordCalculatorVisit } from "@/hooks/use-badges";
 import { track } from "@/lib/analytics";
+import { CalcHeroChart } from "@/components/CalcHeroChart";
+
 
 export const SITE = "https://vybemoney.co.in";
 
@@ -80,7 +82,12 @@ export function CalcPage({
           {share && <ShareResultButton calc={share.calc} card={share.card} />}
         </div>
 
+        <div className="mt-10">
+          <CalcHeroChart accent={plannerTab === "invest" ? "terracotta" : plannerTab === "insights" ? "butter" : "sage"} />
+        </div>
+
         {interactive && <div className="mt-10">{interactive}</div>}
+
         {insights && <div className="mt-8">{insights}</div>}
 
         <div className="mt-12 space-y-6 text-ink leading-relaxed">{children}</div>

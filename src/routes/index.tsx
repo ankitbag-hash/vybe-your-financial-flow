@@ -4,21 +4,21 @@ import { HeroSnapshot } from "@/components/HeroSnapshot";
 import { MarketingNav } from "@/components/MarketingNav";
 import { MarketingFooter } from "@/components/MarketingFooter";
 import { Chapters } from "@/components/Chapters";
-import { LESSONS, FAQS, CALCULATORS, TRUTHS } from "@/lib/marketing-content";
+import { FAQS, CALCULATORS, TRUTHS } from "@/lib/marketing-content";
 import { track } from "@/lib/analytics";
 import { Reveal, CountUp } from "@/components/Reveal";
 import { BadgesRail } from "@/components/BadgesRail";
 import { MoneyDatePanel } from "@/components/MoneyDate";
+import { LivePeek } from "@/components/LivePeek";
+import { BenchmarkMarquee } from "@/components/BenchmarkMarquee";
+import { ChapterScrollChart } from "@/components/ChapterScrollChart";
 
 const PRINCIPLES = [
   "Know your number in 15 seconds.",
   "No bank login. Ever.",
   "Your numbers stay on your device.",
 ];
-const PEEKS = [
-  { chapter: "01", title: "Chapter 1 · Overview", caption: "Net worth, savings, runway — one glance." },
-  { chapter: "03", title: "Chapter 3 · SIPs compound quietly", caption: "₹15k a month becomes ₹5.3 Cr." },
-];
+
 
 
 const SITE = "https://vybemoney.co.in";
@@ -113,7 +113,7 @@ function Landing() {
     }
   }, []);
 
-  const featured = LESSONS[0];
+  
 
   return (
     <div className="min-h-screen bg-cream text-ink selection:bg-sage/20">
@@ -158,47 +158,18 @@ function Landing() {
         <BadgesRail />
       </Reveal>
 
-      {/* 3. PRODUCT PEEK */}
-      <Reveal as="section" className="px-4 sm:px-6 pb-12 max-w-6xl mx-auto">
-        <div className="text-center mb-6">
-          <h2 className="font-display text-3xl sm:text-4xl">This is what's inside.</h2>
-          <p className="mt-2 text-sm sm:text-base text-ink-soft max-w-lg mx-auto">
-            Not a dashboard for a stranger. Your actual numbers, on your actual device.
-          </p>
-        </div>
-        <ul className="-mx-4 sm:-mx-6 px-4 sm:px-6 flex gap-4 overflow-x-auto snap-x snap-mandatory scrollbar-none pb-2">
-          {PEEKS.map((p) => (
-            <li key={p.chapter} className="snap-start shrink-0 w-[240px] sm:w-[280px]">
-              <div className="rounded-[2.2rem] bg-ink p-2 shadow-xl">
-                <div className="rounded-[1.7rem] bg-cream aspect-[9/16] p-4 flex flex-col">
-                  <div className="text-[10px] font-mono uppercase tracking-widest text-ink-soft">
-                    {p.chapter}
-                  </div>
-                  <div className="mt-2 font-display text-base leading-snug text-ink">
-                    {p.title}
-                  </div>
-                  <div className="mt-4 flex-1 rounded-2xl bg-cream-2 border border-line grid place-items-center">
-                    <div className="text-center">
-                      <div className="font-display text-4xl text-sage tabular-nums">
-                        {p.chapter === "01" ? <CountUp to={78} /> : "₹5.3Cr"}
-                      </div>
-                      <div className="mt-1 text-[10px] font-mono uppercase tracking-widest text-ink-soft">
-                        {p.chapter === "01" ? "Vybe Score" : "at age 55"}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div className="mt-3 text-center text-[10px] font-mono uppercase tracking-widest text-ink-soft">
-                {p.caption}
-              </div>
-            </li>
-          ))}
-        </ul>
+      {/* 3. PRODUCT PEEK — live animated frames */}
+      <Reveal as="section">
+        <LivePeek />
       </Reveal>
 
-      {/* 4. FIVE CHAPTERS (compact strip + active planner panel) */}
+      {/* 3b. TRUSTED BENCHMARKS — infinite marquee of factual references */}
+      <BenchmarkMarquee />
+
+      {/* 4. FIVE CHAPTERS — scroll-linked visual header + planner accordion */}
+      <ChapterScrollChart />
       <Chapters />
+
 
       {/* 5. DARK STATS BAND */}
       <Reveal as="section" className="px-4 sm:px-6 pb-14 max-w-6xl mx-auto">
@@ -233,41 +204,7 @@ function Landing() {
         </p>
       </Reveal>
 
-      {/* 7. LIFE STAGES — compact 2-col */}
-      <Reveal as="section" className="px-4 sm:px-6 pb-14 max-w-4xl mx-auto">
-        <div className="text-center mb-6">
-          <div className="text-[11px] font-mono uppercase tracking-widest text-ink-soft">
-            Six lives · one planner
-          </div>
-          <h2 className="mt-3 font-display text-3xl sm:text-4xl">
-            Wherever you are, <span className="italic text-sage">start there</span>.
-          </h2>
-        </div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3">
-          {[
-            { emoji: "🎓", label: "Student", to: "/sip-calculator" as const, hash: undefined },
-            { emoji: "💼", label: "First salary", to: "/" as const, hash: "chapter-4" },
-            { emoji: "🏠", label: "Household", to: "/budget-planner" as const, hash: undefined },
-            { emoji: "🧭", label: "Mid-career", to: "/" as const, hash: "chapter-1" },
-            { emoji: "👶", label: "New parent", to: "/" as const, hash: "chapter-2" },
-            { emoji: "🌅", label: "Retirement", to: "/retirement-calculator" as const, hash: undefined },
-          ].map((p, i) => (
-            <Reveal key={p.label} delay={i * 0.05}>
-              <Link
-                to={p.to}
-                hash={p.hash}
-                className="rounded-2xl border border-line bg-cream-2 px-3 py-3 hover:border-sage/40 hover:bg-cream transition-colors flex items-center gap-2"
-              >
-                <span className="text-lg shrink-0" aria-hidden>{p.emoji}</span>
-                <span className="font-medium text-sm text-ink truncate">{p.label}</span>
-                <span className="ml-auto text-sage text-xs">→</span>
-              </Link>
-            </Reveal>
-          ))}
-        </div>
-      </Reveal>
-
-      {/* 8. CALCULATORS GRID */}
+      {/* 7. CALCULATORS GRID */}
       <div data-tour="calculators">
       <Reveal as="section" className="px-4 sm:px-6 pb-14 max-w-4xl mx-auto">
         <div className="text-center mb-6">
@@ -299,39 +236,31 @@ function Landing() {
       </Reveal>
       </div>
 
-      {/* 8b. MONEY DATE — quiet retention ritual */}
+      {/* 8. MONEY DATE — quiet retention ritual */}
       <Reveal as="section" className="px-4 sm:px-6 pb-14 max-w-2xl mx-auto">
         <div data-tour="money-date">
           <MoneyDatePanel />
         </div>
       </Reveal>
 
-      {/* 9. MONEY, EXPLAINED — featured only */}
+      {/* 9. EXPLORE MORE — thin strip linking off-homepage sections */}
       <Reveal as="section" className="px-4 sm:px-6 pb-14 max-w-4xl mx-auto">
-        <div className="text-center mb-6">
-          <div className="text-[11px] font-mono uppercase tracking-widest text-ink-soft">
-            Money, explained
-          </div>
-          <h2 className="mt-3 font-display text-3xl sm:text-4xl">
-            One small idea, <span className="italic text-sage">every week</span>.
-          </h2>
-        </div>
-        <Link
-          to={featured.to}
-          className="group block rounded-3xl border border-line bg-cream-2 p-6 sm:p-8 hover:border-sage/40 hover:bg-cream transition-colors"
-        >
-          <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-widest text-ink-soft">
-            <span className="text-terracotta">{featured.tag}</span>
-            <span>{featured.read}</span>
-          </div>
-          <h3 className="mt-3 font-display text-xl sm:text-2xl leading-snug">{featured.title}</h3>
-          <p className="mt-3 text-sm sm:text-base text-ink-soft leading-relaxed">{featured.body}</p>
-          <div className="mt-4 text-xs font-semibold text-sage group-hover:text-terracotta transition-colors">
-            Try it in the calculator →
-          </div>
-        </Link>
-        <div className="mt-4 text-center">
-          <Link to="/learn" className="text-sm text-sage underline">All lessons →</Link>
+        <div className="grid sm:grid-cols-3 gap-3">
+          {[
+            { to: "/learn", tag: "Money, explained", body: "One small idea, every week.", accent: "text-sage" },
+            { to: "/about", tag: "The philosophy", body: "Why we built Vybe — and what we won't do.", accent: "text-terracotta" },
+            { to: "/life-os", tag: "Life OS", body: "Private vault for the numbers behind the numbers.", accent: "text-sage" },
+          ].map((c) => (
+            <Link
+              key={c.to}
+              to={c.to}
+              className="rounded-2xl border border-line bg-cream-2 p-5 hover:border-sage/40 hover:bg-cream transition-colors"
+            >
+              <div className={`text-[10px] font-mono uppercase tracking-widest ${c.accent}`}>{c.tag}</div>
+              <p className="mt-2 font-display italic text-ink leading-snug">{c.body}</p>
+              <div className="mt-3 text-xs text-sage">Read →</div>
+            </Link>
+          ))}
         </div>
       </Reveal>
 
@@ -354,6 +283,7 @@ function Landing() {
           🔒 Encrypted on your device — we see your email, never your numbers.
         </p>
       </Reveal>
+
 
 
       {/* FAQ — homepage subset */}
