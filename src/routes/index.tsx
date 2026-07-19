@@ -158,47 +158,18 @@ function Landing() {
         <BadgesRail />
       </Reveal>
 
-      {/* 3. PRODUCT PEEK */}
-      <Reveal as="section" className="px-4 sm:px-6 pb-12 max-w-6xl mx-auto">
-        <div className="text-center mb-6">
-          <h2 className="font-display text-3xl sm:text-4xl">This is what's inside.</h2>
-          <p className="mt-2 text-sm sm:text-base text-ink-soft max-w-lg mx-auto">
-            Not a dashboard for a stranger. Your actual numbers, on your actual device.
-          </p>
-        </div>
-        <ul className="-mx-4 sm:-mx-6 px-4 sm:px-6 flex gap-4 overflow-x-auto snap-x snap-mandatory scrollbar-none pb-2">
-          {PEEKS.map((p) => (
-            <li key={p.chapter} className="snap-start shrink-0 w-[240px] sm:w-[280px]">
-              <div className="rounded-[2.2rem] bg-ink p-2 shadow-xl">
-                <div className="rounded-[1.7rem] bg-cream aspect-[9/16] p-4 flex flex-col">
-                  <div className="text-[10px] font-mono uppercase tracking-widest text-ink-soft">
-                    {p.chapter}
-                  </div>
-                  <div className="mt-2 font-display text-base leading-snug text-ink">
-                    {p.title}
-                  </div>
-                  <div className="mt-4 flex-1 rounded-2xl bg-cream-2 border border-line grid place-items-center">
-                    <div className="text-center">
-                      <div className="font-display text-4xl text-sage tabular-nums">
-                        {p.chapter === "01" ? <CountUp to={78} /> : "₹5.3Cr"}
-                      </div>
-                      <div className="mt-1 text-[10px] font-mono uppercase tracking-widest text-ink-soft">
-                        {p.chapter === "01" ? "Vybe Score" : "at age 55"}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div className="mt-3 text-center text-[10px] font-mono uppercase tracking-widest text-ink-soft">
-                {p.caption}
-              </div>
-            </li>
-          ))}
-        </ul>
+      {/* 3. PRODUCT PEEK — live animated frames */}
+      <Reveal as="section">
+        <LivePeek />
       </Reveal>
 
-      {/* 4. FIVE CHAPTERS (compact strip + active planner panel) */}
+      {/* 3b. TRUSTED BENCHMARKS — infinite marquee of factual references */}
+      <BenchmarkMarquee />
+
+      {/* 4. FIVE CHAPTERS — scroll-linked visual header + planner accordion */}
+      <ChapterScrollChart />
       <Chapters />
+
 
       {/* 5. DARK STATS BAND */}
       <Reveal as="section" className="px-4 sm:px-6 pb-14 max-w-6xl mx-auto">
