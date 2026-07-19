@@ -4,6 +4,8 @@ import { ShareResultButton } from "@/components/ShareResultButton";
 import type { ShareCardInput } from "@/lib/share-card";
 import { recordCalculatorVisit } from "@/hooks/use-badges";
 import { track } from "@/lib/analytics";
+import { CalcHeroChart } from "@/components/CalcHeroChart";
+
 
 export const SITE = "https://vybemoney.co.in";
 
