@@ -39,14 +39,21 @@ const KEY = "vybe.tour.v1";
 
 function useElement(target: string) {
   const [el, setEl] = useState<HTMLElement | null>(null);
+  const [, setTick] = useState(0);
   useLayoutEffect(() => {
-    const q = document.querySelector<HTMLElement>(`[data-tour="${target}"]`);
-    setEl(q);
-    if (!q) return;
-    // Rescan on resize/scroll for position updates
-    const rescan = () => setEl(document.querySelector<HTMLElement>(`[data-tour="${target}"]`));
+    const rescan = () => {
+      setEl(document.querySelector<HTMLElement>(`[data-tour="${target}"]`));
+      setTick((n) => n + 1);
+    };
+    rescan();
     window.addEventListener("resize", rescan);
-    return () => window.removeEventListener("resize", rescan);
+    window.addEventListener("scroll", rescan, { passive: true });
+    const id = window.setInterval(rescan, 250);
+    return () => {
+      window.removeEventListener("resize", rescan);
+      window.removeEventListener("scroll", rescan);
+      window.clearInterval(id);
+    };
   }, [target]);
   return el;
 }
@@ -101,8 +108,8 @@ export function ProductTour() {
   const rect = el?.getBoundingClientRect();
   const highlight = rect
     ? {
-        top: rect.top + window.scrollY - 8,
-        left: rect.left + window.scrollX - 8,
+        top: rect.top - 8,
+        left: rect.left - 8,
         width: rect.width + 16,
         height: rect.height + 16,
       }
@@ -111,10 +118,10 @@ export function ProductTour() {
   // Position tooltip below highlight, or centered if no target found.
   const tooltipStyle: React.CSSProperties = highlight
     ? {
-        top: Math.min(highlight.top + highlight.height + 12, window.scrollY + window.innerHeight - 220),
+        top: Math.max(12, Math.min(highlight.top + highlight.height + 12, window.innerHeight - 220)),
         left: Math.max(12, Math.min(highlight.left, window.innerWidth - 340)),
       }
-    : { top: window.scrollY + window.innerHeight / 2 - 100, left: 12, right: 12 };
+    : { top: window.innerHeight / 2 - 100, left: 12, right: 12 };
 
   return (
     <AnimatePresence>
