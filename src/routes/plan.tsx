@@ -8,6 +8,7 @@ import { usePlanner, totalAssets } from "@/planner/store";
 import { BadgesRail } from "@/components/BadgesRail";
 import { MoneyDatePanel } from "@/components/MoneyDate";
 import { useBadges } from "@/hooks/use-badges";
+
 import { motion, AnimatePresence } from "framer-motion";
 
 const SITE = "https://vybemoney.co.in";
@@ -55,7 +56,8 @@ function PlanPage() {
   const s = usePlanner();
   const [savedPulse, setSavedPulse] = useState(false);
   const firstRef = useRef(true);
-  const badges = useBadges();
+  const badgesApi = useBadges();
+  const badgesCount = badgesApi.state.earned.length;
 
   // Quiet autosave pulse when the store changes.
   useEffect(() => {
@@ -99,7 +101,7 @@ function PlanPage() {
   const completion = useMemo(() => {
     const hasIncome = s.monthlyIncome > 0;
     const hasAssets = totalAssets(s) > 0;
-    const hasSip = s.assets.some((a) => a.sip && a.sip > 0);
+    const hasSip = s.assets.some((a) => a.monthlySip > 0);
     const hasGoal = s.goals.length > 0;
     const hasCards = s.cards.length > 0;
     return {
@@ -254,10 +256,10 @@ function PlanPage() {
       </AnimatePresence>
 
       {/* Retention & progress — hidden until earned */}
-      {(badges.length > 0 || active === 4) && (
+      {(badgesCount > 0 || active === 4) && (
         <section className="max-w-6xl mx-auto px-4 sm:px-6 pb-10 grid gap-6 md:grid-cols-2">
           <MoneyDatePanel />
-          {badges.length > 0 && <BadgesRail />}
+          {badgesCount > 0 && <BadgesRail />}
         </section>
       )}
 
