@@ -1,29 +1,18 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useEffect } from "react";
-import { HeroSnapshot } from "@/components/HeroSnapshot";
 import { MarketingNav } from "@/components/MarketingNav";
 import { MarketingFooter } from "@/components/MarketingFooter";
-import { Chapters } from "@/components/Chapters";
-import { FAQS, CALCULATORS, TRUTHS } from "@/lib/marketing-content";
-import { track } from "@/lib/analytics";
-import { Reveal, CountUp } from "@/components/Reveal";
-import { BadgesRail } from "@/components/BadgesRail";
-import { MoneyDatePanel } from "@/components/MoneyDate";
-import { LivePeek } from "@/components/LivePeek";
-import { BenchmarkMarquee } from "@/components/BenchmarkMarquee";
-import { ChapterScrollChart } from "@/components/ChapterScrollChart";
-
-const PRINCIPLES = [
-  "Know your number in 15 seconds.",
-  "No bank login. Ever.",
-  "Your numbers stay on your device.",
-];
-
-
+import { HeroStory } from "@/components/landing/HeroStory";
+import { FreedomScrollStory } from "@/components/landing/FreedomScrollStory";
+import { ChaptersStrip } from "@/components/landing/ChaptersStrip";
+import { TrustRow } from "@/components/landing/TrustRow";
+import { ConsultationSection } from "@/components/landing/ConsultationSection";
+import { FinalCTA } from "@/components/landing/FinalCTA";
+import { LandingFAQ } from "@/components/landing/LandingFAQ";
+import { FAQS } from "@/lib/marketing-content";
 
 const SITE = "https://vybemoney.co.in";
 
-// Homepage-only FAQ subset (full list lives on /about#faq).
 const HOME_FAQ_KEYS = new Set([
   "What is Vybe Money?",
   "Does Vybe Money store my data?",
@@ -39,9 +28,9 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Money is complicated. Your plan doesn't have to be. Vybe Score, SIP, FIRE, retirement and tax — one calm, encrypted planner for India.",
+          "Your money isn't a spreadsheet. It's a story. Vybe Score, SIP, FIRE, retirement and tax — one calm, encrypted planner for India.",
       },
-      { property: "og:title", content: "Vybe Money — Money is complicated. Your plan doesn't have to be." },
+      { property: "og:title", content: "Vybe Money — Your money isn't a spreadsheet. It's a story." },
       {
         property: "og:description",
         content:
@@ -54,7 +43,7 @@ export const Route = createFileRoute("/")({
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: "Vybe Money — personal finance planner for India" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Vybe Money — Money is complicated. Your plan doesn't have to be." },
+      { name: "twitter:title", content: "Vybe Money — Your money isn't a spreadsheet. It's a story." },
       { name: "twitter:description", content: "Vybe Score, SIP, FIRE, retirement and tax — one calm, encrypted planner for India." },
       { name: "twitter:image", content: `${SITE}/og.jpg` },
     ],
@@ -89,223 +78,40 @@ export const Route = createFileRoute("/")({
 });
 
 function Landing() {
-  // Legacy hash URLs used to switch between the embedded planner tabs.
-  // The planner now lives inside the five chapters on this page, so
-  // rewrite legacy anchors to the matching #chapter-N.
+  // Legacy hash URLs (#tab=x, #planner, #chapters) — bounce to /plan.
   useEffect(() => {
     if (typeof window === "undefined") return;
     const h = window.location.hash;
     const tabToChapter: Record<string, string> = {
-      home: "chapter-1",
-      plan: "chapter-2",
-      invest: "chapter-3",
-      insights: "chapter-4",
-      more: "chapter-5",
-      cards: "chapter-5",
+      home: "chapter-1", plan: "chapter-2", invest: "chapter-3",
+      insights: "chapter-4", more: "chapter-5", cards: "chapter-5",
     };
     const m = /^#tab=([a-z]+)$/.exec(h);
     if (m && tabToChapter[m[1]]) {
-      window.history.replaceState(null, "", `#${tabToChapter[m[1]]}`);
-      window.dispatchEvent(new HashChangeEvent("hashchange"));
-    } else if (h === "#planner") {
-      window.history.replaceState(null, "", "#chapter-1");
-      window.dispatchEvent(new HashChangeEvent("hashchange"));
+      window.location.replace(`/plan#${tabToChapter[m[1]]}`);
+    } else if (h === "#planner" || h === "#chapters") {
+      window.location.replace(`/plan#chapter-1`);
     }
   }, []);
-
-  
 
   return (
     <div className="min-h-screen bg-cream text-ink selection:bg-sage/20">
       <MarketingNav />
-
-      {/* 1. HERO = THE SCORE WIDGET */}
-      <div id="top" />
-      <HeroSnapshot />
-      <div className="px-4 sm:px-6 -mt-2 pb-8 max-w-6xl mx-auto flex flex-wrap items-center justify-center gap-3">
-        <Link to="/" hash="chapters" className="text-xs sm:text-sm text-sage underline">
-          Prefer to read the story first? →
-        </Link>
-        <span className="text-ink-soft/50 hidden sm:inline">·</span>
-        <button
-          type="button"
-          onClick={() => {
-            if (typeof window !== "undefined") {
-              window.dispatchEvent(new CustomEvent("vybe:tour:open"));
-            }
-          }}
-          className="text-xs sm:text-sm text-terracotta underline"
-        >
-          Take a 30-second tour ↗
-        </button>
-      </div>
-
-      {/* 2. PRODUCT PRINCIPLES STRIP */}
-      <Reveal as="section" className="px-4 sm:px-6 pb-10 max-w-6xl mx-auto">
-        <ul className="grid gap-3 sm:grid-cols-3">
-          {PRINCIPLES.map((p, i) => (
-            <Reveal as="li" key={p} delay={i * 0.08}
-              className="rounded-2xl border border-line bg-cream-2 px-5 py-4 text-center"
-            >
-              <p className="font-display italic text-lg text-ink leading-snug">{p}</p>
-            </Reveal>
-          ))}
-        </ul>
-      </Reveal>
-
-      {/* 2b. QUIET PROGRESS — badges rail */}
-      <Reveal as="section" className="px-4 sm:px-6 pb-10 max-w-6xl mx-auto">
-        <BadgesRail />
-      </Reveal>
-
-      {/* 3. PRODUCT PEEK — live animated frames */}
-      <Reveal as="section">
-        <LivePeek />
-      </Reveal>
-
-      {/* 3b. TRUSTED BENCHMARKS — infinite marquee of factual references */}
-      <BenchmarkMarquee />
-
-      {/* 4. FIVE CHAPTERS — scroll-linked visual header + planner accordion */}
-      <ChapterScrollChart />
-      <Chapters />
-
-
-      {/* 5. DARK STATS BAND */}
-      <Reveal as="section" className="px-4 sm:px-6 pb-14 max-w-6xl mx-auto">
-        <div className="rounded-3xl bg-ink text-cream px-5 py-8 sm:px-8">
-          <div className="text-[11px] font-mono uppercase tracking-widest text-cream/60 text-center">
-            A few truths worth knowing
-          </div>
-          <div className="mt-6 grid grid-cols-2 md:grid-cols-4 gap-6">
-            {TRUTHS.map((t) => {
-              const m = /^(\d+)(.*)$/.exec(t.big);
-              return (
-                <div key={t.label} className="text-center">
-                  <div className="font-display text-3xl sm:text-4xl text-butter tabular-nums">
-                    {m ? <><CountUp to={Number(m[1])} />{m[2]}</> : t.big}
-                  </div>
-                  <div className="mt-1.5 text-[11px] text-cream/70 leading-snug">{t.label}</div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </Reveal>
-
-
-      {/* 6. RELATABLE PROOF LINE */}
-      <Reveal as="section" className="px-4 sm:px-6 pb-16 max-w-3xl mx-auto text-center">
-        <p className="font-display text-2xl sm:text-4xl leading-snug text-balance">
-          ₹15,000 a month at 25 becomes <span className="text-sage">₹5.3 crore</span> by 55.
-        </p>
-        <p className="mt-3 font-display italic text-ink-soft text-base sm:text-lg">
-          Boring in month 6. Life-changing in year 25.
-        </p>
-      </Reveal>
-
-      {/* 7. CALCULATORS GRID */}
-      <div data-tour="calculators">
-      <Reveal as="section" className="px-4 sm:px-6 pb-14 max-w-4xl mx-auto">
-        <div className="text-center mb-6">
-          <div className="text-[11px] font-mono uppercase tracking-widest text-ink-soft">
-            Dedicated calculators
-          </div>
-          <h2 className="mt-3 font-display text-3xl sm:text-4xl">Every planner in one place</h2>
-        </div>
-        <ul className="grid grid-cols-2 gap-2">
-          {CALCULATORS.map((l, i) => (
-            <Reveal as="li" key={l.to} delay={i * 0.05}>
-              <Link
-                to={l.to}
-                className="block rounded-2xl border border-line bg-cream-2 px-4 py-3 hover:border-sage/40 transition-colors"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="font-medium text-ink text-sm truncate">{l.t}</span>
-                  <span className="text-sage shrink-0 ml-2">→</span>
-                </div>
-                <div className="mt-1.5 flex items-center gap-2 text-[10px] font-mono uppercase tracking-widest text-ink-soft">
-                  <span>{l.time}</span>
-                  <span aria-hidden>·</span>
-                  <span className="truncate">{l.benefit}</span>
-                </div>
-              </Link>
-            </Reveal>
-          ))}
-        </ul>
-      </Reveal>
-      </div>
-
-      {/* 8. MONEY DATE — quiet retention ritual */}
-      <Reveal as="section" className="px-4 sm:px-6 pb-14 max-w-2xl mx-auto">
-        <div data-tour="money-date">
-          <MoneyDatePanel />
-        </div>
-      </Reveal>
-
-      {/* 9. EXPLORE MORE — thin strip linking off-homepage sections */}
-      <Reveal as="section" className="px-4 sm:px-6 pb-14 max-w-4xl mx-auto">
-        <div className="grid sm:grid-cols-3 gap-3">
-          {[
-            { to: "/learn", tag: "Money, explained", body: "One small idea, every week.", accent: "text-sage" },
-            { to: "/about", tag: "The philosophy", body: "Why we built Vybe — and what we won't do.", accent: "text-terracotta" },
-            { to: "/life-os", tag: "Life OS", body: "Private vault for the numbers behind the numbers.", accent: "text-sage" },
-          ].map((c) => (
-            <Link
-              key={c.to}
-              to={c.to}
-              className="rounded-2xl border border-line bg-cream-2 p-5 hover:border-sage/40 hover:bg-cream transition-colors"
-            >
-              <div className={`text-[10px] font-mono uppercase tracking-widest ${c.accent}`}>{c.tag}</div>
-              <p className="mt-2 font-display italic text-ink leading-snug">{c.body}</p>
-              <div className="mt-3 text-xs text-sage">Read →</div>
-            </Link>
-          ))}
-        </div>
-      </Reveal>
-
-      {/* 10. CLOSING CTA */}
-      <Reveal as="section" className="px-4 sm:px-6 pb-14 max-w-3xl mx-auto text-center">
-        <h2 className="font-display text-3xl sm:text-4xl leading-tight">
-          Your money story <span className="italic text-terracotta">starts tonight</span>.
-        </h2>
-        <div className="mt-6">
-          <Link
-            to="/"
-            hash="chapter-2"
-            onClick={() => track("plan_started")}
-            className="inline-flex items-center gap-1 px-6 py-3 rounded-full bg-sage text-cream font-semibold text-sm hover:bg-sage/90 transition-colors"
-          >
-            Build my full plan →
-          </Link>
-        </div>
-        <p className="mt-4 text-[11px] text-ink-soft">
-          🔒 Encrypted on your device — we see your email, never your numbers.
-        </p>
-      </Reveal>
-
-
-
-      {/* FAQ — homepage subset */}
-      <section className="px-4 sm:px-6 pb-16 max-w-3xl mx-auto">
-        <h2 className="font-display text-2xl sm:text-3xl text-center">Common questions</h2>
-        <div className="mt-6 space-y-3">
-          {HOME_FAQS.map((f) => (
-            <details key={f.q} className="rounded-xl border border-line bg-cream-2 p-4">
-              <summary className="cursor-pointer font-semibold text-ink">{f.q}</summary>
-              <p className="mt-2 text-sm text-ink-soft leading-relaxed">{f.a}</p>
-            </details>
-          ))}
-        </div>
-        <div className="mt-4 text-center">
-          <Link to="/about" hash="faq" className="text-sm text-sage underline">All questions →</Link>
-        </div>
-      </section>
-
-      {/* Spacer so the fixed mobile chapter-jumper never covers the footer. */}
-      <div className="md:hidden h-16" aria-hidden />
+      {/* 1 · Hero */}
+      <HeroStory />
+      {/* 2 · Signature scroll story */}
+      <FreedomScrollStory />
+      {/* 3 · Five chapters */}
+      <ChaptersStrip />
+      {/* 4 · Trust row + India benchmark marquee */}
+      <TrustRow />
+      {/* 5 · ₹199 founder consultation */}
+      <ConsultationSection />
+      {/* 6 · Final CTA */}
+      <FinalCTA />
+      {/* 7 · Compact FAQ */}
+      <LandingFAQ />
       <MarketingFooter />
-
     </div>
   );
 }
