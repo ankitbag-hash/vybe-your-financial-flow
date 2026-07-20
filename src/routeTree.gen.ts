@@ -18,6 +18,7 @@ import { Route as SipCalculatorRouteImport } from './routes/sip-calculator'
 import { Route as RetirementCalculatorRouteImport } from './routes/retirement-calculator'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as PlaybooksRouteImport } from './routes/playbooks'
+import { Route as PlanRouteImport } from './routes/plan'
 import { Route as NetWorthCalculatorRouteImport } from './routes/net-worth-calculator'
 import { Route as LifeOsRouteImport } from './routes/life-os'
 import { Route as LearnRouteImport } from './routes/learn'
@@ -28,6 +29,7 @@ import { Route as DecideRouteImport } from './routes/decide'
 import { Route as CreditCardsRouteImport } from './routes/credit-cards'
 import { Route as ConsultationRouteImport } from './routes/consultation'
 import { Route as CoachRouteImport } from './routes/coach'
+import { Route as CalculatorsRouteImport } from './routes/calculators'
 import { Route as BudgetPlannerRouteImport } from './routes/budget-planner'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AppRouteImport } from './routes/app'
@@ -82,6 +84,11 @@ const PlaybooksRoute = PlaybooksRouteImport.update({
   path: '/playbooks',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PlanRoute = PlanRouteImport.update({
+  id: '/plan',
+  path: '/plan',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const NetWorthCalculatorRoute = NetWorthCalculatorRouteImport.update({
   id: '/net-worth-calculator',
   path: '/net-worth-calculator',
@@ -132,6 +139,11 @@ const CoachRoute = CoachRouteImport.update({
   path: '/coach',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CalculatorsRoute = CalculatorsRouteImport.update({
+  id: '/calculators',
+  path: '/calculators',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BudgetPlannerRoute = BudgetPlannerRouteImport.update({
   id: '/budget-planner',
   path: '/budget-planner',
@@ -178,6 +190,7 @@ export interface FileRoutesByFullPath {
   '/app': typeof AppRoute
   '/auth': typeof AuthRoute
   '/budget-planner': typeof BudgetPlannerRoute
+  '/calculators': typeof CalculatorsRoute
   '/coach': typeof CoachRoute
   '/consultation': typeof ConsultationRoute
   '/credit-cards': typeof CreditCardsRoute
@@ -188,6 +201,7 @@ export interface FileRoutesByFullPath {
   '/learn': typeof LearnRoute
   '/life-os': typeof LifeOsRoute
   '/net-worth-calculator': typeof NetWorthCalculatorRoute
+  '/plan': typeof PlanRoute
   '/playbooks': typeof PlaybooksRoute
   '/reset-password': typeof ResetPasswordRoute
   '/retirement-calculator': typeof RetirementCalculatorRoute
@@ -206,6 +220,7 @@ export interface FileRoutesByTo {
   '/app': typeof AppRoute
   '/auth': typeof AuthRoute
   '/budget-planner': typeof BudgetPlannerRoute
+  '/calculators': typeof CalculatorsRoute
   '/coach': typeof CoachRoute
   '/consultation': typeof ConsultationRoute
   '/credit-cards': typeof CreditCardsRoute
@@ -216,6 +231,7 @@ export interface FileRoutesByTo {
   '/learn': typeof LearnRoute
   '/life-os': typeof LifeOsRoute
   '/net-worth-calculator': typeof NetWorthCalculatorRoute
+  '/plan': typeof PlanRoute
   '/playbooks': typeof PlaybooksRoute
   '/reset-password': typeof ResetPasswordRoute
   '/retirement-calculator': typeof RetirementCalculatorRoute
@@ -236,6 +252,7 @@ export interface FileRoutesById {
   '/app': typeof AppRoute
   '/auth': typeof AuthRoute
   '/budget-planner': typeof BudgetPlannerRoute
+  '/calculators': typeof CalculatorsRoute
   '/coach': typeof CoachRoute
   '/consultation': typeof ConsultationRoute
   '/credit-cards': typeof CreditCardsRoute
@@ -246,6 +263,7 @@ export interface FileRoutesById {
   '/learn': typeof LearnRoute
   '/life-os': typeof LifeOsRoute
   '/net-worth-calculator': typeof NetWorthCalculatorRoute
+  '/plan': typeof PlanRoute
   '/playbooks': typeof PlaybooksRoute
   '/reset-password': typeof ResetPasswordRoute
   '/retirement-calculator': typeof RetirementCalculatorRoute
@@ -266,6 +284,7 @@ export interface FileRouteTypes {
     | '/app'
     | '/auth'
     | '/budget-planner'
+    | '/calculators'
     | '/coach'
     | '/consultation'
     | '/credit-cards'
@@ -276,6 +295,7 @@ export interface FileRouteTypes {
     | '/learn'
     | '/life-os'
     | '/net-worth-calculator'
+    | '/plan'
     | '/playbooks'
     | '/reset-password'
     | '/retirement-calculator'
@@ -294,6 +314,7 @@ export interface FileRouteTypes {
     | '/app'
     | '/auth'
     | '/budget-planner'
+    | '/calculators'
     | '/coach'
     | '/consultation'
     | '/credit-cards'
@@ -304,6 +325,7 @@ export interface FileRouteTypes {
     | '/learn'
     | '/life-os'
     | '/net-worth-calculator'
+    | '/plan'
     | '/playbooks'
     | '/reset-password'
     | '/retirement-calculator'
@@ -323,6 +345,7 @@ export interface FileRouteTypes {
     | '/app'
     | '/auth'
     | '/budget-planner'
+    | '/calculators'
     | '/coach'
     | '/consultation'
     | '/credit-cards'
@@ -333,6 +356,7 @@ export interface FileRouteTypes {
     | '/learn'
     | '/life-os'
     | '/net-worth-calculator'
+    | '/plan'
     | '/playbooks'
     | '/reset-password'
     | '/retirement-calculator'
@@ -353,6 +377,7 @@ export interface RootRouteChildren {
   AppRoute: typeof AppRoute
   AuthRoute: typeof AuthRoute
   BudgetPlannerRoute: typeof BudgetPlannerRoute
+  CalculatorsRoute: typeof CalculatorsRoute
   CoachRoute: typeof CoachRoute
   ConsultationRoute: typeof ConsultationRoute
   CreditCardsRoute: typeof CreditCardsRoute
@@ -363,6 +388,7 @@ export interface RootRouteChildren {
   LearnRoute: typeof LearnRoute
   LifeOsRoute: typeof LifeOsRoute
   NetWorthCalculatorRoute: typeof NetWorthCalculatorRoute
+  PlanRoute: typeof PlanRoute
   PlaybooksRoute: typeof PlaybooksRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   RetirementCalculatorRoute: typeof RetirementCalculatorRoute
@@ -440,6 +466,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PlaybooksRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/plan': {
+      id: '/plan'
+      path: '/plan'
+      fullPath: '/plan'
+      preLoaderRoute: typeof PlanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/net-worth-calculator': {
       id: '/net-worth-calculator'
       path: '/net-worth-calculator'
@@ -508,6 +541,13 @@ declare module '@tanstack/react-router' {
       path: '/coach'
       fullPath: '/coach'
       preLoaderRoute: typeof CoachRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/calculators': {
+      id: '/calculators'
+      path: '/calculators'
+      fullPath: '/calculators'
+      preLoaderRoute: typeof CalculatorsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/budget-planner': {
@@ -587,6 +627,7 @@ const rootRouteChildren: RootRouteChildren = {
   AppRoute: AppRoute,
   AuthRoute: AuthRoute,
   BudgetPlannerRoute: BudgetPlannerRoute,
+  CalculatorsRoute: CalculatorsRoute,
   CoachRoute: CoachRoute,
   ConsultationRoute: ConsultationRoute,
   CreditCardsRoute: CreditCardsRoute,
@@ -597,6 +638,7 @@ const rootRouteChildren: RootRouteChildren = {
   LearnRoute: LearnRoute,
   LifeOsRoute: LifeOsRoute,
   NetWorthCalculatorRoute: NetWorthCalculatorRoute,
+  PlanRoute: PlanRoute,
   PlaybooksRoute: PlaybooksRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   RetirementCalculatorRoute: RetirementCalculatorRoute,
@@ -611,13 +653,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
