@@ -37,24 +37,36 @@ const STEPS: Step[] = [
 
 const KEY = "vybe.tour.v1";
 
-function useElement(target: string) {
+function useElement(target: string, enabled: boolean) {
   const [el, setEl] = useState<HTMLElement | null>(null);
   const [, setTick] = useState(0);
   useLayoutEffect(() => {
+    if (!enabled || !target) {
+      setEl(null);
+      return;
+    }
+    let rafId = 0;
     const rescan = () => {
-      setEl(document.querySelector<HTMLElement>(`[data-tour="${target}"]`));
+      const next = document.querySelector<HTMLElement>(`[data-tour="${target}"]`);
+      setEl((prev) => (prev === next ? prev : next));
       setTick((n) => n + 1);
+    };
+    const onScroll = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        rescan();
+      });
     };
     rescan();
     window.addEventListener("resize", rescan);
-    window.addEventListener("scroll", rescan, { passive: true });
-    const id = window.setInterval(rescan, 250);
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       window.removeEventListener("resize", rescan);
-      window.removeEventListener("scroll", rescan);
-      window.clearInterval(id);
+      window.removeEventListener("scroll", onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
     };
-  }, [target]);
+  }, [target, enabled]);
   return el;
 }
 
@@ -63,7 +75,7 @@ export function ProductTour() {
   const [active, setActive] = useState(false);
   const [i, setI] = useState(0);
   const step = STEPS[i];
-  const el = useElement(step?.target ?? "");
+  const el = useElement(step?.target ?? "", active);
 
   useEffect(() => {
     // Only run on homepage.
