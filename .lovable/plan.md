@@ -1,65 +1,99 @@
-# Vybe Money — Trust, Onboarding, Insights & Calm Retention Pass
+## Scope
 
-Preserves cream / Instrument Serif / coral italic / mono-caps identity. No fabricated metrics, no seals, no advice, no bank/AA integrations, no LLM.
+Rebuild only the UI. Preserve verbatim:
+- `src/planner/math.ts`, `store.ts`, `insights.ts`, `casImport.ts`
+- `src/hooks/use-cloud-sync.ts`, `use-badges.ts`, `use-money-date.ts`
+- `src/integrations/supabase/*`, `src/lib/share-card.ts`, `analytics.ts`
+- All existing routes and file names, `sitemap[.]xml.ts`, `robots.txt`, `__root.tsx` metadata/JSON-LD
 
-## 1. Trust architecture
-- **New route** `src/routes/how-your-data-is-stored.tsx` — serif H1, plain-language body, three mono-caps cards (ON-DEVICE ENCRYPTION · NO BANK ACCESS · NO ACCOUNT AGGREGATOR), outbound MDN localStorage link + `[CHANGELOG_URL]` placeholder. Route-level `head()` with title/description/canonical.
-- **`public/.well-known/security.txt`** with `Contact: [SECURITY_EMAIL]` placeholder + expiry.
-- **Footer** (`MarketingFooter.tsx`): add "How your data is stored" link under Company.
-- **Score widget microcopy** (`HeroSnapshot.tsx`): small mono-caps line under income + expense inputs — "STORED ONLY ON THIS DEVICE · WE NEVER SEE YOUR NUMBERS", with "device" as Link to the new page. Small lock icon (lucide `Lock`) beside widget heading linking there.
+## Motion system (new)
 
-## 2. Progressive plan-builder
-- New component `src/components/PlanBuilder.tsx` — renders after score reveal in `HeroSnapshot`. Coral pill "Build your plan →" opens 3-step flow (own local state, thin coral progress bar "Step N of 3"):
-  1. Goal — 4 radio cards
-  2. Timeline — slider 1–30 years (reuses existing `NumInput`/slider primitives)
-  3. Monthly investable — ₹ numeric input with on-device microcopy
-- On completion → "Your plan" summary card: uses existing planner math (`src/planner/math.ts`) to compute FV, freedom year, gap. Writes goal into `usePlanner` store.
-- Only after card renders → show `AuthMenu` "Save your plan" prompt (reuse existing component, gated by local state).
-- Fires Plausible `plan_builder_completed` (prop: goal category only).
+Create `src/components/motion/` with:
+- `MotionConfig` wrapper honoring `prefers-reduced-motion`
+- `Reveal` (fade+rise 16px, 0.4s, once) — replaces existing `Reveal.tsx` API-compatibly
+- `CountUp` (spring-based number tween)
+- `DrawLine` (SVG `pathLength` 0→1 when in view)
+- `PageTransition` (250ms crossfade in `__root.tsx` around `<Outlet />`)
+- `PressableButton` (scale 0.98 on press)
 
-## 3. Monetization placement
-- `MarketingNav.tsx`: replace "★ BOOK · ₹199" chip with plain text link "Talk to the founder" → `/consultation`.
-- "Your plan" card CTA at bottom: "Want a 15-minute review of this plan with the CFO who built Vybe? [Book a call]" → `/consultation`.
-- `/consultation` page keeps ₹199 display; no price shown before.
+All transform/opacity only. No loops.
 
-## 4. Rule-based insights engine
-- New `src/lib/insights-templates.ts` — pure deterministic functions returning `{title, body}[]` from user numbers:
-  - FV at ₹X SIP for Y years @ 8%
-  - Expense ratio vs 70% calm zone
-  - "Small stuff adds up" ₹/day → ₹/year
-- New component `src/components/InsightCard.tsx` — serif headline, body, mandatory mono-caps footer "EDUCATION ONLY · NOT INVESTMENT ADVICE".
-- Rendered on "Your plan" card and appended to each calculator's result panel (1–3 cards, no fund/stock names — enforced by template design).
-- Fires `insight_viewed` on first render per session.
+## Landing `/` — 7 sections, in order
 
-## 5. Live calculators + SEO + share
-- Sweep all 8 calc routes (`sip-`, `fire-`, `retirement-`, `net-worth-`, `budget-planner`, `tax-planner`, `investment-tracker`, `vybe-score`): remove any "Calculate" buttons; ensure results/charts derive from state directly (most already are — audit + fix stragglers).
-- SIP: add second SIP input for side-by-side comparison chart.
-- Tax Planner: old vs new regime displayed side by side; delta chip in coral.
-- New `src/lib/share-card.ts` — canvas-based image generator (cream bg, serif headline via `document.fonts`, key number, mono-caps footer). Downloads PNG client-side. "Share result" button added to each calc; fires `calc_shared` (prop: calc name).
-- Per-route `head()` audit: unique title + meta description with target keyword; FAQPage JSON-LD (3–5 Q&As each, education-only); 150–250 word editorial explainer block rendered above FAQ on each calc page.
+1. **Hero** — new `HeroStory.tsx`: tagline verbatim, one income NumInput, live Vybe Score gauge (spring needle), three what-if chips that mutate a local override and animate the gauge, privacy microline. Returning user: swaps to resume card (score, delta, "Continue Chapter X →").
+2. **Signature scroll story** — new `FreedomScrollStory.tsx`: pinned section using `useScroll` + `useTransform`; single green SVG line growing 25→55, `CountUp` ₹15,000/mo → ₹5.3 Cr, three captions crossfading at scroll thresholds.
+3. **Five chapters strip** — reuse trimmed `Chapters.tsx` as compact card strip only; each card deep-links to `/plan#chapter-n`.
+4. **Trust row** — three pills + one-line India benchmark marquee (reuse `BenchmarkMarquee` single-row variant).
+5. **₹199 founder consultation** — new `ConsultationSection.tsx` (what you get, one testimonial slot, one CTA to `/consultation`).
+6. **Final CTA** — headline + "Build my full plan" → `/plan`.
+7. **FAQ (4 items)** + existing `MarketingFooter`.
 
-## 6. Retention ritual
-- New `src/hooks/use-money-date.ts` — reads/writes `vybe.moneyDate` in localStorage `{cadence: 'weekly'|'monthly', lastCheckin, streak}`.
-- Setting UI in `_authenticated/account.tsx` + on planner "Home" tab: cadence picker.
-- On plan/net-worth view: "Nothing changed this month" button — timestamps checkin, increments streak, shows quiet mono-caps "Last reviewed · N-week streak". No emoji/badges.
-- Email template scaffold `src/emails/money-date-digest.tsx` (JSX-as-HTML string, not wired) with `// [OWNER TASK: email API key later.]` comment.
-- Fires `money_date_checkin`.
+Remove from homepage: calculator directory, MoneyDate, badge grid, learn cards, dark stats, phone mockups, LivePeek.
 
-## 7. Calm progress visualization
-- Goal progress bar in "Your plan" card: thin coral fill toward target, serif milestone label. Quiet 25/50/75/100% one-liners.
-- Asset-accumulation curve: reuse recharts area chart already in planner with staggered draw-on via existing animation utilities; honors `prefers-reduced-motion` (already respected in `analytics.ts` helper).
+## `/plan` (new route `src/routes/plan.tsx`)
 
-## 8. Dark mode (auto)
-- Extend `src/styles.css`: `@media (prefers-color-scheme: dark)` block redefining the cream tokens to warm charcoal equivalents (`--bg`, `--cream-2`, `--ink`, `--ink-soft`, `--line`); coral + sage retained. Serif unchanged. No toggle. Leave `[OWNER DECISION]` CSS comment on any surface deferred to light-only.
+Sticky top rail 01–05 with progress fill. One chapter per screen (scroll-snap on desktop, stacked mobile). Reuses `TABS` from `src/planner/Planner.tsx` (kept intact) rendered inline (not in an accordion). Autosave pulse via existing store subscription. Chapter completion check icon animates when a heuristic ("chapter has data") flips. Badges rail moved here, hidden until `badges.length > 0`. MoneyDate widget moved here.
 
-## 9. Analytics
-- Extend `src/lib/analytics.ts` usage sites to fire the 4 new events. No numeric props ever — only category strings.
+## `/calculators` directory (new route)
 
-## Technical notes
-- Zero new backend routes; everything client-side. localStorage remains authoritative; existing cloud sync unchanged.
-- No new npm deps expected (canvas share card uses browser Canvas API; PlanBuilder uses existing Radix + shadcn primitives).
-- Route tree autogenerates from new file.
-- All copy passes: no fabricated metrics, no seals, no buy/sell language.
+Grid of 8 cards with outcome-promise one-liners:
+- SIP → "See what monthly saving becomes"
+- FIRE → "Find the month you're free"
+- Investment tracker → "Watch your portfolio grow"
+- Net worth → "Know your number in 15 seconds"
+- Retirement → "Retire on your terms"
+- Budget → "Where your money actually goes"
+- Tax → "Old vs New, decided"
+- Credit cards → "Cards that pay you back"
 
-## Out of scope (explicit)
-- No LLM chat, no AA/bank pulls, no live email provider, no manual dark toggle, no confetti/badges/points, no third-party security seals.
+## Shared calculator template
+
+Extend `src/components/CalcPage.tsx` (keep API + SEO helpers) with a new optional `calc` prop rendering:
+- Inputs area: every money value uses `SliderInput` (new component pairing slider + `NumInput`).
+- `<VerdictLine>` — animated plain-English sentence via `CountUp` and text crossfade.
+- Charts wrapped in `DrawLine`.
+- Sticky mobile mini-result bar (`StickyResultBar`).
+- Footer buttons: "Save to plan" (writes to store) + existing `ShareResultButton`.
+
+Refactor the 8 calculator route files to pass a `calc` config (inputs, verdict fn, chart data, save mapper). Math imports stay from `planner/math.ts`.
+
+## Data coherence
+
+- New helper `normalizeSpending(shares)` in `planner/store.ts` (pure, additive) — donut + sliders both consume it.
+- Hero freedom number reads `netWorth(s)` when a plan exists; adds footnote otherwise.
+- New `<RupeeToggle>` (today/future) on any chart with horizon > 10y; default today, uses existing inflation constant.
+- `use-badges` streak: guard increment on `hasSavedPlan`.
+
+## Page transitions
+
+Wrap `<Outlet />` in `__root.tsx` with `PageTransition` keyed on `location.pathname`.
+
+## Files created
+
+- `src/components/motion/{index.ts,Reveal.tsx,CountUp.tsx,DrawLine.tsx,PageTransition.tsx,PressableButton.tsx}`
+- `src/components/landing/{HeroStory.tsx,FreedomScrollStory.tsx,TrustRow.tsx,ConsultationSection.tsx,FinalCTA.tsx,LandingFAQ.tsx}`
+- `src/components/calc/{SliderInput.tsx,VerdictLine.tsx,StickyResultBar.tsx,RupeeToggle.tsx}`
+- `src/routes/plan.tsx`, `src/routes/calculators.tsx`
+
+## Files rewritten (presentation only)
+
+- `src/routes/index.tsx`, `src/routes/__root.tsx`
+- `src/components/Chapters.tsx` (strip-only variant)
+- `src/components/CalcPage.tsx` (extended)
+- The 8 calculator route files
+
+## Files preserved untouched
+
+All under `src/planner/` (except additive `normalizeSpending`), `src/integrations/`, `src/hooks/`, `src/lib/`, `sitemap[.]xml.ts`, SEO/statistics pages.
+
+## Non-goals
+
+- No new backend, no schema changes, no new deps beyond confirming `framer-motion` (already installed).
+- No copy about advice; keep "not financial advice" footer.
+
+## Risks
+
+- `/plan` needs the existing `TABS` export from `Planner.tsx` to render inline; if the module is heavy, keep the lazy import and render each chapter section with its own `Suspense`.
+- Homepage removals may leave dead imports — sweep after.
+
+Ready to build straight through in one pass on approval.
