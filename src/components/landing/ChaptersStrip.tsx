@@ -21,8 +21,7 @@ function fmtINR(n: number): string {
 export function ChaptersStrip() {
   const s = usePlanner();
   const stats = useMemo(() => {
-    const hasData = s.monthlyIncome > 0 || totalAssets(s) > 0;
-    if (!hasData) return ["Start here", "One number", "One SIP", "Your score", "Your cards"];
+    if (!s.userTouched) return ["Start here", "One number", "One SIP", "Your score", "Your cards"];
     return [
       `Net worth ${fmtINR(netWorth(s))}`,
       `${fmtINR(s.monthlyIncome)}/mo · ${s.goals.length} goal${s.goals.length === 1 ? "" : "s"}`,
@@ -31,6 +30,7 @@ export function ChaptersStrip() {
       `${s.cards.length} card${s.cards.length === 1 ? "" : "s"} tracked`,
     ];
   }, [s]);
+
 
   return (
     <Reveal as="section" className="px-4 sm:px-6 py-16 max-w-6xl mx-auto">
