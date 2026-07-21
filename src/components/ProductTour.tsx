@@ -77,20 +77,10 @@ export function ProductTour() {
   const step = STEPS[i];
   const el = useElement(step?.target ?? "", active);
 
-  useEffect(() => {
-    // Only run on homepage.
-    if (typeof window === "undefined") return;
-    if (window.location.pathname !== "/") return;
-    try {
-      if (localStorage.getItem(KEY)) return;
-    } catch { /* ignore */ }
-    // Delay so hero mounts first
-    const t = window.setTimeout(() => {
-      setActive(true);
-      track("tour_started");
-    }, 2200);
-    return () => window.clearTimeout(t);
-  }, []);
+  // Auto-tour disabled: previous data-tour targets (hero-score, chapters, calculators,
+  // money-date) no longer exist on the rebuilt landing. The tour is now only opened
+  // on demand via the "vybe:tour:open" window event.
+
 
   // Allow anyone to relaunch via window event.
   useEffect(() => {

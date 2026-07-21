@@ -117,9 +117,9 @@ export function HeroStory() {
   const [expensePct, setExpensePct] = useState<number>(0.6);
   const [whatIf, setWhatIf] = useState<WhatIf>("none");
 
-  // Returning user detection: a saved plan means income OR any asset present.
-  const hasSavedPlan =
-    planner.monthlyIncome > 0 || planner.assets.some((a) => a.value > 0);
+  // Returning user detection: only true after the user has actually edited data.
+  const hasSavedPlan = planner.userTouched;
+
 
   // Compute the live score, applying the active what-if.
   const { score, savings } = useMemo(() => {

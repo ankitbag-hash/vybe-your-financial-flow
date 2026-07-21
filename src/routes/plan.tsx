@@ -98,7 +98,9 @@ function PlanPage() {
   };
 
   // Chapter completion heuristic — used for a subtle check icon.
+  // Only counts once the user has actually edited data (not the seeded demo values).
   const completion = useMemo(() => {
+    if (!s.userTouched) return {} as Record<number, boolean>;
     const hasIncome = s.monthlyIncome > 0;
     const hasAssets = totalAssets(s) > 0;
     const hasSip = s.assets.some((a) => a.monthlySip > 0);
@@ -112,6 +114,7 @@ function PlanPage() {
       5: hasCards,
     } as Record<number, boolean>;
   }, [s]);
+
 
   const chapter = CHAPTERS[active - 1];
   const tabIndex = TAB_META.findIndex((t) => t.key === chapter.tab);

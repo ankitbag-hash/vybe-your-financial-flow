@@ -57,6 +57,10 @@ export interface PlannerState {
   lifeExpectancy: number;
   metro: boolean;
 
+  // Has the user actually edited anything? False until first real interaction.
+  userTouched: boolean;
+
+
   // Cashflow
   monthlyIncome: number;
   monthlyExpense: number;
@@ -196,49 +200,53 @@ const DEFAULT_STATE = {
   ] as LifeEvent[],
   mood: "calm" as const,
   streak: 0,
+  userTouched: false,
 };
+
+// Mark that the user has interacted with real data. Once true, stays true.
+const touch = () => ({ userTouched: true as const });
 
 export const usePlanner = create<PlannerState>()(
   persist(
     (set, get) => ({
       ...DEFAULT_STATE,
 
-      set: (key, value) => set({ [key]: value } as Partial<PlannerState>),
-      patch: (partial) => set(partial),
+      set: (key, value) => set({ [key]: value, ...touch() } as Partial<PlannerState>),
+      patch: (partial) => set({ ...partial, ...touch() }),
       updateAsset: (id, patch) =>
-        set({ assets: get().assets.map((a) => (a.id === id ? { ...a, ...patch } : a)) }),
+        set({ assets: get().assets.map((a) => (a.id === id ? { ...a, ...patch } : a)), ...touch() }),
 
-      addGoal: (g) => set({ goals: [...get().goals, g] }),
-      removeGoal: (id) => set({ goals: get().goals.filter((g) => g.id !== id) }),
+      addGoal: (g) => set({ goals: [...get().goals, g], ...touch() }),
+      removeGoal: (id) => set({ goals: get().goals.filter((g) => g.id !== id), ...touch() }),
 
-      addStock: (s) => set({ stocks: [...get().stocks, s] }),
-      removeStock: (id) => set({ stocks: get().stocks.filter((s) => s.id !== id) }),
+      addStock: (s) => set({ stocks: [...get().stocks, s], ...touch() }),
+      removeStock: (id) => set({ stocks: get().stocks.filter((s) => s.id !== id), ...touch() }),
 
-      addBank: (b) => set({ banks: [...get().banks, b] }),
-      removeBank: (id) => set({ banks: get().banks.filter((b) => b.id !== id) }),
+      addBank: (b) => set({ banks: [...get().banks, b], ...touch() }),
+      removeBank: (id) => set({ banks: get().banks.filter((b) => b.id !== id), ...touch() }),
 
-      addCard: (c) => set({ cards: [...get().cards, c] }),
-      removeCard: (id) => set({ cards: get().cards.filter((c) => c.id !== id) }),
+      addCard: (c) => set({ cards: [...get().cards, c], ...touch() }),
+      removeCard: (id) => set({ cards: get().cards.filter((c) => c.id !== id), ...touch() }),
 
-      addMF: (m) => set({ mfHoldings: [...get().mfHoldings, m] }),
-      removeMF: (id) => set({ mfHoldings: get().mfHoldings.filter((m) => m.id !== id) }),
+      addMF: (m) => set({ mfHoldings: [...get().mfHoldings, m], ...touch() }),
+      removeMF: (id) => set({ mfHoldings: get().mfHoldings.filter((m) => m.id !== id), ...touch() }),
 
-      addXirrFlow: (f) => set({ xirrFlows: [...get().xirrFlows, f] }),
-      removeXirrFlow: (id) => set({ xirrFlows: get().xirrFlows.filter((f) => f.id !== id) }),
+      addXirrFlow: (f) => set({ xirrFlows: [...get().xirrFlows, f], ...touch() }),
+      removeXirrFlow: (id) => set({ xirrFlows: get().xirrFlows.filter((f) => f.id !== id), ...touch() }),
 
-      addDoc: (d) => set({ documents: [...get().documents, d] }),
-      removeDoc: (id) => set({ documents: get().documents.filter((d) => d.id !== id) }),
+      addDoc: (d) => set({ documents: [...get().documents, d], ...touch() }),
+      removeDoc: (id) => set({ documents: get().documents.filter((d) => d.id !== id), ...touch() }),
 
-      addLifeEvent: (e) => set({ lifeEvents: [...get().lifeEvents, e] }),
-      removeLifeEvent: (id) => set({ lifeEvents: get().lifeEvents.filter((e) => e.id !== id) }),
+      addLifeEvent: (e) => set({ lifeEvents: [...get().lifeEvents, e], ...touch() }),
+      removeLifeEvent: (id) => set({ lifeEvents: get().lifeEvents.filter((e) => e.id !== id), ...touch() }),
 
-      resetAll: () => set(DEFAULT_STATE),
+      resetAll: () => set({ ...DEFAULT_STATE, userTouched: false }),
       exportJson: () => JSON.stringify(get(), null, 2),
       importJson: (raw) => {
         try {
           const parsed = JSON.parse(raw);
           if (!parsed || typeof parsed !== "object") return false;
-          set(parsed);
+          set({ ...parsed, userTouched: true });
           return true;
         } catch {
           return false;
@@ -248,6 +256,7 @@ export const usePlanner = create<PlannerState>()(
     { name: "vybe-planner-v1" },
   ),
 );
+
 
 /* -------- derived helpers (kept out of the store to avoid re-renders) -------- */
 export const uidNew = uid;
