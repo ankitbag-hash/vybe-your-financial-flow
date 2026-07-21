@@ -3,11 +3,11 @@ import { useMemo } from "react";
 import { CHAPTERS } from "@/lib/marketing-content";
 import {
   usePlanner,
-  totalAssets,
   totalMonthlySip,
   netWorth,
   monthlySavings,
 } from "@/planner/store";
+
 import { Reveal } from "@/components/Reveal";
 
 function fmtINR(n: number): string {
