@@ -57,6 +57,10 @@ export interface PlannerState {
   lifeExpectancy: number;
   metro: boolean;
 
+  // Has the user actually edited anything? False until first real interaction.
+  userTouched: boolean;
+
+
   // Cashflow
   monthlyIncome: number;
   monthlyExpense: number;
