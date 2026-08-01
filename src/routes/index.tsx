@@ -4,6 +4,9 @@ import { MarketingNav } from "@/components/MarketingNav";
 import { MarketingFooter } from "@/components/MarketingFooter";
 import { HeroStory } from "@/components/landing/HeroStory";
 import { FreedomScrollStory } from "@/components/landing/FreedomScrollStory";
+import { MoneyMindset } from "@/components/landing/MoneyMindset";
+import { SpendingWell } from "@/components/landing/SpendingWell";
+import { StoryStrip } from "@/components/landing/StoryStrip";
 import { ChaptersStrip } from "@/components/landing/ChaptersStrip";
 import { TrustRow } from "@/components/landing/TrustRow";
 import { ConsultationSection } from "@/components/landing/ConsultationSection";
@@ -101,11 +104,17 @@ function Landing() {
       <HeroStory />
       {/* 2 · Signature scroll story */}
       <FreedomScrollStory />
-      {/* 3 · Five chapters */}
+      {/* 3 · Behaviour beats brilliance */}
+      <MoneyMindset />
+      {/* 4 · The art of spending */}
+      <SpendingWell />
+      {/* 5 · Three ordinary evenings */}
+      <StoryStrip />
+      {/* 6 · Five chapters */}
       <ChaptersStrip />
-      {/* 4 · Trust row + India benchmark marquee */}
+      {/* 7 · Trust row + India benchmark marquee */}
       <TrustRow />
-      {/* 5 · ₹199 founder consultation */}
+      {/* 8 · ₹199 founder consultation */}
       <ConsultationSection />
       {/* 6 · Final CTA */}
       <FinalCTA />
