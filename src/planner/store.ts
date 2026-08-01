@@ -253,7 +253,22 @@ export const usePlanner = create<PlannerState>()(
         }
       },
     }),
-    { name: "vybe-planner-v1" },
+    {
+      name: "vybe-planner-v1",
+      version: 2,
+      migrate: (persistedState) => {
+        if (!persistedState || typeof persistedState !== "object") return persistedState;
+
+        const legacyState = persistedState as Partial<PlannerState>;
+        return {
+          ...legacyState,
+          // Plans saved before userTouched existed represent real returning users.
+          // Preserve an explicit false for genuinely untouched/reset newer sessions.
+          userTouched:
+            typeof legacyState.userTouched === "boolean" ? legacyState.userTouched : true,
+        };
+      },
+    },
   ),
 );
 
