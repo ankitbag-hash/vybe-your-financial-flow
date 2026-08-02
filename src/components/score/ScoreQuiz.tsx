@@ -35,6 +35,7 @@ export function ScoreQuiz({
   onInk?: boolean;
 }) {
   const { preset } = useDoor();
+  const { plain } = usePlainLanguage();
   const set = (patch: Partial<QuizInput>) => onChange({ ...value, ...patch });
 
   return (
@@ -50,8 +51,11 @@ export function ScoreQuiz({
         onInk={onInk}
       />
       <BigStepper
-        label={preset?.incomeLabel ?? "Monthly take-home pay"}
-        hint="after tax and deductions"
+        label={
+          preset?.incomeLabel ??
+          (plain ? "Money that reaches your account each month" : "Monthly take-home pay")
+        }
+        hint={plain ? "the amount you actually get, after everything is cut" : "after tax and deductions"}
         value={value.takeHome}
         onChange={(n) => set({ takeHome: n })}
         min={0}
@@ -62,8 +66,11 @@ export function ScoreQuiz({
         onInk={onInk}
       />
       <BigStepper
-        label={preset?.savingsLabel ?? "What you save each month"}
-        hint="SIPs, RD, anything set aside"
+        label={
+          preset?.savingsLabel ??
+          (plain ? "Money you put away each month" : "What you save each month")
+        }
+        hint={plain ? "SIP, RD, gold, anything you don't spend" : "SIPs, RD, anything set aside"}
         value={value.savings}
         onChange={(n) => set({ savings: n })}
         min={0}
@@ -74,8 +81,11 @@ export function ScoreQuiz({
         onInk={onInk}
       />
       <BigStepper
-        label={preset?.emiLabel ?? "Monthly loan repayments"}
-        hint="all EMIs added together"
+        label={
+          preset?.emiLabel ??
+          (plain ? "Money that goes to loans each month" : "Monthly loan repayments")
+        }
+        hint={plain ? "home, car, personal, card — all EMIs together" : "all EMIs added together"}
         value={value.emi}
         onChange={(n) => set({ emi: n })}
         min={0}
@@ -88,6 +98,7 @@ export function ScoreQuiz({
     </div>
   );
 }
+
 
 export function useQuiz(initial: QuizInput = DEFAULT_QUIZ) {
   const [input, setInput] = useState<QuizInput>(initial);
