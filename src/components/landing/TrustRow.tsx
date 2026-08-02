@@ -1,9 +1,9 @@
 import { Reveal } from "@/components/Reveal";
 
 const PILLS = [
-  "Know your number in 15 seconds.",
-  "No bank login. Ever.",
-  "Your numbers stay on your device.",
+  "Know your number in 60 seconds.",
+  "No sign-up. No bank login.",
+  "Nobody from here will ever call you.",
 ];
 
 const MARQUEE = [
