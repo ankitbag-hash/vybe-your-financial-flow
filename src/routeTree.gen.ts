@@ -22,6 +22,7 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as PlaybooksRouteImport } from './routes/playbooks'
 import { Route as PlanRouteImport } from './routes/plan'
 import { Route as NetWorthCalculatorRouteImport } from './routes/net-worth-calculator'
+import { Route as MethodologyRouteImport } from './routes/methodology'
 import { Route as LifeOsRouteImport } from './routes/life-os'
 import { Route as LearnRouteImport } from './routes/learn'
 import { Route as InvestmentTrackerRouteImport } from './routes/investment-tracker'
@@ -107,6 +108,11 @@ const PlanRoute = PlanRouteImport.update({
 const NetWorthCalculatorRoute = NetWorthCalculatorRouteImport.update({
   id: '/net-worth-calculator',
   path: '/net-worth-calculator',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MethodologyRoute = MethodologyRouteImport.update({
+  id: '/methodology',
+  path: '/methodology',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LifeOsRoute = LifeOsRouteImport.update({
@@ -231,6 +237,7 @@ export interface FileRoutesByFullPath {
   '/investment-tracker': typeof InvestmentTrackerRoute
   '/learn': typeof LearnRoute
   '/life-os': typeof LifeOsRoute
+  '/methodology': typeof MethodologyRoute
   '/net-worth-calculator': typeof NetWorthCalculatorRoute
   '/plan': typeof PlanRoute
   '/playbooks': typeof PlaybooksRoute
@@ -266,6 +273,7 @@ export interface FileRoutesByTo {
   '/investment-tracker': typeof InvestmentTrackerRoute
   '/learn': typeof LearnRoute
   '/life-os': typeof LifeOsRoute
+  '/methodology': typeof MethodologyRoute
   '/net-worth-calculator': typeof NetWorthCalculatorRoute
   '/plan': typeof PlanRoute
   '/playbooks': typeof PlaybooksRoute
@@ -303,6 +311,7 @@ export interface FileRoutesById {
   '/investment-tracker': typeof InvestmentTrackerRoute
   '/learn': typeof LearnRoute
   '/life-os': typeof LifeOsRoute
+  '/methodology': typeof MethodologyRoute
   '/net-worth-calculator': typeof NetWorthCalculatorRoute
   '/plan': typeof PlanRoute
   '/playbooks': typeof PlaybooksRoute
@@ -340,6 +349,7 @@ export interface FileRouteTypes {
     | '/investment-tracker'
     | '/learn'
     | '/life-os'
+    | '/methodology'
     | '/net-worth-calculator'
     | '/plan'
     | '/playbooks'
@@ -375,6 +385,7 @@ export interface FileRouteTypes {
     | '/investment-tracker'
     | '/learn'
     | '/life-os'
+    | '/methodology'
     | '/net-worth-calculator'
     | '/plan'
     | '/playbooks'
@@ -411,6 +422,7 @@ export interface FileRouteTypes {
     | '/investment-tracker'
     | '/learn'
     | '/life-os'
+    | '/methodology'
     | '/net-worth-calculator'
     | '/plan'
     | '/playbooks'
@@ -448,6 +460,7 @@ export interface RootRouteChildren {
   InvestmentTrackerRoute: typeof InvestmentTrackerRoute
   LearnRoute: typeof LearnRoute
   LifeOsRoute: typeof LifeOsRoute
+  MethodologyRoute: typeof MethodologyRoute
   NetWorthCalculatorRoute: typeof NetWorthCalculatorRoute
   PlanRoute: typeof PlanRoute
   PlaybooksRoute: typeof PlaybooksRoute
@@ -557,6 +570,13 @@ declare module '@tanstack/react-router' {
       path: '/net-worth-calculator'
       fullPath: '/net-worth-calculator'
       preLoaderRoute: typeof NetWorthCalculatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/methodology': {
+      id: '/methodology'
+      path: '/methodology'
+      fullPath: '/methodology'
+      preLoaderRoute: typeof MethodologyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/life-os': {
@@ -738,6 +758,7 @@ const rootRouteChildren: RootRouteChildren = {
   InvestmentTrackerRoute: InvestmentTrackerRoute,
   LearnRoute: LearnRoute,
   LifeOsRoute: LifeOsRoute,
+  MethodologyRoute: MethodologyRoute,
   NetWorthCalculatorRoute: NetWorthCalculatorRoute,
   PlanRoute: PlanRoute,
   PlaybooksRoute: PlaybooksRoute,
