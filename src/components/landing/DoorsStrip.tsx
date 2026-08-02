@@ -13,7 +13,7 @@ export function DoorsStrip() {
   const { door, setDoor } = useDoor();
 
   return (
-    <section className="py-14 sm:py-20 border-t border-line/60" id="doors">
+    <section className="surface-sand py-12 sm:py-16" id="doors">
       <div className="max-w-5xl mx-auto px-4 sm:px-6">
         <div className="text-[10px] font-mono uppercase tracking-widest text-ink-soft">Where you are</div>
         <h2 className="mt-2 font-display text-3xl sm:text-4xl">

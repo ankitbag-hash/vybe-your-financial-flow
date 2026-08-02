@@ -70,7 +70,7 @@ export function FreedomScrollStory() {
       style={{ height: "260vh" }}
       aria-label="₹15,000 a month becomes ₹5.3 crore in 30 years"
     >
-      <div className="sticky top-0 h-screen flex items-center overflow-hidden bg-cream">
+      <div className="sticky top-0 h-[100svh] flex items-center overflow-hidden surface-green-tint">
         <div className="mx-auto w-full max-w-5xl px-4 sm:px-6">
           <div className="text-center">
             <div className="text-[11px] font-mono uppercase tracking-widest text-ink-soft">
