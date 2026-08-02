@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import { MarketingNav } from "@/components/MarketingNav";
 import { MarketingFooter } from "@/components/MarketingFooter";
 import { HeroStory } from "@/components/landing/HeroStory";
+import { DoorsStrip } from "@/components/landing/DoorsStrip";
 import { FreedomScrollStory } from "@/components/landing/FreedomScrollStory";
 import { MoneyMindset } from "@/components/landing/MoneyMindset";
 import { SpendingWell } from "@/components/landing/SpendingWell";
@@ -102,6 +103,8 @@ function Landing() {
       <MarketingNav />
       {/* 1 · Hero */}
       <HeroStory />
+      {/* 1b · Three doors */}
+      <DoorsStrip />
       {/* 2 · Signature scroll story */}
       <FreedomScrollStory />
       {/* 3 · Behaviour beats brilliance */}

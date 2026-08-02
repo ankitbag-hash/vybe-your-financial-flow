@@ -225,7 +225,7 @@ export function ScoreReveal({
           </Link>
         </div>
 
-        <div className="mt-8 [--tw-prose:none]">
+        <div className="mt-8 rounded-2xl bg-cream p-4 text-ink">
           <BadgesRail />
         </div>
 
