@@ -66,33 +66,35 @@
 :root {
   --radius: 1rem;
 
-  /* Vybe palette */
-  --cream: oklch(0.985 0.008 90);
-  --cream-2: oklch(0.965 0.014 88);
-  --sage: oklch(0.52 0.08 155);
-  --sage-soft: oklch(0.94 0.03 155);
-  --sage-glow: oklch(0.75 0.13 152);
-  --terracotta: oklch(0.66 0.14 40);
-  --terracotta-soft: oklch(0.94 0.04 40);
-  --butter: oklch(0.93 0.09 92);
-  --blush: oklch(0.9 0.05 20);
-  --sky: oklch(0.88 0.06 220);
-  --ink: oklch(0.19 0.02 155);
-  --ink-soft: oklch(0.4 0.015 155);
-  --line: oklch(0.9 0.012 100);
+  /* Vybe palette — warm paper, ink text, ink-teal primary, amber "moment".
+     Deliberately not the blue/green every Indian fintech defaults to. */
+  --cream: #fdfcf7;          /* paper base */
+  --cream-2: #f6f3e9;
+  --sage: #0e5c55;           /* primary accent — deep ink-teal */
+  --sage-soft: #e2eeec;
+  --sage-glow: #2e7d5b;
+  --terracotta: #c4553b;
+  --terracotta-soft: #f7e7e2;
+  --butter: #f6e3bc;
+  --blush: #f2e0dc;
+  --sky: #dde9ef;
+  --ink: #1a1a17;            /* warm near-black, never pure black */
+  --ink-soft: #6b6b60;       /* muted secondary */
+  --line: #e6e2d6;
 
-  /* Deep "number moment" surface — near-black with a green undertone (#0E1512) */
-  --inkwell: oklch(0.168 0.014 165);
-  --inkwell-2: oklch(0.215 0.017 165);
-  --inkwell-line: oklch(0.31 0.018 165);
-  --on-inkwell: oklch(0.965 0.008 100);
-  --on-inkwell-soft: oklch(0.76 0.012 150);
+  /* Deep "number moment" surface */
+  --inkwell: #14150f;
+  --inkwell-2: #1f211a;
+  --inkwell-line: #35382e;
+  --on-inkwell: #f7f5ec;
+  --on-inkwell-soft: #a8a89b;
 
-  /* Signature accent + score band scale: clay -> amber -> jade */
-  --jade: oklch(0.63 0.13 163);
-  --jade-soft: oklch(0.93 0.04 163);
-  --amber: oklch(0.78 0.14 74);
-  --clay: oklch(0.63 0.11 38);
+  /* Band semantics: clay (finding your feet) -> amber (coping/on track) -> jade (secure) */
+  --jade: #2e7d5b;
+  --jade-soft: #e2f0e9;
+  --amber: #e8a33d;          /* the moment colour — score numeral + share card */
+  --clay: #c4553b;           /* muted clay, not alarm red */
+
 
 
   --background: var(--cream);
