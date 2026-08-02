@@ -16,6 +16,7 @@ import { Route as TaxPlannerRouteImport } from './routes/tax-planner'
 import { Route as StoryRouteImport } from './routes/story'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SipCalculatorRouteImport } from './routes/sip-calculator'
+import { Route as ScoreHistoryRouteImport } from './routes/score-history'
 import { Route as RetirementCalculatorRouteImport } from './routes/retirement-calculator'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as PlaybooksRouteImport } from './routes/playbooks'
@@ -75,6 +76,11 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
 const SipCalculatorRoute = SipCalculatorRouteImport.update({
   id: '/sip-calculator',
   path: '/sip-calculator',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ScoreHistoryRoute = ScoreHistoryRouteImport.update({
+  id: '/score-history',
+  path: '/score-history',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RetirementCalculatorRoute = RetirementCalculatorRouteImport.update({
@@ -223,6 +229,7 @@ export interface FileRoutesByFullPath {
   '/playbooks': typeof PlaybooksRoute
   '/reset-password': typeof ResetPasswordRoute
   '/retirement-calculator': typeof RetirementCalculatorRoute
+  '/score-history': typeof ScoreHistoryRoute
   '/sip-calculator': typeof SipCalculatorRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/story': typeof StoryRoute
@@ -256,6 +263,7 @@ export interface FileRoutesByTo {
   '/playbooks': typeof PlaybooksRoute
   '/reset-password': typeof ResetPasswordRoute
   '/retirement-calculator': typeof RetirementCalculatorRoute
+  '/score-history': typeof ScoreHistoryRoute
   '/sip-calculator': typeof SipCalculatorRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/story': typeof StoryRoute
@@ -291,6 +299,7 @@ export interface FileRoutesById {
   '/playbooks': typeof PlaybooksRoute
   '/reset-password': typeof ResetPasswordRoute
   '/retirement-calculator': typeof RetirementCalculatorRoute
+  '/score-history': typeof ScoreHistoryRoute
   '/sip-calculator': typeof SipCalculatorRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/story': typeof StoryRoute
@@ -326,6 +335,7 @@ export interface FileRouteTypes {
     | '/playbooks'
     | '/reset-password'
     | '/retirement-calculator'
+    | '/score-history'
     | '/sip-calculator'
     | '/sitemap.xml'
     | '/story'
@@ -359,6 +369,7 @@ export interface FileRouteTypes {
     | '/playbooks'
     | '/reset-password'
     | '/retirement-calculator'
+    | '/score-history'
     | '/sip-calculator'
     | '/sitemap.xml'
     | '/story'
@@ -393,6 +404,7 @@ export interface FileRouteTypes {
     | '/playbooks'
     | '/reset-password'
     | '/retirement-calculator'
+    | '/score-history'
     | '/sip-calculator'
     | '/sitemap.xml'
     | '/story'
@@ -428,6 +440,7 @@ export interface RootRouteChildren {
   PlaybooksRoute: typeof PlaybooksRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   RetirementCalculatorRoute: typeof RetirementCalculatorRoute
+  ScoreHistoryRoute: typeof ScoreHistoryRoute
   SipCalculatorRoute: typeof SipCalculatorRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   StoryRoute: typeof StoryRoute
@@ -489,6 +502,13 @@ declare module '@tanstack/react-router' {
       path: '/sip-calculator'
       fullPath: '/sip-calculator'
       preLoaderRoute: typeof SipCalculatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/score-history': {
+      id: '/score-history'
+      path: '/score-history'
+      fullPath: '/score-history'
+      preLoaderRoute: typeof ScoreHistoryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/retirement-calculator': {
@@ -702,6 +722,7 @@ const rootRouteChildren: RootRouteChildren = {
   PlaybooksRoute: PlaybooksRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   RetirementCalculatorRoute: RetirementCalculatorRoute,
+  ScoreHistoryRoute: ScoreHistoryRoute,
   SipCalculatorRoute: SipCalculatorRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   StoryRoute: StoryRoute,
