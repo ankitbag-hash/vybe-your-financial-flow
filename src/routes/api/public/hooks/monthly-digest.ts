@@ -19,12 +19,17 @@ export const Route = createFileRoute("/api/public/hooks/monthly-digest")({
     handlers: {
       POST: async ({ request }) => {
         const key = request.headers.get("apikey");
-        if (!key || key !== process.env['SUPABASE_ANON_KEY']) {
+        const allowed = [
+          process.env['SUPABASE_ANON_KEY'],
+          process.env['SUPABASE_PUBLISHABLE_KEY'],
+        ].filter(Boolean);
+        if (!key || !allowed.includes(key)) {
           return new Response(JSON.stringify({ error: "Unauthorized" }), {
             status: 401,
             headers: { "Content-Type": "application/json" },
           });
         }
+
 
         const sendKey = process.env['RESEND_API_KEY'];
         const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
