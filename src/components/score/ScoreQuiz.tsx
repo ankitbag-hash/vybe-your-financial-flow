@@ -95,19 +95,27 @@ export function useQuiz(initial: QuizInput = DEFAULT_QUIZ) {
   return { input, setInput, result };
 }
 
-/** Big animated number with a coloured band arc. Transform/opacity only. */
+/**
+ * Big animated number with a coloured band arc. Transform/opacity only.
+ *
+ * The numeral is amber by default — the one reserved "moment" colour in the
+ * palette. It counts up once and settles with a single soft ease; nothing
+ * bounces, nothing loops.
+ */
 export function ScoreArc({
   score,
   colorVar,
   size = 260,
+  numeralVar = "--amber",
 }: {
   score: number;
   colorVar: string;
   size?: number;
+  numeralVar?: string;
 }) {
   const reduce = useReducedMotion();
   const mv = useMotionValue(reduce ? score : 0);
-  const spring = useSpring(mv, { stiffness: 90, damping: 20, mass: 0.9 });
+  const spring = useSpring(mv, { stiffness: 60, damping: 22, mass: 1 });
   const [shown, setShown] = useState(reduce ? score : 0);
 
   useEffect(() => {
@@ -147,7 +155,10 @@ export function ScoreArc({
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="num leading-none" style={{ fontSize: size * 0.42 }}>
+        <span
+          className="num leading-none"
+          style={{ fontSize: size * 0.46, color: `var(${numeralVar})` }}
+        >
           {shown}
         </span>
         <span className="mt-1 text-[10px] font-mono uppercase tracking-[0.2em] opacity-60">
@@ -157,3 +168,4 @@ export function ScoreArc({
     </div>
   );
 }
+
