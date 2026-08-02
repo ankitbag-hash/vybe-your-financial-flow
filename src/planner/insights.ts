@@ -277,9 +277,10 @@ export function computeVybeScore(s: PlannerState): VybeScore {
   ];
   const overall = subs.reduce((a, x) => a + x.score * (WEIGHTS[x.key] ?? 0), 0);
   return {
-    overall: clamp(overall),
+    // Always a whole number — a fractional score is never shown to anyone.
+    overall: Math.round(clamp(overall)),
     rating: scoreToRating(overall),
-    subs,
+    subs: subs.map((x) => ({ ...x, score: Math.round(clamp(x.score)) })),
     netWorth: netWorth(s),
   };
 }
