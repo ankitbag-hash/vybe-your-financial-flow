@@ -1,14 +1,14 @@
 import { Link } from "@tanstack/react-router";
 import { useMemo } from "react";
 import { CHAPTERS } from "@/lib/marketing-content";
+import { Surface } from "@/components/Surface";
 import {
   usePlanner,
   totalMonthlySip,
   netWorth,
   monthlySavings,
 } from "@/planner/store";
-
-import { Reveal } from "@/components/Reveal";
+import { Sparkles, Home, Compass, LineChart, CreditCard, type LucideIcon } from "lucide-react";
 
 function fmtINR(n: number): string {
   const abs = Math.abs(Math.round(n));
@@ -17,7 +17,9 @@ function fmtINR(n: number): string {
   return `₹${abs.toLocaleString("en-IN")}`;
 }
 
-/** Five chapter cards, each deep-linking to /plan#chapter-N. */
+/** One single-weight line icon per chapter — emoji reads as amateur. */
+const ICONS: LucideIcon[] = [Sparkles, Home, Compass, LineChart, CreditCard];
+
 export function ChaptersStrip() {
   const s = usePlanner();
   const stats = useMemo(() => {
@@ -31,46 +33,46 @@ export function ChaptersStrip() {
     ];
   }, [s]);
 
-
   return (
-    <Reveal as="section" className="px-4 sm:px-6 py-16 max-w-6xl mx-auto">
-      <div className="text-center mb-8">
-        <div className="text-[11px] font-mono uppercase tracking-widest text-ink-soft">
-          Five chapters · one calm plan
-        </div>
-        <h2 className="mt-3 font-display text-3xl sm:text-4xl leading-tight text-balance">
-          The money story, in <span className="italic text-sage">five moves</span>.
+    <Surface surface="ink" grain innerClassName="max-w-6xl mx-auto">
+      <div className="max-w-2xl">
+        <p className="type-eyebrow text-on-inkwell-soft">Five chapters · one calm plan</p>
+        {/* Numeral-led heading — breaks the italic-phrase pattern. */}
+        <h2 className="mt-3 flex flex-wrap items-baseline gap-x-4 gap-y-1 text-surface-cream">
+          <span className="figure-xl text-amber">05</span>
+          <span className="type-h2">moves, in order.</span>
         </h2>
       </div>
 
-      <ul className="grid gap-3 sm:grid-cols-3 lg:grid-cols-5">
-        {CHAPTERS.map((c, i) => (
-          <li key={c.tab}>
-            <Link
-              to="/plan"
-              hash={`chapter-${i + 1}`}
-              className={`group block h-full rounded-2xl border border-line bg-gradient-to-br ${c.tint} p-5 hover:border-sage/50 transition-colors`}
-            >
-              <div className="text-[10px] font-mono uppercase tracking-widest text-ink-soft">
-                0{i + 1} / 05
-              </div>
-              <div className="mt-2 text-2xl leading-none" aria-hidden>
-                {c.emoji}
-              </div>
-              <div className={`mt-3 font-display text-lg leading-snug ${c.accent}`}>
-                {c.title.split(".")[0]}.
-              </div>
-              <div className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-cream/80 border border-line/70 px-2 py-1 text-[10px] font-mono text-ink">
-                <span className="w-1 h-1 rounded-full bg-sage" />
-                <span className="truncate">{stats[i]}</span>
-              </div>
-              <div className="mt-4 text-xs text-ink-soft group-hover:text-sage transition-colors">
-                Open chapter →
-              </div>
-            </Link>
-          </li>
-        ))}
+      <ul className="mt-8 grid gap-3 sm:grid-cols-3 lg:grid-cols-5">
+        {CHAPTERS.map((c, i) => {
+          const Icon = ICONS[i] ?? Sparkles;
+          return (
+            <li key={c.tab}>
+              <Link
+                to="/plan"
+                hash={`chapter-${i + 1}`}
+                className="group block h-full rounded-2xl border border-inkwell-line bg-white/[0.04] p-5 transition-colors hover:border-amber/50"
+              >
+                <div className="tnum font-mono text-[10px] uppercase tracking-widest text-on-inkwell-soft">
+                  0{i + 1} / 05
+                </div>
+                <Icon className="mt-3 h-6 w-6 text-amber" strokeWidth={1.25} aria-hidden />
+                <div className="mt-3 type-h3 text-[19px] leading-snug text-surface-cream">
+                  {c.title.split(".")[0]}.
+                </div>
+                <div className="mt-4 inline-flex max-w-full items-center gap-1.5 rounded-full border border-inkwell-line px-2 py-1 font-mono text-[10px] text-on-inkwell-soft">
+                  <span className="h-1 w-1 shrink-0 rounded-full bg-amber" />
+                  <span className="truncate">{stats[i]}</span>
+                </div>
+                <div className="mt-4 text-xs text-on-inkwell-soft transition-colors group-hover:text-amber">
+                  Open chapter →
+                </div>
+              </Link>
+            </li>
+          );
+        })}
       </ul>
-    </Reveal>
+    </Surface>
   );
 }
