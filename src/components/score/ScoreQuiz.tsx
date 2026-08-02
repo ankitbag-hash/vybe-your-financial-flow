@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { motion, useMotionValue, useSpring, useTransform, useReducedMotion } from "framer-motion";
 import { computeQuizScore, type QuizInput, type QuizResult } from "@/lib/score-quiz";
 import { BigStepper } from "@/components/score/BigStepper";
