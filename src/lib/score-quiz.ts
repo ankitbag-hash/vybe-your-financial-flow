@@ -30,10 +30,10 @@ export interface Band {
 export const BANDS: Record<BandId, Band> = {
   fragile: {
     id: "fragile",
-    label: "Fragile",
+    label: "Finding your feet",
     cssVar: "--clay",
     tailwind: "text-clay",
-    blurb: "One bad month would hurt. That's fixable, and it's the fastest win you have.",
+    blurb: "One bad month would hurt right now. That's fixable, and it's the fastest win you have.",
   },
   building: {
     id: "building",
@@ -47,16 +47,17 @@ export const BANDS: Record<BandId, Band> = {
     label: "On track",
     cssVar: "--jade",
     tailwind: "text-jade",
-    blurb: "You're ahead of the pack. Now it's about direction, not effort.",
+    blurb: "You're doing the hard part already. Now it's about direction, not effort.",
   },
   secure: {
     id: "secure",
-    label: "Secure",
+    label: "Comfortable",
     cssVar: "--jade",
     tailwind: "text-jade",
-    blurb: "Money is no longer the thing keeping you up. Protect that.",
+    blurb: "Money is no longer the thing keeping you up at night. Protect that.",
   },
 };
+
 
 export function bandFor(score: number): Band {
   if (score >= 80) return BANDS.secure;

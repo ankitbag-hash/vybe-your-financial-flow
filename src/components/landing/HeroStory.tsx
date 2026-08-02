@@ -115,7 +115,18 @@ export function HeroStory({ initialScore }: { initialScore?: number } = {}) {
           </p>
         ) : null}
 
-        <div className="mt-8 rounded-3xl border border-line bg-cream-2/50 p-5 sm:p-7">
+        <ul className="mt-6 flex flex-wrap gap-2" aria-label="What we don't ask for">
+          {["No phone number", "No bank login", "No sign-up", "Nobody will call you"].map((b) => (
+            <li
+              key={b}
+              className="rounded-full border border-line bg-cream-2 px-3 py-1.5 text-[11px] font-mono uppercase tracking-wide text-ink-soft"
+            >
+              {b}
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-6 rounded-3xl border border-line bg-cream-2/50 p-5 sm:p-7">
           <div onPointerDownCapture={() => setTouched(true)} onKeyDownCapture={() => setTouched(true)}>
             <ScoreQuiz value={input} onChange={setInput} />
           </div>
@@ -126,6 +137,7 @@ export function HeroStory({ initialScore }: { initialScore?: number } = {}) {
             </Link>
           </p>
         </div>
+
 
         <div className="mt-6">
           <ScoreReveal result={result} age={input.age} ready={input.takeHome > 0} />

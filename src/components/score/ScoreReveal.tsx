@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { motion, useReducedMotion } from "framer-motion";
 import { Download, Link2, Check } from "lucide-react";
-import type { QuizResult } from "@/lib/score-quiz";
+import { ageBandFor, type QuizResult } from "@/lib/score-quiz";
+import { encodeScoreCode } from "@/lib/score-code";
 import { ScoreArc } from "@/components/score/ScoreQuiz";
 import { usePercentile } from "@/hooks/use-percentile";
 import { useScoreHistory } from "@/hooks/use-score-history";
@@ -12,17 +13,12 @@ import { BadgesRail } from "@/components/BadgesRail";
 
 const SITE = "https://vybemoney.co.in";
 
-/** Short share code: the score, then a little noise so links look unique. */
-function makeCode(score: number) {
-  const noise = Math.random().toString(36).slice(2, 6);
-  return `${score}${noise}`;
-}
-
 function ordinal(n: number) {
   const v = n % 100;
   if (v >= 11 && v <= 13) return `${n}th`;
   return `${n}${["th", "st", "nd", "rd"][n % 10] ?? "th"}`;
 }
+
 
 function Sparkline({ points }: { points: { t: number; s: number }[] }) {
   if (points.length < 2) return null;
@@ -70,8 +66,16 @@ export function ScoreReveal({
   }, [ready, result.score, record]);
 
   useEffect(() => {
-    if (ready && result.score > 0) setCode(makeCode(result.score));
-  }, [ready, result.score]);
+    if (!ready || result.score <= 0) return;
+    setCode(
+      encodeScoreCode({
+        score: result.score,
+        ageBand: ageBandFor(age),
+        percentile: percentile?.betterThan ?? 0,
+      }),
+    );
+  }, [ready, result.score, age, percentile?.betterThan]);
+
 
   if (!ready || result.score <= 0) return null;
 
@@ -116,11 +120,8 @@ export function ScoreReveal({
           Your Vybe Score
         </div>
 
-        <div className="mt-4 text-on-inkwell">
-          <ScoreArc score={result.score} colorVar={band.cssVar} size={240} />
-        </div>
-
-        <div className="mt-2 text-center">
+        {/* 1 · the verdict, in words */}
+        <div className="mt-4 text-center">
           <span
             className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[11px] font-mono uppercase tracking-[0.2em]"
             style={{
@@ -130,17 +131,27 @@ export function ScoreReveal({
           >
             {band.label}
           </span>
-          {delta !== null && delta !== 0 && previousLabel ? (
-            <div className="mt-3 num text-lg" style={{ color: `var(${delta > 0 ? "--jade" : "--amber"})` }}>
-              {delta > 0 ? "+" : ""}
-              {delta} since {previousLabel}
-            </div>
-          ) : null}
         </div>
+
+        {/* 2 · the number */}
+        <div className="mt-4 text-on-inkwell">
+          <ScoreArc score={result.score} colorVar={band.cssVar} size={240} />
+        </div>
+
+        {delta !== null && delta !== 0 && previousLabel ? (
+          <div
+            className="mt-2 text-center num text-lg"
+            style={{ color: `var(${delta > 0 ? "--jade" : "--amber"})` }}
+          >
+            {delta > 0 ? "+" : ""}
+            {delta} since {previousLabel}
+          </div>
+        ) : null}
 
         <p className="mt-4 mx-auto max-w-md text-center font-display italic text-lg leading-snug text-on-inkwell/90">
           {band.blurb}
         </p>
+
 
         {percentile ? (
           <p className="mt-3 text-center text-sm text-on-inkwell-soft">

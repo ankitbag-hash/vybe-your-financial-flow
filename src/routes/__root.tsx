@@ -172,7 +172,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         },
         { name: "author", content: "Vybe Money" },
         { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1" },
-        { name: "google-adsense-account", content: "ca-pub-2641009108622183" },
+        
         {
           name: "keywords",
           content:
@@ -241,29 +241,8 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   useCloudSync();
 
-  useEffect(() => {
-    if (document.querySelector('script[data-vybe-adsense]')) return;
-    let loaded = false;
-    const load = () => {
-      if (loaded) return;
-      loaded = true;
-      const s = document.createElement("script");
-      s.async = true;
-      s.crossOrigin = "anonymous";
-      s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2641009108622183";
-      s.setAttribute("data-vybe-adsense", "1");
-      document.head.appendChild(s);
-      cleanup();
-    };
-    const events: (keyof WindowEventMap)[] = ["scroll", "pointerdown", "keydown", "touchstart"];
-    const cleanup = () => events.forEach((e) => window.removeEventListener(e, load));
-    events.forEach((e) => window.addEventListener(e, load, { passive: true, once: true }));
-    const idleId = window.setTimeout(load, 4000);
-    return () => {
-      cleanup();
-      window.clearTimeout(idleId);
-    };
-  }, []);
+
+
 
   return (
     <QueryClientProvider client={queryClient}>
