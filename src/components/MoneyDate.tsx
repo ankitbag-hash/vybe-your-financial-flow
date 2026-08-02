@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { useMoneyDate } from "@/hooks/use-money-date";
 import { useScoreHistory } from "@/hooks/use-score-history";
-import { usePlanner } from "@/planner/store";
+import { usePlanner, totalMonthlySip } from "@/planner/store";
 import { computeVybeScore } from "@/planner/insights";
 import { BigStepper } from "@/components/score/BigStepper";
 import { track } from "@/lib/analytics";
@@ -30,7 +30,7 @@ export function MoneyDatePanel() {
   const [emailOptIn, setEmailOptIn] = useState(false);
 
   const [income, setIncome] = useState(planner.monthlyIncome || 60000);
-  const [saving, setSaving] = useState(planner.monthlySip || 8000);
+  const [saving, setSaving] = useState(totalMonthlySip(planner) || 8000);
   const [emi, setEmi] = useState(0);
 
   const score = useMemo(() => computeVybeScore(planner).overall, [planner]);
@@ -123,7 +123,7 @@ export function MoneyDatePanel() {
               whileTap={{ scale: 0.98 }}
               type="button"
               onClick={() => {
-                planner.patch({ monthlyIncome: income, monthlySip: saving });
+                planner.patch({ monthlyIncome: income, monthlyExpense: Math.max(0, income - saving - emi) });
                 record(score);
                 checkin();
                 setOpen(false);
