@@ -109,6 +109,18 @@
   --amber: #e8a33d;          /* the moment colour — score numeral + share card */
   --clay: #c4553b;           /* muted clay, not alarm red */
 
+  /* ---- Five-surface ladder ------------------------------------------- */
+  --surface-cream: #fdfcf7;            /* base brand surface */
+  --surface-sand: #f4efe3;             /* alternate light surface */
+  --surface-terracotta-tint: #f7e7dd;  /* warm tinted panel */
+  --surface-green-tint: #e8efe7;       /* cool tinted panel */
+  --surface-ink: #1b2a24;              /* dark moment — forest-black, never #000 */
+  --accent-forest: #1f4b3f;            /* primary accent, CTAs */
+  --accent-terracotta: #c4623d;        /* secondary signal accent */
+  --ink-body: #26332e;                 /* body text, warm near-black */
+
+
+
 
 
   --background: var(--cream);
