@@ -41,6 +41,20 @@
   --color-amber: var(--amber);
   --color-clay: var(--clay);
 
+  /* Five-surface ladder — the rhythm of the page */
+  --color-surface-cream: var(--surface-cream);
+  --color-surface-sand: var(--surface-sand);
+  --color-surface-terracotta-tint: var(--surface-terracotta-tint);
+  --color-surface-green-tint: var(--surface-green-tint);
+  --color-surface-ink: var(--surface-ink);
+  --color-accent-forest: var(--accent-forest);
+  --color-accent-terracotta: var(--accent-terracotta);
+  --color-ink-body: var(--ink-body);
+
+  /* Devanagari-ready type tokens — a later Hindi toggle is a font swap only */
+  --font-display-deva: "Noto Serif Devanagari", "Fraunces", Georgia, serif;
+  --font-sans-deva: "Mukta", "Hind", "Inter", sans-serif;
+
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
