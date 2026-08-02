@@ -81,6 +81,20 @@
   --ink-soft: oklch(0.4 0.015 155);
   --line: oklch(0.9 0.012 100);
 
+  /* Deep "number moment" surface — near-black with a green undertone (#0E1512) */
+  --inkwell: oklch(0.168 0.014 165);
+  --inkwell-2: oklch(0.215 0.017 165);
+  --inkwell-line: oklch(0.31 0.018 165);
+  --on-inkwell: oklch(0.965 0.008 100);
+  --on-inkwell-soft: oklch(0.76 0.012 150);
+
+  /* Signature accent + score band scale: clay -> amber -> jade */
+  --jade: oklch(0.63 0.13 163);
+  --jade-soft: oklch(0.93 0.04 163);
+  --amber: oklch(0.78 0.14 74);
+  --clay: oklch(0.63 0.11 38);
+
+
   --background: var(--cream);
   --foreground: var(--ink);
   --card: oklch(1 0 0);
