@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as WhyWeWontCallRouteImport } from './routes/why-we-wont-call'
 import { Route as WhatIfRouteImport } from './routes/what-if'
 import { Route as VybeScoreRouteImport } from './routes/vybe-score'
+import { Route as UnsubscribeRouteImport } from './routes/unsubscribe'
 import { Route as TaxPlannerRouteImport } from './routes/tax-planner'
 import { Route as StoryRouteImport } from './routes/story'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
@@ -58,6 +59,11 @@ const WhatIfRoute = WhatIfRouteImport.update({
 const VybeScoreRoute = VybeScoreRouteImport.update({
   id: '/vybe-score',
   path: '/vybe-score',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UnsubscribeRoute = UnsubscribeRouteImport.update({
+  id: '/unsubscribe',
+  path: '/unsubscribe',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TaxPlannerRoute = TaxPlannerRouteImport.update({
@@ -248,6 +254,7 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/story': typeof StoryRoute
   '/tax-planner': typeof TaxPlannerRoute
+  '/unsubscribe': typeof UnsubscribeRoute
   '/vybe-score': typeof VybeScoreRoute
   '/what-if': typeof WhatIfRoute
   '/why-we-wont-call': typeof WhyWeWontCallRoute
@@ -284,6 +291,7 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/story': typeof StoryRoute
   '/tax-planner': typeof TaxPlannerRoute
+  '/unsubscribe': typeof UnsubscribeRoute
   '/vybe-score': typeof VybeScoreRoute
   '/what-if': typeof WhatIfRoute
   '/why-we-wont-call': typeof WhyWeWontCallRoute
@@ -322,6 +330,7 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/story': typeof StoryRoute
   '/tax-planner': typeof TaxPlannerRoute
+  '/unsubscribe': typeof UnsubscribeRoute
   '/vybe-score': typeof VybeScoreRoute
   '/what-if': typeof WhatIfRoute
   '/why-we-wont-call': typeof WhyWeWontCallRoute
@@ -360,6 +369,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/story'
     | '/tax-planner'
+    | '/unsubscribe'
     | '/vybe-score'
     | '/what-if'
     | '/why-we-wont-call'
@@ -396,6 +406,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/story'
     | '/tax-planner'
+    | '/unsubscribe'
     | '/vybe-score'
     | '/what-if'
     | '/why-we-wont-call'
@@ -433,6 +444,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/story'
     | '/tax-planner'
+    | '/unsubscribe'
     | '/vybe-score'
     | '/what-if'
     | '/why-we-wont-call'
@@ -471,6 +483,7 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   StoryRoute: typeof StoryRoute
   TaxPlannerRoute: typeof TaxPlannerRoute
+  UnsubscribeRoute: typeof UnsubscribeRoute
   VybeScoreRoute: typeof VybeScoreRoute
   WhatIfRoute: typeof WhatIfRoute
   WhyWeWontCallRoute: typeof WhyWeWontCallRoute
@@ -500,6 +513,13 @@ declare module '@tanstack/react-router' {
       path: '/vybe-score'
       fullPath: '/vybe-score'
       preLoaderRoute: typeof VybeScoreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/unsubscribe': {
+      id: '/unsubscribe'
+      path: '/unsubscribe'
+      fullPath: '/unsubscribe'
+      preLoaderRoute: typeof UnsubscribeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tax-planner': {
@@ -769,6 +789,7 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   StoryRoute: StoryRoute,
   TaxPlannerRoute: TaxPlannerRoute,
+  UnsubscribeRoute: UnsubscribeRoute,
   VybeScoreRoute: VybeScoreRoute,
   WhatIfRoute: WhatIfRoute,
   WhyWeWontCallRoute: WhyWeWontCallRoute,
