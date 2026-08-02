@@ -44,6 +44,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as SCodeRouteImport } from './routes/s.$code'
 import { Route as ApiCoachRouteImport } from './routes/api/coach'
 import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
+import { Route as ApiPublicDigestUnsubscribeRouteImport } from './routes/api/public/digest-unsubscribe'
 import { Route as ApiPublicOgCodeRouteImport } from './routes/api/public/og.$code'
 
 const WhyWeWontCallRoute = WhyWeWontCallRouteImport.update({
@@ -220,6 +221,12 @@ const AuthenticatedAccountRoute = AuthenticatedAccountRouteImport.update({
   path: '/account',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const ApiPublicDigestUnsubscribeRoute =
+  ApiPublicDigestUnsubscribeRouteImport.update({
+    id: '/api/public/digest-unsubscribe',
+    path: '/api/public/digest-unsubscribe',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicOgCodeRoute = ApiPublicOgCodeRouteImport.update({
   id: '/api/public/og/$code',
   path: '/api/public/og/$code',
@@ -261,6 +268,7 @@ export interface FileRoutesByFullPath {
   '/account': typeof AuthenticatedAccountRoute
   '/api/coach': typeof ApiCoachRoute
   '/s/$code': typeof SCodeRoute
+  '/api/public/digest-unsubscribe': typeof ApiPublicDigestUnsubscribeRoute
   '/api/public/og/$code': typeof ApiPublicOgCodeRoute
 }
 export interface FileRoutesByTo {
@@ -298,6 +306,7 @@ export interface FileRoutesByTo {
   '/account': typeof AuthenticatedAccountRoute
   '/api/coach': typeof ApiCoachRoute
   '/s/$code': typeof SCodeRoute
+  '/api/public/digest-unsubscribe': typeof ApiPublicDigestUnsubscribeRoute
   '/api/public/og/$code': typeof ApiPublicOgCodeRoute
 }
 export interface FileRoutesById {
@@ -337,6 +346,7 @@ export interface FileRoutesById {
   '/_authenticated/account': typeof AuthenticatedAccountRoute
   '/api/coach': typeof ApiCoachRoute
   '/s/$code': typeof SCodeRoute
+  '/api/public/digest-unsubscribe': typeof ApiPublicDigestUnsubscribeRoute
   '/api/public/og/$code': typeof ApiPublicOgCodeRoute
 }
 export interface FileRouteTypes {
@@ -376,6 +386,7 @@ export interface FileRouteTypes {
     | '/account'
     | '/api/coach'
     | '/s/$code'
+    | '/api/public/digest-unsubscribe'
     | '/api/public/og/$code'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -413,6 +424,7 @@ export interface FileRouteTypes {
     | '/account'
     | '/api/coach'
     | '/s/$code'
+    | '/api/public/digest-unsubscribe'
     | '/api/public/og/$code'
   id:
     | '__root__'
@@ -451,6 +463,7 @@ export interface FileRouteTypes {
     | '/_authenticated/account'
     | '/api/coach'
     | '/s/$code'
+    | '/api/public/digest-unsubscribe'
     | '/api/public/og/$code'
   fileRoutesById: FileRoutesById
 }
@@ -489,6 +502,7 @@ export interface RootRouteChildren {
   WhyWeWontCallRoute: typeof WhyWeWontCallRoute
   ApiCoachRoute: typeof ApiCoachRoute
   SCodeRoute: typeof SCodeRoute
+  ApiPublicDigestUnsubscribeRoute: typeof ApiPublicDigestUnsubscribeRoute
   ApiPublicOgCodeRoute: typeof ApiPublicOgCodeRoute
 }
 
@@ -739,6 +753,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAccountRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/api/public/digest-unsubscribe': {
+      id: '/api/public/digest-unsubscribe'
+      path: '/api/public/digest-unsubscribe'
+      fullPath: '/api/public/digest-unsubscribe'
+      preLoaderRoute: typeof ApiPublicDigestUnsubscribeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/og/$code': {
       id: '/api/public/og/$code'
       path: '/api/public/og/$code'
@@ -795,6 +816,7 @@ const rootRouteChildren: RootRouteChildren = {
   WhyWeWontCallRoute: WhyWeWontCallRoute,
   ApiCoachRoute: ApiCoachRoute,
   SCodeRoute: SCodeRoute,
+  ApiPublicDigestUnsubscribeRoute: ApiPublicDigestUnsubscribeRoute,
   ApiPublicOgCodeRoute: ApiPublicOgCodeRoute,
 }
 export const routeTree = rootRouteImport
