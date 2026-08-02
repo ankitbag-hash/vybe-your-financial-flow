@@ -39,15 +39,24 @@ export function ConsultationSection() {
             </PressableLink>
           </div>
         </div>
-        <figure className="rounded-2xl bg-cream border border-line p-6 sm:p-7">
-          <blockquote className="font-display italic text-lg leading-snug text-ink">
-            "I'd been paralysed by 6 SIPs and 3 old ULIPs. Fifteen minutes and I finally knew
-            what to sell, what to keep, and what to leave alone. Best ₹199 I've spent this year."
-          </blockquote>
-          <figcaption className="mt-4 text-[11px] font-mono uppercase tracking-widest text-ink-soft">
-            — A. from Pune, salaried, age 34
-          </figcaption>
-        </figure>
+        <div className="rounded-2xl bg-cream border border-line p-6 sm:p-7">
+          <div className="text-[10px] font-mono uppercase tracking-widest text-ink-soft">
+            What the call covers
+          </div>
+          <p className="mt-3 font-display italic text-lg leading-snug text-ink">
+            Thirty minutes, one screen share, your actual numbers.
+          </p>
+          <ul className="mt-4 space-y-2 text-sm text-ink-soft leading-relaxed">
+            <li>· Reading your existing SIPs, funds and policies out loud, in plain language.</li>
+            <li>· Where the overlaps and the dead weight are.</li>
+            <li>· What order to fix things in — and what to simply leave alone.</li>
+            <li>· Your questions, for as long as the half hour lasts.</li>
+          </ul>
+          <p className="mt-4 text-[11px] font-mono uppercase tracking-widest text-ink-soft">
+            Education only · no products sold · no follow-up calls
+          </p>
+        </div>
+
       </div>
     </Reveal>
   );
