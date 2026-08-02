@@ -162,7 +162,7 @@ export function ScoreReveal({ result, ready }: { result: QuizResult; ready: bool
             href={whatsapp}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => track("score_shared", { channel: "whatsapp", score: result.score })}
+            onClick={() => track("score_shared", { channel: "whatsapp", band: result.band.id })}
             className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-jade text-inkwell font-semibold text-sm px-6 py-4 active:scale-[0.98] transition-transform"
           >
             Share on WhatsApp
@@ -175,7 +175,7 @@ export function ScoreReveal({ result, ready }: { result: QuizResult; ready: bool
                 setBusy(true);
                 try {
                   await downloadScoreCard(cardInput);
-                  track("score_shared", { channel: "image", score: result.score });
+                  track("score_shared", { channel: "image", band: result.band.id });
                 } finally {
                   setBusy(false);
                 }
@@ -191,7 +191,7 @@ export function ScoreReveal({ result, ready }: { result: QuizResult; ready: bool
                   await navigator.clipboard.writeText(shareUrl);
                   setCopied(true);
                   setTimeout(() => setCopied(false), 1800);
-                  track("score_shared", { channel: "link", score: result.score });
+                  track("score_shared", { channel: "link", band: result.band.id });
                 } catch {
                   /* ignore */
                 }
