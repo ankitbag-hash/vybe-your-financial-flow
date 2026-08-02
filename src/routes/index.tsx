@@ -10,6 +10,7 @@ import { SpendingWell } from "@/components/landing/SpendingWell";
 import { StoryStrip } from "@/components/landing/StoryStrip";
 import { ChaptersStrip } from "@/components/landing/ChaptersStrip";
 import { TrustRow } from "@/components/landing/TrustRow";
+import { BenchmarkTicker } from "@/components/landing/BenchmarkTicker";
 import { ConsultationSection } from "@/components/landing/ConsultationSection";
 import { FinalCTA } from "@/components/landing/FinalCTA";
 import { LandingFAQ } from "@/components/landing/LandingFAQ";
@@ -100,29 +101,32 @@ function Landing() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-cream text-ink selection:bg-sage/20">
+    /* Surface alternation: no two adjacent sections share a surface. */
+    <div className="min-h-screen surface-cream text-ink-body selection:bg-accent-forest/15">
       <MarketingNav />
-      {/* 1 · Hero */}
+      {/* 1 · Hero (wash) + 2 · Score reveal (ink) */}
       <HeroStory />
-      {/* 1b · Three doors */}
-      <DoorsStrip />
-      {/* 2 · Signature scroll story */}
-      <FreedomScrollStory />
-      {/* 3 · Behaviour beats brilliance */}
-      <MoneyMindset />
-      {/* 4 · The art of spending */}
-      <SpendingWell />
-      {/* 5 · Three ordinary evenings */}
-      <StoryStrip />
-      {/* 6 · Five chapters */}
-      <ChaptersStrip />
-      {/* 7 · Trust row + India benchmark marquee */}
+      {/* 3 · Trust strip (cream) */}
       <TrustRow />
-      {/* 8 · ₹199 founder consultation */}
+      {/* 3b · Three doors (sand) */}
+      <DoorsStrip />
+      {/* 4 · Compounding chart (green-tint) */}
+      <FreedomScrollStory />
+      {/* 5 · Behaviour gap (cream) */}
+      <MoneyMindset />
+      {/* 6 · Spending sliders (sand) */}
+      <SpendingWell />
+      {/* 7 · Personas (terracotta-tint) */}
+      <StoryStrip />
+      {/* 8 · Five chapters (ink) */}
+      <ChaptersStrip />
+      {/* 9 · Benchmark marquee (cream) */}
+      <BenchmarkTicker />
+      {/* 10 · ₹199 consultation (green-tint) */}
       <ConsultationSection />
-      {/* 6 · Final CTA */}
+      {/* 11 · Final CTA (wash) */}
       <FinalCTA />
-      {/* 7 · Compact FAQ */}
+      {/* 12 · FAQ (cream) */}
       <LandingFAQ />
       <MarketingFooter />
     </div>
