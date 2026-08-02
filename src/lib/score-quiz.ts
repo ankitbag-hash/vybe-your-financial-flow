@@ -232,3 +232,47 @@ export function benchmarkPercentile(score: number, band: AgeBand): Percentile {
 
 /** Live comparisons only kick in once the sample is big enough to mean anything. */
 export const LIVE_PERCENTILE_MIN_SAMPLE = 200;
+
+/* ------------------------------------------------------------------ */
+/* The debt-first path                                                 */
+/* ------------------------------------------------------------------ */
+
+/**
+ * The seven benchmarks quietly assume you can save 30% of your pay. Most of the
+ * country cannot, because a large slice of it leaves as EMI before anything
+ * else does. For those people the savings-rate lecture is noise — the honest
+ * first move is the debt, and the win has to be small enough to actually happen.
+ *
+ * Nobody should ever see a low score with no route out.
+ */
+export interface DebtFirstPlan {
+  headline: string;
+  why: string;
+  /** The one achievable move, sized to their actual numbers. */
+  firstStep: string;
+  /** What that move is worth, stated without over-claiming. */
+  payoff: string;
+  /** The small win to celebrate on the next monthly re-check. */
+  nextWin: string;
+}
+
+/** True when loans dominate the month and saving is realistically squeezed. */
+export function isDebtFirst(r: QuizResult): boolean {
+  return r.emiRate >= 0.35 || (r.emiRate >= 0.25 && r.savingsRate < 0.1);
+}
+
+export function debtFirstPlan(r: QuizResult, income: number): DebtFirstPlan {
+  const emiPct = Math.round(r.emiRate * 100);
+  // A round, genuinely payable extra amount — 2% of take-home, floored at ₹500.
+  const nudge = Math.max(500, Math.round((income * 0.02) / 500) * 500);
+
+  return {
+    headline: "Start with the loans, not the savings",
+    why: `About ${emiPct}% of your take-home leaves as loan repayments before you get a say in it. Until that number comes down, a savings target is just something else to feel bad about.`,
+    firstStep: `This month, pay ₹${nudge.toLocaleString("en-IN")} extra towards your highest-interest loan. Not every loan. One loan, one extra amount.`,
+    payoff:
+      "Extra payments land entirely on the principal, so the interest you would have paid on that slice simply never happens. On a high-rate personal or card loan, that is the highest guaranteed return available to you.",
+    nextWin:
+      "Come back on the 1st and re-check. If the loan shrank at all, the score moves. That movement is the point — not the number itself.",
+  };
+}
