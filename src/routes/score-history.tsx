@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageTransition } from "@/components/motion/PageTransition";
 import { MarketingNav } from "@/components/MarketingNav";
-import { SiteFooter } from "@/components/SiteFooter";
+import { MarketingFooter } from "@/components/MarketingFooter";
 import { Sparkline } from "@/components/score/Sparkline";
 import { useScoreHistory, monthLabel } from "@/hooks/use-score-history";
 import { bandFor } from "@/lib/score-quiz";
@@ -101,7 +101,7 @@ function ScoreHistoryPage() {
           </>
         )}
       </main>
-      <SiteFooter />
+      <MarketingFooter />
     </PageTransition>
   );
 }
