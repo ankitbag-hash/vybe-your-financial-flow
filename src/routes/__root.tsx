@@ -11,7 +11,6 @@ import { useEffect, type ReactNode } from "react";
 import { Toaster } from "@/components/ui/sonner";
 import { CommandPalette } from "@/components/CommandPalette";
 import { ScrollProgress } from "@/components/ScrollProgress";
-import { LiveActivityTicker } from "@/components/LiveActivityTicker";
 import { ProductTour } from "@/components/ProductTour";
 import { BadgeToaster } from "@/components/BadgesRail";
 
@@ -251,7 +250,6 @@ function RootComponent() {
       <Outlet />
       <CommandPalette />
       <ProductTour />
-      <LiveActivityTicker />
       <BadgeToaster />
       <Toaster />
     </QueryClientProvider>
