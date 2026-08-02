@@ -97,15 +97,15 @@ export function MoneyMindset() {
               name="Dull fund, never touched"
               sub="11% a year · 25 years, uninterrupted"
               value={steady}
-              max={steady}
+              max={Math.max(steady, jumpy)}
               tone="sage"
               reduce={!!reduce}
             />
             <Bar
               name="Better fund, worse nerves"
-              sub="14% a year · sat out three scary years"
+              sub="14% a year · sat out five scary years"
               value={jumpy}
-              max={steady}
+              max={Math.max(steady, jumpy)}
               tone={panic ? "terracotta" : "muted"}
               reduce={!!reduce}
             />
@@ -114,7 +114,7 @@ export function MoneyMindset() {
           <p className="mt-6 text-sm text-ink-soft leading-relaxed">
             The second person picked better and finished{" "}
             <span className="text-ink font-medium">{cr(gap)} behind</span>. The gap
-            isn't returns. It's the three years they weren't in the room.
+            isn't returns. It's the five years they weren't in the room.
           </p>
           <p className="mt-3 text-[10px] font-mono uppercase tracking-widest text-ink-soft">
             Illustration only · not a projection of your returns
