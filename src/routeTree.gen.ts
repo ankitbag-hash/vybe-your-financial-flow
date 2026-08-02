@@ -40,6 +40,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as SCodeRouteImport } from './routes/s.$code'
 import { Route as ApiCoachRouteImport } from './routes/api/coach'
 import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
+import { Route as ApiPublicOgCodeRouteImport } from './routes/api/public/og.$code'
 
 const WhyWeWontCallRoute = WhyWeWontCallRouteImport.update({
   id: '/why-we-wont-call',
@@ -195,6 +196,11 @@ const AuthenticatedAccountRoute = AuthenticatedAccountRouteImport.update({
   path: '/account',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const ApiPublicOgCodeRoute = ApiPublicOgCodeRouteImport.update({
+  id: '/api/public/og/$code',
+  path: '/api/public/og/$code',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -227,6 +233,7 @@ export interface FileRoutesByFullPath {
   '/account': typeof AuthenticatedAccountRoute
   '/api/coach': typeof ApiCoachRoute
   '/s/$code': typeof SCodeRoute
+  '/api/public/og/$code': typeof ApiPublicOgCodeRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -259,6 +266,7 @@ export interface FileRoutesByTo {
   '/account': typeof AuthenticatedAccountRoute
   '/api/coach': typeof ApiCoachRoute
   '/s/$code': typeof SCodeRoute
+  '/api/public/og/$code': typeof ApiPublicOgCodeRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -293,6 +301,7 @@ export interface FileRoutesById {
   '/_authenticated/account': typeof AuthenticatedAccountRoute
   '/api/coach': typeof ApiCoachRoute
   '/s/$code': typeof SCodeRoute
+  '/api/public/og/$code': typeof ApiPublicOgCodeRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -327,6 +336,7 @@ export interface FileRouteTypes {
     | '/account'
     | '/api/coach'
     | '/s/$code'
+    | '/api/public/og/$code'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -359,6 +369,7 @@ export interface FileRouteTypes {
     | '/account'
     | '/api/coach'
     | '/s/$code'
+    | '/api/public/og/$code'
   id:
     | '__root__'
     | '/'
@@ -392,6 +403,7 @@ export interface FileRouteTypes {
     | '/_authenticated/account'
     | '/api/coach'
     | '/s/$code'
+    | '/api/public/og/$code'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -425,6 +437,7 @@ export interface RootRouteChildren {
   WhyWeWontCallRoute: typeof WhyWeWontCallRoute
   ApiCoachRoute: typeof ApiCoachRoute
   SCodeRoute: typeof SCodeRoute
+  ApiPublicOgCodeRoute: typeof ApiPublicOgCodeRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -646,6 +659,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAccountRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/api/public/og/$code': {
+      id: '/api/public/og/$code'
+      path: '/api/public/og/$code'
+      fullPath: '/api/public/og/$code'
+      preLoaderRoute: typeof ApiPublicOgCodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -691,6 +711,7 @@ const rootRouteChildren: RootRouteChildren = {
   WhyWeWontCallRoute: WhyWeWontCallRoute,
   ApiCoachRoute: ApiCoachRoute,
   SCodeRoute: SCodeRoute,
+  ApiPublicOgCodeRoute: ApiPublicOgCodeRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
