@@ -30,6 +30,18 @@
   --color-ink-soft: var(--ink-soft);
   --color-line: var(--line);
 
+  /* Number-moment surface + score band scale */
+  --color-inkwell: var(--inkwell);
+  --color-inkwell-2: var(--inkwell-2);
+  --color-inkwell-line: var(--inkwell-line);
+  --color-on-inkwell: var(--on-inkwell);
+  --color-on-inkwell-soft: var(--on-inkwell-soft);
+  --color-jade: var(--jade);
+  --color-jade-soft: var(--jade-soft);
+  --color-amber: var(--amber);
+  --color-clay: var(--clay);
+
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
