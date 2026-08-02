@@ -1,4 +1,4 @@
-import { Reveal } from "@/components/Reveal";
+import { Surface } from "@/components/Surface";
 import { FAQS } from "@/lib/marketing-content";
 
 const HOME_FAQ_KEYS = new Set([
@@ -11,26 +11,26 @@ const HOME_FAQ_KEYS = new Set([
 export function LandingFAQ() {
   const items = FAQS.filter((f) => HOME_FAQ_KEYS.has(f.q));
   return (
-    <Reveal as="section" className="px-4 sm:px-6 py-16 max-w-3xl mx-auto">
-      <div className="text-center mb-8">
-        <div className="text-[11px] font-mono uppercase tracking-widest text-ink-soft">
-          Common questions
-        </div>
-        <h2 className="mt-3 font-display text-3xl sm:text-4xl">The short answers</h2>
+    <Surface surface="cream" innerClassName="max-w-3xl mx-auto">
+      <div className="mb-8 text-center">
+        <p className="type-eyebrow text-ink-soft">Common questions</p>
+        <h2 className="mt-3 type-h2 text-ink-body">The short answers</h2>
       </div>
       <ul className="divide-y divide-line border-y border-line">
         {items.map((f) => (
           <li key={f.q}>
             <details className="group py-4">
-              <summary className="flex items-center justify-between cursor-pointer list-none">
-                <span className="font-display text-lg text-ink pr-4">{f.q}</span>
-                <span className="text-sage text-xl transition-transform group-open:rotate-45">+</span>
+              <summary className="flex cursor-pointer list-none items-center justify-between">
+                <span className="type-h3 pr-4 text-[19px] text-ink-body">{f.q}</span>
+                <span className="text-xl text-accent-forest transition-transform group-open:rotate-45">
+                  +
+                </span>
               </summary>
-              <p className="mt-3 text-ink-soft leading-relaxed text-sm">{f.a}</p>
+              <p className="mt-3 type-body text-ink-soft">{f.a}</p>
             </details>
           </li>
         ))}
       </ul>
-    </Reveal>
+    </Surface>
   );
 }
