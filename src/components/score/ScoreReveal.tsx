@@ -2,14 +2,17 @@ import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { motion, useReducedMotion } from "framer-motion";
 import { Download, Link2, Check } from "lucide-react";
-import { ageBandFor, type QuizResult } from "@/lib/score-quiz";
+import { ageBandFor, debtFirstPlan, isDebtFirst, type QuizResult } from "@/lib/score-quiz";
 import { encodeScoreCode } from "@/lib/score-code";
 import { ScoreArc } from "@/components/score/ScoreQuiz";
+import { Sparkline } from "@/components/score/Sparkline";
 import { usePercentile } from "@/hooks/use-percentile";
 import { useScoreHistory } from "@/hooks/use-score-history";
 import { downloadScoreCard } from "@/lib/share-card";
 import { track } from "@/lib/analytics";
 import { BadgesRail } from "@/components/BadgesRail";
+import { RealCheckCount } from "@/components/RealCheckCount";
+import { DigestOptIn } from "@/components/DigestOptIn";
 
 const SITE = "https://vybemoney.co.in";
 
@@ -19,39 +22,24 @@ function ordinal(n: number) {
   return `${n}${["th", "st", "nd", "rd"][n % 10] ?? "th"}`;
 }
 
-
-function Sparkline({ points }: { points: { t: number; s: number }[] }) {
-  if (points.length < 2) return null;
-  const w = 120;
-  const h = 32;
-  const min = Math.min(...points.map((p) => p.s)) - 4;
-  const max = Math.max(...points.map((p) => p.s)) + 4;
-  const d = points
-    .map((p, i) => {
-      const x = (i / (points.length - 1)) * w;
-      const y = h - ((p.s - min) / Math.max(1, max - min)) * h;
-      return `${i === 0 ? "M" : "L"}${x.toFixed(1)} ${y.toFixed(1)}`;
-    })
-    .join(" ");
-  return (
-    <svg viewBox={`0 0 ${w} ${h}`} className="w-[120px] h-8" aria-hidden>
-      <path d={d} fill="none" stroke="var(--jade)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
 /**
  * The number moment. One loud, dark surface in an otherwise quiet site —
  * and the only thing on this page built to be forwarded.
+ *
+ * Order matters: band in words → number → percentile → one strength, one fix →
+ * share → come back on the 1st. On a return visit the DELTA leads, because a
+ * number that moved is interesting and a number sitting still is not.
  */
 export function ScoreReveal({
   result,
   age,
   ready,
+  income,
 }: {
   result: QuizResult;
   age: number;
   ready: boolean;
+  income?: number;
 }) {
   const reduce = useReducedMotion();
   const percentile = usePercentile(result.score, age, ready);
@@ -87,6 +75,9 @@ export function ScoreReveal({
       : `Around the ${ordinal(percentile.betterThan)} mark against our benchmark for your age.`
     : "";
 
+  const debtFirst = isDebtFirst(result);
+  const plan = debtFirst ? debtFirstPlan(result, income ?? 0) : null;
+
   const cardInput = {
     score: result.score,
     bandLabel: band.label,
@@ -96,15 +87,19 @@ export function ScoreReveal({
     weakest: result.weakest.label,
   };
 
+  const hasDelta = delta !== null && delta !== 0 && !!previousLabel;
+
   const whatsapp = `https://wa.me/?text=${encodeURIComponent(
-    `My Vybe Score is ${result.score} — ${band.label}. ${percentileLine} What's yours? ${shareUrl}`,
+    hasDelta
+      ? `My Vybe Score moved ${delta! > 0 ? "+" : ""}${delta} since ${previousLabel} — now ${result.score}, ${band.label}. What's yours? ${shareUrl}`
+      : `My Vybe Score is ${result.score} — ${band.label}. ${percentileLine} What's yours? ${shareUrl}`,
   )}`;
 
   return (
     <motion.section
       initial={reduce ? false : { opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4, ease: "easeOut" }}
+      transition={{ duration: 0.5, ease: "easeOut" }}
       className="relative overflow-hidden rounded-3xl bg-inkwell text-on-inkwell"
       aria-live="polite"
     >
@@ -120,8 +115,35 @@ export function ScoreReveal({
           Your Vybe Score
         </div>
 
+        {/* Return visit: the movement is the headline, not the number. */}
+        {hasDelta ? (
+          <motion.div
+            initial={reduce ? false : { opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1, duration: 0.5, ease: "easeOut" }}
+            className="mt-5 text-center"
+          >
+            <div
+              className="num leading-none text-5xl sm:text-6xl"
+              style={{ color: `var(${delta! > 0 ? "--jade" : "--clay"})` }}
+            >
+              {delta! > 0 ? "+" : ""}
+              {delta}
+            </div>
+            <div className="mt-1 text-sm text-on-inkwell-soft">
+              since {previousLabel}
+              {history.streak > 1 ? ` · ${history.streak}-month streak` : ""}
+            </div>
+          </motion.div>
+        ) : null}
+
         {/* 1 · the verdict, in words */}
-        <div className="mt-4 text-center">
+        <motion.div
+          initial={reduce ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.15, duration: 0.5 }}
+          className="mt-4 text-center"
+        >
           <span
             className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[11px] font-mono uppercase tracking-[0.2em]"
             style={{
@@ -131,28 +153,18 @@ export function ScoreReveal({
           >
             {band.label}
           </span>
-        </div>
+        </motion.div>
 
-        {/* 2 · the number */}
-        <div className="mt-4 text-on-inkwell">
-          <ScoreArc score={result.score} colorVar={band.cssVar} size={240} />
+        {/* 2 · the number, in amber on ink */}
+        <div className={`mt-4 text-on-inkwell ${hasDelta ? "opacity-95" : ""}`}>
+          <ScoreArc score={result.score} colorVar={band.cssVar} size={hasDelta ? 200 : 260} />
         </div>
-
-        {delta !== null && delta !== 0 && previousLabel ? (
-          <div
-            className="mt-2 text-center num text-lg"
-            style={{ color: `var(${delta > 0 ? "--jade" : "--amber"})` }}
-          >
-            {delta > 0 ? "+" : ""}
-            {delta} since {previousLabel}
-          </div>
-        ) : null}
 
         <p className="mt-4 mx-auto max-w-md text-center font-display italic text-lg leading-snug text-on-inkwell/90">
           {band.blurb}
         </p>
 
-
+        {/* 3 · where that sits */}
         {percentile ? (
           <p className="mt-3 text-center text-sm text-on-inkwell-soft">
             {percentileLine}{" "}
@@ -165,14 +177,35 @@ export function ScoreReveal({
         ) : null}
 
         {history.points.length > 1 ? (
-          <div className="mt-5 flex items-center justify-center gap-3 text-[10px] font-mono uppercase tracking-widest text-on-inkwell-soft">
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-3 text-[10px] font-mono uppercase tracking-widest text-on-inkwell-soft">
             <span>Your score over time</span>
             <Sparkline points={history.points} />
-            {history.streak > 1 ? <span>{history.streak}-month streak</span> : null}
+            <Link to="/score-history" className="underline underline-offset-4 decoration-jade/60">
+              See every check
+            </Link>
           </div>
         ) : null}
 
-        {/* One strength, one thing to fix. Not a list of seven. */}
+        {/* 4a · debt-first route out — nobody sees a low score with no way forward */}
+        {plan ? (
+          <div className="mt-8 max-w-2xl mx-auto rounded-2xl border border-inkwell-line bg-inkwell-2 p-5 sm:p-6">
+            <div className="text-[10px] font-mono uppercase tracking-widest text-amber">
+              Your path starts here
+            </div>
+            <h3 className="mt-2 font-display text-2xl">{plan.headline}</h3>
+            <p className="mt-2 text-sm text-on-inkwell-soft leading-relaxed">{plan.why}</p>
+            <div className="mt-4 rounded-xl bg-inkwell p-4">
+              <div className="text-[10px] font-mono uppercase tracking-widest text-jade">
+                One thing, this month
+              </div>
+              <p className="mt-1.5 text-base leading-relaxed">{plan.firstStep}</p>
+            </div>
+            <p className="mt-3 text-sm text-on-inkwell-soft leading-relaxed">{plan.payoff}</p>
+            <p className="mt-3 text-sm text-on-inkwell-soft leading-relaxed">{plan.nextWin}</p>
+          </div>
+        ) : null}
+
+        {/* 4b · One strength, one thing to fix. Not a list of seven. */}
         <div className="mt-8 grid gap-3 sm:grid-cols-2 max-w-2xl mx-auto">
           <div className="rounded-2xl border border-inkwell-line bg-inkwell-2 p-5">
             <div className="text-[10px] font-mono uppercase tracking-widest text-jade">Strongest</div>
@@ -186,7 +219,7 @@ export function ScoreReveal({
           </div>
         </div>
 
-        {/* Share */}
+        {/* 5 · Share */}
         <div className="mt-8 max-w-md mx-auto grid gap-2">
           <a
             href={whatsapp}
@@ -237,7 +270,21 @@ export function ScoreReveal({
           </p>
         </div>
 
-        <div className="mt-8 text-center">
+        {/* 6 · come back on the 1st */}
+        <div className="mt-8 max-w-2xl mx-auto rounded-2xl border border-inkwell-line bg-inkwell-2 p-5">
+          <div className="text-[10px] font-mono uppercase tracking-widest text-on-inkwell-soft">
+            Next step
+          </div>
+          <p className="mt-2 text-base leading-relaxed">
+            Re-check on the 1st of next month. Three numbers, thirty seconds — and then you'll see
+            which way this moved.
+          </p>
+          <div className="mt-4">
+            <DigestOptIn onInk />
+          </div>
+        </div>
+
+        <div className="mt-6 text-center">
           <Link
             to="/plan"
             hash="chapter-1"
@@ -249,6 +296,7 @@ export function ScoreReveal({
 
         <div className="mt-8 rounded-2xl bg-cream p-4 text-ink">
           <BadgesRail />
+          <RealCheckCount className="mt-3 text-center" />
         </div>
 
         <p className="mt-6 text-center text-[10px] font-mono uppercase tracking-widest text-on-inkwell-soft">
