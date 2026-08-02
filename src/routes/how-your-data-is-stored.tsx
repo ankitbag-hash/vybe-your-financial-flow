@@ -60,6 +60,61 @@ function Page() {
           >localStorage</a>, an isolated per-origin store no other website can read. When you sign in, an encrypted copy syncs to our backend so your plan follows you across devices — the payload is opaque bytes; we hold your email for your account, never your salary, savings or holdings.
         </div>
 
+        <section className="mt-12">
+          <h2 className="font-display text-3xl">Where we stand on the DPDP Act, 2023</h2>
+          <p className="mt-4 text-ink-soft leading-relaxed">
+            India's Digital Personal Data Protection Act and its Rules govern how personal data is
+            collected and used. We would rather say plainly how we meet it than leave you to infer
+            it.
+          </p>
+          <dl className="mt-6 grid gap-4 text-sm">
+            <div>
+              <dt className="font-semibold text-ink">What we collect</dt>
+              <dd className="mt-1 text-ink-soft leading-relaxed">
+                If you never sign in: nothing personal at all. If you sign in with Google: your
+                email address and display name, plus an encrypted blob of your plan that we cannot
+                read. If you check your Vybe Score: an anonymous score and age bracket, with no
+                identifier attached to it.
+              </dd>
+            </div>
+            <div>
+              <dt className="font-semibold text-ink">Why we collect it</dt>
+              <dd className="mt-1 text-ink-soft leading-relaxed">
+                Your email exists so your account works across devices. The anonymous score exists
+                so we can tell you how you compare with others your age. That is the whole purpose,
+                and we do not use either for anything else.
+              </dd>
+            </div>
+            <div>
+              <dt className="font-semibold text-ink">Data minimisation</dt>
+              <dd className="mt-1 text-ink-soft leading-relaxed">
+                There is no phone number field. No PAN, no Aadhaar, no bank credential, no Account
+                Aggregator consent, no address. We ask for four numbers to produce a score and we do
+                not keep them.
+              </dd>
+            </div>
+            <div>
+              <dt className="font-semibold text-ink">Your consent, and taking it back</dt>
+              <dd className="mt-1 text-ink-soft leading-relaxed">
+                Signing in is the consent, and it is specific to running your account. Monthly
+                emails are a separate opt-in you switch on yourself, with one-click unsubscribe and
+                no sign-in required. Delete your account and the encrypted plan goes with it.
+              </dd>
+            </div>
+            <div>
+              <dt className="font-semibold text-ink">No sale, no sharing, no calls</dt>
+              <dd className="mt-1 text-ink-soft leading-relaxed">
+                We do not sell data, do not share it with lenders or distributors, and nobody from
+                Vybe will call you.{" "}
+                <Link to="/why-we-wont-call" className="underline text-sage">
+                  Why we won't call
+                </Link>
+                .
+              </dd>
+            </div>
+          </dl>
+        </section>
+
         <div className="mt-10 text-sm text-ink-soft">
           Security disclosures: <a href="/.well-known/security.txt" className="underline text-sage">security.txt</a>.
           Questions? <Link to="/about" className="underline text-sage">About & FAQ</Link>.

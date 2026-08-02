@@ -1,4 +1,8 @@
 // Shared marketing copy used across /, /story, /learn, /about.
+//
+// Chapter order is deliberate: the Vybe Score comes FIRST. The story sections
+// that follow are good, but they have to be earned by giving someone a number
+// they care about before asking them to read anything.
 
 export const CHAPTERS: {
   tab: string;
@@ -13,8 +17,21 @@ export const CHAPTERS: {
   cta: string;
 }[] = [
   {
-    tab: "home",
+    tab: "insights",
     chapter: "Chapter 1",
+    emoji: "✨",
+    title: "Meet your Vybe Score.",
+    story:
+      "One 0–100 number that answers the real question: am I doing okay? Seven benchmarks — savings rate, SIP rate, emergency fund, debt, retirement readiness, equity mix, life cover — each with a rating and a note on what to fix next.",
+    quote: "What gets measured, gets managed.",
+    quoteBy: "Peter Drucker",
+    tint: "from-terracotta/15 to-cream-2",
+    accent: "text-terracotta",
+    cta: "Check my score",
+  },
+  {
+    tab: "home",
+    chapter: "Chapter 2",
     emoji: "🏠",
     title: "Know where you stand — today.",
     story:
@@ -27,7 +44,7 @@ export const CHAPTERS: {
   },
   {
     tab: "plan",
-    chapter: "Chapter 2",
+    chapter: "Chapter 3",
     emoji: "🧭",
     title: "Every rupee has a job. Every year has a plan.",
     story:
@@ -40,7 +57,7 @@ export const CHAPTERS: {
   },
   {
     tab: "invest",
-    chapter: "Chapter 3",
+    chapter: "Chapter 4",
     emoji: "📈",
     title: "Small SIPs. Long compounding. Quiet wealth.",
     story:
@@ -50,19 +67,6 @@ export const CHAPTERS: {
     tint: "from-sky/25 to-cream-2",
     accent: "text-sage",
     cta: "Grow my money",
-  },
-  {
-    tab: "insights",
-    chapter: "Chapter 4",
-    emoji: "✨",
-    title: "Meet your Vybe Score.",
-    story:
-      "One 0–100 number that answers the real question: am I doing okay? Seven benchmarks — savings rate, SIP rate, emergency fund, debt, retirement readiness, equity mix, life cover — each with a rating and a note on what to fix next.",
-    quote: "What gets measured, gets managed.",
-    quoteBy: "Peter Drucker",
-    tint: "from-terracotta/15 to-cream-2",
-    accent: "text-terracotta",
-    cta: "Check my score",
   },
   {
     tab: "more",

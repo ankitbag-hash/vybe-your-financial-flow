@@ -9,9 +9,9 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 import { Toaster } from "@/components/ui/sonner";
+import { RecheckNudge } from "@/components/RecheckNudge";
 import { CommandPalette } from "@/components/CommandPalette";
 import { ScrollProgress } from "@/components/ScrollProgress";
-import { LiveActivityTicker } from "@/components/LiveActivityTicker";
 import { ProductTour } from "@/components/ProductTour";
 import { BadgeToaster } from "@/components/BadgesRail";
 
@@ -211,7 +211,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
         {
           rel: "stylesheet",
-          href: "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap",
+          href: "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap",
         },
       ],
       scripts,
@@ -248,10 +248,10 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <ScrollProgress />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+      <RecheckNudge />
       <Outlet />
       <CommandPalette />
       <ProductTour />
-      <LiveActivityTicker />
       <BadgeToaster />
       <Toaster />
     </QueryClientProvider>

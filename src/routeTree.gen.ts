@@ -12,19 +12,23 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as WhyWeWontCallRouteImport } from './routes/why-we-wont-call'
 import { Route as WhatIfRouteImport } from './routes/what-if'
 import { Route as VybeScoreRouteImport } from './routes/vybe-score'
+import { Route as UnsubscribeRouteImport } from './routes/unsubscribe'
 import { Route as TaxPlannerRouteImport } from './routes/tax-planner'
 import { Route as StoryRouteImport } from './routes/story'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SipCalculatorRouteImport } from './routes/sip-calculator'
+import { Route as ScoreHistoryRouteImport } from './routes/score-history'
 import { Route as RetirementCalculatorRouteImport } from './routes/retirement-calculator'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as PlaybooksRouteImport } from './routes/playbooks'
 import { Route as PlanRouteImport } from './routes/plan'
 import { Route as NetWorthCalculatorRouteImport } from './routes/net-worth-calculator'
+import { Route as MethodologyRouteImport } from './routes/methodology'
 import { Route as LifeOsRouteImport } from './routes/life-os'
 import { Route as LearnRouteImport } from './routes/learn'
 import { Route as InvestmentTrackerRouteImport } from './routes/investment-tracker'
 import { Route as HowYourDataIsStoredRouteImport } from './routes/how-your-data-is-stored'
+import { Route as HouseholdRouteImport } from './routes/household'
 import { Route as FireCalculatorRouteImport } from './routes/fire-calculator'
 import { Route as DecideRouteImport } from './routes/decide'
 import { Route as CreditCardsRouteImport } from './routes/credit-cards'
@@ -40,7 +44,9 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as SCodeRouteImport } from './routes/s.$code'
 import { Route as ApiCoachRouteImport } from './routes/api/coach'
 import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
+import { Route as ApiPublicDigestUnsubscribeRouteImport } from './routes/api/public/digest-unsubscribe'
 import { Route as ApiPublicOgCodeRouteImport } from './routes/api/public/og.$code'
+import { Route as ApiPublicHooksMonthlyDigestRouteImport } from './routes/api/public/hooks/monthly-digest'
 
 const WhyWeWontCallRoute = WhyWeWontCallRouteImport.update({
   id: '/why-we-wont-call',
@@ -55,6 +61,11 @@ const WhatIfRoute = WhatIfRouteImport.update({
 const VybeScoreRoute = VybeScoreRouteImport.update({
   id: '/vybe-score',
   path: '/vybe-score',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UnsubscribeRoute = UnsubscribeRouteImport.update({
+  id: '/unsubscribe',
+  path: '/unsubscribe',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TaxPlannerRoute = TaxPlannerRouteImport.update({
@@ -75,6 +86,11 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
 const SipCalculatorRoute = SipCalculatorRouteImport.update({
   id: '/sip-calculator',
   path: '/sip-calculator',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ScoreHistoryRoute = ScoreHistoryRouteImport.update({
+  id: '/score-history',
+  path: '/score-history',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RetirementCalculatorRoute = RetirementCalculatorRouteImport.update({
@@ -102,6 +118,11 @@ const NetWorthCalculatorRoute = NetWorthCalculatorRouteImport.update({
   path: '/net-worth-calculator',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MethodologyRoute = MethodologyRouteImport.update({
+  id: '/methodology',
+  path: '/methodology',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LifeOsRoute = LifeOsRouteImport.update({
   id: '/life-os',
   path: '/life-os',
@@ -120,6 +141,11 @@ const InvestmentTrackerRoute = InvestmentTrackerRouteImport.update({
 const HowYourDataIsStoredRoute = HowYourDataIsStoredRouteImport.update({
   id: '/how-your-data-is-stored',
   path: '/how-your-data-is-stored',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HouseholdRoute = HouseholdRouteImport.update({
+  id: '/household',
+  path: '/household',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FireCalculatorRoute = FireCalculatorRouteImport.update({
@@ -196,11 +222,23 @@ const AuthenticatedAccountRoute = AuthenticatedAccountRouteImport.update({
   path: '/account',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const ApiPublicDigestUnsubscribeRoute =
+  ApiPublicDigestUnsubscribeRouteImport.update({
+    id: '/api/public/digest-unsubscribe',
+    path: '/api/public/digest-unsubscribe',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicOgCodeRoute = ApiPublicOgCodeRouteImport.update({
   id: '/api/public/og/$code',
   path: '/api/public/og/$code',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicHooksMonthlyDigestRoute =
+  ApiPublicHooksMonthlyDigestRouteImport.update({
+    id: '/api/public/hooks/monthly-digest',
+    path: '/api/public/hooks/monthly-digest',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -214,25 +252,31 @@ export interface FileRoutesByFullPath {
   '/credit-cards': typeof CreditCardsRoute
   '/decide': typeof DecideRoute
   '/fire-calculator': typeof FireCalculatorRoute
+  '/household': typeof HouseholdRoute
   '/how-your-data-is-stored': typeof HowYourDataIsStoredRoute
   '/investment-tracker': typeof InvestmentTrackerRoute
   '/learn': typeof LearnRoute
   '/life-os': typeof LifeOsRoute
+  '/methodology': typeof MethodologyRoute
   '/net-worth-calculator': typeof NetWorthCalculatorRoute
   '/plan': typeof PlanRoute
   '/playbooks': typeof PlaybooksRoute
   '/reset-password': typeof ResetPasswordRoute
   '/retirement-calculator': typeof RetirementCalculatorRoute
+  '/score-history': typeof ScoreHistoryRoute
   '/sip-calculator': typeof SipCalculatorRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/story': typeof StoryRoute
   '/tax-planner': typeof TaxPlannerRoute
+  '/unsubscribe': typeof UnsubscribeRoute
   '/vybe-score': typeof VybeScoreRoute
   '/what-if': typeof WhatIfRoute
   '/why-we-wont-call': typeof WhyWeWontCallRoute
   '/account': typeof AuthenticatedAccountRoute
   '/api/coach': typeof ApiCoachRoute
   '/s/$code': typeof SCodeRoute
+  '/api/public/digest-unsubscribe': typeof ApiPublicDigestUnsubscribeRoute
+  '/api/public/hooks/monthly-digest': typeof ApiPublicHooksMonthlyDigestRoute
   '/api/public/og/$code': typeof ApiPublicOgCodeRoute
 }
 export interface FileRoutesByTo {
@@ -247,25 +291,31 @@ export interface FileRoutesByTo {
   '/credit-cards': typeof CreditCardsRoute
   '/decide': typeof DecideRoute
   '/fire-calculator': typeof FireCalculatorRoute
+  '/household': typeof HouseholdRoute
   '/how-your-data-is-stored': typeof HowYourDataIsStoredRoute
   '/investment-tracker': typeof InvestmentTrackerRoute
   '/learn': typeof LearnRoute
   '/life-os': typeof LifeOsRoute
+  '/methodology': typeof MethodologyRoute
   '/net-worth-calculator': typeof NetWorthCalculatorRoute
   '/plan': typeof PlanRoute
   '/playbooks': typeof PlaybooksRoute
   '/reset-password': typeof ResetPasswordRoute
   '/retirement-calculator': typeof RetirementCalculatorRoute
+  '/score-history': typeof ScoreHistoryRoute
   '/sip-calculator': typeof SipCalculatorRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/story': typeof StoryRoute
   '/tax-planner': typeof TaxPlannerRoute
+  '/unsubscribe': typeof UnsubscribeRoute
   '/vybe-score': typeof VybeScoreRoute
   '/what-if': typeof WhatIfRoute
   '/why-we-wont-call': typeof WhyWeWontCallRoute
   '/account': typeof AuthenticatedAccountRoute
   '/api/coach': typeof ApiCoachRoute
   '/s/$code': typeof SCodeRoute
+  '/api/public/digest-unsubscribe': typeof ApiPublicDigestUnsubscribeRoute
+  '/api/public/hooks/monthly-digest': typeof ApiPublicHooksMonthlyDigestRoute
   '/api/public/og/$code': typeof ApiPublicOgCodeRoute
 }
 export interface FileRoutesById {
@@ -282,25 +332,31 @@ export interface FileRoutesById {
   '/credit-cards': typeof CreditCardsRoute
   '/decide': typeof DecideRoute
   '/fire-calculator': typeof FireCalculatorRoute
+  '/household': typeof HouseholdRoute
   '/how-your-data-is-stored': typeof HowYourDataIsStoredRoute
   '/investment-tracker': typeof InvestmentTrackerRoute
   '/learn': typeof LearnRoute
   '/life-os': typeof LifeOsRoute
+  '/methodology': typeof MethodologyRoute
   '/net-worth-calculator': typeof NetWorthCalculatorRoute
   '/plan': typeof PlanRoute
   '/playbooks': typeof PlaybooksRoute
   '/reset-password': typeof ResetPasswordRoute
   '/retirement-calculator': typeof RetirementCalculatorRoute
+  '/score-history': typeof ScoreHistoryRoute
   '/sip-calculator': typeof SipCalculatorRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/story': typeof StoryRoute
   '/tax-planner': typeof TaxPlannerRoute
+  '/unsubscribe': typeof UnsubscribeRoute
   '/vybe-score': typeof VybeScoreRoute
   '/what-if': typeof WhatIfRoute
   '/why-we-wont-call': typeof WhyWeWontCallRoute
   '/_authenticated/account': typeof AuthenticatedAccountRoute
   '/api/coach': typeof ApiCoachRoute
   '/s/$code': typeof SCodeRoute
+  '/api/public/digest-unsubscribe': typeof ApiPublicDigestUnsubscribeRoute
+  '/api/public/hooks/monthly-digest': typeof ApiPublicHooksMonthlyDigestRoute
   '/api/public/og/$code': typeof ApiPublicOgCodeRoute
 }
 export interface FileRouteTypes {
@@ -317,25 +373,31 @@ export interface FileRouteTypes {
     | '/credit-cards'
     | '/decide'
     | '/fire-calculator'
+    | '/household'
     | '/how-your-data-is-stored'
     | '/investment-tracker'
     | '/learn'
     | '/life-os'
+    | '/methodology'
     | '/net-worth-calculator'
     | '/plan'
     | '/playbooks'
     | '/reset-password'
     | '/retirement-calculator'
+    | '/score-history'
     | '/sip-calculator'
     | '/sitemap.xml'
     | '/story'
     | '/tax-planner'
+    | '/unsubscribe'
     | '/vybe-score'
     | '/what-if'
     | '/why-we-wont-call'
     | '/account'
     | '/api/coach'
     | '/s/$code'
+    | '/api/public/digest-unsubscribe'
+    | '/api/public/hooks/monthly-digest'
     | '/api/public/og/$code'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -350,25 +412,31 @@ export interface FileRouteTypes {
     | '/credit-cards'
     | '/decide'
     | '/fire-calculator'
+    | '/household'
     | '/how-your-data-is-stored'
     | '/investment-tracker'
     | '/learn'
     | '/life-os'
+    | '/methodology'
     | '/net-worth-calculator'
     | '/plan'
     | '/playbooks'
     | '/reset-password'
     | '/retirement-calculator'
+    | '/score-history'
     | '/sip-calculator'
     | '/sitemap.xml'
     | '/story'
     | '/tax-planner'
+    | '/unsubscribe'
     | '/vybe-score'
     | '/what-if'
     | '/why-we-wont-call'
     | '/account'
     | '/api/coach'
     | '/s/$code'
+    | '/api/public/digest-unsubscribe'
+    | '/api/public/hooks/monthly-digest'
     | '/api/public/og/$code'
   id:
     | '__root__'
@@ -384,25 +452,31 @@ export interface FileRouteTypes {
     | '/credit-cards'
     | '/decide'
     | '/fire-calculator'
+    | '/household'
     | '/how-your-data-is-stored'
     | '/investment-tracker'
     | '/learn'
     | '/life-os'
+    | '/methodology'
     | '/net-worth-calculator'
     | '/plan'
     | '/playbooks'
     | '/reset-password'
     | '/retirement-calculator'
+    | '/score-history'
     | '/sip-calculator'
     | '/sitemap.xml'
     | '/story'
     | '/tax-planner'
+    | '/unsubscribe'
     | '/vybe-score'
     | '/what-if'
     | '/why-we-wont-call'
     | '/_authenticated/account'
     | '/api/coach'
     | '/s/$code'
+    | '/api/public/digest-unsubscribe'
+    | '/api/public/hooks/monthly-digest'
     | '/api/public/og/$code'
   fileRoutesById: FileRoutesById
 }
@@ -419,24 +493,30 @@ export interface RootRouteChildren {
   CreditCardsRoute: typeof CreditCardsRoute
   DecideRoute: typeof DecideRoute
   FireCalculatorRoute: typeof FireCalculatorRoute
+  HouseholdRoute: typeof HouseholdRoute
   HowYourDataIsStoredRoute: typeof HowYourDataIsStoredRoute
   InvestmentTrackerRoute: typeof InvestmentTrackerRoute
   LearnRoute: typeof LearnRoute
   LifeOsRoute: typeof LifeOsRoute
+  MethodologyRoute: typeof MethodologyRoute
   NetWorthCalculatorRoute: typeof NetWorthCalculatorRoute
   PlanRoute: typeof PlanRoute
   PlaybooksRoute: typeof PlaybooksRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   RetirementCalculatorRoute: typeof RetirementCalculatorRoute
+  ScoreHistoryRoute: typeof ScoreHistoryRoute
   SipCalculatorRoute: typeof SipCalculatorRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   StoryRoute: typeof StoryRoute
   TaxPlannerRoute: typeof TaxPlannerRoute
+  UnsubscribeRoute: typeof UnsubscribeRoute
   VybeScoreRoute: typeof VybeScoreRoute
   WhatIfRoute: typeof WhatIfRoute
   WhyWeWontCallRoute: typeof WhyWeWontCallRoute
   ApiCoachRoute: typeof ApiCoachRoute
   SCodeRoute: typeof SCodeRoute
+  ApiPublicDigestUnsubscribeRoute: typeof ApiPublicDigestUnsubscribeRoute
+  ApiPublicHooksMonthlyDigestRoute: typeof ApiPublicHooksMonthlyDigestRoute
   ApiPublicOgCodeRoute: typeof ApiPublicOgCodeRoute
 }
 
@@ -461,6 +541,13 @@ declare module '@tanstack/react-router' {
       path: '/vybe-score'
       fullPath: '/vybe-score'
       preLoaderRoute: typeof VybeScoreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/unsubscribe': {
+      id: '/unsubscribe'
+      path: '/unsubscribe'
+      fullPath: '/unsubscribe'
+      preLoaderRoute: typeof UnsubscribeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tax-planner': {
@@ -489,6 +576,13 @@ declare module '@tanstack/react-router' {
       path: '/sip-calculator'
       fullPath: '/sip-calculator'
       preLoaderRoute: typeof SipCalculatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/score-history': {
+      id: '/score-history'
+      path: '/score-history'
+      fullPath: '/score-history'
+      preLoaderRoute: typeof ScoreHistoryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/retirement-calculator': {
@@ -526,6 +620,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NetWorthCalculatorRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/methodology': {
+      id: '/methodology'
+      path: '/methodology'
+      fullPath: '/methodology'
+      preLoaderRoute: typeof MethodologyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/life-os': {
       id: '/life-os'
       path: '/life-os'
@@ -552,6 +653,13 @@ declare module '@tanstack/react-router' {
       path: '/how-your-data-is-stored'
       fullPath: '/how-your-data-is-stored'
       preLoaderRoute: typeof HowYourDataIsStoredRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/household': {
+      id: '/household'
+      path: '/household'
+      fullPath: '/household'
+      preLoaderRoute: typeof HouseholdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/fire-calculator': {
@@ -659,11 +767,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAccountRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/api/public/digest-unsubscribe': {
+      id: '/api/public/digest-unsubscribe'
+      path: '/api/public/digest-unsubscribe'
+      fullPath: '/api/public/digest-unsubscribe'
+      preLoaderRoute: typeof ApiPublicDigestUnsubscribeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/og/$code': {
       id: '/api/public/og/$code'
       path: '/api/public/og/$code'
       fullPath: '/api/public/og/$code'
       preLoaderRoute: typeof ApiPublicOgCodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/hooks/monthly-digest': {
+      id: '/api/public/hooks/monthly-digest'
+      path: '/api/public/hooks/monthly-digest'
+      fullPath: '/api/public/hooks/monthly-digest'
+      preLoaderRoute: typeof ApiPublicHooksMonthlyDigestRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -693,24 +815,30 @@ const rootRouteChildren: RootRouteChildren = {
   CreditCardsRoute: CreditCardsRoute,
   DecideRoute: DecideRoute,
   FireCalculatorRoute: FireCalculatorRoute,
+  HouseholdRoute: HouseholdRoute,
   HowYourDataIsStoredRoute: HowYourDataIsStoredRoute,
   InvestmentTrackerRoute: InvestmentTrackerRoute,
   LearnRoute: LearnRoute,
   LifeOsRoute: LifeOsRoute,
+  MethodologyRoute: MethodologyRoute,
   NetWorthCalculatorRoute: NetWorthCalculatorRoute,
   PlanRoute: PlanRoute,
   PlaybooksRoute: PlaybooksRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   RetirementCalculatorRoute: RetirementCalculatorRoute,
+  ScoreHistoryRoute: ScoreHistoryRoute,
   SipCalculatorRoute: SipCalculatorRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   StoryRoute: StoryRoute,
   TaxPlannerRoute: TaxPlannerRoute,
+  UnsubscribeRoute: UnsubscribeRoute,
   VybeScoreRoute: VybeScoreRoute,
   WhatIfRoute: WhatIfRoute,
   WhyWeWontCallRoute: WhyWeWontCallRoute,
   ApiCoachRoute: ApiCoachRoute,
   SCodeRoute: SCodeRoute,
+  ApiPublicDigestUnsubscribeRoute: ApiPublicDigestUnsubscribeRoute,
+  ApiPublicHooksMonthlyDigestRoute: ApiPublicHooksMonthlyDigestRoute,
   ApiPublicOgCodeRoute: ApiPublicOgCodeRoute,
 }
 export const routeTree = rootRouteImport

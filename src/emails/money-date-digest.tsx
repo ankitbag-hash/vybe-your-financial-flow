@@ -10,6 +10,8 @@ export interface MoneyDateDigestInput {
   lastReviewedISO?: string;
   streak?: number;
   ctaUrl?: string;
+  /** One-click, no-sign-in unsubscribe link. Required on every real send. */
+  unsubscribeUrl?: string;
 }
 
 export function renderMoneyDateDigest(input: MoneyDateDigestInput = {}): {
@@ -25,6 +27,7 @@ export function renderMoneyDateDigest(input: MoneyDateDigestInput = {}): {
     ? `You are on a ${input.streak}-check streak. Quiet consistency wins.`
     : "This is a gentle nudge — no streak yet, no pressure.";
   const cta = input.ctaUrl ?? "https://vybemoney.co.in";
+  const unsub = input.unsubscribeUrl;
 
   const subject = "Your Vybe money date — here's where you stood last time";
   const text = [
@@ -37,7 +40,8 @@ export function renderMoneyDateDigest(input: MoneyDateDigestInput = {}): {
     `Open your plan: ${cta}`,
     ``,
     `— Vybe Money`,
-    `Encrypted on your device · we see your email, never your numbers.`,
+    `This email contains no financial figures. Your numbers stay on your device.`,
+    unsub ? `Stop these emails (one click, no sign-in): ${unsub}` : ``,
   ].join("\n");
 
   const html = `
@@ -60,8 +64,9 @@ export function renderMoneyDateDigest(input: MoneyDateDigestInput = {}): {
         </td></tr>
       </table>
       <div style="margin-top:16px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;color:#6B6459;">
-        Encrypted on your device · we see your email, never your numbers.
+        This email contains no financial figures. Your numbers stay on your device.
       </div>
+      ${unsub ? `<div style="margin-top:8px;font-family:Inter,Arial,sans-serif;font-size:12px;color:#6B6459;"><a href="${unsub}" style="color:#6B6459;">Unsubscribe in one click</a> — no sign-in needed.</div>` : ""}
     </td></tr>
   </table>
 </body></html>`;

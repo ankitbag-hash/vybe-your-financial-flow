@@ -14,6 +14,33 @@ export type Database = {
   }
   public: {
     Tables: {
+      digest_optins: {
+        Row: {
+          active: boolean
+          created_at: string
+          email: string
+          unsubscribe_token: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          active?: boolean
+          created_at?: string
+          email: string
+          unsubscribe_token?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          active?: boolean
+          created_at?: string
+          email?: string
+          unsubscribe_token?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       planner_state: {
         Row: {
           created_at: string
@@ -59,6 +86,33 @@ export type Database = {
         }
         Relationships: []
       }
+      score_history: {
+        Row: {
+          created_at: string
+          id: string
+          month: string
+          score: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          month: string
+          score: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          month?: string
+          score?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       score_pings: {
         Row: {
           age_band: string
@@ -85,6 +139,8 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      digest_unsubscribe: { Args: { _token: string }; Returns: boolean }
+      score_checks_this_week: { Args: never; Returns: number }
       score_percentile: {
         Args: { _age_band: string; _score: number }
         Returns: {

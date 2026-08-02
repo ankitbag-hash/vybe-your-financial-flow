@@ -140,7 +140,7 @@ export function HeroStory({ initialScore }: { initialScore?: number } = {}) {
 
 
         <div className="mt-6">
-          <ScoreReveal result={result} age={input.age} ready={input.takeHome > 0} />
+          <ScoreReveal result={result} age={input.age} ready={input.takeHome > 0} income={input.takeHome} />
         </div>
 
         <p className="mt-6 text-sm text-ink-soft italic font-display">
