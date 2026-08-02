@@ -108,7 +108,7 @@ function HouseholdPage() {
           <input
             value={codeIn}
             onChange={(e) => setCodeIn(e.target.value)}
-            placeholder="e.g. 3200450008000"
+            placeholder="e.g. 30001000080000"
             aria-label="Partner code"
             className="mt-4 w-full rounded-xl border border-line bg-cream px-4 py-3 num tracking-[0.15em] focus:outline-none focus:ring-2 focus:ring-sage/40"
           />
