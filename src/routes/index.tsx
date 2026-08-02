@@ -10,6 +10,7 @@ import { SpendingWell } from "@/components/landing/SpendingWell";
 import { StoryStrip } from "@/components/landing/StoryStrip";
 import { ChaptersStrip } from "@/components/landing/ChaptersStrip";
 import { TrustRow } from "@/components/landing/TrustRow";
+import { BenchmarkTicker } from "@/components/landing/BenchmarkTicker";
 import { ConsultationSection } from "@/components/landing/ConsultationSection";
 import { FinalCTA } from "@/components/landing/FinalCTA";
 import { LandingFAQ } from "@/components/landing/LandingFAQ";
