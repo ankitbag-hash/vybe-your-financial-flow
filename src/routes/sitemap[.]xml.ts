@@ -15,7 +15,15 @@ interface SitemapEntry {
  * Excludes: dynamic ($param) routes, splats ($), API/server routes,
  * the sitemap/robots endpoints, and layout-only routes.
  */
-const NOINDEX_PATHS = new Set(["/auth", "/reset-password", "/account", "/app", "/story"]);
+const NOINDEX_PATHS = new Set([
+  "/auth",
+  "/reset-password",
+  "/account",
+  "/app",
+  "/story",
+  "/score-history",
+  "/unsubscribe",
+]);
 
 function discoverRoutes(): string[] {
   // routeTree.fileRoutesByTo is a map of "/path" -> route
