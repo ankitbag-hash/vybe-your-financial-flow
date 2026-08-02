@@ -92,6 +92,28 @@ export function CalcPage({
 
         <div className="mt-12 space-y-6 text-ink leading-relaxed">{children}</div>
 
+        {/* Every calculator ends in the same place: the 60-second score. */}
+        <aside className="mt-14 rounded-3xl bg-inkwell text-on-inkwell p-6 sm:p-8">
+          <div className="text-[10px] font-mono uppercase tracking-[0.25em] text-on-inkwell-soft">
+            One number, before you go
+          </div>
+          <h2 className="mt-3 font-display text-2xl sm:text-3xl leading-snug">
+            This tool answers one question. The Vybe Score answers the bigger one.
+          </h2>
+          <p className="mt-3 text-sm text-on-inkwell-soft leading-relaxed max-w-xl">
+            Four questions, sixty seconds, and you'll know how healthy your money actually is —
+            and how you compare to people your age. No sign-up, no phone number.
+          </p>
+          <Link
+            to="/vybe-score"
+            onClick={() => track("score_funnel_click", { from: "calculator" })}
+            className="mt-5 inline-flex items-center justify-center rounded-full bg-jade text-inkwell font-semibold text-sm px-6 py-3.5"
+          >
+            Check my score →
+          </Link>
+        </aside>
+
+
         {related && related.length > 0 && (
           <nav className="mt-14 pt-8 border-t border-line" aria-label="Related tools">
             <div className="text-[11px] font-mono uppercase tracking-widest text-ink-soft mb-3">
