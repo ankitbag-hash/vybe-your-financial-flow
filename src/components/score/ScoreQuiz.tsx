@@ -3,6 +3,7 @@ import { motion, useMotionValue, useSpring, useTransform, useReducedMotion } fro
 import { computeQuizScore, type QuizInput, type QuizResult } from "@/lib/score-quiz";
 import { BigStepper } from "@/components/score/BigStepper";
 import { useDoor } from "@/hooks/use-door";
+import { usePlainLanguage } from "@/hooks/use-plain-language";
 
 /** Plain-language money label with the jargon term kept as a tooltip. */
 export function Jargon({ children, term }: { children: React.ReactNode; term: string }) {
