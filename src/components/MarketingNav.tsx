@@ -4,19 +4,44 @@ import { AuthMenu } from "@/components/AuthMenu";
 import { CALCULATORS } from "@/lib/marketing-content";
 
 /**
- * Sticky top nav for the marketing surfaces (/, /story, /learn, /about,
- * and standalone calculator pages). The app shell (/app) uses its own
- * chrome so this component is deliberately marketing-only.
+ * Sticky top nav for the marketing surfaces. Tools are grouped by intent
+ * (Plan / Decide / Track / Learn) so nothing built stays unreachable.
  */
+
+const TOOL_GROUPS: { group: string; items: { to: string; label: string; sub: string }[] }[] = [
+  {
+    group: "Plan",
+    items: [
+      { to: "/plan", label: "Five-chapter planner", sub: "Your whole picture" },
+      { to: "/playbooks", label: "Playbooks", sub: "Step-by-step guides" },
+    ],
+  },
+  {
+    group: "Decide",
+    items: [
+      { to: "/decide", label: "Decision engine", sub: "Sell or hold, buy or rent" },
+      { to: "/what-if", label: "What-if simulator", sub: "Change one thing, see the rest" },
+      { to: "/coach", label: "Money coach", sub: "Ask a plain question" },
+    ],
+  },
+  {
+    group: "Track",
+    items: [
+      { to: "/credit-cards", label: "Card rewards", sub: "What your spends earn" },
+      { to: "/life-os", label: "Life OS", sub: "Documents and renewals" },
+    ],
+  },
+  {
+    group: "Learn",
+    items: [
+      { to: "/learn", label: "Money, explained", sub: "Short lessons" },
+      { to: "/about", label: "About & FAQ", sub: "Who this is for" },
+    ],
+  },
+];
+
 export function MarketingNav() {
   const [open, setOpen] = useState(false);
-
-  const links: { to: string; hash?: string; label: string }[] = [
-    { to: "/", hash: "chapters", label: "The story" },
-    { to: "/vybe-score", label: "Vybe Score" },
-    { to: "/learn", label: "Learn" },
-    { to: "/about", label: "About" },
-  ];
 
   return (
     <header className="sticky top-0 z-40 bg-cream/90 backdrop-blur border-b border-line/60">
@@ -27,8 +52,34 @@ export function MarketingNav() {
 
         {/* Desktop nav */}
         <nav className="hidden md:flex items-center gap-5 text-sm text-ink-soft">
-          <Link to="/" hash="chapters" className="hover:text-ink transition-colors">The story</Link>
           <Link to="/vybe-score" className="hover:text-ink transition-colors">Vybe Score</Link>
+          <Link to="/plan" className="hover:text-ink transition-colors">Planner</Link>
+
+          <details className="relative group">
+            <summary className="list-none cursor-pointer hover:text-ink transition-colors select-none">
+              Tools ▾
+            </summary>
+            <div className="absolute right-0 mt-2 w-[30rem] grid grid-cols-2 gap-1 rounded-2xl border border-line bg-cream shadow-lg p-3 z-50">
+              {TOOL_GROUPS.map((g) => (
+                <div key={g.group}>
+                  <div className="px-3 pt-2 pb-1 text-[10px] font-mono uppercase tracking-widest text-ink-soft">
+                    {g.group}
+                  </div>
+                  {g.items.map((i) => (
+                    <Link
+                      key={i.to}
+                      to={i.to}
+                      className="block px-3 py-2 rounded-lg hover:bg-cream-2 transition-colors"
+                    >
+                      <span className="block text-sm text-ink">{i.label}</span>
+                      <span className="block text-[11px] text-ink-soft">{i.sub}</span>
+                    </Link>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </details>
+
           <details className="relative group">
             <summary className="list-none cursor-pointer hover:text-ink transition-colors select-none">
               Calculators ▾
@@ -45,10 +96,7 @@ export function MarketingNav() {
               ))}
             </div>
           </details>
-          <Link to="/learn" className="hover:text-ink transition-colors">Learn</Link>
-          <Link to="/about" className="hover:text-ink transition-colors">About</Link>
         </nav>
-
 
         <div className="flex items-center gap-3 shrink-0">
           <Link
@@ -72,18 +120,31 @@ export function MarketingNav() {
 
       {/* Mobile menu */}
       {open && (
-        <div className="md:hidden border-t border-line bg-cream">
+        <div className="md:hidden border-t border-line bg-cream max-h-[80vh] overflow-y-auto">
           <nav className="max-w-6xl mx-auto px-4 py-3 flex flex-col gap-1 text-sm">
-            {links.map((l) => (
-              <Link
-                key={`${l.to}${l.hash ?? ""}`}
-                to={l.to}
-                hash={l.hash}
-                onClick={() => setOpen(false)}
-                className="px-3 py-2 rounded-lg text-ink hover:bg-cream-2 transition-colors"
-              >
-                {l.label}
-              </Link>
+            <Link to="/vybe-score" onClick={() => setOpen(false)} className="px-3 py-2.5 rounded-lg text-ink hover:bg-cream-2">
+              Vybe Score
+            </Link>
+            <Link to="/plan" onClick={() => setOpen(false)} className="px-3 py-2.5 rounded-lg text-ink hover:bg-cream-2">
+              Planner
+            </Link>
+
+            {TOOL_GROUPS.map((g) => (
+              <div key={g.group} className="mt-1 border-t border-line/70 pt-2">
+                <div className="px-3 pb-1 text-[10px] font-mono uppercase tracking-widest text-ink-soft">
+                  {g.group}
+                </div>
+                {g.items.map((i) => (
+                  <Link
+                    key={i.to}
+                    to={i.to}
+                    onClick={() => setOpen(false)}
+                    className="block px-3 py-2.5 rounded-lg text-sm text-ink hover:bg-cream-2 transition-colors"
+                  >
+                    {i.label}
+                  </Link>
+                ))}
+              </div>
             ))}
 
             <div className="mt-1 border-t border-line/70 pt-2">
@@ -95,20 +156,20 @@ export function MarketingNav() {
                   key={c.to}
                   to={c.to}
                   onClick={() => setOpen(false)}
-                  className="block px-3 py-2 rounded-lg text-sm text-ink hover:bg-cream-2 transition-colors"
+                  className="block px-3 py-2.5 rounded-lg text-sm text-ink hover:bg-cream-2 transition-colors"
                 >
                   {c.t}
                 </Link>
               ))}
             </div>
+
             <Link
               to="/consultation"
               onClick={() => setOpen(false)}
-              className="mt-2 px-3 py-2 text-sm text-ink-soft hover:text-ink"
+              className="mt-2 px-3 py-2.5 text-sm text-ink-soft hover:text-ink"
             >
               Talk to the founder
             </Link>
-
           </nav>
         </div>
       )}
