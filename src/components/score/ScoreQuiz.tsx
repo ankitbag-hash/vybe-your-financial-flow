@@ -110,16 +110,12 @@ export function ScoreArc({
   const spring = useSpring(mv, { stiffness: 90, damping: 20, mass: 0.9 });
   const [shown, setShown] = useState(reduce ? score : 0);
 
-  useMemo(() => {
+  useEffect(() => {
     mv.set(score);
   }, [score, mv]);
 
-  useTransform(spring, (v) => v);
-  // Count-up text
-  useMemo(() => {
-    const unsub = spring.on("change", (v) => setShown(Math.round(v)));
-    return unsub;
-  }, [spring]);
+  useEffect(() => spring.on("change", (v) => setShown(Math.round(v))), [spring]);
+
 
   const CIRC = 2 * Math.PI * 42 * 0.72; // 72% of the circle is the sweep
   const offset = useTransform(spring, (v) => CIRC - (Math.max(0, Math.min(100, v)) / 100) * CIRC);
