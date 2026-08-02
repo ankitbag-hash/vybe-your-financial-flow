@@ -42,9 +42,17 @@ function Sparkline({ points }: { points: { t: number; s: number }[] }) {
  * The number moment. One loud, dark surface in an otherwise quiet site —
  * and the only thing on this page built to be forwarded.
  */
-export function ScoreReveal({ result, ready }: { result: QuizResult; ready: boolean }) {
+export function ScoreReveal({
+  result,
+  age,
+  ready,
+}: {
+  result: QuizResult;
+  age: number;
+  ready: boolean;
+}) {
   const reduce = useReducedMotion();
-  const percentile = usePercentile(result.score, 30, ready);
+  const percentile = usePercentile(result.score, age, ready);
   const { history, record, delta, previousLabel } = useScoreHistory();
   const [code] = useState(() => makeCode(result.score));
   const [copied, setCopied] = useState(false);
