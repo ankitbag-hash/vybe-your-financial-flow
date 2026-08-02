@@ -18,6 +18,12 @@ function makeCode(score: number) {
   return `${score}${noise}`;
 }
 
+function ordinal(n: number) {
+  const v = n % 100;
+  if (v >= 11 && v <= 13) return `${n}th`;
+  return `${n}${["th", "st", "nd", "rd"][n % 10] ?? "th"}`;
+}
+
 function Sparkline({ points }: { points: { t: number; s: number }[] }) {
   if (points.length < 2) return null;
   const w = 120;
@@ -74,7 +80,7 @@ export function ScoreReveal({
   const percentileLine = percentile
     ? percentile.live
       ? `Better than ${percentile.betterThan}% of people your age who checked.`
-      : `Around the ${percentile.betterThan}th mark against our benchmark for your age.`
+      : `Around the ${ordinal(percentile.betterThan)} mark against our benchmark for your age.`
     : "";
 
   const cardInput = {
