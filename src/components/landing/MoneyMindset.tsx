@@ -45,11 +45,12 @@ export function MoneyMindset() {
   const monthly = 20000;
 
   const { steady, jumpy } = useMemo(() => {
-    // Steady: 11% for 25y. Jumpy: chases 14% but sits out ~3 bad years
-    // and restarts — modelled as 14% on 22 years of contributions.
+    // Steady: 11% for 25y, never interrupted.
+    // Jumpy: picks a 14% fund but stops and restarts through scary markets,
+    // so only 20 of the 25 years actually have money going in.
     return {
       steady: fv(monthly, 0.11, 25),
-      jumpy: fv(monthly, 0.14, 22),
+      jumpy: fv(monthly, 0.14, 20),
     };
   }, []);
 
