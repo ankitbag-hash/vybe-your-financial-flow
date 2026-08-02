@@ -54,7 +54,8 @@ export function ScoreReveal({
   const reduce = useReducedMotion();
   const percentile = usePercentile(result.score, age, ready);
   const { history, record, delta, previousLabel } = useScoreHistory();
-  const [code] = useState(() => makeCode(result.score));
+  // Generated after mount only — Math.random() at render would break hydration.
+  const [code, setCode] = useState("");
   const [copied, setCopied] = useState(false);
   const [busy, setBusy] = useState(false);
 
@@ -62,10 +63,14 @@ export function ScoreReveal({
     if (ready && result.score > 0) record(result.score);
   }, [ready, result.score, record]);
 
+  useEffect(() => {
+    if (ready && result.score > 0) setCode(makeCode(result.score));
+  }, [ready, result.score]);
+
   if (!ready || result.score <= 0) return null;
 
   const band = result.band;
-  const shareUrl = `${SITE}/s/${code}`;
+  const shareUrl = code ? `${SITE}/s/${code}` : `${SITE}/vybe-score`;
   const percentileLine = percentile
     ? percentile.live
       ? `Better than ${percentile.betterThan}% of people your age who checked.`
