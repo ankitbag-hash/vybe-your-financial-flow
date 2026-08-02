@@ -15,8 +15,10 @@ function fv(monthly: number, annualRate: number, years: number) {
 }
 
 function cr(n: number) {
-  if (n >= 1_00_00_000) return `₹${(n / 1_00_00_000).toFixed(2)} Cr`;
-  return `₹${(n / 1_00_000).toFixed(1)} L`;
+  const sign = n < 0 ? "-" : "";
+  const abs = Math.abs(n);
+  if (abs >= 1_00_00_000) return `${sign}₹${(abs / 1_00_00_000).toFixed(2)} Cr`;
+  return `${sign}₹${(abs / 1_00_000).toFixed(1)} L`;
 }
 
 const CARDS = [
