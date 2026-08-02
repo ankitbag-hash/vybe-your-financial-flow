@@ -1,50 +1,21 @@
 import { useMemo, useState } from "react";
-import { Reveal } from "@/components/Reveal";
+import { Surface } from "@/components/Surface";
 
 /**
- * "The art of spending" — spending isn't the enemy of wealth, thoughtless
- * spending is. User splits their monthly free money across four buckets and
- * sees both what it buys and what it would have compounded into.
+ * The art of spending. Split your free money four ways; the only words on
+ * screen are the payoff annotation that appears once you move something.
  */
 
 type BucketId = "stuff" | "moments" | "time" | "people";
 
-const BUCKETS: {
-  id: BucketId;
-  label: string;
-  line: string;
-  bar: string;
-  dot: string;
-}[] = [
-  {
-    id: "stuff",
-    label: "Things",
-    line: "Fades fastest. The new phone is ordinary by week three.",
-    bar: "bg-ink-soft/40",
-    dot: "bg-ink-soft",
-  },
-  {
-    id: "moments",
-    label: "Moments",
-    line: "A trip you still talk about two years later keeps paying out.",
-    bar: "bg-terracotta",
-    dot: "bg-terracotta",
-  },
-  {
-    id: "time",
-    label: "Time bought back",
-    line: "A cab instead of two hours in traffic. You just bought a morning.",
-    bar: "bg-sage",
-    dot: "bg-sage",
-  },
-  {
-    id: "people",
-    label: "People",
-    line: "Dinner you paid for. The cheapest happiness on this list.",
-    bar: "bg-butter",
-    dot: "bg-butter",
-  },
+const BUCKETS: { id: BucketId; label: string; bar: string; dot: string }[] = [
+  { id: "stuff", label: "Things", bar: "bg-ink-soft/40", dot: "bg-ink-soft" },
+  { id: "moments", label: "Moments", bar: "bg-accent-terracotta", dot: "bg-accent-terracotta" },
+  { id: "time", label: "Time bought back", bar: "bg-accent-forest", dot: "bg-accent-forest" },
+  { id: "people", label: "People", bar: "bg-butter", dot: "bg-butter" },
 ];
+
+const DEFAULTS: Record<BucketId, number> = { stuff: 45, moments: 25, time: 15, people: 15 };
 
 function fv(monthly: number, rate: number, years: number) {
   const r = rate / 12;
@@ -61,125 +32,112 @@ function money(n: number) {
 
 export function SpendingWell() {
   const [free, setFree] = useState(15000);
-  const [shares, setShares] = useState<Record<BucketId, number>>({
-    stuff: 45,
-    moments: 25,
-    time: 15,
-    people: 15,
-  });
+  const [shares, setShares] = useState<Record<BucketId, number>>(DEFAULTS);
+  const [moved, setMoved] = useState(false);
 
   const total = Object.values(shares).reduce((a, b) => a + b, 0) || 1;
-
-  const set = (id: BucketId, v: number) =>
+  const set = (id: BucketId, v: number) => {
+    setMoved(true);
     setShares((s) => ({ ...s, [id]: v }));
+  };
 
   const stuffRupees = (free * shares.stuff) / total;
   const shifted = useMemo(() => fv(stuffRupees / 2, 0.11, 20), [stuffRupees]);
 
   return (
-    <Reveal as="section" className="px-4 sm:px-6 py-20">
-      <div className="max-w-6xl mx-auto">
-        <div className="max-w-2xl">
-          <div className="text-[11px] font-mono uppercase tracking-widest text-ink-soft">
-            Spending, done on purpose
+    <Surface surface="sand" innerClassName="max-w-6xl mx-auto">
+      <div className="max-w-2xl">
+        <p className="type-eyebrow text-ink-soft">Spending, done on purpose</p>
+        <h2 className="mt-3 type-h2 text-balance text-ink-body">
+          Saving isn&apos;t the goal.{" "}
+          <span className="italic text-accent-terracotta">Spending well is.</span>
+        </h2>
+        <p className="mt-3 type-body-lg text-ink-soft">
+          Move the sliders the way your month actually looks.
+        </p>
+      </div>
+
+      <div className="mt-8 grid gap-4 lg:grid-cols-5">
+        <div className="rounded-3xl border border-line bg-surface-cream p-6 lg:col-span-3">
+          <label className="mb-2 block type-eyebrow text-ink-soft">
+            Free money after bills and SIPs
+          </label>
+          <div className="flex items-center gap-2 rounded-2xl border border-line bg-surface-sand/60 px-4 py-3 focus-within:border-accent-forest/60">
+            <span className="font-display text-2xl text-accent-forest">₹</span>
+            <input
+              inputMode="numeric"
+              value={free ? free.toLocaleString("en-IN") : ""}
+              onChange={(e) => setFree(Number(e.target.value.replace(/[^\d]/g, "")) || 0)}
+              placeholder="15,000"
+              aria-label="Monthly free money in rupees"
+              className="tnum flex-1 bg-transparent font-display text-2xl outline-none placeholder:text-ink-soft/40"
+            />
+            <span className="font-mono text-[10px] uppercase text-ink-soft">/mo</span>
           </div>
-          <h2 className="mt-3 font-display text-3xl sm:text-4xl leading-tight text-balance">
-            Saving isn't the goal.{" "}
-            <span className="italic text-sage">Spending well is.</span>
-          </h2>
-          <p className="mt-4 text-ink-soft leading-relaxed">
-            Money you never enjoy is just a number on a screen. The trick isn't
-            spending less — it's moving rupees towards the things that are still
-            worth it a year later. Move the sliders the way your month actually looks.
-          </p>
+
+          <div className="mt-6 space-y-5">
+            {BUCKETS.map((b) => {
+              const rupees = (free * shares[b.id]) / total;
+              return (
+                <div key={b.id}>
+                  <div className="flex items-baseline justify-between gap-3">
+                    <span className="flex min-w-0 items-center gap-2 type-h3 text-[19px] text-ink-body">
+                      <span className={`h-2 w-2 shrink-0 rounded-full ${b.dot}`} aria-hidden />
+                      <span className="truncate">{b.label}</span>
+                    </span>
+                    <span className="tnum shrink-0 font-mono text-sm text-ink-body">
+                      {money(rupees)}
+                      <span className="text-ink-soft">
+                        {" "}
+                        · {Math.round((shares[b.id] / total) * 100)}%
+                      </span>
+                    </span>
+                  </div>
+                  <input
+                    type="range"
+                    min={0}
+                    max={100}
+                    value={shares[b.id]}
+                    onChange={(e) => set(b.id, Number(e.target.value))}
+                    className={`vybe mt-2 ${b.id === "moments" ? "terracotta" : ""}`}
+                    aria-label={`${b.label} share`}
+                  />
+                </div>
+              );
+            })}
+          </div>
         </div>
 
-        <div className="mt-8 grid gap-4 lg:grid-cols-5">
-          <div className="lg:col-span-3 rounded-3xl border border-line bg-cream-2/70 p-6">
-            <label className="block text-[11px] font-mono uppercase tracking-widest text-ink-soft mb-2">
-              Free money after bills and SIPs
-            </label>
-            <div className="flex items-center gap-2 rounded-2xl border border-line bg-cream focus-within:border-sage/60 px-4 py-3">
-              <span className="font-display text-2xl text-sage">₹</span>
-              <input
-                inputMode="numeric"
-                value={free ? free.toLocaleString("en-IN") : ""}
-                onChange={(e) =>
-                  setFree(Number(e.target.value.replace(/[^\d]/g, "")) || 0)
-                }
-                placeholder="15,000"
-                aria-label="Monthly free money in rupees"
-                className="flex-1 bg-transparent outline-none font-display text-2xl tabular-nums placeholder:text-ink-soft/40"
-              />
-              <span className="text-[10px] font-mono uppercase text-ink-soft">/mo</span>
-            </div>
-
-            <div className="mt-6 space-y-5">
-              {BUCKETS.map((b) => {
-                const rupees = (free * shares[b.id]) / total;
-                return (
-                  <div key={b.id}>
-                    <div className="flex items-baseline justify-between gap-3">
-                      <span className="flex items-center gap-2 font-display text-lg">
-                        <span className={`w-2 h-2 rounded-full ${b.dot}`} aria-hidden />
-                        {b.label}
-                      </span>
-                      <span className="font-mono text-sm tabular-nums text-ink">
-                        {money(rupees)}
-                        <span className="text-ink-soft">
-                          {" "}
-                          · {Math.round((shares[b.id] / total) * 100)}%
-                        </span>
-                      </span>
-                    </div>
-                    <input
-                      type="range"
-                      min={0}
-                      max={100}
-                      value={shares[b.id]}
-                      onChange={(e) => set(b.id, Number(e.target.value))}
-                      className={`vybe mt-2 ${b.id === "moments" ? "terracotta" : ""}`}
-                      aria-label={`${b.label} share`}
-                    />
-                    <p className="mt-1 text-xs text-ink-soft leading-relaxed">{b.line}</p>
-                  </div>
-                );
-              })}
-            </div>
+        <div className="flex flex-col justify-between rounded-3xl border border-line bg-surface-terracotta-tint p-6 lg:col-span-2">
+          <div>
+            <p className="type-eyebrow text-ink-soft">One small swap</p>
+            <div className="mt-3 figure-xl text-accent-forest">{money(shifted)}</div>
+            <p className="mt-3 type-body text-ink-body">
+              Half your <span className="italic">Things</span> budget, into a SIP, over twenty
+              years.
+            </p>
+            {moved ? (
+              <p className="mt-3 type-body text-ink-soft">
+                A price tag, not an instruction. Some things are worth it.
+              </p>
+            ) : null}
           </div>
-
-          <div className="lg:col-span-2 rounded-3xl border border-line bg-cream p-6 flex flex-col justify-between">
-            <div>
-              <div className="text-[10px] font-mono uppercase tracking-widest text-ink-soft">
-                One small swap
-              </div>
-              <p className="mt-3 font-display text-2xl leading-snug text-balance">
-                Move half of your <span className="italic">Things</span> budget into a
-                SIP and, in twenty years, it&apos;s{" "}
-                <span className="text-sage">{money(shifted)}</span>.
-              </p>
-              <p className="mt-4 text-sm text-ink-soft leading-relaxed">
-                Not an instruction — a price tag. Some things are worth that price.
-                Knowing which ones is the whole skill.
-              </p>
+          <div className="mt-6 space-y-2">
+            <div className="flex h-2 overflow-hidden rounded-full" aria-hidden>
+              {BUCKETS.map((b) => (
+                <div
+                  key={b.id}
+                  className={b.bar}
+                  style={{ width: `${(shares[b.id] / total) * 100}%` }}
+                />
+              ))}
             </div>
-            <div className="mt-6 space-y-2">
-              <div className="h-2 rounded-full overflow-hidden flex" aria-hidden>
-                {BUCKETS.map((b) => (
-                  <div
-                    key={b.id}
-                    className={b.bar}
-                    style={{ width: `${(shares[b.id] / total) * 100}%` }}
-                  />
-                ))}
-              </div>
-              <p className="text-[10px] font-mono uppercase tracking-widest text-ink-soft">
-                Illustration at 11% a year · education only
-              </p>
-            </div>
+            <p className="font-mono text-[10px] uppercase tracking-widest text-ink-soft">
+              Illustration at 11% a year · education only
+            </p>
           </div>
         </div>
       </div>
-    </Reveal>
+    </Surface>
   );
 }
