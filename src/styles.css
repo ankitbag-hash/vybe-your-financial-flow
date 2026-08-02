@@ -235,3 +235,44 @@ input[type="range"].vybe.terracotta::-moz-range-thumb {
   stroke-dasharray: var(--dash, 1000);
   animation: draw 1.6s ease-out forwards;
 }
+
+/* ---- Numbers are the brand ---------------------------------------------
+   Large figures use the display face with tabular lining numerals and tight
+   tracking. Body copy stays quiet. */
+.num {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+  letter-spacing: -0.03em;
+}
+
+/* Sliders rendered on the deep ink surface */
+input[type="range"].vybe.on-ink::-webkit-slider-runnable-track {
+  background: color-mix(in oklch, var(--on-inkwell) 18%, transparent);
+}
+input[type="range"].vybe.on-ink::-moz-range-track {
+  background: color-mix(in oklch, var(--on-inkwell) 18%, transparent);
+}
+input[type="range"].vybe.on-ink::-webkit-slider-thumb {
+  background: var(--jade);
+  border-color: var(--inkwell);
+  box-shadow: 0 2px 12px color-mix(in oklch, var(--jade) 45%, transparent);
+}
+input[type="range"].vybe.on-ink::-moz-range-thumb {
+  background: var(--jade);
+  border-color: var(--inkwell);
+}
+/* Bigger thumb target on touch devices — one-thumb use is the default */
+@media (pointer: coarse) {
+  input[type="range"].vybe::-webkit-slider-thumb { height: 30px; width: 30px; margin-top: -12px; }
+  input[type="range"].vybe::-moz-range-thumb { height: 30px; width: 30px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-marquee-reverse,
+  .animate-float,
+  .animate-pulse-soft,
+  .animate-draw { animation: none !important; }
+  html { scroll-behavior: auto; }
+}
