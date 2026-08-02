@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { AuthMenu } from "@/components/AuthMenu";
 import { CALCULATORS } from "@/lib/marketing-content";
+import { PlainToggle } from "@/components/PlainToggle";
 
 /**
  * Sticky top nav for the marketing surfaces. Tools are grouped by intent
@@ -29,12 +30,15 @@ const TOOL_GROUPS: { group: string; items: { to: string; label: string; sub: str
     items: [
       { to: "/credit-cards", label: "Card rewards", sub: "What your spends earn" },
       { to: "/life-os", label: "Life OS", sub: "Documents and renewals" },
+      { to: "/score-history", label: "Score history", sub: "How yours has moved" },
+      { to: "/household", label: "Household score", sub: "Combine two people" },
     ],
   },
   {
     group: "Learn",
     items: [
       { to: "/learn", label: "Money, explained", sub: "Short lessons" },
+      { to: "/methodology", label: "How the score works", sub: "Every benchmark, every weight" },
       { to: "/about", label: "About & FAQ", sub: "Who this is for" },
     ],
   },
@@ -99,6 +103,7 @@ export function MarketingNav() {
         </nav>
 
         <div className="flex items-center gap-3 shrink-0">
+          <PlainToggle />
           <Link
             to="/consultation"
             className="hidden sm:inline-flex items-center text-sm text-ink-soft hover:text-ink transition-colors"
