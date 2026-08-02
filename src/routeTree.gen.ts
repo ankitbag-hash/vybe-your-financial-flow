@@ -36,6 +36,7 @@ import { Route as AppRouteImport } from './routes/app'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as SCodeRouteImport } from './routes/s.$code'
 import { Route as ApiCoachRouteImport } from './routes/api/coach'
 import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
 
@@ -173,6 +174,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SCodeRoute = SCodeRouteImport.update({
+  id: '/s/$code',
+  path: '/s/$code',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiCoachRoute = ApiCoachRouteImport.update({
   id: '/api/coach',
   path: '/api/coach',
@@ -213,6 +219,7 @@ export interface FileRoutesByFullPath {
   '/what-if': typeof WhatIfRoute
   '/account': typeof AuthenticatedAccountRoute
   '/api/coach': typeof ApiCoachRoute
+  '/s/$code': typeof SCodeRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -243,6 +250,7 @@ export interface FileRoutesByTo {
   '/what-if': typeof WhatIfRoute
   '/account': typeof AuthenticatedAccountRoute
   '/api/coach': typeof ApiCoachRoute
+  '/s/$code': typeof SCodeRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -275,6 +283,7 @@ export interface FileRoutesById {
   '/what-if': typeof WhatIfRoute
   '/_authenticated/account': typeof AuthenticatedAccountRoute
   '/api/coach': typeof ApiCoachRoute
+  '/s/$code': typeof SCodeRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -307,6 +316,7 @@ export interface FileRouteTypes {
     | '/what-if'
     | '/account'
     | '/api/coach'
+    | '/s/$code'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -337,6 +347,7 @@ export interface FileRouteTypes {
     | '/what-if'
     | '/account'
     | '/api/coach'
+    | '/s/$code'
   id:
     | '__root__'
     | '/'
@@ -368,6 +379,7 @@ export interface FileRouteTypes {
     | '/what-if'
     | '/_authenticated/account'
     | '/api/coach'
+    | '/s/$code'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -399,6 +411,7 @@ export interface RootRouteChildren {
   VybeScoreRoute: typeof VybeScoreRoute
   WhatIfRoute: typeof WhatIfRoute
   ApiCoachRoute: typeof ApiCoachRoute
+  SCodeRoute: typeof SCodeRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -592,6 +605,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/s/$code': {
+      id: '/s/$code'
+      path: '/s/$code'
+      fullPath: '/s/$code'
+      preLoaderRoute: typeof SCodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/coach': {
       id: '/api/coach'
       path: '/api/coach'
@@ -649,6 +669,7 @@ const rootRouteChildren: RootRouteChildren = {
   VybeScoreRoute: VybeScoreRoute,
   WhatIfRoute: WhatIfRoute,
   ApiCoachRoute: ApiCoachRoute,
+  SCodeRoute: SCodeRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
