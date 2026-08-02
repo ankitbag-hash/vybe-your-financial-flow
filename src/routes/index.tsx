@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import { MarketingNav } from "@/components/MarketingNav";
 import { MarketingFooter } from "@/components/MarketingFooter";
 import { HeroStory } from "@/components/landing/HeroStory";
+import { DoorsStrip } from "@/components/landing/DoorsStrip";
 import { FreedomScrollStory } from "@/components/landing/FreedomScrollStory";
 import { MoneyMindset } from "@/components/landing/MoneyMindset";
 import { SpendingWell } from "@/components/landing/SpendingWell";
@@ -27,17 +28,17 @@ const HOME_FAQS = FAQS.filter((f) => HOME_FAQ_KEYS.has(f.q));
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Vybe Money — Personal Finance Planner for India" },
+      { title: "How healthy is your money? — Vybe Money" },
       {
         name: "description",
         content:
-          "Your money isn't a spreadsheet. It's a story. Vybe Score, SIP, FIRE, retirement and tax — one calm, encrypted planner for India.",
+          "Four questions, sixty seconds, one honest number. Free money health score for India — no sign-up, no bank login, and nobody will call you.",
       },
-      { property: "og:title", content: "Vybe Money — Your money isn't a spreadsheet. It's a story." },
+      { property: "og:title", content: "How healthy is your money? Find out in 60 seconds." },
       {
         property: "og:description",
         content:
-          "Plan, invest, tax and goals — one calm, encrypted planner for India. Vybe Score in 15 seconds.",
+          "A free money health score for India. No sign-up, no bank login, nobody will call you.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: `${SITE}/` },
@@ -46,9 +47,10 @@ export const Route = createFileRoute("/")({
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: "Vybe Money — personal finance planner for India" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Vybe Money — Your money isn't a spreadsheet. It's a story." },
-      { name: "twitter:description", content: "Vybe Score, SIP, FIRE, retirement and tax — one calm, encrypted planner for India." },
+      { name: "twitter:title", content: "How healthy is your money? Find out in 60 seconds." },
+      { name: "twitter:description", content: "A free money health score for India. No sign-up, no bank login." },
       { name: "twitter:image", content: `${SITE}/og.jpg` },
+
     ],
     links: [{ rel: "canonical", href: `${SITE}/` }],
     scripts: [
@@ -102,6 +104,8 @@ function Landing() {
       <MarketingNav />
       {/* 1 · Hero */}
       <HeroStory />
+      {/* 1b · Three doors */}
+      <DoorsStrip />
       {/* 2 · Signature scroll story */}
       <FreedomScrollStory />
       {/* 3 · Behaviour beats brilliance */}

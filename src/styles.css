@@ -30,6 +30,18 @@
   --color-ink-soft: var(--ink-soft);
   --color-line: var(--line);
 
+  /* Number-moment surface + score band scale */
+  --color-inkwell: var(--inkwell);
+  --color-inkwell-2: var(--inkwell-2);
+  --color-inkwell-line: var(--inkwell-line);
+  --color-on-inkwell: var(--on-inkwell);
+  --color-on-inkwell-soft: var(--on-inkwell-soft);
+  --color-jade: var(--jade);
+  --color-jade-soft: var(--jade-soft);
+  --color-amber: var(--amber);
+  --color-clay: var(--clay);
+
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -68,6 +80,20 @@
   --ink: oklch(0.19 0.02 155);
   --ink-soft: oklch(0.4 0.015 155);
   --line: oklch(0.9 0.012 100);
+
+  /* Deep "number moment" surface — near-black with a green undertone (#0E1512) */
+  --inkwell: oklch(0.168 0.014 165);
+  --inkwell-2: oklch(0.215 0.017 165);
+  --inkwell-line: oklch(0.31 0.018 165);
+  --on-inkwell: oklch(0.965 0.008 100);
+  --on-inkwell-soft: oklch(0.76 0.012 150);
+
+  /* Signature accent + score band scale: clay -> amber -> jade */
+  --jade: oklch(0.63 0.13 163);
+  --jade-soft: oklch(0.93 0.04 163);
+  --amber: oklch(0.78 0.14 74);
+  --clay: oklch(0.63 0.11 38);
+
 
   --background: var(--cream);
   --foreground: var(--ink);
@@ -208,4 +234,45 @@ input[type="range"].vybe.terracotta::-moz-range-thumb {
 .animate-draw {
   stroke-dasharray: var(--dash, 1000);
   animation: draw 1.6s ease-out forwards;
+}
+
+/* ---- Numbers are the brand ---------------------------------------------
+   Large figures use the display face with tabular lining numerals and tight
+   tracking. Body copy stays quiet. */
+.num {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+  letter-spacing: -0.03em;
+}
+
+/* Sliders rendered on the deep ink surface */
+input[type="range"].vybe.on-ink::-webkit-slider-runnable-track {
+  background: color-mix(in oklch, var(--on-inkwell) 18%, transparent);
+}
+input[type="range"].vybe.on-ink::-moz-range-track {
+  background: color-mix(in oklch, var(--on-inkwell) 18%, transparent);
+}
+input[type="range"].vybe.on-ink::-webkit-slider-thumb {
+  background: var(--jade);
+  border-color: var(--inkwell);
+  box-shadow: 0 2px 12px color-mix(in oklch, var(--jade) 45%, transparent);
+}
+input[type="range"].vybe.on-ink::-moz-range-thumb {
+  background: var(--jade);
+  border-color: var(--inkwell);
+}
+/* Bigger thumb target on touch devices — one-thumb use is the default */
+@media (pointer: coarse) {
+  input[type="range"].vybe::-webkit-slider-thumb { height: 30px; width: 30px; margin-top: -12px; }
+  input[type="range"].vybe::-moz-range-thumb { height: 30px; width: 30px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-marquee-reverse,
+  .animate-float,
+  .animate-pulse-soft,
+  .animate-draw { animation: none !important; }
+  html { scroll-behavior: auto; }
 }

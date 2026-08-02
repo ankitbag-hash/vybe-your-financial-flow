@@ -59,12 +59,39 @@ export type Database = {
         }
         Relationships: []
       }
+      score_pings: {
+        Row: {
+          age_band: string
+          created_at: string
+          id: string
+          score: number
+        }
+        Insert: {
+          age_band: string
+          created_at?: string
+          id?: string
+          score: number
+        }
+        Update: {
+          age_band?: string
+          created_at?: string
+          id?: string
+          score?: number
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      score_percentile: {
+        Args: { _age_band: string; _score: number }
+        Returns: {
+          better_than: number
+          sample_size: number
+        }[]
+      }
     }
     Enums: {
       [_ in never]: never

@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as WhyWeWontCallRouteImport } from './routes/why-we-wont-call'
 import { Route as WhatIfRouteImport } from './routes/what-if'
 import { Route as VybeScoreRouteImport } from './routes/vybe-score'
 import { Route as TaxPlannerRouteImport } from './routes/tax-planner'
@@ -36,9 +37,15 @@ import { Route as AppRouteImport } from './routes/app'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as SCodeRouteImport } from './routes/s.$code'
 import { Route as ApiCoachRouteImport } from './routes/api/coach'
 import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
 
+const WhyWeWontCallRoute = WhyWeWontCallRouteImport.update({
+  id: '/why-we-wont-call',
+  path: '/why-we-wont-call',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WhatIfRoute = WhatIfRouteImport.update({
   id: '/what-if',
   path: '/what-if',
@@ -173,6 +180,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SCodeRoute = SCodeRouteImport.update({
+  id: '/s/$code',
+  path: '/s/$code',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiCoachRoute = ApiCoachRouteImport.update({
   id: '/api/coach',
   path: '/api/coach',
@@ -211,8 +223,10 @@ export interface FileRoutesByFullPath {
   '/tax-planner': typeof TaxPlannerRoute
   '/vybe-score': typeof VybeScoreRoute
   '/what-if': typeof WhatIfRoute
+  '/why-we-wont-call': typeof WhyWeWontCallRoute
   '/account': typeof AuthenticatedAccountRoute
   '/api/coach': typeof ApiCoachRoute
+  '/s/$code': typeof SCodeRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -241,8 +255,10 @@ export interface FileRoutesByTo {
   '/tax-planner': typeof TaxPlannerRoute
   '/vybe-score': typeof VybeScoreRoute
   '/what-if': typeof WhatIfRoute
+  '/why-we-wont-call': typeof WhyWeWontCallRoute
   '/account': typeof AuthenticatedAccountRoute
   '/api/coach': typeof ApiCoachRoute
+  '/s/$code': typeof SCodeRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -273,8 +289,10 @@ export interface FileRoutesById {
   '/tax-planner': typeof TaxPlannerRoute
   '/vybe-score': typeof VybeScoreRoute
   '/what-if': typeof WhatIfRoute
+  '/why-we-wont-call': typeof WhyWeWontCallRoute
   '/_authenticated/account': typeof AuthenticatedAccountRoute
   '/api/coach': typeof ApiCoachRoute
+  '/s/$code': typeof SCodeRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -305,8 +323,10 @@ export interface FileRouteTypes {
     | '/tax-planner'
     | '/vybe-score'
     | '/what-if'
+    | '/why-we-wont-call'
     | '/account'
     | '/api/coach'
+    | '/s/$code'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -335,8 +355,10 @@ export interface FileRouteTypes {
     | '/tax-planner'
     | '/vybe-score'
     | '/what-if'
+    | '/why-we-wont-call'
     | '/account'
     | '/api/coach'
+    | '/s/$code'
   id:
     | '__root__'
     | '/'
@@ -366,8 +388,10 @@ export interface FileRouteTypes {
     | '/tax-planner'
     | '/vybe-score'
     | '/what-if'
+    | '/why-we-wont-call'
     | '/_authenticated/account'
     | '/api/coach'
+    | '/s/$code'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -398,11 +422,20 @@ export interface RootRouteChildren {
   TaxPlannerRoute: typeof TaxPlannerRoute
   VybeScoreRoute: typeof VybeScoreRoute
   WhatIfRoute: typeof WhatIfRoute
+  WhyWeWontCallRoute: typeof WhyWeWontCallRoute
   ApiCoachRoute: typeof ApiCoachRoute
+  SCodeRoute: typeof SCodeRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/why-we-wont-call': {
+      id: '/why-we-wont-call'
+      path: '/why-we-wont-call'
+      fullPath: '/why-we-wont-call'
+      preLoaderRoute: typeof WhyWeWontCallRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/what-if': {
       id: '/what-if'
       path: '/what-if'
@@ -592,6 +625,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/s/$code': {
+      id: '/s/$code'
+      path: '/s/$code'
+      fullPath: '/s/$code'
+      preLoaderRoute: typeof SCodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/coach': {
       id: '/api/coach'
       path: '/api/coach'
@@ -648,7 +688,9 @@ const rootRouteChildren: RootRouteChildren = {
   TaxPlannerRoute: TaxPlannerRoute,
   VybeScoreRoute: VybeScoreRoute,
   WhatIfRoute: WhatIfRoute,
+  WhyWeWontCallRoute: WhyWeWontCallRoute,
   ApiCoachRoute: ApiCoachRoute,
+  SCodeRoute: SCodeRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
