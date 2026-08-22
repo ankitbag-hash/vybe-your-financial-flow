@@ -167,23 +167,11 @@ export function MoneyDatePanel() {
         {state.cadence === "monthly" ? ` · next in ${due} day${due === 1 ? "" : "s"}` : ""}
       </div>
 
-      {/* Opt-in nudge. No figures ever leave the device. */}
-      <label className="mt-5 flex items-start gap-3 rounded-2xl border border-inkwell-line bg-inkwell-2 p-4 cursor-pointer">
-        <input
-          type="checkbox"
-          checked={emailOptIn}
-          onChange={(e) => {
-            setEmailOptIn(e.target.checked);
-            track("money_date_email_optin", { on: e.target.checked ? "yes" : "no" });
-          }}
-          className="mt-1 h-5 w-5 accent-jade"
-        />
-        <span className="text-sm text-on-inkwell-soft leading-relaxed">
-          Email me a one-line reminder on the 1st.{" "}
-          <span className="text-on-inkwell">It contains no financial figures</span> — just a nudge and a link.
-          One click to stop, any time.
-        </span>
-      </label>
+      {/* Opt-in nudge. Saved for real; no figures ever leave the device. */}
+      <div className="mt-5 rounded-2xl border border-inkwell-line bg-inkwell-2 p-4">
+        <DigestOptIn onInk />
+      </div>
+
     </div>
   );
 }
