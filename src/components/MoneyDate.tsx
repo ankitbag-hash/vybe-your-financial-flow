@@ -6,6 +6,7 @@ import { usePlanner, totalMonthlySip } from "@/planner/store";
 import { computeVybeScore } from "@/planner/insights";
 import { BigStepper } from "@/components/score/BigStepper";
 import { track } from "@/lib/analytics";
+import { DigestOptIn } from "@/components/DigestOptIn";
 
 function fmtDate(ts: number | null): string {
   if (!ts) return "not yet";
@@ -27,7 +28,6 @@ export function MoneyDatePanel() {
   const { history, record, delta, previousLabel, latest } = useScoreHistory();
   const planner = usePlanner();
   const [open, setOpen] = useState(false);
-  const [emailOptIn, setEmailOptIn] = useState(false);
 
   const [income, setIncome] = useState(planner.monthlyIncome || 60000);
   const [saving, setSaving] = useState(totalMonthlySip(planner) || 8000);
