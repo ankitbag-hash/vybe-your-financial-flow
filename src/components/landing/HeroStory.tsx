@@ -81,56 +81,68 @@ export function HeroStory({ initialScore }: { initialScore?: number } = {}) {
         </div>
       ) : null}
 
-      <section className="relative isolate wash-warm grain">
-        <div className="relative z-10 mx-auto max-w-5xl px-4 pt-8 pb-12 sm:px-6 sm:pt-12 sm:pb-16">
-          <p className="type-eyebrow text-accent-forest">Free · 60 seconds · no sign-up</p>
+      <section className="relative isolate overflow-hidden inkwell-stage grain">
+        <div aria-hidden className="pointer-events-none absolute -right-20 top-24 h-72 w-72 rounded-full border border-jade/25 sm:h-[28rem] sm:w-[28rem] animate-breathe-ring" />
+        <div aria-hidden className="pointer-events-none absolute right-1 top-44 h-52 w-52 rounded-full border border-amber/20 sm:right-28 sm:h-80 sm:w-80 animate-breathe-ring" />
+        <div aria-hidden className="editorial-rule absolute left-0 top-[44%] h-px w-40 opacity-60 animate-drift-line" />
+        <div className="relative z-10 mx-auto max-w-6xl px-4 pt-8 pb-12 sm:px-6 sm:pt-14 sm:pb-20">
+          <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,0.88fr)_minmax(32rem,1.12fr)] lg:gap-14">
+            <div className="lg:sticky lg:top-28">
+              <p className="type-eyebrow text-jade">Free · 60 seconds · no sign-up</p>
 
-          <h1 className="mt-3 type-display max-w-2xl text-balance text-ink-body">
-            How healthy is <span className="italic text-accent-forest">your money?</span>
-          </h1>
+              <h1 className="mt-4 max-w-2xl text-balance font-display text-[3.25rem] leading-[0.92] text-on-inkwell sm:text-7xl lg:text-[6.6rem]">
+                How healthy is <span className="italic text-amber">your money?</span>
+              </h1>
+              <p className="mt-5 max-w-md text-base leading-relaxed text-on-inkwell-soft sm:text-lg">
+                Four ordinary numbers become one honest view of where you stand—and what to do next.
+              </p>
 
           {/* One line, with icons — not a paragraph. */}
-          <ul className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
+          <ul className="mt-6 grid gap-2 border-l border-inkwell-line pl-4">
             {[
               { icon: Timer, t: "Four questions" },
               { icon: ShieldCheck, t: "No bank login" },
               { icon: PhoneOff, t: "Nobody will call you" },
             ].map(({ icon: Icon, t }) => (
-              <li key={t} className="flex items-center gap-1.5 text-sm text-ink-soft">
-                <Icon className="h-4 w-4 shrink-0 text-accent-forest" strokeWidth={1.5} aria-hidden />
+              <li key={t} className="flex items-center gap-2 text-sm text-on-inkwell-soft">
+                <Icon className="h-4 w-4 shrink-0 text-jade" strokeWidth={1.5} aria-hidden />
                 {t}
               </li>
             ))}
           </ul>
 
           {initialScore ? (
-            <p className="mt-3 type-body text-ink-body">
+            <p className="mt-5 type-body text-on-inkwell">
               Someone scored{" "}
               <span className="tnum font-display text-lg">{Math.round(initialScore)}</span>. What&apos;s
               yours?
             </p>
           ) : null}
 
-          <div className="mt-6 rounded-3xl border border-line bg-surface-cream/80 p-5 sm:p-7">
-            <p className="mb-4 type-eyebrow text-ink-soft">
+            </div>
+
+            <div className="relative rounded-3xl border border-inkwell-line bg-inkwell-2/90 p-5 shadow-2xl sm:p-8">
+              <div aria-hidden className="absolute right-5 top-5 font-display text-7xl text-amber/10">01</div>
+            <p className="relative mb-5 type-eyebrow text-on-inkwell-soft">
               Quick estimate {savedScore !== null ? "· separate from your saved plan" : ""}
             </p>
             <div
               onPointerDownCapture={() => setTouched(true)}
               onKeyDownCapture={() => setTouched(true)}
             >
-              <ScoreQuiz value={input} onChange={setInput} />
+              <ScoreQuiz value={input} onChange={setInput} onInk />
             </div>
-            <p className="mt-5 font-mono text-[11px] uppercase tracking-wide text-ink-soft">
+            <p className="mt-6 border-t border-inkwell-line pt-4 font-mono text-[10px] uppercase leading-relaxed tracking-wide text-on-inkwell-soft">
               {TRUST_LINE}{" "}
               <Link to="/why-we-wont-call" className="underline underline-offset-4">
                 Why
               </Link>
             </p>
+            </div>
           </div>
 
           {savedScore !== null ? (
-            <p className="mt-3 text-sm text-ink-soft">
+            <p className="mt-4 text-sm text-on-inkwell-soft">
               Your saved plan scores <span className="tnum">{savedScore}</span> using every figure
               you entered. The estimate above uses only these four.{" "}
               <Link to="/methodology" className="underline underline-offset-4">
@@ -140,16 +152,16 @@ export function HeroStory({ initialScore }: { initialScore?: number } = {}) {
           ) : null}
 
           {hasSavedPlan ? (
-            <p className="mt-1 text-sm text-ink-soft">
+            <p className="mt-1 text-sm text-on-inkwell-soft">
               Net worth {fmtINR(netWorth(planner))} · saved on this device.
             </p>
           ) : null}
         </div>
       </section>
 
-      {/* The dark moment. Its top edge peeks above the fold on mobile. */}
-      <div className="surface-ink grain">
-        <div className="relative z-10 mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
+       {/* The score reveal continues the opening dark chapter. */}
+       <div className="surface-ink grain border-t border-inkwell-line">
+         <div className="relative z-10 mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-14">
           <ScoreReveal
             result={result}
             age={input.age}

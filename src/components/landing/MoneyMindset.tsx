@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Surface } from "@/components/Surface";
 import { CountUp } from "@/components/Reveal";
@@ -53,8 +53,8 @@ export function MoneyMindset() {
         </p>
       </div>
 
-      <div className="mt-8 grid gap-4 md:grid-cols-2">
-        <div className="rounded-3xl border border-line bg-surface-sand/70 p-6">
+      <div className="mt-9 grid gap-5 md:grid-cols-12 md:items-start">
+        <div className="rounded-3xl border border-line bg-surface-sand/70 p-6 md:col-span-7 md:row-span-2">
           <p className="type-eyebrow text-ink-soft">₹20,000 / month · 25 years</p>
 
           <div className="mt-6 space-y-6">
@@ -87,9 +87,10 @@ export function MoneyMindset() {
           </p>
         </div>
 
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-4 md:col-span-5 md:pt-20">
           {/* Oversized editorial pull-quote — the whole point of the section. */}
-          <blockquote className="rounded-3xl border border-accent-forest/20 bg-surface-green-tint p-7">
+          <blockquote className="relative overflow-hidden rounded-3xl border border-accent-forest/20 bg-surface-green-tint p-7">
+            <span aria-hidden className="absolute -right-2 -top-10 font-display text-[10rem] leading-none text-accent-forest/8">“</span>
             <p className="font-display text-[26px] leading-[1.15] tracking-tight text-accent-forest sm:text-[34px]">
               The gap isn&apos;t returns. It&apos;s the five years they weren&apos;t in the room.
             </p>
