@@ -70,16 +70,16 @@ export function FreedomScrollStory() {
       style={{ height: "260vh" }}
       aria-label="₹15,000 a month becomes ₹5.3 crore in 30 years"
     >
-      <div className="sticky top-0 h-[100svh] flex items-center overflow-hidden surface-green-tint">
+      <div className="sticky top-0 h-[100svh] flex items-center overflow-hidden inkwell-stage">
         <div className="mx-auto w-full max-w-5xl px-4 sm:px-6">
           <div className="text-center">
-            <div className="text-[11px] font-mono uppercase tracking-widest text-ink-soft">
-              The quietest number you'll ever meet
+            <div className="text-[11px] font-mono uppercase tracking-widest text-jade">
+              A thirty-year story in one line
             </div>
-            <h2 className="mt-3 font-display text-3xl sm:text-5xl leading-tight text-balance">
+            <h2 className="mt-3 font-display text-4xl sm:text-6xl leading-tight text-balance text-on-inkwell">
               <motion.span>{crLabel}</motion.span>
-              <span className="text-ink-soft"> · </span>
-              <motion.span className="text-sage">{ageLabel}</motion.span>
+              <span className="text-on-inkwell-soft"> · </span>
+              <motion.span className="italic text-amber">{ageLabel}</motion.span>
             </h2>
           </div>
 
@@ -88,20 +88,20 @@ export function FreedomScrollStory() {
               {/* Axis line */}
               <line
                 x1={padL} y1={H - padB} x2={W - padR} y2={H - padB}
-                stroke="var(--line)" strokeWidth="1"
+                stroke="var(--inkwell-line)" strokeWidth="1"
               />
               {/* Age ticks */}
               {[25, 35, 45, 55].map((a) => (
                 <g key={a}>
                   <line
                     x1={x(a)} y1={H - padB} x2={x(a)} y2={H - padB + 5}
-                    stroke="var(--ink-soft)" strokeWidth="1" opacity="0.4"
+                    stroke="var(--on-inkwell-soft)" strokeWidth="1" opacity="0.5"
                   />
                   <text
                     x={x(a)} y={H - padB + 20}
                     textAnchor="middle"
                     fontSize="11"
-                    fill="var(--ink-soft)"
+                    fill="var(--on-inkwell-soft)"
                     className="font-mono"
                   >
                     {a}
@@ -111,14 +111,14 @@ export function FreedomScrollStory() {
               {/* Growing area under curve */}
               <motion.path
                 d={`${d} L ${x(55).toFixed(1)} ${H - padB} L ${x(25).toFixed(1)} ${H - padB} Z`}
-                fill="color-mix(in oklch, var(--sage) 12%, transparent)"
+                fill="color-mix(in oklch, var(--jade) 18%, transparent)"
                 style={{ opacity: p }}
               />
               {/* Growing line */}
               <motion.path
                 d={d}
                 fill="none"
-                stroke="var(--sage)"
+                stroke="var(--jade)"
                 strokeWidth="3"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -130,25 +130,25 @@ export function FreedomScrollStory() {
           <div className="mt-6 h-[3.5rem] relative">
             <motion.p
               style={{ opacity: cap1 }}
-              className="absolute inset-0 text-center font-display italic text-lg sm:text-xl text-ink-soft"
+              className="absolute inset-0 text-center font-display italic text-xl sm:text-2xl text-on-inkwell-soft"
             >
               Boring in month 6.
             </motion.p>
             <motion.p
               style={{ opacity: cap2 }}
-              className="absolute inset-0 text-center font-display italic text-lg sm:text-xl text-ink-soft"
+              className="absolute inset-0 text-center font-display italic text-xl sm:text-2xl text-on-inkwell-soft"
             >
               Quiet by year 10.
             </motion.p>
             <motion.p
               style={{ opacity: cap3 }}
-              className="absolute inset-0 text-center font-display italic text-lg sm:text-xl text-sage"
+              className="absolute inset-0 text-center font-display italic text-xl sm:text-2xl text-amber"
             >
               Life-changing by year 25.
             </motion.p>
           </div>
 
-          <div className="mt-2 text-center text-[10px] font-mono uppercase tracking-widest text-ink-soft">
+          <div className="mt-2 text-center text-[10px] font-mono uppercase tracking-widest text-on-inkwell-soft">
             Example only · Nifty 50 20Y CAGR ~12%. Not a promise.
           </div>
         </div>

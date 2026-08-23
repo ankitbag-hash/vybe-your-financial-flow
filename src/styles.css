@@ -254,6 +254,40 @@
 }
 @media (min-width: 768px) { .figure-xl { font-size: 5rem; } }
 
+/* Homepage cinema: dark editorial scenes use light, rings and measured motion
+   rather than decorative illustration. */
+@utility inkwell-stage {
+  background-color: var(--inkwell);
+  background-image:
+    linear-gradient(color-mix(in oklch, var(--inkwell-line) 36%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklch, var(--inkwell-line) 36%, transparent) 1px, transparent 1px),
+    radial-gradient(circle at 76% 18%, color-mix(in oklch, var(--sage) 24%, transparent), transparent 32%),
+    radial-gradient(circle at 12% 84%, color-mix(in oklch, var(--amber) 10%, transparent), transparent 28%);
+  background-size: 56px 56px, 56px 56px, auto, auto;
+  color: var(--on-inkwell);
+}
+
+@utility editorial-rule {
+  background: linear-gradient(90deg, var(--amber), color-mix(in oklch, var(--amber) 12%, transparent));
+}
+
+.home-editorial {
+  --font-display: "Instrument Serif", "Fraunces", Georgia, serif;
+  --font-sans: "Work Sans", "Inter", sans-serif;
+  font-family: var(--font-sans);
+}
+
+@keyframes breathe-ring {
+  0%, 100% { transform: scale(0.96); opacity: 0.38; }
+  50% { transform: scale(1.04); opacity: 0.72; }
+}
+@keyframes drift-line {
+  from { transform: translateX(-8%); }
+  to { transform: translateX(8%); }
+}
+.animate-breathe-ring { animation: breathe-ring 7s ease-in-out infinite; }
+.animate-drift-line { animation: drift-line 9s ease-in-out infinite alternate; }
+
 /* Low-opacity concentric-arc divider echoing the score gauge. */
 @utility arc-pattern {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120' viewBox='0 0 240 120'%3E%3Cg fill='none' stroke='%231f4b3f' stroke-width='1'%3E%3Cpath d='M0 120a120 120 0 01240 0'/%3E%3Cpath d='M40 120a80 80 0 01160 0'/%3E%3Cpath d='M80 120a40 40 0 0180 0'/%3E%3C/g%3E%3C/svg%3E");
@@ -415,5 +449,7 @@ input[type="range"].vybe.on-ink::-moz-range-thumb {
   .animate-float,
   .animate-pulse-soft,
   .animate-draw { animation: none !important; }
+  .animate-breathe-ring,
+  .animate-drift-line { animation: none !important; }
   html { scroll-behavior: auto; }
 }

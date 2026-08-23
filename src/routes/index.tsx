@@ -102,7 +102,7 @@ function Landing() {
 
   return (
     /* Surface alternation: no two adjacent sections share a surface. */
-    <div className="min-h-screen surface-cream text-ink-body selection:bg-accent-forest/15">
+    <div className="home-editorial min-h-screen surface-cream text-ink-body selection:bg-accent-forest/15">
       <MarketingNav />
       {/* 1 · Hero (wash) + 2 · Score reveal (ink) */}
       <HeroStory />
