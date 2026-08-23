@@ -5,8 +5,8 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-display: "Instrument Serif", "Fraunces", Georgia, serif;
-  --font-sans: "Work Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Fraunces", "Instrument Serif", Georgia, serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
   --radius-sm: calc(var(--radius) - 4px);
@@ -269,6 +269,12 @@
 
 @utility editorial-rule {
   background: linear-gradient(90deg, var(--amber), color-mix(in oklch, var(--amber) 12%, transparent));
+}
+
+.home-editorial {
+  --font-display: "Instrument Serif", "Fraunces", Georgia, serif;
+  --font-sans: "Work Sans", "Inter", sans-serif;
+  font-family: var(--font-sans);
 }
 
 @keyframes breathe-ring {
