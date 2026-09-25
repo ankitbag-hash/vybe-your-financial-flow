@@ -8,3 +8,4 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+- Typography: Fraunces only for editorial/display headings; Inter (`.num`, tabular) for all figures, UI, inputs — legibility of financial data.

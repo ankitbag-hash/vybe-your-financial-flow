@@ -1,183 +1,211 @@
-import { useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { useEffect, useRef, useState } from "react";
+import { Link, useRouterState } from "@tanstack/react-router";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ChevronDown, Menu, X } from "lucide-react";
 import { AuthMenu } from "@/components/AuthMenu";
-import { CALCULATORS } from "@/lib/marketing-content";
 import { PlainToggle } from "@/components/PlainToggle";
 
 /**
- * Sticky top nav for the marketing surfaces. Tools are grouped by intent
- * (Plan / Decide / Track / Learn) so nothing built stays unreachable.
+ * Premium, restrained header. Four entries plus one always-visible CTA.
+ * Every tool is grouped under Tools by intent — nothing lives in the bar.
  */
-
-const TOOL_GROUPS: { group: string; items: { to: string; label: string; sub: string }[] }[] = [
+type Item = { to: string; label: string; sub: string };
+const TOOL_GROUPS: { group: string; items: Item[] }[] = [
   {
     group: "Plan",
     items: [
-      { to: "/plan", label: "Five-chapter planner", sub: "Your whole picture" },
-      { to: "/playbooks", label: "Playbooks", sub: "Step-by-step guides" },
-    ],
-  },
-  {
-    group: "Decide",
-    items: [
-      { to: "/decide", label: "Decision engine", sub: "Sell or hold, buy or rent" },
-      { to: "/what-if", label: "What-if simulator", sub: "Change one thing, see the rest" },
-      { to: "/coach", label: "Money coach", sub: "Ask a plain question" },
+      { to: "/plan", label: "Financial planner", sub: "Your whole picture" },
+      { to: "/budget-planner", label: "Budget", sub: "Where it actually goes" },
+      { to: "/fire-calculator", label: "FIRE", sub: "The month you're free" },
+      { to: "/retirement-calculator", label: "Retirement", sub: "Retire on your terms" },
     ],
   },
   {
     group: "Track",
     items: [
-      { to: "/credit-cards", label: "Card rewards", sub: "What your spends earn" },
-      { to: "/life-os", label: "Life OS", sub: "Documents and renewals" },
+      { to: "/net-worth-calculator", label: "Net worth", sub: "Know your number" },
+      { to: "/investment-tracker", label: "Portfolio", sub: "Watch it grow" },
       { to: "/score-history", label: "Score history", sub: "How yours has moved" },
-      { to: "/household", label: "Household score", sub: "Combine two people" },
+      { to: "/household", label: "Household", sub: "Two people, one score" },
     ],
   },
   {
-    group: "Learn",
+    group: "Decide",
     items: [
-      { to: "/learn", label: "Money, explained", sub: "Short lessons" },
-      { to: "/methodology", label: "How the score works", sub: "Every benchmark, every weight" },
-      { to: "/about", label: "About & FAQ", sub: "Who this is for" },
+      { to: "/what-if", label: "What-if", sub: "Change one thing" },
+      { to: "/decide", label: "Decision engine", sub: "Buy vs rent, sell vs hold" },
+      { to: "/coach", label: "Money coach", sub: "Ask a plain question" },
+      { to: "/credit-cards", label: "Card rewards", sub: "What your spends earn" },
+    ],
+  },
+  {
+    group: "More",
+    items: [
+      { to: "/sip-calculator", label: "SIP", sub: "Monthly saving, compounded" },
+      { to: "/tax-planner", label: "Tax", sub: "Old vs new, decided" },
+      { to: "/life-os", label: "Life OS", sub: "Documents and renewals" },
+      { to: "/calculators", label: "All tools", sub: "Everything in one place" },
     ],
   },
 ];
 
+const LEARN: Item[] = [
+  { to: "/learn", label: "Money, explained", sub: "Short lessons" },
+  { to: "/playbooks", label: "Playbooks", sub: "Step-by-step guides" },
+  { to: "/methodology", label: "How the score works", sub: "Every weight, in the open" },
+];
+
+const linkCls =
+  "rounded-full px-3 py-2 text-[14px] text-ink-soft transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage/40";
+
+function Dropdown({ label, children, wide }: { label: string; children: React.ReactNode; wide?: boolean }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  useEffect(() => {
+    if (!open) return;
+    const close = (e: MouseEvent) => !ref.current?.contains(e.target as Node) && setOpen(false);
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("mousedown", close);
+    document.addEventListener("keydown", esc);
+    return () => {
+      document.removeEventListener("mousedown", close);
+      document.removeEventListener("keydown", esc);
+    };
+  }, [open]);
+  return (
+    <div ref={ref} className="relative" onMouseLeave={() => setOpen(false)}>
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={() => setOpen((v) => !v)}
+        onMouseEnter={() => setOpen(true)}
+        className={`${linkCls} inline-flex items-center gap-1`}
+      >
+        {label}
+        <ChevronDown className={`h-3.5 w-3.5 transition-transform ${open ? "rotate-180" : ""}`} strokeWidth={1.75} />
+      </button>
+      <AnimatePresence>
+        {open ? (
+          <motion.div
+            initial={reduce ? false : { opacity: 0, y: -4 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reduce ? undefined : { opacity: 0, y: -4 }}
+            transition={{ duration: 0.14 }}
+            className={`absolute left-1/2 top-full z-50 -translate-x-1/2 pt-2 ${wide ? "w-[44rem]" : "w-72"}`}
+          >
+            <div onClick={() => setOpen(false)} className="rounded-2xl border border-line bg-cream p-2 shadow-[0_18px_40px_-24px_rgba(26,26,23,0.25)]">
+              {children}
+            </div>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+function ItemLink({ i, onClick }: { i: Item; onClick?: () => void }) {
+  return (
+    <Link to={i.to} onClick={onClick} className="block rounded-xl px-3 py-2.5 transition-colors hover:bg-cream-2 focus-visible:bg-cream-2 focus-visible:outline-none">
+      <span className="block text-[14px] text-ink">{i.label}</span>
+      <span className="block text-[12px] text-ink-soft">{i.sub}</span>
+    </Link>
+  );
+}
+
 export function MarketingNav() {
   const [open, setOpen] = useState(false);
+  const reduce = useReducedMotion();
+  const path = useRouterState({ select: (s) => s.location.pathname });
+  useEffect(() => setOpen(false), [path]);
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
 
   return (
-    <header className="sticky top-0 z-40 bg-cream/90 backdrop-blur border-b border-line/60">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
-        <Link to="/" className="font-display text-2xl text-sage leading-none shrink-0">
-          vybe<span className="text-terracotta">.</span>
+    <header className="sticky top-0 z-40 border-b border-line/70 bg-cream/85 backdrop-blur-md">
+      <div className="mx-auto grid h-16 max-w-6xl grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-4 sm:px-6">
+        <Link to="/" className="font-display text-[26px] leading-none text-ink" aria-label="Vybe Money home">
+          vybe<span className="text-sage">.</span>
         </Link>
 
-        {/* Desktop nav */}
-        <nav className="hidden md:flex items-center gap-5 text-sm text-ink-soft">
-          <Link to="/vybe-score" className="hover:text-ink transition-colors">Vybe Score</Link>
-          <Link to="/plan" className="hover:text-ink transition-colors">Planner</Link>
-
-          <details className="relative group">
-            <summary className="list-none cursor-pointer hover:text-ink transition-colors select-none">
-              Tools ▾
-            </summary>
-            <div className="absolute right-0 mt-2 w-[30rem] grid grid-cols-2 gap-1 rounded-2xl border border-line bg-cream shadow-lg p-3 z-50">
+        <nav className="hidden items-center justify-center gap-1 md:flex" aria-label="Main">
+          <Link to="/vybe-score" className={linkCls} activeProps={{ className: "text-ink" }}>Vybe Score</Link>
+          <Link to="/plan" className={linkCls} activeProps={{ className: "text-ink" }}>Plan</Link>
+          <Dropdown label="Tools" wide>
+            <div className="grid grid-cols-4 gap-1">
               {TOOL_GROUPS.map((g) => (
                 <div key={g.group}>
-                  <div className="px-3 pt-2 pb-1 text-[10px] font-mono uppercase tracking-widest text-ink-soft">
-                    {g.group}
-                  </div>
-                  {g.items.map((i) => (
-                    <Link
-                      key={i.to}
-                      to={i.to}
-                      className="block px-3 py-2 rounded-lg hover:bg-cream-2 transition-colors"
-                    >
-                      <span className="block text-sm text-ink">{i.label}</span>
-                      <span className="block text-[11px] text-ink-soft">{i.sub}</span>
-                    </Link>
-                  ))}
+                  <div className="px-3 pb-1 pt-2 text-[10px] font-medium uppercase tracking-[0.16em] text-ink-soft">{g.group}</div>
+                  {g.items.map((i) => <ItemLink key={i.to} i={i} />)}
                 </div>
               ))}
             </div>
-          </details>
-
-          <details className="relative group">
-            <summary className="list-none cursor-pointer hover:text-ink transition-colors select-none">
-              Calculators ▾
-            </summary>
-            <div className="absolute right-0 mt-2 w-64 rounded-2xl border border-line bg-cream shadow-lg p-2 z-50">
-              {CALCULATORS.map((c) => (
-                <Link
-                  key={c.to}
-                  to={c.to}
-                  className="block px-3 py-2 rounded-lg text-sm text-ink hover:bg-cream-2 transition-colors"
-                >
-                  {c.t}
-                </Link>
-              ))}
-            </div>
-          </details>
+          </Dropdown>
+          <Dropdown label="Learn">
+            {LEARN.map((i) => <ItemLink key={i.to} i={i} />)}
+          </Dropdown>
         </nav>
 
-        <div className="flex items-center gap-3 shrink-0">
-          <PlainToggle />
+        <div className="col-start-3 flex items-center gap-2">
+          <div className="hidden lg:block"><PlainToggle /></div>
+          <div className="hidden sm:block"><AuthMenu /></div>
           <Link
-            to="/consultation"
-            className="hidden sm:inline-flex items-center text-sm text-ink-soft hover:text-ink transition-colors"
+            to="/"
+            hash="score"
+            className="inline-flex h-10 items-center rounded-full bg-ink px-4 text-[13px] font-medium text-cream transition-transform active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage/50 sm:px-5 sm:text-[14px]"
           >
-            Talk to the founder
+            Check my score
           </Link>
-          <AuthMenu />
-
           <button
             type="button"
-            aria-label="Toggle navigation"
-            className="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border border-line text-ink"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full text-ink md:hidden"
             onClick={() => setOpen((v) => !v)}
           >
-            {open ? "✕" : "☰"}
+            {open ? <X className="h-5 w-5" strokeWidth={1.5} /> : <Menu className="h-5 w-5" strokeWidth={1.5} />}
           </button>
         </div>
       </div>
 
-      {/* Mobile menu */}
-      {open && (
-        <div className="md:hidden border-t border-line bg-cream max-h-[80vh] overflow-y-auto">
-          <nav className="max-w-6xl mx-auto px-4 py-3 flex flex-col gap-1 text-sm">
-            <Link to="/vybe-score" onClick={() => setOpen(false)} className="px-3 py-2.5 rounded-lg text-ink hover:bg-cream-2">
-              Vybe Score
-            </Link>
-            <Link to="/plan" onClick={() => setOpen(false)} className="px-3 py-2.5 rounded-lg text-ink hover:bg-cream-2">
-              Planner
-            </Link>
-
-            {TOOL_GROUPS.map((g) => (
-              <div key={g.group} className="mt-1 border-t border-line/70 pt-2">
-                <div className="px-3 pb-1 text-[10px] font-mono uppercase tracking-widest text-ink-soft">
-                  {g.group}
+      <AnimatePresence>
+        {open ? (
+          <motion.div
+            initial={reduce ? false : { opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reduce ? undefined : { opacity: 0, y: -8 }}
+            transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+            className="absolute inset-x-0 top-16 h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line bg-cream md:hidden"
+          >
+            <nav className="px-4 pb-10 pt-4" aria-label="Mobile">
+              <div className="grid grid-cols-2 gap-2">
+                <Link to="/vybe-score" className="rounded-2xl border border-line px-4 py-4 text-[15px] text-ink">Vybe Score</Link>
+                <Link to="/plan" className="rounded-2xl border border-line px-4 py-4 text-[15px] text-ink">Plan</Link>
+              </div>
+              {[...TOOL_GROUPS, { group: "Learn", items: LEARN }].map((g) => (
+                <div key={g.group} className="mt-6">
+                  <div className="px-1 pb-2 text-[10px] font-medium uppercase tracking-[0.16em] text-ink-soft">{g.group}</div>
+                  <div className="grid grid-cols-2 gap-x-2 border-t border-line">
+                    {g.items.map((i) => (
+                      <Link key={i.to} to={i.to} className="flex min-h-[48px] items-center border-b border-line px-1 text-[15px] text-ink">
+                        {i.label}
+                      </Link>
+                    ))}
+                  </div>
                 </div>
-                {g.items.map((i) => (
-                  <Link
-                    key={i.to}
-                    to={i.to}
-                    onClick={() => setOpen(false)}
-                    className="block px-3 py-2.5 rounded-lg text-sm text-ink hover:bg-cream-2 transition-colors"
-                  >
-                    {i.label}
-                  </Link>
-                ))}
-              </div>
-            ))}
-
-            <div className="mt-1 border-t border-line/70 pt-2">
-              <div className="px-3 pb-1 text-[10px] font-mono uppercase tracking-widest text-ink-soft">
-                Calculators
-              </div>
-              {CALCULATORS.map((c) => (
-                <Link
-                  key={c.to}
-                  to={c.to}
-                  onClick={() => setOpen(false)}
-                  className="block px-3 py-2.5 rounded-lg text-sm text-ink hover:bg-cream-2 transition-colors"
-                >
-                  {c.t}
-                </Link>
               ))}
-            </div>
-
-            <Link
-              to="/consultation"
-              onClick={() => setOpen(false)}
-              className="mt-2 px-3 py-2.5 text-sm text-ink-soft hover:text-ink"
-            >
-              Talk to the founder
-            </Link>
-          </nav>
-        </div>
-      )}
+              <div className="mt-6 flex items-center justify-between gap-3">
+                <AuthMenu />
+                <PlainToggle />
+              </div>
+            </nav>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
     </header>
   );
 }
