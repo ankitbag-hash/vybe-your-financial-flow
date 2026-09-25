@@ -191,6 +191,7 @@ export function HeroStory({ initialScore }: { initialScore?: number } = {}) {
                       prefix={s.prefix}
                       suffix={s.suffix}
                       format={s.money ? fmtINR : undefined}
+                      hideLabel
                     />
                   </div>
                 </motion.div>

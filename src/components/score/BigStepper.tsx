@@ -17,6 +17,7 @@ export function BigStepper({
   suffix,
   format,
   onInk = false,
+  hideLabel = false,
 }: {
   label: string;
   hint?: string;
@@ -29,6 +30,7 @@ export function BigStepper({
   suffix?: string;
   format?: (n: number) => string;
   onInk?: boolean;
+  hideLabel?: boolean;
 }) {
   const id = useId();
   const [text, setText] = useState<string>(String(value));
@@ -51,11 +53,11 @@ export function BigStepper({
 
   return (
     <div>
-      <label htmlFor={id} className={`block text-[11px] font-mono uppercase tracking-widest ${labelCls}`}>
+      <label htmlFor={id} className={hideLabel ? "sr-only" : `block text-[11px] font-mono uppercase tracking-widest ${labelCls}`}>
         {label}
       </label>
       <div
-        className={`mt-2 flex items-center gap-2 rounded-2xl border px-2 py-2 transition-all focus-within:ring-2 ${boxCls}`}
+        className={`${hideLabel ? "" : "mt-2 "}flex items-center gap-2 rounded-2xl border px-2 py-2 transition-all focus-within:ring-2 ${boxCls}`}
       >
         <button
           type="button"

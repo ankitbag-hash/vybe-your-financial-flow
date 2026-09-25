@@ -57,8 +57,8 @@ export function SpendingWell() {
         </p>
       </div>
 
-      <div className="mt-8 grid gap-4 lg:grid-cols-5">
-        <div className="rounded-3xl border border-line bg-surface-cream p-6 lg:col-span-3">
+      <div className="mt-8 grid grid-cols-1 gap-4 lg:grid-cols-5">
+        <div className="rounded-3xl border border-line bg-surface-cream min-w-0 p-6 lg:col-span-3">
           <label className="mb-2 block type-eyebrow text-ink-soft">
             Free money after bills and SIPs
           </label>
@@ -70,7 +70,7 @@ export function SpendingWell() {
               onChange={(e) => setFree(Number(e.target.value.replace(/[^\d]/g, "")) || 0)}
               placeholder="15,000"
               aria-label="Monthly free money in rupees"
-              className="tnum flex-1 bg-transparent font-display text-2xl outline-none placeholder:text-ink-soft/40"
+              className="tnum min-w-0 flex-1 bg-transparent font-display text-2xl outline-none placeholder:text-ink-soft/40"
             />
             <span className="font-mono text-[10px] uppercase text-ink-soft">/mo</span>
           </div>
