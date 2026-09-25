@@ -1,99 +1,64 @@
-## Scope
+## Goal
 
-Rebuild only the UI. Preserve verbatim:
-- `src/planner/math.ts`, `store.ts`, `insights.ts`, `casImport.ts`
-- `src/hooks/use-cloud-sync.ts`, `use-badges.ts`, `use-money-date.ts`
-- `src/integrations/supabase/*`, `src/lib/share-card.ts`, `analytics.ts`
-- All existing routes and file names, `sitemap[.]xml.ts`, `robots.txt`, `__root.tsx` metadata/JSON-LD
+Redesign VybeMoney into a calm, premium product with one clear path: **Check your Vybe Score, understand it, fix one thing, plan, track, come back.** This is a redesign of what's already there. Nothing gets rebuilt from scratch. All math, sign-in, saved data, sharing, SEO and page addresses stay as they are.
 
-## Motion system (new)
+The brief is large, so the work ships in 4 passes. You review after each one.
 
-Create `src/components/motion/` with:
-- `MotionConfig` wrapper honoring `prefers-reduced-motion`
-- `Reveal` (fade+rise 16px, 0.4s, once) — replaces existing `Reveal.tsx` API-compatibly
-- `CountUp` (spring-based number tween)
-- `DrawLine` (SVG `pathLength` 0→1 when in view)
-- `PageTransition` (250ms crossfade in `__root.tsx` around `<Outlet />`)
-- `PressableButton` (scale 0.98 on press)
+## Pass 1: Design system, navigation, homepage top half
 
-All transform/opacity only. No loops.
+- **One design system across the whole site.** Warm off-white, deep charcoal text, one forest-green accent, amber only for score moments. Thin borders, very light shadows. The experimental dark "inkwell" hero and the separate homepage-only fonts are retired, so every page shares one look.
+- **Type.** Fraunces for headings and big numbers, Inter for body text. Every rupee figure and score uses fixed-width digits, with a dedicated style for figures like ₹1.42 Cr, +₹7,200 and 12.4%.
+- **Header.** Logo · Vybe Score · Plan · Tools · Learn, plus a **Check My Score** button that is always visible.
+  - Tools opens a grouped menu:
+    - **Plan:** Planner, Budget, FIRE, Retirement
+    - **Track:** Net Worth, Portfolio, Score History, Household
+    - **Decide:** What-if, Decision Engine, Money Coach, Card Rewards
+    - **Learn:** Money Explained, Playbooks, How the Score Works
+  - On mobile, the same menu slides down as a sheet.
+- **Hero.** Uses your exact copy: "Your financial health. One number.", the subhead, "Free · 60 seconds · No sign-up", and "No phone number · No bank login · No sales calls". The story line ("Your money isn't a spreadsheet…") sits below.
+- **Score questions, one at a time.** The 4 questions (01 age → 04 EMIs) appear one after another, then a "Reveal my Vybe Score →" button.
+- **Fix: no score before you finish.** Before all 4 answers are in, a calm "Your score is waiting" state replaces the current 0 score and percentile. The comparison is labelled **"Modelled benchmark"** until enough real, anonymous data exists.
 
-## Landing `/` — 7 sections, in order
+## Pass 2: Score result and sharing
 
-1. **Hero** — new `HeroStory.tsx`: tagline verbatim, one income NumInput, live Vybe Score gauge (spring needle), three what-if chips that mutate a local override and animate the gauge, privacy microline. Returning user: swaps to resume card (score, delta, "Continue Chapter X →").
-2. **Signature scroll story** — new `FreedomScrollStory.tsx`: pinned section using `useScroll` + `useTransform`; single green SVG line growing 25→55, `CountUp` ₹15,000/mo → ₹5.3 Cr, three captions crossfading at scroll thresholds.
-3. **Five chapters strip** — reuse trimmed `Chapters.tsx` as compact card strip only; each card deep-links to `/plan#chapter-n`.
-4. **Trust row** — three pills + one-line India benchmark marquee (reuse `BenchmarkMarquee` single-row variant).
-5. **₹199 founder consultation** — new `ConsultationSection.tsx` (what you get, one testimonial slot, one CTA to `/consultation`).
-6. **Final CTA** — headline + "Build my full plan" → `/plan`.
-7. **FAQ (4 items)** + existing `MarketingFooter`.
+- **Result order.** Score + band → What's working (2) → What needs attention (2) → Your next move (1) → How you compare (modelled) → What if… → Share your Vybe → Build your plan. Each step unfolds in turn instead of everything at once.
+- **"Your score in 3 moves."** Your strength, your biggest opportunity, your next move, in plain language. These come from the existing score parts; no formulas change.
+- **Share card.** Redesigned as a 1200×630 image showing only the score, band, one insight and the site address. It never includes salary, savings, EMIs or holdings.
+  - WhatsApp is the main button. Download and Copy link are secondary.
+  - The shared-link preview image gets the same design.
+- **Return loop for signed-in users.** "Last check 72 → Today 78, +6" with a monthly trend line and the next action. No coins or game mechanics.
 
-Remove from homepage: calculator directory, MoneyDate, badge grid, learn cards, dark stats, phone mockups, LivePeek.
+## Pass 3: Homepage bottom half
 
-## `/plan` (new route `src/routes/plan.tsx`)
+New order: trust strip → example score → why the score matters → 3 insights → **One Financial Home** diagram (Score → Plan → Budget → SIP → Portfolio → Net Worth → Retirement → FIRE → Tax, with the line "Change one number…") → what-if preview → privacy → shortened storytelling → "Where are you right now?" (4 life stages that change wording and examples, not the math) → education → ₹199 consultation → FAQ.
 
-Sticky top rail 01–05 with progress fill. One chapter per screen (scroll-snap on desktop, stacked mobile). Reuses `TABS` from `src/planner/Planner.tsx` (kept intact) rendered inline (not in an accordion). Autosave pulse via existing store subscription. Chapter completion check icon animates when a heuristic ("chapter has data") flips. Badges rail moved here, hidden until `badges.length > 0`. MoneyDate widget moved here.
+- The existing stories stay but get shorter and move lower. The best lines are kept.
+- The long essays move to the Story and Learn pages.
+- Some current homepage sections get merged into these slots.
 
-## `/calculators` directory (new route)
+## Pass 4: Every other page
 
-Grid of 8 cards with outcome-promise one-liners:
-- SIP → "See what monthly saving becomes"
-- FIRE → "Find the month you're free"
-- Investment tracker → "Watch your portfolio grow"
-- Net worth → "Know your number in 15 seconds"
-- Retirement → "Retire on your terms"
-- Budget → "Where your money actually goes"
-- Tax → "Old vs New, decided"
-- Credit cards → "Cards that pay you back"
+- **One calculator layout.** Title · one-line explanation · inputs · live result · chart · key takeaway · "What changes the result?" · methodology · disclaimer · related tools.
+  - Applied to SIP, FIRE, Retirement, Budget, Tax, Net Worth and Portfolio.
+- **Same system everywhere else:** Planner, What-if, Decide, Coach, Household, Score History, Card Rewards, Life OS, Playbooks, Learn, About, privacy pages and Consultation.
+- **Charts.** Cleaned up into sparklines, progress rings, area charts and benchmark bars. A chart stays only if it answers a question.
 
-## Shared calculator template
+## Things to decide or note
 
-Extend `src/components/CalcPage.tsx` (keep API + SEO helpers) with a new optional `calc` prop rendering:
-- Inputs area: every money value uses `SliderInput` (new component pairing slider + `NumInput`).
-- `<VerdictLine>` — animated plain-English sentence via `CountUp` and text crossfade.
-- Charts wrapped in `DrawLine`.
-- Sticky mobile mini-result bar (`StickyResultBar`).
-- Footer buttons: "Save to plan" (writes to store) + existing `ShareResultButton`.
+- **Contact page.** The brief lists one, but none exists today. I'll add a simple one with an email address only; you'll need to give me the real address.
+- **Buy vs Rent.** There's no dedicated calculator yet, so the menu links to the Decision Engine instead.
+- **No invented content.** No made-up user counts, testimonials or claims. Wherever real data is missing, you'll see a clearly marked placeholder.
 
-Refactor the 8 calculator route files to pass a `calc` config (inputs, verdict fn, chart data, save mapper). Math imports stay from `planner/math.ts`.
+## Technical details
 
-## Data coherence
-
-- New helper `normalizeSpending(shares)` in `planner/store.ts` (pure, additive) — donut + sliders both consume it.
-- Hero freedom number reads `netWorth(s)` when a plan exists; adds footnote otherwise.
-- New `<RupeeToggle>` (today/future) on any chart with horizon > 10y; default today, uses existing inflation constant.
-- `use-badges` streak: guard increment on `hasSavedPlan`.
-
-## Page transitions
-
-Wrap `<Outlet />` in `__root.tsx` with `PageTransition` keyed on `location.pathname`.
-
-## Files created
-
-- `src/components/motion/{index.ts,Reveal.tsx,CountUp.tsx,DrawLine.tsx,PageTransition.tsx,PressableButton.tsx}`
-- `src/components/landing/{HeroStory.tsx,FreedomScrollStory.tsx,TrustRow.tsx,ConsultationSection.tsx,FinalCTA.tsx,LandingFAQ.tsx}`
-- `src/components/calc/{SliderInput.tsx,VerdictLine.tsx,StickyResultBar.tsx,RupeeToggle.tsx}`
-- `src/routes/plan.tsx`, `src/routes/calculators.tsx`
-
-## Files rewritten (presentation only)
-
-- `src/routes/index.tsx`, `src/routes/__root.tsx`
-- `src/components/Chapters.tsx` (strip-only variant)
-- `src/components/CalcPage.tsx` (extended)
-- The 8 calculator route files
-
-## Files preserved untouched
-
-All under `src/planner/` (except additive `normalizeSpending`), `src/integrations/`, `src/hooks/`, `src/lib/`, `sitemap[.]xml.ts`, SEO/statistics pages.
-
-## Non-goals
-
-- No new backend, no schema changes, no new deps beyond confirming `framer-motion` (already installed).
-- No copy about advice; keep "not financial advice" footer.
-
-## Risks
-
-- `/plan` needs the existing `TABS` export from `Planner.tsx` to render inline; if the module is heavy, keep the lazy import and render each chapter section with its own `Suspense`.
-- Homepage removals may leave dead imports — sweep after.
-
-Ready to build straight through in one pass on approval.
+- **Styles.** Rebuild the colour and type tokens in `src/styles.css` as one set. Remove the `.home-editorial` scoping and the inkwell utilities. Keep the surface utility names as aliases so pages don't break mid-migration.
+- **Header.** `MarketingNav.tsx` is rewritten to use a shadcn `NavigationMenu` on desktop and a `Sheet` on mobile. The ⌘K `CommandPalette` stays.
+- **Score screens.**
+  - `ScoreQuiz` gets a stepper mode.
+  - `ScoreReveal` gets a locked state, a 3-moves block and a benchmark label switch driven by the sample count from `use-percentile`.
+  - The strength and opportunity pickers are pure helpers in `src/lib/score-quiz.ts` that read the existing sub-scores.
+- **Share images.** `share-card.ts` and `api/public/og.$code.ts` are restyled; the data they carry doesn't change.
+- **Calculators.** `CalcPage.tsx` is extended with named slots (takeaway, drivers, methodology, related) and the 7 calculator pages are moved onto it.
+- **Pages.** New `src/routes/contact.tsx` with its own head metadata, and add it to the sitemap.
+- **Untouched:** `planner/math.ts`, `store.ts`, `insights.ts`, Supabase integration, hooks, all existing routes and their head metadata, and analytics events.
+- **Speed.** The hero stays text-first and never fades in (for fast first paint). Animation uses transform and opacity only, and respects reduced-motion settings.
