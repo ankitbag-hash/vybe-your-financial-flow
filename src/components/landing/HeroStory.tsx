@@ -1,14 +1,16 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { Link } from "@tanstack/react-router";
+import { ArrowLeft, ArrowRight, Lock } from "lucide-react";
 import { usePlanner, netWorth } from "@/planner/store";
 import { computeVybeScore } from "@/planner/insights";
-import { ScoreQuiz, DEFAULT_QUIZ } from "@/components/score/ScoreQuiz";
+import { DEFAULT_QUIZ } from "@/components/score/ScoreQuiz";
+import { BigStepper } from "@/components/score/BigStepper";
 import { ScoreReveal } from "@/components/score/ScoreReveal";
 import { computeQuizScore, type QuizInput } from "@/lib/score-quiz";
 import { useDoor } from "@/hooks/use-door";
 import { useScoreHistory } from "@/hooks/use-score-history";
 import { track } from "@/lib/analytics";
-import { Link } from "@tanstack/react-router";
-import { ShieldCheck, PhoneOff, Timer } from "lucide-react";
 
 function fmtINR(n: number): string {
   const abs = Math.abs(Math.round(n));
@@ -17,20 +19,41 @@ function fmtINR(n: number): string {
   return `₹${abs.toLocaleString("en-IN")}`;
 }
 
-const TRUST_LINE = "No sign-up. No bank login. And nobody from here will ever call you.";
+type Step = {
+  key: keyof QuizInput;
+  q: string;
+  hint: string;
+  min: number;
+  max: number;
+  step: number;
+  prefix?: string;
+  suffix?: string;
+  money?: boolean;
+};
+
+const STEPS: Step[] = [
+  { key: "age", q: "How old are you?", hint: "Benchmarks shift with age.", min: 16, max: 75, step: 1, suffix: "yrs" },
+  { key: "takeHome", q: "What comes home each month?", hint: "Take-home, after tax and deductions.", min: 0, max: 1000000, step: 5000, prefix: "₹", money: true },
+  { key: "savings", q: "How much stays saved or invested?", hint: "SIPs, RDs, anything set aside monthly.", min: 0, max: 500000, step: 1000, prefix: "₹", money: true },
+  { key: "emi", q: "How much goes to EMIs?", hint: "All loan repayments together. Zero is fine.", min: 0, max: 500000, step: 1000, prefix: "₹", money: true },
+];
 
 /**
- * The front door. A plain question, four inputs, and a number — above the
- * fold. Nothing in the first screen fades in: the H1 and the quiz are painted
- * immediately so LCP never waits on JavaScript.
+ * The front door. Product proposition first, brand line second, and a
+ * four-step diagnostic that shows no number until every answer is in.
+ * Hero text is never faded in — LCP paints immediately.
  */
 export function HeroStory({ initialScore }: { initialScore?: number } = {}) {
   const planner = usePlanner();
   const { preset } = useDoor();
   const { delta, previousLabel } = useScoreHistory();
+  const reduce = useReducedMotion();
 
   const [input, setInput] = useState<QuizInput>(DEFAULT_QUIZ);
   const [touched, setTouched] = useState(false);
+  const [step, setStep] = useState(0);
+  const [revealed, setRevealed] = useState(false);
+  const revealRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!preset || touched) return;
@@ -40,135 +63,206 @@ export function HeroStory({ initialScore }: { initialScore?: number } = {}) {
   const result = useMemo(() => computeQuizScore(input), [input]);
 
   useEffect(() => {
-    if (touched) track("score_computed", { band: result.band.id });
-  }, [touched, result.band.id]);
+    if (revealed) track("score_computed", { band: result.band.id });
+  }, [revealed, result.band.id]);
 
   const hasSavedPlan = planner.userTouched;
-  // The saved planner score is the real one; the quiz below is a quick
-  // estimate. They are labelled so the two numbers can never be confused.
   const savedScore = useMemo(
     () => (hasSavedPlan ? Math.round(computeVybeScore(planner).overall) : null),
     [hasSavedPlan, planner],
   );
 
+  const s = STEPS[step];
+  const last = step === STEPS.length - 1;
+  const labelFor = (k: keyof QuizInput, fallback: string) =>
+    (k === "takeHome" && preset?.incomeLabel) ||
+    (k === "savings" && preset?.savingsLabel) ||
+    (k === "emi" && preset?.emiLabel) ||
+    fallback;
+
+  const next = () => {
+    setTouched(true);
+    if (!last) return setStep(step + 1);
+    setRevealed(true);
+    requestAnimationFrame(() =>
+      revealRef.current?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }),
+    );
+  };
+
   return (
     <>
-      {/* Returning user: a slim ribbon, never a card that eats the fold. */}
       {hasSavedPlan && savedScore !== null ? (
-        <div className="surface-ink">
-          <div className="mx-auto flex min-h-[48px] max-w-5xl flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2.5 sm:px-6">
-            <span className="font-mono text-[10px] uppercase tracking-widest text-on-inkwell-soft">
-              Welcome back
-            </span>
-            <span className="type-body text-surface-cream">
-              Your full plan score{" "}
-              <span className="tnum font-display text-xl text-amber">{savedScore}</span>
+        <div className="border-b border-line bg-cream-2">
+          <div className="mx-auto flex min-h-[44px] max-w-6xl flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2 sm:px-6">
+            <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-ink-soft">Welcome back</span>
+            <span className="text-[14px] text-ink">
+              Your plan score <span className="num text-[16px] text-sage">{savedScore}</span>
               {delta !== null && delta !== 0 && previousLabel ? (
-                <span className="tnum ml-1.5 text-sm text-on-inkwell-soft">
+                <span className="num ml-1.5 text-[13px] text-ink-soft">
                   {delta > 0 ? "+" : ""}
                   {Math.round(delta)} since {previousLabel}
                 </span>
               ) : null}
             </span>
-            <Link
-              to="/plan"
-              hash="chapter-1"
-              className="ml-auto shrink-0 text-sm font-semibold text-amber underline-offset-4 hover:underline"
-            >
+            <Link to="/plan" hash="chapter-1" className="ml-auto text-[14px] font-medium text-sage underline-offset-4 hover:underline">
               Resume →
             </Link>
           </div>
         </div>
       ) : null}
 
-      <section className="relative isolate overflow-hidden inkwell-stage grain">
-        <div aria-hidden className="pointer-events-none absolute -right-20 top-24 h-72 w-72 rounded-full border border-jade/25 sm:h-[28rem] sm:w-[28rem] animate-breathe-ring" />
-        <div aria-hidden className="pointer-events-none absolute right-1 top-44 h-52 w-52 rounded-full border border-amber/20 sm:right-28 sm:h-80 sm:w-80 animate-breathe-ring" />
-        <div aria-hidden className="editorial-rule absolute left-0 top-[44%] h-px w-40 opacity-60 animate-drift-line" />
-        <div className="relative z-10 mx-auto max-w-6xl px-4 pt-8 pb-12 sm:px-6 sm:pt-14 sm:pb-20">
-          <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,0.88fr)_minmax(32rem,1.12fr)] lg:gap-14">
-            <div className="lg:sticky lg:top-28">
-              <p className="type-eyebrow text-jade">Free · 60 seconds · no sign-up</p>
+      <section id="score" className="relative scroll-mt-16 bg-cream">
+        <div className="mx-auto grid max-w-6xl gap-10 px-4 pb-14 pt-8 sm:px-6 sm:pt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] lg:gap-16 lg:pb-24 lg:pt-20">
+          {/* Proposition */}
+          <div className="min-w-0 lg:pt-6">
+            <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-ink-soft">
+              VybeMoney · Financial health for India
+            </p>
+            <h1 className="mt-4 font-display text-[2.9rem] font-normal leading-[0.98] tracking-[-0.02em] text-ink sm:text-[4.4rem] lg:text-[5.2rem]">
+              Your financial health.
+              <br />
+              <span className="italic text-sage">One number.</span>
+            </h1>
+            <p className="mt-5 max-w-md text-[17px] leading-relaxed text-ink-soft sm:text-[19px]">
+              Get your Vybe Score in 60 seconds — then see what to improve next.
+            </p>
+            <p className="mt-6 text-[13px] font-medium text-ink">Free · 60 seconds · No sign-up</p>
+            <p className="mt-1.5 text-[13px] text-ink-soft">No phone number · No bank login · No sales calls</p>
 
-              <h1 className="mt-4 max-w-2xl text-balance font-display text-[3.25rem] leading-[0.92] text-on-inkwell sm:text-7xl lg:text-[6.6rem]">
-                How healthy is <span className="italic text-amber">your money?</span>
-              </h1>
-              <p className="mt-5 max-w-md text-base leading-relaxed text-on-inkwell-soft sm:text-lg">
-                Four ordinary numbers become one honest view of where you stand—and what to do next.
+            {initialScore ? (
+              <p className="mt-6 text-[15px] text-ink">
+                Someone scored <span className="num">{Math.round(initialScore)}</span>. What&apos;s yours?
               </p>
+            ) : null}
 
-          {/* One line, with icons — not a paragraph. */}
-          <ul className="mt-6 grid gap-2 border-l border-inkwell-line pl-4">
-            {[
-              { icon: Timer, t: "Four questions" },
-              { icon: ShieldCheck, t: "No bank login" },
-              { icon: PhoneOff, t: "Nobody will call you" },
-            ].map(({ icon: Icon, t }) => (
-              <li key={t} className="flex items-center gap-2 text-sm text-on-inkwell-soft">
-                <Icon className="h-4 w-4 shrink-0 text-jade" strokeWidth={1.5} aria-hidden />
-                {t}
-              </li>
-            ))}
-          </ul>
-
-          {initialScore ? (
-            <p className="mt-5 type-body text-on-inkwell">
-              Someone scored{" "}
-              <span className="tnum font-display text-lg">{Math.round(initialScore)}</span>. What&apos;s
-              yours?
+            <p className="mt-10 hidden border-t border-line pt-5 font-display text-[18px] italic text-ink-soft lg:block">
+              Your money isn&apos;t a spreadsheet. It&apos;s a story.
             </p>
-          ) : null}
-
-            </div>
-
-            <div className="relative rounded-3xl border border-inkwell-line bg-inkwell-2/90 p-5 shadow-2xl sm:p-8">
-              <div aria-hidden className="absolute right-5 top-5 font-display text-7xl text-amber/10">01</div>
-            <p className="relative mb-5 type-eyebrow text-on-inkwell-soft">
-              Quick estimate {savedScore !== null ? "· separate from your saved plan" : ""}
-            </p>
-            <div
-              onPointerDownCapture={() => setTouched(true)}
-              onKeyDownCapture={() => setTouched(true)}
-            >
-              <ScoreQuiz value={input} onChange={setInput} onInk />
-            </div>
-            <p className="mt-6 border-t border-inkwell-line pt-4 font-mono text-[10px] uppercase leading-relaxed tracking-wide text-on-inkwell-soft">
-              {TRUST_LINE}{" "}
-              <Link to="/why-we-wont-call" className="underline underline-offset-4">
-                Why
-              </Link>
-            </p>
-            </div>
           </div>
 
-          {savedScore !== null ? (
-            <p className="mt-4 text-sm text-on-inkwell-soft">
-              Your saved plan scores <span className="tnum">{savedScore}</span> using every figure
-              you entered. The estimate above uses only these four.{" "}
-              <Link to="/methodology" className="underline underline-offset-4">
-                How they differ
-              </Link>
-            </p>
-          ) : null}
+          {/* Diagnostic */}
+          <div className="min-w-0 rounded-3xl border border-line bg-card p-5 shadow-[0_24px_60px_-40px_rgba(26,26,23,0.35)] sm:p-7">
+            <div className="flex items-center justify-between">
+              <span className="num text-[13px] text-ink">
+                {String(step + 1).padStart(2, "0")} <span className="text-ink-soft">/ 04</span>
+              </span>
+              <span className="text-[12px] text-ink-soft">
+                {last ? "Last one — then your score" : `${STEPS.length - step - 1} more to your score`}
+              </span>
+            </div>
+            <div className="mt-3 grid grid-cols-4 gap-1.5" aria-hidden>
+              {STEPS.map((_, i) => (
+                <span key={i} className="h-1 overflow-hidden rounded-full bg-line">
+                  <motion.span
+                    className="block h-full origin-left bg-sage"
+                    initial={false}
+                    animate={{ scaleX: i <= step ? 1 : 0 }}
+                    transition={{ duration: reduce ? 0 : 0.2 }}
+                  />
+                </span>
+              ))}
+            </div>
 
-          {hasSavedPlan ? (
-            <p className="mt-1 text-sm text-on-inkwell-soft">
-              Net worth {fmtINR(netWorth(planner))} · saved on this device.
-            </p>
-          ) : null}
+            <div className="relative mt-7 min-h-[196px]">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={s.key}
+                  initial={reduce ? false : { opacity: 0, x: 12 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={reduce ? undefined : { opacity: 0, x: -12 }}
+                  transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+                >
+                  <h2 className="font-display text-[26px] leading-tight text-ink sm:text-[30px]">
+                    {labelFor(s.key, s.q)}
+                  </h2>
+                  <p className="mt-1.5 text-[14px] text-ink-soft">{s.hint}</p>
+                  <div className="mt-5" onKeyDown={(e) => e.key === "Enter" && next()}>
+                    <BigStepper
+                      label={s.q}
+                      value={input[s.key]}
+                      onChange={(n) => {
+                        setTouched(true);
+                        setRevealed(false);
+                        setInput((v) => ({ ...v, [s.key]: n }));
+                      }}
+                      min={s.min}
+                      max={s.max}
+                      step={s.step}
+                      prefix={s.prefix}
+                      suffix={s.suffix}
+                      format={s.money ? fmtINR : undefined}
+                    />
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+
+            <div className="mt-6 grid grid-cols-[auto_minmax(0,1fr)] gap-2">
+              <button
+                type="button"
+                onClick={() => setStep(Math.max(0, step - 1))}
+                disabled={step === 0}
+                aria-label="Previous question"
+                className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-line text-ink transition-colors hover:border-ink/40 disabled:opacity-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage/40"
+              >
+                <ArrowLeft className="h-4 w-4" strokeWidth={1.75} />
+              </button>
+              <button
+                type="button"
+                onClick={next}
+                disabled={last && input.takeHome <= 0}
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-ink px-6 text-[15px] font-medium text-cream transition-transform active:scale-[0.98] disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage/50"
+              >
+                {last ? "Reveal my Vybe Score" : "Continue"}
+                <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
+              </button>
+            </div>
+
+            {/* Locked preview — never a 0 or a percentile before completion. */}
+            {!revealed ? (
+              <div className="mt-6 flex items-center gap-3 border-t border-line pt-5">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-cream-2 text-ink-soft">
+                  <Lock className="h-4 w-4" strokeWidth={1.5} />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-[14px] font-medium text-ink">Your score is waiting.</p>
+                  <p className="text-[13px] text-ink-soft">Score, strength, and your one next move.</p>
+                </div>
+              </div>
+            ) : null}
+            {!revealed && last && input.takeHome <= 0 ? (
+              <p role="alert" className="mt-3 text-[13px] text-clay">Add your monthly take-home to see your score.</p>
+            ) : null}
+          </div>
+
+          <p className="font-display text-[17px] italic text-ink-soft lg:hidden">
+            Your money isn&apos;t a spreadsheet. It&apos;s a story.
+          </p>
         </div>
+
+        {savedScore !== null || hasSavedPlan ? (
+          <div className="mx-auto max-w-6xl px-4 pb-8 text-[13px] text-ink-soft sm:px-6">
+            {savedScore !== null ? (
+              <>
+                Your saved plan scores <span className="num">{savedScore}</span> using every figure you entered; this
+                quick estimate uses four.{" "}
+                <Link to="/methodology" className="underline underline-offset-4">How they differ</Link>
+                {" · "}
+              </>
+            ) : null}
+            Net worth {fmtINR(netWorth(planner))} · saved on this device.
+          </div>
+        ) : null}
       </section>
 
-       {/* The score reveal continues the opening dark chapter. */}
-       <div className="surface-ink grain border-t border-inkwell-line">
-         <div className="relative z-10 mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-14">
-          <ScoreReveal
-            result={result}
-            age={input.age}
-            ready={input.takeHome > 0}
-            income={input.takeHome}
-          />
-        </div>
+      <div ref={revealRef} className="scroll-mt-16">
+        {revealed ? (
+          <div className="surface-ink grain border-t border-inkwell-line">
+            <div className="relative z-10 mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
+              <ScoreReveal result={result} age={input.age} ready={revealed} income={input.takeHome} />
+            </div>
+          </div>
+        ) : null}
       </div>
     </>
   );
