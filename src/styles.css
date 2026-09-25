@@ -271,11 +271,8 @@
   background: linear-gradient(90deg, var(--amber), color-mix(in oklch, var(--amber) 12%, transparent));
 }
 
-.home-editorial {
-  --font-display: "Instrument Serif", "Fraunces", Georgia, serif;
-  --font-sans: "Work Sans", "Inter", sans-serif;
-  font-family: var(--font-sans);
-}
+/* One type system site-wide: Fraunces for editorial moments, Inter for everything else. */
+.home-editorial { font-family: var(--font-sans); }
 
 @keyframes breathe-ring {
   0%, 100% { transform: scale(0.96); opacity: 0.38; }
@@ -415,7 +412,8 @@ input[type="range"].vybe.terracotta::-moz-range-thumb {
    Large figures use the display face with tabular lining numerals and tight
    tracking. Body copy stays quiet. */
 .num {
-  font-family: var(--font-display);
+  font-family: var(--font-sans);
+  font-weight: 500;
   font-variant-numeric: tabular-nums lining-nums;
   font-feature-settings: "tnum" 1, "lnum" 1;
   letter-spacing: -0.03em;
