@@ -78,6 +78,8 @@ export function CalcPage({
           </section>
         )}
 
+        {interactive && guide ? <p className="mt-5 border-l-2 border-terracotta pl-4 text-sm text-ink-soft"><strong className="text-ink">What this means.</strong> {guide.takeaway}</p> : null}
+
         <div className="mt-8 flex flex-wrap gap-2">
           <Link
             to="/plan"
@@ -91,7 +93,7 @@ export function CalcPage({
 
         {insights && <div className="mt-8">{insights}</div>}
 
-        {guide && (
+        {!interactive && guide && (
           <section className="mt-12 border-l-2 border-terracotta pl-5">
             <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-ink-soft">
               Key takeaway

@@ -21,14 +21,14 @@ export function TrustRow() {
         <span className="type-eyebrow text-accent-forest">Quiet promises</span>
         <span className="h-px flex-1 bg-line" />
       </div>
-       <ul className="trust-list grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+       <ul className="trust-list divide-y divide-line border-y border-line sm:grid sm:grid-cols-2 sm:gap-px sm:divide-y-0 sm:overflow-hidden sm:rounded-2xl sm:border sm:bg-line lg:grid-cols-3">
         {PROMISES.map(({ icon: Icon, text }) => (
           <li
             key={text}
-            className="flex items-start gap-3 bg-surface-cream px-5 py-4"
+             className="flex items-center gap-3 bg-surface-cream py-2.5 sm:px-5 sm:py-4"
           >
             <Icon className="h-5 w-5 shrink-0 text-accent-forest" strokeWidth={1.5} aria-hidden />
-            <p className="min-w-0 type-body text-ink-body">{text}</p>
+             <p className="min-w-0 text-sm text-ink-body sm:type-body">{text}</p>
           </li>
         ))}
       </ul>

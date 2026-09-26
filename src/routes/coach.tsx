@@ -28,10 +28,10 @@ export const Route = createFileRoute("/coach")({
 type Msg = { role: "user" | "assistant"; content: string };
 
 const SUGGESTIONS = [
-  "Should I pick the new or old tax regime at ₹18L salary?",
-  "How much term insurance do I need if I earn ₹25L and have one kid?",
+  "What changes the new-vs-old tax regime comparison?",
+  "What should I compare when estimating term insurance?",
   "How does a 10% yearly SIP step-up change my total?",
-  "How close am I to FIRE if I have ₹80L and spend ₹60K/month?",
+  "Which inputs change a FIRE timeline most?",
   "EPF vs NPS — which one first?",
 ];
 

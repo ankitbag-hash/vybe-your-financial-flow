@@ -5,7 +5,7 @@ import { MarketingFooter } from "@/components/MarketingFooter";
 const SITE = "https://vybemoney.co.in";
 const PATH = "/how-your-data-is-stored";
 const DESC =
-  "Your Vybe Money numbers are encrypted and stored only in your browser, on this device. No bank logins. No Account Aggregator. Nothing on a server to leak.";
+  "How Vybe Money stores encrypted plan data, and when a Coach question is sent to the AI provider you choose to use.";
 
 
 
@@ -40,10 +40,10 @@ function Page() {
       <article className="px-4 sm:px-6 pt-10 pb-16 max-w-3xl mx-auto">
         <div className="text-[11px] font-mono uppercase tracking-widest text-ink-soft">Privacy · Trust</div>
         <h1 className="mt-3 font-display text-4xl sm:text-5xl leading-tight text-balance">
-          Your numbers never leave <span className="italic text-terracotta">this device.</span>
+           Your plan stays private. <span className="italic text-terracotta">You control what leaves.</span>
         </h1>
         <p className="mt-6 text-lg text-ink-soft leading-relaxed">
-          Everything you type into Vybe — income, expenses, goals — is encrypted and stored only in your browser, on this device. It is locked to your Google identity. We can see your email address so we can say hello. We can never see your numbers. There are no bank logins. We do not connect to any Account Aggregator. There is nothing on a server to leak.
+          Your plan is encrypted on this device. If you sign in, an encrypted copy can sync across your devices. We do not ask for bank logins or connect to an Account Aggregator. Coach questions are different: the text and numbers you choose to send go to our AI provider to generate an answer.
         </p>
 
         <div className="mt-10 grid gap-3 sm:grid-cols-3">

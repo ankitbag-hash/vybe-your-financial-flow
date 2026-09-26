@@ -2,6 +2,7 @@ import { computeQuizScore, type QuizInput } from "@/lib/score-quiz";
 import { computeVybeScore, fullScoreBand } from "@/planner/insights";
 import { corpusAtAge, sipFV } from "@/planner/math";
 import type { AssetClass, PlannerState } from "@/planner/store";
+import { nextMoveForKey } from "@/lib/next-move";
 
 export const EXAMPLE_PROFILE = {
   age: 30,
@@ -116,6 +117,8 @@ export const EXAMPLE_PLANNER_STATE = {
 const quick = computeQuizScore(EXAMPLE_QUIZ_INPUT);
 const full = computeVybeScore(EXAMPLE_PLANNER_STATE);
 const sortedFull = [...full.subs].sort((a, b) => a.score - b.score);
+const strongestFull = [...full.subs].sort((a, b) => b.score - a.score)[0];
+const exampleLabel = (key?: string) => key === "savings" ? "Savings" : (full.subs.find((sub) => sub.key === key)?.label ?? "Savings");
 const investmentAssets = Object.values(EXAMPLE_PROFILE.investments).reduce<number>((sum, value) => sum + value, 0);
 const currentAssets = investmentAssets + EXAMPLE_PROFILE.cashAndFd;
 const extraSip = 5_000;
@@ -126,9 +129,9 @@ export const EXAMPLE_RESULTS = {
   quick,
   full,
   band: fullScoreBand(full.overall),
-  strength: "Savings",
-  opportunity: "Emergency fund",
-  nextMove: "Build more runway",
+  strength: exampleLabel(strongestFull?.key),
+  opportunity: exampleLabel(sortedFull[0]?.key),
+  nextMove: nextMoveForKey(sortedFull[0]?.key).label,
   monthlySavings: EXAMPLE_MONTHLY_SAVINGS,
   freeToSpend: EXAMPLE_FREE_TO_SPEND,
   savingsRate: EXAMPLE_MONTHLY_SAVINGS / EXAMPLE_PROFILE.takeHomePay,

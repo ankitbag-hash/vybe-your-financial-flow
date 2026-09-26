@@ -123,6 +123,14 @@
 
   /* ---- Shared system tokens ----------------------------------------- */
   --page-max: 1240px;
+  --type-display: 2.5rem;
+  --type-h2: 1.75rem;
+  --type-h3: 1.375rem;
+  --type-lede: 1.125rem;
+  --type-body: 1rem;
+  --type-support: .875rem;
+  --type-label: .6875rem;
+  --type-score: 4rem;
   --shadow-soft: 0 1px 2px rgba(23, 23, 23, 0.04), 0 12px 32px -18px rgba(23, 23, 23, 0.18);
   --shadow-lift: 0 2px 4px rgba(23, 23, 23, 0.04), 0 40px 80px -40px rgba(23, 23, 23, 0.35);
 
@@ -262,7 +270,7 @@
    Real hierarchy: the display leads, H2 follows well behind it. */
 @utility type-display {
   font-family: var(--font-display);
-  font-size: 2.5rem;      /* 40px mobile */
+  font-size: var(--type-display);
   line-height: 1.02;
   letter-spacing: 0;
   font-weight: 400;
@@ -271,7 +279,7 @@
 
 @utility type-h2 {
   font-family: var(--font-display);
-  font-size: 1.75rem;     /* 28px */
+  font-size: var(--type-h2);
   line-height: 1.1;
   letter-spacing: 0;
   font-weight: 400;
@@ -280,7 +288,7 @@
 
 @utility type-h3 {
   font-family: var(--font-display);
-  font-size: 1.375rem;    /* 22px */
+  font-size: var(--type-h3);
   line-height: 1.2;
   letter-spacing: 0;
   font-weight: 400;
@@ -288,18 +296,22 @@
 @media (min-width: 768px) { .type-h3 { font-size: 1.875rem; } }   /* 30px */
 
 @utility type-body-lg {
-  font-size: 1.125rem;    /* 18px */
+  font-size: var(--type-lede);
   line-height: 1.55;
   font-weight: 400;
 }
 @media (min-width: 768px) { .type-body-lg { font-size: 1.25rem; } }
 
 @utility type-body {
-  font-size: 1rem;        /* 16px */
+  font-size: var(--type-body);
   line-height: 1.6;
   font-weight: 400;
 }
 @media (min-width: 768px) { .type-body { font-size: 1.0625rem; } }
+
+@utility type-support { font-size: var(--type-support); line-height: 1.5; }
+@utility type-label { font-size: var(--type-label); line-height: 1.3; text-transform: uppercase; letter-spacing: .08em; font-weight: 500; }
+.real-score, .example-score { font-family: var(--font-sans); font-size: var(--type-score); font-variant-numeric: tabular-nums lining-nums; }
 
 @utility type-eyebrow {
   font-family: var(--font-mono);
@@ -539,7 +551,7 @@ input[type="range"].vybe.on-ink::-moz-range-thumb {
   .hero-story-line { display: none; }
   .hero-product { display: grid; gap: .75rem; padding-bottom: 0; }
   .hero-product > div { position: relative; inset: auto; width: 100%; }
-  .hero-product > div:nth-of-type(1) { order: 3; }
+  .hero-product > div:nth-of-type(1) { display: none; }
   .hero-product > div:nth-of-type(2) { order: 1; }
   .hero-product > div:nth-of-type(3) { display: block; order: 2; width: 100%; border-width: 1px; border-radius: 10px; }
   .hero-score-card { padding: 1rem; }
@@ -550,6 +562,7 @@ input[type="range"].vybe.on-ink::-moz-range-thumb {
   .hero-ledger .eyebrow, .hero-ledger .num, .hero-ledger .num + p { display: none; }
   .hero-ledger .mt-5 { margin-top: 0; height: 4rem; }
   .hero-product > p { position: relative; inset: auto; order: 4; text-align: right; }
+  .example-score, .real-score { font-size: 3.5rem; }
   table { max-width: 100%; }
 }
 

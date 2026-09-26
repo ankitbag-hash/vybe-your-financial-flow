@@ -2,13 +2,14 @@ import { useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { Surface } from "@/components/Surface";
-import { EXAMPLE_RESULTS, formatExampleInr } from "@/lib/example-profile";
+import { EXAMPLE_PROFILE, EXAMPLE_RESULTS, formatExampleInr } from "@/lib/example-profile";
 import { usePlanner } from "@/planner/store";
+import { corpusAtAge, sipFV } from "@/planner/math";
 
 const INSIGHTS = [
-  { n: "01", label: "Your strength", title: "Savings", body: "A steady saving habit is supporting this illustrative result." },
-  { n: "02", label: "Your opportunity", title: "Emergency fund", body: "More cash runway would make the plan more resilient." },
-  { n: "03", label: "Your next move", title: "Build more runway", body: "Add to the emergency fund before increasing long-term risk." },
+  { n: "01", label: "Your strength", title: EXAMPLE_RESULTS.strength, body: "A steady saving habit is supporting this illustrative result." },
+  { n: "02", label: "Your opportunity", title: EXAMPLE_RESULTS.opportunity, body: "More cash runway would make the plan more resilient." },
+  { n: "03", label: "Your next move", title: EXAMPLE_RESULTS.nextMove, body: "Add to the emergency fund before increasing long-term risk." },
 ] as const;
 
 const BRANCHES = [
@@ -39,25 +40,25 @@ export function ScoreMeaning() {
       <div className="grid gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:items-end">
         <div>
           <p className="type-eyebrow text-ink-soft">Example result · not a real user</p>
-          <div className="mt-5 flex items-end gap-4 border-b border-line pb-7">
+           <div className="mt-3 flex items-end gap-4 border-b border-line pb-4 sm:mt-5 sm:pb-7">
              <span className="num example-score ledger-total font-medium leading-[0.8] text-accent-forest">{EXAMPLE_RESULTS.full.overall}</span>
             <div className="pb-1">
                <p className="text-sm font-semibold uppercase text-accent-forest">{EXAMPLE_RESULTS.band.label}</p>
               <p className="mt-1 text-sm text-ink-soft">Illustrative score</p>
             </div>
           </div>
-          <p className="mt-6 font-display text-2xl leading-snug text-ink-body sm:text-3xl">
+           <p className="mt-4 font-display text-xl leading-snug text-ink-body sm:mt-6 sm:text-3xl">
             The number is not the verdict. It is the shortest route to what deserves attention.
           </p>
         </div>
         <div>
           <p className="type-eyebrow text-ink-soft">What your score means — and your next move</p>
-          <div className="mt-5 divide-y divide-line border-y border-line">
+           <div className="mt-3 divide-y divide-line border-y border-line sm:mt-5">
             {INSIGHTS.map((item) => (
-              <div key={item.n} className="grid gap-2 py-5 sm:grid-cols-[3rem_9rem_minmax(0,1fr)] sm:items-baseline">
+               <div key={item.n} className="grid grid-cols-[2rem_7rem_1fr] gap-2 py-3 sm:grid-cols-[3rem_9rem_minmax(0,1fr)] sm:items-baseline sm:py-5">
                 <span className="num text-sm text-accent-terracotta">{item.n}</span>
                 <span className="text-xs font-semibold uppercase text-ink-soft">{item.label}</span>
-                <div><h3 className="text-base font-semibold text-ink-body">{item.title}</h3><p className="mt-1 text-sm leading-relaxed text-ink-soft">{item.body}</p></div>
+                 <div><h3 className="text-sm font-semibold text-ink-body sm:text-base">{item.title}</h3><p className="mt-1 hidden text-sm leading-relaxed text-ink-soft sm:block">{item.body}</p></div>
               </div>
             ))}
           </div>
@@ -75,19 +76,19 @@ export function FinancialHome() {
         <p className="type-eyebrow text-accent-forest">One financial home</p>
         <h2 className="mt-3 type-display text-ink-body">Your money is connected. <span className="italic text-accent-forest">So are your tools.</span></h2>
       </div>
-      <div className="mt-12 flex flex-col items-center">
+      <div className="mt-8 flex flex-col items-center md:mt-12">
         <Link to="/vybe-score" className="rounded-[10px] border border-accent-forest bg-accent-forest px-6 py-3 text-sm font-semibold text-surface-cream">Vybe Score</Link>
         <span className="h-10 w-px bg-line" aria-hidden />
         <div className="relative w-full">
           <span className="absolute left-[16.66%] right-[16.66%] top-0 hidden h-px bg-line md:block" aria-hidden />
-          <div className="grid gap-8 md:grid-cols-3 md:gap-6">
+          <div className="grid grid-cols-3 gap-3 md:gap-6">
             {BRANCHES.map((b) => (
               <div key={b.title} className="flex flex-col items-center">
                 <span className="hidden h-8 w-px bg-line md:block" aria-hidden />
-                <h3 className="font-display text-3xl text-ink-body">{b.title}</h3>
-                <ul className="mt-4 w-full max-w-xs divide-y divide-line border-y border-line">
+                 <h3 className="font-display text-xl text-ink-body md:text-3xl">{b.title}</h3>
+                 <ul className="mt-3 w-full max-w-xs divide-y divide-line border-y border-line md:mt-4">
                   {b.tools.map(([label, to]) => (
-                    <li key={to}><Link to={to} className="group flex items-center justify-between py-3 text-sm text-ink-body hover:text-accent-forest">{label}<ArrowRight className="h-3.5 w-3.5 text-ink-soft transition-transform group-hover:translate-x-1" /></Link></li>
+                     <li key={to}><Link to={to} className="group flex items-center justify-between py-2 text-[11px] text-ink-body hover:text-accent-forest md:py-3 md:text-sm">{label}<ArrowRight className="hidden h-3.5 w-3.5 text-ink-soft transition-transform group-hover:translate-x-1 md:block" /></Link></li>
                   ))}
                 </ul>
               </div>
@@ -129,8 +130,8 @@ function Bars({ values }: { values: number[] }) {
 }
 
 function ShowcaseRow({ row, index, compact = false }: { row: Row; index: number; compact?: boolean }) {
-  const [value, setValue] = useState(index === 0 ? 5000 : index === 1 ? 5 : index === 2 ? 18400 : 7200);
-  const display = index === 0 ? `+₹${(value * 728 / 100000).toFixed(1)} L` : index === 1 ? `${2049 - value}` : index === 2 ? `₹${value.toLocaleString("en-IN")}` : `+₹${value.toLocaleString("en-IN")}`;
+  const [value, setValue] = useState(index === 0 ? EXAMPLE_RESULTS.sip.extraMonthly : index === 1 ? 5 : index === 2 ? EXAMPLE_RESULTS.freeToSpend : EXAMPLE_RESULTS.monthlySavings);
+  const display = index === 0 ? `+${formatExampleInr(sipFV(value, EXAMPLE_RESULTS.sip.rate, EXAMPLE_RESULTS.sip.years))}` : index === 1 ? `Age ${60 - value}` : index === 2 ? formatExampleInr(value, 0) : `+${formatExampleInr(value, 0)}`;
   const min = index === 0 ? 1000 : index === 1 ? 1 : index === 2 ? 5000 : 1000;
   const max = index === 0 ? 25000 : index === 1 ? 10 : index === 2 ? 50000 : 25000;
   const step = index === 0 ? 1000 : index === 1 ? 1 : index === 2 ? 1000 : 500;
@@ -138,11 +139,15 @@ function ShowcaseRow({ row, index, compact = false }: { row: Row; index: number;
 }
 
 type Row = { q: string; body: string; to: string; cta: string; label: string; big: string; sub: string; phoneLabel: string; phoneBig: string; bars: number[] };
+const SIP_SERIES = [4, 8, 12, 16, 20].map((years) => sipFV(EXAMPLE_RESULTS.sip.monthly, EXAMPLE_RESULTS.sip.rate, years));
+const FIRE_SERIES = [5, 10, 15, 20, 25].map((years) => corpusAtAge(EXAMPLE_RESULTS.totalAssets, EXAMPLE_RESULTS.sip.monthly, 0, EXAMPLE_RESULTS.sip.rate, years));
+const BUDGET_SERIES = [EXAMPLE_PROFILE.monthlyLivingExpenses, EXAMPLE_PROFILE.monthlyEmis, EXAMPLE_PROFILE.monthlySip, EXAMPLE_RESULTS.freeToSpend];
+const NET_WORTH_SERIES = [0, 3, 6, 9, 12].map((months) => EXAMPLE_RESULTS.netWorth + EXAMPLE_RESULTS.monthlySavings * months);
 const ROWS: Row[] = [
-  { q: `What if you save ${formatExampleInr(EXAMPLE_RESULTS.sip.extraMonthly, 0)} more?`, body: "See how a slightly bigger SIP compounds into a different future.", to: "/sip-calculator", cta: "Open SIP calculator", label: "Corpus in 20 years", big: formatExampleInr(EXAMPLE_RESULTS.sip.corpus), sub: `${formatExampleInr(EXAMPLE_RESULTS.sip.monthly, 0)}/mo · ${EXAMPLE_RESULTS.sip.rate}% assumed · ${EXAMPLE_RESULTS.sip.years} years`, phoneLabel: `Extra from +${formatExampleInr(EXAMPLE_RESULTS.sip.extraMonthly, 0)}`, phoneBig: `+${formatExampleInr(EXAMPLE_RESULTS.sip.extraCorpus)}`, bars: [8, 14, 22, 33, 48, 68, 94] },
-  { q: "Retire five years earlier?", body: "Find the number that makes work optional, and the date you reach it.", to: "/fire-calculator", cta: "Open FIRE calculator", label: "FIRE number", big: formatExampleInr(EXAMPLE_RESULTS.fire.todayRupees), sub: `${EXAMPLE_RESULTS.fire.multiple}× yearly expenses · today's rupees`, phoneLabel: "Projected at age 55", phoneBig: formatExampleInr(EXAMPLE_RESULTS.fire.projectedCorpus), bars: [10, 18, 27, 39, 54, 72, 96] },
-  { q: "Where did your money go?", body: "Split the month into needs, wants and future — and see what is truly free.", to: "/budget-planner", cta: "Open budget planner", label: "Free to spend", big: formatExampleInr(EXAMPLE_RESULTS.freeToSpend, 0), sub: "after living costs, EMIs and SIP", phoneLabel: "Saved this month", phoneBig: formatExampleInr(EXAMPLE_RESULTS.monthlySavings, 0), bars: [40, 22, 18, 12, 30] },
-  { q: "Is your wealth actually growing?", body: "Track assets, loans and investments in one net-worth line.", to: "/net-worth-calculator", cta: "Open net worth", label: "Net worth", big: formatExampleInr(EXAMPLE_RESULTS.netWorth), sub: "assets minus liabilities", phoneLabel: "Monthly savings", phoneBig: `+${formatExampleInr(EXAMPLE_RESULTS.monthlySavings, 0)}`, bars: [30, 32, 35, 34, 38, 41, 44] },
+  { q: `What if you save ${formatExampleInr(EXAMPLE_RESULTS.sip.extraMonthly, 0)} more?`, body: "See how a slightly bigger SIP compounds into a different future.", to: "/sip-calculator", cta: "Open SIP calculator", label: "Corpus in 20 years", big: formatExampleInr(EXAMPLE_RESULTS.sip.corpus), sub: `${formatExampleInr(EXAMPLE_RESULTS.sip.monthly, 0)}/mo · ${EXAMPLE_RESULTS.sip.rate}% assumed · ${EXAMPLE_RESULTS.sip.years} years`, phoneLabel: `Extra from +${formatExampleInr(EXAMPLE_RESULTS.sip.extraMonthly, 0)}`, phoneBig: `+${formatExampleInr(EXAMPLE_RESULTS.sip.extraCorpus)}`, bars: SIP_SERIES },
+  { q: "Retire five years earlier?", body: "Find the number that makes work optional, and the date you reach it.", to: "/fire-calculator", cta: "Open FIRE calculator", label: "FIRE number", big: formatExampleInr(EXAMPLE_RESULTS.fire.todayRupees), sub: `${EXAMPLE_RESULTS.fire.multiple}× yearly expenses · today's rupees`, phoneLabel: "Projected at age 55", phoneBig: formatExampleInr(EXAMPLE_RESULTS.fire.projectedCorpus), bars: FIRE_SERIES },
+  { q: "Where did your money go?", body: "Split the month into needs, wants and future — and see what is truly free.", to: "/budget-planner", cta: "Open budget planner", label: "Free to spend", big: formatExampleInr(EXAMPLE_RESULTS.freeToSpend, 0), sub: "after living costs, EMIs and SIP", phoneLabel: "Saved this month", phoneBig: formatExampleInr(EXAMPLE_RESULTS.monthlySavings, 0), bars: BUDGET_SERIES },
+  { q: "Is your wealth actually growing?", body: "Track assets, loans and investments in one net-worth line.", to: "/net-worth-calculator", cta: "Open net worth", label: "Net worth", big: formatExampleInr(EXAMPLE_RESULTS.netWorth), sub: "assets minus liabilities", phoneLabel: "Monthly savings", phoneBig: `+${formatExampleInr(EXAMPLE_RESULTS.monthlySavings, 0)}`, bars: NET_WORTH_SERIES },
 ];
 
 export function ShowcaseRows() {
@@ -162,9 +167,9 @@ export function ShowcaseRows() {
 /* ---------- Dark interlude ---------- */
 export function Interlude() {
   return (
-    <Surface surface="ink" grain className="lamplight" innerClassName="relative z-10 max-w-5xl mx-auto !py-28 sm:!py-40 text-center">
+    <Surface surface="ink" grain className="lamplight" innerClassName="relative z-10 max-w-5xl mx-auto !py-16 sm:!py-40 text-center">
       <p className="font-display text-5xl leading-[1.05] text-surface-cream sm:text-7xl lg:text-8xl">
-        Your money isn't a spreadsheet. <span className="italic text-jade">It's a story.</span>
+         Your money isn't a spreadsheet. <span className="italic text-jade">It's a story.</span>
       </p>
     </Surface>
   );
@@ -200,9 +205,9 @@ export function MoneyExplained() {
         <div><p className="type-eyebrow text-ink-soft">Money, explained</p><h2 className="mt-3 type-h2 text-ink-body">Enough to act. Never enough to bore you.</h2></div>
         <Link to="/learn" className="text-sm font-semibold text-accent-forest underline underline-offset-4">All reads →</Link>
       </div>
-      <div className="mt-8 grid gap-5 md:grid-cols-3">
+       <div className="scrollbar-none mt-8 flex max-w-full snap-x gap-3 overflow-x-auto pr-5 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:pr-0">
         {READS.map((r) => (
-          <Link key={r.to} to={r.to} className="group flex flex-col rounded-2xl border border-line bg-card p-6 transition-shadow hover:shadow-soft">
+           <Link key={r.to} to={r.to} className="group flex min-w-[16rem] snap-start flex-col rounded-2xl border border-line bg-card p-5 transition-shadow hover:shadow-soft md:min-w-0 md:p-6">
             <span className="type-eyebrow text-accent-terracotta">{r.kind}</span>
             <h3 className="mt-3 font-display text-2xl leading-snug text-ink-body">{r.title}</h3>
             <p className="mt-2 flex-1 text-sm text-ink-soft">{r.body}</p>

@@ -86,8 +86,6 @@ type Verdict = "go" | "wait" | "no";
 
 function VerdictCard({
   verdict,
-  headline,
-  reason,
   numbers,
   askCoach,
 }: {
@@ -98,21 +96,12 @@ function VerdictCard({
   askCoach: string;
 }) {
   const navigate = useNavigate();
-  const tone =
-    verdict === "go"
-      ? "bg-sage/10 ring-sage/40 text-sage"
-      : verdict === "wait"
-        ? "bg-butter/25 ring-butter/50 text-ink"
-        : "bg-terracotta/10 ring-terracotta/40 text-terracotta";
-  const badge = verdict === "go" ? "Go for it" : verdict === "wait" ? "Wait / rethink" : "Don't do it";
+  const tone = verdict === "go" ? "bg-sage/10 ring-sage/40" : verdict === "wait" ? "bg-butter/25 ring-butter/50" : "bg-terracotta/10 ring-terracotta/40";
   return (
     <div className={`rounded-2xl ring-1 p-5 ${tone}`}>
-      <div className="flex items-center justify-between mb-2">
-        <span className="type-label">Where the numbers lean</span>
-        <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-cream/70 text-ink">{badge}</span>
-      </div>
-      <h3 className="font-display text-2xl text-ink leading-tight">{headline}</h3>
-      <p className="text-sm text-ink-soft mt-2">{reason}</p>
+      <div className="type-label text-ink-soft">Where the numbers lean</div>
+      <h3 className="mt-2 font-display text-2xl text-ink leading-tight">The modelled direction follows the figures below.</h3>
+      <p className="mt-2 text-sm text-ink-soft">Rule: compare complete costs and assumptions; for an emergency fund, compare liquid cash with the six-month target.</p>
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-4">
         {numbers.map((n) => (
           <div key={n.label} className="rounded-lg bg-cream/70 ring-1 ring-line/50 px-3 py-2">

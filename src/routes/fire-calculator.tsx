@@ -61,6 +61,7 @@ function FireCalc() {
       <p className="text-ink-soft">
         If your annual expenses are ₹9L, your FIRE number is roughly 25 × ₹9L = ₹2.25 Cr in today's rupees. The 25× multiplier comes from the 4% safe withdrawal rate — the amount you can pull from a diversified portfolio each year with a very high chance of the money outlasting a 30-year retirement. Vybe Money then inflates that number to the year you actually plan to stop working.
       </p>
+      <p className="mt-4 text-sm text-ink-soft">25× yearly expenses is the 4% rule of thumb. At 3.5%, closer to Indian conditions, it is about 29×.</p>
 
       <h2 className="font-display text-2xl mt-8">Coast FIRE — the earlier milestone</h2>
       <p className="text-ink-soft">
