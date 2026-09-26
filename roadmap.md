@@ -6,7 +6,7 @@
 
 # Round 2 — Full-site premium revamp (stop for review after each)
 - [x] Pass A: design system tokens, header, hero composition, quiz + EXAMPLE preview
-- [ ] Pass B: homepage journey (diagram, showcase rows, interlude, privacy, life stages, footer)
+- [x] Pass B: homepage journey (diagram, showcase rows, interlude, privacy, life stages, footer)
 - [ ] Pass C: score reveal, share card, methodology
 - [ ] Pass D: calculators + app pages
 - [ ] Pass E: editorial pages + full QA
