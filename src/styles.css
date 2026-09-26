@@ -82,42 +82,48 @@
 
   /* Vybe palette — warm paper, ink text, ink-teal primary, amber "moment".
      Deliberately not the blue/green every Indian fintech defaults to. */
-  --cream: #fdfcf7;          /* paper base */
-  --cream-2: #f6f3e9;
-  --sage: #0e5c55;           /* primary accent — deep ink-teal */
-  --sage-soft: #e2eeec;
+  --cream: #faf9f5;          /* warm paper base */
+  --cream-2: #f2eee7;        /* soft beige section */
+  --sage: #1f4b3f;           /* primary accent — forest */
+  --sage-soft: #e9eee1;      /* very pale sage */
   --sage-glow: #2e7d5b;
   --terracotta: #c4553b;
   --terracotta-soft: #f7e7e2;
   --butter: #f6e3bc;
   --blush: #f2e0dc;
   --sky: #dde9ef;
-  --ink: #1a1a17;            /* warm near-black, never pure black */
-  --ink-soft: #6b6b60;       /* muted secondary */
-  --line: #e6e2d6;
+  --ink: #171717;            /* deep charcoal */
+  --ink-2: #242421;          /* secondary charcoal */
+  --ink-soft: #77746e;       /* muted text */
+  --line: #dedad2;           /* subtle rule */
 
   /* Deep "number moment" surface */
-  --inkwell: #14150f;
-  --inkwell-2: #1f211a;
-  --inkwell-line: #35382e;
-  --on-inkwell: #f7f5ec;
-  --on-inkwell-soft: #a8a89b;
+  --inkwell: #171717;
+  --inkwell-2: #242421;
+  --inkwell-line: #3a3935;
+  --on-inkwell: #faf9f5;
+  --on-inkwell-soft: #a9a59d;
 
-  /* Band semantics: clay (finding your feet) -> amber (coping/on track) -> jade (secure) */
+  /* Band semantics */
   --jade: #2e7d5b;
   --jade-soft: #e2f0e9;
-  --amber: #e8a33d;          /* the moment colour — score numeral + share card */
-  --clay: #c4553b;           /* muted clay, not alarm red */
+  --amber: #d99a3a;          /* score moments only */
+  --clay: #c4553b;
 
-  /* ---- Five-surface ladder ------------------------------------------- */
-  --surface-cream: #fdfcf7;            /* base brand surface */
-  --surface-sand: #f4efe3;             /* alternate light surface */
-  --surface-terracotta-tint: #f7e7dd;  /* warm tinted panel */
-  --surface-green-tint: #e8efe7;       /* cool tinted panel */
-  --surface-ink: #1b2a24;              /* dark moment — forest-black, never #000 */
-  --accent-forest: #1f4b3f;            /* primary accent, CTAs */
-  --accent-terracotta: #c4623d;        /* secondary signal accent */
-  --ink-body: #26332e;                 /* body text, warm near-black */
+  /* ---- Surface ladder ------------------------------------------------ */
+  --surface-cream: #faf9f5;
+  --surface-sand: #f2eee7;
+  --surface-terracotta-tint: #f5ece3;
+  --surface-green-tint: #e9eee1;
+  --surface-ink: #171717;
+  --accent-forest: #1f4b3f;
+  --accent-terracotta: #c4623d;
+  --ink-body: #292925;
+
+  /* ---- Shared system tokens ----------------------------------------- */
+  --page-max: 1240px;
+  --shadow-soft: 0 1px 2px rgba(23, 23, 23, 0.04), 0 12px 32px -18px rgba(23, 23, 23, 0.18);
+  --shadow-lift: 0 2px 4px rgba(23, 23, 23, 0.04), 0 40px 80px -40px rgba(23, 23, 23, 0.35);
 
 
 
@@ -144,9 +150,37 @@
   --ring: var(--sage);
 }
 
-/* ---- Surface ladder utilities ------------------------------------------
-   Every homepage section sits on one of these, so no two neighbours match
-   and there are no ambiguous cream voids between them. */
+/* ---- Shared system utilities ------------------------------------------- */
+@utility page-wrap {
+  width: 100%;
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (min-width: 768px) { padding-inline: 2.5rem; }
+}
+@utility shadow-soft { box-shadow: var(--shadow-soft); }
+@utility shadow-lift { box-shadow: var(--shadow-lift); }
+@utility btn-primary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  min-height: 48px; padding-inline: 1.5rem; border-radius: 999px;
+  background: var(--accent-forest); color: var(--cream);
+  font-size: 15px; font-weight: 500; transition: transform .15s ease, background-color .15s ease;
+  &:hover { background: color-mix(in oklch, var(--accent-forest) 88%, black); }
+  &:active { transform: scale(0.98); }
+  &:focus-visible { outline: 2px solid var(--accent-forest); outline-offset: 3px; }
+}
+@utility btn-quiet {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  min-height: 48px; padding-inline: 0.25rem; color: var(--ink);
+  font-size: 15px; font-weight: 500; text-underline-offset: 6px;
+  &:hover { text-decoration: underline; }
+  &:focus-visible { outline: 2px solid var(--accent-forest); outline-offset: 3px; border-radius: 6px; }
+}
+@utility eyebrow {
+  font-size: 11px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-soft);
+}
+
+/* ---- Surface ladder utilities ---------------------------------------- */
 @utility surface-cream { background-color: var(--surface-cream); color: var(--ink-body); }
 @utility surface-sand { background-color: var(--surface-sand); color: var(--ink-body); }
 @utility surface-terracotta-tint { background-color: var(--surface-terracotta-tint); color: var(--ink-body); }
