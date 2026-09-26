@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { motion, useReducedMotion } from "framer-motion";
 import { Download, Link2, Check, ArrowRight, Sparkles } from "lucide-react";
-import { debtFirstPlan, isDebtFirst, type QuizResult } from "@/lib/score-quiz";
+import { ageBandFor, debtFirstPlan, isDebtFirst, type QuizResult } from "@/lib/score-quiz";
 import { encodeScoreCode } from "@/lib/score-code";
 import { ScoreArc } from "@/components/score/ScoreQuiz";
 import { Sparkline } from "@/components/score/Sparkline";
@@ -49,11 +49,11 @@ export function ScoreReveal({
     setCode(
       encodeScoreCode({
         score: result.score,
-        ageBand: "private",
+        ageBand: ageBandFor(age),
         percentile: 0,
       }),
     );
-  }, [ready, result.score]);
+  }, [age, ready, result.score]);
 
 
   if (!ready || result.score <= 0) return null;
