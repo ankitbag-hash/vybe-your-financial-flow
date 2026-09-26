@@ -70,11 +70,11 @@ function VybeScorePage() {
         <div className="mt-4 grid sm:grid-cols-2 gap-3">
           <div className="rounded-2xl bg-cream border border-line p-4">
             <div className="text-sm text-ink-soft">Earning ₹60k/mo · saving ₹8k · no emergency fund</div>
-            <div className="mt-2 font-display text-2xl text-terracotta">41 · Building</div>
+            <div className="num mt-2 text-2xl text-terracotta">41 · Building</div>
           </div>
           <div className="rounded-2xl bg-cream border border-line p-4">
             <div className="text-sm text-ink-soft">Earning ₹90k/mo · saving ₹25k · four months of runway</div>
-            <div className="mt-2 font-display text-2xl text-sage">78 · On track</div>
+            <div className="num mt-2 text-2xl text-sage">78 · On track</div>
           </div>
         </div>
       </div>
@@ -105,7 +105,7 @@ function VybeScorePage() {
 
       <h2 className="font-display text-2xl mt-8">What "good" looks like</h2>
       <p className="text-ink-soft">
-        A Vybe Score of 85+ means you're saving 30%+ of income, running a healthy SIP, have six months of expenses in cash, low-to-zero debt, an age-appropriate equity mix and adequate term cover. Most people start in the 40–60 band. The point isn't perfection — it's knowing which lever to pull first.
+        A Full Vybe Score in the top band means the seven modelled targets are broadly in place: savings, SIPs, emergency cash, debt, retirement, equity mix and life cover. The point isn't perfection — it's knowing which lever to pull first.
       </p>
 
       <h2 className="font-display text-2xl mt-8">Live "what-if" scenarios</h2>

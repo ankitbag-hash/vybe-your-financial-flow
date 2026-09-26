@@ -10,7 +10,6 @@ import { usePercentile } from "@/hooks/use-percentile";
 import { useScoreHistory } from "@/hooks/use-score-history";
 import { downloadScoreCard } from "@/lib/share-card";
 import { track } from "@/lib/analytics";
-import { BadgesRail } from "@/components/BadgesRail";
 import { RealCheckCount } from "@/components/RealCheckCount";
 import { DigestOptIn } from "@/components/DigestOptIn";
 
@@ -71,8 +70,8 @@ export function ScoreReveal({
   const shareUrl = code ? `${SITE}/s/${code}` : `${SITE}/vybe-score`;
   const percentileLine = percentile
     ? percentile.live
-      ? `Better than ${percentile.betterThan}% of people your age who checked.`
-      : `Around the ${ordinal(percentile.betterThan)} mark against our benchmark for your age.`
+      ? `Your result sits around the ${ordinal(percentile.betterThan)} mark in the live comparison.`
+      : `Around the ${ordinal(percentile.betterThan)} mark against the modelled target for your age.`
     : "";
 
   const debtFirst = isDebtFirst(result);
@@ -93,8 +92,8 @@ export function ScoreReveal({
 
   const whatsapp = `https://wa.me/?text=${encodeURIComponent(
     hasDelta
-      ? `My Vybe Score moved ${delta! > 0 ? "+" : ""}${delta} since ${previousLabel} — now ${result.score}, ${band.label}. What's yours? ${shareUrl}`
-      : `My Vybe Score is ${result.score} — ${band.label}. ${percentileLine} What's yours? ${shareUrl}`,
+      ? `My quick estimate moved ${(delta ?? 0) > 0 ? "+" : ""}${delta} since ${previousLabel} — now ${result.score}, ${band.label}. What's yours? ${shareUrl}`
+      : `My quick estimate is ${result.score} — ${band.label}. ${percentileLine} What's yours? ${shareUrl}`,
   )}`;
 
   const revealItem = (delay: number) => ({
@@ -122,7 +121,7 @@ export function ScoreReveal({
         />
         <div className="relative px-5 py-10 sm:px-10 sm:py-12">
           <div className="text-center text-[11px] font-medium uppercase tracking-[0.22em] text-on-inkwell-soft">
-            Your Vybe Score
+            Quick estimate
           </div>
 
           {hasDelta ? (
@@ -136,7 +135,6 @@ export function ScoreReveal({
               </div>
               <div className="mt-1 text-sm text-on-inkwell-soft">
                 since {previousLabel}
-                {history.streak > 1 ? ` · ${history.streak}-month streak` : ""}
               </div>
             </motion.div>
           ) : null}
@@ -321,7 +319,6 @@ export function ScoreReveal({
         </div>
 
         <div className="mx-auto mt-10 max-w-2xl">
-          <BadgesRail />
           <RealCheckCount className="mt-3 text-center" />
         </div>
 

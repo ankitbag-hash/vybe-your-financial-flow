@@ -3,7 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Lock } from "lucide-react";
 import { usePlanner, netWorth } from "@/planner/store";
-import { computeVybeScore } from "@/planner/insights";
+import { computeVybeScore, fullScoreBand } from "@/planner/insights";
 import { DEFAULT_QUIZ } from "@/components/score/ScoreQuiz";
 import { BigStepper } from "@/components/score/BigStepper";
 import { ScoreReveal } from "@/components/score/ScoreReveal";
@@ -97,7 +97,7 @@ export function HeroStory({ initialScore }: { initialScore?: number } = {}) {
           <div className="mx-auto flex min-h-[44px] max-w-6xl flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2 sm:px-6">
             <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-ink-soft">Welcome back</span>
             <span className="text-[14px] text-ink">
-              Your plan score <span className="num text-[16px] text-sage">{savedScore}</span>
+               Your Full Vybe Score <span className="num text-[16px] text-sage">{savedScore}</span>
               {delta !== null && delta !== 0 && previousLabel ? (
                 <span className="num ml-1.5 text-[13px] text-ink-soft">
                   {delta > 0 ? "+" : ""}
@@ -139,7 +139,7 @@ export function HeroStory({ initialScore }: { initialScore?: number } = {}) {
               </p>
             ) : null}
           </div>
-          <HeroComposition />
+           <HeroComposition savedScore={savedScore} />
         </div>
         <div className="page-wrap pb-12">
           <p className="max-w-xl font-display text-[19px] italic leading-snug text-ink-soft sm:text-[22px]">
@@ -248,7 +248,7 @@ export function HeroStory({ initialScore }: { initialScore?: number } = {}) {
             </p>
             <div className="relative mt-6 max-w-md rounded-2xl border border-dashed border-line bg-cream-2/60 p-6">
               <span className="absolute right-4 top-4 rounded-full border border-line bg-cream px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.16em] text-ink-soft">Example</span>
-              <p className="eyebrow">Your Vybe Score</p>
+                 <p className="eyebrow">Quick estimate</p>
               <div className="mt-2 flex items-baseline gap-3">
                 <span className="num text-[64px] leading-none text-ink">78</span>
                 <span className="text-[13px] font-medium uppercase tracking-[0.14em] text-sage">On track</span>
@@ -269,13 +269,13 @@ export function HeroStory({ initialScore }: { initialScore?: number } = {}) {
           <div className="page-wrap pb-8 text-[13px] text-ink-soft">
             {savedScore !== null ? (
               <>
-                Your saved plan scores <span className="num">{savedScore}</span> using every figure you entered; this
+                 Your Full Vybe Score is <span className="num">{savedScore}</span> using every figure you entered; this
                 quick estimate uses four.{" "}
                 <Link to="/methodology" className="underline underline-offset-4">How they differ</Link>
                 {" · "}
               </>
             ) : null}
-            Net worth {fmtINR(netWorth(planner))} · saved on this device.
+             Your plan is saved on this device.
           </div>
         ) : null}
       </section>
@@ -294,8 +294,10 @@ export function HeroStory({ initialScore }: { initialScore?: number } = {}) {
 }
 
 /** The product is the hero visual: a desktop dashboard, a score panel and a phone, overlapping. */
-function HeroComposition() {
+function HeroComposition({ savedScore }: { savedScore: number | null }) {
   const bars = [42, 55, 48, 63, 58, 71, 68, 78];
+  const score = savedScore ?? 78;
+  const band = savedScore === null ? "On track" : fullScoreBand(savedScore).label;
   return (
     <div className="relative mx-auto w-full max-w-[36rem] min-w-0 pb-10 lg:pb-0" aria-hidden>
       {/* desktop */}
@@ -327,10 +329,10 @@ function HeroComposition() {
       <div className="absolute -bottom-2 left-3 w-[13.5rem] rounded-2xl bg-ink p-5 text-cream shadow-lift sm:-left-6 lg:-bottom-10">
         <p className="text-[10px] uppercase tracking-[0.18em] text-on-inkwell-soft">My Vybe</p>
         <div className="mt-1 flex items-baseline gap-2">
-          <span className="num text-[52px] leading-none text-amber">78</span>
-          <span className="text-[11px] uppercase tracking-[0.14em]">On track</span>
+           <span className="num ledger-total text-[52px] leading-none text-amber">{score}</span>
+           <span className="text-[11px] uppercase tracking-[0.14em]">{band}</span>
         </div>
-        <div className="mt-3 h-1 rounded-full bg-inkwell-line"><div className="h-1 w-[78%] rounded-full bg-amber" /></div>
+         <div className="mt-3 h-1 rounded-full bg-inkwell-line"><div className="h-1 rounded-full bg-amber" style={{ width: `${score}%` }} /></div>
         <p className="mt-3 text-[12px] leading-snug text-on-inkwell-soft">Next move: build more runway.</p>
       </div>
       {/* phone */}
@@ -345,7 +347,7 @@ function HeroComposition() {
           <div className="h-1.5 rounded-full bg-sage-soft"><div className="h-1.5 w-5/6 rounded-full bg-sage" /></div>
         </div>
       </div>
-      <p className="absolute -bottom-9 right-0 text-[10px] uppercase tracking-[0.16em] text-ink-soft lg:-bottom-16">Illustrative product view</p>
+       <p className="absolute -bottom-9 right-0 text-[10px] uppercase tracking-[0.16em] text-ink-soft lg:-bottom-16">{savedScore === null ? "Illustrative product view" : "Your saved plan"}</p>
     </div>
   );
 }

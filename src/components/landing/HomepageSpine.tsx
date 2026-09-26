@@ -23,7 +23,7 @@ const STAGES = [
 ] as const;
 
 const READS = [
-  { kind: "Learn", title: "What your Vybe Score measures", body: "Four pillars, their weights, and what each one can't see.", to: "/methodology" },
+  { kind: "Learn", title: "How the two scores differ", body: "A four-input Quick estimate, then seven benchmarks in your Full Vybe Score.", to: "/methodology" },
   { kind: "Playbook", title: "How to spend without losing the future", body: "A payday routine that protects savings first.", to: "/playbooks" },
   { kind: "Story", title: "Why consistency can beat a better return", body: "The quiet maths behind staying invested.", to: "/learn" },
 ] as const;
@@ -36,7 +36,7 @@ export function ScoreMeaning() {
         <div>
           <p className="type-eyebrow text-ink-soft">Example result · not a real user</p>
           <div className="mt-5 flex items-end gap-4 border-b border-line pb-7">
-            <span className="num text-[6.5rem] font-medium leading-[0.8] text-accent-forest sm:text-[8rem]">68</span>
+             <span className="num ledger-total text-[6.5rem] font-medium leading-[0.8] text-accent-forest sm:text-[8rem]">78</span>
             <div className="pb-1">
               <p className="text-sm font-semibold uppercase text-accent-forest">On track</p>
               <p className="mt-1 text-sm text-ink-soft">Illustrative score</p>
