@@ -1,7 +1,9 @@
 import { useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Check, Cloud, Laptop, X } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Surface } from "@/components/Surface";
+import { EXAMPLE_RESULTS, formatExampleInr } from "@/lib/example-profile";
+import { usePlanner } from "@/planner/store";
 
 const INSIGHTS = [
   { n: "01", label: "Your strength", title: "Savings", body: "A steady saving habit is supporting this illustrative result." },
@@ -30,15 +32,17 @@ const READS = [
 
 /* ---------- Result preview: what the score means + next move ---------- */
 export function ScoreMeaning() {
+  const hasSavedPlan = usePlanner((state) => state.userTouched);
+  if (hasSavedPlan) return null;
   return (
     <Surface surface="sand" innerClassName="max-w-6xl mx-auto">
       <div className="grid gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:items-end">
         <div>
           <p className="type-eyebrow text-ink-soft">Example result · not a real user</p>
           <div className="mt-5 flex items-end gap-4 border-b border-line pb-7">
-             <span className="num ledger-total text-[6.5rem] font-medium leading-[0.8] text-accent-forest sm:text-[8rem]">78</span>
+             <span className="num example-score ledger-total font-medium leading-[0.8] text-accent-forest">{EXAMPLE_RESULTS.full.overall}</span>
             <div className="pb-1">
-              <p className="text-sm font-semibold uppercase text-accent-forest">On track</p>
+               <p className="text-sm font-semibold uppercase text-accent-forest">{EXAMPLE_RESULTS.band.label}</p>
               <p className="mt-1 text-sm text-ink-soft">Illustrative score</p>
             </div>
           </div>
@@ -124,28 +128,31 @@ function Bars({ values }: { values: number[] }) {
   );
 }
 
-function ShowcaseRow({ row, index }: { row: Row; index: number }) {
+function ShowcaseRow({ row, index, compact = false }: { row: Row; index: number; compact?: boolean }) {
   const [value, setValue] = useState(index === 0 ? 5000 : index === 1 ? 5 : index === 2 ? 18400 : 7200);
   const display = index === 0 ? `+₹${(value * 728 / 100000).toFixed(1)} L` : index === 1 ? `${2049 - value}` : index === 2 ? `₹${value.toLocaleString("en-IN")}` : `+₹${value.toLocaleString("en-IN")}`;
   const min = index === 0 ? 1000 : index === 1 ? 1 : index === 2 ? 5000 : 1000;
   const max = index === 0 ? 25000 : index === 1 ? 10 : index === 2 ? 50000 : 25000;
   const step = index === 0 ? 1000 : index === 1 ? 1 : index === 2 ? 1000 : 500;
-  return <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16"><div className={index % 2 ? "lg:order-2" : ""}><h2 className="type-h2 text-ink-body">{row.q}</h2><p className="mt-4 max-w-md type-body-lg text-ink-soft">{row.body}</p><label className="mt-6 block max-w-sm text-xs font-medium text-ink-soft"><span className="flex justify-between"><span>{index === 0 ? "Extra each month" : index === 1 ? "Years earlier" : index === 2 ? "Free to spend" : "Monthly change"}</span><span className="num amount text-ink">{index === 1 ? value : `₹${value.toLocaleString("en-IN")}`}</span></span><input className="vybe mt-3" type="range" min={min} max={max} step={step} value={value} onChange={(e) => setValue(Number(e.target.value))} /></label><Link to={row.to} className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent-forest underline underline-offset-4">Open the full calculator <ArrowRight className="h-4 w-4" /></Link></div><div className="relative pb-10 pr-8 sm:pr-16"><DeviceFrame kind="desktop"><p className="text-[10px] uppercase text-ink-soft">Example result · not a real user</p><p className="mt-3 text-xs uppercase text-ink-soft">{row.label}</p><p className="num ledger-total amount mt-1 inline-block text-3xl font-medium text-ink-body sm:text-4xl">{row.big}</p><p className="mt-2 text-xs text-ink-soft">{row.sub}<sup>1</sup></p><div className="mt-5 border-t border-line pt-4"><Bars values={row.bars} /></div><p className="mt-3 text-[10px] text-ink-soft">¹ Illustrative example; assumptions shown above.</p></DeviceFrame><div className="absolute bottom-0 right-0"><DeviceFrame kind="phone"><p className="text-[10px] uppercase text-ink-soft">{row.phoneLabel}</p><p className="num amount mt-1 text-2xl font-medium text-accent-forest">{display}</p><p className="mt-3 text-[10px] text-ink-soft">Example result · not a real user</p></DeviceFrame></div></div></div>;
+  return <div className={`grid items-center gap-8 ${compact ? "" : "lg:grid-cols-2 lg:gap-16"}`}><div className={index % 2 && !compact ? "lg:order-2" : ""}><h2 className="type-h2 text-ink-body">{row.q}</h2><p className="mt-3 max-w-md type-body text-ink-soft">{row.body}</p><label className="mt-5 block max-w-sm text-xs font-medium text-ink-soft"><span className="flex justify-between"><span>{index === 0 ? "Extra each month" : index === 1 ? "Years earlier" : index === 2 ? "Free to spend" : "Monthly change"}</span><span className="num amount text-ink">{index === 1 ? value : `₹${value.toLocaleString("en-IN")}`}</span></span><input className="vybe mt-3" type="range" min={min} max={max} step={step} value={value} onChange={(e) => setValue(Number(e.target.value))} /></label><Link to={row.to} className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent-forest underline underline-offset-4">Open the full calculator <ArrowRight className="h-4 w-4" /></Link></div><div className="relative"><DeviceFrame kind="desktop"><p className="type-label text-ink-soft">Example result · not a real user</p><p className="mt-3 text-xs uppercase text-ink-soft">{row.label}</p><p className="num ledger-total amount mt-1 inline-block text-3xl font-medium text-ink-body sm:text-4xl">{row.big}</p><p className="mt-2 text-xs text-ink-soft">{row.sub}<sup>1</sup></p><div className="mt-5 border-t border-line pt-4"><Bars values={row.bars} /></div><p className="mt-3 text-[10px] text-ink-soft">¹ Illustrative example; assumptions shown above.</p><div className="mt-4 border-t border-line pt-3"><p className="type-label text-ink-soft">{row.phoneLabel}</p><p className="num amount mt-1 text-xl text-accent-forest">{display}</p></div></DeviceFrame></div></div>;
 }
 
 type Row = { q: string; body: string; to: string; cta: string; label: string; big: string; sub: string; phoneLabel: string; phoneBig: string; bars: number[] };
 const ROWS: Row[] = [
-  { q: "What if you save ₹5,000 more?", body: "See how a slightly bigger SIP compounds into a different future.", to: "/sip-calculator", cta: "Open SIP calculator", label: "Corpus in 20 years", big: "₹1.42 Cr", sub: "at ₹20,000/mo · 12% assumed", phoneLabel: "Extra from +₹5,000", phoneBig: "+₹36.4 L", bars: [8, 14, 22, 33, 48, 68, 94] },
-  { q: "Retire five years earlier?", body: "Find the number that makes work optional, and the date you reach it.", to: "/fire-calculator", cta: "Open FIRE calculator", label: "FIRE number", big: "₹4.8 Cr", sub: "25× yearly expenses", phoneLabel: "Freedom date", phoneBig: "2044", bars: [10, 18, 27, 39, 54, 72, 96] },
-  { q: "Where did your money go?", body: "Split the month into needs, wants and future — and see what is truly free.", to: "/budget-planner", cta: "Open budget planner", label: "Free to spend", big: "₹18,400", sub: "after savings and bills", phoneLabel: "Saved this month", phoneBig: "24%", bars: [40, 22, 18, 12, 30] },
-  { q: "Is your wealth actually growing?", body: "Track assets, loans and investments in one net-worth line.", to: "/net-worth-calculator", cta: "Open net worth", label: "Net worth", big: "₹42.6 L", sub: "+12.4% over 12 months", phoneLabel: "This month", phoneBig: "+₹7,200", bars: [30, 32, 35, 34, 38, 41, 44] },
+  { q: `What if you save ${formatExampleInr(EXAMPLE_RESULTS.sip.extraMonthly, 0)} more?`, body: "See how a slightly bigger SIP compounds into a different future.", to: "/sip-calculator", cta: "Open SIP calculator", label: "Corpus in 20 years", big: formatExampleInr(EXAMPLE_RESULTS.sip.corpus), sub: `${formatExampleInr(EXAMPLE_RESULTS.sip.monthly, 0)}/mo · ${EXAMPLE_RESULTS.sip.rate}% assumed · ${EXAMPLE_RESULTS.sip.years} years`, phoneLabel: `Extra from +${formatExampleInr(EXAMPLE_RESULTS.sip.extraMonthly, 0)}`, phoneBig: `+${formatExampleInr(EXAMPLE_RESULTS.sip.extraCorpus)}`, bars: [8, 14, 22, 33, 48, 68, 94] },
+  { q: "Retire five years earlier?", body: "Find the number that makes work optional, and the date you reach it.", to: "/fire-calculator", cta: "Open FIRE calculator", label: "FIRE number", big: formatExampleInr(EXAMPLE_RESULTS.fire.todayRupees), sub: `${EXAMPLE_RESULTS.fire.multiple}× yearly expenses · today's rupees`, phoneLabel: "Projected at age 55", phoneBig: formatExampleInr(EXAMPLE_RESULTS.fire.projectedCorpus), bars: [10, 18, 27, 39, 54, 72, 96] },
+  { q: "Where did your money go?", body: "Split the month into needs, wants and future — and see what is truly free.", to: "/budget-planner", cta: "Open budget planner", label: "Free to spend", big: formatExampleInr(EXAMPLE_RESULTS.freeToSpend, 0), sub: "after living costs, EMIs and SIP", phoneLabel: "Saved this month", phoneBig: formatExampleInr(EXAMPLE_RESULTS.monthlySavings, 0), bars: [40, 22, 18, 12, 30] },
+  { q: "Is your wealth actually growing?", body: "Track assets, loans and investments in one net-worth line.", to: "/net-worth-calculator", cta: "Open net worth", label: "Net worth", big: formatExampleInr(EXAMPLE_RESULTS.netWorth), sub: "assets minus liabilities", phoneLabel: "Monthly savings", phoneBig: `+${formatExampleInr(EXAMPLE_RESULTS.monthlySavings, 0)}`, bars: [30, 32, 35, 34, 38, 41, 44] },
 ];
 
 export function ShowcaseRows() {
+  const [active, setActive] = useState(0);
   return (
     <Surface surface="green-tint" innerClassName="max-w-6xl mx-auto">
       <p className="type-eyebrow text-accent-forest">Try the decision before you live with it</p>
-      <div className="mt-6 space-y-20 sm:space-y-28">
+      <div className="mt-5 grid grid-cols-4 gap-1 rounded-[10px] border border-line bg-surface-cream p-1 md:hidden" role="tablist" aria-label="Example calculators">{["SIP", "FIRE", "Budget", "Net worth"].map((label, index) => <button key={label} type="button" role="tab" aria-selected={active === index} onClick={() => setActive(index)} className={`min-h-11 rounded-[8px] px-2 text-xs ${active === index ? "bg-accent-forest text-surface-cream" : "text-ink-soft"}`}>{label}</button>)}</div>
+      <div className="mt-6 md:hidden" role="tabpanel"><ShowcaseRow row={ROWS[active] ?? ROWS[0]} index={active} compact /></div>
+      <div className="mt-6 hidden space-y-20 md:block sm:space-y-28">
          {ROWS.map((r, i) => <ShowcaseRow key={r.q} row={r} index={i} />)}
       </div>
     </Surface>
@@ -159,35 +166,6 @@ export function Interlude() {
       <p className="font-display text-5xl leading-[1.05] text-surface-cream sm:text-7xl lg:text-8xl">
         Your money isn't a spreadsheet. <span className="italic text-jade">It's a story.</span>
       </p>
-    </Surface>
-  );
-}
-
-/* ---------- Privacy with diagram ---------- */
-export function PrivacyPromise() {
-  const cols = [
-    { icon: Laptop, title: "On your device", items: ["Quiz answers while you use it signed out", "Your plan, until you choose to sign in"] },
-    { icon: Cloud, title: "In your account (optional)", items: ["Your plan, so it follows you across devices", "Score history, only if you save it"] },
-    { icon: X, title: "Never asked for", items: ["Bank logins", "Phone number", "Figures in reminder emails"] },
-  ];
-  return (
-    <Surface surface="cream" innerClassName="max-w-6xl mx-auto">
-      <div className="max-w-2xl">
-        <p className="type-eyebrow text-accent-forest">Privacy</p>
-        <h2 className="mt-3 type-h2 text-ink-body">Your money should feel private.</h2>
-      </div>
-      <div className="mt-8 grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-3">
-        {cols.map(({ icon: Icon, title, items }, i) => (
-          <div key={title} className="bg-surface-cream p-6">
-            <div className="flex items-center gap-3"><Icon className={`h-5 w-5 ${i === 2 ? "text-accent-terracotta" : "text-accent-forest"}`} strokeWidth={1.5} /><h3 className="text-sm font-semibold text-ink-body">{title}</h3></div>
-            <ul className="mt-4 space-y-2">
-              {items.map((t) => <li key={t} className="flex gap-2 text-sm text-ink-soft">{i === 2 ? <X className="mt-0.5 h-3.5 w-3.5 shrink-0" /> : <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent-forest" />}{t}</li>)}
-            </ul>
-          </div>
-        ))}
-      </div>
-       <Link to="/how-your-data-is-stored" className="mt-5 inline-block text-sm font-semibold text-accent-forest underline underline-offset-4">See exactly how your data is stored →</Link>
-       <p className="mt-8 border-t border-line pt-4 text-xs text-ink-soft">Where our numbers come from: RBI · EPFO · Income Tax Department · SEBI</p>
     </Surface>
   );
 }

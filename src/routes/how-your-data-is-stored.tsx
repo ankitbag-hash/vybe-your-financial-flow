@@ -58,7 +58,7 @@ function Page() {
             href="https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage"
             target="_blank" rel="noopener noreferrer"
             className="underline text-sage"
-          >localStorage</a>, an isolated per-origin store no other website can read. When you sign in, an encrypted copy syncs to our backend so your plan follows you across devices — the payload is opaque bytes; we hold your email for your account, never your salary, savings or holdings.
+          >localStorage</a>, an isolated per-origin store no other website can read. When you sign in, an encrypted copy syncs to our backend so your plan follows you across devices — the payload is opaque bytes; we hold your email for your account, never your salary, savings or holdings. Vybe Coach is the one exception: when you choose to send a question, its text and any numbers you typed are sent to our AI provider to generate the answer.
         </div>
 
         <section className="mt-12">

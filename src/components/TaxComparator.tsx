@@ -45,8 +45,8 @@ function fmtINR(n: number): string {
 }
 
 export function TaxComparator() {
-  const [gross, setGross] = useState(1_500_000);
-  const [ded, setDed] = useState(200_000); // old-regime deductions beyond standard
+  const [gross, setGross] = useState(1_800_000);
+  const [ded, setDed] = useState(250_000); // old-regime deductions beyond standard
 
   const { newTax, oldTax, delta, winner } = useMemo(() => {
     const newTaxable = Math.max(0, gross - 75_000);
@@ -91,12 +91,12 @@ export function TaxComparator() {
         <div className={`rounded-xl bg-cream border p-4 ${winner === "new" ? "border-sage" : "border-line"}`}>
           <div className="text-[10px] font-mono uppercase tracking-widest text-ink-soft">New regime</div>
           <div className="mt-1 font-display text-2xl tabular-nums">{fmtINR(newTax)}</div>
-          {winner === "new" && <div className="mt-1 text-[10px] font-mono uppercase tracking-widest text-sage">Winner</div>}
+           {winner === "new" && <div aria-label="Lower tax: New regime" className="mt-1 text-[10px] font-mono uppercase tracking-widest text-sage">Lower tax</div>}
         </div>
         <div className={`rounded-xl bg-cream border p-4 ${winner === "old" ? "border-sage" : "border-line"}`}>
           <div className="text-[10px] font-mono uppercase tracking-widest text-ink-soft">Old regime</div>
           <div className="mt-1 font-display text-2xl tabular-nums">{fmtINR(oldTax)}</div>
-          {winner === "old" && <div className="mt-1 text-[10px] font-mono uppercase tracking-widest text-sage">Winner</div>}
+           {winner === "old" && <div aria-label="Lower tax: Old regime" className="mt-1 text-[10px] font-mono uppercase tracking-widest text-sage">Lower tax</div>}
         </div>
       </div>
 

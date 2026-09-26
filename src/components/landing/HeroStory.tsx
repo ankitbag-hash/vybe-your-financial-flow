@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Lock } from "lucide-react";
-import { usePlanner, netWorth } from "@/planner/store";
+import { usePlanner } from "@/planner/store";
 import { computeVybeScore, fullScoreBand } from "@/planner/insights";
 import { DEFAULT_QUIZ } from "@/components/score/ScoreQuiz";
 import { BigStepper } from "@/components/score/BigStepper";
@@ -11,6 +11,9 @@ import { computeQuizScore, type QuizInput } from "@/lib/score-quiz";
 import { useDoor } from "@/hooks/use-door";
 import { useScoreHistory } from "@/hooks/use-score-history";
 import { track } from "@/lib/analytics";
+import { EXAMPLE_PROFILE, EXAMPLE_RESULTS, formatExampleInr } from "@/lib/example-profile";
+import { nextMoveForScore } from "@/lib/next-move";
+import { useAuthSession } from "@/hooks/use-auth-session";
 
 function fmtINR(n: number): string {
   const abs = Math.abs(Math.round(n));
@@ -46,7 +49,8 @@ const STEPS: Step[] = [
 export function HeroStory({ initialScore }: { initialScore?: number } = {}) {
   const planner = usePlanner();
   const { preset } = useDoor();
-  const { delta, previousLabel } = useScoreHistory();
+  const { history } = useScoreHistory();
+  const { signedIn } = useAuthSession();
   const reduce = useReducedMotion();
 
   const [input, setInput] = useState<QuizInput>(DEFAULT_QUIZ);
@@ -75,19 +79,17 @@ export function HeroStory({ initialScore }: { initialScore?: number } = {}) {
   }, []);
 
   const hasSavedPlan = planner.userTouched;
+  const showPrivateSavedPlan = signedIn && hasSavedPlan;
   const savedScore = useMemo(
     () => (hasSavedPlan ? Math.round(computeVybeScore(planner).overall) : null),
     [hasSavedPlan, planner],
   );
-  const savedNextMove = useMemo(() => {
-    if (!hasSavedPlan) return null;
-    const weakest = [...computeVybeScore(planner).subs].sort((a, b) => a.score - b.score)[0];
-    const links: Record<string, { to: string; hash?: string }> = {
-      savings: { to: "/plan", hash: "chapter-3" }, emergency: { to: "/budget-planner" }, equity: { to: "/plan", hash: "chapter-4" },
-      retirement: { to: "/fire-calculator" }, insurance: { to: "/playbooks" }, sip: { to: "/sip-calculator" }, debt: { to: "/plan", hash: "chapter-3" },
-    };
-    return weakest ? { text: weakest.note, ...(links[weakest.key] ?? { to: "/plan", hash: "chapter-1" }) } : null;
-  }, [hasSavedPlan, planner]);
+  const savedNextMove = useMemo(
+    () => (hasSavedPlan ? nextMoveForScore(computeVybeScore(planner)) : null),
+    [hasSavedPlan, planner],
+  );
+  const latest = history.points.at(-1) ?? null;
+  const previous = history.points.at(-2) ?? null;
 
   const s = STEPS[step];
   const last = step === STEPS.length - 1;
@@ -109,20 +111,17 @@ export function HeroStory({ initialScore }: { initialScore?: number } = {}) {
 
   return (
     <>
-      {hasSavedPlan && savedScore !== null ? (
+       {showPrivateSavedPlan && savedScore !== null ? (
         <div className="border-b border-line bg-cream-2">
           <div className="mx-auto flex min-h-[44px] max-w-6xl flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2 sm:px-6">
             <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-ink-soft">Welcome back</span>
-            <span className="text-[14px] text-ink">
-               Your Full Vybe Score <span className="num text-[16px] text-sage">{savedScore}</span>
-              {delta !== null && delta !== 0 && previousLabel ? (
-                <span className="num ml-1.5 text-[13px] text-ink-soft">
-                  {delta > 0 ? "+" : ""}
-                  {Math.round(delta)} since {previousLabel}
-                </span>
-              ) : null}
-            </span>
-            {savedNextMove ? <Link to={savedNextMove.to} hash={savedNextMove.hash} className="ml-auto text-[14px] font-medium text-sage underline underline-offset-4">{savedNextMove.text} →</Link> : null}
+             <span className="text-[14px] text-ink">
+               Full Vybe Score <span className="num text-[16px] text-sage">{savedScore}</span>
+               {latest && previous ? (
+                 <span className="num ml-1.5 text-[13px] text-ink-soft">· last check {new Date(latest.t).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}: {previous.s} → {savedScore}</span>
+               ) : null}
+             </span>
+             {savedNextMove ? <Link to={savedNextMove.to} hash={savedNextMove.hash} className="ml-auto text-[14px] font-medium text-sage underline underline-offset-4">{savedNextMove.label} →</Link> : null}
           </div>
         </div>
       ) : null}
@@ -142,8 +141,8 @@ export function HeroStory({ initialScore }: { initialScore?: number } = {}) {
               Get your Vybe Score in 60 seconds — then see what to improve next.
             </p>
             <div className="hero-actions mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <a href="#score" className="btn-primary">Check my Vybe Score <ArrowRight className="h-4 w-4" strokeWidth={1.75} /></a>
-              <a href="#how-vybe-works" className="btn-quiet">Explore how Vybe works</a>
+              {hasSavedPlan ? <Link to="/plan" hash="chapter-4" className="btn-primary">Update this month&apos;s numbers <ArrowRight className="h-4 w-4" strokeWidth={1.75} /></Link> : <a href="#score" className="btn-primary">Check my Vybe Score <ArrowRight className="h-4 w-4" strokeWidth={1.75} /></a>}
+              {hasSavedPlan ? <a href="#score" className="btn-quiet">Retake the quick estimate</a> : <a href="#how-vybe-works" className="btn-quiet">Explore how Vybe works</a>}
             </div>
             <div className="hero-trust mt-8 border-t border-line pt-5"><div className="grid grid-cols-3 gap-4">{[["4", "questions"], ["60", "seconds"], ["0", "bank logins"]].map(([n, label]) => <div key={label}><span className="num block text-3xl">{n}</span><span className="font-mono text-[10px] uppercase text-ink-soft">{label}</span></div>)}</div>
               <p className="mt-4 text-[13px] text-ink-soft">Free · No sign-up · No phone number · No sales calls</p>
@@ -154,7 +153,7 @@ export function HeroStory({ initialScore }: { initialScore?: number } = {}) {
               </p>
             ) : null}
           </div>
-           <div className="hero-composition relative z-10"><HeroComposition savedScore={savedScore} /></div>
+           <div className="hero-composition relative z-10"><HeroComposition savedScore={showPrivateSavedPlan ? savedScore : null} savedNextMove={showPrivateSavedPlan ? savedNextMove?.label : undefined} /></div>
         </div>
         <div className="hero-story-line page-wrap pb-12">
           <p className="max-w-xl font-display text-[19px] italic leading-snug text-ink-soft sm:text-[22px]">
@@ -256,20 +255,20 @@ export function HeroStory({ initialScore }: { initialScore?: number } = {}) {
           </div>
 
           {/* Locked preview — clearly an example, never a fake result. */}
-          <div className="min-w-0 lg:pt-4">
+          {!hasSavedPlan ? <div className="min-w-0 lg:pt-4">
             <p className="eyebrow flex items-center gap-2"><Lock className="h-3.5 w-3.5" strokeWidth={1.5} /> Your score is waiting</p>
             <p className="mt-3 max-w-sm text-[15px] leading-relaxed text-ink-soft">
               Four answers. Then a score, what&apos;s working, and one move to make next.
             </p>
             <div className="relative mt-6 max-w-md rounded-2xl border border-dashed border-line bg-cream-2/60 p-6">
-              <span className="status-tag absolute right-4 top-4 border border-line bg-cream text-ink-soft">Example result · not a real user</span>
-                 <p className="eyebrow">Quick estimate</p>
+              <p className="eyebrow">Quick estimate</p>
+              <span className="status-tag mt-2 border border-line bg-cream text-ink-soft">Example result · not a real user</span>
               <div className="mt-2 flex items-baseline gap-3">
-                <span className="num text-[64px] leading-none text-ink">78</span>
-                <span className="text-[13px] font-medium uppercase tracking-[0.14em] text-sage">On track</span>
+                <span className="num example-score leading-none text-ink">{EXAMPLE_RESULTS.quick.score}</span>
+                <span className="text-[13px] font-medium uppercase tracking-[0.14em] text-sage">{EXAMPLE_RESULTS.quick.band.label}</span>
               </div>
               <dl className="mt-6 divide-y divide-line border-t border-line text-[14px]">
-                {[["Your strength", "Savings"], ["Your opportunity", "Emergency fund"], ["Your next move", "Build more runway"]].map(([k, v]) => (
+                {[["Your strength", EXAMPLE_RESULTS.strength], ["Your opportunity", EXAMPLE_RESULTS.opportunity], ["Your next move", EXAMPLE_RESULTS.nextMove]].map(([k, v]) => (
                   <div key={k} className="flex items-center justify-between gap-4 py-3">
                     <dt className="text-ink-soft">{k}</dt>
                     <dd className="text-right font-medium text-ink">{v}</dd>
@@ -277,7 +276,7 @@ export function HeroStory({ initialScore }: { initialScore?: number } = {}) {
                 ))}
               </dl>
             </div>
-          </div>
+          </div> : <div className="min-w-0 lg:pt-4"><p className="eyebrow">Your saved plan</p><p className="mt-3 text-support text-ink-soft">Your full figures stay inside your plan.</p><Link to="/plan" className="mt-5 inline-flex text-sm font-semibold text-sage underline underline-offset-4">Open your private plan →</Link></div>}
         </div>
 
         {savedScore !== null || hasSavedPlan ? (
@@ -309,9 +308,9 @@ export function HeroStory({ initialScore }: { initialScore?: number } = {}) {
 }
 
 /** The product is the hero visual: a desktop dashboard, a score panel and a phone, overlapping. */
-function HeroComposition({ savedScore }: { savedScore: number | null }) {
-  const bars = [42, 55, 48, 63, 58, 71, 68, 78];
-  const score = savedScore ?? 78;
+function HeroComposition({ savedScore, savedNextMove }: { savedScore: number | null; savedNextMove?: string }) {
+  const bars = [0.68, 0.73, 0.71, 0.79, 0.82, 0.88, 0.94, 1].map((ratio) => Math.round(EXAMPLE_RESULTS.netWorth * ratio));
+  const score = savedScore ?? EXAMPLE_RESULTS.full.overall;
   const band = savedScore === null ? "On track" : fullScoreBand(savedScore).label;
   return (
       <div className="hero-product relative mx-auto w-full max-w-[36rem] min-w-0 pb-10 lg:pb-0" aria-hidden>
@@ -324,17 +323,17 @@ function HeroComposition({ savedScore }: { savedScore: number | null }) {
         <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-6 p-5 sm:p-7">
           <div className="min-w-0">
             <p className="eyebrow">Net worth</p>
-            <p className="num mt-1 text-[26px] text-ink sm:text-[32px]">₹42.6 L</p>
-            <p className="num text-[12px] text-sage">+₹7,200 this month</p>
+             <p className="num mt-1 text-[26px] text-ink sm:text-[32px]">{formatExampleInr(EXAMPLE_RESULTS.netWorth)}</p>
+             <p className="num text-[12px] text-sage">+{formatExampleInr(EXAMPLE_RESULTS.monthlySavings, 0)} this month</p>
             <div className="mt-5 flex h-24 items-end gap-1.5">
-              {bars.map((h, i) => (
-                 <span key={i} className={`hero-bar flex-1 rounded-t-sm ${i === bars.length - 1 ? "bg-sage" : "bg-sage-soft"}`} style={{ height: `${h}%`, animationDelay: `${1.22 + i * .06}s` }} />
+               {bars.map((amount, i) => (
+                  <span key={i} className={`hero-bar flex-1 rounded-t-sm ${i === bars.length - 1 ? "bg-sage" : "bg-sage-soft"}`} style={{ height: `${(amount / EXAMPLE_RESULTS.netWorth) * 100}%`, animationDelay: `${1.22 + i * .06}s` }} />
               ))}
             </div>
             <div className="mt-2 flex justify-between text-[10px] text-ink-soft"><span>Jan</span><span>Aug</span></div>
           </div>
           <div className="hidden w-28 space-y-3 border-l border-line pl-5 sm:block lg:mr-16">
-            {[["Savings rate", "24%"], ["Runway", "4.2 mo"], ["EMI load", "18%"]].map(([k, v]) => (
+             {[["Savings rate", `${Math.round(EXAMPLE_RESULTS.savingsRate * 100)}%`], ["Runway", `${EXAMPLE_RESULTS.runwayMonths.toFixed(1)} mo`], ["EMI load", `${Math.round(EXAMPLE_RESULTS.emiRate * 100)}%`]].map(([k, v]) => (
               <div key={k}><p className="text-[10px] uppercase tracking-[0.14em] text-ink-soft">{k}</p><p className="num text-[16px] text-ink">{v}</p></div>
             ))}
           </div>
@@ -348,21 +347,21 @@ function HeroComposition({ savedScore }: { savedScore: number | null }) {
            <span className="text-[11px] uppercase tracking-[0.14em]">{band}</span>
         </div>
          <div className="mt-3 h-1 rounded-full bg-inkwell-line"><div className="h-1 rounded-full bg-amber" style={{ width: `${score}%` }} /></div>
-        <p className="mt-3 text-[12px] leading-snug text-on-inkwell-soft">Next move: build more runway.</p>
+         <p className="mt-3 text-[12px] leading-snug text-on-inkwell-soft">Next move: {savedNextMove ?? EXAMPLE_RESULTS.nextMove}.</p>
       </div>
       {/* phone */}
       <div className="hero-phone absolute -right-1 top-28 hidden w-[9.5rem] rounded-[1.6rem] border-[5px] border-ink bg-cream p-3 shadow-lift sm:block lg:-right-6">
         <div className="mx-auto mb-3 h-1 w-8 rounded-full bg-line" />
         <p className="text-[9px] uppercase tracking-[0.16em] text-ink-soft">What if</p>
-        <p className="mt-1 text-[11px] leading-snug text-ink">Save ₹5,000 more a month</p>
-        <p className="num mt-3 text-[20px] text-sage">+₹1.1 Cr</p>
-        <p className="text-[9px] text-ink-soft">by 60 · illustrative</p>
+         <p className="mt-1 text-[11px] leading-snug text-ink">Save {formatExampleInr(EXAMPLE_RESULTS.ageSixty.extraMonthly, 0)} more a month</p>
+         <p className="num mt-3 text-[20px] text-sage">+{formatExampleInr(EXAMPLE_RESULTS.ageSixty.extraCorpus)}</p>
+         <p className="text-[9px] text-ink-soft">12% assumed · by age 60</p>
         <div className="mt-3 space-y-1.5">
           <div className="h-1.5 rounded-full bg-sage-soft"><div className="h-1.5 w-2/3 rounded-full bg-sage/60" /></div>
           <div className="h-1.5 rounded-full bg-sage-soft"><div className="h-1.5 w-5/6 rounded-full bg-sage" /></div>
         </div>
       </div>
-       <p className="absolute -bottom-9 right-0 text-[10px] uppercase tracking-[0.16em] text-ink-soft lg:-bottom-16">{savedScore === null ? "Example result · not a real user" : "Your saved plan"}</p>
+        <p className="absolute -bottom-9 right-0 text-[10px] uppercase tracking-[0.16em] text-ink-soft lg:-bottom-16">{savedScore === null ? "Example result · not a real user" : "Your saved plan · amounts hidden"}</p>
     </div>
   );
 }

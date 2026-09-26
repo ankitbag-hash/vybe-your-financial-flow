@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
+import { EXAMPLE_RESULTS } from "@/lib/example-profile";
 
 /**
  * Live phone-like frames showing three animated micro-visuals of what's
@@ -40,7 +41,7 @@ const FRAMES: {
 
 function ScoreFrame() {
   const reduce = useReducedMotion();
-  const target = 78;
+  const target = EXAMPLE_RESULTS.full.overall;
   const radius = 62;
   const circ = 2 * Math.PI * radius;
   return (

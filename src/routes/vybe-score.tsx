@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CalcPage, calcSchemas, ogImageMeta, SITE } from "@/components/CalcPage";
+import { EXAMPLE_PROFILE, EXAMPLE_RESULTS, formatExampleInr } from "@/lib/example-profile";
 
 const PATH = "/vybe-score";
 const NAME = "Vybe Score — Your Financial Health in One Number";
@@ -67,15 +68,10 @@ function VybeScorePage() {
           <div className="rounded-full bg-sage/20 text-sage px-3 py-1.5 text-center">66–85 · On track</div>
           <div className="rounded-full bg-sage/40 text-cream px-3 py-1.5 text-center">86–100 · Secure</div>
         </div>
-        <div className="mt-4 grid sm:grid-cols-2 gap-3">
-          <div className="rounded-2xl bg-cream border border-line p-4">
-            <div className="text-sm text-ink-soft">Earning ₹60k/mo · saving ₹8k · no emergency fund</div>
-            <div className="num mt-2 text-2xl text-terracotta">41 · Building</div>
-          </div>
-          <div className="rounded-2xl bg-cream border border-line p-4">
-            <div className="text-sm text-ink-soft">Earning ₹90k/mo · saving ₹25k · four months of runway</div>
-            <div className="num mt-2 text-2xl text-sage">78 · On track</div>
-          </div>
+        <div className="mt-4 rounded-2xl bg-cream border border-line p-4">
+          <div className="type-label text-ink-soft">Example result · not a real user</div>
+          <div className="mt-2 text-sm text-ink-soft">Age {EXAMPLE_PROFILE.age} · {formatExampleInr(EXAMPLE_PROFILE.takeHomePay, 0)}/mo take-home · {formatExampleInr(EXAMPLE_RESULTS.monthlySavings, 0)}/mo saved</div>
+          <div className="num mt-2 text-2xl text-sage">{EXAMPLE_RESULTS.full.overall} · {EXAMPLE_RESULTS.band.label}</div>
         </div>
       </div>
 

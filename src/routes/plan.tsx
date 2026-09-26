@@ -44,6 +44,8 @@ export const Route = createFileRoute("/plan")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Your five-chapter plan · Vybe Money" },
+      { name: "twitter:description", content: "One private, encrypted planner across five chapters — net worth, flow, SIPs, score, cards." },
       { property: "og:url", content: `${SITE}/plan` },
     ],
     links: [{ rel: "canonical", href: `${SITE}/plan` }],
