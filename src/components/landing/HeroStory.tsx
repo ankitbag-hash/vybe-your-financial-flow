@@ -13,6 +13,7 @@ import { useScoreHistory } from "@/hooks/use-score-history";
 import { track } from "@/lib/analytics";
 import { EXAMPLE_PROFILE, EXAMPLE_RESULTS, formatExampleInr } from "@/lib/example-profile";
 import { nextMoveForScore } from "@/lib/next-move";
+import { useAuthSession } from "@/hooks/use-auth-session";
 
 function fmtINR(n: number): string {
   const abs = Math.abs(Math.round(n));
@@ -49,6 +50,7 @@ export function HeroStory({ initialScore }: { initialScore?: number } = {}) {
   const planner = usePlanner();
   const { preset } = useDoor();
   const { history } = useScoreHistory();
+  const { signedIn } = useAuthSession();
   const reduce = useReducedMotion();
 
   const [input, setInput] = useState<QuizInput>(DEFAULT_QUIZ);
@@ -77,6 +79,7 @@ export function HeroStory({ initialScore }: { initialScore?: number } = {}) {
   }, []);
 
   const hasSavedPlan = planner.userTouched;
+  const showPrivateSavedPlan = signedIn && hasSavedPlan;
   const savedScore = useMemo(
     () => (hasSavedPlan ? Math.round(computeVybeScore(planner).overall) : null),
     [hasSavedPlan, planner],
@@ -108,7 +111,7 @@ export function HeroStory({ initialScore }: { initialScore?: number } = {}) {
 
   return (
     <>
-      {hasSavedPlan && savedScore !== null ? (
+       {showPrivateSavedPlan && savedScore !== null ? (
         <div className="border-b border-line bg-cream-2">
           <div className="mx-auto flex min-h-[44px] max-w-6xl flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2 sm:px-6">
             <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-ink-soft">Welcome back</span>
@@ -150,7 +153,7 @@ export function HeroStory({ initialScore }: { initialScore?: number } = {}) {
               </p>
             ) : null}
           </div>
-           <div className="hero-composition relative z-10"><HeroComposition savedScore={savedScore} savedNextMove={savedNextMove?.label} /></div>
+           <div className="hero-composition relative z-10"><HeroComposition savedScore={showPrivateSavedPlan ? savedScore : null} savedNextMove={showPrivateSavedPlan ? savedNextMove?.label : undefined} /></div>
         </div>
         <div className="hero-story-line page-wrap pb-12">
           <p className="max-w-xl font-display text-[19px] italic leading-snug text-ink-soft sm:text-[22px]">

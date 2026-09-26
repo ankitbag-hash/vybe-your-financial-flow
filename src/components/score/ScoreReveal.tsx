@@ -11,6 +11,7 @@ import { downloadScoreCard } from "@/lib/share-card";
 import { track } from "@/lib/analytics";
 import { RealCheckCount } from "@/components/RealCheckCount";
 import { DigestOptIn } from "@/components/DigestOptIn";
+import { nextMoveForKey } from "@/lib/next-move";
 
 const SITE = "https://vybemoney.co.in";
 
@@ -34,15 +35,11 @@ export function ScoreReveal({
   income?: number;
 }) {
   const reduce = useReducedMotion();
-  const { history, record, delta, previousLabel } = useScoreHistory();
+  const { history, delta, previousLabel } = useScoreHistory();
   // Generated after mount only — Math.random() at render would break hydration.
   const [code, setCode] = useState("");
   const [copied, setCopied] = useState(false);
   const [busy, setBusy] = useState(false);
-
-  useEffect(() => {
-    if (ready && result.score > 0) record(result.score);
-  }, [ready, result.score, record]);
 
   useEffect(() => {
     if (!ready || result.score <= 0) return;
@@ -65,7 +62,7 @@ export function ScoreReveal({
 
   const strengths = [...result.pillars].sort((a, b) => b.value - a.value).slice(0, 2);
   const opportunities = [...result.pillars].sort((a, b) => a.value - b.value).slice(0, 2);
-  const nextMove = result.weakest.step;
+  const nextMove = nextMoveForKey(result.weakest.id).label;
 
   const cardInput = {
     score: result.score,

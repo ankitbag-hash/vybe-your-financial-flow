@@ -2188,11 +2188,7 @@ function InsightsModule() {
   const s = usePlanner();
   const score = computeVybeScore(s);
   const band = fullScoreBand(score.overall);
-  const weakest = [...score.subs].sort((a, b) => a.score - b.score)[0];
-  const nextLinks: Record<string, { to: string; hash?: string }> = {
-    savings: { to: "/plan", hash: "chapter-3" }, emergency: { to: "/budget-planner" }, equity: { to: "/plan", hash: "chapter-4" },
-    retirement: { to: "/fire-calculator" }, insurance: { to: "/playbooks" }, sip: { to: "/sip-calculator" }, debt: { to: "/plan", hash: "chapter-3" },
-  };
+  const nextMove = nextMoveForScore(score);
   return (
     <ModuleWrap>
       <ModuleHead emoji="✨" title="Vybe Score & insights" desc="One number that reflects your money health, plus what's driving it." />
@@ -2231,7 +2227,7 @@ function InsightsModule() {
                 <span className="text-[11px] text-ink-soft">target {sub.benchmark}</span>
               </div>
               <Bar pct={sub.score} tone={sub.rating === "excellent" || sub.rating === "good" ? "sage" : sub.rating === "okay" ? "butter" : "terracotta"} />
-              <Link {...(nextLinks[sub.key] ?? { to: "/plan" })} className="mt-2 inline-block text-[11px] leading-snug text-sage underline underline-offset-4">{sub.note} →</Link>
+               <Link {...nextMoveForKey(sub.key)} className="mt-2 inline-block text-[11px] leading-snug text-sage underline underline-offset-4">{nextMoveForKey(sub.key).label} →</Link>
             </div>
           ))}
         </div>
@@ -2239,7 +2235,7 @@ function InsightsModule() {
           Benchmarks blend common Indian personal-finance thumb rules (30% savings, 25% SIP, 6-month emergency fund, 10× life cover, age-based equity mix).
         </p>
       </Card>
-      {weakest ? <div className="mt-4 bg-sage-soft p-5"><p className="eyebrow">Your next move</p><Link {...(nextLinks[weakest.key] ?? { to: "/plan" })} className="mt-2 inline-block font-display text-2xl text-ink underline decoration-sage/40 underline-offset-4">{weakest.note}</Link></div> : null}
+      <div className="mt-4 bg-sage-soft p-5"><p className="eyebrow">Your next move</p><Link to={nextMove.to} hash={nextMove.hash} className="mt-2 inline-block font-display text-2xl text-ink underline decoration-sage/40 underline-offset-4">{nextMove.label} →</Link></div>
     </ModuleWrap>
   );
 }

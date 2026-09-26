@@ -22,7 +22,13 @@ export function nextMoveForSubScore(subScore?: SubScore): NextMove {
   return { key, ...(NEXT_MOVES[key] ?? NEXT_MOVES.savings) };
 }
 
+export function nextMoveForKey(key?: string): NextMove {
+  const normalized = key === "saving" || key === "pace" ? "savings" : key === "room" ? "emergency" : key;
+  const resolved = normalized ?? "savings";
+  return { key: resolved, ...(NEXT_MOVES[resolved] ?? NEXT_MOVES.savings) };
+}
+
 export function nextMoveForScore(score: VybeScore): NextMove {
   const weakest = [...score.subs].sort((a, b) => a.score - b.score)[0];
-  return nextMoveForSubScore(weakest);
+  return nextMoveForKey(weakest?.key);
 }

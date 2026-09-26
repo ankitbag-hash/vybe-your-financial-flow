@@ -248,7 +248,6 @@ function RootComponent() {
       <a href="#main" className="skip-link">Skip to content</a>
       <ScrollProgress />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <RecheckNudge />
       <Outlet />
       <CommandPalette />
       <ProductTour />
