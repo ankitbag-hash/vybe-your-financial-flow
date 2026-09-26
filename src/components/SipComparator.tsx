@@ -45,7 +45,7 @@ export function SipComparator() {
               />
             </div>
             <div className="mt-3 text-[10px] font-mono uppercase tracking-widest text-ink-soft">Projected FV</div>
-            <div className="font-display text-2xl tabular-nums text-ink">{fmtINR(c.fv)}</div>
+            <div className="num text-2xl font-medium text-ink">{fmtINR(c.fv)}</div>
           </div>
         ))}
       </div>

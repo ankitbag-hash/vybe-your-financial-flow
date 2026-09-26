@@ -8,6 +8,6 @@
 - [x] Pass A: design system tokens, header, hero composition, quiz + EXAMPLE preview
 - [x] Pass B: homepage journey (diagram, showcase rows, interlude, privacy, life stages, footer)
 - [x] Pass C: score reveal, share card, methodology
-- [ ] Pass D: calculators + app pages
+- [x] Pass D: calculators + app pages
 - [ ] Pass E: editorial pages + full QA
 Rules: no contact page; modelled benchmark labelled; QA at 390/768/1024/1440 each pass.
