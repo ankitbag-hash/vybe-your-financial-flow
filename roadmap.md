@@ -30,3 +30,10 @@ Rules: no contact page; modelled benchmark labelled; QA at 390/768/1024/1440 eac
 - [x] Part D: one fluid type scale and compact spacing
 - [x] Part E: shorter responsive homepage, calculator order, metadata/copy fixes
 - [x] Final QA: tests, diagnostics, 360/390/412/768/1440, required screenshots and report
+
+## Round 5 — Product density
+- [x] Chart primitives, signed-in money dashboard, score drivers
+- [x] Public preview projection + allocation, life-stage cues
+- [x] What-if before/after, FIRE trajectory, score-history chart
+- [x] Mobile type/spacing tightened
+- [ ] Net worth / portfolio over time — needs saved monthly snapshots (not stored today)

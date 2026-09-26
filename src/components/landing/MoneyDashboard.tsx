@@ -66,7 +66,7 @@ export function MoneyDashboard() {
               ))}
             </dl>
 
-            <div className="mt-6 grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,14rem)]">
+            <div className="mt-6 grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,17rem)]">
               <div className="min-w-0">
                 <p className="eyebrow">What drives your score</p>
                 <ul className="mt-2 divide-y divide-line">

@@ -11,3 +11,4 @@
 - Typography: Fraunces only for editorial/display headings; Inter (`.num`, tabular) for all figures, UI, inputs — legibility of financial data.
 - Homepage narrative sections live in `src/components/landing/HomepageSpine.tsx`; keeping the connected product story together prevents the lower page from fragmenting into unrelated tool promos.
 - Privacy mode is a shared local preference synchronized by a browser event and applied through `.amount`; one control must update every mounted view.
+- Charts: shared SVG primitives in src/components/charts take plain props only; every number comes from existing engines (store, insights, math, score history, EXAMPLE_PROFILE) so visuals never duplicate business logic.

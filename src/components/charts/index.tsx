@@ -44,7 +44,7 @@ export function LineChart({ points, height = 120, label, format = String, target
   );
 }
 
-const DONUT_COLORS = ["var(--accent-forest)", "var(--sage-glow)", "var(--ink-soft)", "var(--clay)", "var(--line)"];
+const DONUT_COLORS = ["var(--accent-forest)", "var(--sage-glow)", "var(--ink-soft)", "var(--clay)", "var(--amber)", "var(--line)"];
 
 export function AllocationDonut({ slices, size = 112, children }: { slices: { label: string; value: number }[]; size?: number; children?: ReactNode }) {
   const total = slices.reduce((a, s) => a + Math.max(0, s.value), 0);
