@@ -82,8 +82,8 @@ export function CalcPage({
 
         <div className="mt-8 flex flex-wrap gap-2">
           <Link
-            to="/"
-            hash={`tab=${plannerTab}`}
+            to="/plan"
+            hash={({ home: "chapter-1", plan: "chapter-2", invest: "chapter-3", insights: "chapter-4", more: "chapter-5", cards: "chapter-5" } as Record<string, string>)[plannerTab] ?? "chapter-1"}
             className="btn-primary"
           >
             {cta} →
