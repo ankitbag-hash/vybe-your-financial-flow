@@ -44,7 +44,7 @@ export function LineChart({ points, height = 120, label, format = String, target
   );
 }
 
-const DONUT_COLORS = ["var(--accent-forest)", "var(--sage)", "var(--ink-soft)", "var(--clay, #b98a6e)", "var(--line)"];
+const DONUT_COLORS = ["var(--accent-forest)", "var(--sage-glow)", "var(--ink-soft)", "var(--clay)", "var(--line)"];
 
 export function AllocationDonut({ slices, size = 112, children }: { slices: { label: string; value: number }[]; size?: number; children?: ReactNode }) {
   const total = slices.reduce((a, s) => a + Math.max(0, s.value), 0);
@@ -91,7 +91,7 @@ export function CashFlow({ income, fixed, variable, investing, fmt }: { income: 
     { k: "Fixed costs", v: fixed, c: "var(--ink-soft)" },
     { k: "Variable spending", v: variable, c: "var(--line-strong, #cfc8b8)" },
     { k: "Investing", v: investing, c: "var(--accent-forest)" },
-    surplus >= 0 ? { k: "Surplus", v: surplus, c: "var(--sage)" } : null,
+    surplus >= 0 ? { k: "Surplus", v: surplus, c: "var(--sage-glow)" } : null,
   ].filter(Boolean) as { k: string; v: number; c: string }[];
   return (
     <div className="min-w-0">

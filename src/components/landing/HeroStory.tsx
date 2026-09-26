@@ -14,6 +14,7 @@ import { track } from "@/lib/analytics";
 import { EXAMPLE_PROFILE, EXAMPLE_RESULTS, formatExampleInr } from "@/lib/example-profile";
 import { nextMoveForScore } from "@/lib/next-move";
 import { useAuthSession } from "@/hooks/use-auth-session";
+import { MoneyDashboard } from "@/components/landing/MoneyDashboard";
 
 function fmtINR(n: number): string {
   const abs = Math.abs(Math.round(n));
@@ -111,23 +112,11 @@ export function HeroStory({ initialScore }: { initialScore?: number } = {}) {
 
   return (
     <>
-       {showPrivateSavedPlan && savedScore !== null ? (
-        <div className="border-b border-line bg-cream-2">
-          <div className="mx-auto flex min-h-[44px] max-w-6xl flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2 sm:px-6">
-            <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-ink-soft">Welcome back</span>
-             <span className="text-[14px] text-ink">
-               Full Vybe Score <span className="num text-[16px] text-sage">{savedScore}</span>
-               {latest && previous ? (
-                 <span className="num ml-1.5 text-[13px] text-ink-soft">· last check {new Date(latest.t).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}: {previous.s} → {savedScore}</span>
-               ) : null}
-             </span>
-             {savedNextMove ? <Link to={savedNextMove.to} hash={savedNextMove.hash} className="ml-auto text-[14px] font-medium text-sage underline underline-offset-4">{savedNextMove.label} →</Link> : null}
-          </div>
-        </div>
-      ) : null}
+      {showPrivateSavedPlan ? <MoneyDashboard /> : null}
 
-      {/* Hero — proposition + the product as the visual */}
-      <section ref={heroRef} className="first-light-hero relative overflow-hidden">
+      {/* Hero — proposition + the product as the visual (public visitors) */}
+      <section ref={heroRef} hidden={showPrivateSavedPlan || undefined} className="first-light-hero relative overflow-hidden">
+
         <div className="first-light-layer" aria-hidden="true" />
         <div className="hero-opening page-wrap grid items-center gap-12 pb-16 pt-10 sm:pt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-10 lg:pb-24 lg:pt-20">
           <div className="relative z-10 min-w-0">
