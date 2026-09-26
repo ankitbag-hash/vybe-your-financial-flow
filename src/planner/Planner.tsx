@@ -77,10 +77,10 @@ export function Stat({
     <div className="min-w-0 border-b border-line py-4 last:border-b-0">
       <div className="text-[10px] font-semibold uppercase tracking-[0.12em] text-ink-soft">
         {label}
-      </dl>
+      </div>
       <div className="num amount text-2xl md:text-[26px] leading-tight text-ink mt-1">
         {value}
-      </div>
+      </dl>
       {sub && <div className="text-[11px] text-ink-soft mt-1">{sub}</div>}
     </div>
   );
