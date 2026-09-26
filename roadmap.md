@@ -22,3 +22,11 @@ Rules: no contact page; modelled benchmark labelled; QA at 390/768/1024/1440 eac
 - [x] Tighten the homepage opening and mobile handoff into the score
 - [x] Remove remaining distracting motion and action-shape inconsistencies
 - [x] Normalize financial numerals and verify key routes
+
+# Round 5 Final — Numbers you can trust, safe decisions, calmer type
+- [ ] Part A: one computed EXAMPLE_PROFILE, replace public example numbers, consistency test
+- [ ] Part B: neutral decision trade-offs, private coach handoff, coach/card/tax disclosures
+- [ ] Part C: one returning-user status band and one shared next-move rule
+- [ ] Part D: one fluid type scale and compact spacing
+- [ ] Part E: shorter responsive homepage, calculator order, metadata/copy fixes
+- [ ] Final QA: tests, diagnostics, 360/390/412/768/1440, required screenshots and report
