@@ -9,3 +9,4 @@
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
 - Typography: Fraunces only for editorial/display headings; Inter (`.num`, tabular) for all figures, UI, inputs — legibility of financial data.
+- Homepage narrative sections live in `src/components/landing/HomepageSpine.tsx`; keeping the connected product story together prevents the lower page from fragmenting into unrelated tool promos.

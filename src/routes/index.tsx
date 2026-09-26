@@ -3,17 +3,11 @@ import { useEffect } from "react";
 import { MarketingNav } from "@/components/MarketingNav";
 import { MarketingFooter } from "@/components/MarketingFooter";
 import { HeroStory } from "@/components/landing/HeroStory";
-import { DoorsStrip } from "@/components/landing/DoorsStrip";
-import { FreedomScrollStory } from "@/components/landing/FreedomScrollStory";
-import { MoneyMindset } from "@/components/landing/MoneyMindset";
-import { SpendingWell } from "@/components/landing/SpendingWell";
 import { StoryStrip } from "@/components/landing/StoryStrip";
-import { ChaptersStrip } from "@/components/landing/ChaptersStrip";
 import { TrustRow } from "@/components/landing/TrustRow";
-import { BenchmarkTicker } from "@/components/landing/BenchmarkTicker";
 import { ConsultationSection } from "@/components/landing/ConsultationSection";
-import { FinalCTA } from "@/components/landing/FinalCTA";
 import { LandingFAQ } from "@/components/landing/LandingFAQ";
+import { FinancialHome, LifeStages, MoneyExplained, PrivacyPromise, ScoreMeaning, WhatIfPreview } from "@/components/landing/HomepageSpine";
 import { FAQS } from "@/lib/marketing-content";
 
 const SITE = "https://vybemoney.co.in";
@@ -106,27 +100,15 @@ function Landing() {
       <MarketingNav />
       {/* 1 · Hero (wash) + 2 · Score reveal (ink) */}
       <HeroStory />
-      {/* 3 · Trust strip (cream) */}
       <TrustRow />
-      {/* 3b · Three doors (sand) */}
-      <DoorsStrip />
-      {/* 4 · Compounding chart (green-tint) */}
-      <FreedomScrollStory />
-      {/* 5 · Behaviour gap (cream) */}
-      <MoneyMindset />
-      {/* 6 · Spending sliders (sand) */}
-      <SpendingWell />
-      {/* 7 · Personas (terracotta-tint) */}
+      <ScoreMeaning />
+      <FinancialHome />
+      <WhatIfPreview />
+      <PrivacyPromise />
       <StoryStrip />
-      {/* 8 · Five chapters (ink) */}
-      <ChaptersStrip />
-      {/* 9 · Benchmark marquee (cream) */}
-      <BenchmarkTicker />
-      {/* 10 · ₹199 consultation (green-tint) */}
+      <LifeStages />
+      <MoneyExplained />
       <ConsultationSection />
-      {/* 11 · Final CTA (wash) */}
-      <FinalCTA />
-      {/* 12 · FAQ (cream) */}
       <LandingFAQ />
       <MarketingFooter />
     </div>
