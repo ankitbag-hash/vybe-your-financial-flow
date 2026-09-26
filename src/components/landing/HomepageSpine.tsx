@@ -201,7 +201,7 @@ export function MoneyExplained() {
         <div><p className="type-eyebrow text-ink-soft">Money, explained</p><h2 className="mt-3 type-h2 text-ink-body">Enough to act. Never enough to bore you.</h2></div>
         <Link to="/learn" className="text-sm font-semibold text-accent-forest underline underline-offset-4">All reads →</Link>
       </div>
-       <div className="scrollbar-none -mr-5 mt-8 flex snap-x gap-3 overflow-x-auto pr-5 md:mr-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:pr-0">
+       <div className="scrollbar-none mt-8 flex max-w-full snap-x gap-3 overflow-x-auto pr-5 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:pr-0">
         {READS.map((r) => (
            <Link key={r.to} to={r.to} className="group flex min-w-[16rem] snap-start flex-col rounded-2xl border border-line bg-card p-5 transition-shadow hover:shadow-soft md:min-w-0 md:p-6">
             <span className="type-eyebrow text-accent-terracotta">{r.kind}</span>
