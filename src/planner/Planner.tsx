@@ -40,6 +40,7 @@ import {
   type Rating,
 } from "./insights";
 import { parseCasFile, parseHoldingsCsv, type ParsedHolding } from "./casImport";
+import { nextMoveForKey, nextMoveForScore } from "@/lib/next-move";
 
 /* ═══════════════════════════════ SHARED UI ═══════════════════════════════ */
 

@@ -98,7 +98,7 @@ function ConsultationPage() {
               href={RAZORPAY_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-sage text-cream font-semibold text-sm hover:bg-sage/90 transition-colors"
+               className="btn-primary"
             >
               Pay ₹199 & book →
             </a>

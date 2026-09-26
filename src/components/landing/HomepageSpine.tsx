@@ -2,8 +2,7 @@ import { useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { Surface } from "@/components/Surface";
-import { EXAMPLE_PROFILE, EXAMPLE_RESULTS, formatExampleInr } from "@/lib/example-profile";
-import { sipFV } from "@/planner/math";
+import { EXAMPLE_RESULTS, formatExampleInr } from "@/lib/example-profile";
 import { usePlanner } from "@/planner/store";
 
 const INSIGHTS = [
@@ -129,13 +128,13 @@ function Bars({ values }: { values: number[] }) {
   );
 }
 
-function ShowcaseRow({ row, index }: { row: Row; index: number }) {
+function ShowcaseRow({ row, index, compact = false }: { row: Row; index: number; compact?: boolean }) {
   const [value, setValue] = useState(index === 0 ? 5000 : index === 1 ? 5 : index === 2 ? 18400 : 7200);
   const display = index === 0 ? `+₹${(value * 728 / 100000).toFixed(1)} L` : index === 1 ? `${2049 - value}` : index === 2 ? `₹${value.toLocaleString("en-IN")}` : `+₹${value.toLocaleString("en-IN")}`;
   const min = index === 0 ? 1000 : index === 1 ? 1 : index === 2 ? 5000 : 1000;
   const max = index === 0 ? 25000 : index === 1 ? 10 : index === 2 ? 50000 : 25000;
   const step = index === 0 ? 1000 : index === 1 ? 1 : index === 2 ? 1000 : 500;
-  return <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16"><div className={index % 2 ? "lg:order-2" : ""}><h2 className="type-h2 text-ink-body">{row.q}</h2><p className="mt-4 max-w-md type-body-lg text-ink-soft">{row.body}</p><label className="mt-6 block max-w-sm text-xs font-medium text-ink-soft"><span className="flex justify-between"><span>{index === 0 ? "Extra each month" : index === 1 ? "Years earlier" : index === 2 ? "Free to spend" : "Monthly change"}</span><span className="num amount text-ink">{index === 1 ? value : `₹${value.toLocaleString("en-IN")}`}</span></span><input className="vybe mt-3" type="range" min={min} max={max} step={step} value={value} onChange={(e) => setValue(Number(e.target.value))} /></label><Link to={row.to} className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent-forest underline underline-offset-4">Open the full calculator <ArrowRight className="h-4 w-4" /></Link></div><div className="relative pb-10 pr-8 sm:pr-16"><DeviceFrame kind="desktop"><p className="text-[10px] uppercase text-ink-soft">Example result · not a real user</p><p className="mt-3 text-xs uppercase text-ink-soft">{row.label}</p><p className="num ledger-total amount mt-1 inline-block text-3xl font-medium text-ink-body sm:text-4xl">{row.big}</p><p className="mt-2 text-xs text-ink-soft">{row.sub}<sup>1</sup></p><div className="mt-5 border-t border-line pt-4"><Bars values={row.bars} /></div><p className="mt-3 text-[10px] text-ink-soft">¹ Illustrative example; assumptions shown above.</p></DeviceFrame><div className="absolute bottom-0 right-0"><DeviceFrame kind="phone"><p className="text-[10px] uppercase text-ink-soft">{row.phoneLabel}</p><p className="num amount mt-1 text-2xl font-medium text-accent-forest">{display}</p><p className="mt-3 text-[10px] text-ink-soft">Example result · not a real user</p></DeviceFrame></div></div></div>;
+  return <div className={`grid items-center gap-8 ${compact ? "" : "lg:grid-cols-2 lg:gap-16"}`}><div className={index % 2 && !compact ? "lg:order-2" : ""}><h2 className="type-h2 text-ink-body">{row.q}</h2><p className="mt-3 max-w-md type-body text-ink-soft">{row.body}</p><label className="mt-5 block max-w-sm text-xs font-medium text-ink-soft"><span className="flex justify-between"><span>{index === 0 ? "Extra each month" : index === 1 ? "Years earlier" : index === 2 ? "Free to spend" : "Monthly change"}</span><span className="num amount text-ink">{index === 1 ? value : `₹${value.toLocaleString("en-IN")}`}</span></span><input className="vybe mt-3" type="range" min={min} max={max} step={step} value={value} onChange={(e) => setValue(Number(e.target.value))} /></label><Link to={row.to} className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent-forest underline underline-offset-4">Open the full calculator <ArrowRight className="h-4 w-4" /></Link></div><div className="relative"><DeviceFrame kind="desktop"><p className="type-label text-ink-soft">Example result · not a real user</p><p className="mt-3 text-xs uppercase text-ink-soft">{row.label}</p><p className="num ledger-total amount mt-1 inline-block text-3xl font-medium text-ink-body sm:text-4xl">{row.big}</p><p className="mt-2 text-xs text-ink-soft">{row.sub}<sup>1</sup></p><div className="mt-5 border-t border-line pt-4"><Bars values={row.bars} /></div><p className="mt-3 text-[10px] text-ink-soft">¹ Illustrative example; assumptions shown above.</p><div className="mt-4 border-t border-line pt-3"><p className="type-label text-ink-soft">{row.phoneLabel}</p><p className="num amount mt-1 text-xl text-accent-forest">{display}</p></div></DeviceFrame></div></div>;
 }
 
 type Row = { q: string; body: string; to: string; cta: string; label: string; big: string; sub: string; phoneLabel: string; phoneBig: string; bars: number[] };
@@ -147,10 +146,13 @@ const ROWS: Row[] = [
 ];
 
 export function ShowcaseRows() {
+  const [active, setActive] = useState(0);
   return (
     <Surface surface="green-tint" innerClassName="max-w-6xl mx-auto">
       <p className="type-eyebrow text-accent-forest">Try the decision before you live with it</p>
-      <div className="mt-6 space-y-20 sm:space-y-28">
+      <div className="mt-5 grid grid-cols-4 gap-1 rounded-[10px] border border-line bg-surface-cream p-1 md:hidden" role="tablist" aria-label="Example calculators">{["SIP", "FIRE", "Budget", "Net worth"].map((label, index) => <button key={label} type="button" role="tab" aria-selected={active === index} onClick={() => setActive(index)} className={`min-h-11 rounded-[8px] px-2 text-xs ${active === index ? "bg-accent-forest text-surface-cream" : "text-ink-soft"}`}>{label}</button>)}</div>
+      <div className="mt-6 md:hidden" role="tabpanel"><ShowcaseRow row={ROWS[active] ?? ROWS[0]} index={active} compact /></div>
+      <div className="mt-6 hidden space-y-20 md:block sm:space-y-28">
          {ROWS.map((r, i) => <ShowcaseRow key={r.q} row={r} index={i} />)}
       </div>
     </Surface>

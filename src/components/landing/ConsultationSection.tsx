@@ -31,7 +31,7 @@ export function ConsultationSection() {
           <div className="mt-6">
             <PressableLink
               to="/consultation"
-              className="inline-flex items-center gap-2 rounded-full bg-accent-terracotta px-6 py-3 text-sm font-semibold text-surface-cream"
+              className="btn-primary"
             >
               Book a ₹199 call →
             </PressableLink>

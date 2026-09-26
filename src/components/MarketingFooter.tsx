@@ -33,7 +33,7 @@ export function MarketingFooter() {
         </div>
       </div>
       <div className="border-t border-inkwell-line px-6 py-5 text-center text-xs text-on-inkwell-soft">
-        © {new Date().getFullYear()} Vybe Money · Education only · no products sold · no fund or stock recommendations · no follow-up calls
+        © {new Date().getFullYear()} Vybe Money · Education only · not investment advice
       </div>
     </footer>
   );

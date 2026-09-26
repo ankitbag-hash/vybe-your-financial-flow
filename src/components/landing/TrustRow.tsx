@@ -1,5 +1,6 @@
 import { Surface } from "@/components/Surface";
 import { ShieldCheck, PhoneOff, Timer, Landmark, Laptop, Cloud } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 
 const PROMISES = [
   { icon: Timer, text: "Your number in 60 seconds" },
@@ -31,7 +32,7 @@ export function TrustRow() {
           </li>
         ))}
       </ul>
-      <a href="https://www.rbi.org.in/" target="_blank" rel="noopener noreferrer" className="mt-4 inline-block text-xs text-ink-soft underline underline-offset-4">Sources: RBI · EPFO · Income Tax Department · SEBI</a>
+      <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs text-ink-soft"><Link to="/how-your-data-is-stored" className="underline underline-offset-4">How your data is stored</Link><a href="https://www.rbi.org.in/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">Sources: RBI · EPFO · Income Tax Department · SEBI</a></div>
     </Surface>
   );
 }
