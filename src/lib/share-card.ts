@@ -118,13 +118,15 @@ export async function downloadShareCard(input: ShareCardInput) {
 /* Never renders a salary or any rupee amount.                         */
 /* ------------------------------------------------------------------ */
 
-const INKWELL = "#0E1512";
-const INKWELL_2 = "#16211C";
-const ON_INK = "#F5F2E9";
-const ON_INK_SOFT = "#93A79B";
-const JADE = "#1FA97C";
-const AMBER = "#E0A23C";
-const CLAY = "#C2724A";
+const PAPER = "#FAF9F5";
+const PAPER_2 = "#F2EEE7";
+const CHAR = "#171717";
+const MUTED = "#77746E";
+const RULE = "#DEDAD2";
+const FOREST = "#1F4B3F";
+const JADE = "#2E7D5B";
+const AMBER = "#D99A3A";
+const CLAY = "#C4553B";
 
 export interface ScoreCardInput {
   score: number;
@@ -152,84 +154,73 @@ export async function generateScoreCard(input: ScoreCardInput): Promise<Blob | n
 
   const accent = bandColor(input.bandId);
 
-  // Background
-  const g = ctx.createLinearGradient(0, 0, 0, H);
-  g.addColorStop(0, INKWELL_2);
-  g.addColorStop(1, INKWELL);
-  ctx.fillStyle = g;
+  // Warm paper
+  ctx.fillStyle = PAPER;
   ctx.fillRect(0, 0, W, H);
-
-  // Soft accent glow behind the number
-  const glow = ctx.createRadialGradient(360, 330, 30, 360, 330, 330);
-  glow.addColorStop(0, accent + "33");
-  glow.addColorStop(1, "rgba(0,0,0,0)");
-  ctx.fillStyle = glow;
-  ctx.fillRect(0, 0, W, H);
+  // Left score panel in soft beige
+  ctx.fillStyle = PAPER_2;
+  ctx.fillRect(0, 0, 520, H);
+  ctx.strokeStyle = RULE;
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(520, 0); ctx.lineTo(520, H); ctx.stroke();
 
   // Wordmark
   ctx.textAlign = "left";
-  ctx.fillStyle = ON_INK;
-  ctx.font = "600 44px 'Fraunces', Georgia, serif";
-  ctx.fillText("vybe", 64, 86);
-  ctx.fillStyle = accent;
-  ctx.fillText(".", 64 + ctx.measureText("vybe").width, 86);
+  ctx.fillStyle = CHAR;
+  ctx.font = "600 40px 'Fraunces', Georgia, serif";
+  ctx.fillText("vybe", 60, 84);
+  ctx.fillStyle = FOREST;
+  ctx.fillText(".", 60 + ctx.measureText("vybe").width, 84);
 
-  ctx.fillStyle = ON_INK_SOFT;
-  ctx.font = "500 17px 'Inter', sans-serif";
-  ctx.fillText("MY VYBE SCORE", 64, 132);
+  ctx.fillStyle = MUTED;
+  ctx.font = "600 16px 'Inter', sans-serif";
+  ctx.fillText("MY VYBE", 60, 128);
 
   // Arc
-  const cx = 320, cy = 340, r = 170;
+  const cx = 260, cy = 350, r = 150;
   ctx.lineCap = "round";
-  ctx.lineWidth = 18;
-  ctx.strokeStyle = "rgba(245,242,233,0.10)";
+  ctx.lineWidth = 14;
+  ctx.strokeStyle = RULE;
   ctx.beginPath();
   ctx.arc(cx, cy, r, Math.PI * 0.78, Math.PI * 2.22);
   ctx.stroke();
-
   const sweep = Math.PI * 1.44 * (Math.max(0, Math.min(100, input.score)) / 100);
   ctx.strokeStyle = accent;
   ctx.beginPath();
   ctx.arc(cx, cy, r, Math.PI * 0.78, Math.PI * 0.78 + sweep);
   ctx.stroke();
 
-  // The number
   ctx.textAlign = "center";
-  ctx.fillStyle = ON_INK;
-  ctx.font = "400 176px 'Inter', sans-serif";
-  ctx.fillText(String(Math.round(input.score)), cx, cy + 58);
-
+  ctx.fillStyle = CHAR;
+  ctx.font = "500 150px 'Inter', sans-serif";
+  ctx.fillText(String(Math.round(input.score)), cx, cy + 50);
   ctx.fillStyle = accent;
-  ctx.font = "600 20px 'Inter', sans-serif";
-  ctx.fillText(input.bandLabel.toUpperCase(), cx, cy + 108);
+  ctx.font = "700 18px 'Inter', sans-serif";
+  ctx.fillText(input.bandLabel.toUpperCase(), cx, cy + 100);
 
-  // One useful insight — no income, savings, EMI or holdings.
-  ctx.fillStyle = ON_INK;
-  ctx.font = "400 42px 'Fraunces', Georgia, serif";
+  // Insight — never income, savings, EMIs or holdings.
   ctx.textAlign = "left";
-  ctx.fillText("ONE THING I CAN IMPROVE", 580, 222);
-  ctx.font = "400 38px 'Fraunces', Georgia, serif";
-  wrap(ctx, input.insight, 580, 285, 540, 48);
+  ctx.fillStyle = FOREST;
+  ctx.font = "700 15px 'Inter', sans-serif";
+  ctx.fillText("ONE THING I CAN IMPROVE", 580, 150);
+  ctx.fillStyle = CHAR;
+  ctx.font = "400 40px 'Fraunces', Georgia, serif";
+  wrap(ctx, input.insight, 580, 215, 560, 52);
 
-  ctx.font = "500 16px 'Inter', sans-serif";
-  ctx.fillStyle = ON_INK_SOFT;
-  ctx.fillText("FREE · 60 SECONDS · NO SIGN-UP", 580, 500);
+  ctx.fillStyle = MUTED;
+  ctx.font = "500 18px 'Inter', sans-serif";
+  ctx.fillText("What's yours? Free · 60 seconds · No sign-up", 580, 500);
 
   // Footer
-  ctx.strokeStyle = "rgba(245,242,233,0.14)";
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(64, 550);
-  ctx.lineTo(W - 64, 550);
-  ctx.stroke();
-
-  ctx.fillStyle = ON_INK;
-  ctx.font = "500 22px 'Inter', sans-serif";
-  ctx.fillText("vybemoney.co.in", 64, 596);
-  ctx.fillStyle = ON_INK_SOFT;
-  ctx.font = "500 15px 'Inter', sans-serif";
+  ctx.strokeStyle = RULE;
+  ctx.beginPath(); ctx.moveTo(580, 540); ctx.lineTo(W - 60, 540); ctx.stroke();
+  ctx.fillStyle = FOREST;
+  ctx.font = "600 22px 'Inter', sans-serif";
+  ctx.fillText("vybemoney.co.in", 580, 584);
+  ctx.fillStyle = MUTED;
+  ctx.font = "500 13px 'Inter', sans-serif";
   ctx.textAlign = "right";
-  ctx.fillText("EDUCATION ONLY · NOT ADVICE", W - 64, 596);
+  ctx.fillText("EDUCATION ONLY · NOT ADVICE", W - 60, 584);
 
   return await new Promise((resolve) => canvas.toBlob((b) => resolve(b), "image/png"));
 }
