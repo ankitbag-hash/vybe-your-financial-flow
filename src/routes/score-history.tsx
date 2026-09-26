@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageTransition } from "@/components/motion/PageTransition";
 import { MarketingNav } from "@/components/MarketingNav";
 import { MarketingFooter } from "@/components/MarketingFooter";
-import { Sparkline } from "@/components/score/Sparkline";
+import { LineChart } from "@/components/charts";
 import { useScoreHistory, monthLabel } from "@/hooks/use-score-history";
 import { bandFor } from "@/lib/score-quiz";
 import { canonical } from "@/lib/site";
@@ -76,8 +76,11 @@ function ScoreHistoryPage() {
                     </div>
                   ) : null}
                 </div>
-                <Sparkline points={history.points} width={160} height={48} showDots />
+                {points[1] ? <div className="text-right"><div className="text-[10px] font-mono uppercase tracking-widest text-ink-soft">Previous</div><div className="num text-2xl text-ink-soft">{points[1].s}</div></div> : null}
               </div>
+              {history.points.length >= 2 ? (
+                <div className="mt-5"><LineChart label="Vybe Score over time" points={history.points.map((p) => ({ x: p.m ? monthLabel(p.m) : new Date(p.t).toLocaleDateString("en-IN", { month: "short" }), y: p.s }))} height={140} /></div>
+              ) : <p className="mt-4 text-sm text-ink-soft">One check so far — the line appears after your next check.</p>}
               <div className="mt-4 text-sm text-ink-soft">
                 Re-check after your numbers change to see the real movement over time.
               </div>
