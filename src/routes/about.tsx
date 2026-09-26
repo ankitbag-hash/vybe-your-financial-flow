@@ -44,7 +44,8 @@ function AboutPage() {
       <MarketingNav />
 
       <section className="px-4 sm:px-6 py-12 max-w-3xl mx-auto text-ink leading-relaxed">
-        <h1 className="font-display text-4xl sm:text-5xl">Personal finance, without the noise</h1>
+        <p className="eyebrow text-sage">About Vybe</p>
+        <h1 className="mt-3 font-display text-4xl sm:text-6xl leading-[1.05]">Personal finance, without the noise</h1>
         <p className="mt-4 text-ink-soft">
           Managing money in India in 2026 is a strange mix of abundance and overwhelm. Salaries have gone up. So has the noise. There is a UPI app, a broking app, a mutual fund app, a credit-card tracker, a spreadsheet for tax and somewhere in there — a Google Doc titled <em>"goals.docx"</em> that hasn't been opened in months. Vybe Money is built to replace that entire stack with a single, calm home for your money.
         </p>
