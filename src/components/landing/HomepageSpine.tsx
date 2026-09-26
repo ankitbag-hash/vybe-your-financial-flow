@@ -4,9 +4,9 @@ import { ArrowRight, Check, Cloud, Laptop, X } from "lucide-react";
 import { Surface } from "@/components/Surface";
 
 const INSIGHTS = [
-  { n: "01", label: "What's working", title: "Your loans are manageable", body: "Debt takes a small enough share of the month to leave you room." },
-  { n: "02", label: "Needs attention", title: "Your savings pace can rise", body: "A small payday transfer would lift the part of your score with the most room." },
-  { n: "03", label: "Your next move", title: "Move ₹3,000 on payday", body: "One specific action is easier to repeat than a complete financial makeover." },
+  { n: "01", label: "Your strength", title: "Savings", body: "A steady saving habit is supporting this illustrative result." },
+  { n: "02", label: "Your opportunity", title: "Emergency fund", body: "More cash runway would make the plan more resilient." },
+  { n: "03", label: "Your next move", title: "Build more runway", body: "Add to the emergency fund before increasing long-term risk." },
 ] as const;
 
 const BRANCHES = [
@@ -72,7 +72,7 @@ export function FinancialHome() {
         <h2 className="mt-3 type-display text-ink-body">Your money is connected. <span className="italic text-accent-forest">So are your tools.</span></h2>
       </div>
       <div className="mt-12 flex flex-col items-center">
-        <Link to="/vybe-score" className="rounded-full border border-accent-forest bg-accent-forest px-6 py-3 text-sm font-semibold text-surface-cream">Vybe Score</Link>
+        <Link to="/vybe-score" className="rounded-[10px] border border-accent-forest bg-accent-forest px-6 py-3 text-sm font-semibold text-surface-cream">Vybe Score</Link>
         <span className="h-10 w-px bg-line" aria-hidden />
         <div className="relative w-full">
           <span className="absolute left-[16.66%] right-[16.66%] top-0 hidden h-px bg-line md:block" aria-hidden />
@@ -130,7 +130,7 @@ function ShowcaseRow({ row, index }: { row: Row; index: number }) {
   const min = index === 0 ? 1000 : index === 1 ? 1 : index === 2 ? 5000 : 1000;
   const max = index === 0 ? 25000 : index === 1 ? 10 : index === 2 ? 50000 : 25000;
   const step = index === 0 ? 1000 : index === 1 ? 1 : index === 2 ? 1000 : 500;
-  return <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16"><div className={index % 2 ? "lg:order-2" : ""}><h2 className="type-h2 text-ink-body">{row.q}</h2><p className="mt-4 max-w-md type-body-lg text-ink-soft">{row.body}</p><label className="mt-6 block max-w-sm text-xs font-medium text-ink-soft"><span className="flex justify-between"><span>{index === 0 ? "Extra each month" : index === 1 ? "Years earlier" : index === 2 ? "Free to spend" : "Monthly change"}</span><span className="num amount text-ink">{index === 1 ? value : `₹${value.toLocaleString("en-IN")}`}</span></span><input className="vybe mt-3" type="range" min={min} max={max} step={step} value={value} onChange={(e) => setValue(Number(e.target.value))} /></label><Link to={row.to} className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent-forest underline underline-offset-4">Open the full calculator <ArrowRight className="h-4 w-4" /></Link></div><div className="relative pb-10 pr-8 sm:pr-16"><DeviceFrame kind="desktop"><p className="text-xs uppercase text-ink-soft">{row.label}</p><p className="num ledger-total amount mt-1 inline-block text-3xl font-medium text-ink-body sm:text-4xl">{row.big}</p><p className="mt-2 text-xs text-ink-soft">{row.sub}<sup>1</sup></p><div className="mt-5 border-t border-line pt-4"><Bars values={row.bars} /></div><p className="mt-3 text-[10px] text-ink-soft">¹ Illustrative example; assumptions shown above.</p></DeviceFrame><div className="absolute bottom-0 right-0"><DeviceFrame kind="phone"><p className="text-[10px] uppercase text-ink-soft">{row.phoneLabel}</p><p className="num amount mt-1 text-2xl font-medium text-accent-forest">{display}</p><p className="mt-3 text-[10px] text-ink-soft">Illustrative example</p></DeviceFrame></div></div></div>;
+  return <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16"><div className={index % 2 ? "lg:order-2" : ""}><h2 className="type-h2 text-ink-body">{row.q}</h2><p className="mt-4 max-w-md type-body-lg text-ink-soft">{row.body}</p><label className="mt-6 block max-w-sm text-xs font-medium text-ink-soft"><span className="flex justify-between"><span>{index === 0 ? "Extra each month" : index === 1 ? "Years earlier" : index === 2 ? "Free to spend" : "Monthly change"}</span><span className="num amount text-ink">{index === 1 ? value : `₹${value.toLocaleString("en-IN")}`}</span></span><input className="vybe mt-3" type="range" min={min} max={max} step={step} value={value} onChange={(e) => setValue(Number(e.target.value))} /></label><Link to={row.to} className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent-forest underline underline-offset-4">Open the full calculator <ArrowRight className="h-4 w-4" /></Link></div><div className="relative pb-10 pr-8 sm:pr-16"><DeviceFrame kind="desktop"><p className="text-[10px] uppercase text-ink-soft">Example result · not a real user</p><p className="mt-3 text-xs uppercase text-ink-soft">{row.label}</p><p className="num ledger-total amount mt-1 inline-block text-3xl font-medium text-ink-body sm:text-4xl">{row.big}</p><p className="mt-2 text-xs text-ink-soft">{row.sub}<sup>1</sup></p><div className="mt-5 border-t border-line pt-4"><Bars values={row.bars} /></div><p className="mt-3 text-[10px] text-ink-soft">¹ Illustrative example; assumptions shown above.</p></DeviceFrame><div className="absolute bottom-0 right-0"><DeviceFrame kind="phone"><p className="text-[10px] uppercase text-ink-soft">{row.phoneLabel}</p><p className="num amount mt-1 text-2xl font-medium text-accent-forest">{display}</p><p className="mt-3 text-[10px] text-ink-soft">Example result · not a real user</p></DeviceFrame></div></div></div>;
 }
 
 type Row = { q: string; body: string; to: string; cta: string; label: string; big: string; sub: string; phoneLabel: string; phoneBig: string; bars: number[] };
@@ -155,7 +155,7 @@ export function ShowcaseRows() {
 /* ---------- Dark interlude ---------- */
 export function Interlude() {
   return (
-    <Surface surface="ink" grain innerClassName="max-w-5xl mx-auto !py-28 sm:!py-40 text-center">
+    <Surface surface="ink" grain className="lamplight" innerClassName="relative z-10 max-w-5xl mx-auto !py-28 sm:!py-40 text-center">
       <p className="font-display text-5xl leading-[1.05] text-surface-cream sm:text-7xl lg:text-8xl">
         Your money isn't a spreadsheet. <span className="italic text-jade">It's a story.</span>
       </p>
@@ -186,7 +186,8 @@ export function PrivacyPromise() {
           </div>
         ))}
       </div>
-      <Link to="/how-your-data-is-stored" className="mt-5 inline-block text-sm font-semibold text-accent-forest underline underline-offset-4">See exactly how your data is stored →</Link>
+       <Link to="/how-your-data-is-stored" className="mt-5 inline-block text-sm font-semibold text-accent-forest underline underline-offset-4">See exactly how your data is stored →</Link>
+       <p className="mt-8 border-t border-line pt-4 text-xs text-ink-soft">Where our numbers come from: RBI · EPFO · Income Tax Department · SEBI</p>
     </Surface>
   );
 }

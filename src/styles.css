@@ -163,10 +163,10 @@
 @utility shadow-lift { box-shadow: var(--shadow-lift); }
 @utility btn-primary {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-  min-height: 48px; padding-inline: 1.5rem; border-radius: 999px;
+  min-height: 48px; padding-inline: 1.5rem; border-radius: 10px;
   background: var(--accent-forest); color: var(--cream);
-  font-size: 15px; font-weight: 500; transition: transform .15s ease, background-color .15s ease;
-  &:hover { background: color-mix(in oklch, var(--accent-forest) 88%, black); }
+  font-size: 15px; font-weight: 500; transition: transform .18s ease, background-color .18s ease, box-shadow .18s ease;
+  &:hover { background: color-mix(in oklch, var(--accent-forest) 88%, black); transform: translateY(-1px); box-shadow: var(--shadow-soft); }
   &:active { transform: scale(0.98); }
   &:focus-visible { outline: 2px solid var(--accent-forest); outline-offset: 3px; }
 }
@@ -218,13 +218,53 @@
 }
 .surface-ink.grain::before { mix-blend-mode: overlay; opacity: 0.16; }
 
+/* First light: atmosphere remains behind content and costs no network request. */
+.first-light-hero { background: var(--cream); min-height: min(830px, 92svh); }
+.first-light-layer {
+  position: absolute; inset: -3%; pointer-events: none;
+  background-color: var(--cream);
+  background-image: radial-gradient(60% 55% at 18% 8%, rgba(255,214,170,.42), transparent 70%), radial-gradient(55% 50% at 88% 85%, rgba(160,190,165,.22), transparent 72%);
+  opacity: .5;
+}
+@keyframes first-light-drift { from { transform: translate(-3%, -1%) scale(1); } to { transform: translate(3%, 1%) scale(1.04); } }
+@media (min-width:768px) { .first-light-layer { opacity: 1; animation: first-light-drift 45s ease-in-out infinite alternate; will-change: transform; } .hero-offscreen .first-light-layer { animation-play-state: paused; } }
+
+@keyframes hero-rise { from { transform: translateY(10px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes headline-rise { from { transform: translateY(8px); } to { transform: translateY(0); } }
+.hero-headline { animation: headline-rise .6s cubic-bezier(.22,1,.36,1) both; }
+.hero-eyebrow { animation: hero-rise .6s .06s cubic-bezier(.22,1,.36,1) both; }
+.hero-support { animation: hero-rise .65s .18s cubic-bezier(.22,1,.36,1) both; }
+.hero-actions, .hero-trust { animation: hero-rise .65s .3s cubic-bezier(.22,1,.36,1) both; }
+.hero-composition { animation: hero-rise .8s .42s cubic-bezier(.22,1,.36,1) both; }
+@keyframes bar-rise { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+.hero-bar { transform-origin: bottom; animation: bar-rise .55s cubic-bezier(.22,1,.36,1) both; }
+
+.lamplight { position: relative; overflow: hidden; }
+.lamplight::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(45% 60% at 50% 45%, rgba(255,196,140,.10), transparent 70%); }
+.ledger-total { position: relative; padding-bottom: 8px; }
+.ledger-total::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; border-block: 1px solid var(--ink); }
+.statement-header { border-bottom: 1px solid var(--line); padding-bottom: .55rem; font-family: var(--font-mono); font-size: .68rem; letter-spacing: .1em; color: var(--ink-soft); }
+.amount { transition: filter .18s ease; }
+.privacy-hide-amounts .amount { filter: blur(7px); user-select: none; }
+.status-tag { display: inline-flex; border-radius: 4px; background: var(--sage-soft); padding: .25rem .45rem; font-size: .65rem; text-transform: uppercase; letter-spacing: .08em; color: var(--sage); }
+.calculator-module .num.text-4xl,
+.calculator-module .num.text-5xl,
+.calculator-module .num.text-6xl { display: inline-block; padding-bottom: 8px; border-bottom: 3px double var(--ink); }
+.skip-link { position: fixed; left: 1rem; top: -5rem; z-index: 100; border-radius: 10px; background: var(--sage); color: var(--cream); padding: .75rem 1rem; }
+.skip-link:focus { top: 1rem; }
+.site-masthead { border-bottom: 1px solid transparent; box-shadow: none; }
+.site-masthead.is-scrolled { border-bottom-color: var(--line); }
+.pressable { transition: transform .18s ease, box-shadow .18s ease; }
+.pressable:hover { transform: translateY(-1px); box-shadow: var(--shadow-soft); }
+.pressable:active { transform: scale(.98); }
+
 /* ---- Type scale ---------------------------------------------------------
    Real hierarchy: the display leads, H2 follows well behind it. */
 @utility type-display {
   font-family: var(--font-display);
   font-size: 2.5rem;      /* 40px mobile */
   line-height: 1.02;
-  letter-spacing: -0.03em;
+  letter-spacing: 0;
   font-weight: 400;
 }
 @media (min-width: 768px) { .type-display { font-size: 4.5rem; } } /* 72px */
@@ -233,7 +273,7 @@
   font-family: var(--font-display);
   font-size: 1.75rem;     /* 28px */
   line-height: 1.1;
-  letter-spacing: -0.025em;
+  letter-spacing: 0;
   font-weight: 400;
 }
 @media (min-width: 768px) { .type-h2 { font-size: 2.75rem; } }    /* 44px */
@@ -343,6 +383,7 @@
     -webkit-font-smoothing: antialiased;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible { outline: 2px solid var(--sage); outline-offset: 3px; }
   .font-display {
     font-family: var(--font-display);
     letter-spacing: -0.02em;
@@ -451,7 +492,7 @@ input[type="range"].vybe.terracotta::-moz-range-thumb {
   font-weight: 500;
   font-variant-numeric: tabular-nums lining-nums;
   font-feature-settings: "tnum" 1, "lnum" 1;
-  letter-spacing: -0.03em;
+  letter-spacing: 0;
 }
 
 /* Sliders rendered on the deep ink surface */
@@ -484,7 +525,19 @@ input[type="range"].vybe.on-ink::-moz-range-thumb {
   .animate-draw { animation: none !important; }
   .animate-breathe-ring,
   .animate-drift-line { animation: none !important; }
+  .first-light-layer, .hero-headline, .hero-eyebrow, .hero-support, .hero-actions, .hero-trust, .hero-composition, .hero-bar { animation: none !important; transform: none !important; }
   html { scroll-behavior: auto; }
+}
+
+@media (max-width: 767px) {
+  .first-light-hero { min-height: auto; }
+  .hero-product { display: grid; gap: .75rem; padding-bottom: 0; }
+  .hero-product > div { position: relative; inset: auto; width: 100%; }
+  .hero-product > div:nth-of-type(1) { order: 2; }
+  .hero-product > div:nth-of-type(2) { order: 1; }
+  .hero-product > div:nth-of-type(3) { display: block; order: 3; width: 100%; border-width: 1px; border-radius: 10px; }
+  .hero-product > p { position: relative; inset: auto; order: 4; text-align: right; }
+  table { max-width: 100%; }
 }
 
 /* Figures always use Inter, even where a component asks for the display serif. */
@@ -492,6 +545,6 @@ input[type="range"].vybe.on-ink::-moz-range-thumb {
 .font-display.num {
   font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
   font-feature-settings: "tnum" 1, "lnum" 1;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
   font-weight: 500;
 }

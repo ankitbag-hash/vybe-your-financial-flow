@@ -110,10 +110,17 @@ function ItemLink({ i, onClick }: { i: Item; onClick?: () => void }) {
 
 export function MarketingNav() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const reduce = useReducedMotion();
   const path = useRouterState({ select: (s) => s.location.pathname });
   const hasPlan = usePlanner((s) => s.userTouched);
   useEffect(() => setOpen(false), [path]);
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 8);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     return () => {
@@ -122,13 +129,13 @@ export function MarketingNav() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-40 bg-cream">
+    <header className={`site-masthead sticky top-0 z-40 bg-cream ${scrolled ? "is-scrolled" : ""}`}>
       <div className="page-wrap grid h-16 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-4 sm:px-6">
         <Link to="/" className="font-display text-[26px] leading-none text-ink" aria-label="Vybe Money home">
           vybe<span className="text-sage">.</span>
         </Link>
 
-        <nav className="hidden items-center justify-center gap-2 md:flex" aria-label="Main">
+         <nav className="hidden items-center justify-center gap-2 lg:flex" aria-label="Main">
           <Link to="/vybe-score" className={linkCls} activeProps={{ className: "text-ink" }}>Vybe Score</Link>
           <Link to="/plan" className={linkCls} activeProps={{ className: "text-ink" }}>Plan</Link>
           <Dropdown label="Tools" wide>
@@ -147,20 +154,20 @@ export function MarketingNav() {
         </nav>
 
         <div className="col-start-3 flex items-center gap-2">
-          <div className="hidden md:block"><PlainToggle /></div>
+           <div className="hidden lg:block"><PlainToggle /></div>
           <div className="hidden sm:block"><AuthMenu /></div>
           <Link
             to={hasPlan ? "/plan" : "/"}
             hash={hasPlan ? "chapter-1" : "score"}
             className="inline-flex h-11 items-center rounded-[10px] bg-accent-forest px-4 text-[13px] font-medium text-cream sm:px-5 sm:text-[14px]"
           >
-            {hasPlan ? "My plan" : "Check My Score"}
+            {hasPlan ? "My plan" : "Check my Vybe Score"}
           </Link>
           <button
             type="button"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full text-ink md:hidden"
+             className="inline-flex h-11 w-11 items-center justify-center rounded-[10px] text-ink lg:hidden"
             onClick={() => setOpen((v) => !v)}
           >
             {open ? <X className="h-5 w-5" strokeWidth={1.5} /> : <Menu className="h-5 w-5" strokeWidth={1.5} />}
@@ -176,7 +183,7 @@ export function MarketingNav() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setOpen(false)}
-            className="fixed inset-0 top-16 z-40 bg-ink/30 md:hidden"
+             className="fixed inset-0 top-16 z-40 bg-ink/30 lg:hidden"
             aria-hidden
           />
         ) : null}
@@ -187,7 +194,7 @@ export function MarketingNav() {
             animate={{ y: 0 }}
             exit={reduce ? undefined : { y: "100%" }}
             transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-x-0 bottom-0 z-50 max-h-[85dvh] overflow-y-auto border-t border-line bg-cream shadow-lift md:hidden"
+             className="fixed inset-x-0 bottom-0 z-50 max-h-[calc(100svh-4rem)] overflow-y-auto border-t border-line bg-cream shadow-lift lg:hidden"
             role="dialog"
             aria-label="Menu"
           >

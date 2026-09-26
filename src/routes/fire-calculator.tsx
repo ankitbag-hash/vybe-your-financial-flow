@@ -64,7 +64,7 @@ function FireCalc() {
 
       <h2 className="font-display text-2xl mt-8">Coast FIRE — the earlier milestone</h2>
       <p className="text-ink-soft">
-        Coast FIRE is the corpus that, if left untouched, will grow into your full FIRE number by traditional retirement age. If your target is ₹5 Cr at age 60 and you expect 10% real returns, ₹80L at age 35 is already Coast FIRE — you can, in theory, stop investing and coast. It's the psychologically important checkpoint most people reach a decade before FIRE itself.
+        Coast FIRE is the corpus that, if left untouched, will grow into your full FIRE number by traditional retirement age. If your target is ₹5 Cr at age 60 and you expect 10% real returns, ₹80L at age 35 is already Coast FIRE — you can, in theory, stop investing and coast. It is an earlier planning checkpoint before full financial independence.
       </p>
 
       <h2 className="font-display text-2xl mt-8">Why the savings rate matters more than income</h2>

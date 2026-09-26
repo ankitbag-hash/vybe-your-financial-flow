@@ -77,9 +77,7 @@ function ScoreHistoryPage() {
                 <Sparkline points={history.points} width={160} height={48} showDots />
               </div>
               <div className="mt-4 text-sm text-ink-soft">
-                {history.streak > 1
-                  ? `${history.streak} months in a row. That consistency is doing more than any single number.`
-                  : "Come back on the 1st to start a streak."}
+                Re-check after your numbers change to see the real movement over time.
               </div>
             </div>
 

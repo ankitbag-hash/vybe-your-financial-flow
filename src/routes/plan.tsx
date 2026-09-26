@@ -253,14 +253,14 @@ function PlanPage() {
               <button
                 type="button"
                 onClick={() => goto(active + 1)}
-                className="inline-flex items-center gap-2 rounded-full bg-sage text-cream text-sm font-semibold px-5 py-2.5 hover:bg-sage/90 transition-colors"
+                className="inline-flex min-h-11 items-center gap-2 rounded-[10px] bg-sage px-5 py-2.5 text-sm font-semibold text-cream transition-colors hover:bg-sage/90"
               >
                 Next chapter →
               </button>
             ) : (
               <Link
                 to="/calculators"
-                className="inline-flex items-center gap-2 rounded-full bg-sage text-cream text-sm font-semibold px-5 py-2.5 hover:bg-sage/90 transition-colors"
+                className="inline-flex min-h-11 items-center gap-2 rounded-[10px] bg-sage px-5 py-2.5 text-sm font-semibold text-cream transition-colors hover:bg-sage/90"
               >
                 Explore calculators →
               </Link>

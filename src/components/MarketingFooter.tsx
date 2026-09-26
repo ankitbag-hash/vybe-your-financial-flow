@@ -14,7 +14,7 @@ export function MarketingFooter() {
       <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
         <div className="flex flex-col justify-between gap-8 border-b border-inkwell-line pb-12 md:flex-row md:items-end">
           <h2 className="max-w-xl font-display text-4xl leading-tight text-surface-cream sm:text-5xl">Your financial health. <span className="italic text-jade">One number.</span></h2>
-          <Link to="/" hash="score" className="inline-flex min-h-11 items-center gap-2 self-start rounded-full bg-surface-cream px-6 py-3 text-sm font-semibold text-ink-body md:self-auto">Check my Vybe Score <ArrowRight className="h-4 w-4" /></Link>
+          <Link to="/" hash="score" className="inline-flex min-h-11 items-center gap-2 self-start rounded-[10px] bg-surface-cream px-6 py-3 text-sm font-semibold text-ink-body md:self-auto">Check my Vybe Score <ArrowRight className="h-4 w-4" /></Link>
         </div>
         <div className="grid gap-10 pt-12 sm:grid-cols-2 lg:grid-cols-5">
           <div>
