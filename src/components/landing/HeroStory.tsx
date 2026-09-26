@@ -112,37 +112,46 @@ export function HeroStory({ initialScore }: { initialScore?: number } = {}) {
         </div>
       ) : null}
 
-      <section id="score" className="relative scroll-mt-16 bg-cream">
-        <div className="mx-auto grid max-w-6xl gap-10 px-4 pb-14 pt-8 sm:px-6 sm:pt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] lg:gap-16 lg:pb-24 lg:pt-20">
-          {/* Proposition */}
-          <div className="min-w-0 lg:pt-6">
-            <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-ink-soft">
-              VybeMoney · Financial health for India
-            </p>
-            <h1 className="mt-4 font-display text-[2.9rem] font-normal leading-[0.98] tracking-[-0.02em] text-ink sm:text-[4.4rem] lg:text-[5.2rem]">
+      {/* Hero — proposition + the product as the visual */}
+      <section className="relative overflow-hidden wash-warm">
+        <div className="page-wrap grid items-center gap-12 pb-16 pt-10 sm:pt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-10 lg:pb-24 lg:pt-20">
+          <div className="min-w-0">
+            <p className="eyebrow">VybeMoney · Financial health for India</p>
+            <h1 className="mt-5 font-display text-[2.9rem] font-normal leading-[0.98] tracking-[-0.025em] text-ink sm:text-[4.4rem] lg:text-[5.25rem]">
               Your financial health.
               <br />
               <span className="italic text-sage">One number.</span>
             </h1>
-            <p className="mt-5 max-w-md text-[17px] leading-relaxed text-ink-soft sm:text-[19px]">
+            <p className="mt-6 max-w-md text-[17px] leading-relaxed text-ink-body sm:text-[19px]">
               Get your Vybe Score in 60 seconds — then see what to improve next.
             </p>
-            <p className="mt-6 text-[13px] font-medium text-ink">Free · 60 seconds · No sign-up</p>
-            <p className="mt-1.5 text-[13px] text-ink-soft">No phone number · No bank login · No sales calls</p>
-
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <a href="#score" className="btn-primary">Check my Vybe Score <ArrowRight className="h-4 w-4" strokeWidth={1.75} /></a>
+              <a href="#how-vybe-works" className="btn-quiet">Explore how Vybe works</a>
+            </div>
+            <div className="mt-8 border-t border-line pt-5">
+              <p className="text-[13px] font-medium text-ink">Free · 60 seconds · No sign-up</p>
+              <p className="mt-1 text-[13px] text-ink-soft">No phone number · No bank login · No sales calls</p>
+            </div>
             {initialScore ? (
               <p className="mt-6 text-[15px] text-ink">
                 Someone scored <span className="num">{Math.round(initialScore)}</span>. What&apos;s yours?
               </p>
             ) : null}
-
-            <p className="mt-10 hidden border-t border-line pt-5 font-display text-[18px] italic text-ink-soft lg:block">
-              Your money isn&apos;t a spreadsheet. It&apos;s a story.
-            </p>
           </div>
+          <HeroComposition />
+        </div>
+        <div className="page-wrap pb-12">
+          <p className="max-w-xl font-display text-[19px] italic leading-snug text-ink-soft sm:text-[22px]">
+            Your money isn&apos;t a spreadsheet. It&apos;s a story.
+          </p>
+        </div>
+      </section>
 
-          {/* Diagnostic */}
-          <div className="min-w-0 rounded-3xl border border-line bg-card p-5 shadow-[0_24px_60px_-40px_rgba(26,26,23,0.35)] sm:p-7">
+      {/* Diagnostic */}
+      <section id="score" className="relative scroll-mt-16 border-y border-line bg-cream">
+        <div className="page-wrap grid gap-10 py-14 sm:py-20 lg:grid-cols-[minmax(0,30rem)_minmax(0,1fr)] lg:gap-16">
+          <div className="min-w-0 rounded-3xl border border-line bg-card p-5 shadow-soft sm:p-7">
             <div className="flex items-center justify-between">
               <span className="num text-[13px] text-ink">
                 {String(step + 1).padStart(2, "0")} <span className="text-ink-soft">/ 04</span>
@@ -220,37 +229,44 @@ export function HeroStory({ initialScore }: { initialScore?: number } = {}) {
                 type="button"
                 onClick={next}
                 disabled={last && input.takeHome <= 0}
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-ink px-6 text-[15px] font-medium text-cream transition-transform active:scale-[0.98] disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage/50"
+                className="btn-primary disabled:opacity-40"
               >
                 {last ? "Reveal my Vybe Score" : "Continue"}
                 <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
               </button>
             </div>
-
-            {/* Locked preview — never a 0 or a percentile before completion. */}
-            {!revealed ? (
-              <div className="mt-6 flex items-center gap-3 border-t border-line pt-5">
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-cream-2 text-ink-soft">
-                  <Lock className="h-4 w-4" strokeWidth={1.5} />
-                </span>
-                <div className="min-w-0">
-                  <p className="text-[14px] font-medium text-ink">Your score is waiting.</p>
-                  <p className="text-[13px] text-ink-soft">Score, strength, and your one next move.</p>
-                </div>
-              </div>
-            ) : null}
             {!revealed && last && input.takeHome <= 0 ? (
               <p role="alert" className="mt-3 text-[13px] text-clay">Add your monthly take-home to see your score.</p>
             ) : null}
           </div>
 
-          <p className="font-display text-[17px] italic text-ink-soft lg:hidden">
-            Your money isn&apos;t a spreadsheet. It&apos;s a story.
-          </p>
+          {/* Locked preview — clearly an example, never a fake result. */}
+          <div className="min-w-0 lg:pt-4">
+            <p className="eyebrow flex items-center gap-2"><Lock className="h-3.5 w-3.5" strokeWidth={1.5} /> Your score is waiting</p>
+            <p className="mt-3 max-w-sm text-[15px] leading-relaxed text-ink-soft">
+              Four answers. Then a score, what&apos;s working, and one move to make next.
+            </p>
+            <div className="relative mt-6 max-w-md rounded-2xl border border-dashed border-line bg-cream-2/60 p-6">
+              <span className="absolute right-4 top-4 rounded-full border border-line bg-cream px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.16em] text-ink-soft">Example</span>
+              <p className="eyebrow">Your Vybe Score</p>
+              <div className="mt-2 flex items-baseline gap-3">
+                <span className="num text-[64px] leading-none text-ink">78</span>
+                <span className="text-[13px] font-medium uppercase tracking-[0.14em] text-sage">On track</span>
+              </div>
+              <dl className="mt-6 divide-y divide-line border-t border-line text-[14px]">
+                {[["Your strength", "Savings"], ["Your opportunity", "Emergency fund"], ["Your next move", "Build more runway"]].map(([k, v]) => (
+                  <div key={k} className="flex items-center justify-between gap-4 py-3">
+                    <dt className="text-ink-soft">{k}</dt>
+                    <dd className="text-right font-medium text-ink">{v}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
         </div>
 
         {savedScore !== null || hasSavedPlan ? (
-          <div className="mx-auto max-w-6xl px-4 pb-8 text-[13px] text-ink-soft sm:px-6">
+          <div className="page-wrap pb-8 text-[13px] text-ink-soft">
             {savedScore !== null ? (
               <>
                 Your saved plan scores <span className="num">{savedScore}</span> using every figure you entered; this
@@ -274,5 +290,62 @@ export function HeroStory({ initialScore }: { initialScore?: number } = {}) {
         ) : null}
       </div>
     </>
+  );
+}
+
+/** The product is the hero visual: a desktop dashboard, a score panel and a phone, overlapping. */
+function HeroComposition() {
+  const bars = [42, 55, 48, 63, 58, 71, 68, 78];
+  return (
+    <div className="relative mx-auto w-full max-w-[36rem] min-w-0 pb-10 lg:pb-0" aria-hidden>
+      {/* desktop */}
+      <div className="rounded-2xl border border-line bg-card shadow-lift">
+        <div className="flex items-center gap-1.5 border-b border-line px-4 py-2.5">
+          <span className="h-2 w-2 rounded-full bg-line" /><span className="h-2 w-2 rounded-full bg-line" /><span className="h-2 w-2 rounded-full bg-line" />
+          <span className="ml-3 text-[10px] text-ink-soft">vybemoney.co.in/plan</span>
+        </div>
+        <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-6 p-5 sm:p-7">
+          <div className="min-w-0">
+            <p className="eyebrow">Net worth</p>
+            <p className="num mt-1 text-[26px] text-ink sm:text-[32px]">₹42.6 L</p>
+            <p className="num text-[12px] text-sage">+₹7,200 this month</p>
+            <div className="mt-5 flex h-24 items-end gap-1.5">
+              {bars.map((h, i) => (
+                <span key={i} className={`flex-1 rounded-t-sm ${i === bars.length - 1 ? "bg-sage" : "bg-sage-soft"}`} style={{ height: `${h}%` }} />
+              ))}
+            </div>
+            <div className="mt-2 flex justify-between text-[10px] text-ink-soft"><span>Jan</span><span>Aug</span></div>
+          </div>
+          <div className="hidden w-36 space-y-3 border-l border-line pl-5 sm:block">
+            {[["Savings rate", "24%"], ["Runway", "4.2 mo"], ["EMI load", "18%"]].map(([k, v]) => (
+              <div key={k}><p className="text-[10px] uppercase tracking-[0.14em] text-ink-soft">{k}</p><p className="num text-[16px] text-ink">{v}</p></div>
+            ))}
+          </div>
+        </div>
+      </div>
+      {/* score panel */}
+      <div className="absolute -bottom-2 left-3 w-[13.5rem] rounded-2xl bg-ink p-5 text-cream shadow-lift sm:-left-6 lg:-bottom-10">
+        <p className="text-[10px] uppercase tracking-[0.18em] text-on-inkwell-soft">My Vybe</p>
+        <div className="mt-1 flex items-baseline gap-2">
+          <span className="num text-[52px] leading-none text-amber">78</span>
+          <span className="text-[11px] uppercase tracking-[0.14em]">On track</span>
+        </div>
+        <div className="mt-3 h-1 rounded-full bg-inkwell-line"><div className="h-1 w-[78%] rounded-full bg-amber" /></div>
+        <p className="mt-3 text-[12px] leading-snug text-on-inkwell-soft">Next move: build more runway.</p>
+      </div>
+      {/* phone */}
+      <div className="absolute -right-1 top-10 hidden w-[9.5rem] rounded-[1.6rem] border-[5px] border-ink bg-cream p-3 shadow-lift sm:block lg:-right-6">
+        <div className="mx-auto mb-3 h-1 w-8 rounded-full bg-line" />
+        <p className="text-[9px] uppercase tracking-[0.16em] text-ink-soft">What if</p>
+        <p className="mt-1 text-[11px] leading-snug text-ink">Save ₹5,000 more a month</p>
+        <p className="num mt-3 text-[20px] text-sage">+₹1.1 Cr</p>
+        <p className="text-[9px] text-ink-soft">by 60 · illustrative</p>
+        <div className="mt-3 space-y-1.5">
+          <div className="h-1.5 rounded-full bg-sage-soft"><div className="h-1.5 w-2/3 rounded-full bg-sage/60" /></div>
+          <div className="h-1.5 rounded-full bg-sage-soft"><div className="h-1.5 w-5/6 rounded-full bg-sage" /></div>
+        </div>
+      </div>
+      <p className="absolute -bottom-9 right-0 text-[10px] uppercase tracking-[0.16em] text-ink-soft lg:-bottom-16">Illustrative product view</p>
+    </div>
   );
 }
