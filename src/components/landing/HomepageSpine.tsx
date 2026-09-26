@@ -186,10 +186,10 @@ export function LifeStages() {
       <h2 className="mt-3 type-h2 text-ink-body">The same money system, for a different season.</h2>
       <div className="mt-8 grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
         <div role="tablist" aria-label="Life stage" className="divide-y divide-line border-y border-line">
-          {STAGES.map((item, index) => <button key={item.label} type="button" role="tab" aria-selected={active === index} onClick={() => setActive(index)} className={`flex min-h-11 w-full items-center justify-between py-4 text-left text-base transition-colors ${active === index ? "font-semibold text-accent-forest" : "text-ink-soft hover:text-ink-body"}`}><span>{item.label}</span><span className="num text-xs">0{index + 1}</span></button>)}
+          {STAGES.map((item, index) => <button key={item.label} type="button" role="tab" aria-selected={active === index} onClick={() => setActive(index)} className={`flex min-h-11 w-full items-center justify-between py-3 text-left text-base transition-colors ${active === index ? "font-semibold text-accent-forest" : "text-ink-soft hover:text-ink-body"}`}><span>{item.label}</span><span className="num text-xs">0{index + 1}</span></button>)}
         </div>
         <div role="tabpanel" className="border-l-2 border-accent-forest pl-6 sm:pl-9">
-          <p className="font-display text-3xl leading-tight text-ink-body sm:text-4xl">{stage.title}</p>
+          <p className="font-display text-2xl leading-tight text-ink-body sm:text-3xl">{stage.title}</p>
           <p className="mt-4 max-w-xl type-body-lg text-ink-soft">{stage.body}</p>
           <StageCue index={active} />
           <Link to={stage.to} className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-accent-forest underline underline-offset-4">{stage.cta} <ArrowRight className="h-4 w-4" /></Link>
