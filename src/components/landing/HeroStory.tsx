@@ -83,6 +83,7 @@ export function HeroStory({ initialScore }: { initialScore?: number } = {}) {
   const next = () => {
     setTouched(true);
     if (!last) return setStep(step + 1);
+    if (input.takeHome <= 0) return;
     setRevealed(true);
     requestAnimationFrame(() =>
       revealRef.current?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }),
@@ -176,7 +177,14 @@ export function HeroStory({ initialScore }: { initialScore?: number } = {}) {
                     {labelFor(s.key, s.q)}
                   </h2>
                   <p className="mt-1.5 text-[14px] text-ink-soft">{s.hint}</p>
-                  <div className="mt-5" onKeyDown={(e) => e.key === "Enter" && next()}>
+                  <div
+                    className="mt-5"
+                    onKeyDown={(e) => {
+                      if (e.key !== "Enter") return;
+                      e.preventDefault();
+                      next();
+                    }}
+                  >
                     <BigStepper
                       label={s.q}
                       value={input[s.key]}

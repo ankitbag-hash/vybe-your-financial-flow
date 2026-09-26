@@ -20,7 +20,7 @@ export const Route = createFileRoute("/api/public/og/$code")({
         const accent =
           !band || band.id === "fragile" ? "#C2724A" : band.id === "building" ? "#E0A23C" : "#1FA97C";
 
-        const line = pct > 0 ? `Ahead of ${pct}% of people the same age.` : "Four questions. Sixty seconds.";
+        const line = pct > 0 ? `Modelled benchmark: around the ${pct}th percentile for this age.` : "Four questions. Sixty seconds.";
 
         const html = `
 <div style="display:flex;flex-direction:column;width:1200px;height:630px;background:#0E1512;padding:60px;justify-content:space-between;font-family:sans-serif">
@@ -34,7 +34,7 @@ export const Route = createFileRoute("/api/public/og/$code")({
       <div style="display:flex;color:${accent};font-size:30px;letter-spacing:3px">${(band?.label ?? "").toUpperCase()}</div>
     </div>
     <div style="display:flex;flex-direction:column;width:660px;padding-left:40px">
-      <div style="display:flex;color:#F5F2E9;font-size:52px;line-height:1.15">I checked how healthy my money is. What's yours?</div>
+      <div style="display:flex;color:#F5F2E9;font-size:52px;line-height:1.15">Your financial health. One number.</div>
       <div style="display:flex;color:#93A79B;font-size:28px;padding-top:20px">${line}</div>
     </div>
   </div>
