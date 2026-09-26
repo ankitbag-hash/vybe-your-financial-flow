@@ -9,6 +9,37 @@ import { corpusAtAge, corpusNeeded } from "./math";
 
 export type Rating = "excellent" | "good" | "okay" | "weak" | "critical";
 
+export const FULL_SCORE_WEIGHTS = {
+  savings: 0.18,
+  sip: 0.15,
+  emergency: 0.15,
+  debt: 0.12,
+  retirement: 0.2,
+  equity: 0.1,
+  insurance: 0.1,
+} as const;
+
+export const FULL_SCORE_TARGETS = {
+  savings: "≥ 30%",
+  sip: "≥ 25%",
+  emergency: "6 months",
+  debt: "< 100% of annual income",
+  retirement: "100% covered",
+  equity: "max(30%, 100 − age)",
+  insurance: "10× annual income",
+} as const;
+
+export const FULL_SCORE_BANDS = [
+  { min: 0, max: 40, id: "fragile", label: "Fragile", line: "Your first priority is more breathing room." },
+  { min: 41, max: 65, id: "building", label: "Building", line: "Your foundations are forming; one clear next move matters most." },
+  { min: 66, max: 85, id: "ontrack", label: "On track", line: "The foundations are working; now strengthen the weakest gap." },
+  { min: 86, max: 100, id: "secure", label: "Secure", line: "Your plan is broadly resilient; keep checking the assumptions." },
+] as const;
+
+export function fullScoreBand(score: number) {
+  return FULL_SCORE_BANDS.find((band) => score >= band.min && score <= band.max) ?? FULL_SCORE_BANDS[0];
+}
+
 const RATING_TONE: Record<Rating, string> = {
   excellent: "text-sage",
   good: "text-sage",
@@ -81,7 +112,7 @@ export function savingsRate(s: PlannerState): SubScore {
     rating,
     note:
       pct >= 30
-        ? "You're saving more than most Indians. Keep it up."
+        ? "You have reached the modelled savings target. Keep it steady."
         : pct >= 20
           ? "Solid. Push toward 30% to compound faster."
           : "Trim one fixed expense this month to lift this.",
@@ -255,16 +286,6 @@ export type VybeScore = {
   netWorth: number;
 };
 
-const WEIGHTS: Record<string, number> = {
-  savings: 0.18,
-  sip: 0.15,
-  emergency: 0.15,
-  debt: 0.12,
-  retirement: 0.2,
-  equity: 0.1,
-  insurance: 0.1,
-};
-
 export function computeVybeScore(s: PlannerState): VybeScore {
   const subs: SubScore[] = [
     savingsRate(s),
@@ -275,7 +296,7 @@ export function computeVybeScore(s: PlannerState): VybeScore {
     equityAllocation(s),
     insuranceCoverage(s),
   ];
-  const overall = subs.reduce((a, x) => a + x.score * (WEIGHTS[x.key] ?? 0), 0);
+  const overall = subs.reduce((a, x) => a + x.score * (FULL_SCORE_WEIGHTS[x.key as keyof typeof FULL_SCORE_WEIGHTS] ?? 0), 0);
   return {
     // Always a whole number — a fractional score is never shown to anyone.
     overall: Math.round(clamp(overall)),

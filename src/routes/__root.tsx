@@ -13,7 +13,6 @@ import { RecheckNudge } from "@/components/RecheckNudge";
 import { CommandPalette } from "@/components/CommandPalette";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { ProductTour } from "@/components/ProductTour";
-import { BadgeToaster } from "@/components/BadgesRail";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -246,13 +245,13 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <a href="#main" className="skip-link">Skip to content</a>
       <ScrollProgress />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <RecheckNudge />
       <Outlet />
       <CommandPalette />
       <ProductTour />
-      <BadgeToaster />
       <Toaster />
     </QueryClientProvider>
   );

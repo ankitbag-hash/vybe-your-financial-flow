@@ -59,6 +59,7 @@ export interface PlannerState {
 
   // Has the user actually edited anything? False until first real interaction.
   userTouched: boolean;
+  savedAt: number | null;
 
 
   // Cashflow
@@ -201,10 +202,11 @@ const DEFAULT_STATE = {
   mood: "calm" as const,
   streak: 0,
   userTouched: false,
+  savedAt: null,
 };
 
 // Mark that the user has interacted with real data. Once true, stays true.
-const touch = () => ({ userTouched: true as const });
+const touch = () => ({ userTouched: true as const, savedAt: Date.now() });
 
 export const usePlanner = create<PlannerState>()(
   persist(
@@ -240,13 +242,13 @@ export const usePlanner = create<PlannerState>()(
       addLifeEvent: (e) => set({ lifeEvents: [...get().lifeEvents, e], ...touch() }),
       removeLifeEvent: (id) => set({ lifeEvents: get().lifeEvents.filter((e) => e.id !== id), ...touch() }),
 
-      resetAll: () => set({ ...DEFAULT_STATE, userTouched: false }),
+      resetAll: () => set({ ...DEFAULT_STATE, userTouched: false, savedAt: null }),
       exportJson: () => JSON.stringify(get(), null, 2),
       importJson: (raw) => {
         try {
           const parsed = JSON.parse(raw);
           if (!parsed || typeof parsed !== "object") return false;
-          set({ ...parsed, userTouched: true });
+           set({ ...parsed, userTouched: true, savedAt: Date.now() });
           return true;
         } catch {
           return false;

@@ -41,14 +41,13 @@ export function ConsultationSection() {
         {/* Editorial pull-quote, not body text. */}
         <blockquote className="rounded-3xl border border-line bg-surface-cream p-7 sm:p-8">
           <p className="font-display text-[26px] leading-[1.15] tracking-tight text-accent-forest sm:text-[32px]">
-            Thirty minutes, one screen share, your actual numbers.
+             Fifteen minutes, your plan on screen.
           </p>
           <p className="mt-5 type-body text-ink-soft">
-            Your SIPs, funds and policies read out loud in plain language — the overlaps, the
-            dead weight, and what to simply leave alone.
+             What your numbers are saying, the trade-offs worth understanding, and the questions to ask before you act.
           </p>
           <p className="mt-5 font-mono text-[11px] uppercase tracking-widest text-ink-soft">
-            Education only · no products sold · no follow-up calls
+             Education only · no products sold · no fund or stock recommendations · no follow-up calls
           </p>
         </blockquote>
       </div>

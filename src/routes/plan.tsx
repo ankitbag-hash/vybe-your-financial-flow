@@ -4,10 +4,9 @@ import { MarketingNav } from "@/components/MarketingNav";
 import { MarketingFooter } from "@/components/MarketingFooter";
 import { TAB_META } from "@/planner/tabs-meta";
 import { CHAPTERS } from "@/lib/marketing-content";
-import { usePlanner, totalAssets } from "@/planner/store";
-import { BadgesRail } from "@/components/BadgesRail";
+import { usePlanner, totalAssets, totalMonthlySip } from "@/planner/store";
 import { MoneyDatePanel } from "@/components/MoneyDate";
-import { useBadges } from "@/hooks/use-badges";
+import { PrivacyToggle } from "@/components/PrivacyToggle";
 
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -56,8 +55,8 @@ function PlanPage() {
   const s = usePlanner();
   const [savedPulse, setSavedPulse] = useState(false);
   const firstRef = useRef(true);
-  const badgesApi = useBadges();
-  const badgesCount = badgesApi.state.earned.length;
+  const deficit = Math.max(0, s.monthlyExpense + totalMonthlySip(s) - s.monthlyIncome);
+  const railLabels = ["Your score", "Where you stand", "Cash flow", "Investments", "Cards & papers"];
 
   // Quiet autosave pulse when the store changes.
   useEffect(() => {
@@ -120,16 +119,28 @@ function PlanPage() {
   const tabIndex = TAB_META.findIndex((t) => t.key === chapter.tab);
 
   return (
-    <div className="min-h-screen bg-cream text-ink">
+    <main id="main" className="min-h-screen bg-cream text-ink">
       <MarketingNav />
 
+      {deficit > 0 ? (
+        <div className="border-b border-clay/30 bg-terracotta-soft px-4 py-3 text-sm text-ink">
+          <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-2">
+            <span>Your plan is short <span className="num amount">₹{Math.round(deficit).toLocaleString("en-IN")}</span> a month — spending and SIPs are more than your income.</span>
+            <button type="button" onClick={() => goto(3)} className="min-h-11 font-semibold text-sage underline underline-offset-4">Check your numbers →</button>
+          </div>
+        </div>
+      ) : null}
+
+      {s.userTouched && s.savedAt ? (
+        <div className="page-wrap pt-6"><p className="statement-header">STATEMENT · {new Date().toLocaleDateString("en-IN", { month: "long", year: "numeric" }).toUpperCase()} · LAST UPDATED {new Date(s.savedAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }).toUpperCase()}</p></div>
+      ) : null}
+
       {/* Sticky chapter rail */}
-      <div className="sticky top-[57px] z-30 bg-cream/95 backdrop-blur border-b border-line">
+      <div className="sticky top-16 z-30 border-b border-line bg-cream">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3">
           <div className="flex items-center justify-between mb-2">
-            <div className="text-[11px] font-mono uppercase tracking-widest text-ink-soft">
-              Your plan · 0{active} / 05
-            </div>
+            <div className="text-[11px] font-mono uppercase tracking-widest text-ink-soft">Your plan · 0{active} / 05</div>
+            <PrivacyToggle compact />
             <AnimatePresence>
               {savedPulse && (
                 <motion.div
@@ -155,7 +166,7 @@ function PlanPage() {
                   key={c.tab}
                   onClick={() => goto(n)}
                   aria-current={isActive ? "page" : undefined}
-                  className={`shrink-0 rounded-xl px-3 py-2 text-xs font-medium transition-colors ${
+                  className={`min-h-11 shrink-0 rounded-full px-3 py-2 text-xs font-medium transition-colors ${
                     isActive
                       ? "bg-sage text-cream"
                       : "text-ink-soft hover:bg-cream-2"
@@ -163,7 +174,7 @@ function PlanPage() {
                 >
                   
                   <span className="font-mono uppercase tracking-wider text-[10px] mr-1">0{n}</span>
-                  <span>{c.title.split(".")[0].split(" ").slice(0, 3).join(" ")}</span>
+                  <span>{railLabels[i]}</span>
                   {done && (
                     <motion.span
                       initial={{ scale: 0, opacity: 0 }}
@@ -214,7 +225,7 @@ function PlanPage() {
             <p className="mt-4 text-ink-soft leading-relaxed">{chapter.story}</p>
           </div>
 
-          <div className={`rounded-3xl border border-line bg-gradient-to-br ${chapter.tint} p-3 sm:p-5`}>
+          <div className="border-y border-line py-3 sm:py-5">
             {tabIndex >= 0 && (
               <Suspense
                 fallback={
@@ -258,15 +269,13 @@ function PlanPage() {
         </motion.article>
       </AnimatePresence>
 
-      {/* Retention & progress — hidden until earned */}
-      {(badgesCount > 0 || active === 4) && (
-        <section className="max-w-6xl mx-auto px-4 sm:px-6 pb-10 grid gap-6 md:grid-cols-2">
+      {active === 4 && (
+        <section className="mx-auto max-w-6xl px-4 pb-10 sm:px-6">
           <MoneyDatePanel />
-          {badgesCount > 0 && <BadgesRail />}
         </section>
       )}
 
       <MarketingFooter />
-    </div>
+    </main>
   );
 }

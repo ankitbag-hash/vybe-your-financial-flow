@@ -23,7 +23,7 @@ const STAGES = [
 ] as const;
 
 const READS = [
-  { kind: "Learn", title: "What your Vybe Score measures", body: "Four pillars, their weights, and what each one can't see.", to: "/methodology" },
+  { kind: "Learn", title: "How the two scores differ", body: "A four-input Quick estimate, then seven benchmarks in your Full Vybe Score.", to: "/methodology" },
   { kind: "Playbook", title: "How to spend without losing the future", body: "A payday routine that protects savings first.", to: "/playbooks" },
   { kind: "Story", title: "Why consistency can beat a better return", body: "The quiet maths behind staying invested.", to: "/learn" },
 ] as const;
@@ -36,7 +36,7 @@ export function ScoreMeaning() {
         <div>
           <p className="type-eyebrow text-ink-soft">Example result · not a real user</p>
           <div className="mt-5 flex items-end gap-4 border-b border-line pb-7">
-            <span className="num text-[6.5rem] font-medium leading-[0.8] text-accent-forest sm:text-[8rem]">68</span>
+             <span className="num ledger-total text-[6.5rem] font-medium leading-[0.8] text-accent-forest sm:text-[8rem]">78</span>
             <div className="pb-1">
               <p className="text-sm font-semibold uppercase text-accent-forest">On track</p>
               <p className="mt-1 text-sm text-ink-soft">Illustrative score</p>
@@ -124,6 +124,15 @@ function Bars({ values }: { values: number[] }) {
   );
 }
 
+function ShowcaseRow({ row, index }: { row: Row; index: number }) {
+  const [value, setValue] = useState(index === 0 ? 5000 : index === 1 ? 5 : index === 2 ? 18400 : 7200);
+  const display = index === 0 ? `+₹${(value * 728 / 100000).toFixed(1)} L` : index === 1 ? `${2049 - value}` : index === 2 ? `₹${value.toLocaleString("en-IN")}` : `+₹${value.toLocaleString("en-IN")}`;
+  const min = index === 0 ? 1000 : index === 1 ? 1 : index === 2 ? 5000 : 1000;
+  const max = index === 0 ? 25000 : index === 1 ? 10 : index === 2 ? 50000 : 25000;
+  const step = index === 0 ? 1000 : index === 1 ? 1 : index === 2 ? 1000 : 500;
+  return <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16"><div className={index % 2 ? "lg:order-2" : ""}><h2 className="type-h2 text-ink-body">{row.q}</h2><p className="mt-4 max-w-md type-body-lg text-ink-soft">{row.body}</p><label className="mt-6 block max-w-sm text-xs font-medium text-ink-soft"><span className="flex justify-between"><span>{index === 0 ? "Extra each month" : index === 1 ? "Years earlier" : index === 2 ? "Free to spend" : "Monthly change"}</span><span className="num amount text-ink">{index === 1 ? value : `₹${value.toLocaleString("en-IN")}`}</span></span><input className="vybe mt-3" type="range" min={min} max={max} step={step} value={value} onChange={(e) => setValue(Number(e.target.value))} /></label><Link to={row.to} className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent-forest underline underline-offset-4">Open the full calculator <ArrowRight className="h-4 w-4" /></Link></div><div className="relative pb-10 pr-8 sm:pr-16"><DeviceFrame kind="desktop"><p className="text-xs uppercase text-ink-soft">{row.label}</p><p className="num ledger-total amount mt-1 inline-block text-3xl font-medium text-ink-body sm:text-4xl">{row.big}</p><p className="mt-2 text-xs text-ink-soft">{row.sub}<sup>1</sup></p><div className="mt-5 border-t border-line pt-4"><Bars values={row.bars} /></div><p className="mt-3 text-[10px] text-ink-soft">¹ Illustrative example; assumptions shown above.</p></DeviceFrame><div className="absolute bottom-0 right-0"><DeviceFrame kind="phone"><p className="text-[10px] uppercase text-ink-soft">{row.phoneLabel}</p><p className="num amount mt-1 text-2xl font-medium text-accent-forest">{display}</p><p className="mt-3 text-[10px] text-ink-soft">Illustrative example</p></DeviceFrame></div></div></div>;
+}
+
 type Row = { q: string; body: string; to: string; cta: string; label: string; big: string; sub: string; phoneLabel: string; phoneBig: string; bars: number[] };
 const ROWS: Row[] = [
   { q: "What if you save ₹5,000 more?", body: "See how a slightly bigger SIP compounds into a different future.", to: "/sip-calculator", cta: "Open SIP calculator", label: "Corpus in 20 years", big: "₹1.42 Cr", sub: "at ₹20,000/mo · 12% assumed", phoneLabel: "Extra from +₹5,000", phoneBig: "+₹36.4 L", bars: [8, 14, 22, 33, 48, 68, 94] },
@@ -137,30 +146,7 @@ export function ShowcaseRows() {
     <Surface surface="green-tint" innerClassName="max-w-6xl mx-auto">
       <p className="type-eyebrow text-accent-forest">Try the decision before you live with it</p>
       <div className="mt-6 space-y-20 sm:space-y-28">
-        {ROWS.map((r, i) => (
-          <div key={r.q} className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-            <div className={i % 2 ? "lg:order-2" : ""}>
-              <h2 className="type-h2 text-ink-body">{r.q}</h2>
-              <p className="mt-4 max-w-md type-body-lg text-ink-soft">{r.body}</p>
-              <Link to={r.to} className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-accent-forest underline underline-offset-4">{r.cta} <ArrowRight className="h-4 w-4" /></Link>
-            </div>
-            <div className="relative pb-10 pr-8 sm:pr-16">
-              <DeviceFrame kind="desktop">
-                <p className="text-xs uppercase text-ink-soft">{r.label}</p>
-                <p className="num mt-1 text-3xl font-medium text-ink-body sm:text-4xl">{r.big}</p>
-                <p className="mt-1 text-xs text-ink-soft">{r.sub}</p>
-                <div className="mt-5 border-t border-line pt-4"><Bars values={r.bars} /></div>
-              </DeviceFrame>
-              <div className="absolute bottom-0 right-0">
-                <DeviceFrame kind="phone">
-                  <p className="text-[10px] uppercase text-ink-soft">{r.phoneLabel}</p>
-                  <p className="num mt-1 text-2xl font-medium text-accent-forest">{r.phoneBig}</p>
-                  <p className="mt-3 text-[10px] text-ink-soft">Illustrative example</p>
-                </DeviceFrame>
-              </div>
-            </div>
-          </div>
-        ))}
+         {ROWS.map((r, i) => <ShowcaseRow key={r.q} row={r} index={i} />)}
       </div>
     </Surface>
   );

@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { usePlanner } from "@/planner/store";
 import { toast } from "sonner";
+import { PrivacyToggle } from "@/components/PrivacyToggle";
 
 export const Route = createFileRoute("/_authenticated/account")({
   head: () => ({
@@ -98,6 +99,11 @@ function AccountPage() {
                 {saving ? "Saving…" : "Save"}
               </button>
             </div>
+          </div>
+
+          <div className="flex items-center justify-between gap-4 border-t border-line pt-4">
+            <div><div className="text-sm font-medium">Privacy mode</div><p className="mt-1 text-xs text-ink-soft">Blur rupee amounts throughout your plan.</p></div>
+            <PrivacyToggle compact />
           </div>
 
           <div>
