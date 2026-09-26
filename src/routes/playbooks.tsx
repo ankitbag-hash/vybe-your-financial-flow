@@ -277,7 +277,7 @@ function PlaybooksPage() {
                   : "bg-cream-2 text-ink-soft hover:text-ink border-line"
               }`}
             >
-              <span className="mr-1.5">{p.emoji}</span>
+              
               {p.title}
             </button>
           ))}
@@ -289,7 +289,7 @@ function PlaybooksPage() {
           {pb.who}
         </div>
         <h2 className="mt-2 font-display text-3xl sm:text-4xl">
-          {pb.emoji} {pb.title}
+          {pb.title}
         </h2>
         <p className="mt-3 text-lg text-ink-soft italic">"{pb.oneLine}"</p>
 
