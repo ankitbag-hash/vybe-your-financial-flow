@@ -2,14 +2,14 @@ import { useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { Surface } from "@/components/Surface";
-import { EXAMPLE_RESULTS, formatExampleInr } from "@/lib/example-profile";
+import { EXAMPLE_PROFILE, EXAMPLE_RESULTS, formatExampleInr } from "@/lib/example-profile";
 import { usePlanner } from "@/planner/store";
-import { sipFV } from "@/planner/math";
+import { corpusAtAge, sipFV } from "@/planner/math";
 
 const INSIGHTS = [
-  { n: "01", label: "Your strength", title: "Savings", body: "A steady saving habit is supporting this illustrative result." },
-  { n: "02", label: "Your opportunity", title: "Emergency fund", body: "More cash runway would make the plan more resilient." },
-  { n: "03", label: "Your next move", title: "Build more runway", body: "Add to the emergency fund before increasing long-term risk." },
+  { n: "01", label: "Your strength", title: EXAMPLE_RESULTS.strength, body: "A steady saving habit is supporting this illustrative result." },
+  { n: "02", label: "Your opportunity", title: EXAMPLE_RESULTS.opportunity, body: "More cash runway would make the plan more resilient." },
+  { n: "03", label: "Your next move", title: EXAMPLE_RESULTS.nextMove, body: "Add to the emergency fund before increasing long-term risk." },
 ] as const;
 
 const BRANCHES = [
@@ -139,11 +139,15 @@ function ShowcaseRow({ row, index, compact = false }: { row: Row; index: number;
 }
 
 type Row = { q: string; body: string; to: string; cta: string; label: string; big: string; sub: string; phoneLabel: string; phoneBig: string; bars: number[] };
+const SIP_SERIES = [4, 8, 12, 16, 20].map((years) => sipFV(EXAMPLE_RESULTS.sip.monthly, EXAMPLE_RESULTS.sip.rate, years));
+const FIRE_SERIES = [5, 10, 15, 20, 25].map((years) => corpusAtAge(EXAMPLE_RESULTS.totalAssets, EXAMPLE_RESULTS.sip.monthly, 0, EXAMPLE_RESULTS.sip.rate, years));
+const BUDGET_SERIES = [EXAMPLE_PROFILE.monthlyLivingExpenses, EXAMPLE_PROFILE.monthlyEmis, EXAMPLE_PROFILE.monthlySip, EXAMPLE_RESULTS.freeToSpend];
+const NET_WORTH_SERIES = [0, 3, 6, 9, 12].map((months) => EXAMPLE_RESULTS.netWorth + EXAMPLE_RESULTS.monthlySavings * months);
 const ROWS: Row[] = [
-  { q: `What if you save ${formatExampleInr(EXAMPLE_RESULTS.sip.extraMonthly, 0)} more?`, body: "See how a slightly bigger SIP compounds into a different future.", to: "/sip-calculator", cta: "Open SIP calculator", label: "Corpus in 20 years", big: formatExampleInr(EXAMPLE_RESULTS.sip.corpus), sub: `${formatExampleInr(EXAMPLE_RESULTS.sip.monthly, 0)}/mo · ${EXAMPLE_RESULTS.sip.rate}% assumed · ${EXAMPLE_RESULTS.sip.years} years`, phoneLabel: `Extra from +${formatExampleInr(EXAMPLE_RESULTS.sip.extraMonthly, 0)}`, phoneBig: `+${formatExampleInr(EXAMPLE_RESULTS.sip.extraCorpus)}`, bars: [8, 14, 22, 33, 48, 68, 94] },
-  { q: "Retire five years earlier?", body: "Find the number that makes work optional, and the date you reach it.", to: "/fire-calculator", cta: "Open FIRE calculator", label: "FIRE number", big: formatExampleInr(EXAMPLE_RESULTS.fire.todayRupees), sub: `${EXAMPLE_RESULTS.fire.multiple}× yearly expenses · today's rupees`, phoneLabel: "Projected at age 55", phoneBig: formatExampleInr(EXAMPLE_RESULTS.fire.projectedCorpus), bars: [10, 18, 27, 39, 54, 72, 96] },
-  { q: "Where did your money go?", body: "Split the month into needs, wants and future — and see what is truly free.", to: "/budget-planner", cta: "Open budget planner", label: "Free to spend", big: formatExampleInr(EXAMPLE_RESULTS.freeToSpend, 0), sub: "after living costs, EMIs and SIP", phoneLabel: "Saved this month", phoneBig: formatExampleInr(EXAMPLE_RESULTS.monthlySavings, 0), bars: [40, 22, 18, 12, 30] },
-  { q: "Is your wealth actually growing?", body: "Track assets, loans and investments in one net-worth line.", to: "/net-worth-calculator", cta: "Open net worth", label: "Net worth", big: formatExampleInr(EXAMPLE_RESULTS.netWorth), sub: "assets minus liabilities", phoneLabel: "Monthly savings", phoneBig: `+${formatExampleInr(EXAMPLE_RESULTS.monthlySavings, 0)}`, bars: [30, 32, 35, 34, 38, 41, 44] },
+  { q: `What if you save ${formatExampleInr(EXAMPLE_RESULTS.sip.extraMonthly, 0)} more?`, body: "See how a slightly bigger SIP compounds into a different future.", to: "/sip-calculator", cta: "Open SIP calculator", label: "Corpus in 20 years", big: formatExampleInr(EXAMPLE_RESULTS.sip.corpus), sub: `${formatExampleInr(EXAMPLE_RESULTS.sip.monthly, 0)}/mo · ${EXAMPLE_RESULTS.sip.rate}% assumed · ${EXAMPLE_RESULTS.sip.years} years`, phoneLabel: `Extra from +${formatExampleInr(EXAMPLE_RESULTS.sip.extraMonthly, 0)}`, phoneBig: `+${formatExampleInr(EXAMPLE_RESULTS.sip.extraCorpus)}`, bars: SIP_SERIES },
+  { q: "Retire five years earlier?", body: "Find the number that makes work optional, and the date you reach it.", to: "/fire-calculator", cta: "Open FIRE calculator", label: "FIRE number", big: formatExampleInr(EXAMPLE_RESULTS.fire.todayRupees), sub: `${EXAMPLE_RESULTS.fire.multiple}× yearly expenses · today's rupees`, phoneLabel: "Projected at age 55", phoneBig: formatExampleInr(EXAMPLE_RESULTS.fire.projectedCorpus), bars: FIRE_SERIES },
+  { q: "Where did your money go?", body: "Split the month into needs, wants and future — and see what is truly free.", to: "/budget-planner", cta: "Open budget planner", label: "Free to spend", big: formatExampleInr(EXAMPLE_RESULTS.freeToSpend, 0), sub: "after living costs, EMIs and SIP", phoneLabel: "Saved this month", phoneBig: formatExampleInr(EXAMPLE_RESULTS.monthlySavings, 0), bars: BUDGET_SERIES },
+  { q: "Is your wealth actually growing?", body: "Track assets, loans and investments in one net-worth line.", to: "/net-worth-calculator", cta: "Open net worth", label: "Net worth", big: formatExampleInr(EXAMPLE_RESULTS.netWorth), sub: "assets minus liabilities", phoneLabel: "Monthly savings", phoneBig: `+${formatExampleInr(EXAMPLE_RESULTS.monthlySavings, 0)}`, bars: NET_WORTH_SERIES },
 ];
 
 export function ShowcaseRows() {
