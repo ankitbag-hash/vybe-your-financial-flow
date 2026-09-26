@@ -28,6 +28,7 @@
   --color-sky: var(--sky);
   --color-ink: var(--ink);
   --color-ink-soft: var(--ink-soft);
+  --color-ink-2: var(--ink-2);
   --color-line: var(--line);
 
   /* Number-moment surface + score band scale */
@@ -195,9 +196,9 @@
 @utility wash-warm {
   background-color: var(--surface-cream);
   background-image:
-    radial-gradient(120% 70% at 82% -8%, #ead9c4 0%, rgba(234, 217, 196, 0) 58%),
-    radial-gradient(90% 60% at 8% 0%, #f7e7dd 0%, rgba(247, 231, 221, 0) 62%),
-    linear-gradient(180deg, #fdfcf7 0%, #fdfcf7 62%, #f7f1e6 100%);
+    radial-gradient(120% 70% at 82% -8%, #efe6d8 0%, rgba(239, 230, 216, 0) 58%),
+    radial-gradient(90% 60% at 8% 0%, #eef0e6 0%, rgba(238, 240, 230, 0) 62%),
+    linear-gradient(180deg, #faf9f5 0%, #faf9f5 62%, #f2eee7 100%);
   color: var(--ink-body);
 }
 
