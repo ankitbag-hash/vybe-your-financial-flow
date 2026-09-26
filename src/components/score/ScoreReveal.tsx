@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { motion, useReducedMotion } from "framer-motion";
-import { Download, Link2, Check } from "lucide-react";
+import { Download, Link2, Check, ArrowRight, Sparkles } from "lucide-react";
 import { ageBandFor, debtFirstPlan, isDebtFirst, type QuizResult } from "@/lib/score-quiz";
 import { encodeScoreCode } from "@/lib/score-code";
 import { ScoreArc } from "@/components/score/ScoreQuiz";
@@ -78,13 +78,15 @@ export function ScoreReveal({
   const debtFirst = isDebtFirst(result);
   const plan = debtFirst ? debtFirstPlan(result, income ?? 0) : null;
 
+  const strengths = [...result.pillars].sort((a, b) => b.value - a.value).slice(0, 2);
+  const opportunities = [...result.pillars].sort((a, b) => a.value - b.value).slice(0, 2);
+  const nextMove = result.weakest.step;
+
   const cardInput = {
     score: result.score,
     bandLabel: band.label,
     bandId: band.id,
-    percentileLine,
-    strongest: result.strongest.label,
-    weakest: result.weakest.label,
+    insight: nextMove,
   };
 
   const hasDelta = delta !== null && delta !== 0 && !!previousLabel;
@@ -94,6 +96,12 @@ export function ScoreReveal({
       ? `My Vybe Score moved ${delta! > 0 ? "+" : ""}${delta} since ${previousLabel} — now ${result.score}, ${band.label}. What's yours? ${shareUrl}`
       : `My Vybe Score is ${result.score} — ${band.label}. ${percentileLine} What's yours? ${shareUrl}`,
   )}`;
+
+  const revealItem = (delay: number) => ({
+    initial: reduce ? false : { opacity: 0, y: 12 },
+    animate: { opacity: 1, y: 0 },
+    transition: { delay, duration: 0.45, ease: "easeOut" as const },
+  });
 
   return (
     <motion.section
@@ -164,29 +172,7 @@ export function ScoreReveal({
           {band.blurb}
         </p>
 
-        {/* 3 · where that sits */}
-        {percentile ? (
-          <p className="mt-3 text-center text-sm text-on-inkwell-soft">
-            {percentileLine}{" "}
-            {!percentile.live && (
-              <span className="text-[11px] font-mono uppercase tracking-wide opacity-70">
-                · modelled benchmark, not live data
-              </span>
-            )}
-          </p>
-        ) : null}
-
-        {history.points.length > 1 ? (
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-3 text-[10px] font-mono uppercase tracking-widest text-on-inkwell-soft">
-            <span>Your score over time</span>
-            <Sparkline points={history.points} />
-            <Link to="/score-history" className="underline underline-offset-4 decoration-jade/60">
-              See every check
-            </Link>
-          </div>
-        ) : null}
-
-        {/* 4a · debt-first route out — nobody sees a low score with no way forward */}
+        {/* Debt-first route out — nobody sees a low score with no way forward. */}
         {plan ? (
           <div className="mt-8 max-w-2xl mx-auto rounded-2xl border border-inkwell-line bg-inkwell-2 p-5 sm:p-6">
             <div className="text-[10px] font-mono uppercase tracking-widest text-amber">
@@ -205,22 +191,70 @@ export function ScoreReveal({
           </div>
         ) : null}
 
-        {/* 4b · One strength, one thing to fix. Not a list of seven. */}
-        <div className="mt-8 grid gap-3 sm:grid-cols-2 max-w-2xl mx-auto">
-          <div className="rounded-2xl border border-inkwell-line bg-inkwell-2 p-5">
-            <div className="text-[10px] font-mono uppercase tracking-widest text-jade">Strongest</div>
-            <div className="mt-2 font-display text-xl">{result.strongest.label}</div>
-            <p className="mt-1 text-sm text-on-inkwell-soft leading-relaxed">{result.strongest.good}</p>
+        <motion.div {...revealItem(0.45)} className="mx-auto mt-8 max-w-2xl border-t border-inkwell-line pt-8">
+          <div className="text-[10px] font-mono uppercase tracking-widest text-on-inkwell-soft">Your score in 3 moves</div>
+          <div className="mt-5 grid gap-7 sm:grid-cols-2">
+            <div>
+              <h3 className="font-display text-2xl text-on-inkwell">What&apos;s working</h3>
+              <div className="mt-4 space-y-4">
+                {strengths.map((pillar) => (
+                  <div key={pillar.id} className="border-l-2 border-jade pl-4">
+                    <div className="text-sm font-medium text-on-inkwell">{pillar.label}</div>
+                    <p className="mt-1 text-sm leading-relaxed text-on-inkwell-soft">{pillar.good}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div>
+              <h3 className="font-display text-2xl text-on-inkwell">What needs attention</h3>
+              <div className="mt-4 space-y-4">
+                {opportunities.map((pillar) => (
+                  <div key={pillar.id} className="border-l-2 border-amber pl-4">
+                    <div className="text-sm font-medium text-on-inkwell">{pillar.label}</div>
+                    <p className="mt-1 text-sm leading-relaxed text-on-inkwell-soft">{pillar.step}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
-          <div className="rounded-2xl border border-inkwell-line bg-inkwell-2 p-5">
-            <div className="text-[10px] font-mono uppercase tracking-widest text-amber">Do this one thing</div>
-            <div className="mt-2 font-display text-xl">{result.weakest.label}</div>
-            <p className="mt-1 text-sm text-on-inkwell-soft leading-relaxed">{result.weakest.step}</p>
+          <div className="mt-7 border-t border-inkwell-line pt-6">
+            <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-widest text-amber">
+              <Sparkles className="h-4 w-4" strokeWidth={1.5} /> Your next move
+            </div>
+            <p className="mt-3 font-display text-xl leading-snug text-on-inkwell sm:text-2xl">{nextMove}</p>
           </div>
-        </div>
+        </motion.div>
 
-        {/* 5 · Share */}
-        <div className="mt-8 max-w-md mx-auto grid gap-2">
+        <motion.div {...revealItem(0.6)} className="mx-auto mt-8 max-w-2xl border-t border-inkwell-line pt-7 text-center">
+          <div className="text-[10px] font-mono uppercase tracking-widest text-on-inkwell-soft">How you compare</div>
+          {percentile ? (
+            <p className="mt-2 font-display text-xl text-on-inkwell">
+              {percentileLine}{" "}
+              {!percentile.live && <span className="block mt-2 font-sans text-[11px] uppercase text-on-inkwell-soft">Modelled benchmark · not live user data</span>}
+            </p>
+          ) : null}
+          {history.points.length > 1 ? (
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-3 text-[10px] font-mono uppercase tracking-widest text-on-inkwell-soft">
+              <span>Your monthly trend</span><Sparkline points={history.points} />
+              <Link to="/score-history" className="underline underline-offset-4 decoration-jade/60">See every check</Link>
+            </div>
+          ) : null}
+        </motion.div>
+
+        <motion.div {...revealItem(0.72)} className="mx-auto mt-8 max-w-2xl border-t border-inkwell-line pt-7">
+          <div className="text-[10px] font-mono uppercase tracking-widest text-jade">What if…</div>
+          <p className="mt-2 font-display text-xl text-on-inkwell">What would one small change do to your future?</p>
+          <Link to="/what-if" className="mt-4 inline-flex items-center gap-2 text-sm text-on-inkwell underline decoration-jade/60 underline-offset-4">
+            Try a change without touching your plan <ArrowRight className="h-4 w-4" />
+          </Link>
+        </motion.div>
+
+        {/* Share your Vybe */}
+        <motion.div {...revealItem(0.84)} className="mt-8 max-w-md mx-auto grid gap-2">
+          <div className="mb-2 text-center">
+            <div className="font-display text-2xl text-on-inkwell">Share your Vybe</div>
+            <p className="mt-1 text-sm text-on-inkwell-soft">Your score, band and one useful next move. Nothing private.</p>
+          </div>
           <a
             href={whatsapp}
             target="_blank"
@@ -268,7 +302,7 @@ export function ScoreReveal({
           <p className="mt-1 text-center text-[11px] font-mono uppercase tracking-wide text-on-inkwell-soft">
             The image never shows your pay or any rupee amount.
           </p>
-        </div>
+        </motion.div>
 
         {/* 6 · come back on the 1st */}
         <div className="mt-8 max-w-2xl mx-auto rounded-2xl border border-inkwell-line bg-inkwell-2 p-5">

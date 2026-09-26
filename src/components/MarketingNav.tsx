@@ -151,7 +151,7 @@ export function MarketingNav() {
         </nav>
 
         <div className="col-start-3 flex items-center gap-2">
-          <div className="hidden lg:block"><PlainToggle /></div>
+          <div className="hidden md:block"><PlainToggle /></div>
           <div className="hidden sm:block"><AuthMenu /></div>
           <Link
             to="/"

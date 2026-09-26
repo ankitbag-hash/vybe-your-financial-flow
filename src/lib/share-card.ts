@@ -130,9 +130,7 @@ export interface ScoreCardInput {
   score: number;
   bandLabel: string;
   bandId: "fragile" | "building" | "ontrack" | "secure";
-  percentileLine: string;
-  strongest: string;
-  weakest: string;
+  insight: string;
   filename?: string;
 }
 
@@ -144,7 +142,7 @@ function bandColor(id: ScoreCardInput["bandId"]) {
 
 export async function generateScoreCard(input: ScoreCardInput): Promise<Blob | null> {
   if (typeof document === "undefined") return null;
-  const W = 1080, H = 1350;
+  const W = 1200, H = 630;
   const canvas = document.createElement("canvas");
   canvas.width = W; canvas.height = H;
   const ctx = canvas.getContext("2d");
@@ -162,28 +160,28 @@ export async function generateScoreCard(input: ScoreCardInput): Promise<Blob | n
   ctx.fillRect(0, 0, W, H);
 
   // Soft accent glow behind the number
-  const glow = ctx.createRadialGradient(540, 600, 40, 540, 600, 460);
+  const glow = ctx.createRadialGradient(360, 330, 30, 360, 330, 330);
   glow.addColorStop(0, accent + "33");
   glow.addColorStop(1, "rgba(0,0,0,0)");
   ctx.fillStyle = glow;
-  ctx.fillRect(0, 140, W, 920);
+  ctx.fillRect(0, 0, W, H);
 
   // Wordmark
   ctx.textAlign = "left";
   ctx.fillStyle = ON_INK;
-  ctx.font = "600 56px 'Instrument Serif', Georgia, serif";
-  ctx.fillText("vybe", 80, 130);
+  ctx.font = "600 44px 'Fraunces', Georgia, serif";
+  ctx.fillText("vybe", 64, 86);
   ctx.fillStyle = accent;
-  ctx.fillText(".", 80 + ctx.measureText("vybe").width, 130);
+  ctx.fillText(".", 64 + ctx.measureText("vybe").width, 86);
 
   ctx.fillStyle = ON_INK_SOFT;
-  ctx.font = "500 22px 'JetBrains Mono', ui-monospace, monospace";
-  ctx.fillText("MY VYBE SCORE", 80, 200);
+  ctx.font = "500 17px 'Inter', sans-serif";
+  ctx.fillText("MY VYBE SCORE", 64, 132);
 
   // Arc
-  const cx = 540, cy = 610, r = 250;
+  const cx = 320, cy = 340, r = 170;
   ctx.lineCap = "round";
-  ctx.lineWidth = 26;
+  ctx.lineWidth = 18;
   ctx.strokeStyle = "rgba(245,242,233,0.10)";
   ctx.beginPath();
   ctx.arc(cx, cy, r, Math.PI * 0.78, Math.PI * 2.22);
@@ -198,46 +196,40 @@ export async function generateScoreCard(input: ScoreCardInput): Promise<Blob | n
   // The number
   ctx.textAlign = "center";
   ctx.fillStyle = ON_INK;
-  ctx.font = "400 260px 'Instrument Serif', Georgia, serif";
-  ctx.fillText(String(Math.round(input.score)), cx, cy + 80);
+  ctx.font = "400 176px 'Inter', sans-serif";
+  ctx.fillText(String(Math.round(input.score)), cx, cy + 58);
 
   ctx.fillStyle = accent;
-  ctx.font = "500 30px 'JetBrains Mono', ui-monospace, monospace";
-  ctx.fillText(input.bandLabel.toUpperCase(), cx, cy + 150);
+  ctx.font = "600 20px 'Inter', sans-serif";
+  ctx.fillText(input.bandLabel.toUpperCase(), cx, cy + 108);
 
-  // Percentile line
+  // One useful insight — no income, savings, EMI or holdings.
   ctx.fillStyle = ON_INK;
-  ctx.font = "italic 400 40px 'Instrument Serif', Georgia, serif";
+  ctx.font = "400 42px 'Fraunces', Georgia, serif";
   ctx.textAlign = "left";
-  wrap(ctx, input.percentileLine, 80, 970, W - 160, 50);
+  ctx.fillText("ONE THING I CAN IMPROVE", 580, 222);
+  ctx.font = "400 38px 'Fraunces', Georgia, serif";
+  wrap(ctx, input.insight, 580, 285, 540, 48);
 
-  // Pillars
-  const rowY = 1085;
-  ctx.font = "500 20px 'JetBrains Mono', ui-monospace, monospace";
+  ctx.font = "500 16px 'Inter', sans-serif";
   ctx.fillStyle = ON_INK_SOFT;
-  ctx.fillText("STRONGEST", 80, rowY);
-  ctx.fillText("NEEDS WORK", 580, rowY);
-  ctx.font = "400 32px 'Inter', sans-serif";
-  ctx.fillStyle = JADE;
-  ctx.fillText(input.strongest, 80, rowY + 46);
-  ctx.fillStyle = AMBER;
-  ctx.fillText(input.weakest, 580, rowY + 46);
+  ctx.fillText("FREE · 60 SECONDS · NO SIGN-UP", 580, 500);
 
   // Footer
   ctx.strokeStyle = "rgba(245,242,233,0.14)";
   ctx.lineWidth = 2;
   ctx.beginPath();
-  ctx.moveTo(80, 1200);
-  ctx.lineTo(W - 80, 1200);
+  ctx.moveTo(64, 550);
+  ctx.lineTo(W - 64, 550);
   ctx.stroke();
 
   ctx.fillStyle = ON_INK;
-  ctx.font = "400 30px 'Inter', sans-serif";
-  ctx.fillText("vybemoney.co.in", 80, 1258);
+  ctx.font = "500 22px 'Inter', sans-serif";
+  ctx.fillText("vybemoney.co.in", 64, 596);
   ctx.fillStyle = ON_INK_SOFT;
-  ctx.font = "500 19px 'JetBrains Mono', ui-monospace, monospace";
+  ctx.font = "500 15px 'Inter', sans-serif";
   ctx.textAlign = "right";
-  ctx.fillText("EDUCATION ONLY · NOT ADVICE", W - 80, 1256);
+  ctx.fillText("EDUCATION ONLY · NOT ADVICE", W - 64, 596);
 
   return await new Promise((resolve) => canvas.toBlob((b) => resolve(b), "image/png"));
 }
