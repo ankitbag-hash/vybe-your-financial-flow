@@ -486,3 +486,12 @@ input[type="range"].vybe.on-ink::-moz-range-thumb {
   .animate-drift-line { animation: none !important; }
   html { scroll-behavior: auto; }
 }
+
+/* Figures always use Inter, even where a component asks for the display serif. */
+.font-display.tabular-nums,
+.font-display.num {
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+  letter-spacing: -0.02em;
+  font-weight: 500;
+}

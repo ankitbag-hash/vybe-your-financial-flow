@@ -70,13 +70,21 @@ export function CalcPage({
         </h1>
         <p className="mt-5 text-base sm:text-lg text-ink-soft leading-relaxed max-w-2xl">{intro}</p>
 
-        {interactive && <section aria-label="Calculator" className="mt-10">{interactive}</section>}
+        {interactive && (
+          <section aria-label="Calculator" className="mt-10 -mx-4 sm:mx-0 rounded-none sm:rounded-3xl border-y sm:border border-line bg-cream-2/70 p-4 sm:p-7 shadow-soft">
+            <div className="mb-4 flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.18em] text-ink-soft">
+              <span>Try your numbers</span>
+              <span className="text-sage">Updates live</span>
+            </div>
+            {interactive}
+          </section>
+        )}
 
         <div className="mt-8 flex flex-wrap gap-2">
           <Link
             to="/"
             hash={`tab=${plannerTab}`}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-sage text-cream font-semibold text-sm hover:bg-sage/90 transition-colors"
+            className="btn-primary"
           >
             {cta} →
           </Link>
