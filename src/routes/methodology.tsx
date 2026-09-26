@@ -27,7 +27,7 @@ export const Route = createFileRoute("/methodology")({
     { name: "description", content: "The formulas, targets and weights behind Vybe Money's four-input Quick estimate and seven-benchmark Full Vybe Score." },
     { property: "og:title", content: "How Vybe Money's two scores are calculated" },
     { property: "og:description", content: "Four inputs for a quick estimate; seven connected benchmarks for the full plan score." },
-    { property: "og:type", content: "article" }, { name: "twitter:card", content: "summary_large_image" },
+    { property: "og:type", content: "article" }, { property: "og:url", content: "https://vybemoney.co.in/methodology" }, { name: "twitter:card", content: "summary_large_image" },
     { name: "twitter:title", content: "How Vybe Money's two scores are calculated" },
     { name: "twitter:description", content: "Four inputs for a quick estimate; seven connected benchmarks for the full plan score." },
   ], links: [{ rel: "canonical", href: canonical("/methodology") }] }), component: MethodologyPage,

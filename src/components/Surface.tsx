@@ -50,7 +50,7 @@ export function Surface({
       className={`relative isolate ${SURFACE_CLASS[surface]} ${grain ? "grain" : ""} ${className}`}
     >
       <div
-        className={`relative z-10 px-4 sm:px-6 py-12 sm:py-16 ${innerClassName}`}
+        className={`relative z-10 px-4 py-14 sm:px-6 lg:py-24 ${innerClassName}`}
       >
         {children}
       </div>

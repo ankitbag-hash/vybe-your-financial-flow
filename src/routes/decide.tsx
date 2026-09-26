@@ -86,8 +86,6 @@ type Verdict = "go" | "wait" | "no";
 
 function VerdictCard({
   verdict,
-  headline,
-  reason,
   numbers,
   askCoach,
 }: {
@@ -102,8 +100,8 @@ function VerdictCard({
   return (
     <div className={`rounded-2xl ring-1 p-5 ${tone}`}>
       <div className="type-label text-ink-soft">Where the numbers lean</div>
-      <h3 className="mt-2 font-display text-2xl text-ink leading-tight">{reason}</h3>
-      <p className="mt-2 text-sm text-ink-soft">Rule: compare the complete costs and assumptions shown below; {headline.toLowerCase().replace(/[.!]$/, "")} is only the modelled direction.</p>
+      <h3 className="mt-2 font-display text-2xl text-ink leading-tight">The modelled direction follows the figures below.</h3>
+      <p className="mt-2 text-sm text-ink-soft">Rule: compare complete costs and assumptions; for an emergency fund, compare liquid cash with the six-month target.</p>
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-4">
         {numbers.map((n) => (
           <div key={n.label} className="rounded-lg bg-cream/70 ring-1 ring-line/50 px-3 py-2">
