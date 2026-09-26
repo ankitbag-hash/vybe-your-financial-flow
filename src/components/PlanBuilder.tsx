@@ -120,7 +120,7 @@ export function PlanBuilder() {
             ))}
           </div>
           <div className="mt-5 flex justify-end">
-            <button type="button" onClick={() => setStep(2)} className="rounded-full bg-sage text-cream text-sm font-semibold px-5 py-2">Next →</button>
+            <button type="button" onClick={() => setStep(2)} className="rounded-[10px] bg-sage text-cream text-sm font-semibold px-5 py-2">Next →</button>
           </div>
         </div>
       )}
@@ -130,15 +130,15 @@ export function PlanBuilder() {
           <h3 className="font-display text-2xl">Roughly what timeline?</h3>
           <div className="mt-4 flex items-baseline justify-between">
             <span className="text-xs text-ink-soft">Years</span>
-            <span className="font-display text-3xl text-ink tabular-nums">{years}</span>
+            <span className="num text-3xl text-ink">{years}</span>
           </div>
           <input type="range" min={1} max={30} value={years} onChange={(e) => setYears(Number(e.target.value))} className="w-full accent-terracotta mt-1" />
           <div className="flex justify-between text-[10px] font-mono text-ink-soft">
             <span>1 yr</span><span>30 yr</span>
           </div>
           <div className="mt-5 flex justify-between">
-            <button type="button" onClick={() => setStep(1)} className="rounded-full border border-line text-ink text-sm px-4 py-2">← Back</button>
-            <button type="button" onClick={() => setStep(3)} className="rounded-full bg-sage text-cream text-sm font-semibold px-5 py-2">Next →</button>
+            <button type="button" onClick={() => setStep(1)} className="rounded-[10px] border border-line text-ink text-sm px-4 py-2">← Back</button>
+            <button type="button" onClick={() => setStep(3)} className="rounded-[10px] bg-sage text-cream text-sm font-semibold px-5 py-2">Next →</button>
           </div>
         </div>
       )}
@@ -161,7 +161,7 @@ export function PlanBuilder() {
             Stored only on this device · we never see your numbers
           </p>
           <div className="mt-5 flex justify-between">
-            <button type="button" onClick={() => setStep(2)} className="rounded-full border border-line text-ink text-sm px-4 py-2">← Back</button>
+            <button type="button" onClick={() => setStep(2)} className="rounded-[10px] border border-line text-ink text-sm px-4 py-2">← Back</button>
             <button
               type="button"
               onClick={() => {
@@ -169,7 +169,7 @@ export function PlanBuilder() {
                 trackOncePerSession("vybe-planbuilder-done", "plan_builder_completed", { goal });
                 track("plan_started", { goal });
               }}
-              className="rounded-full bg-terracotta text-cream text-sm font-semibold px-5 py-2"
+              className="rounded-[10px] bg-terracotta text-cream text-sm font-semibold px-5 py-2"
             >
               See my plan →
             </button>

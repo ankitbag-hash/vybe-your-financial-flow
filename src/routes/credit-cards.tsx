@@ -264,8 +264,8 @@ function CreditCardsPage() {
       <MarketingNav />
 
       <section className="px-4 sm:px-6 pt-8 pb-10 max-w-4xl mx-auto">
-        <div className="inline-flex items-center gap-2 rounded-full border border-line px-3 py-1 text-[11px] uppercase tracking-widest text-ink-soft font-mono">
-          <span className="w-1.5 h-1.5 rounded-full bg-terracotta animate-pulse" />
+        <div className="inline-flex items-center gap-2 rounded border border-line px-3 py-1 text-[11px] uppercase tracking-widest text-ink-soft font-mono">
+          <span className="w-1.5 h-1.5 rounded-full bg-terracotta" />
           Credit Cards · Curated for India · 2026
         </div>
         <h1 className="mt-6 font-display text-4xl sm:text-5xl leading-tight">

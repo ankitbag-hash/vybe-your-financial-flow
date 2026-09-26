@@ -1,8 +1,8 @@
 import { motion, useReducedMotion } from "framer-motion";
 
 /**
- * Small ambient animated hero visual for individual calculator pages.
- * Renders a self-drawing sparkline with a pulsing endpoint — evokes
+ * Small restrained hero visual for individual calculator pages.
+ * Renders a self-drawing sparkline with a fixed endpoint — evokes
  * "your numbers, moving" without needing real inputs on the marketing hero.
  */
 export function CalcHeroChart({
@@ -69,23 +69,20 @@ export function CalcHeroChart({
           animate={{ opacity: 1, scale: 1 }}
           transition={reduce ? { duration: 0 } : { delay: 1.7 }}
         />
-        <motion.circle
+        <circle
           cx={580}
           cy={22}
           r={14}
           fill="none"
           stroke={stroke}
           strokeOpacity={0.35}
-          initial={{ opacity: 0 }}
-          animate={reduce ? { opacity: 0.5 } : { opacity: [0.6, 0, 0.6], scale: [1, 1.6, 1] }}
-          transition={reduce ? { duration: 0 } : { duration: 2.6, delay: 1.9, repeat: Infinity }}
         />
       </svg>
       <div className="relative px-5 sm:px-7 pb-5 pt-1 flex items-center justify-between text-[10px] font-mono uppercase tracking-widest text-ink-soft">
         <span>your number, animated</span>
         <span className="inline-flex items-center gap-1.5">
           <span
-            className="w-1.5 h-1.5 rounded-full animate-pulse-soft"
+            className="w-1.5 h-1.5 rounded-full"
             style={{ background: stroke }}
           />
           live

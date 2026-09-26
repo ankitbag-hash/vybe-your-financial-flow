@@ -17,6 +17,7 @@ export const Route = createFileRoute("/how-your-data-is-stored")({
       { property: "og:title", content: "How your data is stored — Vybe Money" },
       { property: "og:description", content: DESC },
       { property: "og:type", content: "article" },
+      { name: "twitter:card", content: "summary_large_image" },
       { property: "og:url", content: `${SITE}${PATH}` },
     ],
     links: [{ rel: "canonical", href: `${SITE}${PATH}` }],

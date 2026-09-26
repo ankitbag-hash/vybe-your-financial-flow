@@ -21,6 +21,7 @@ export const Route = createFileRoute("/consultation")({
         content: "15 minutes, one focused money conversation. Book for ₹199 introductory.",
       },
       { property: "og:type", content: "product" },
+      { name: "twitter:card", content: "summary_large_image" },
       { property: "og:url", content: `${SITE}/consultation` },
     ],
     links: [{ rel: "canonical", href: `${SITE}/consultation` }],
@@ -54,8 +55,8 @@ function ConsultationPage() {
       <MarketingNav />
 
       <main className="max-w-3xl mx-auto px-4 sm:px-6 pt-10 pb-16">
-        <div className="inline-flex items-center gap-2 rounded-full border border-terracotta/40 bg-terracotta/10 px-3 py-1 text-[11px] uppercase tracking-widest text-terracotta font-mono">
-          <span className="w-1.5 h-1.5 rounded-full bg-terracotta animate-pulse" />
+        <div className="inline-flex items-center gap-2 rounded border border-terracotta/40 bg-terracotta/10 px-3 py-1 text-[11px] uppercase tracking-widest text-terracotta font-mono">
+          <span className="w-1.5 h-1.5 rounded-full bg-terracotta" />
           Limited-period introductory offer
         </div>
         <h1 className="mt-5 font-display text-4xl sm:text-5xl leading-tight text-balance">

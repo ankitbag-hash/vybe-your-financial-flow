@@ -15,6 +15,7 @@ export const Route = createFileRoute("/coach")({
       { property: "og:title", content: "Vybe Coach · India-first AI money coach" },
       { property: "og:description", content: DESC },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { property: "og:url", content: `${SITE}${PATH}` },
     ],
     links: [{ rel: "canonical", href: `${SITE}${PATH}` }],

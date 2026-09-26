@@ -17,6 +17,8 @@ export const Route = createFileRoute("/unsubscribe")({
       { name: "description", content: "Stop the monthly Vybe Money re-check reminder." },
       { property: "og:title", content: "Unsubscribe — Vybe Money" },
       { property: "og:description", content: "Stop the monthly re-check reminder." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { name: "robots", content: "noindex" },
     ],
     links: [{ rel: "canonical", href: canonical("/unsubscribe") }],

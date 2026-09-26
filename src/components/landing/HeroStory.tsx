@@ -130,7 +130,7 @@ export function HeroStory({ initialScore }: { initialScore?: number } = {}) {
       {/* Hero — proposition + the product as the visual */}
       <section ref={heroRef} className="first-light-hero relative overflow-hidden">
         <div className="first-light-layer" aria-hidden="true" />
-        <div className="page-wrap grid items-center gap-12 pb-16 pt-10 sm:pt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-10 lg:pb-24 lg:pt-20">
+        <div className="hero-opening page-wrap grid items-center gap-12 pb-16 pt-10 sm:pt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-10 lg:pb-24 lg:pt-20">
           <div className="relative z-10 min-w-0">
             <p className="hero-eyebrow eyebrow">VybeMoney · Financial health for India</p>
             <h1 className="hero-headline mt-5 font-display text-[2.9rem] font-normal leading-[0.98] text-ink sm:text-[4.4rem] lg:text-[5.25rem]">
@@ -156,7 +156,7 @@ export function HeroStory({ initialScore }: { initialScore?: number } = {}) {
           </div>
            <div className="hero-composition relative z-10"><HeroComposition savedScore={savedScore} /></div>
         </div>
-        <div className="page-wrap pb-12">
+        <div className="hero-story-line page-wrap pb-12">
           <p className="max-w-xl font-display text-[19px] italic leading-snug text-ink-soft sm:text-[22px]">
             Your money isn&apos;t a spreadsheet. It&apos;s a story.
           </p>
@@ -177,7 +177,7 @@ export function HeroStory({ initialScore }: { initialScore?: number } = {}) {
             </div>
             <div className="mt-3 grid grid-cols-4 gap-1.5" aria-hidden>
               {STEPS.map((_, i) => (
-                <span key={i} className="h-1 overflow-hidden rounded-full bg-line">
+                <span key={i} className="h-1 overflow-hidden rounded bg-line">
                   <motion.span
                     className="block h-full origin-left bg-sage"
                     initial={false}
@@ -236,7 +236,7 @@ export function HeroStory({ initialScore }: { initialScore?: number } = {}) {
                 onClick={() => setStep(Math.max(0, step - 1))}
                 disabled={step === 0}
                 aria-label="Previous question"
-                className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-line text-ink transition-colors hover:border-ink/40 disabled:opacity-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage/40"
+                className="inline-flex h-12 w-12 items-center justify-center rounded-[10px] border border-line text-ink transition-colors hover:border-ink/40 disabled:opacity-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage/40"
               >
                 <ArrowLeft className="h-4 w-4" strokeWidth={1.75} />
               </button>
@@ -314,9 +314,9 @@ function HeroComposition({ savedScore }: { savedScore: number | null }) {
   const score = savedScore ?? 78;
   const band = savedScore === null ? "On track" : fullScoreBand(savedScore).label;
   return (
-    <div className="hero-product relative mx-auto w-full max-w-[36rem] min-w-0 pb-10 lg:pb-0" aria-hidden>
+      <div className="hero-product relative mx-auto w-full max-w-[36rem] min-w-0 pb-10 lg:pb-0" aria-hidden>
       {/* desktop */}
-      <div className="rounded-2xl border border-line bg-card shadow-lift">
+      <div className="hero-ledger rounded-2xl border border-line bg-card shadow-lift">
         <div className="flex items-center gap-1.5 border-b border-line px-4 py-2.5">
           <span className="h-2 w-2 rounded-full bg-line" /><span className="h-2 w-2 rounded-full bg-line" /><span className="h-2 w-2 rounded-full bg-line" />
           <span className="ml-3 text-[10px] text-ink-soft">vybemoney.co.in/plan</span>
@@ -341,7 +341,7 @@ function HeroComposition({ savedScore }: { savedScore: number | null }) {
         </div>
       </div>
       {/* score panel */}
-      <div className="absolute -bottom-2 left-3 w-[13.5rem] rounded-2xl bg-ink p-5 text-cream shadow-lift sm:-left-6 lg:-bottom-10">
+      <div className="hero-score-card absolute -bottom-2 left-3 w-[13.5rem] rounded-2xl bg-ink p-5 text-cream shadow-lift sm:-left-6 lg:-bottom-10">
         <p className="text-[10px] uppercase tracking-[0.18em] text-on-inkwell-soft">My Vybe</p>
         <div className="mt-1 flex items-baseline gap-2">
            <span className="num ledger-total text-[52px] leading-none text-amber">{score}</span>
@@ -351,7 +351,7 @@ function HeroComposition({ savedScore }: { savedScore: number | null }) {
         <p className="mt-3 text-[12px] leading-snug text-on-inkwell-soft">Next move: build more runway.</p>
       </div>
       {/* phone */}
-      <div className="absolute -right-1 top-28 hidden w-[9.5rem] rounded-[1.6rem] border-[5px] border-ink bg-cream p-3 shadow-lift sm:block lg:-right-6">
+      <div className="hero-phone absolute -right-1 top-28 hidden w-[9.5rem] rounded-[1.6rem] border-[5px] border-ink bg-cream p-3 shadow-lift sm:block lg:-right-6">
         <div className="mx-auto mb-3 h-1 w-8 rounded-full bg-line" />
         <p className="text-[9px] uppercase tracking-[0.16em] text-ink-soft">What if</p>
         <p className="mt-1 text-[11px] leading-snug text-ink">Save ₹5,000 more a month</p>

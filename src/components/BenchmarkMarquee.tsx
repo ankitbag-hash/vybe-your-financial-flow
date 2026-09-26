@@ -1,8 +1,4 @@
-/**
- * Infinite marquee of the public, factual references the planner's math
- * is grounded in. No third-party logos — just labels of the sources
- * anyone can verify. Two rows scrolling in opposite directions.
- */
+/** Public references behind the planner's assumptions, without logos or motion. */
 const REFS_A = [
   "SEBI · MF disclosures",
   "RBI · repo & CPI",
@@ -26,26 +22,13 @@ const REFS_B = [
   "Emergency fund · 6× expenses",
 ];
 
-function Row({ items, reverse = false }: { items: string[]; reverse?: boolean }) {
-  const doubled = [...items, ...items];
+function Row({ items }: { items: string[] }) {
   return (
-    <div
-      className="group relative overflow-hidden py-3"
-      style={{
-        maskImage:
-          "linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%)",
-        WebkitMaskImage:
-          "linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%)",
-      }}
-    >
-      <div
-        className={`flex gap-3 whitespace-nowrap w-max ${
-          reverse ? "animate-marquee-reverse" : "animate-marquee"
-        } group-hover:[animation-play-state:paused]`}
-      >
-        {doubled.map((item, i) => (
+    <div className="py-2">
+      <div className="flex flex-wrap justify-center gap-2">
+        {items.map((item) => (
           <span
-            key={i}
+            key={item}
             className="inline-flex items-center gap-2 rounded-full border border-line bg-cream px-3.5 py-1.5 text-[11px] font-mono uppercase tracking-widest text-ink-soft"
           >
             <span className="w-1.5 h-1.5 rounded-full bg-sage/70" aria-hidden />
@@ -70,7 +53,7 @@ export function BenchmarkMarquee() {
       </div>
       <div className="mt-2">
         <Row items={REFS_A} />
-        <Row items={REFS_B} reverse />
+      <Row items={REFS_B} />
       </div>
     </section>
   );

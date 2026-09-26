@@ -1,7 +1,6 @@
 import { useEffect, useLayoutEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { track } from "@/lib/analytics";
-import { awardBadge } from "@/hooks/use-badges";
 
 // Lightweight spotlight tour. First visit only. Targets by data-tour attribute.
 // Skippable; respects reduced motion; stays out of the way if targets are absent.
@@ -31,7 +30,7 @@ const STEPS: Step[] = [
   {
     target: "money-date",
     title: "A quiet ritual.",
-    body: "One minute a week or month. Streaks build. That's the whole product.",
+    body: "One minute a week or month. Review what changed and choose your next move.",
   },
 ];
 
@@ -102,7 +101,6 @@ export function ProductTour() {
     setActive(false);
     try { localStorage.setItem(KEY, "1"); } catch { /* ignore */ }
     track(completed ? "tour_completed" : "tour_dismissed", { step: String(i + 1) });
-    if (completed) awardBadge("planner-opened");
   }
 
   if (!active || !step) return null;
@@ -189,7 +187,7 @@ export function ProductTour() {
                 <button
                   type="button"
                   onClick={() => setI((n) => n - 1)}
-                  className="rounded-full border border-line text-ink text-xs px-3 py-1.5"
+                  className="rounded-[10px] border border-line text-ink text-xs px-3 py-1.5"
                 >
                   Back
                 </button>
@@ -198,7 +196,7 @@ export function ProductTour() {
                 <button
                   type="button"
                   onClick={() => setI((n) => n + 1)}
-                  className="rounded-full bg-sage text-cream text-xs font-semibold px-4 py-1.5"
+                  className="rounded-[10px] bg-sage text-cream text-xs font-semibold px-4 py-1.5"
                 >
                   Next →
                 </button>
@@ -206,7 +204,7 @@ export function ProductTour() {
                 <button
                   type="button"
                   onClick={() => finish(true)}
-                  className="rounded-full bg-terracotta text-cream text-xs font-semibold px-4 py-1.5"
+                  className="rounded-[10px] bg-terracotta text-cream text-xs font-semibold px-4 py-1.5"
                 >
                   Done
                 </button>

@@ -17,3 +17,8 @@ Rules: no contact page; modelled benchmark labelled; QA at 390/768/1024/1440 eac
 - [x] Parts A–D report and preview verification
 - [x] Part E: First Light + Ledger refinement
 - [ ] Part E report and full viewport/accessibility/performance verification
+
+# Round 5 — Calm conversion polish
+- [x] Tighten the homepage opening and mobile handoff into the score
+- [x] Remove remaining distracting motion and action-shape inconsistencies
+- [x] Normalize financial numerals and verify key routes

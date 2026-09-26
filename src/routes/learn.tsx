@@ -17,6 +17,7 @@ export const Route = createFileRoute("/learn")({
       { property: "og:title", content: "Money, Explained — Vybe Money" },
       { property: "og:description", content: "Weekly two-minute reads on Indian personal finance." },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { property: "og:url", content: `${SITE}/learn` },
     ],
     links: [{ rel: "canonical", href: `${SITE}/learn` }],

@@ -43,6 +43,7 @@ export const Route = createFileRoute("/plan")({
         content: "One private, encrypted planner across five chapters — net worth, flow, SIPs, score, cards.",
       },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { property: "og:url", content: `${SITE}/plan` },
     ],
     links: [{ rel: "canonical", href: `${SITE}/plan` }],
@@ -151,7 +152,7 @@ function PlanPage() {
                   transition={{ duration: 0.25 }}
                   className="flex items-center gap-1.5 text-[11px] font-mono text-sage"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-sage animate-pulse" /> saved
+                  <span className="w-1.5 h-1.5 rounded-full bg-sage" /> saved
                 </motion.div>
               )}
             </AnimatePresence>
