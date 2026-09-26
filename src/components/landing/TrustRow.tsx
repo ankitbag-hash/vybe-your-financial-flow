@@ -1,11 +1,13 @@
 import { Surface } from "@/components/Surface";
-import { ShieldCheck, PhoneOff, Timer, Landmark } from "lucide-react";
+import { ShieldCheck, PhoneOff, Timer, Landmark, Laptop, Cloud } from "lucide-react";
 
 const PROMISES = [
   { icon: Timer, text: "Your number in 60 seconds" },
   { icon: ShieldCheck, text: "No sign-up, no bank login" },
   { icon: PhoneOff, text: "Nobody here will ever call you" },
   { icon: Landmark, text: "Rates from RBI, EPFO and SEBI sources" },
+  { icon: Laptop, text: "Signed-out numbers stay on this device" },
+  { icon: Cloud, text: "Account sync is optional and encrypted" },
 ];
 
 /**
@@ -18,17 +20,18 @@ export function TrustRow() {
         <span className="type-eyebrow text-accent-forest">Quiet promises</span>
         <span className="h-px flex-1 bg-line" />
       </div>
-      <ul className="grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+       <ul className="trust-list grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
         {PROMISES.map(({ icon: Icon, text }) => (
           <li
             key={text}
-            className="flex min-h-24 items-start gap-3 bg-surface-cream px-5 py-5"
+            className="flex items-start gap-3 bg-surface-cream px-5 py-4"
           >
             <Icon className="h-5 w-5 shrink-0 text-accent-forest" strokeWidth={1.5} aria-hidden />
             <p className="min-w-0 type-body text-ink-body">{text}</p>
           </li>
         ))}
       </ul>
+      <a href="https://www.rbi.org.in/" target="_blank" rel="noopener noreferrer" className="mt-4 inline-block text-xs text-ink-soft underline underline-offset-4">Sources: RBI · EPFO · Income Tax Department · SEBI</a>
     </Surface>
   );
 }

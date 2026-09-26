@@ -6,7 +6,7 @@ import { HeroStory } from "@/components/landing/HeroStory";
 import { TrustRow } from "@/components/landing/TrustRow";
 import { ConsultationSection } from "@/components/landing/ConsultationSection";
 import { LandingFAQ } from "@/components/landing/LandingFAQ";
-import { FinancialHome, Interlude, LifeStages, MoneyExplained, PrivacyPromise, ScoreMeaning, ShowcaseRows } from "@/components/landing/HomepageSpine";
+import { FinancialHome, Interlude, LifeStages, MoneyExplained, ScoreMeaning, ShowcaseRows } from "@/components/landing/HomepageSpine";
 import { FAQS } from "@/lib/marketing-content";
 
 const SITE = "https://vybemoney.co.in";
@@ -101,7 +101,6 @@ function Landing() {
       {/* 1 · Hero (wash) + 2 · Score reveal (ink) */}
       <HeroStory />
       <TrustRow />
-      <PrivacyPromise />
       <ScoreMeaning />
       <FinancialHome />
       <ShowcaseRows />
