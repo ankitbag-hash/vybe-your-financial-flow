@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { FireTrajectory } from "@/components/FireTrajectory";
 import { CalcPage, calcSchemas, ogImageMeta, SITE } from "@/components/CalcPage";
 
 const PATH = "/fire-calculator";
@@ -49,6 +50,7 @@ function FireCalc() {
       title="Your Financial Independence number, made concrete."
       intro="FIRE = 25 × your yearly expense. Vybe Money adjusts that for Indian inflation, your current corpus and monthly SIP, and shows the earliest age you can retire — plus your Coast FIRE checkpoint."
       plannerTab="plan"
+      interactive={<FireTrajectory />}
       cta="Open the FIRE planner"
       related={[
         { to: "/retirement-calculator", label: "Retirement Calculator" },
