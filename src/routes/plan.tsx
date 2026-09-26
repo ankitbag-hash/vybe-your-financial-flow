@@ -131,6 +131,10 @@ function PlanPage() {
         </div>
       ) : null}
 
+      {s.userTouched && s.savedAt ? (
+        <div className="page-wrap pt-6"><p className="statement-header">STATEMENT · {new Date().toLocaleDateString("en-IN", { month: "long", year: "numeric" }).toUpperCase()} · LAST UPDATED {new Date(s.savedAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }).toUpperCase()}</p></div>
+      ) : null}
+
       {/* Sticky chapter rail */}
       <div className="sticky top-16 z-30 border-b border-line bg-cream">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3">

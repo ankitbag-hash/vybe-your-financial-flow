@@ -18,7 +18,7 @@ import { toast } from "sonner";
 
 const SERIALIZABLE_KEYS: (keyof PlannerState)[] = [
   "name", "age", "retireAge", "lifeExpectancy", "metro",
-  "monthlyIncome", "monthlyExpense", "assets",
+  "monthlyIncome", "monthlyExpense", "assets", "savedAt",
   "inflation", "postRetReturn", "sipStepup",
   "taxRegime", "d80c", "d80d", "dccd1b", "dccd2", "otherIncome",
   "liabilities", "goals", "stocks", "banks", "cards",

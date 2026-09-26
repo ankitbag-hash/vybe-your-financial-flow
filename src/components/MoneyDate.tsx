@@ -32,6 +32,7 @@ export function MoneyDatePanel() {
   const [income, setIncome] = useState(planner.monthlyIncome || 60000);
   const [saving, setSaving] = useState(totalMonthlySip(planner) || 8000);
   const [emi, setEmi] = useState(0);
+  const [mood, setMood] = useState<"calm" | "stretched" | "uncertain" | null>(null);
 
   const score = useMemo(() => computeVybeScore(planner).overall, [planner]);
   const due = daysUntilFirst();
@@ -98,6 +99,7 @@ export function MoneyDatePanel() {
             prefix="₹"
             onInk
           />
+          <fieldset><legend className="text-sm text-on-inkwell-soft">How did this month feel? <span className="text-xs">Optional · unscored</span></legend><div className="mt-2 flex flex-wrap gap-2">{(["calm", "stretched", "uncertain"] as const).map((item) => <button type="button" key={item} aria-pressed={mood === item} onClick={() => setMood(item)} className={`min-h-11 rounded-full border px-4 text-sm ${mood === item ? "border-jade bg-jade text-ink" : "border-inkwell-line text-on-inkwell"}`}>{item}</button>)}</div></fieldset>
           <BigStepper
             label="What you put away"
             value={saving}
@@ -163,7 +165,6 @@ export function MoneyDatePanel() {
 
       <div className="mt-5 text-[11px] font-mono uppercase tracking-widest text-on-inkwell-soft">
         Last reviewed · {fmtDate(state.lastCheckin)}
-        {history.streak > 1 ? ` · ${history.streak}-month streak` : ""}
         {state.cadence === "monthly" ? ` · next in ${due} day${due === 1 ? "" : "s"}` : ""}
       </div>
 
