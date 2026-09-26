@@ -130,7 +130,7 @@ function Bars({ values }: { values: number[] }) {
 }
 
 function ShowcaseRow({ row, index, compact = false }: { row: Row; index: number; compact?: boolean }) {
-  const [value, setValue] = useState(index === 0 ? 5000 : index === 1 ? 5 : index === 2 ? 18400 : 7200);
+  const [value, setValue] = useState(index === 0 ? EXAMPLE_RESULTS.sip.extraMonthly : index === 1 ? 5 : index === 2 ? EXAMPLE_RESULTS.freeToSpend : EXAMPLE_RESULTS.monthlySavings);
   const display = index === 0 ? `+${formatExampleInr(sipFV(value, EXAMPLE_RESULTS.sip.rate, EXAMPLE_RESULTS.sip.years))}` : index === 1 ? `Age ${60 - value}` : index === 2 ? formatExampleInr(value, 0) : `+${formatExampleInr(value, 0)}`;
   const min = index === 0 ? 1000 : index === 1 ? 1 : index === 2 ? 5000 : 1000;
   const max = index === 0 ? 25000 : index === 1 ? 10 : index === 2 ? 50000 : 25000;
