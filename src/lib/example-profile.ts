@@ -116,7 +116,7 @@ export const EXAMPLE_PLANNER_STATE = {
 const quick = computeQuizScore(EXAMPLE_QUIZ_INPUT);
 const full = computeVybeScore(EXAMPLE_PLANNER_STATE);
 const sortedFull = [...full.subs].sort((a, b) => a.score - b.score);
-const investmentAssets = Object.values(EXAMPLE_PROFILE.investments).reduce((sum, value) => sum + value, 0);
+const investmentAssets = Object.values(EXAMPLE_PROFILE.investments).reduce<number>((sum, value) => sum + value, 0);
 const currentAssets = investmentAssets + EXAMPLE_PROFILE.cashAndFd;
 const extraSip = 5_000;
 const horizonYears = 20;

@@ -168,35 +168,6 @@ export function Interlude() {
   );
 }
 
-/* ---------- Privacy with diagram ---------- */
-export function PrivacyPromise() {
-  const cols = [
-    { icon: Laptop, title: "On your device", items: ["Quiz answers while you use it signed out", "Your plan, until you choose to sign in"] },
-    { icon: Cloud, title: "In your account (optional)", items: ["Your plan, so it follows you across devices", "Score history, only if you save it"] },
-    { icon: X, title: "Never asked for", items: ["Bank logins", "Phone number", "Figures in reminder emails"] },
-  ];
-  return (
-    <Surface surface="cream" innerClassName="max-w-6xl mx-auto">
-      <div className="max-w-2xl">
-        <p className="type-eyebrow text-accent-forest">Privacy</p>
-        <h2 className="mt-3 type-h2 text-ink-body">Your money should feel private.</h2>
-      </div>
-      <div className="mt-8 grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-3">
-        {cols.map(({ icon: Icon, title, items }, i) => (
-          <div key={title} className="bg-surface-cream p-6">
-            <div className="flex items-center gap-3"><Icon className={`h-5 w-5 ${i === 2 ? "text-accent-terracotta" : "text-accent-forest"}`} strokeWidth={1.5} /><h3 className="text-sm font-semibold text-ink-body">{title}</h3></div>
-            <ul className="mt-4 space-y-2">
-              {items.map((t) => <li key={t} className="flex gap-2 text-sm text-ink-soft">{i === 2 ? <X className="mt-0.5 h-3.5 w-3.5 shrink-0" /> : <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent-forest" />}{t}</li>)}
-            </ul>
-          </div>
-        ))}
-      </div>
-       <Link to="/how-your-data-is-stored" className="mt-5 inline-block text-sm font-semibold text-accent-forest underline underline-offset-4">See exactly how your data is stored →</Link>
-       <p className="mt-8 border-t border-line pt-4 text-xs text-ink-soft">Where our numbers come from: RBI · EPFO · Income Tax Department · SEBI</p>
-    </Surface>
-  );
-}
-
 /* ---------- Life stages ---------- */
 export function LifeStages() {
   const [active, setActive] = useState(0);
