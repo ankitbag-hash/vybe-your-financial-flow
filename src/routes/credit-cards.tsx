@@ -342,7 +342,7 @@ function CreditCardsPage() {
           <article
             key={c.slug}
             id={c.slug}
-            className="rounded-3xl border border-line bg-cream-2 p-6 hover:border-sage/40 transition-colors"
+            className="min-w-0 rounded-3xl border border-line bg-cream-2 p-5 sm:p-6 hover:border-sage/40 transition-colors [overflow-wrap:anywhere]"
           >
             <div className="flex items-start justify-between gap-3">
               <div>
@@ -366,7 +366,7 @@ function CreditCardsPage() {
               ))}
             </div>
 
-            <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-xs">
+            <dl className="mt-4 grid grid-cols-2 gap-x-4 [&>div]:min-w-0 gap-y-2 text-xs">
               <div>
                 <dt className="text-ink-soft">Annual fee</dt>
                 <dd className="text-ink font-medium">{c.fee}</dd>
