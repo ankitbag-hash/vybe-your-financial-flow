@@ -119,7 +119,7 @@ export function MarketingNav() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line/70 bg-cream/90 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-line/70 bg-cream/95">
       <div className="page-wrap grid h-16 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-4 sm:px-6">
         <Link to="/" className="font-display text-[26px] leading-none text-ink" aria-label="Vybe Money home">
           vybe<span className="text-sage">.</span>

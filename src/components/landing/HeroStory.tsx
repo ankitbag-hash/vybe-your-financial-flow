@@ -316,7 +316,7 @@ function HeroComposition() {
             </div>
             <div className="mt-2 flex justify-between text-[10px] text-ink-soft"><span>Jan</span><span>Aug</span></div>
           </div>
-          <div className="hidden w-36 space-y-3 border-l border-line pl-5 sm:block">
+          <div className="hidden w-28 space-y-3 border-l border-line pl-5 sm:block lg:mr-16">
             {[["Savings rate", "24%"], ["Runway", "4.2 mo"], ["EMI load", "18%"]].map(([k, v]) => (
               <div key={k}><p className="text-[10px] uppercase tracking-[0.14em] text-ink-soft">{k}</p><p className="num text-[16px] text-ink">{v}</p></div>
             ))}
@@ -334,7 +334,7 @@ function HeroComposition() {
         <p className="mt-3 text-[12px] leading-snug text-on-inkwell-soft">Next move: build more runway.</p>
       </div>
       {/* phone */}
-      <div className="absolute -right-1 top-10 hidden w-[9.5rem] rounded-[1.6rem] border-[5px] border-ink bg-cream p-3 shadow-lift sm:block lg:-right-6">
+      <div className="absolute -right-1 top-28 hidden w-[9.5rem] rounded-[1.6rem] border-[5px] border-ink bg-cream p-3 shadow-lift sm:block lg:-right-6">
         <div className="mx-auto mb-3 h-1 w-8 rounded-full bg-line" />
         <p className="text-[9px] uppercase tracking-[0.16em] text-ink-soft">What if</p>
         <p className="mt-1 text-[11px] leading-snug text-ink">Save ₹5,000 more a month</p>
