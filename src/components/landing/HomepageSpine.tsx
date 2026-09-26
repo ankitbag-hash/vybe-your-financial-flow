@@ -65,7 +65,7 @@ export function ScoreMeaning() {
 
 export function FinancialHome() {
   return (
-    <Surface surface="ink" grain innerClassName="max-w-6xl mx-auto">
+    <Surface surface="ink" grain id="how-vybe-works" className="scroll-mt-16" innerClassName="max-w-6xl mx-auto">
       <div className="max-w-3xl">
         <p className="type-eyebrow text-amber">One financial home</p>
         <h2 className="mt-3 type-display text-surface-cream">Your money is connected. <span className="italic text-jade">So are your tools.</span></h2>
