@@ -13,7 +13,7 @@
 Rules: no contact page; modelled benchmark labelled; QA at 390/768/1024/1440 each pass.
 
 # Round 4 — Trust integrity + calm premium
-- [ ] Parts A–D: data integrity, calm density, connection/return, mobile
-- [ ] Parts A–D report and preview verification
-- [ ] Part E: First Light + Ledger refinement
+- [x] Parts A–D: data integrity, calm density, connection/return, mobile
+- [x] Parts A–D report and preview verification
+- [x] Part E: First Light + Ledger refinement
 - [ ] Part E report and full viewport/accessibility/performance verification

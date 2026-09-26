@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, type ReactElement, type ReactNode } from "react";
+import { Link } from "@tanstack/react-router";
 import {
   usePlanner,
   totalAssets,
@@ -1335,7 +1336,7 @@ function PortfolioModule() {
           </table>
         </div>
         <p className="text-[11px] text-ink-soft mt-3">
-          These numbers power Retirement, Goals, Projections, Health check — everywhere.
+          These numbers power Retirement, Goals, Projections and the Six-point checklist — everywhere.
         </p>
       </Card>
     </ModuleWrap>
@@ -1947,11 +1948,6 @@ function WrappedModule() {
           <div className="text-xs text-ink-soft mt-1">at current pace</div>
         </Card>
         <Card>
-          <div className="text-[10px] uppercase tracking-widest text-ink-soft">Streak</div>
-          <div className="font-display text-4xl mt-2 tabular-nums">🔥 {s.streak}</div>
-          <div className="text-xs text-ink-soft mt-1">days on track</div>
-        </Card>
-        <Card>
           <div className="text-[10px] uppercase tracking-widest text-ink-soft">In 30 years, this becomes</div>
           <div className="font-display text-3xl mt-2 text-sage tabular-nums">{fmtINR(fv30)}</div>
           <div className="text-xs text-ink-soft mt-1">at {bReturn.toFixed(1)}% blended</div>
@@ -2169,7 +2165,7 @@ function ScoreDial({ score, size = 168 }: { score: number; size?: number }) {
 function RatingPill({ rating }: { rating: Rating }) {
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-widest ring-1 ${ratingBg(
+      className={`inline-flex items-center gap-1 rounded px-2 py-0.5 text-[10px] font-semibold uppercase tracking-widest ring-1 ${ratingBg(
         rating,
       )}`}
     >
@@ -2180,7 +2176,7 @@ function RatingPill({ rating }: { rating: Rating }) {
 
 function BenchmarkChip({ label, actual, benchmark, rating }: { label?: string; actual: string; benchmark: string; rating: Rating }) {
   return (
-    <div className={`inline-flex items-center gap-2 rounded-full px-2.5 py-1 text-[11px] ring-1 ${ratingBg(rating)}`}>
+    <div className={`inline-flex items-center gap-2 rounded px-2.5 py-1 text-[11px] ring-1 ${ratingBg(rating)}`}>
       {label && <span className="opacity-70">{label}</span>}
       <span className="font-mono tabular-nums">{actual}</span>
       <span className="opacity-60">vs {benchmark}</span>
@@ -2208,7 +2204,6 @@ function InsightsModule() {
           <div>
             <div className="flex items-center gap-3 flex-wrap">
               <h3 className="font-display text-2xl md:text-3xl">{band.label}</h3>
-              <RatingPill rating={score.rating} />
             </div>
             <p className="text-sm text-ink-soft mt-2">
               Score blends 7 health checks — savings, SIP rate, emergency fund, debt, retirement, allocation, and life cover.
@@ -2232,7 +2227,7 @@ function InsightsModule() {
                 <RatingPill rating={sub.rating} />
               </div>
               <div className="mt-2 flex items-baseline gap-2">
-                <span className={`font-display text-xl tabular-nums ${ratingTone(sub.rating)}`}>{sub.actual}</span>
+                 <span className={`num amount text-xl ${ratingTone(sub.rating)}`}>{sub.actual}</span>
                 <span className="text-[11px] text-ink-soft">target {sub.benchmark}</span>
               </div>
               <Bar pct={sub.score} tone={sub.rating === "excellent" || sub.rating === "good" ? "sage" : sub.rating === "okay" ? "butter" : "terracotta"} />
@@ -2348,7 +2343,7 @@ function WhatIfModule() {
         <Card>
           <CardTitle>Vybe Score</CardTitle>
           <div className="flex items-baseline gap-3">
-            <span className="font-display text-4xl tabular-nums text-sage">{Math.round(scenario.score.overall)}</span>
+            <span className="num text-4xl text-sage">{Math.round(scenario.score.overall)}</span>
             <span className="text-sm text-ink-soft">vs {Math.round(baseScore.overall)}</span>
           </div>
           <div className={`mt-2 inline-flex items-center gap-1 text-xs font-mono ${scoreDelta >= 0 ? "text-sage" : "text-terracotta"}`}>
@@ -2359,7 +2354,7 @@ function WhatIfModule() {
         <Card>
           <CardTitle title="The total amount you'll need at retirement so it can generate income for life.">Retirement target amount</CardTitle>
           <div className="text-[11px] text-ink-soft">Projected at retirement age</div>
-          <div className="font-display text-2xl tabular-nums mt-1">{fmtINR(scenario.proj)}</div>
+           <div className="num amount text-2xl mt-1">{fmtINR(scenario.proj)}</div>
           <div className="text-[11px] text-ink-soft mt-1">Need: {fmtINR(scenario.need)}</div>
           <div className={`text-xs font-mono mt-1 ${covScen >= covBase ? "text-sage" : "text-terracotta"}`}>
             {covScen.toFixed(0)}% covered (was {covBase.toFixed(0)}%)
@@ -2370,7 +2365,7 @@ function WhatIfModule() {
           <CardTitle title="FIRE = Financial Independence, Retire Early. The age you hit 25× yearly expense.">Financial Freedom year</CardTitle>
           <div className="text-[11px] text-ink-soft">Age you hit your number</div>
 
-          <div className="font-display text-2xl tabular-nums mt-1">
+           <div className="num text-2xl mt-1">
             {scenario.fireAge != null ? `Age ${scenario.fireAge}` : "Beyond 100"}
           </div>
           <div className="text-[11px] text-ink-soft mt-1">

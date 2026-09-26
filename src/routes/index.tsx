@@ -97,6 +97,7 @@ function Landing() {
     /* Surface alternation: no two adjacent sections share a surface. */
     <div className="home-editorial min-h-screen surface-cream text-ink-body selection:bg-accent-forest/15">
       <MarketingNav />
+      <main id="main">
       {/* 1 · Hero (wash) + 2 · Score reveal (ink) */}
       <HeroStory />
       <TrustRow />
@@ -109,6 +110,7 @@ function Landing() {
       <MoneyExplained />
       <ConsultationSection />
       <LandingFAQ />
+      </main>
       <MarketingFooter />
     </div>
   );

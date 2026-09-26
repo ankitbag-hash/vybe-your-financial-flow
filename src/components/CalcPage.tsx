@@ -2,7 +2,6 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 import { ShareResultButton } from "@/components/ShareResultButton";
 import type { ShareCardInput } from "@/lib/share-card";
-import { recordCalculatorVisit } from "@/hooks/use-badges";
 import { track } from "@/lib/analytics";
 import { MarketingNav } from "@/components/MarketingNav";
 import { MarketingFooter } from "@/components/MarketingFooter";
@@ -47,7 +46,6 @@ export function CalcPage({
   useEffect(() => {
     if (typeof window === "undefined") return;
     const path = window.location.pathname;
-    recordCalculatorVisit(path);
     track("calculator_visited", { path });
   }, []);
   const pathname = useRouterState({ select: (st) => st.location.pathname });
@@ -56,7 +54,7 @@ export function CalcPage({
     <div className="min-h-screen bg-cream text-ink">
       <MarketingNav />
 
-      <article className="px-4 sm:px-6 pt-10 pb-16 max-w-3xl mx-auto">
+      <main id="main" className="px-4 sm:px-6 pt-10 pb-16 max-w-3xl mx-auto">
         <nav aria-label="Breadcrumb" className="text-xs text-ink-soft">
           <Link to="/" className="hover:text-sage">Home</Link>
           <span className="mx-1.5">/</span>
@@ -71,7 +69,7 @@ export function CalcPage({
         <p className="mt-5 text-base sm:text-lg text-ink-soft leading-relaxed max-w-2xl">{intro}</p>
 
         {interactive && (
-          <section aria-label="Calculator" className="mt-10 -mx-4 sm:mx-0 rounded-none sm:rounded-3xl border-y sm:border border-line bg-cream-2/70 p-4 sm:p-7 shadow-soft">
+          <section aria-label="Calculator" className="calculator-module mt-10 -mx-4 border-y border-line bg-cream-2/70 p-4 sm:mx-0 sm:rounded-[8px] sm:border sm:p-7 shadow-soft">
             <div className="mb-4 flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.18em] text-ink-soft">
               <span>Try your numbers</span>
               <span className="text-sage">Updates live</span>
@@ -139,7 +137,7 @@ export function CalcPage({
           <Link
             to="/vybe-score"
             onClick={() => track("score_funnel_click", { from: "calculator" })}
-            className="mt-5 inline-flex items-center justify-center rounded-full bg-jade text-inkwell font-semibold text-sm px-6 py-3.5"
+             className="mt-5 inline-flex min-h-11 items-center justify-center rounded-[10px] bg-jade text-inkwell font-semibold text-sm px-6 py-3.5"
           >
             Check my score →
           </Link>
@@ -162,7 +160,7 @@ export function CalcPage({
             </ul>
           </nav>
         )}
-      </article>
+      </main>
 
       <MarketingFooter />
     </div>

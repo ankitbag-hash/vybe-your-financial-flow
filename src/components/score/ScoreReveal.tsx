@@ -2,11 +2,10 @@ import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { motion, useReducedMotion } from "framer-motion";
 import { Download, Link2, Check, ArrowRight, Sparkles } from "lucide-react";
-import { ageBandFor, debtFirstPlan, isDebtFirst, type QuizResult } from "@/lib/score-quiz";
+import { debtFirstPlan, isDebtFirst, type QuizResult } from "@/lib/score-quiz";
 import { encodeScoreCode } from "@/lib/score-code";
 import { ScoreArc } from "@/components/score/ScoreQuiz";
 import { Sparkline } from "@/components/score/Sparkline";
-import { usePercentile } from "@/hooks/use-percentile";
 import { useScoreHistory } from "@/hooks/use-score-history";
 import { downloadScoreCard } from "@/lib/share-card";
 import { track } from "@/lib/analytics";
@@ -14,12 +13,6 @@ import { RealCheckCount } from "@/components/RealCheckCount";
 import { DigestOptIn } from "@/components/DigestOptIn";
 
 const SITE = "https://vybemoney.co.in";
-
-function ordinal(n: number) {
-  const v = n % 100;
-  if (v >= 11 && v <= 13) return `${n}th`;
-  return `${n}${["th", "st", "nd", "rd"][n % 10] ?? "th"}`;
-}
 
 /**
  * The number moment. One loud, dark surface in an otherwise quiet site —
@@ -41,7 +34,6 @@ export function ScoreReveal({
   income?: number;
 }) {
   const reduce = useReducedMotion();
-  const percentile = usePercentile(result.score, age, ready);
   const { history, record, delta, previousLabel } = useScoreHistory();
   // Generated after mount only — Math.random() at render would break hydration.
   const [code, setCode] = useState("");
@@ -57,23 +49,17 @@ export function ScoreReveal({
     setCode(
       encodeScoreCode({
         score: result.score,
-        ageBand: ageBandFor(age),
-        percentile: percentile?.betterThan ?? 0,
+        ageBand: "private",
+        percentile: 0,
       }),
     );
-  }, [ready, result.score, age, percentile?.betterThan]);
+  }, [ready, result.score]);
 
 
   if (!ready || result.score <= 0) return null;
 
   const band = result.band;
   const shareUrl = code ? `${SITE}/s/${code}` : `${SITE}/vybe-score`;
-  const percentileLine = percentile
-    ? percentile.live
-      ? `Your result sits around the ${ordinal(percentile.betterThan)} mark in the live comparison.`
-      : `Around the ${ordinal(percentile.betterThan)} mark against the modelled target for your age.`
-    : "";
-
   const debtFirst = isDebtFirst(result);
   const plan = debtFirst ? debtFirstPlan(result, income ?? 0) : null;
 
@@ -93,7 +79,7 @@ export function ScoreReveal({
   const whatsapp = `https://wa.me/?text=${encodeURIComponent(
     hasDelta
       ? `My quick estimate moved ${(delta ?? 0) > 0 ? "+" : ""}${delta} since ${previousLabel} — now ${result.score}, ${band.label}. What's yours? ${shareUrl}`
-      : `My quick estimate is ${result.score} — ${band.label}. ${percentileLine} What's yours? ${shareUrl}`,
+      : `My quick estimate is ${result.score} — ${band.label}. What's yours? ${shareUrl}`,
   )}`;
 
   const revealItem = (delay: number) => ({
@@ -212,17 +198,8 @@ export function ScoreReveal({
         </motion.div>
 
         <motion.div {...revealItem(0.55)} className="mx-auto mt-10 max-w-2xl border-t border-line pt-8">
-          <div className="eyebrow text-ink-soft">How you compare</div>
-          {percentile ? (
-            <>
-              <p className="mt-2 font-display text-xl">{percentileLine}</p>
-              {!percentile.live && (
-                <span className="mt-2 inline-block rounded-full border border-line px-3 py-1 text-[11px] font-medium uppercase tracking-wide text-ink-soft">
-                  Modelled benchmark · not live user data
-                </span>
-              )}
-            </>
-          ) : null}
+          <div className="eyebrow text-ink-soft">Your progress</div>
+          <p className="mt-2 text-sm text-ink-soft">This compares only with your own previous checks.</p>
           {history.points.length > 1 ? (
             <div className="mt-5 flex flex-wrap items-center gap-3 text-[11px] uppercase tracking-widest text-ink-soft">
               <span>Your monthly trend</span>
@@ -276,7 +253,7 @@ export function ScoreReveal({
                     setBusy(false);
                   }
                 }}
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-line bg-cream px-4 py-3.5 text-sm transition-transform active:scale-[0.98]"
+                className="inline-flex items-center justify-center gap-2 rounded-[10px] border border-line bg-cream px-4 py-3.5 text-sm transition-transform active:scale-[0.98]"
               >
                 <Download className="h-4 w-4" /> {busy ? "Preparing…" : "Download image"}
               </button>
@@ -292,7 +269,7 @@ export function ScoreReveal({
                     /* ignore */
                   }
                 }}
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-line bg-cream px-4 py-3.5 text-sm transition-transform active:scale-[0.98]"
+                className="inline-flex items-center justify-center gap-2 rounded-[10px] border border-line bg-cream px-4 py-3.5 text-sm transition-transform active:scale-[0.98]"
               >
                 {copied ? <Check className="h-4 w-4 text-sage" /> : <Link2 className="h-4 w-4" />}
                 {copied ? "Copied" : "Copy link"}
@@ -304,7 +281,7 @@ export function ScoreReveal({
         <div className="mx-auto mt-10 max-w-2xl border-t border-line pt-8">
           <div className="eyebrow text-ink-soft">Come back on the 1st</div>
           <p className="mt-2 text-base leading-relaxed">
-            Re-check next month. Three numbers, thirty seconds — then see which way this moved.
+            Re-check next month. Four questions, sixty seconds — then see which way this moved.
           </p>
           <div className="mt-4">
             <DigestOptIn />

@@ -24,7 +24,7 @@ function daysUntilFirst(): number {
  * the delta. The delta is the reason people come back, not the score itself.
  */
 export function MoneyDatePanel() {
-  const { state, hydrated, setCadence, checkin } = useMoneyDate();
+  const { state, hydrated, checkin } = useMoneyDate();
   const { history, record, delta, previousLabel, latest } = useScoreHistory();
   const planner = usePlanner();
   const [open, setOpen] = useState(false);
@@ -47,7 +47,7 @@ export function MoneyDatePanel() {
             Money date
           </div>
           <h3 className="mt-2 font-display text-2xl">
-            {state.cadence === "weekly" ? "Every week" : "The 1st of every month"} — three numbers, one minute.
+            The 1st of every month — three numbers, one minute.
           </h3>
           <p className="mt-2 text-sm text-on-inkwell-soft leading-relaxed max-w-md">
             Update what came in, what you put away, and what the loans took. Then watch the number move.
@@ -72,7 +72,7 @@ export function MoneyDatePanel() {
             whileTap={{ scale: 0.98 }}
             type="button"
             onClick={() => setOpen(true)}
-            className="rounded-full bg-jade text-inkwell text-sm font-semibold px-6 py-3.5"
+            className="rounded-[10px] bg-jade text-inkwell text-sm font-semibold px-6 py-3.5"
           >
             Start this month's money date
           </motion.button>
@@ -82,7 +82,7 @@ export function MoneyDatePanel() {
               checkin();
               if (latest) record(latest.s);
             }}
-            className="rounded-full border border-inkwell-line text-on-inkwell text-sm px-5 py-3.5"
+            className="rounded-[10px] border border-inkwell-line text-on-inkwell text-sm px-5 py-3.5"
           >
             Nothing changed
           </button>
@@ -131,14 +131,14 @@ export function MoneyDatePanel() {
                 setOpen(false);
                 track("money_date_completed", { cadence: state.cadence });
               }}
-              className="rounded-full bg-jade text-inkwell text-sm font-semibold px-6 py-3.5"
+              className="rounded-[10px] bg-jade text-inkwell text-sm font-semibold px-6 py-3.5"
             >
               Save and see the change
             </motion.button>
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="rounded-full border border-inkwell-line text-on-inkwell text-sm px-5 py-3.5"
+              className="rounded-[10px] border border-inkwell-line text-on-inkwell text-sm px-5 py-3.5"
             >
               Cancel
             </button>
@@ -146,26 +146,9 @@ export function MoneyDatePanel() {
         </div>
       )}
 
-      <div className="mt-6 flex flex-wrap items-center gap-2">
-        {(["weekly", "monthly"] as const).map((c) => (
-          <button
-            key={c}
-            type="button"
-            onClick={() => setCadence(c)}
-            className={`rounded-full px-4 py-2 text-xs font-medium border transition-colors ${
-              state.cadence === c
-                ? "bg-jade text-inkwell border-jade"
-                : "border-inkwell-line text-on-inkwell-soft"
-            }`}
-          >
-            {c === "weekly" ? "Weekly" : "Monthly"}
-          </button>
-        ))}
-      </div>
-
       <div className="mt-5 text-[11px] font-mono uppercase tracking-widest text-on-inkwell-soft">
         Last reviewed · {fmtDate(state.lastCheckin)}
-        {state.cadence === "monthly" ? ` · next in ${due} day${due === 1 ? "" : "s"}` : ""}
+        {` · next in ${due} day${due === 1 ? "" : "s"}`}
       </div>
 
       {/* Opt-in nudge. Saved for real; no figures ever leave the device. */}

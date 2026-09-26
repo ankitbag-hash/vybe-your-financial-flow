@@ -1,5 +1,4 @@
-import { motion, useInView, useReducedMotion } from "framer-motion";
-import { useRef, type ReactNode } from "react";
+import type { ReactNode } from "react";
 
 export type SurfaceName =
   | "cream"
@@ -43,25 +42,18 @@ export function Surface({
   reveal?: boolean;
   children: ReactNode;
 }) {
-  const reduce = useReducedMotion();
-  const ref = useRef<HTMLDivElement | null>(null);
-  const inView = useInView(ref, { once: true, amount: 0.2 });
-  const animate = reveal && !reduce;
+  void reveal;
 
   return (
     <section
       id={id}
       className={`relative isolate ${SURFACE_CLASS[surface]} ${grain ? "grain" : ""} ${className}`}
     >
-      <motion.div
-        ref={ref}
+      <div
         className={`relative z-10 px-4 sm:px-6 py-12 sm:py-16 ${innerClassName}`}
-        initial={animate ? { opacity: 0, y: 16 } : false}
-        animate={animate ? (inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }) : undefined}
-        transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
       >
         {children}
-      </motion.div>
+      </div>
     </section>
   );
 }

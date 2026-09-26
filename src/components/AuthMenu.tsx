@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
+import { PrivacyToggle } from "@/components/PrivacyToggle";
 
 /**
  * Client-only header affordance. Renders "Sign in" for guests
@@ -28,12 +29,12 @@ export function AuthMenu() {
 
   if (email) {
     return (
-      <Link
+      <div className="flex items-center gap-2"><PrivacyToggle compact /><Link
         to="/account"
         className="text-xs font-medium text-ink hover:text-sage transition"
       >
         Account
-      </Link>
+      </Link></div>
     );
   }
 
