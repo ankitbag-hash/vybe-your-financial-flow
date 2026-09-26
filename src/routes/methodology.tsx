@@ -10,9 +10,10 @@ import { canonical } from "@/lib/site";
  * questions can only cite what is written down.
  */
 
-const WEIGHTS: { name: string; weight: string; what: string; target: string; source: string }[] = [
+const WEIGHTS: { name: string; weight: string; tag: string; what: string; target: string; source: string }[] = [
   {
     name: "How much you keep",
+    tag: "Savings rate",
     weight: "35%",
     what: "Monthly savings divided by monthly take-home pay.",
     target: "30% earns full marks; the score scales linearly below that.",
@@ -21,6 +22,7 @@ const WEIGHTS: { name: string; weight: string; what: string; target: string; sou
   },
   {
     name: "How much you owe",
+    tag: "Debt load",
     weight: "25%",
     what: "Total monthly EMIs divided by monthly take-home pay.",
     target: "0% is full marks; 40% or more scores zero.",
@@ -29,6 +31,7 @@ const WEIGHTS: { name: string; weight: string; what: string; target: string; sou
   },
   {
     name: "Money left over",
+    tag: "Breathing room",
     weight: "15%",
     what: "Take-home minus savings minus EMIs, as a share of take-home.",
     target: "35% of pay left as breathing room earns full marks.",
@@ -37,6 +40,7 @@ const WEIGHTS: { name: string; weight: string; what: string; target: string; sou
   },
   {
     name: "Pace for your age",
+    tag: "Age-adjusted",
     weight: "25%",
     what: "Your savings rate measured against an age-appropriate target.",
     target:
@@ -87,122 +91,123 @@ function MethodologyPage() {
   return (
     <PageTransition>
       <MarketingNav />
-      <main className="mx-auto max-w-2xl px-5 py-14">
-        <p className="text-[10px] font-mono uppercase tracking-[0.25em] text-ink-soft">
-          Methodology
-        </p>
-        <h1 className="mt-2 font-display text-4xl sm:text-5xl leading-tight">
-          How the Vybe Score is calculated
-        </h1>
-        <p className="mt-4 text-lg text-ink-soft leading-relaxed">
-          Nothing here is proprietary and nothing is hidden. The score is four ratios, weighted, and
-          rounded to a number out of 100. If you disagree with a threshold, you can see exactly
-          which one and by how much it would move you.
-        </p>
-
-        <section className="mt-12">
-          <h2 className="font-display text-3xl">The four inputs</h2>
-          <p className="mt-3 text-ink-soft leading-relaxed">
-            Your age, your monthly take-home pay, what you set aside each month, and your total
-            monthly loan repayments. That is the entire input. No bank connection, no phone number,
-            no holdings, no name.
+      <main className="bg-cream">
+        <header className="page-wrap max-w-5xl pt-14 pb-12 sm:pt-20">
+          <p className="eyebrow text-sage">Methodology</p>
+          <h1 className="mt-3 max-w-3xl font-display text-4xl leading-[1.05] sm:text-6xl">
+            How the Vybe Score is calculated
+          </h1>
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-soft">
+            Nothing is hidden. Four ratios, weighted, rounded to a number out of 100. If you
+            disagree with a threshold, you can see exactly which one and by how much it moves you.
           </p>
+          <div className="mt-8 flex flex-wrap gap-2">
+            {["4 inputs", "4 pillars", "Score out of 100", "No bank login"].map((t) => (
+              <span key={t} className="rounded-full border border-line px-3 py-1 text-xs font-medium text-ink-body">{t}</span>
+            ))}
+          </div>
+        </header>
+
+        <section className="border-y border-line bg-cream-2">
+          <div className="page-wrap max-w-5xl py-12 grid gap-6 md:grid-cols-[240px_1fr]">
+            <h2 className="font-display text-3xl">The four inputs</h2>
+            <div>
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                {["Age", "Take-home pay", "Monthly savings", "Monthly EMIs"].map((i, n) => (
+                  <div key={i} className="rounded-xl border border-line bg-cream p-4">
+                    <div className="num text-xs text-ink-soft">0{n + 1}</div>
+                    <div className="mt-1 text-sm font-semibold">{i}</div>
+                  </div>
+                ))}
+              </div>
+              <p className="mt-4 text-ink-soft leading-relaxed">
+                That is the entire input. No bank connection, no phone number, no holdings, no name.
+              </p>
+            </div>
+          </div>
         </section>
 
-        <section className="mt-12">
-          <h2 className="font-display text-3xl">The four pillars and their weights</h2>
-          <div className="mt-6 grid gap-4">
+        <section className="page-wrap max-w-5xl py-14">
+          <h2 className="font-display text-3xl sm:text-4xl">The four pillars and their weights</h2>
+          <div className="mt-8 divide-y divide-line border-y border-line">
             {WEIGHTS.map((w) => (
-              <article key={w.name} className="rounded-2xl border border-line bg-cream-2/60 p-5">
-                <div className="flex items-baseline justify-between gap-4">
-                  <h3 className="font-display text-2xl">{w.name}</h3>
-                  <span className="num text-xl text-sage">{w.weight}</span>
+              <article key={w.name} className="grid gap-4 py-7 md:grid-cols-[240px_1fr]">
+                <div>
+                  <span className="inline-block rounded-full bg-sage-soft px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-sage">
+                    {w.tag}
+                  </span>
+                  <h3 className="mt-3 font-display text-2xl">{w.name}</h3>
+                  <div className="num mt-1 text-3xl text-sage">{w.weight}</div>
                 </div>
-                <dl className="mt-3 grid gap-2 text-sm">
+                <dl className="grid gap-4 text-sm sm:grid-cols-3">
                   <div>
-                    <dt className="font-mono text-[10px] uppercase tracking-widest text-ink-soft">
-                      What it measures
-                    </dt>
-                    <dd className="mt-0.5 leading-relaxed">{w.what}</dd>
+                    <dt className="eyebrow text-ink-soft">What it measures</dt>
+                    <dd className="mt-1 leading-relaxed">{w.what}</dd>
                   </div>
                   <div>
-                    <dt className="font-mono text-[10px] uppercase tracking-widest text-ink-soft">
-                      Threshold
-                    </dt>
-                    <dd className="mt-0.5 leading-relaxed">{w.target}</dd>
+                    <dt className="eyebrow text-ink-soft">Threshold</dt>
+                    <dd className="mt-1 leading-relaxed">{w.target}</dd>
                   </div>
                   <div>
-                    <dt className="font-mono text-[10px] uppercase tracking-widest text-ink-soft">
-                      Where the rule comes from
-                    </dt>
-                    <dd className="mt-0.5 leading-relaxed text-ink-soft">{w.source}</dd>
+                    <dt className="eyebrow text-ink-soft">Where the rule comes from</dt>
+                    <dd className="mt-1 leading-relaxed text-ink-soft">{w.source}</dd>
                   </div>
                 </dl>
               </article>
             ))}
           </div>
-          <p className="mt-5 text-sm text-ink-soft leading-relaxed">
-            Each pillar is capped between 0 and 100, then combined:{" "}
-            <code className="font-mono text-[13px]">
+          <div className="mt-6 rounded-2xl bg-inkwell p-5 text-on-inkwell">
+            <div className="eyebrow text-on-inkwell-soft">The formula</div>
+            <code className="num mt-2 block text-sm sm:text-base break-words">
               score = 0.35·keep + 0.25·owe + 0.15·left + 0.25·pace
             </code>
-            , rounded to the nearest whole number.
-          </p>
+            <p className="mt-2 text-xs text-on-inkwell-soft">Each pillar capped 0–100, then rounded to the nearest whole number.</p>
+          </div>
         </section>
 
-        <section className="mt-12">
-          <h2 className="font-display text-3xl">The bands</h2>
-          <ul className="mt-4 grid gap-2 text-base">
-            <li>
-              <strong>Finding your feet</strong> — below 40. One bad month would genuinely hurt.
-            </li>
-            <li>
-              <strong>Building</strong> — 40 to 59. The habit is forming.
-            </li>
-            <li>
-              <strong>On track</strong> — 60 to 79. The hard part is already happening.
-            </li>
-            <li>
-              <strong>Comfortable</strong> — 80 and above. Money is not the thing keeping you up.
-            </li>
-          </ul>
+        <section className="page-wrap max-w-5xl pb-14">
+          <h2 className="font-display text-3xl sm:text-4xl">The bands</h2>
+          <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              ["Below 40", "Finding your feet", "One bad month would genuinely hurt.", "--clay"],
+              ["40–59", "Building", "The habit is forming.", "--amber"],
+              ["60–79", "On track", "The hard part is already happening.", "--jade"],
+              ["80+", "Comfortable", "Money is not the thing keeping you up.", "--sage"],
+            ].map(([range, name, line, c]) => (
+              <div key={name} className="rounded-2xl border border-line bg-cream p-5" style={{ borderTop: `3px solid var(${c})` }}>
+                <div className="num text-sm text-ink-soft">{range}</div>
+                <div className="mt-1 font-display text-xl">{name}</div>
+                <p className="mt-2 text-sm text-ink-soft leading-relaxed">{line}</p>
+              </div>
+            ))}
+          </div>
         </section>
 
-        <section className="mt-12">
-          <h2 className="font-display text-3xl">How the comparison works</h2>
-          <p className="mt-3 text-ink-soft leading-relaxed">
-            When we say "better than X% of people your age", that is drawn from anonymous scores
-            submitted by other visitors in the same age band — a score and an age bracket, nothing
-            else, with no identifier attached. Until a band has at least 200 submissions, we fall
-            back to a modelled benchmark built from published national savings-rate and
-            household-debt ranges, and we label it on screen as modelled rather than observed. We
-            will not dress up a model as real data.
-          </p>
+        <section className="border-t border-line bg-sage-soft">
+          <div className="page-wrap max-w-5xl grid gap-10 py-14 md:grid-cols-2">
+            <div>
+              <h2 className="font-display text-3xl">How the comparison works</h2>
+              <p className="mt-3 text-ink-body leading-relaxed">
+                "Better than X% of people your age" comes from anonymous scores submitted by other
+                visitors in the same age band — a score and an age bracket, nothing else. Until a
+                band has at least 200 submissions, we use a modelled benchmark built from published
+                national savings-rate and household-debt ranges, and label it as modelled on screen.
+              </p>
+            </div>
+            <div>
+              <h2 className="font-display text-3xl">What this is not</h2>
+              <p className="mt-3 text-ink-body leading-relaxed">
+                Not a credit score, and no lender sees it. Not investment advice — we are not a
+                SEBI-registered investment adviser. A mirror built from four numbers and well-worn
+                thumb rules, not a substitute for a professional who knows your full situation.
+              </p>
+            </div>
+          </div>
         </section>
 
-        <section className="mt-12">
-          <h2 className="font-display text-3xl">What this is not</h2>
-          <p className="mt-3 text-ink-soft leading-relaxed">
-            It is not a credit score and no lender sees it. It is not investment advice, and we are
-            not a SEBI-registered investment adviser. It is a mirror built from four numbers and a
-            handful of well-worn thumb rules — useful for noticing where you stand and what to move
-            next, not a substitute for a professional who knows your full situation.
-          </p>
-        </section>
-
-        <div className="mt-12 flex flex-wrap gap-3">
-          <Link
-            to="/vybe-score"
-            className="rounded-full bg-sage px-6 py-3 text-sm font-semibold text-cream"
-          >
-            Check your score
-          </Link>
-          <Link
-            to="/how-your-data-is-stored"
-            className="rounded-full border border-line px-6 py-3 text-sm text-ink"
-          >
-            How your data is stored
-          </Link>
+        <div className="page-wrap max-w-5xl flex flex-wrap gap-3 py-12">
+          <Link to="/vybe-score" className="btn-primary">Check my Vybe Score</Link>
+          <Link to="/how-your-data-is-stored" className="btn-quiet">How your data is stored</Link>
         </div>
       </main>
       <MarketingFooter />
