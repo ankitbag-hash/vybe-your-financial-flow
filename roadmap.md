@@ -16,7 +16,7 @@ Rules: no contact page; modelled benchmark labelled; QA at 390/768/1024/1440 eac
 - [x] Parts A–D: data integrity, calm density, connection/return, mobile
 - [x] Parts A–D report and preview verification
 - [x] Part E: First Light + Ledger refinement
-- [ ] Part E report and full viewport/accessibility/performance verification
+- [x] Part E report and full viewport/accessibility/performance verification
 
 # Round 5 — Calm conversion polish
 - [x] Tighten the homepage opening and mobile handoff into the score
@@ -29,4 +29,4 @@ Rules: no contact page; modelled benchmark labelled; QA at 390/768/1024/1440 eac
 - [x] Part C: one returning-user status band and one shared next-move rule
 - [x] Part D: one fluid type scale and compact spacing
 - [x] Part E: shorter responsive homepage, calculator order, metadata/copy fixes
-- [ ] Final QA: tests, diagnostics, 360/390/412/768/1440, required screenshots and report
+- [x] Final QA: tests, diagnostics, 360/390/412/768/1440, required screenshots and report
