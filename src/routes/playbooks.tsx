@@ -16,6 +16,7 @@ export const Route = createFileRoute("/playbooks")({
       { property: "og:title", content: "Life-stage Money Playbooks · Vybe Money" },
       { property: "og:description", content: DESC },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { property: "og:url", content: `${SITE}${PATH}` },
       { name: "keywords", content: "money playbook india, financial planning by age, first job finance, dink couple finance, new parent financial planning, pre-retirement checklist india" },
     ],

@@ -35,6 +35,8 @@ export const Route = createFileRoute("/calculators")({
       },
       { property: "og:title", content: "Calculators · Vybe Money" },
       { property: "og:description", content: "SIP, FIRE, tax, retirement — every calculator in one place." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { property: "og:url", content: `${SITE}/calculators` },
     ],
     links: [{ rel: "canonical", href: `${SITE}/calculators` }],

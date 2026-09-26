@@ -17,6 +17,7 @@ export const Route = createFileRoute("/about")({
       { property: "og:title", content: "About — Vybe Money" },
       { property: "og:description", content: "A private, encrypted personal finance planner for India." },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { property: "og:url", content: `${SITE}/about` },
     ],
     links: [{ rel: "canonical", href: `${SITE}/about` }],

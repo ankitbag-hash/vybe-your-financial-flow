@@ -21,6 +21,7 @@ export const Route = createFileRoute("/consultation")({
         content: "15 minutes, one focused money conversation. Book for ₹199 introductory.",
       },
       { property: "og:type", content: "product" },
+      { name: "twitter:card", content: "summary_large_image" },
       { property: "og:url", content: `${SITE}/consultation` },
     ],
     links: [{ rel: "canonical", href: `${SITE}/consultation` }],

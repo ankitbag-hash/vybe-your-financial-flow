@@ -21,6 +21,8 @@ export const Route = createFileRoute("/score-history")({
         property: "og:description",
         content: "Every Vybe Score you have checked, month by month.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { name: "robots", content: "noindex" },
     ],
     links: [{ rel: "canonical", href: canonical("/score-history") }],

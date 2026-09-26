@@ -43,6 +43,7 @@ export const Route = createFileRoute("/plan")({
         content: "One private, encrypted planner across five chapters — net worth, flow, SIPs, score, cards.",
       },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { property: "og:url", content: `${SITE}/plan` },
     ],
     links: [{ rel: "canonical", href: `${SITE}/plan` }],
