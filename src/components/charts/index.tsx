@@ -28,7 +28,7 @@ export function LineChart({ points, height = 120, label, format = String, target
   const ys = points.map((p) => p.y).concat(target ?? []);
   const min = Math.min(...ys, 0), max = Math.max(...ys) || 1;
   const sx = (i: number) => pad + (i / (points.length - 1)) * (w - pad * 2);
-  const sy = (v: number) => height - pad - ((v - min) / (max - min || 1)) * (height - pad * 2 - 14);
+  const sy = (v: number) => Math.round((height - pad - ((v - min) / (max - min || 1)) * (height - pad * 2 - 14)) * 10) / 10;
   const d = points.map((p, i) => `${i ? "L" : "M"}${sx(i).toFixed(1)},${sy(p.y).toFixed(1)}`).join(" ");
   const last = points[points.length - 1];
   return (
