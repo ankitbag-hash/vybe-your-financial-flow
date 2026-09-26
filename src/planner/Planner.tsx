@@ -391,7 +391,7 @@ export function Donut({
           x="50%"
           y="60%"
           textAnchor="middle"
-          className="font-display tabular-nums"
+          className="num"
           fontSize="20"
           fill="var(--ink)"
           fontWeight="500"
@@ -2333,7 +2333,7 @@ function WhatIfModule() {
         </div>
         <div className="mt-4 flex items-center justify-between text-[11px] text-ink-soft">
           <span>Baseline stays untouched — this is a sandbox.</span>
-          <button onClick={reset} className="px-3 py-1 rounded-full ring-1 ring-line/70 hover:bg-cream-2 cursor-pointer font-semibold">
+          <button onClick={reset} className="px-3 py-1 rounded-[10px] ring-1 ring-line/70 hover:bg-cream-2 cursor-pointer font-semibold">
             Reset levers
           </button>
         </div>

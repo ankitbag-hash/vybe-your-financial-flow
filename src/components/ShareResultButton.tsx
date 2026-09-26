@@ -27,7 +27,7 @@ export function ShareResultButton({
       }}
       className={
         className ??
-        "inline-flex items-center gap-1.5 rounded-full border border-sage/40 bg-cream text-sage text-xs font-medium px-4 py-2 hover:bg-sage/10 transition-colors"
+        "inline-flex items-center gap-1.5 rounded-[10px] border border-sage/40 bg-cream text-sage text-xs font-medium px-4 py-2 hover:bg-sage/10 transition-colors"
       }
     >
       {busy ? "Preparing…" : "⤴ Share result"}

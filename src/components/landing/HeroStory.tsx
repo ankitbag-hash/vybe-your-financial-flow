@@ -177,7 +177,7 @@ export function HeroStory({ initialScore }: { initialScore?: number } = {}) {
             </div>
             <div className="mt-3 grid grid-cols-4 gap-1.5" aria-hidden>
               {STEPS.map((_, i) => (
-                <span key={i} className="h-1 overflow-hidden rounded-full bg-line">
+                <span key={i} className="h-1 overflow-hidden rounded bg-line">
                   <motion.span
                     className="block h-full origin-left bg-sage"
                     initial={false}
@@ -236,7 +236,7 @@ export function HeroStory({ initialScore }: { initialScore?: number } = {}) {
                 onClick={() => setStep(Math.max(0, step - 1))}
                 disabled={step === 0}
                 aria-label="Previous question"
-                className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-line text-ink transition-colors hover:border-ink/40 disabled:opacity-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage/40"
+                className="inline-flex h-12 w-12 items-center justify-center rounded-[10px] border border-line text-ink transition-colors hover:border-ink/40 disabled:opacity-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage/40"
               >
                 <ArrowLeft className="h-4 w-4" strokeWidth={1.75} />
               </button>
