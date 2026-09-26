@@ -87,7 +87,7 @@ function VybeScorePage() {
         {BENCHMARKS.map((b) => (
           <li key={b.label} className="rounded-2xl border border-line bg-cream-2 p-4">
             <div className="flex items-center gap-2">
-              <span className="text-lg" aria-hidden>{b.emoji}</span>
+              
               <span className="font-semibold">{b.label}</span>
             </div>
             <div className="mt-1 text-[11px] font-mono uppercase tracking-widest text-sage">

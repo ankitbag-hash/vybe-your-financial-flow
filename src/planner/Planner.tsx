@@ -540,7 +540,7 @@ export function Sankey({ income, expense, savings }: { income: number; expense: 
 function ModuleHead({ emoji, title, desc }: { emoji: string; title: string; desc: string }) {
   return (
     <div className="flex items-center gap-3 mb-5">
-      <span className="text-3xl leading-none shrink-0">{emoji}</span>
+      <span aria-hidden className="mt-2 h-2 w-2 shrink-0 rounded-full bg-sage" data-emoji={emoji} />
       <div className="min-w-0">
         <h3 className="font-display text-2xl md:text-3xl leading-none text-ink">{title}</h3>
         <p className="text-xs text-ink-soft mt-1">{desc}</p>

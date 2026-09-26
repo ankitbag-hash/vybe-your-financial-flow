@@ -25,7 +25,7 @@ const STAGES = [
 const READS = [
   { kind: "Learn", title: "What your Vybe Score measures", body: "Four pillars, their weights, and what each one can't see.", to: "/methodology" },
   { kind: "Playbook", title: "How to spend without losing the future", body: "A payday routine that protects savings first.", to: "/playbooks" },
-  { kind: "Story", title: "Why consistency can beat a better return", body: "The quiet maths behind staying invested.", to: "/story" },
+  { kind: "Story", title: "Why consistency can beat a better return", body: "The quiet maths behind staying invested.", to: "/learn" },
 ] as const;
 
 /* ---------- Result preview: what the score means + next move ---------- */

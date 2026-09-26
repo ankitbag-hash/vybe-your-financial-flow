@@ -36,7 +36,8 @@ function ScoreHistoryPage() {
     <PageTransition>
       <MarketingNav />
       <main className="mx-auto max-w-2xl px-5 py-14">
-        <h1 className="font-display text-4xl">Your score history</h1>
+        <p className="eyebrow text-sage">Track</p>
+        <h1 className="mt-3 font-display text-4xl sm:text-5xl">Your score history</h1>
         <p className="mt-3 text-ink-soft leading-relaxed">
           One check per month, kept on this device — and synced to your account if you're signed in.
           The direction of travel is the useful part.

@@ -19,7 +19,7 @@ export const Route = createFileRoute("/app")({
     const h = (location.hash ?? "").replace(/^#/, "");
     const tabMatch = /^tab=([a-z]+)$/.exec(h);
     const hash = tabMatch && tabToChapter[tabMatch[1]] ? tabToChapter[tabMatch[1]] : "chapter-1";
-    throw redirect({ to: "/", hash, replace: true });
+    throw redirect({ to: "/plan", hash, replace: true });
   },
   component: () => null,
 });

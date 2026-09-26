@@ -630,7 +630,7 @@ function DecidePage() {
                   : "bg-cream border border-line text-ink-soft hover:text-ink hover:border-sage/40"
               }`}
             >
-              <span aria-hidden>{d.emoji}</span>
+              
               {d.label}
             </button>
           ))}

@@ -161,7 +161,7 @@ function PlanPage() {
                       : "text-ink-soft hover:bg-cream-2"
                   }`}
                 >
-                  <span className="mr-1.5" aria-hidden>{c.emoji}</span>
+                  
                   <span className="font-mono uppercase tracking-wider text-[10px] mr-1">0{n}</span>
                   <span>{c.title.split(".")[0].split(" ").slice(0, 3).join(" ")}</span>
                   {done && (
@@ -208,7 +208,7 @@ function PlanPage() {
               {chapter.chapter}
             </div>
             <h1 className="mt-2 font-display text-3xl sm:text-5xl leading-tight text-balance">
-              <span className="mr-2" aria-hidden>{chapter.emoji}</span>
+              
               {chapter.title}
             </h1>
             <p className="mt-4 text-ink-soft leading-relaxed">{chapter.story}</p>

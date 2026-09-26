@@ -1,12 +1,11 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 
 /**
- * The five-chapter story now lives on the homepage. Redirect any legacy
- * /story URL to the chapters section.
+ * The five-chapter story now lives on the planner. Redirect legacy /story URLs there.
  */
 export const Route = createFileRoute("/story")({
   beforeLoad: () => {
-    throw redirect({ to: "/", hash: "chapters", replace: true });
+    throw redirect({ to: "/plan", hash: "chapter-1", replace: true });
   },
   component: () => null,
 });
