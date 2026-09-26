@@ -282,7 +282,7 @@
   font-family: var(--font-display);
   font-size: 1.375rem;    /* 22px */
   line-height: 1.2;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
   font-weight: 400;
 }
 @media (min-width: 768px) { .type-h3 { font-size: 1.875rem; } }   /* 30px */
@@ -323,7 +323,7 @@
   font-family: var(--font-display);
   font-variant-numeric: tabular-nums lining-nums;
   font-feature-settings: "tnum" 1, "lnum" 1;
-  letter-spacing: -0.045em;
+  letter-spacing: 0;
   line-height: 0.9;
   font-size: 3.25rem;
 }
@@ -386,7 +386,7 @@
   :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible { outline: 2px solid var(--sage); outline-offset: 3px; }
   .font-display {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    letter-spacing: 0;
   }
   .font-mono {
     font-family: var(--font-mono);
@@ -531,11 +531,24 @@ input[type="range"].vybe.on-ink::-moz-range-thumb {
 
 @media (max-width: 767px) {
   .first-light-hero { min-height: auto; }
+  .hero-opening { gap: 2rem; padding-top: 2rem; padding-bottom: 2.5rem; }
+  .hero-headline { font-size: 2.65rem; }
+  .hero-support { margin-top: 1.1rem; }
+  .hero-actions { margin-top: 1.5rem; }
+  .hero-trust { margin-top: 1.5rem; padding-top: 1rem; }
+  .hero-story-line { display: none; }
   .hero-product { display: grid; gap: .75rem; padding-bottom: 0; }
   .hero-product > div { position: relative; inset: auto; width: 100%; }
-  .hero-product > div:nth-of-type(1) { order: 2; }
+  .hero-product > div:nth-of-type(1) { order: 3; }
   .hero-product > div:nth-of-type(2) { order: 1; }
-  .hero-product > div:nth-of-type(3) { display: block; order: 3; width: 100%; border-width: 1px; border-radius: 10px; }
+  .hero-product > div:nth-of-type(3) { display: block; order: 2; width: 100%; border-width: 1px; border-radius: 10px; }
+  .hero-score-card { padding: 1rem; }
+  .hero-score-card .ledger-total { font-size: 2.6rem; }
+  .hero-phone { padding: 1rem; }
+  .hero-ledger > div:first-child { display: none; }
+  .hero-ledger > div:last-child { padding: 1rem; }
+  .hero-ledger .eyebrow, .hero-ledger .num, .hero-ledger .num + p { display: none; }
+  .hero-ledger .mt-5 { margin-top: 0; height: 4rem; }
   .hero-product > p { position: relative; inset: auto; order: 4; text-align: right; }
   table { max-width: 100%; }
 }

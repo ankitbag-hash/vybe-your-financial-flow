@@ -882,12 +882,12 @@ function TaxModule() {
           <div className="grid gap-3 grid-cols-2 mb-4">
             <div className={`rounded-xl p-4 ${better === "new" ? "bg-sage text-cream" : "bg-cream-2"}`}>
               <div className="text-[10px] uppercase tracking-widest opacity-80">New regime</div>
-              <div className="font-display text-2xl tabular-nums mt-1">{fmtINR(t.newR.total)}</div>
+              <div className="num text-2xl mt-1">{fmtINR(t.newR.total)}</div>
               <div className="text-[11px] opacity-80 mt-1">Effective {t.newR.eff.toFixed(1)}%</div>
             </div>
             <div className={`rounded-xl p-4 ${better === "old" ? "bg-sage text-cream" : "bg-cream-2"}`}>
               <div className="text-[10px] uppercase tracking-widest opacity-80">Old regime</div>
-              <div className="font-display text-2xl tabular-nums mt-1">{fmtINR(t.oldR.total)}</div>
+              <div className="num text-2xl mt-1">{fmtINR(t.oldR.total)}</div>
               <div className="text-[11px] opacity-80 mt-1">Effective {t.oldR.eff.toFixed(1)}%</div>
             </div>
           </div>
@@ -1913,7 +1913,7 @@ function XirrModule() {
           <CardTitle>Annualised return</CardTitle>
           {r != null ? (
             <div className="text-center py-6">
-              <div className="font-display text-6xl tabular-nums text-sage">{r.toFixed(2)}%</div>
+          <div className="num text-6xl text-sage">{r.toFixed(2)}%</div>
               <div className="text-xs text-ink-soft mt-2">across {s.xirrFlows.length} cashflows</div>
             </div>
           ) : (
@@ -1939,17 +1939,17 @@ function WrappedModule() {
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <Card>
           <div className="text-[10px] uppercase tracking-widest text-ink-soft">This month you saved</div>
-          <div className="font-display text-4xl mt-2 text-sage tabular-nums">{fmtINR(sav)}</div>
+          <div className="num text-4xl mt-2 text-sage">{fmtINR(sav)}</div>
           <div className="text-xs text-ink-soft mt-1">{s.monthlyIncome > 0 ? `${((sav / s.monthlyIncome) * 100).toFixed(0)}% rate` : ""}</div>
         </Card>
         <Card>
           <div className="text-[10px] uppercase tracking-widest text-ink-soft">This year you'll save</div>
-          <div className="font-display text-4xl mt-2 text-terracotta tabular-nums">{fmtINR(yearSav)}</div>
+          <div className="num text-4xl mt-2 text-terracotta">{fmtINR(yearSav)}</div>
           <div className="text-xs text-ink-soft mt-1">at current pace</div>
         </Card>
         <Card>
           <div className="text-[10px] uppercase tracking-widest text-ink-soft">In 30 years, this becomes</div>
-          <div className="font-display text-3xl mt-2 text-sage tabular-nums">{fmtINR(fv30)}</div>
+          <div className="num text-3xl mt-2 text-sage">{fmtINR(fv30)}</div>
           <div className="text-xs text-ink-soft mt-1">at {bReturn.toFixed(1)}% blended</div>
         </Card>
       </div>

@@ -50,7 +50,7 @@ function ScoreHistoryPage() {
             </p>
             <Link
               to="/vybe-score"
-              className="mt-4 inline-flex rounded-full bg-sage px-5 py-3 text-sm font-semibold text-cream"
+              className="mt-4 inline-flex rounded-[10px] bg-sage px-5 py-3 text-sm font-semibold text-cream"
             >
               Check my Vybe Score
             </Link>

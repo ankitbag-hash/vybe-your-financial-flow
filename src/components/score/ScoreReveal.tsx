@@ -75,10 +75,11 @@ export function ScoreReveal({
   };
 
   const hasDelta = delta !== null && delta !== 0 && !!previousLabel;
+  const deltaValue = delta ?? 0;
 
   const whatsapp = `https://wa.me/?text=${encodeURIComponent(
     hasDelta
-      ? `My quick estimate moved ${(delta ?? 0) > 0 ? "+" : ""}${delta} since ${previousLabel} — now ${result.score}, ${band.label}. What's yours? ${shareUrl}`
+      ? `My quick estimate moved ${deltaValue > 0 ? "+" : ""}${deltaValue} since ${previousLabel} — now ${result.score}, ${band.label}. What's yours? ${shareUrl}`
       : `My quick estimate is ${result.score} — ${band.label}. What's yours? ${shareUrl}`,
   )}`;
 
@@ -114,10 +115,10 @@ export function ScoreReveal({
             <motion.div {...revealItem(0.1)} className="mt-5 text-center">
               <div
                 className="num text-5xl leading-none sm:text-6xl"
-                style={{ color: `var(${delta! > 0 ? "--jade" : "--clay"})` }}
+                style={{ color: `var(${deltaValue > 0 ? "--jade" : "--clay"})` }}
               >
-                {(delta ?? 0) > 0 ? "+" : ""}
-                {delta}
+                {deltaValue > 0 ? "+" : ""}
+                {deltaValue}
               </div>
               <div className="mt-1 text-sm text-on-inkwell-soft">
                 since {previousLabel}
@@ -131,7 +132,7 @@ export function ScoreReveal({
 
           <motion.div {...revealItem(0.15)} className="mt-3 text-center">
             <span
-              className="inline-flex items-center rounded-full px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em]"
+              className="status-tag inline-flex items-center px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em]"
               style={{
                 color: `var(${band.cssVar})`,
                 background: `color-mix(in oklch, var(${band.cssVar}) 16%, transparent)`,
@@ -149,11 +150,11 @@ export function ScoreReveal({
 
       <div className="px-5 py-10 sm:px-10">
         {plan ? (
-          <div className="mx-auto mb-10 max-w-2xl rounded-2xl bg-cream-2 p-5 sm:p-6">
+          <div className="mx-auto mb-10 max-w-2xl border-y border-line bg-cream-2 p-5 sm:p-6">
             <div className="eyebrow text-clay">Your path starts here</div>
             <h3 className="mt-2 font-display text-2xl">{plan.headline}</h3>
             <p className="mt-2 text-sm leading-relaxed text-ink-soft">{plan.why}</p>
-            <div className="mt-4 rounded-xl border border-line bg-cream p-4">
+            <div className="mt-4 border-t border-line pt-4">
               <div className="eyebrow text-sage">One thing, this month</div>
               <p className="mt-1.5 text-base leading-relaxed">{plan.firstStep}</p>
             </div>
@@ -189,7 +190,7 @@ export function ScoreReveal({
               </div>
             </div>
           </div>
-          <div className="mt-8 rounded-2xl bg-sage-soft p-5 sm:p-6">
+          <div className="mt-8 border-y border-line bg-sage-soft p-5 sm:p-6">
             <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-sage">
               <Sparkles className="h-4 w-4" strokeWidth={1.5} /> 03 · Your next move
             </div>

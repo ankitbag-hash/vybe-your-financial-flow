@@ -151,7 +151,7 @@ function PlanPage() {
                   transition={{ duration: 0.25 }}
                   className="flex items-center gap-1.5 text-[11px] font-mono text-sage"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-sage animate-pulse" /> saved
+                  <span className="w-1.5 h-1.5 rounded-full bg-sage" /> saved
                 </motion.div>
               )}
             </AnimatePresence>
