@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { MarketingNav } from "@/components/MarketingNav";
 import { useEffect, useRef, useState } from "react";
 
 const SITE = "https://vybemoney.co.in";
@@ -78,14 +79,7 @@ function CoachPage() {
 
   return (
     <div className="min-h-screen bg-cream text-ink flex flex-col">
-      <header className="px-4 sm:px-6 pt-6 pb-2 max-w-4xl mx-auto w-full flex items-center justify-between">
-        <Link to="/" className="font-display text-2xl text-sage leading-none">
-          vybe<span className="text-terracotta">.</span>
-        </Link>
-        <Link to="/" className="text-[11px] font-mono uppercase tracking-widest text-ink-soft hover:text-sage">
-          ← Home
-        </Link>
-      </header>
+      <MarketingNav />
 
       <section className="px-4 sm:px-6 pt-6 pb-4 max-w-3xl mx-auto w-full">
         <div className="inline-flex items-center gap-2 rounded-full border border-line px-3 py-1 text-[11px] uppercase tracking-widest text-ink-soft font-mono">
