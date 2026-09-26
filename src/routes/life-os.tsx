@@ -1,4 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { MarketingNav } from "@/components/MarketingNav";
+import { MarketingFooter } from "@/components/MarketingFooter";
 import { useEffect, useMemo, useState } from "react";
 
 const SITE = "https://vybemoney.co.in";
@@ -135,14 +137,7 @@ function LifeOS() {
 
   return (
     <div className="min-h-screen bg-cream text-ink">
-      <header className="mx-auto max-w-6xl px-6 py-8 flex items-center justify-between">
-        <Link to="/" className="font-display text-xl">Vybe Money</Link>
-        <nav className="flex gap-4 text-sm text-ink-soft">
-          <Link to="/coach">AI coach</Link>
-          <Link to="/what-if">What-if</Link>
-          <Link to="/playbooks">Playbooks</Link>
-        </nav>
-      </header>
+      <MarketingNav />
 
       <section className="mx-auto max-w-6xl px-6 pb-6">
         <p className="text-xs uppercase tracking-widest text-ink-soft">Financial Life OS</p>
@@ -278,6 +273,7 @@ function LifeOS() {
           </p>
         </div>
       </section>
+      <MarketingFooter />
     </div>
   );
 }

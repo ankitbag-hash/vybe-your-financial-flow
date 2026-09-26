@@ -1,10 +1,12 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 import { ShareResultButton } from "@/components/ShareResultButton";
 import type { ShareCardInput } from "@/lib/share-card";
 import { recordCalculatorVisit } from "@/hooks/use-badges";
 import { track } from "@/lib/analytics";
-import { CalcHeroChart } from "@/components/CalcHeroChart";
+import { MarketingNav } from "@/components/MarketingNav";
+import { MarketingFooter } from "@/components/MarketingFooter";
+import { CALC_GUIDES } from "@/lib/calc-guides";
 
 
 export const SITE = "https://vybemoney.co.in";
@@ -48,28 +50,27 @@ export function CalcPage({
     recordCalculatorVisit(path);
     track("calculator_visited", { path });
   }, []);
+  const pathname = useRouterState({ select: (st) => st.location.pathname });
+  const guide = CALC_GUIDES[pathname];
   return (
     <div className="min-h-screen bg-cream text-ink">
-      <header className="px-4 sm:px-6 pt-6 pb-2 max-w-4xl mx-auto flex items-center justify-between">
-        <Link to="/" className="font-display text-2xl text-sage leading-none">
-          vybe<span className="text-terracotta">.</span>
-        </Link>
-        <Link
-          to="/"
-          className="text-[11px] font-mono uppercase tracking-widest text-ink-soft hover:text-sage"
-        >
-          ← Home
-        </Link>
-      </header>
+      <MarketingNav />
 
-      <article className="px-4 sm:px-6 pt-8 pb-12 max-w-3xl mx-auto">
-        <div className="text-[11px] font-mono uppercase tracking-widest text-ink-soft">
+      <article className="px-4 sm:px-6 pt-10 pb-16 max-w-3xl mx-auto">
+        <nav aria-label="Breadcrumb" className="text-xs text-ink-soft">
+          <Link to="/" className="hover:text-sage">Home</Link>
+          <span className="mx-1.5">/</span>
+          <Link to="/calculators" className="hover:text-sage">Tools</Link>
+        </nav>
+        <div className="mt-6 text-[11px] font-semibold uppercase tracking-[0.18em] text-sage">
           {eyebrow}
         </div>
-        <h1 className="mt-3 font-display text-4xl sm:text-5xl leading-tight text-balance">
+        <h1 className="mt-3 font-display text-4xl sm:text-5xl leading-[1.05] text-balance">
           {title}
         </h1>
-        <p className="mt-5 text-lg text-ink-soft leading-relaxed">{intro}</p>
+        <p className="mt-5 text-base sm:text-lg text-ink-soft leading-relaxed max-w-2xl">{intro}</p>
+
+        {interactive && <section aria-label="Calculator" className="mt-10">{interactive}</section>}
 
         <div className="mt-8 flex flex-wrap gap-2">
           <Link
@@ -82,27 +83,50 @@ export function CalcPage({
           {share && <ShareResultButton calc={share.calc} card={share.card} />}
         </div>
 
-        <div className="mt-10">
-          <CalcHeroChart accent={plannerTab === "invest" ? "terracotta" : plannerTab === "insights" ? "butter" : "sage"} />
-        </div>
-
-        {interactive && <div className="mt-10">{interactive}</div>}
-
         {insights && <div className="mt-8">{insights}</div>}
 
-        <div className="mt-12 space-y-6 text-ink leading-relaxed">{children}</div>
+        {guide && (
+          <section className="mt-12 border-l-2 border-terracotta pl-5">
+            <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-ink-soft">
+              Key takeaway
+            </div>
+            <p className="mt-2 font-display text-2xl leading-snug text-balance">{guide.takeaway}</p>
+          </section>
+        )}
+
+        {guide && (
+          <section className="mt-12" aria-labelledby="drivers-h">
+            <h2 id="drivers-h" className="font-display text-2xl">What changes the result?</h2>
+            <dl className="mt-5 divide-y divide-line border-y border-line">
+              {guide.drivers.map((d) => (
+                <div key={d.label} className="py-4 grid sm:grid-cols-[180px_1fr] gap-1 sm:gap-6">
+                  <dt className="text-sm font-semibold">{d.label}</dt>
+                  <dd className="text-sm text-ink-soft leading-relaxed">{d.effect}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        )}
+
+        <div className="mt-12 space-y-4 text-ink leading-relaxed">{children}</div>
+
+        <section className="mt-12 rounded-2xl bg-cream-2 p-5 text-sm text-ink-soft leading-relaxed">
+          <strong className="text-ink">Methodology & disclaimer.</strong> Projections use the
+          assumptions shown above and standard formulas —{" "}
+          <Link to="/methodology" className="underline hover:text-sage">see how we calculate</Link>.
+          Returns are not guaranteed. Education only, not financial advice.
+        </section>
 
         {/* Every calculator ends in the same place: the 60-second score. */}
         <aside className="mt-14 rounded-3xl bg-inkwell text-on-inkwell p-6 sm:p-8">
-          <div className="text-[10px] font-mono uppercase tracking-[0.25em] text-on-inkwell-soft">
+          <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-on-inkwell-soft">
             One number, before you go
           </div>
           <h2 className="mt-3 font-display text-2xl sm:text-3xl leading-snug">
             This tool answers one question. The Vybe Score answers the bigger one.
           </h2>
           <p className="mt-3 text-sm text-on-inkwell-soft leading-relaxed max-w-xl">
-            Four questions, sixty seconds, and you'll know how healthy your money actually is —
-            and how you compare to people your age. No sign-up, no phone number.
+            Four questions, sixty seconds. No sign-up, no phone number.
           </p>
           <Link
             to="/vybe-score"
@@ -113,20 +137,17 @@ export function CalcPage({
           </Link>
         </aside>
 
-
         {related && related.length > 0 && (
-          <nav className="mt-14 pt-8 border-t border-line" aria-label="Related tools">
-            <div className="text-[11px] font-mono uppercase tracking-widest text-ink-soft mb-3">
-              Related calculators
-            </div>
-            <ul className="grid sm:grid-cols-2 gap-2">
+          <nav className="mt-14" aria-label="Related tools">
+            <h2 className="font-display text-2xl">Related tools</h2>
+            <ul className="mt-4 divide-y divide-line border-y border-line">
               {related.map((r) => (
                 <li key={r.to}>
                   <Link
                     to={r.to}
-                    className="block rounded-xl border border-line bg-cream-2 p-3 text-sm hover:border-sage/40"
+                    className="flex items-center justify-between py-3.5 text-sm font-medium hover:text-sage"
                   >
-                    {r.label} →
+                    {r.label} <span aria-hidden>→</span>
                   </Link>
                 </li>
               ))}
@@ -135,10 +156,7 @@ export function CalcPage({
         )}
       </article>
 
-      <footer className="border-t border-ink/10 px-6 py-8 text-center text-xs text-ink-soft">
-        <Link to="/" className="hover:text-sage">← Back to Vybe Money home</Link>
-        <div className="mt-2">© {new Date().getFullYear()} Vybe Money · not financial advice</div>
-      </footer>
+      <MarketingFooter />
     </div>
   );
 }
