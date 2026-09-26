@@ -544,7 +544,7 @@ input[type="range"].vybe.on-ink::-moz-range-thumb {
 @media (max-width: 767px) {
   .first-light-hero { min-height: auto; }
   .hero-opening { gap: 2rem; padding-top: 2rem; padding-bottom: 2.5rem; }
-  .hero-headline { font-size: 2.65rem; }
+  .hero-headline { font-size: 2.75rem; line-height: 1; }
   .hero-support { margin-top: 1.1rem; }
   .hero-actions { margin-top: 1.5rem; }
   .hero-trust { margin-top: 1.5rem; padding-top: 1rem; }
@@ -573,4 +573,19 @@ input[type="range"].vybe.on-ink::-moz-range-thumb {
   font-feature-settings: "tnum" 1, "lnum" 1;
   letter-spacing: 0;
   font-weight: 500;
+}
+
+/* ---- Chart motion: drawn once, reduced-motion safe ---------------- */
+@keyframes chart-grow-in { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.chart-grow { transform-origin: left; animation: chart-grow-in .7s cubic-bezier(.22,1,.36,1) both; }
+@keyframes chart-fade-in { from { opacity: 0; } to { opacity: 1; } }
+.chart-draw { animation: chart-fade-in .6s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .chart-grow, .chart-draw { animation: none; } }
+
+/* ---- Round 5 density: smaller mobile scale ------------------------- */
+@media (max-width: 767px) {
+  :root { --type-display: 2.75rem; --type-h2: 1.95rem; --type-h3: 1.4rem; --type-score: 2.5rem; }
+  .home-editorial h2 { font-size: min(var(--type-h2), 2.1rem); line-height: 1.1; }
+  .home-editorial h3 { line-height: 1.2; }
+  .home-editorial section > div.py-14 { padding-top: 3rem; padding-bottom: 3rem; }
 }

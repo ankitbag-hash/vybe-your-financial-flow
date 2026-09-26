@@ -11,9 +11,12 @@ import { computeQuizScore, type QuizInput } from "@/lib/score-quiz";
 import { useDoor } from "@/hooks/use-door";
 import { useScoreHistory } from "@/hooks/use-score-history";
 import { track } from "@/lib/analytics";
-import { EXAMPLE_PROFILE, EXAMPLE_RESULTS, formatExampleInr } from "@/lib/example-profile";
+import { EXAMPLE_ASSETS, EXAMPLE_PROFILE, EXAMPLE_RESULTS, formatExampleInr } from "@/lib/example-profile";
 import { nextMoveForScore } from "@/lib/next-move";
 import { useAuthSession } from "@/hooks/use-auth-session";
+import { LineChart, AllocationDonut } from "@/components/charts";
+import { corpusAtAge } from "@/planner/math";
+import { MoneyDashboard } from "@/components/landing/MoneyDashboard";
 
 function fmtINR(n: number): string {
   const abs = Math.abs(Math.round(n));
@@ -111,23 +114,11 @@ export function HeroStory({ initialScore }: { initialScore?: number } = {}) {
 
   return (
     <>
-       {showPrivateSavedPlan && savedScore !== null ? (
-        <div className="border-b border-line bg-cream-2">
-          <div className="mx-auto flex min-h-[44px] max-w-6xl flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2 sm:px-6">
-            <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-ink-soft">Welcome back</span>
-             <span className="text-[14px] text-ink">
-               Full Vybe Score <span className="num text-[16px] text-sage">{savedScore}</span>
-               {latest && previous ? (
-                 <span className="num ml-1.5 text-[13px] text-ink-soft">· last check {new Date(latest.t).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}: {previous.s} → {savedScore}</span>
-               ) : null}
-             </span>
-             {savedNextMove ? <Link to={savedNextMove.to} hash={savedNextMove.hash} className="ml-auto text-[14px] font-medium text-sage underline underline-offset-4">{savedNextMove.label} →</Link> : null}
-          </div>
-        </div>
-      ) : null}
+      {showPrivateSavedPlan ? <MoneyDashboard /> : null}
 
-      {/* Hero — proposition + the product as the visual */}
-      <section ref={heroRef} className="first-light-hero relative overflow-hidden">
+      {/* Hero — proposition + the product as the visual (public visitors) */}
+      <section ref={heroRef} hidden={showPrivateSavedPlan || undefined} className="first-light-hero relative overflow-hidden">
+
         <div className="first-light-layer" aria-hidden="true" />
         <div className="hero-opening page-wrap grid items-center gap-12 pb-16 pt-10 sm:pt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-10 lg:pb-24 lg:pt-20">
           <div className="relative z-10 min-w-0">
@@ -310,7 +301,8 @@ export function HeroStory({ initialScore }: { initialScore?: number } = {}) {
 
 /** The product is the hero visual: a desktop dashboard, a score panel and a phone, overlapping. */
 function HeroComposition({ savedScore, savedNextMove }: { savedScore: number | null; savedNextMove?: string }) {
-  const bars = [0.68, 0.73, 0.71, 0.79, 0.82, 0.88, 0.94, 1].map((ratio) => Math.round(EXAMPLE_RESULTS.netWorth * ratio));
+  // Forward projection (not history): example corpus + SIP at the stated 12%.
+  const projection = [0, 5, 10, 15, 20].map((y) => ({ x: `Yr ${y}`, y: corpusAtAge(EXAMPLE_RESULTS.totalAssets, EXAMPLE_PROFILE.monthlySip, 0, EXAMPLE_PROFILE.expectedReturn, y) }));
   const score = savedScore ?? EXAMPLE_RESULTS.full.overall;
   const band = savedScore === null ? "On track" : fullScoreBand(savedScore).label;
   if (savedScore !== null) return <div className="mx-auto max-w-sm border-y border-line py-8"><p className="eyebrow">Your saved plan</p><div className="mt-4 flex items-end gap-3"><span className="num real-score ledger-total text-7xl text-sage">{savedScore}</span><span className="pb-2 text-sm font-semibold uppercase text-sage">{band}</span></div><p className="mt-6 text-sm text-ink-soft">Next move</p><p className="mt-1 font-display text-2xl text-ink">{savedNextMove}</p><p className="mt-6 text-xs text-ink-soft">Amounts stay inside your private plan.</p></div>;
@@ -327,14 +319,11 @@ function HeroComposition({ savedScore, savedNextMove }: { savedScore: number | n
             <p className="eyebrow">Net worth</p>
              <p className="num mt-1 text-[26px] text-ink sm:text-[32px]">{formatExampleInr(EXAMPLE_RESULTS.netWorth)}</p>
              <p className="num text-[12px] text-sage">+{formatExampleInr(EXAMPLE_RESULTS.monthlySavings, 0)} this month</p>
-            <div className="mt-5 flex h-24 items-end gap-1.5">
-               {bars.map((amount, i) => (
-                  <span key={i} className={`hero-bar flex-1 rounded-t-sm ${i === bars.length - 1 ? "bg-sage" : "bg-sage-soft"}`} style={{ height: `${(amount / EXAMPLE_RESULTS.netWorth) * 100}%`, animationDelay: `${1.22 + i * .06}s` }} />
-              ))}
-            </div>
-            <div className="mt-2 flex justify-between text-[10px] text-ink-soft"><span>Jan</span><span>Aug</span></div>
+            <div className="mt-4"><LineChart label="Example projection" points={projection} height={84} format={(n) => formatExampleInr(n)} /></div>
+            <p className="text-[10px] text-ink-soft">Projection · 12% assumed · 20 years</p>
           </div>
-          <div className="hidden w-28 space-y-3 border-l border-line pl-5 sm:block lg:mr-16">
+          <div className="hidden w-36 space-y-3 border-l border-line pl-5 sm:block lg:mr-16">
+             <AllocationDonut size={64} slices={EXAMPLE_ASSETS.map((a) => ({ label: a.label.replace("Equity — ", ""), value: a.value }))} />
              {[["Savings rate", `${Math.round(EXAMPLE_RESULTS.savingsRate * 100)}%`], ["Runway", `${EXAMPLE_RESULTS.runwayMonths.toFixed(1)} mo`], ["EMI load", `${Math.round(EXAMPLE_RESULTS.emiRate * 100)}%`]].map(([k, v]) => (
               <div key={k}><p className="text-[10px] uppercase tracking-[0.14em] text-ink-soft">{k}</p><p className="num text-[16px] text-ink">{v}</p></div>
             ))}

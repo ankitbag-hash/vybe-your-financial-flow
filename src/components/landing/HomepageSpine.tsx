@@ -1,3 +1,4 @@
+import { LineChart, HBar } from "@/components/charts";
 import { useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
@@ -185,15 +186,39 @@ export function LifeStages() {
       <h2 className="mt-3 type-h2 text-ink-body">The same money system, for a different season.</h2>
       <div className="mt-8 grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
         <div role="tablist" aria-label="Life stage" className="divide-y divide-line border-y border-line">
-          {STAGES.map((item, index) => <button key={item.label} type="button" role="tab" aria-selected={active === index} onClick={() => setActive(index)} className={`flex min-h-11 w-full items-center justify-between py-4 text-left text-base transition-colors ${active === index ? "font-semibold text-accent-forest" : "text-ink-soft hover:text-ink-body"}`}><span>{item.label}</span><span className="num text-xs">0{index + 1}</span></button>)}
+          {STAGES.map((item, index) => <button key={item.label} type="button" role="tab" aria-selected={active === index} onClick={() => setActive(index)} className={`flex min-h-11 w-full items-center justify-between py-3 text-left text-base transition-colors ${active === index ? "font-semibold text-accent-forest" : "text-ink-soft hover:text-ink-body"}`}><span>{item.label}</span><span className="num text-xs">0{index + 1}</span></button>)}
         </div>
         <div role="tabpanel" className="border-l-2 border-accent-forest pl-6 sm:pl-9">
-          <p className="font-display text-3xl leading-tight text-ink-body sm:text-4xl">{stage.title}</p>
+          <p className="font-display text-2xl leading-tight text-ink-body sm:text-3xl">{stage.title}</p>
           <p className="mt-4 max-w-xl type-body-lg text-ink-soft">{stage.body}</p>
+          <StageCue index={active} />
           <Link to={stage.to} className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-accent-forest underline underline-offset-4">{stage.cta} <ArrowRight className="h-4 w-4" /></Link>
         </div>
       </div>
     </Surface>
+  );
+}
+
+/** Small computed cue per stage, from EXAMPLE_PROFILE only. */
+function StageCue({ index }: { index: number }) {
+  const r = EXAMPLE_RESULTS;
+  const cover = EXAMPLE_PROFILE.lifeCover / (EXAMPLE_PROFILE.takeHomePay * 12 * 10);
+  const rows: [string, number, string][] = [
+    ["Emergency runway", r.runwayMonths / 6, `${r.runwayMonths.toFixed(1)} of 6 months`],
+    ["", 0, ""],
+    ["Life cover vs 10× yearly income", cover, `${Math.round(cover * 100)}% · rule of thumb`],
+    ["Progress to FIRE number", r.totalAssets / r.fire.todayRupees, `${Math.round((r.totalAssets / r.fire.todayRupees) * 100)}% · today's rupees`],
+  ];
+  const [label, pct, note] = rows[index] ?? rows[0];
+  return (
+    <div className="mt-5 max-w-sm">
+      {index === 1 ? (
+        <LineChart label="Example SIP compounding" height={70} format={(n) => formatExampleInr(n)} points={[0, 5, 10, 15, 20].map((y) => ({ x: `Yr ${y}`, y: sipFV(EXAMPLE_PROFILE.monthlySip, EXAMPLE_PROFILE.expectedReturn, y) }))} />
+      ) : (
+        <><div className="flex justify-between text-[12px]"><span className="text-ink-soft">{label}</span><span className="num text-ink">{note}</span></div><div className="mt-1.5"><HBar value={pct * 100} /></div></>
+      )}
+      <p className="mt-2 text-[10px] uppercase tracking-[0.14em] text-ink-soft">Example result · not a real user{index === 1 ? " · 12% assumed" : ""}</p>
+    </div>
   );
 }
 

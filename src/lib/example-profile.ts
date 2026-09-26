@@ -46,7 +46,7 @@ export const EXAMPLE_QUIZ_INPUT: QuizInput = {
   emi: EXAMPLE_PROFILE.monthlyEmis,
 };
 
-const EXAMPLE_ASSETS: AssetClass[] = [
+export const EXAMPLE_ASSETS: AssetClass[] = [
   { id: "eq-in", label: "Equity — India", emoji: "", color: "", value: EXAMPLE_PROFILE.investments.indianEquity, monthlySip: 18_750, expectedReturn: 12 },
   { id: "eq-gl", label: "Equity — Global", emoji: "", color: "", value: EXAMPLE_PROFILE.investments.globalEquity, monthlySip: 6_250, expectedReturn: 12 },
   { id: "debt", label: "Debt / Bonds", emoji: "", color: "", value: EXAMPLE_PROFILE.investments.debtAndBonds, monthlySip: 0, expectedReturn: 7 },

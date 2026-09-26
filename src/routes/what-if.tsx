@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { MarketingNav } from "@/components/MarketingNav";
 import { MarketingFooter } from "@/components/MarketingFooter";
 import { useMemo, useState } from "react";
+import { LineChart } from "@/components/charts";
 
 const SITE = "https://vybemoney.co.in";
 const PATH = "/what-if";
@@ -34,7 +35,7 @@ function fmtINR(n: number): string {
 
 type Scenario = { age: number; sip: number; corpus: number; expense: number; retAge: number; equityReturn: number };
 
-function fireYear(s: Scenario): { years: number; corpus: number; target: number } {
+function fireYear(s: Scenario, track?: { x: string; y: number }[]): { years: number; corpus: number; target: number } {
   // 25x rule at retirement age, inflated to that year
   const infl = 0.06;
   let corpus = s.corpus;
@@ -45,6 +46,7 @@ function fireYear(s: Scenario): { years: number; corpus: number; target: number 
   while (months < monthsMax) {
     const ageNow = s.age + months / 12;
     const target = 25 * expenseAtAge(ageNow);
+    if (months % 12 === 0) track?.push({ x: `Age ${Math.round(ageNow)}`, y: corpus });
     if (corpus >= target) return { years: months / 12, corpus, target };
     corpus = corpus * (1 + r) + s.sip;
     months++;
@@ -124,6 +126,8 @@ function WhatIfPage() {
         </div>
       </section>
 
+      <BeforeAfter base={base} />
+
       <section className="px-4 sm:px-6 py-8 max-w-6xl mx-auto">
         <h2 className="font-display text-2xl mb-4">Scenarios</h2>
         <div className="grid gap-3 md:grid-cols-2">
@@ -155,6 +159,44 @@ function WhatIfPage() {
       </section>
       <MarketingFooter />
     </div>
+  );
+}
+
+function BeforeAfter({ base }: { base: Scenario }) {
+  const [extra, setExtra] = useState(5000);
+  const beforeTrack: { x: string; y: number }[] = [];
+  const afterTrack: { x: string; y: number }[] = [];
+  const before = fireYear(base, beforeTrack);
+  const after = fireYear({ ...base, sip: base.sip + extra }, afterTrack);
+  const rows = [
+    { k: "Financial Freedom age", b: (base.age + before.years).toFixed(1), a: (base.age + after.years).toFixed(1) },
+    { k: "Years to freedom", b: before.years.toFixed(1), a: after.years.toFixed(1) },
+    { k: "Corpus at freedom", b: fmtINR(before.corpus), a: fmtINR(after.corpus) },
+  ];
+  return (
+    <section aria-labelledby="ba-title" className="px-4 sm:px-6 pt-8 max-w-6xl mx-auto">
+      <div className="grid gap-6 border-y border-line py-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] md:gap-10">
+        <div className="min-w-0">
+          <p className="eyebrow">Before / after</p>
+          <h2 id="ba-title" className="mt-2 font-display text-2xl">Increase SIP by <span className="num">{fmtINR(extra)}</span></h2>
+          <input type="range" min={0} max={50000} step={1000} value={extra} onChange={(e) => setExtra(Number(e.target.value))} aria-label="Extra monthly SIP" className="mt-4 h-11 w-full accent-sage" />
+          <dl className="mt-3 divide-y divide-line text-sm">
+            {rows.map((r) => (
+              <div key={r.k} className="grid grid-cols-[minmax(0,1fr)_auto_auto] items-baseline gap-4 py-2">
+                <dt className="text-ink-soft">{r.k}</dt>
+                <dd className="num text-ink-soft">{r.b}</dd>
+                <dd key={r.a} className="num chart-draw font-semibold text-sage">{r.a}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-3 text-[12px] text-ink-soft">Same assumptions as your base case · illustrative, not a forecast.</p>
+        </div>
+        <div className="min-w-0">
+          <p className="eyebrow">Freedom trajectory · with extra SIP</p>
+          <div className="mt-3"><LineChart label="Projected corpus by age" points={afterTrack} target={after.target} format={fmtINR} height={150} /></div>
+        </div>
+      </div>
+    </section>
   );
 }
 
