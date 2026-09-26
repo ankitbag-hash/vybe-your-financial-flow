@@ -1,64 +1,49 @@
-## Goal
+# VybeMoney — Premium Full-Site Revamp (Round 2)
 
-Redesign VybeMoney into a calm, premium product with one clear path: **Check your Vybe Score, understand it, fix one thing, plan, track, come back.** This is a redesign of what's already there. Nothing gets rebuilt from scratch. All math, sign-in, saved data, sharing, SEO and page addresses stay as they are.
+Visual and UX revamp across the whole site. The product stays the same: score formulas, calculations, sign-in, saved data, sharing, SEO, analytics and every existing page address are kept exactly as they are. Direction is roughly 60% warm editorial paper, 25% product showcase (desktop and phone screens overlapping), 15% cinematic dark pauses. Mostly light, with dark used only as punctuation.
 
-The brief is large, so the work ships in 4 passes. You review after each one.
+Work ships in 5 passes. I stop for your review after each one.
 
-## Pass 1: Design system, navigation, homepage top half
+## Pass A — Design system + header + hero
+- New warm palette tokens: #FAF9F5 base, #F2EEE7 beige, #E9EEE1 pale sage, #171717/#242421 charcoal, #292925 body, #77746E muted, #DEDAD2 rules. The existing forest green stays the accent; amber is only for score moments.
+- One shared set of tokens for spacing (8px rhythm), content width (1200–1280), radius, shadows, buttons, inputs, cards, chart styles and section spacing. Remove the one-off styles.
+- Fraunces for display and Inter for everything else, with tabular figures polished for amounts like ₹1.42 Cr, +₹7,200, 12.4%, 78.
+- Slim header: Vybe Score · Plan · Tools · Learn, plus a "Check My Score" button. The Tools menu groups links into Plan, Track, Decide and Learn. On mobile it opens as a bottom sheet.
+- Hero: "Your financial health. One number." with a large composition built from real product screens (score panel, insight chip, phone frame, dashboard behind). Primary CTA "Check my Vybe Score →", secondary "Explore how Vybe works", plus both trust lines. The brand line becomes a secondary editorial statement.
+- Quiz: keep the 01/04–04/04 flow and restyle it. The "Your score is waiting" state shows a preview labelled EXAMPLE (78 · On track · Strength / Opportunity / Next move).
 
-- **One design system across the whole site.** Warm off-white, deep charcoal text, one forest-green accent, amber only for score moments. Thin borders, very light shadows. The experimental dark "inkwell" hero and the separate homepage-only fonts are retired, so every page shares one look.
-- **Type.** Fraunces for headings and big numbers, Inter for body text. Every rupee figure and score uses fixed-width digits, with a dedicated style for figures like ₹1.42 Cr, +₹7,200 and 12.4%.
-- **Header.** Logo · Vybe Score · Plan · Tools · Learn, plus a **Check My Score** button that is always visible.
-  - Tools opens a grouped menu:
-    - **Plan:** Planner, Budget, FIRE, Retirement
-    - **Track:** Net Worth, Portfolio, Score History, Household
-    - **Decide:** What-if, Decision Engine, Money Coach, Card Rewards
-    - **Learn:** Money Explained, Playbooks, How the Score Works
-  - On mobile, the same menu slides down as a sheet.
-- **Hero.** Uses your exact copy: "Your financial health. One number.", the subhead, "Free · 60 seconds · No sign-up", and "No phone number · No bank login · No sales calls". The story line ("Your money isn't a spreadsheet…") sits below.
-- **Score questions, one at a time.** The 4 questions (01 age → 04 EMIs) appear one after another, then a "Reveal my Vybe Score →" button.
-- **Fix: no score before you finish.** Before all 4 answers are in, a calm "Your score is waiting" state replaces the current 0 score and percentile. The comparison is labelled **"Modelled benchmark"** until enough real, anonymous data exists.
+## Pass B — Homepage journey
+Shorter homepage, in this order: hero → score → trust/privacy → result preview → what your score means → your next move → One Financial Home → showcase rows → dark interlude → life stages → Learn/Playbooks previews → ₹199 consultation → FAQ → footer.
+- One Financial Home becomes a diagram with thin lines: Vybe Score branching into Plan / Track / Decide, with the tools under each branch.
+- 4 alternating showcase rows, each built from real calculator screens inside desktop and phone frames: "What if you save ₹5,000 more?" (SIP), "Retire five years earlier?" (FIRE), "Where did your money go?" (Budget), "Is your wealth actually growing?" (Net worth / portfolio).
+- Dark interlude: "Your money isn't a spreadsheet. It's a story." in very large serif, with lots of empty space around it.
+- Privacy section, "Your money should feel private.", with an accurate small diagram of what stays on your device and what is saved to your account.
+- Life stages become Building / Growing / Together / Freedom. Only the copy and examples change, never the math.
+- Long essays move to Story/Learn. The homepage shows teaser cards instead.
+- New footer and final CTA.
 
-## Pass 2: Score result and sharing
+## Pass C — Score reveal, share card, methodology
+- Restyle the reveal: MY VYBE · score · band · a one-line interpretation, then What's working / Needs attention / Next move, with more detail unfolding below. The logic stays the same.
+- "Modelled benchmark" wording is used the same way on the homepage, the score page, the share card and the methodology page.
+- 1200×630 share card on warm paper: a phone-style score panel, the brand mark and one insight. No private numbers. Buttons: WhatsApp "Share My Vybe →", plus Download and Copy link.
+- Methodology page redesign. Each rule is tagged as Calculation, Assumption, Rule of thumb or Modelled benchmark, and the page covers weights and limitations.
 
-- **Result order.** Score + band → What's working (2) → What needs attention (2) → Your next move (1) → How you compare (modelled) → What if… → Share your Vybe → Build your plan. Each step unfolds in turn instead of everything at once.
-- **"Your score in 3 moves."** Your strength, your biggest opportunity, your next move, in plain language. These come from the existing score parts; no formulas change.
-- **Share card.** Redesigned as a 1200×630 image showing only the score, band, one insight and the site address. It never includes salary, savings, EMIs or holdings.
-  - WhatsApp is the main button. Download and Copy link are secondary.
-  - The shared-link preview image gets the same design.
-- **Return loop for signed-in users.** "Last check 72 → Today 78, +6" with a monthly trend line and the next action. No coins or game mechanics.
+## Pass D — Calculators + app pages
+- Restyle the shared calculator layout with the new tokens. Result figures switch to Inter, which also fixes the serif numbers on the SIP result. Charts get one calm style: thin gridlines, labelled axes and accessible summaries.
+- Apply the same product styling to Planner, Portfolio, Net Worth, What-if, Decide, Coach, Household, Score History, Card Rewards, Life OS and Account. This covers only surfaces, spacing, type and controls.
 
-## Pass 3: Homepage bottom half
+## Pass E — Editorial pages + full QA
+- Learn, Playbooks, Story, About, the privacy/data page, Consultation and Why-we-won't-call get an editorial article layout and stronger preview cards.
+- QA at 390 / 412 / 768 / 1024 / 1440: hierarchy, spacing, overflow, focus states, 44px touch targets, reduced motion, contrast and console errors. Then a check of the sign-in, save, share and WhatsApp flows.
 
-New order: trust strip → example score → why the score matters → 3 insights → **One Financial Home** diagram (Score → Plan → Budget → SIP → Portfolio → Net Worth → Retirement → FIRE → Tax, with the line "Change one number…") → what-if preview → privacy → shortened storytelling → "Where are you right now?" (4 life stages that change wording and examples, not the math) → education → ₹199 consultation → FAQ.
-
-- The existing stories stay but get shorter and move lower. The best lines are kept.
-- The long essays move to the Story and Learn pages.
-- Some current homepage sections get merged into these slots.
-
-## Pass 4: Every other page
-
-- **One calculator layout.** Title · one-line explanation · inputs · live result · chart · key takeaway · "What changes the result?" · methodology · disclaimer · related tools.
-  - Applied to SIP, FIRE, Retirement, Budget, Tax, Net Worth and Portfolio.
-- **Same system everywhere else:** Planner, What-if, Decide, Coach, Household, Score History, Card Rewards, Life OS, Playbooks, Learn, About, privacy pages and Consultation.
-- **Charts.** Cleaned up into sparklines, progress rings, area charts and benchmark bars. A chart stays only if it answers a question.
-
-## Things to decide or note
-
-- **Contact page.** The brief lists one, but none exists today. I'll add a simple one with an email address only; you'll need to give me the real address.
-- **Buy vs Rent.** There's no dedicated calculator yet, so the menu links to the Decision Engine instead.
-- **No invented content.** No made-up user counts, testimonials or claims. Wherever real data is missing, you'll see a clearly marked placeholder.
+## Guardrails
+- No invented users, testimonials, statistics, press mentions or live percentiles.
+- No changes to `src/planner/math.ts`, `src/lib/score-quiz.ts` scoring, Supabase tables, auth or routes.
+- No copying of reference logos, copy, layouts or imagery.
 
 ## Technical details
-
-- **Styles.** Rebuild the colour and type tokens in `src/styles.css` as one set. Remove the `.home-editorial` scoping and the inkwell utilities. Keep the surface utility names as aliases so pages don't break mid-migration.
-- **Header.** `MarketingNav.tsx` is rewritten to use a shadcn `NavigationMenu` on desktop and a `Sheet` on mobile. The ⌘K `CommandPalette` stays.
-- **Score screens.**
-  - `ScoreQuiz` gets a stepper mode.
-  - `ScoreReveal` gets a locked state, a 3-moves block and a benchmark label switch driven by the sample count from `use-percentile`.
-  - The strength and opportunity pickers are pure helpers in `src/lib/score-quiz.ts` that read the existing sub-scores.
-- **Share images.** `share-card.ts` and `api/public/og.$code.ts` are restyled; the data they carry doesn't change.
-- **Calculators.** `CalcPage.tsx` is extended with named slots (takeaway, drivers, methodology, related) and the 7 calculator pages are moved onto it.
-- **Pages.** New `src/routes/contact.tsx` with its own head metadata, and add it to the sitemap.
-- **Untouched:** `planner/math.ts`, `store.ts`, `insights.ts`, Supabase integration, hooks, all existing routes and their head metadata, and analytics events.
-- **Speed.** The hero stays text-first and never fades in (for fast first paint). Animation uses transform and opacity only, and respects reduced-motion settings.
+- Tokens are consolidated in `src/styles.css`. Old names are kept as aliases so existing pages don't break mid-revamp.
+- New shared building blocks: `DeviceFrame` (desktop and phone bezels), `ShowcaseRow`, `Interlude`, `SystemDiagram`, `PageShell` (app pages) and `ArticleShell` (editorial pages).
+- Showcase mockups render real components (the SIP, FIRE, Budget and net-worth previews) inside the frames, scaled with CSS transform. No fake screenshots.
+- The homepage narrative stays in `HomepageSpine.tsx`.
+- `roadmap.md` is updated with passes A–E.
