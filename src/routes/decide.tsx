@@ -1,16 +1,16 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useMemo, useState, type ReactNode } from "react";
 import { CalcPage, calcSchemas, ogImageMeta, SITE } from "@/components/CalcPage";
 
 const PATH = "/decide";
-const NAME = "Decision Engine — Should I do it? | Vybe Money";
+const NAME = "Money Decisions, Side by Side — Buy vs Rent, Prepay vs Invest | Vybe Money";
 const DESC =
-  "Money decisions, made simple. Sell or hold? MF vs FD? Buy a house or keep renting? Prepay the loan or invest? Vybe Money's decision engine gives you a clear verdict with the numbers behind it — in seconds.";
+  "Compare money decisions side by side: buy vs rent, prepay vs invest, loan costs, emergency funds, and investment trade-offs under stated assumptions.";
 
 export const Route = createFileRoute("/decide")({
   head: () => ({
     meta: [
-      { title: "Money Decision Engine — Should I Sell, Buy, Rent, Prepay? | Vybe Money" },
+      { title: NAME },
       { name: "description", content: DESC },
       { property: "og:title", content: "Money Decision Engine | Vybe Money" },
       { property: "og:description", content: DESC },
@@ -97,6 +97,7 @@ function VerdictCard({
   numbers: { label: string; value: string }[];
   askCoach: string;
 }) {
+  const navigate = useNavigate();
   const tone =
     verdict === "go"
       ? "bg-sage/10 ring-sage/40 text-sage"
@@ -107,7 +108,7 @@ function VerdictCard({
   return (
     <div className={`rounded-2xl ring-1 p-5 ${tone}`}>
       <div className="flex items-center justify-between mb-2">
-        <span className="text-[11px] font-mono uppercase tracking-widest">Verdict</span>
+        <span className="type-label">Where the numbers lean</span>
         <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-cream/70 text-ink">{badge}</span>
       </div>
       <h3 className="font-display text-2xl text-ink leading-tight">{headline}</h3>
@@ -120,14 +121,30 @@ function VerdictCard({
           </div>
         ))}
       </div>
-      <a
-        href={`/coach?q=${encodeURIComponent(askCoach)}`}
+      <button
+        type="button"
+        onClick={() => {
+          sessionStorage.setItem("vybe.coach.pendingQuestion", askCoach);
+          navigate({ to: "/coach" });
+        }}
         className="inline-flex mt-4 items-center gap-2 text-xs font-semibold text-sage hover:underline"
       >
-        🤖 Ask Vybe Coach to explain →
-      </a>
+        Ask Vybe Coach to explain →
+      </button>
     </div>
   );
+}
+
+function TradeoffCard({ headline, assumptions, numbers, askCoach }: { headline: string; assumptions: string; numbers: { label: string; value: string }[]; askCoach: string }) {
+  const navigate = useNavigate();
+  return <div className="rounded-2xl border border-line bg-cream p-5">
+    <span className="type-label text-ink-soft">Trade-off</span>
+    <h3 className="mt-2 type-h3 text-ink">{headline}</h3>
+    <p className="mt-3 text-support text-ink-soft">{assumptions}</p>
+    <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">{numbers.map((item) => <div key={item.label} className="border-t border-line py-3"><div className="type-label text-ink-soft">{item.label}</div><div className="num mt-1 text-sm text-ink">{item.value}</div></div>)}</div>
+    <p className="mt-4 border-t border-line pt-4 text-support text-ink-soft">This shows trade-offs, not a recommendation to buy, sell or hold any investment.</p>
+    <button type="button" onClick={() => { sessionStorage.setItem("vybe.coach.pendingQuestion", askCoach); navigate({ to: "/coach" }); }} className="mt-4 text-sm font-semibold text-sage underline underline-offset-4">Ask Vybe Coach to explain →</button>
+  </div>;
 }
 
 function Panel({ children }: { children: ReactNode }) {
@@ -148,26 +165,6 @@ function SellOrHold() {
   const tax = taxable * (isLTCG ? 0.125 : 0.2);
   const netGain = gain - tax;
 
-  let verdict: Verdict = "wait";
-  let headline = "Trim, don't dump.";
-  let reason = "";
-  if (thesis === "no") {
-    verdict = "go";
-    headline = "Sell. Your thesis broke.";
-    reason = "If the reason you bought no longer holds, price doesn't matter — exit and redeploy.";
-  } else if (cagr > 0.25 && thesis === "unsure") {
-    verdict = "wait";
-    headline = "Book part. Ride the rest.";
-    reason = `A ${(cagr * 100).toFixed(0)}% CAGR is unusually strong. Trim 25–33% to lock gains, let the winner run.`;
-  } else if (thesis === "yes" && cagr > 0) {
-    verdict = "no";
-    headline = "Hold. Compounding is your edge.";
-    reason = "Thesis intact, in profit — selling triggers tax and forces a re-entry decision. Do nothing.";
-  } else {
-    verdict = "wait";
-    headline = "Give it more time.";
-    reason = "Losers can turn if the thesis holds. Set a review date 6 months out.";
-  }
 
   return (
     <Panel>
@@ -183,10 +180,9 @@ function SellOrHold() {
           </select>
         </Field>
       </div>
-      <VerdictCard
-        verdict={verdict}
-        headline={headline}
-        reason={reason}
+      <TradeoffCard
+        headline="Selling realises tax; staying invested keeps market and thesis risk."
+        assumptions={`Staying invested assumes your original thesis is ${thesis === "yes" ? "still intact" : thesis === "no" ? "no longer intact" : "still uncertain"} and that you can tolerate future volatility.`}
         numbers={[
           { label: "Gain", value: fmtINR(gain) },
           { label: "CAGR", value: `${(cagr * 100).toFixed(1)}%` },
@@ -214,15 +210,6 @@ function MfVsFd() {
   const mfTax = years >= 1 ? Math.max(0, mfGain - 125000) * 0.125 : mfGain * 0.2;
   const mfNet = mfFv - mfTax;
   const diff = mfNet - fdNet;
-  const verdict: Verdict = years >= 5 ? "go" : years >= 3 ? "wait" : "no";
-  const headline =
-    verdict === "go" ? "Equity MF wins. Comfortably." : verdict === "wait" ? "Split it: 60% MF, 40% FD." : "Stay in FD.";
-  const reason =
-    verdict === "go"
-      ? "Over 5+ years, equity's edge over post-tax FD is worth the volatility."
-      : verdict === "wait"
-        ? "3–5 year horizon is the messy middle. Hybrid the decision."
-        : "Under 3 years, sequence risk kills equity. FD (or arbitrage) is honest.";
   return (
     <Panel>
       <div className="grid gap-3 sm:grid-cols-5">
@@ -232,10 +219,9 @@ function MfVsFd() {
         <Field label="MF return (est.)"><Num value={mf} onChange={setMf} step={0.5} suffix="%" /></Field>
         <Field label="Your tax slab"><Num value={slab} onChange={setSlab} step={5} suffix="%" /></Field>
       </div>
-      <VerdictCard
-        verdict={verdict}
-        headline={headline}
-        reason={reason}
+      <TradeoffCard
+        headline="Post-tax outcomes under two different kinds of risk."
+        assumptions={`FD assumes ${fd}% yearly with interest taxed at ${slab}%. MF assumes ${mf}% yearly; returns are not guaranteed and can be lower when you need the money.`}
         numbers={[
           { label: "FD net", value: fmtINR(fdNet) },
           { label: "MF net", value: fmtINR(mfNet) },
@@ -280,7 +266,6 @@ function SipIncrease() {
     return bal;
   })();
   const diff = stepped - noStep;
-  const verdict: Verdict = step >= 10 ? "go" : step >= 5 ? "wait" : "no";
   return (
     <Panel>
       <div className="grid gap-3 sm:grid-cols-4">
@@ -289,14 +274,9 @@ function SipIncrease() {
         <Field label="Years"><Num value={years} onChange={setYears} step={1} suffix="yr" /></Field>
         <Field label="Expected return"><Num value={ret} onChange={setRet} step={0.5} suffix="%" /></Field>
       </div>
-      <VerdictCard
-        verdict={verdict}
-        headline={verdict === "go" ? "Step it up. Every year." : verdict === "wait" ? "Bump to at least 10%/yr." : "You're barely keeping pace with inflation."}
-        reason={
-          verdict === "go"
-            ? "A 10% annual step-up compounds faster than most rate arbitrage. It's the single most under-used lever."
-            : "Your income likely grows 8–12%/yr. Your SIP should too, or you're saving less in real terms."
-        }
+      <TradeoffCard
+        headline="A yearly step-up raises the projected corpus and the monthly commitment."
+        assumptions={`${ret}% expected return · ${years} years · ${step}% yearly SIP step-up. Returns are illustrative, not guaranteed.`}
         numbers={[
           { label: "No step-up", value: fmtINR(noStep) },
           { label: `With ${step}% step`, value: fmtINR(stepped) },
@@ -606,8 +586,8 @@ function DecidePage() {
   return (
     <CalcPage
       eyebrow="Decision Engine · India"
-      title="Stop staring at numbers. Get a verdict."
-      intro="Every money question ends the same way: what should I actually do? Pick a decision, plug two or three numbers, and Vybe Money tells you Go, Wait or Don't — with the math right beside the call. Rule-based, transparent, and you can always ask the coach to explain."
+       title="See the trade-offs before you decide."
+       intro="Pick a decision, add your numbers, and compare outcomes under visible rules and assumptions. Investment choices remain trade-offs, never buy, sell or hold calls."
       plannerTab="home"
       cta="Open the full planner"
       related={[
@@ -639,13 +619,13 @@ function DecidePage() {
 
       <ActiveComp />
 
-      <h2 className="font-display text-2xl mt-10">Why a decision engine, not another calculator</h2>
+       <h2 className="font-display text-2xl mt-10">Why compare decisions side by side</h2>
       <p className="text-ink-soft">
-        Calculators give you numbers. Numbers are neutral — they don't tell you what to do. The Vybe Money decision engine takes the same math and adds a rule set: an explicit heuristic for each question that translates the numbers into <strong>Go</strong>, <strong>Wait</strong>, or <strong>Don't</strong>. The heuristics aren't magic; they're the kind of frame a good advisor uses. We show the rule right next to the verdict so you can argue with it.
+         Calculators give you numbers. This page keeps the rule and assumptions beside those numbers, so you can see which inputs create the difference and decide what matters to you.
       </p>
       <h2 className="font-display text-2xl mt-8">Transparent, not black-box</h2>
       <p className="text-ink-soft">
-        Every verdict shows the underlying numbers — CAGR, post-tax net, edge, EMI, TCO — so you can trace the logic. The optional "Ask the coach" button routes the exact question, with your inputs, into the Vybe Coach chat so you can dig deeper without retyping. Your numbers never leave the browser unless you ask the coach.
+         Every comparison shows the underlying numbers — CAGR, post-tax net, edge, EMI, or total cost — so you can trace the logic. The optional “Ask the coach” button passes the question on this device without putting your figures in the URL. Your numbers leave the browser only when you choose to send that question to the coach.
       </p>
     </CalcPage>
   );
