@@ -4,6 +4,8 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { AuthMenu } from "@/components/AuthMenu";
 import { PlainToggle } from "@/components/PlainToggle";
+import { usePlanner } from "@/planner/store";
+import { PrivacyToggle } from "@/components/PrivacyToggle";
 
 /**
  * Premium, restrained header. Four entries plus one always-visible CTA.
@@ -49,7 +51,7 @@ const LEARN: Item[] = [
 ];
 
 const linkCls =
-  "rounded-full px-3 py-2 text-[14px] text-ink-soft transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage/40";
+  "rounded-[10px] px-3 py-2 text-[14px] text-ink-soft transition-colors hover:text-ink";
 
 function Dropdown({ label, children, wide }: { label: string; children: React.ReactNode; wide?: boolean }) {
   const [open, setOpen] = useState(false);
@@ -110,6 +112,7 @@ export function MarketingNav() {
   const [open, setOpen] = useState(false);
   const reduce = useReducedMotion();
   const path = useRouterState({ select: (s) => s.location.pathname });
+  const hasPlan = usePlanner((s) => s.userTouched);
   useEffect(() => setOpen(false), [path]);
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -119,7 +122,7 @@ export function MarketingNav() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line/70 bg-cream/95">
+    <header className="sticky top-0 z-40 bg-cream">
       <div className="page-wrap grid h-16 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-4 sm:px-6">
         <Link to="/" className="font-display text-[26px] leading-none text-ink" aria-label="Vybe Money home">
           vybe<span className="text-sage">.</span>
@@ -147,11 +150,11 @@ export function MarketingNav() {
           <div className="hidden md:block"><PlainToggle /></div>
           <div className="hidden sm:block"><AuthMenu /></div>
           <Link
-            to="/"
-            hash="score"
-            className="inline-flex h-10 items-center rounded-full bg-accent-forest px-4 text-[13px] font-medium text-cream transition-transform active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage/50 sm:px-5 sm:text-[14px]"
+            to={hasPlan ? "/plan" : "/"}
+            hash={hasPlan ? "chapter-1" : "score"}
+            className="inline-flex h-11 items-center rounded-[10px] bg-accent-forest px-4 text-[13px] font-medium text-cream sm:px-5 sm:text-[14px]"
           >
-            Check My Score
+            {hasPlan ? "My plan" : "Check My Score"}
           </Link>
           <button
             type="button"
@@ -184,7 +187,7 @@ export function MarketingNav() {
             animate={{ y: 0 }}
             exit={reduce ? undefined : { y: "100%" }}
             transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-x-0 bottom-0 z-50 max-h-[85dvh] overflow-y-auto rounded-t-3xl border-t border-line bg-cream shadow-lift md:hidden"
+            className="fixed inset-x-0 bottom-0 z-50 max-h-[85dvh] overflow-y-auto border-t border-line bg-cream shadow-lift md:hidden"
             role="dialog"
             aria-label="Menu"
           >
@@ -192,7 +195,7 @@ export function MarketingNav() {
               <span className="mx-auto h-1 w-10 rounded-full bg-line" aria-hidden />
             </div>
             <div className="px-4 pt-1">
-              <Link to="/" hash="score" className="btn-primary w-full">Check My Vybe Score →</Link>
+               <Link to={hasPlan ? "/plan" : "/"} hash={hasPlan ? "chapter-1" : "score"} className="btn-primary w-full">{hasPlan ? "My plan" : "Check My Vybe Score →"}</Link>
             </div>
             <nav className="px-4 pb-10 pt-5" aria-label="Mobile">
               <div className="grid grid-cols-2 gap-2">
@@ -213,7 +216,7 @@ export function MarketingNav() {
               ))}
               <div className="mt-6 flex items-center justify-between gap-3">
                 <AuthMenu />
-                <PlainToggle />
+                <div className="flex items-center gap-2"><PrivacyToggle compact /><PlainToggle /></div>
               </div>
             </nav>
           </motion.div>
