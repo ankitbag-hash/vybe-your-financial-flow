@@ -551,7 +551,7 @@ input[type="range"].vybe.on-ink::-moz-range-thumb {
   .hero-story-line { display: none; }
   .hero-product { display: grid; gap: .75rem; padding-bottom: 0; }
   .hero-product > div { position: relative; inset: auto; width: 100%; }
-  .hero-product > div:nth-of-type(1) { order: 3; }
+  .hero-product > div:nth-of-type(1) { display: none; }
   .hero-product > div:nth-of-type(2) { order: 1; }
   .hero-product > div:nth-of-type(3) { display: block; order: 2; width: 100%; border-width: 1px; border-radius: 10px; }
   .hero-score-card { padding: 1rem; }
@@ -562,6 +562,7 @@ input[type="range"].vybe.on-ink::-moz-range-thumb {
   .hero-ledger .eyebrow, .hero-ledger .num, .hero-ledger .num + p { display: none; }
   .hero-ledger .mt-5 { margin-top: 0; height: 4rem; }
   .hero-product > p { position: relative; inset: auto; order: 4; text-align: right; }
+  .example-score, .real-score { font-size: 3.5rem; }
   table { max-width: 100%; }
 }
 

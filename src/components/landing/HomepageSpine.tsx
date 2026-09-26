@@ -40,25 +40,25 @@ export function ScoreMeaning() {
       <div className="grid gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:items-end">
         <div>
           <p className="type-eyebrow text-ink-soft">Example result · not a real user</p>
-          <div className="mt-5 flex items-end gap-4 border-b border-line pb-7">
+           <div className="mt-3 flex items-end gap-4 border-b border-line pb-4 sm:mt-5 sm:pb-7">
              <span className="num example-score ledger-total font-medium leading-[0.8] text-accent-forest">{EXAMPLE_RESULTS.full.overall}</span>
             <div className="pb-1">
                <p className="text-sm font-semibold uppercase text-accent-forest">{EXAMPLE_RESULTS.band.label}</p>
               <p className="mt-1 text-sm text-ink-soft">Illustrative score</p>
             </div>
           </div>
-          <p className="mt-6 font-display text-2xl leading-snug text-ink-body sm:text-3xl">
+           <p className="mt-4 font-display text-xl leading-snug text-ink-body sm:mt-6 sm:text-3xl">
             The number is not the verdict. It is the shortest route to what deserves attention.
           </p>
         </div>
         <div>
           <p className="type-eyebrow text-ink-soft">What your score means — and your next move</p>
-          <div className="mt-5 divide-y divide-line border-y border-line">
+           <div className="mt-3 divide-y divide-line border-y border-line sm:mt-5">
             {INSIGHTS.map((item) => (
-              <div key={item.n} className="grid gap-2 py-5 sm:grid-cols-[3rem_9rem_minmax(0,1fr)] sm:items-baseline">
+               <div key={item.n} className="grid grid-cols-[2rem_7rem_1fr] gap-2 py-3 sm:grid-cols-[3rem_9rem_minmax(0,1fr)] sm:items-baseline sm:py-5">
                 <span className="num text-sm text-accent-terracotta">{item.n}</span>
                 <span className="text-xs font-semibold uppercase text-ink-soft">{item.label}</span>
-                <div><h3 className="text-base font-semibold text-ink-body">{item.title}</h3><p className="mt-1 text-sm leading-relaxed text-ink-soft">{item.body}</p></div>
+                 <div><h3 className="text-sm font-semibold text-ink-body sm:text-base">{item.title}</h3><p className="mt-1 hidden text-sm leading-relaxed text-ink-soft sm:block">{item.body}</p></div>
               </div>
             ))}
           </div>
@@ -163,9 +163,9 @@ export function ShowcaseRows() {
 /* ---------- Dark interlude ---------- */
 export function Interlude() {
   return (
-    <Surface surface="ink" grain className="lamplight" innerClassName="relative z-10 max-w-5xl mx-auto !py-28 sm:!py-40 text-center">
+    <Surface surface="ink" grain className="lamplight" innerClassName="relative z-10 max-w-5xl mx-auto !py-16 sm:!py-40 text-center">
       <p className="font-display text-5xl leading-[1.05] text-surface-cream sm:text-7xl lg:text-8xl">
-        Your money isn't a spreadsheet. <span className="italic text-jade">It's a story.</span>
+         Your money isn't a spreadsheet. <span className="italic text-jade">It's a story.</span>
       </p>
     </Surface>
   );

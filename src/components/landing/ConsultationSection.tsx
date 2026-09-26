@@ -11,7 +11,7 @@ const INCLUDES = [
 export function ConsultationSection() {
   return (
     <Surface surface="green-tint" innerClassName="max-w-5xl mx-auto">
-      <div className="grid gap-8 md:grid-cols-2 md:items-center">
+      <div className="grid gap-5 md:grid-cols-2 md:items-center md:gap-8">
         <div>
           <p className="type-eyebrow text-accent-terracotta">₹199 · Founder consultation</p>
           <h2 className="mt-3 type-h2 text-balance text-ink-body">
@@ -39,14 +39,14 @@ export function ConsultationSection() {
         </div>
 
         {/* Editorial pull-quote, not body text. */}
-        <blockquote className="rounded-3xl border border-line bg-surface-cream p-7 sm:p-8">
-          <p className="font-display text-[26px] leading-[1.15] tracking-tight text-accent-forest sm:text-[32px]">
+        <blockquote className="border-t border-line pt-4 md:rounded-3xl md:border md:bg-surface-cream md:p-7 sm:p-8">
+          <p className="hidden font-display text-[26px] leading-[1.15] text-accent-forest md:block sm:text-[32px]">
              Fifteen minutes, your plan on screen.
           </p>
-          <p className="mt-5 type-body text-ink-soft">
+          <p className="hidden mt-5 type-body text-ink-soft md:block">
              What your numbers are saying, the trade-offs worth understanding, and the questions to ask before you act.
           </p>
-          <p className="mt-5 font-mono text-[11px] uppercase tracking-widest text-ink-soft">
+          <p className="font-mono text-[10px] uppercase tracking-widest text-ink-soft md:mt-5 md:text-[11px]">
              Education only · no products sold · no fund or stock recommendations · no follow-up calls
           </p>
         </blockquote>
