@@ -1,40 +1,40 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowDown, ArrowRight, Eye, LockKeyhole, ShieldCheck } from "lucide-react";
+import { ArrowRight, Check, Cloud, Laptop, X } from "lucide-react";
 import { Surface } from "@/components/Surface";
 
 const INSIGHTS = [
-  { n: "01", label: "Strength", title: "Your loans are manageable", body: "Debt is taking a small enough share of the month to leave you room." },
-  { n: "02", label: "Opportunity", title: "Your savings pace can rise", body: "A small payday transfer would improve the part of your score with the most room." },
-  { n: "03", label: "Next move", title: "Move ₹3,000 on payday", body: "One specific action is easier to repeat than a complete financial makeover." },
+  { n: "01", label: "What's working", title: "Your loans are manageable", body: "Debt takes a small enough share of the month to leave you room." },
+  { n: "02", label: "Needs attention", title: "Your savings pace can rise", body: "A small payday transfer would lift the part of your score with the most room." },
+  { n: "03", label: "Your next move", title: "Move ₹3,000 on payday", body: "One specific action is easier to repeat than a complete financial makeover." },
 ] as const;
 
-const HOME = [
-  { title: "Vybe Score", tools: "Health check · benchmark · next move" },
-  { title: "Plan", tools: "Planner · Budget · SIP · Retirement · FIRE" },
-  { title: "Track", tools: "Net worth · Portfolio · Score history · Household" },
-  { title: "Decide", tools: "What-if · Decision engine · Money coach · Cards" },
+const BRANCHES = [
+  { title: "Plan", tools: [["Planner", "/plan"], ["Budget", "/budget-planner"], ["SIP", "/sip-calculator"], ["FIRE", "/fire-calculator"]] },
+  { title: "Track", tools: [["Net worth", "/net-worth-calculator"], ["Portfolio", "/investment-tracker"], ["Score history", "/score-history"], ["Household", "/household"]] },
+  { title: "Decide", tools: [["What-if", "/what-if"], ["Decision engine", "/decide"], ["Money coach", "/coach"], ["Cards", "/credit-cards"]] },
 ] as const;
 
 const STAGES = [
-  { label: "Starting out", title: "Make the first salary last", body: "See what is truly free to spend after savings, rent and the bills that repeat.", to: "/budget-planner", cta: "Shape the month" },
-  { label: "Building", title: "Turn a habit into momentum", body: "Connect today’s SIP to the future date when work becomes optional.", to: "/sip-calculator", cta: "Project the habit" },
-  { label: "Family years", title: "Make one plan hold two lives", body: "Put shared goals, loans and safety buffers in the same honest picture.", to: "/household", cta: "Check together" },
-  { label: "Freedom ahead", title: "Replace ‘someday’ with a date", body: "Test retirement and FIRE choices without changing the plan you already saved.", to: "/retirement-calculator", cta: "Find the date" },
+  { label: "Building", title: "Make the first salary last", body: "See what is truly free to spend after savings, rent and the bills that repeat.", to: "/budget-planner", cta: "Shape the month" },
+  { label: "Growing", title: "Turn a habit into momentum", body: "Connect today's SIP to the future date when work becomes optional.", to: "/sip-calculator", cta: "Project the habit" },
+  { label: "Together", title: "Make one plan hold two lives", body: "Put shared goals, loans and safety buffers in the same honest picture.", to: "/household", cta: "Check together" },
+  { label: "Freedom", title: "Replace 'someday' with a date", body: "Test retirement and FIRE choices without changing the plan you already saved.", to: "/retirement-calculator", cta: "Find the date" },
 ] as const;
 
-const LESSONS = [
-  { k: "01", title: "What your Vybe Score measures", to: "/vybe-score" },
-  { k: "02", title: "Why consistency can beat a better return", to: "/learn" },
-  { k: "03", title: "How to spend without losing the future", to: "/playbooks" },
+const READS = [
+  { kind: "Learn", title: "What your Vybe Score measures", body: "Four pillars, their weights, and what each one can't see.", to: "/methodology" },
+  { kind: "Playbook", title: "How to spend without losing the future", body: "A payday routine that protects savings first.", to: "/playbooks" },
+  { kind: "Story", title: "Why consistency can beat a better return", body: "The quiet maths behind staying invested.", to: "/story" },
 ] as const;
 
+/* ---------- Result preview: what the score means + next move ---------- */
 export function ScoreMeaning() {
   return (
     <Surface surface="sand" innerClassName="max-w-6xl mx-auto">
       <div className="grid gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:items-end">
         <div>
-          <p className="type-eyebrow text-ink-soft">An example, not a testimonial</p>
+          <p className="type-eyebrow text-ink-soft">Example result · not a real user</p>
           <div className="mt-5 flex items-end gap-4 border-b border-line pb-7">
             <span className="num text-[6.5rem] font-medium leading-[0.8] text-accent-forest sm:text-[8rem]">68</span>
             <div className="pb-1">
@@ -47,10 +47,10 @@ export function ScoreMeaning() {
           </p>
         </div>
         <div>
-          <p className="type-eyebrow text-ink-soft">What the score gives you</p>
+          <p className="type-eyebrow text-ink-soft">What your score means — and your next move</p>
           <div className="mt-5 divide-y divide-line border-y border-line">
             {INSIGHTS.map((item) => (
-              <div key={item.n} className="grid gap-2 py-5 sm:grid-cols-[4rem_9rem_minmax(0,1fr)] sm:items-baseline">
+              <div key={item.n} className="grid gap-2 py-5 sm:grid-cols-[3rem_9rem_minmax(0,1fr)] sm:items-baseline">
                 <span className="num text-sm text-accent-terracotta">{item.n}</span>
                 <span className="text-xs font-semibold uppercase text-ink-soft">{item.label}</span>
                 <div><h3 className="text-base font-semibold text-ink-body">{item.title}</h3><p className="mt-1 text-sm leading-relaxed text-ink-soft">{item.body}</p></div>
@@ -63,63 +63,149 @@ export function ScoreMeaning() {
   );
 }
 
+/* ---------- One Financial Home: thin-line diagram ---------- */
 export function FinancialHome() {
   return (
-    <Surface surface="ink" grain id="how-vybe-works" className="scroll-mt-16" innerClassName="max-w-6xl mx-auto">
-      <div className="max-w-3xl">
-        <p className="type-eyebrow text-amber">One financial home</p>
-        <h2 className="mt-3 type-display text-surface-cream">Your money is connected. <span className="italic text-jade">So are your tools.</span></h2>
+    <Surface surface="cream" id="how-vybe-works" className="scroll-mt-16" innerClassName="max-w-6xl mx-auto">
+      <div className="mx-auto max-w-2xl text-center">
+        <p className="type-eyebrow text-accent-forest">One financial home</p>
+        <h2 className="mt-3 type-display text-ink-body">Your money is connected. <span className="italic text-accent-forest">So are your tools.</span></h2>
       </div>
-      <ol className="mt-10 border-y border-inkwell-line lg:grid lg:grid-cols-4 lg:divide-x lg:divide-inkwell-line">
-        {HOME.map((step, index) => (
-          <li key={step.title} className="relative border-b border-inkwell-line py-6 last:border-b-0 lg:border-b-0 lg:px-6 first:lg:pl-0 last:lg:pr-0">
-            <div className="flex items-center gap-3"><span className="num text-xs text-amber">0{index + 1}</span><h3 className="font-display text-2xl text-surface-cream">{step.title}</h3></div>
-            <p className="mt-3 text-sm leading-relaxed text-on-inkwell-soft">{step.tools}</p>
-            {index < HOME.length - 1 ? <ArrowDown className="absolute -bottom-3 right-2 h-6 w-6 rounded-full bg-surface-ink p-1 text-jade lg:hidden" aria-hidden /> : null}
-          </li>
-        ))}
-      </ol>
-      <div className="mt-8 flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
-        <p className="font-display text-2xl text-surface-cream">Change one number. See what it changes across your financial life.</p>
-        <Link to="/plan" className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-jade underline underline-offset-4">Open your financial home <ArrowRight className="h-4 w-4" /></Link>
+      <div className="mt-12 flex flex-col items-center">
+        <Link to="/vybe-score" className="rounded-full border border-accent-forest bg-accent-forest px-6 py-3 text-sm font-semibold text-surface-cream">Vybe Score</Link>
+        <span className="h-10 w-px bg-line" aria-hidden />
+        <div className="relative w-full">
+          <span className="absolute left-[16.66%] right-[16.66%] top-0 hidden h-px bg-line md:block" aria-hidden />
+          <div className="grid gap-8 md:grid-cols-3 md:gap-6">
+            {BRANCHES.map((b) => (
+              <div key={b.title} className="flex flex-col items-center">
+                <span className="hidden h-8 w-px bg-line md:block" aria-hidden />
+                <h3 className="font-display text-3xl text-ink-body">{b.title}</h3>
+                <ul className="mt-4 w-full max-w-xs divide-y divide-line border-y border-line">
+                  {b.tools.map(([label, to]) => (
+                    <li key={to}><Link to={to} className="group flex items-center justify-between py-3 text-sm text-ink-body hover:text-accent-forest">{label}<ArrowRight className="h-3.5 w-3.5 text-ink-soft transition-transform group-hover:translate-x-1" /></Link></li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
+      <p className="mx-auto mt-12 max-w-xl text-center font-display text-2xl text-ink-body">Change one number. See what it changes across your financial life.</p>
     </Surface>
   );
 }
 
-export function WhatIfPreview() {
+/* ---------- Showcase rows with device frames ---------- */
+function DeviceFrame({ kind, children }: { kind: "desktop" | "phone"; children: ReactNode }) {
+  if (kind === "phone") {
+    return (
+      <div className="w-[11.5rem] rounded-[2rem] border border-line bg-ink-body p-1.5 shadow-lift">
+        <div className="overflow-hidden rounded-[1.6rem] bg-surface-cream p-4">{children}</div>
+      </div>
+    );
+  }
+  return (
+    <div className="overflow-hidden rounded-2xl border border-line bg-card shadow-lift">
+      <div className="flex gap-1.5 border-b border-line bg-surface-sand px-4 py-2.5" aria-hidden>
+        <span className="h-2 w-2 rounded-full bg-line" /><span className="h-2 w-2 rounded-full bg-line" /><span className="h-2 w-2 rounded-full bg-line" />
+      </div>
+      <div className="p-5 sm:p-6">{children}</div>
+    </div>
+  );
+}
+
+function Bars({ values }: { values: number[] }) {
+  const max = Math.max(...values);
+  return (
+    <div className="flex h-24 items-end gap-1.5" aria-hidden>
+      {values.map((v, i) => <span key={i} className={`flex-1 rounded-t-sm ${i === values.length - 1 ? "bg-accent-forest" : "bg-surface-green-tint"}`} style={{ height: `${(v / max) * 100}%` }} />)}
+    </div>
+  );
+}
+
+type Row = { q: string; body: string; to: string; cta: string; label: string; big: string; sub: string; phoneLabel: string; phoneBig: string; bars: number[] };
+const ROWS: Row[] = [
+  { q: "What if you save ₹5,000 more?", body: "See how a slightly bigger SIP compounds into a different future.", to: "/sip-calculator", cta: "Open SIP calculator", label: "Corpus in 20 years", big: "₹1.42 Cr", sub: "at ₹20,000/mo · 12% assumed", phoneLabel: "Extra from +₹5,000", phoneBig: "+₹36.4 L", bars: [8, 14, 22, 33, 48, 68, 94] },
+  { q: "Retire five years earlier?", body: "Find the number that makes work optional, and the date you reach it.", to: "/fire-calculator", cta: "Open FIRE calculator", label: "FIRE number", big: "₹4.8 Cr", sub: "25× yearly expenses", phoneLabel: "Freedom date", phoneBig: "2044", bars: [10, 18, 27, 39, 54, 72, 96] },
+  { q: "Where did your money go?", body: "Split the month into needs, wants and future — and see what is truly free.", to: "/budget-planner", cta: "Open budget planner", label: "Free to spend", big: "₹18,400", sub: "after savings and bills", phoneLabel: "Saved this month", phoneBig: "24%", bars: [40, 22, 18, 12, 30] },
+  { q: "Is your wealth actually growing?", body: "Track assets, loans and investments in one net-worth line.", to: "/net-worth-calculator", cta: "Open net worth", label: "Net worth", big: "₹42.6 L", sub: "+12.4% over 12 months", phoneLabel: "This month", phoneBig: "+₹7,200", bars: [30, 32, 35, 34, 38, 41, 44] },
+];
+
+export function ShowcaseRows() {
   return (
     <Surface surface="green-tint" innerClassName="max-w-6xl mx-auto">
-      <div className="grid gap-9 lg:grid-cols-2 lg:items-center">
-        <div>
-          <p className="type-eyebrow text-accent-forest">What if…</p>
-          <h2 className="mt-3 type-h2 text-ink-body">Try the decision before you live with it.</h2>
-          <p className="mt-4 max-w-xl type-body-lg text-ink-soft">Raise a SIP. Add an EMI. Retire two years earlier. See the ripple across the plan without changing anything you saved.</p>
-          <Link to="/what-if" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-accent-forest underline underline-offset-4">Open the simulator <ArrowRight className="h-4 w-4" /></Link>
-        </div>
-        <div className="border-y border-line py-6">
-          <div className="flex items-center justify-between text-sm"><span className="text-ink-soft">Monthly SIP</span><span className="num text-ink-body">₹15,000 → ₹20,000</span></div>
-          <div className="my-5 h-2 overflow-hidden rounded-full bg-surface-cream"><div className="h-full w-[72%] bg-accent-forest" /></div>
-          <div className="grid grid-cols-2 gap-5 border-t border-line pt-5"><div><p className="text-xs uppercase text-ink-soft">Future value</p><p className="num mt-1 text-2xl text-ink-body">+₹1.76 Cr</p></div><div><p className="text-xs uppercase text-ink-soft">Freedom date</p><p className="num mt-1 text-2xl text-ink-body">2y earlier</p></div></div>
-          <p className="mt-5 text-xs text-ink-soft">Illustrative preview · your result uses your assumptions</p>
-        </div>
+      <p className="type-eyebrow text-accent-forest">Try the decision before you live with it</p>
+      <div className="mt-6 space-y-20 sm:space-y-28">
+        {ROWS.map((r, i) => (
+          <div key={r.q} className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+            <div className={i % 2 ? "lg:order-2" : ""}>
+              <h2 className="type-h2 text-ink-body">{r.q}</h2>
+              <p className="mt-4 max-w-md type-body-lg text-ink-soft">{r.body}</p>
+              <Link to={r.to} className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-accent-forest underline underline-offset-4">{r.cta} <ArrowRight className="h-4 w-4" /></Link>
+            </div>
+            <div className="relative pb-10 pr-8 sm:pr-16">
+              <DeviceFrame kind="desktop">
+                <p className="text-xs uppercase text-ink-soft">{r.label}</p>
+                <p className="num mt-1 text-3xl font-medium text-ink-body sm:text-4xl">{r.big}</p>
+                <p className="mt-1 text-xs text-ink-soft">{r.sub}</p>
+                <div className="mt-5 border-t border-line pt-4"><Bars values={r.bars} /></div>
+              </DeviceFrame>
+              <div className="absolute bottom-0 right-0">
+                <DeviceFrame kind="phone">
+                  <p className="text-[10px] uppercase text-ink-soft">{r.phoneLabel}</p>
+                  <p className="num mt-1 text-2xl font-medium text-accent-forest">{r.phoneBig}</p>
+                  <p className="mt-3 text-[10px] text-ink-soft">Illustrative example</p>
+                </DeviceFrame>
+              </div>
+            </div>
+          </div>
+        ))}
       </div>
     </Surface>
   );
 }
 
-export function PrivacyPromise() {
+/* ---------- Dark interlude ---------- */
+export function Interlude() {
   return (
-    <Surface surface="cream" innerClassName="max-w-6xl mx-auto !py-10">
-      <div className="grid gap-6 border-y border-line py-8 md:grid-cols-[1fr_1.3fr] md:items-center">
-        <div className="flex items-center gap-4"><LockKeyhole className="h-8 w-8 text-accent-forest" strokeWidth={1.25} /><h2 className="font-display text-3xl text-ink-body">Your numbers stay yours.</h2></div>
-        <div className="grid gap-4 sm:grid-cols-2"><p className="flex gap-3 text-sm leading-relaxed text-ink-soft"><Eye className="mt-0.5 h-4 w-4 shrink-0 text-accent-forest" />No bank login. No phone number. No financial figures in reminder emails.</p><p className="flex gap-3 text-sm leading-relaxed text-ink-soft"><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-accent-forest" />Use it without an account; sign in only when you want your plan across devices.</p></div>
-      </div>
-      <Link to="/how-your-data-is-stored" className="mt-4 inline-block text-sm text-accent-forest underline underline-offset-4">See exactly how your data is stored →</Link>
+    <Surface surface="ink" grain innerClassName="max-w-5xl mx-auto !py-28 sm:!py-40 text-center">
+      <p className="font-display text-5xl leading-[1.05] text-surface-cream sm:text-7xl lg:text-8xl">
+        Your money isn't a spreadsheet. <span className="italic text-jade">It's a story.</span>
+      </p>
     </Surface>
   );
 }
 
+/* ---------- Privacy with diagram ---------- */
+export function PrivacyPromise() {
+  const cols = [
+    { icon: Laptop, title: "On your device", items: ["Quiz answers while you use it signed out", "Your plan, until you choose to sign in"] },
+    { icon: Cloud, title: "In your account (optional)", items: ["Your plan, so it follows you across devices", "Score history, only if you save it"] },
+    { icon: X, title: "Never asked for", items: ["Bank logins", "Phone number", "Figures in reminder emails"] },
+  ];
+  return (
+    <Surface surface="cream" innerClassName="max-w-6xl mx-auto">
+      <div className="max-w-2xl">
+        <p className="type-eyebrow text-accent-forest">Privacy</p>
+        <h2 className="mt-3 type-h2 text-ink-body">Your money should feel private.</h2>
+      </div>
+      <div className="mt-8 grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-3">
+        {cols.map(({ icon: Icon, title, items }, i) => (
+          <div key={title} className="bg-surface-cream p-6">
+            <div className="flex items-center gap-3"><Icon className={`h-5 w-5 ${i === 2 ? "text-accent-terracotta" : "text-accent-forest"}`} strokeWidth={1.5} /><h3 className="text-sm font-semibold text-ink-body">{title}</h3></div>
+            <ul className="mt-4 space-y-2">
+              {items.map((t) => <li key={t} className="flex gap-2 text-sm text-ink-soft">{i === 2 ? <X className="mt-0.5 h-3.5 w-3.5 shrink-0" /> : <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent-forest" />}{t}</li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <Link to="/how-your-data-is-stored" className="mt-5 inline-block text-sm font-semibold text-accent-forest underline underline-offset-4">See exactly how your data is stored →</Link>
+    </Surface>
+  );
+}
+
+/* ---------- Life stages ---------- */
 export function LifeStages() {
   const [active, setActive] = useState(0);
   const stage = STAGES[active] ?? STAGES[0];
@@ -129,7 +215,7 @@ export function LifeStages() {
       <h2 className="mt-3 type-h2 text-ink-body">The same money system, for a different season.</h2>
       <div className="mt-8 grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
         <div role="tablist" aria-label="Life stage" className="divide-y divide-line border-y border-line">
-          {STAGES.map((item, index) => <button key={item.label} type="button" role="tab" aria-selected={active === index} onClick={() => setActive(index)} className={`flex w-full items-center justify-between py-4 text-left text-base transition-colors ${active === index ? "font-semibold text-accent-forest" : "text-ink-soft hover:text-ink-body"}`}><span>{item.label}</span><span className="num text-xs">0{index + 1}</span></button>)}
+          {STAGES.map((item, index) => <button key={item.label} type="button" role="tab" aria-selected={active === index} onClick={() => setActive(index)} className={`flex min-h-11 w-full items-center justify-between py-4 text-left text-base transition-colors ${active === index ? "font-semibold text-accent-forest" : "text-ink-soft hover:text-ink-body"}`}><span>{item.label}</span><span className="num text-xs">0{index + 1}</span></button>)}
         </div>
         <div role="tabpanel" className="border-l-2 border-accent-forest pl-6 sm:pl-9">
           <p className="font-display text-3xl leading-tight text-ink-body sm:text-4xl">{stage.title}</p>
@@ -141,12 +227,23 @@ export function LifeStages() {
   );
 }
 
+/* ---------- Learn / Playbooks teasers ---------- */
 export function MoneyExplained() {
   return (
-    <Surface surface="terracotta-tint" innerClassName="max-w-6xl mx-auto">
-      <div className="grid gap-8 lg:grid-cols-[0.7fr_1.3fr]">
+    <Surface surface="cream" innerClassName="max-w-6xl mx-auto">
+      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div><p className="type-eyebrow text-ink-soft">Money, explained</p><h2 className="mt-3 type-h2 text-ink-body">Enough to act. Never enough to bore you.</h2></div>
-        <ol className="divide-y divide-line border-y border-line">{LESSONS.map((lesson) => <li key={lesson.k}><Link to={lesson.to} className="group flex items-center gap-5 py-5"><span className="num text-xs text-accent-terracotta">{lesson.k}</span><span className="flex-1 font-display text-xl text-ink-body sm:text-2xl">{lesson.title}</span><ArrowRight className="h-4 w-4 text-accent-forest transition-transform group-hover:translate-x-1" /></Link></li>)}</ol>
+        <Link to="/learn" className="text-sm font-semibold text-accent-forest underline underline-offset-4">All reads →</Link>
+      </div>
+      <div className="mt-8 grid gap-5 md:grid-cols-3">
+        {READS.map((r) => (
+          <Link key={r.to} to={r.to} className="group flex flex-col rounded-2xl border border-line bg-card p-6 transition-shadow hover:shadow-soft">
+            <span className="type-eyebrow text-accent-terracotta">{r.kind}</span>
+            <h3 className="mt-3 font-display text-2xl leading-snug text-ink-body">{r.title}</h3>
+            <p className="mt-2 flex-1 text-sm text-ink-soft">{r.body}</p>
+            <ArrowRight className="mt-5 h-4 w-4 text-accent-forest transition-transform group-hover:translate-x-1" />
+          </Link>
+        ))}
       </div>
     </Surface>
   );

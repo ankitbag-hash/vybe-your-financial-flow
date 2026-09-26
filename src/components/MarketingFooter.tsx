@@ -1,63 +1,39 @@
 import { Link } from "@tanstack/react-router";
-import { CALCULATORS } from "@/lib/marketing-content";
+import { ArrowRight } from "lucide-react";
+
+const COLS = [
+  { t: "Plan", l: [["Planner", "/plan"], ["Budget", "/budget-planner"], ["SIP", "/sip-calculator"], ["Retirement", "/retirement-calculator"], ["FIRE", "/fire-calculator"], ["Tax", "/tax-planner"]] },
+  { t: "Track & decide", l: [["Net worth", "/net-worth-calculator"], ["Portfolio", "/investment-tracker"], ["What-if", "/what-if"], ["Decide", "/decide"], ["Money coach", "/coach"], ["Cards", "/credit-cards"]] },
+  { t: "Learn", l: [["Money, explained", "/learn"], ["Playbooks", "/playbooks"], ["Story", "/story"], ["Methodology", "/methodology"]] },
+  { t: "Company", l: [["About", "/about"], ["₹199 consultation", "/consultation"], ["Why we won't call", "/why-we-wont-call"], ["How your data is stored", "/how-your-data-is-stored"]] },
+] as const;
 
 export function MarketingFooter() {
   return (
-    <footer className="border-t border-ink/10 bg-cream-2/60">
-      <div className="max-w-6xl mx-auto px-6 py-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 text-sm">
-        <div>
-          <div className="font-display text-xl text-sage">vybe<span className="text-terracotta">.</span></div>
-          <p className="mt-3 text-ink-soft text-xs leading-relaxed max-w-xs">
-            A calm, private personal finance planner for India. Encrypted on your device before it's stored.
-          </p>
+    <footer className="bg-surface-ink text-on-inkwell">
+      <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
+        <div className="flex flex-col justify-between gap-8 border-b border-inkwell-line pb-12 md:flex-row md:items-end">
+          <h2 className="max-w-xl font-display text-4xl leading-tight text-surface-cream sm:text-5xl">Your financial health. <span className="italic text-jade">One number.</span></h2>
+          <Link to="/" hash="score" className="inline-flex min-h-11 items-center gap-2 self-start rounded-full bg-surface-cream px-6 py-3 text-sm font-semibold text-ink-body md:self-auto">Check my Vybe Score <ArrowRight className="h-4 w-4" /></Link>
         </div>
-
-        <div>
-          <div className="text-[10px] font-mono uppercase tracking-widest text-ink-soft mb-3">Calculators</div>
-          <ul className="space-y-1.5 text-ink">
-            {CALCULATORS.map((c) => (
-              <li key={c.to}>
-                <Link to={c.to} className="hover:text-sage transition-colors">{c.t}</Link>
-              </li>
-            ))}
-          </ul>
+        <div className="grid gap-10 pt-12 sm:grid-cols-2 lg:grid-cols-5">
+          <div>
+            <div className="font-display text-2xl text-surface-cream">vybe<span className="text-amber">.</span></div>
+            <p className="mt-3 max-w-xs text-xs leading-relaxed text-on-inkwell-soft">A calm, private money health check and planner for India.</p>
+            <a href="mailto:contact@vybemoney.co.in" className="mt-4 inline-block text-xs text-on-inkwell-soft underline underline-offset-4 hover:text-surface-cream">contact@vybemoney.co.in</a>
+          </div>
+          {COLS.map((c) => (
+            <div key={c.t}>
+              <p className="mb-3 text-xs font-semibold uppercase text-on-inkwell-soft">{c.t}</p>
+              <ul className="space-y-2 text-sm">
+                {c.l.map(([label, to]) => <li key={to}><Link to={to} className="text-surface-cream/85 hover:text-jade">{label}</Link></li>)}
+              </ul>
+            </div>
+          ))}
         </div>
-
-        <div>
-          <div className="text-[10px] font-mono uppercase tracking-widest text-ink-soft mb-3">Learn</div>
-          <ul className="space-y-1.5 text-ink">
-            <li><Link to="/learn" className="hover:text-sage transition-colors">Money, Explained</Link></li>
-            <li><Link to="/" hash="chapters" className="hover:text-sage transition-colors">The story</Link></li>
-            <li><Link to="/about" hash="faq" className="hover:text-sage transition-colors">Money words (FAQ)</Link></li>
-          </ul>
-
-          <div className="mt-6 text-[10px] font-mono uppercase tracking-widest text-ink-soft mb-3">Product</div>
-          <ul className="space-y-1.5 text-ink">
-            <li><Link to="/" hash="chapters" className="hover:text-sage transition-colors">The five chapters</Link></li>
-            <li><Link to="/vybe-score" className="hover:text-sage transition-colors">Vybe Score</Link></li>
-            <li><Link to="/about" hash="privacy" className="hover:text-sage transition-colors">How your data stays yours</Link></li>
-          </ul>
-
-        </div>
-
-        <div>
-          <div className="text-[10px] font-mono uppercase tracking-widest text-ink-soft mb-3">Company</div>
-          <ul className="space-y-1.5 text-ink">
-            <li><Link to="/about" className="hover:text-sage transition-colors">About</Link></li>
-            <li><Link to="/consultation" className="hover:text-sage transition-colors">Talk to the founder</Link></li>
-            <li><Link to="/how-your-data-is-stored" className="hover:text-sage transition-colors">How your data is stored</Link></li>
-            <li>
-              <a href="mailto:contact@vybemoney.co.in" className="hover:text-sage transition-colors">
-                contact@vybemoney.co.in
-              </a>
-            </li>
-          </ul>
-        </div>
-
       </div>
-
-      <div className="border-t border-line/60 px-6 py-5 text-center text-[11px] text-ink-soft">
-        © {new Date().getFullYear()} Vybe Money · encrypted on your device · not financial advice
+      <div className="border-t border-inkwell-line px-6 py-5 text-center text-xs text-on-inkwell-soft">
+        © {new Date().getFullYear()} Vybe Money · Education only, not financial advice
       </div>
     </footer>
   );
