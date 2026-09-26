@@ -141,8 +141,8 @@ export function HeroStory({ initialScore }: { initialScore?: number } = {}) {
               Get your Vybe Score in 60 seconds — then see what to improve next.
             </p>
             <div className="hero-actions mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-              {hasSavedPlan ? <Link to="/plan" hash="chapter-4" className="btn-primary">Update this month&apos;s numbers <ArrowRight className="h-4 w-4" strokeWidth={1.75} /></Link> : <a href="#score" className="btn-primary">Check my Vybe Score <ArrowRight className="h-4 w-4" strokeWidth={1.75} /></a>}
-              {hasSavedPlan ? <a href="#score" className="btn-quiet">Retake the quick estimate</a> : <a href="#how-vybe-works" className="btn-quiet">Explore how Vybe works</a>}
+              {showPrivateSavedPlan ? <Link to="/plan" hash="chapter-4" className="btn-primary">Update this month&apos;s numbers <ArrowRight className="h-4 w-4" strokeWidth={1.75} /></Link> : <a href="#score" className="btn-primary">Check my Vybe Score <ArrowRight className="h-4 w-4" strokeWidth={1.75} /></a>}
+              {showPrivateSavedPlan ? <a href="#score" className="btn-quiet">Retake the quick estimate</a> : <a href="#how-vybe-works" className="btn-quiet">Explore how Vybe works</a>}
             </div>
             <div className="hero-trust mt-8 border-t border-line pt-5"><div className="grid grid-cols-3 gap-4">{[["4", "questions"], ["60", "seconds"], ["0", "bank logins"]].map(([n, label]) => <div key={label}><span className="num block text-3xl">{n}</span><span className="font-mono text-[10px] uppercase text-ink-soft">{label}</span></div>)}</div>
               <p className="mt-4 text-[13px] text-ink-soft">Free · No sign-up · No phone number · No sales calls</p>
@@ -163,8 +163,9 @@ export function HeroStory({ initialScore }: { initialScore?: number } = {}) {
       </section>
 
       {/* Diagnostic */}
-      <section id="score" className="relative scroll-mt-16 border-y border-line bg-cream">
-        <div className="page-wrap grid gap-10 py-14 sm:py-20 lg:grid-cols-[minmax(0,30rem)_minmax(0,1fr)] lg:gap-16">
+       <section id="score" className={`relative scroll-mt-16 border-y border-line bg-cream ${showPrivateSavedPlan ? "py-8" : ""}`}>
+        {showPrivateSavedPlan ? <div className="page-wrap flex flex-wrap items-center justify-between gap-4"><div><p className="eyebrow">Quick estimate</p><p className="mt-2 text-sm text-ink-soft">Your Full Vybe Score is already saved.</p></div><button type="button" onClick={() => document.getElementById("quick-estimate-form")?.removeAttribute("hidden")} className="btn-quiet">Retake the quick estimate</button></div> : null}
+         <div id="quick-estimate-form" hidden={showPrivateSavedPlan || undefined} className="page-wrap grid gap-10 py-14 sm:py-20 lg:grid-cols-[minmax(0,30rem)_minmax(0,1fr)] lg:gap-16">
           <div className="min-w-0 rounded-3xl border border-line bg-card p-5 shadow-soft sm:p-7">
             <div className="flex items-center justify-between">
               <span className="num text-[13px] text-ink">
@@ -312,6 +313,7 @@ function HeroComposition({ savedScore, savedNextMove }: { savedScore: number | n
   const bars = [0.68, 0.73, 0.71, 0.79, 0.82, 0.88, 0.94, 1].map((ratio) => Math.round(EXAMPLE_RESULTS.netWorth * ratio));
   const score = savedScore ?? EXAMPLE_RESULTS.full.overall;
   const band = savedScore === null ? "On track" : fullScoreBand(savedScore).label;
+  if (savedScore !== null) return <div className="mx-auto max-w-sm border-y border-line py-8"><p className="eyebrow">Your saved plan</p><div className="mt-4 flex items-end gap-3"><span className="num real-score ledger-total text-7xl text-sage">{savedScore}</span><span className="pb-2 text-sm font-semibold uppercase text-sage">{band}</span></div><p className="mt-6 text-sm text-ink-soft">Next move</p><p className="mt-1 font-display text-2xl text-ink">{savedNextMove}</p><p className="mt-6 text-xs text-ink-soft">Amounts stay inside your private plan.</p></div>;
   return (
       <div className="hero-product relative mx-auto w-full max-w-[36rem] min-w-0 pb-10 lg:pb-0" aria-hidden>
       {/* desktop */}

@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { Surface } from "@/components/Surface";
 import { EXAMPLE_RESULTS, formatExampleInr } from "@/lib/example-profile";
 import { usePlanner } from "@/planner/store";
+import { sipFV } from "@/planner/math";
 
 const INSIGHTS = [
   { n: "01", label: "Your strength", title: "Savings", body: "A steady saving habit is supporting this illustrative result." },
@@ -75,19 +76,19 @@ export function FinancialHome() {
         <p className="type-eyebrow text-accent-forest">One financial home</p>
         <h2 className="mt-3 type-display text-ink-body">Your money is connected. <span className="italic text-accent-forest">So are your tools.</span></h2>
       </div>
-      <div className="mt-12 flex flex-col items-center">
+      <div className="mt-8 flex flex-col items-center md:mt-12">
         <Link to="/vybe-score" className="rounded-[10px] border border-accent-forest bg-accent-forest px-6 py-3 text-sm font-semibold text-surface-cream">Vybe Score</Link>
         <span className="h-10 w-px bg-line" aria-hidden />
         <div className="relative w-full">
           <span className="absolute left-[16.66%] right-[16.66%] top-0 hidden h-px bg-line md:block" aria-hidden />
-          <div className="grid gap-8 md:grid-cols-3 md:gap-6">
+          <div className="grid grid-cols-3 gap-3 md:gap-6">
             {BRANCHES.map((b) => (
               <div key={b.title} className="flex flex-col items-center">
                 <span className="hidden h-8 w-px bg-line md:block" aria-hidden />
-                <h3 className="font-display text-3xl text-ink-body">{b.title}</h3>
-                <ul className="mt-4 w-full max-w-xs divide-y divide-line border-y border-line">
+                 <h3 className="font-display text-xl text-ink-body md:text-3xl">{b.title}</h3>
+                 <ul className="mt-3 w-full max-w-xs divide-y divide-line border-y border-line md:mt-4">
                   {b.tools.map(([label, to]) => (
-                    <li key={to}><Link to={to} className="group flex items-center justify-between py-3 text-sm text-ink-body hover:text-accent-forest">{label}<ArrowRight className="h-3.5 w-3.5 text-ink-soft transition-transform group-hover:translate-x-1" /></Link></li>
+                     <li key={to}><Link to={to} className="group flex items-center justify-between py-2 text-[11px] text-ink-body hover:text-accent-forest md:py-3 md:text-sm">{label}<ArrowRight className="hidden h-3.5 w-3.5 text-ink-soft transition-transform group-hover:translate-x-1 md:block" /></Link></li>
                   ))}
                 </ul>
               </div>
@@ -130,7 +131,7 @@ function Bars({ values }: { values: number[] }) {
 
 function ShowcaseRow({ row, index, compact = false }: { row: Row; index: number; compact?: boolean }) {
   const [value, setValue] = useState(index === 0 ? 5000 : index === 1 ? 5 : index === 2 ? 18400 : 7200);
-  const display = index === 0 ? `+₹${(value * 728 / 100000).toFixed(1)} L` : index === 1 ? `${2049 - value}` : index === 2 ? `₹${value.toLocaleString("en-IN")}` : `+₹${value.toLocaleString("en-IN")}`;
+  const display = index === 0 ? `+${formatExampleInr(sipFV(value, EXAMPLE_RESULTS.sip.rate, EXAMPLE_RESULTS.sip.years))}` : index === 1 ? `Age ${60 - value}` : index === 2 ? formatExampleInr(value, 0) : `+${formatExampleInr(value, 0)}`;
   const min = index === 0 ? 1000 : index === 1 ? 1 : index === 2 ? 5000 : 1000;
   const max = index === 0 ? 25000 : index === 1 ? 10 : index === 2 ? 50000 : 25000;
   const step = index === 0 ? 1000 : index === 1 ? 1 : index === 2 ? 1000 : 500;
@@ -200,9 +201,9 @@ export function MoneyExplained() {
         <div><p className="type-eyebrow text-ink-soft">Money, explained</p><h2 className="mt-3 type-h2 text-ink-body">Enough to act. Never enough to bore you.</h2></div>
         <Link to="/learn" className="text-sm font-semibold text-accent-forest underline underline-offset-4">All reads →</Link>
       </div>
-      <div className="mt-8 grid gap-5 md:grid-cols-3">
+       <div className="scrollbar-none -mr-5 mt-8 flex snap-x gap-3 overflow-x-auto pr-5 md:mr-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:pr-0">
         {READS.map((r) => (
-          <Link key={r.to} to={r.to} className="group flex flex-col rounded-2xl border border-line bg-card p-6 transition-shadow hover:shadow-soft">
+           <Link key={r.to} to={r.to} className="group flex min-w-[16rem] snap-start flex-col rounded-2xl border border-line bg-card p-5 transition-shadow hover:shadow-soft md:min-w-0 md:p-6">
             <span className="type-eyebrow text-accent-terracotta">{r.kind}</span>
             <h3 className="mt-3 font-display text-2xl leading-snug text-ink-body">{r.title}</h3>
             <p className="mt-2 flex-1 text-sm text-ink-soft">{r.body}</p>
