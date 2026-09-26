@@ -80,7 +80,7 @@ export function Stat({
       </div>
       <div className="num amount text-2xl md:text-[26px] leading-tight text-ink mt-1">
         {value}
-      </dl>
+      </div>
       {sub && <div className="text-[11px] text-ink-soft mt-1">{sub}</div>}
     </div>
   );
@@ -582,7 +582,7 @@ function DashboardModule() {
         <Stat label="Emergency runway" value={runway.actual} sub="Modelled target · 6 months" />
         <Stat label="Assets" value={fmtINR(totalAssets(s))} />
         <Stat label="Liabilities" value={fmtINR(s.liabilities)} />
-      </div>
+      </dl>
     </ModuleWrap>
   );
 }
