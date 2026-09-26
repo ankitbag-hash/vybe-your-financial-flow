@@ -25,19 +25,18 @@ export function usePercentile(score: number, age: number, ready: boolean): Perce
 
   const band = ageBandFor(age);
 
-  // The first score we see is the default one — nobody chose it.
-  const initial = useRef<string | null>(null);
   const contributed = useRef(false);
 
   useEffect(() => {
     if (!ready || score <= 0) return;
 
     const key = `${band}:${score}`;
-    if (initial.current === null) {
-      initial.current = key;
-      return;
+    if (contributed.current) return;
+    try {
+      if (sessionStorage.getItem("vybe.scoreSampled.v1")) return;
+    } catch {
+      /* session storage can be unavailable in private browsing */
     }
-    if (key === initial.current || contributed.current) return;
 
     let cancelled = false;
 
@@ -46,7 +45,13 @@ export function usePercentile(score: number, age: number, ready: boolean): Perce
       if (cancelled || contributed.current) return;
       contributed.current = true;
       try {
-        await supabase.from("score_pings").insert({ age_band: band, score });
+        const { error } = await supabase.from("score_pings").insert({ age_band: band, score });
+        if (error) throw error;
+        try {
+          sessionStorage.setItem("vybe.scoreSampled.v1", key);
+        } catch {
+          /* the in-memory guard still caps this visit */
+        }
         const { data } = await supabase.rpc("score_percentile", {
           _age_band: band,
           _score: score,

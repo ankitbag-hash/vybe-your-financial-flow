@@ -135,7 +135,7 @@ export function ScoreReveal({
               className="num leading-none text-5xl sm:text-6xl"
               style={{ color: `var(${delta! > 0 ? "--jade" : "--clay"})` }}
             >
-              {delta! > 0 ? "+" : ""}
+              {(delta ?? 0) > 0 ? "+" : ""}
               {delta}
             </div>
             <div className="mt-1 text-sm text-on-inkwell-soft">
@@ -262,7 +262,7 @@ export function ScoreReveal({
             onClick={() => track("score_shared", { channel: "whatsapp", band: result.band.id })}
             className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-jade text-inkwell font-semibold text-sm px-6 py-4 active:scale-[0.98] transition-transform"
           >
-            Share on WhatsApp
+             Share My Vybe →
           </a>
           <div className="grid grid-cols-2 gap-2">
             <button

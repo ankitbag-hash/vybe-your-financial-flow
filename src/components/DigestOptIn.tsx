@@ -48,12 +48,13 @@ export function DigestOptIn({ onInk = false }: { onInk?: boolean }) {
         setState("anon");
         return;
       }
-      await supabase
+      const { error } = await supabase
         .from("digest_optins")
         .upsert(
           { user_id: auth.user.id, email: auth.user.email, active: next },
           { onConflict: "user_id" },
         );
+      if (error) throw error;
       track(next ? "digest_opt_in" : "digest_opt_out", {});
       setState(next ? "on" : "off");
     } catch {
