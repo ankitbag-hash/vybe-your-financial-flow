@@ -14,10 +14,12 @@ const TOOL_GROUPS: { group: string; items: Item[] }[] = [
   {
     group: "Plan",
     items: [
-      { to: "/plan", label: "Financial planner", sub: "Your whole picture" },
+      { to: "/plan", label: "Planner", sub: "Your whole picture" },
       { to: "/budget-planner", label: "Budget", sub: "Where it actually goes" },
+      { to: "/sip-calculator", label: "SIP", sub: "Monthly saving, compounded" },
       { to: "/fire-calculator", label: "FIRE", sub: "The month you're free" },
       { to: "/retirement-calculator", label: "Retirement", sub: "Retire on your terms" },
+      { to: "/tax-planner", label: "Tax", sub: "Old vs new, decided" },
     ],
   },
   {
@@ -38,19 +40,10 @@ const TOOL_GROUPS: { group: string; items: Item[] }[] = [
       { to: "/credit-cards", label: "Card rewards", sub: "What your spends earn" },
     ],
   },
-  {
-    group: "More",
-    items: [
-      { to: "/sip-calculator", label: "SIP", sub: "Monthly saving, compounded" },
-      { to: "/tax-planner", label: "Tax", sub: "Old vs new, decided" },
-      { to: "/life-os", label: "Life OS", sub: "Documents and renewals" },
-      { to: "/calculators", label: "All tools", sub: "Everything in one place" },
-    ],
-  },
 ];
 
 const LEARN: Item[] = [
-  { to: "/learn", label: "Money, explained", sub: "Short lessons" },
+  { to: "/learn", label: "Money explained", sub: "Short lessons" },
   { to: "/playbooks", label: "Playbooks", sub: "Step-by-step guides" },
   { to: "/methodology", label: "How the score works", sub: "Every weight, in the open" },
 ];
@@ -94,7 +87,7 @@ function Dropdown({ label, children, wide }: { label: string; children: React.Re
             transition={{ duration: 0.14 }}
             className={`absolute left-1/2 top-full z-50 -translate-x-1/2 pt-2 ${wide ? "w-[44rem]" : "w-72"}`}
           >
-            <div onClick={() => setOpen(false)} className="rounded-2xl border border-line bg-cream p-2 shadow-[0_18px_40px_-24px_rgba(26,26,23,0.25)]">
+            <div onClick={() => setOpen(false)} className="rounded-2xl border border-line bg-cream p-3 shadow-lift">
               {children}
             </div>
           </motion.div>
@@ -126,18 +119,18 @@ export function MarketingNav() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line/70 bg-cream/85 backdrop-blur-md">
-      <div className="mx-auto grid h-16 max-w-6xl grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-4 sm:px-6">
+    <header className="sticky top-0 z-40 border-b border-line/70 bg-cream/90 backdrop-blur-md">
+      <div className="page-wrap grid h-16 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-4 sm:px-6">
         <Link to="/" className="font-display text-[26px] leading-none text-ink" aria-label="Vybe Money home">
           vybe<span className="text-sage">.</span>
         </Link>
 
-        <nav className="hidden items-center justify-center gap-1 md:flex" aria-label="Main">
+        <nav className="hidden items-center justify-center gap-2 md:flex" aria-label="Main">
           <Link to="/vybe-score" className={linkCls} activeProps={{ className: "text-ink" }}>Vybe Score</Link>
           <Link to="/plan" className={linkCls} activeProps={{ className: "text-ink" }}>Plan</Link>
           <Dropdown label="Tools" wide>
-            <div className="grid grid-cols-4 gap-1">
-              {TOOL_GROUPS.map((g) => (
+            <div className="grid grid-cols-4 gap-1 divide-x divide-line">
+              {[...TOOL_GROUPS, { group: "Learn", items: LEARN }].map((g) => (
                 <div key={g.group}>
                   <div className="px-3 pb-1 pt-2 text-[10px] font-medium uppercase tracking-[0.16em] text-ink-soft">{g.group}</div>
                   {g.items.map((i) => <ItemLink key={i.to} i={i} />)}
@@ -156,9 +149,9 @@ export function MarketingNav() {
           <Link
             to="/"
             hash="score"
-            className="inline-flex h-10 items-center rounded-full bg-ink px-4 text-[13px] font-medium text-cream transition-transform active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage/50 sm:px-5 sm:text-[14px]"
+            className="inline-flex h-10 items-center rounded-full bg-accent-forest px-4 text-[13px] font-medium text-cream transition-transform active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage/50 sm:px-5 sm:text-[14px]"
           >
-            Check my score
+            Check My Score
           </Link>
           <button
             type="button"
@@ -175,13 +168,33 @@ export function MarketingNav() {
       <AnimatePresence>
         {open ? (
           <motion.div
-            initial={reduce ? false : { opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={reduce ? undefined : { opacity: 0, y: -8 }}
-            transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute inset-x-0 top-16 h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line bg-cream md:hidden"
+            key="scrim"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setOpen(false)}
+            className="fixed inset-0 top-16 z-40 bg-ink/30 md:hidden"
+            aria-hidden
+          />
+        ) : null}
+        {open ? (
+          <motion.div
+            key="sheet"
+            initial={reduce ? false : { y: "100%" }}
+            animate={{ y: 0 }}
+            exit={reduce ? undefined : { y: "100%" }}
+            transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+            className="fixed inset-x-0 bottom-0 z-50 max-h-[85dvh] overflow-y-auto rounded-t-3xl border-t border-line bg-cream shadow-lift md:hidden"
+            role="dialog"
+            aria-label="Menu"
           >
-            <nav className="px-4 pb-10 pt-4" aria-label="Mobile">
+            <div className="sticky top-0 flex items-center justify-between bg-cream px-5 pb-2 pt-3">
+              <span className="mx-auto h-1 w-10 rounded-full bg-line" aria-hidden />
+            </div>
+            <div className="px-4 pt-1">
+              <Link to="/" hash="score" className="btn-primary w-full">Check My Vybe Score →</Link>
+            </div>
+            <nav className="px-4 pb-10 pt-5" aria-label="Mobile">
               <div className="grid grid-cols-2 gap-2">
                 <Link to="/vybe-score" className="rounded-2xl border border-line px-4 py-4 text-[15px] text-ink">Vybe Score</Link>
                 <Link to="/plan" className="rounded-2xl border border-line px-4 py-4 text-[15px] text-ink">Plan</Link>
