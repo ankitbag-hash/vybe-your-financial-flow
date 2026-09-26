@@ -1,3 +1,4 @@
+import { LineChart, HBar } from "@/components/charts";
 import { useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
@@ -190,10 +191,34 @@ export function LifeStages() {
         <div role="tabpanel" className="border-l-2 border-accent-forest pl-6 sm:pl-9">
           <p className="font-display text-3xl leading-tight text-ink-body sm:text-4xl">{stage.title}</p>
           <p className="mt-4 max-w-xl type-body-lg text-ink-soft">{stage.body}</p>
+          <StageCue index={active} />
           <Link to={stage.to} className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-accent-forest underline underline-offset-4">{stage.cta} <ArrowRight className="h-4 w-4" /></Link>
         </div>
       </div>
     </Surface>
+  );
+}
+
+/** Small computed cue per stage, from EXAMPLE_PROFILE only. */
+function StageCue({ index }: { index: number }) {
+  const r = EXAMPLE_RESULTS;
+  const cover = EXAMPLE_PROFILE.lifeCover / (EXAMPLE_PROFILE.takeHomePay * 12 * 10);
+  const rows: [string, number, string][] = [
+    ["Emergency runway", r.runwayMonths / 6, `${r.runwayMonths.toFixed(1)} of 6 months`],
+    ["", 0, ""],
+    ["Life cover vs 10× yearly income", cover, `${Math.round(cover * 100)}% · rule of thumb`],
+    ["Progress to FIRE number", r.totalAssets / r.fire.todayRupees, `${Math.round((r.totalAssets / r.fire.todayRupees) * 100)}% · today's rupees`],
+  ];
+  const [label, pct, note] = rows[index] ?? rows[0];
+  return (
+    <div className="mt-5 max-w-sm">
+      {index === 1 ? (
+        <LineChart label="Example SIP compounding" height={70} format={(n) => formatExampleInr(n)} points={[0, 5, 10, 15, 20].map((y) => ({ x: `Yr ${y}`, y: sipFV(EXAMPLE_PROFILE.monthlySip, EXAMPLE_PROFILE.expectedReturn, y) }))} />
+      ) : (
+        <><div className="flex justify-between text-[12px]"><span className="text-ink-soft">{label}</span><span className="num text-ink">{note}</span></div><div className="mt-1.5"><HBar value={pct * 100} /></div></>
+      )}
+      <p className="mt-2 text-[10px] uppercase tracking-[0.14em] text-ink-soft">Example result · not a real user{index === 1 ? " · 12% assumed" : ""}</p>
+    </div>
   );
 }
 
