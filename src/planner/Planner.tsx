@@ -31,6 +31,8 @@ import {
 } from "./math";
 import {
   computeVybeScore,
+  emergencyFund,
+  fullScoreBand,
   ratingBg,
   ratingLabel,
   ratingTone,
@@ -70,19 +72,13 @@ export function Stat({
   sub?: ReactNode;
   tone?: "sage" | "terracotta" | "sky" | "butter" | "ink";
 }) {
-  const borders: Record<string, string> = {
-    sage: "border-l-sage",
-    terracotta: "border-l-terracotta",
-    sky: "border-l-sky",
-    butter: "border-l-butter",
-    ink: "border-l-ink",
-  };
+  void tone;
   return (
-    <div className={`rounded-xl bg-card ring-1 ring-line/70 border-l-4 ${borders[tone]} p-4`}>
+    <div className="min-w-0 border-b border-line py-4 last:border-b-0">
       <div className="text-[10px] font-semibold uppercase tracking-[0.12em] text-ink-soft">
         {label}
       </div>
-      <div className="font-display text-2xl md:text-[26px] leading-tight text-ink tabular-nums mt-1">
+      <div className="num amount text-2xl md:text-[26px] leading-tight text-ink mt-1">
         {value}
       </div>
       {sub && <div className="text-[11px] text-ink-soft mt-1">{sub}</div>}
@@ -477,9 +473,12 @@ export function LineChart({
   );
 }
 
-export function Sankey({ income, expense, savings }: { income: number; expense: number; savings: number }) {
+export function Sankey({ income, expense, savings, deficit = 0 }: { income: number; expense: number; savings: number; deficit?: number }) {
   const w = 620;
   const h = 200;
+  const totalIn = Math.max(1, income + deficit);
+  const expenseHeight = Math.min(120, Math.max(6, (expense / totalIn) * 120));
+  const savingsHeight = Math.min(120, Math.max(6, (savings / totalIn) * 120));
   return (
     <svg viewBox={`0 0 ${w} ${h}`} className="w-full h-auto">
       <defs>
@@ -500,27 +499,34 @@ export function Sankey({ income, expense, savings }: { income: number; expense: 
       <text x={41} y={178} textAnchor="middle" fontSize="12" fill="var(--ink)" className="font-mono">
         {fmtINR(income)}
       </text>
+      {deficit > 0 ? (
+        <>
+          <text x={120} y={28} fontSize="10" fill="var(--terracotta)">Drawn from savings</text>
+          <text x={120} y={43} fontSize="11" fill="var(--ink)" className="num amount">{fmtINR(deficit)}</text>
+          <path d="M132,48 C170,70 185,88 210,100" stroke="var(--terracotta)" strokeWidth="5" fill="none" opacity="0.5" />
+        </>
+      ) : null}
       {/* out cols */}
-      <rect x={w - 52} y={40} width={22} height={Math.max(6, (expense / Math.max(income, 1)) * 120)} rx={4} fill="var(--terracotta)" />
-      <text x={w - 41} y={30} textAnchor="middle" fontSize="11" fill="var(--ink-soft)">
-        Expense
+      <rect x={w - 52} y={40} width={22} height={expenseHeight} rx={4} fill="var(--terracotta)" />
+      <text x={w - 75} y={26} textAnchor="end" fontSize="11" fill="var(--ink-soft)">
+        Spending
       </text>
       <text x={w - 41} y={178} textAnchor="middle" fontSize="12" fill="var(--ink)" className="font-mono">
         {fmtINR(expense)}
       </text>
       <rect
         x={w - 52}
-        y={40 + Math.max(6, (expense / Math.max(income, 1)) * 120) + 10}
+        y={40 + expenseHeight + 10}
         width={22}
-        height={Math.max(6, (savings / Math.max(income, 1)) * 120)}
+        height={savingsHeight}
         rx={4}
         fill="var(--sage-glow)"
       />
       {/* flows */}
       <path
-        d={`M52,${100} C${w / 2},${100} ${w / 2},${40 + (expense / Math.max(income, 1)) * 60} ${w - 52},${40 + (expense / Math.max(income, 1)) * 60}`}
+        d={`M52,${100} C${w / 2},${100} ${w / 2},${40 + (expense / totalIn) * 60} ${w - 52},${40 + (expense / totalIn) * 60}`}
         stroke="url(#sk-exp)"
-        strokeWidth={Math.max(6, (expense / Math.max(income, 1)) * 60)}
+        strokeWidth={Math.min(60, Math.max(6, (expense / totalIn) * 60))}
         fill="none"
         opacity={0.4}
       />
@@ -558,69 +564,24 @@ function ModuleWrap({ children }: { children: ReactNode }) {
 function DashboardModule() {
   const s = usePlanner();
   const nw = netWorth(s);
-  const sav = monthlySavings(s);
-  const savingsRate = s.monthlyIncome > 0 ? (sav / s.monthlyIncome) * 100 : 0;
-  const emergencyMonths = sav > 0 ? s.assets.find((a) => a.id === "cash")!.value / s.monthlyExpense : 0;
-
-  // health score
-  const score = useMemo(() => {
-    let x = 0;
-    x += Math.min(30, savingsRate);
-    x += Math.min(20, emergencyMonths * 3);
-    x += Math.min(20, (totalMonthlySip(s) / Math.max(1, s.monthlyIncome)) * 100);
-    x += s.assets.filter((a) => a.value > 0).length * 3;
-    x += s.taxRegime === "new" ? 5 : 3;
-    if (s.liabilities === 0) x += 10;
-    return Math.min(100, Math.round(x));
-  }, [s, savingsRate, emergencyMonths]);
+  const score = computeVybeScore(s);
+  const runway = emergencyFund(s);
+  const rawAvailable = s.monthlyIncome - s.monthlyExpense - totalMonthlySip(s);
 
   return (
     <ModuleWrap>
-      <ModuleHead emoji="🏠" title="Dashboard" desc="Everything at a glance" />
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <Stat label="Net worth" value={fmtINR(nw)} sub={`Assets ${fmtINR(totalAssets(s))} · Debts ${fmtINR(s.liabilities)}`} />
-        <Stat label="Saving / mo" value={fmtINR(sav)} sub={`${savingsRate.toFixed(0)}% of income`} tone="sky" />
-        <Stat label="Health score" value={`${score}`} sub="Out of 100" tone="butter" />
-        <Stat label="SIP running" value={fmtINR(totalMonthlySip(s))} sub={`${s.assets.filter((a) => a.monthlySip > 0).length} funds`} tone="terracotta" />
+      <ModuleHead emoji="🏠" title="Where you stand" desc="One current snapshot, without repeated figures" />
+      <div className="border-y border-line py-6">
+        <p className="eyebrow">Net worth</p>
+        <p className="ledger-total num amount mt-2 inline-block text-4xl text-ink sm:text-5xl">{fmtINR(nw)}</p>
       </div>
-
-      <div className="mt-5 grid gap-4 md:grid-cols-2">
-        <Card>
-          <CardTitle>Money mood</CardTitle>
-          <div className="flex items-center gap-3">
-            {(["calm", "stressed", "hyped"] as const).map((m) => (
-              <button
-                key={m}
-                onClick={() => s.set("mood", m)}
-                aria-label={`Set money mood to ${m}`}
-                aria-pressed={s.mood === m}
-                className={`text-3xl px-3.5 py-2 rounded-2xl transition-transform hover:scale-110 ${
-                  s.mood === m ? "bg-sage/15 ring-2 ring-sage" : "bg-cream-2"
-                }`}
-              >
-                {m === "calm" ? "🌊" : m === "stressed" ? "😮‍💨" : "🚀"}
-              </button>
-
-            ))}
-            <div className="ml-auto text-right">
-              <div className="text-[10px] uppercase tracking-widest text-ink-soft">Streak</div>
-              <div className="font-mono text-lg text-sage">🔥 {s.streak} days</div>
-            </div>
-          </div>
-        </Card>
-        <Card>
-          <CardTitle>Runway</CardTitle>
-          <div className="flex items-baseline gap-2">
-            <div className="font-display text-4xl text-terracotta tabular-nums">
-              {emergencyMonths.toFixed(1)}
-            </div>
-            <div className="text-sm text-ink-soft">months of expenses in cash</div>
-          </div>
-          <div className="mt-3">
-            <Bar pct={(emergencyMonths / 6) * 100} tone="terracotta" />
-            <div className="text-[10px] text-ink-soft mt-1">Target: 6 months</div>
-          </div>
-        </Card>
+      <dl className="mt-3 grid sm:grid-cols-2 sm:gap-x-8">
+        <Stat label="Full Vybe Score" value={`${score.overall} · ${fullScoreBand(score.overall).label}`} sub="Seven-benchmark score" />
+        <Stat label="Available after spending & SIPs" value={rawAvailable < 0 ? `−${fmtINR(Math.abs(rawAvailable))}/month` : `${fmtINR(rawAvailable)}/month`} />
+        <Stat label="Monthly SIP" value={fmtINR(totalMonthlySip(s))} sub={`${s.assets.filter((a) => a.monthlySip > 0).length} active asset classes`} />
+        <Stat label="Emergency runway" value={runway.actual} sub="Modelled target · 6 months" />
+        <Stat label="Assets" value={fmtINR(totalAssets(s))} />
+        <Stat label="Liabilities" value={fmtINR(s.liabilities)} />
       </div>
     </ModuleWrap>
   );
@@ -1237,6 +1198,8 @@ function CalculatorsModule() {
 function CashflowModule() {
   const s = usePlanner();
   const sav = monthlySavings(s);
+  const available = s.monthlyIncome - s.monthlyExpense - totalMonthlySip(s);
+  const deficit = Math.max(0, -available);
   const sipPct = s.monthlyIncome > 0 ? (totalMonthlySip(s) / s.monthlyIncome) * 100 : 0;
   return (
     <ModuleWrap>
@@ -1249,13 +1212,13 @@ function CashflowModule() {
             <Slider label="Expense" value={s.monthlyExpense} min={5000} max={1000000} step={2000} tone="terracotta" onChange={(v) => s.set("monthlyExpense", v)} />
           </div>
           <div className="mt-4 grid grid-cols-2 gap-3">
-            <Stat label="Savings /mo" value={fmtINR(sav)} tone="sage" sub={`${((sav / Math.max(1, s.monthlyIncome)) * 100).toFixed(0)}%`} />
+            <Stat label={available < 0 ? "Monthly deficit" : "Available /mo"} value={available < 0 ? `−${fmtINR(Math.abs(available))}/month` : fmtINR(available)} tone={available < 0 ? "terracotta" : "sage"} sub="After spending and SIPs" />
             <Stat label="SIP running" value={fmtINR(totalMonthlySip(s))} sub={`${sipPct.toFixed(0)}% of income`} tone="sky" />
           </div>
         </Card>
         <Card>
           <CardTitle>Sankey flow</CardTitle>
-          <Sankey income={s.monthlyIncome} expense={s.monthlyExpense} savings={sav} />
+          <Sankey income={s.monthlyIncome} expense={s.monthlyExpense + totalMonthlySip(s)} savings={Math.max(0, available)} deficit={deficit} />
         </Card>
       </div>
     </ModuleWrap>
@@ -1615,52 +1578,20 @@ function CardsModule() {
 
 function HealthModule() {
   const s = usePlanner();
-  const sav = monthlySavings(s);
-  const savRate = s.monthlyIncome > 0 ? (sav / s.monthlyIncome) * 100 : 0;
-  const cash = s.assets.find((a) => a.id === "cash")!.value;
-  const runway = s.monthlyExpense > 0 ? cash / s.monthlyExpense : 0;
-  const debtToNW = netWorth(s) > 0 ? (s.liabilities / netWorth(s)) * 100 : 0;
-
-  const checks = [
-    { label: "Savings rate", value: `${savRate.toFixed(0)}%`, target: "≥ 30%", ok: savRate >= 30, hint: "Save at least 30% of income" },
-    { label: "Emergency fund", value: `${runway.toFixed(1)} mo`, target: "≥ 6 mo", ok: runway >= 6, hint: "Cash to cover 6 months of expenses" },
-    { label: "Debt / Net worth", value: `${debtToNW.toFixed(0)}%`, target: "≤ 30%", ok: debtToNW <= 30, hint: "Keep leverage low" },
-    { label: "Asset classes used", value: `${s.assets.filter((a) => a.value > 0).length}`, target: "≥ 4", ok: s.assets.filter((a) => a.value > 0).length >= 4, hint: "Diversify across asset classes" },
-    { label: "SIP set up", value: fmtINR(totalMonthlySip(s)), target: `≥ ${fmtINR(s.monthlyIncome * 0.2)}`, ok: totalMonthlySip(s) >= s.monthlyIncome * 0.2, hint: "SIP at least 20% of income" },
-    { label: "Life cover", value: "Auto", target: "15× income", ok: true, hint: "Buy pure term insurance" },
-  ];
+  const score = computeVybeScore(s);
+  const keys = new Set(["savings", "sip", "emergency", "debt", "equity", "insurance"]);
+  const checks = score.subs.filter((sub) => keys.has(sub.key)).map((sub) => ({ ...sub, ok: sub.score >= 100 }));
   const okCount = checks.filter((c) => c.ok).length;
   return (
     <ModuleWrap>
-      <ModuleHead emoji="❤️" title="Health check" desc="Six vitals of a healthy money life" />
-      <div className="mb-4">
-        <Card>
-          <div className="flex items-center gap-4">
-            <div className="text-5xl font-display text-sage tabular-nums">{Math.round((okCount / checks.length) * 100)}</div>
-            <div className="flex-1">
-              <div className="text-sm">{okCount} of {checks.length} vitals in the green</div>
-              <Bar pct={(okCount / checks.length) * 100} tone="sage" />
-            </div>
-          </div>
-        </Card>
-      </div>
-      <div className="grid gap-3 md:grid-cols-2">
-        {checks.map((c) => (
-          <Card key={c.label} className={c.ok ? "" : "ring-terracotta/40"}>
-            <div className="flex items-start gap-3">
-              <div className={`text-2xl ${c.ok ? "text-sage" : "text-terracotta"}`}>{c.ok ? "✓" : "!"}</div>
-              <div className="flex-1 min-w-0">
-                <div className="font-medium">{c.label}</div>
-                <div className="text-[11px] text-ink-soft">{c.hint}</div>
-              </div>
-              <div className="text-right shrink-0">
-                <div className="font-mono text-lg tabular-nums">{c.value}</div>
-                <div className="text-[10px] text-ink-soft">target {c.target}</div>
-              </div>
-            </div>
-          </Card>
-        ))}
-      </div>
+      <details className="border-y border-line py-4">
+        <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold">
+          <span>Six-point checklist</span><span className="num text-sage">{okCount} of 6 in good shape</span>
+        </summary>
+        <div className="mt-3 divide-y divide-line border-t border-line">
+          {checks.map((c) => <div key={c.key} className="grid grid-cols-[1fr_auto] gap-4 py-3 text-sm"><div><p className="font-medium">{c.label}</p><p className="text-xs text-ink-soft">{c.note}</p></div><div className="text-right"><p className="num amount">{c.actual}</p><p className="text-[10px] text-ink-soft">target {c.benchmark}</p></div></div>)}
+        </div>
+      </details>
     </ModuleWrap>
   );
 }
@@ -1985,7 +1916,7 @@ function XirrModule() {
               <div className="text-xs text-ink-soft mt-2">across {s.xirrFlows.length} cashflows</div>
             </div>
           ) : (
-            <p className="text-sm text-terracotta">Need at least one negative + one positive flow to compute XIRR.</p>
+            <p className="text-sm text-ink-soft">Add what you invested and what it&apos;s worth today — we&apos;ll show your true yearly return.</p>
           )}
         </Card>
       </div>
@@ -2260,6 +2191,12 @@ function BenchmarkChip({ label, actual, benchmark, rating }: { label?: string; a
 function InsightsModule() {
   const s = usePlanner();
   const score = computeVybeScore(s);
+  const band = fullScoreBand(score.overall);
+  const weakest = [...score.subs].sort((a, b) => a.score - b.score)[0];
+  const nextLinks: Record<string, { to: string; hash?: string }> = {
+    savings: { to: "/plan", hash: "chapter-3" }, emergency: { to: "/budget-planner" }, equity: { to: "/plan", hash: "chapter-4" },
+    retirement: { to: "/fire-calculator" }, insurance: { to: "/playbooks" }, sip: { to: "/sip-calculator" }, debt: { to: "/plan", hash: "chapter-3" },
+  };
   return (
     <ModuleWrap>
       <ModuleHead emoji="✨" title="Vybe Score & insights" desc="One number that reflects your money health, plus what's driving it." />
@@ -2270,17 +2207,14 @@ function InsightsModule() {
           </div>
           <div>
             <div className="flex items-center gap-3 flex-wrap">
-              <h3 className="font-display text-2xl md:text-3xl">Your money is {ratingLabel(score.rating).toLowerCase()}</h3>
+              <h3 className="font-display text-2xl md:text-3xl">{band.label}</h3>
               <RatingPill rating={score.rating} />
             </div>
             <p className="text-sm text-ink-soft mt-2">
               Score blends 7 health checks — savings, SIP rate, emergency fund, debt, retirement, allocation, and life cover.
               Every input on other tabs feeds this number live.
             </p>
-            <div className="grid grid-cols-2 gap-3 mt-4">
-              <Stat label="Net worth" value={fmtINR(score.netWorth)} tone="sage" />
-              <Stat label="Savings /mo" value={fmtINR(monthlySavings(s))} tone="sky" />
-            </div>
+            <p className="mt-3 text-sm text-ink">{band.line}</p>
           </div>
         </div>
       </Card>
@@ -2289,7 +2223,7 @@ function InsightsModule() {
         <CardTitle>What's driving your score</CardTitle>
         <div className="grid gap-3 md:grid-cols-2">
           {score.subs.map((sub) => (
-            <div key={sub.key} className="rounded-xl ring-1 ring-line/70 p-4 bg-cream-2/40">
+            <div key={sub.key} className="border-b border-line py-4">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <span className="text-lg">{sub.emoji}</span>
@@ -2302,7 +2236,7 @@ function InsightsModule() {
                 <span className="text-[11px] text-ink-soft">target {sub.benchmark}</span>
               </div>
               <Bar pct={sub.score} tone={sub.rating === "excellent" || sub.rating === "good" ? "sage" : sub.rating === "okay" ? "butter" : "terracotta"} />
-              <p className="text-[11px] text-ink-soft mt-2 leading-snug">{sub.note}</p>
+              <Link {...(nextLinks[sub.key] ?? { to: "/plan" })} className="mt-2 inline-block text-[11px] leading-snug text-sage underline underline-offset-4">{sub.note} →</Link>
             </div>
           ))}
         </div>
@@ -2310,6 +2244,7 @@ function InsightsModule() {
           Benchmarks blend common Indian personal-finance thumb rules (30% savings, 25% SIP, 6-month emergency fund, 10× life cover, age-based equity mix).
         </p>
       </Card>
+      {weakest ? <div className="mt-4 bg-sage-soft p-5"><p className="eyebrow">Your next move</p><Link {...(nextLinks[weakest.key] ?? { to: "/plan" })} className="mt-2 inline-block font-display text-2xl text-ink underline decoration-sage/40 underline-offset-4">{weakest.note}</Link></div> : null}
     </ModuleWrap>
   );
 }
@@ -2417,7 +2352,7 @@ function WhatIfModule() {
             <span className="text-sm text-ink-soft">vs {Math.round(baseScore.overall)}</span>
           </div>
           <div className={`mt-2 inline-flex items-center gap-1 text-xs font-mono ${scoreDelta >= 0 ? "text-sage" : "text-terracotta"}`}>
-            {scoreDelta >= 0 ? "▲" : "▼"} {Math.abs(scoreDelta).toFixed(1)} pts
+            {Math.abs(scoreDelta) < 0.05 ? "No change" : `${scoreDelta > 0 ? "+" : "−"}${Math.abs(scoreDelta).toFixed(1)} points`}
           </div>
           <Bar pct={scenario.score.overall} tone={scoreDelta >= 0 ? "sage" : "terracotta"} />
         </Card>
@@ -2472,10 +2407,10 @@ function WhatIfModule() {
 }
 
 export const TABS: { key: string; label: string; emoji: string; modules: (() => ReactElement)[] }[] = [
-  { key: "home", label: "Home", emoji: "🏠", modules: [DashboardModule, OverviewModule] },
+  { key: "home", label: "Home", emoji: "🏠", modules: [DashboardModule] },
   { key: "plan", label: "Plan", emoji: "🧭", modules: [CashflowModule, SpendingModule, RetirementModule, GoalsModule, TaxModule, ProjectionsModule] },
-  { key: "invest", label: "Invest", emoji: "📈", modules: [PortfolioModule, StocksModule, MfInsightsModule, CalculatorsModule] },
-  { key: "insights", label: "Insights", emoji: "✨", modules: [InsightsModule, WhatIfModule, HealthModule, XirrModule] },
+  { key: "invest", label: "Invest", emoji: "📈", modules: [PortfolioModule, XirrModule, StocksModule, MfInsightsModule, CalculatorsModule] },
+  { key: "insights", label: "Insights", emoji: "✨", modules: [InsightsModule, HealthModule, WhatIfModule] },
   { key: "more", label: "Cards", emoji: "💳", modules: [CardsModule, BankingModule, DocumentsModule, LifeModule, WrappedModule, SettingsModule] },
 ];
 
