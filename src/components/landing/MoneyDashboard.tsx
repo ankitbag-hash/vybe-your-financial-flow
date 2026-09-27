@@ -1,97 +1,53 @@
+import { useMemo, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
-import { usePlanner, netWorth, totalMonthlySip, monthlySavings } from "@/planner/store";
-import { computeVybeScore, fullScoreBand } from "@/planner/insights";
-import { fmtINR } from "@/planner/math";
+import { ArrowRight, Eye, EyeOff } from "lucide-react";
+import { usePlanner, blendedReturn, netWorth, totalAssets, totalMonthlySip } from "@/planner/store";
+import { computeVybeScore, equityAllocation, fullScoreBand } from "@/planner/insights";
+import { corpusAtAge, corpusNeeded, fmtINR } from "@/planner/math";
 import { nextMoveForKey, nextMoveForScore } from "@/lib/next-move";
-import { useScoreHistory } from "@/hooks/use-score-history";
-import { ScoreRing, LineChart, AllocationDonut, HBar } from "@/components/charts";
+import { monthLabel, useScoreHistory } from "@/hooks/use-score-history";
+import { useMoneyDate } from "@/hooks/use-money-date";
+import { useMonthlySnapshots } from "@/hooks/use-monthly-snapshots";
+import { useAuthSession } from "@/hooks/use-auth-session";
+import { AllocationDonut, CashFlow, HBar, LineChart, ScoreRing, SignatureLine } from "@/components/charts";
 
-/**
- * Signed-in homepage: the user's own saved plan, before any editorial copy.
- * Every value comes from the planner store and computeVybeScore; history is
- * the saved score history only. Amounts carry `.amount` for privacy mode.
- */
+function greeting() { const h=new Date().getHours(); return h<12?"morning":h<17?"afternoon":"evening"; }
+function dateLabel(value:number|null){return value?new Date(value).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}):"NOT YET"}
+function pctChange(a:number,b:number){return a===0?null:((b-a)/Math.abs(a))*100}
+function ChartCard({title,insight,basis,children,id}:{title:string;insight:string;basis:string;children:ReactNode;id:string}){return <article id={id} className="border-t border-line py-7"><h2 className="type-card-title text-ink">{title}</h2><p className="mt-3 type-body text-ink-body">{insight}</p><div className="mt-5">{children}</div><p className="mt-4 type-label text-ink-soft">Basis · {basis}</p></article>}
+
 export function MoneyDashboard() {
-  const s = usePlanner();
-  const { history } = useScoreHistory();
-  const vs = computeVybeScore(s);
-  const band = fullScoreBand(vs.overall);
-  const move = nextMoveForScore(vs);
-  const pts = history.points;
-  const prev = pts.length >= 2 ? pts[pts.length - 2] : null;
-  const last = pts.at(-1) ?? null;
-
-  const cash = s.assets.find((a) => a.id === "cash")?.value ?? 0;
-  const glance = [
-    { k: "Net worth", v: netWorth(s) !== 0 ? fmtINR(netWorth(s)) : null, amount: true, to: "/plan", hash: "chapter-2", hint: "Assets minus loans" },
-    { k: "Savings rate", v: s.monthlyIncome > 0 ? `${Math.round((monthlySavings(s) / s.monthlyIncome) * 100)}%` : null, to: "/plan", hash: "chapter-3", hint: "Target 20–30%" },
-    { k: "Monthly SIP", v: totalMonthlySip(s) > 0 ? fmtINR(totalMonthlySip(s)) : null, amount: true, to: "/plan", hash: "chapter-4", hint: "Across all asset classes" },
-    { k: "Emergency runway", v: s.monthlyExpense > 0 ? `${(cash / s.monthlyExpense).toFixed(1)} mo` : null, to: "/plan", hash: "chapter-2", hint: "Target 6 months" },
-  ];
-
-  return (
-    <section aria-labelledby="dash-title" className="border-b border-line bg-cream">
-      <div className="page-wrap py-6 sm:py-10">
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-12">
-          {/* Score */}
-          <div className="min-w-0">
-            <p id="dash-title" className="eyebrow">Your Vybe Score</p>
-            <div className="mt-3 flex items-center gap-5">
-              <ScoreRing score={vs.overall} size={116} label={`Full Vybe Score ${vs.overall}, ${band.label}`} />
-              <div className="min-w-0">
-                <p className="font-display text-[1.5rem] leading-tight text-ink">{band.label}</p>
-                {last && prev ? (
-                  <p className="num mt-1 text-[13px] text-ink-soft">Last check {new Date(last.t).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}: {prev.s} → {vs.overall}</p>
-                ) : <p className="mt-1 text-[13px] text-ink-soft">First saved check</p>}
-                <Link to={move.to} hash={move.hash} className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-[14px] font-medium text-sage underline underline-offset-4">{move.label} <ArrowRight className="h-3.5 w-3.5" /></Link>
-              </div>
-            </div>
-            {pts.length >= 2 ? <div className="mt-4"><LineChart label="Score history" points={pts.slice(-12).map((p) => ({ x: new Date(p.t).toLocaleDateString("en-IN", { month: "short" }), y: p.s }))} height={80} /></div> : null}
-            <div className="mt-5 flex flex-wrap gap-3">
-              <Link to="/plan" hash="chapter-4" className="btn-primary">Update this month&apos;s numbers <ArrowRight className="h-4 w-4" /></Link>
-            </div>
-          </div>
-
-          {/* At a glance + drivers */}
-          <div className="min-w-0">
-            <p className="eyebrow">Your money at a glance</p>
-            <dl className="mt-3 grid grid-cols-2 border-t border-line sm:grid-cols-4">
-              {glance.map((g) => (
-                <Link key={g.k} to={g.to} hash={g.hash} className="min-h-11 border-b border-line py-3 pr-3 transition-colors hover:bg-cream-2">
-                  <dt className="text-[11px] font-medium uppercase tracking-[0.12em] text-ink-soft">{g.k}</dt>
-                  <dd className={`num mt-1 text-[1.5rem] leading-none text-ink ${g.amount ? "amount" : ""}`}>{g.v ?? <span className="text-[14px] text-sage underline">Add →</span>}</dd>
-                  <dd className="mt-1 text-[11px] text-ink-soft">{g.hint}</dd>
-                </Link>
-              ))}
-            </dl>
-
-            <div className="mt-6 grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,17rem)]">
-              <div className="min-w-0">
-                <p className="eyebrow">What drives your score</p>
-                <ul className="mt-2 divide-y divide-line">
-                  {vs.subs.map((sub) => {
-                    const dest = nextMoveForKey(sub.key);
-                    return (
-                      <li key={sub.key}>
-                        <Link to={dest.to} hash={dest.hash} className="grid min-h-11 grid-cols-[minmax(0,8.5rem)_minmax(0,1fr)_auto] items-center gap-3 py-2 text-[13px] hover:bg-cream-2">
-                          <span className="truncate text-ink">{sub.label}</span>
-                          <HBar value={sub.score} tone={sub.score >= 66 ? "forest" : sub.score >= 41 ? "neutral" : "clay"} />
-                          <span className="num whitespace-nowrap text-ink-soft">{sub.actual} <span className="text-ink-soft/70">/ {sub.benchmark}</span></span>
-                        </Link>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-              <div className="min-w-0">
-                <p className="eyebrow">What you own</p>
-                <div className="mt-3"><AllocationDonut size={96} slices={s.assets.map((a) => ({ label: a.label, value: a.value }))} /></div>
-              </div>
-            </div>
-          </div>
-        </div>
+  const s=usePlanner(); const {firstName,signedIn}=useAuthSession(); const {history,dueForRecheck}=useScoreHistory(); const {state:moneyDate}=useMoneyDate(); const {snapshots}=useMonthlySnapshots();
+  const [reveal,setReveal]=useState(false); const vs=computeVybeScore(s),band=fullScoreBand(vs.overall),move=nextMoveForScore(vs);
+  const current={month:new Date().toISOString().slice(0,7),createdAt:s.savedAt??Date.now(),score:vs.overall,totalAssets:totalAssets(s),liabilities:s.liabilities,monthlyIncome:s.monthlyIncome,monthlyLivingCosts:s.monthlyExpense,monthlyEmis:0,monthlySips:totalMonthlySip(s)};
+  const monthRows=useMemo(()=>{const rows=[...snapshots];if(!rows.some(r=>r.month===current.month))rows.push(current);return rows.sort((a,b)=>a.month.localeCompare(b.month)).slice(-12)},[snapshots,current.month,current.score,current.totalAssets,current.liabilities,current.monthlyIncome,current.monthlyLivingCosts,current.monthlySips]);
+  const nwPoints=monthRows.map(r=>({x:monthLabel(r.month).slice(0,3),y:r.totalAssets-r.liabilities})); const scorePoints=history.points.length?history.points.slice(-12).map(p=>({x:new Date(p.t).toLocaleDateString("en-IN",{month:"short"}),y:p.s})):[{x:"Now",y:vs.overall}];
+  const prev=monthRows.length>1?monthRows.at(-2):null,nwDelta=prev?pctChange(prev.totalAssets-prev.liabilities,netWorth(s)):null;
+  const sortedSubs=[...vs.subs].sort((a,b)=>a.key===move.key?-1:b.key===move.key?1:a.score-b.score); const equity=equityAllocation(s); const eqActual=Number.parseFloat(equity.actual)||0,eqTarget=Number.parseFloat(equity.benchmark)||0;
+  const years=Math.max(0,s.retireAge-s.age),need=corpusNeeded(s.monthlyExpense,s.age,s.retireAge,s.lifeExpectancy,s.inflation,s.postRetReturn); const projection=[8,10,12].map(rate=>({rate,value:corpusAtAge(totalAssets(s),totalMonthlySip(s),s.sipStepup,rate,years)}));
+  const docs=[...s.documents].filter(d=>d.expiry).sort((a,b)=>a.expiry.localeCompare(b.expiry)).slice(0,2); const cards=[...s.cards].filter(c=>c.waiverTarget>0).sort((a,b)=>b.spendYTD/b.waiverTarget-a.spendYTD/a.waiverTarget).slice(0,1);
+  const nextDate=new Date(new Date().getFullYear(),new Date().getMonth()+1,1); const improved=prev?vs.subs.find(sub=>sub.score>=50)?.label:null; const watch=vs.subs.find(sub=>sub.key===move.key)?.label??"your next score driver";
+  const scoreLine=`You're ${band.label} at ${vs.overall} — ${move.label.toLowerCase()}.`;
+  return <section aria-labelledby="dash-title" className={`returning-home relative overflow-hidden bg-cream ${reveal?"home-show-amounts":"home-hide-amounts"}`}>
+    <SignatureLine score={vs.overall} label="Your Vybe Score"/>
+    <div className="page-wrap relative z-10 py-8 sm:py-12">
+      <p className="statement-header">STATEMENT · {new Date().toLocaleDateString("en-IN",{month:"long",year:"numeric"}).toUpperCase()} · LAST UPDATED {dateLabel(s.savedAt).toUpperCase()}</p>
+      <div className="mt-7 flex flex-wrap items-start justify-between gap-5"><div><h1 id="dash-title" className="type-display text-ink">{signedIn&&firstName?`Good ${greeting()}, ${firstName}.`:"Welcome back."}</h1><p className="mt-3 max-w-2xl type-body-lg text-ink-body">{scoreLine}</p></div><button type="button" onClick={()=>setReveal(v=>!v)} aria-pressed={reveal} className="inline-flex min-h-12 items-center gap-2 rounded-[10px] border border-line px-4 text-sm text-ink">{reveal?<EyeOff className="h-4 w-4"/>:<Eye className="h-4 w-4"/>}{reveal?"Hide amounts":"Show amounts"}</button></div>
+      <div className="mt-6 flex flex-wrap gap-3"><Link to="/plan" hash="chapter-3" className="btn-primary">Update this month&apos;s numbers <ArrowRight className="h-4 w-4"/></Link><Link to="/plan" className="btn-quiet">Open my plan</Link></div>
+      {dueForRecheck?<section aria-labelledby="review-title" className="mt-8 border-y border-line bg-sage-soft px-5 py-5"><p className="type-label text-sage">Month in review</p><h2 id="review-title" className="mt-2 type-card-title">A new month is ready for your check-in.</h2><dl className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-4"><div><dt>Score</dt><dd className="num">{history.delta??"—"}</dd></div><div><dt>Net worth</dt><dd className="num">{nwDelta===null?"—":`${nwDelta>=0?"+":""}${nwDelta.toFixed(1)}%`}</dd></div><div><dt>Savings rate</dt><dd className="num">{s.monthlyIncome?`${Math.round((s.monthlyIncome-s.monthlyExpense)/s.monthlyIncome*100)}%`:"—"}</dd></div><div><dt>Watch</dt><dd>{watch}</dd></div></dl><p className="mt-4 text-sm text-ink-soft">{improved?`${improved} is holding up. `:""}Comparisons use saved monthly checks only.</p><Link to="/plan" hash="chapter-3" className="mt-4 inline-flex text-sm font-semibold text-sage underline">Update this month&apos;s numbers →</Link></section>:null}
+      <div className="mt-10 grid gap-x-8 lg:grid-cols-2">
+        <ChartCard id="score-moved" title="How has your score moved?" insight={history.points.length<2?"Your trend appears after next month's check.":`Your score moved ${history.delta&&history.delta>0?"up":"by"} ${history.delta??0} since the previous check.`} basis="Full Vybe Score history · band lines at 40, 65 and 85"><LineChart label="Full Vybe Score history with Fragile, Building, On track and Secure boundaries" points={scorePoints} zones format={String}/></ChartCard>
+        <ChartCard id="wealth-growing" title="Is your wealth growing?" insight={monthRows.length<2?"Your trend appears after next month's check.":`Net worth changed ${nwDelta===null?"—":`${nwDelta>=0?"+":""}${nwDelta.toFixed(1)}%`} since the previous saved month.`} basis="saved monthly assets minus liabilities"><LineChart label="Saved monthly net worth" points={nwPoints} area format={fmtINR}/></ChartCard>
+        <ChartCard id="money-flow" title="Where did this month's money go?" insight={s.monthlyIncome>=s.monthlyExpense+totalMonthlySip(s)?"Income covers recorded spending and SIPs this month.":"Recorded spending and SIPs are above income this month."} basis="current saved income, expenses and SIPs; EMI split appears after a Money Date"><CashFlow income={s.monthlyIncome} fixed={s.monthlyExpense} variable={0} investing={totalMonthlySip(s)} fmt={fmtINR}/></ChartCard>
+        <ChartCard id="score-drivers" title="What moves your score?" insight={`${move.label}. The weakest driver appears first.`} basis="seven published Full Vybe Score benchmarks"><ul className="divide-y divide-line">{sortedSubs.map(sub=>{const dest=nextMoveForKey(sub.key);return <li key={sub.key}><Link to={dest.to} hash={dest.hash} className="grid min-h-12 grid-cols-[minmax(0,8rem)_1fr_auto] items-center gap-3 py-2 text-sm"><span>{sub.label}</span><HBar value={sub.score} target={100} label={`${sub.label}: ${sub.actual}; target ${sub.benchmark}`}/><span className="num text-ink-soft">{sub.actual}</span></Link></li>})}</ul></ChartCard>
+        <ChartCard id="allocation" title="Is your mix where you want it?" insight={`Equity is ${Math.abs(eqActual-eqTarget).toFixed(0)} points ${eqActual>=eqTarget?"above":"below"} the age-based modelled target.`} basis={`equity marker ${eqTarget.toFixed(0)}% · modelled rule max(30%, 100 − age)`}><AllocationDonut slices={s.assets.map(a=>({label:a.label,value:a.value}))} target={eqTarget}/></ChartCard>
+        <ChartCard id="enough" title="Will it be enough?" insight={`At your saved inputs, the modelled range at age ${s.retireAge} is ${fmtINR(projection[0].value)}–${fmtINR(projection[2].value)}.`} basis={`${s.inflation}% inflation · retirement spending through age ${s.lifeExpectancy} · ${s.postRetReturn}% post-retirement return`}><div className="space-y-3">{projection.map(p=><div key={p.rate} className="grid grid-cols-[2rem_1fr_auto] items-center gap-3 text-sm"><span className="num">{p.rate}%</span><HBar value={need?Math.min(100,p.value/need*100):0} target={100} label={`${p.rate}% projection ${fmtINR(p.value)} against required corpus ${fmtINR(need)}`}/><span className="num amount home-amount">{fmtINR(p.value)}</span></div>)}<p className="text-xs text-ink-soft">Required corpus <span className="num amount home-amount">{fmtINR(need)}</span></p></div></ChartCard>
+        <ChartCard id="upcoming" title="What's coming up?" insight="The nearest saved dates and thresholds are shown first." basis="Money Date, saved card thresholds and document expiry dates"><ol className="divide-y divide-line text-sm"><li className="flex justify-between gap-4 py-3"><span>Next Money Date</span><time className="num">{nextDate.toLocaleDateString("en-IN",{day:"numeric",month:"short"})}</time></li>{cards.map(c=><li key={c.id} className="py-3"><div className="flex justify-between gap-4"><span>{c.name} fee waiver</span><span className="num">{Math.round(c.spendYTD/c.waiverTarget*100)}%</span></div><HBar value={c.spendYTD/c.waiverTarget*100} target={100} label={`${c.name} fee waiver progress`}/></li>)}{docs.map(d=><li key={d.id} className="flex justify-between gap-4 py-3"><span>{d.name}</span><time className="num">{new Date(d.expiry).toLocaleDateString("en-IN",{month:"short",year:"numeric"})}</time></li>)}{!cards.length&&!docs.length?<li className="py-3 text-ink-soft">Add cards or documents in Chapter 5 to see upcoming dates.</li>:null}</ol></ChartCard>
       </div>
-    </section>
-  );
+      <nav aria-label="Your money areas" className="mt-7 grid grid-cols-3 divide-x divide-line border-y border-line"><Link to="/plan" className="py-4 text-center font-medium">Plan</Link><Link to="/investment-tracker" className="py-4 text-center font-medium">Track</Link><Link to="/decide" className="py-4 text-center font-medium">Decide</Link></nav>
+      <div className="mt-7 grid gap-4 sm:grid-cols-2"><Link to="/methodology" className="border-t border-line pt-4"><span className="type-label text-clay">Learn</span><p className="mt-2 type-card-title">How your Full Vybe Score is calculated</p></Link><Link to="/consultation" className="border-t border-line pt-4"><span className="type-label text-clay">₹199 · 15 minutes</span><p className="mt-2 type-card-title">Put your plan on screen with a second pair of eyes</p></Link></div>
+      <a href="#score" className="mt-8 inline-flex text-sm text-ink-soft underline underline-offset-4">Retake the quick estimate</a>
+      <p className="sr-only">Last Money Date {moneyDate.lastCheckin?dateLabel(moneyDate.lastCheckin):"not yet"}. Blended saved return {blendedReturn(s).toFixed(1)}%.</p>
+    </div>
+  </section>;
 }
