@@ -43,6 +43,7 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as SCodeRouteImport } from './routes/s.$code'
 import { Route as ApiCoachRouteImport } from './routes/api/coach'
+import { Route as ApiAskRouteImport } from './routes/api/ask'
 import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
 import { Route as ApiPublicDigestUnsubscribeRouteImport } from './routes/api/public/digest-unsubscribe'
 import { Route as ApiPublicOgCodeRouteImport } from './routes/api/public/og.$code'
@@ -217,6 +218,11 @@ const ApiCoachRoute = ApiCoachRouteImport.update({
   path: '/api/coach',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAskRoute = ApiAskRouteImport.update({
+  id: '/api/ask',
+  path: '/api/ask',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedAccountRoute = AuthenticatedAccountRouteImport.update({
   id: '/account',
   path: '/account',
@@ -273,6 +279,7 @@ export interface FileRoutesByFullPath {
   '/what-if': typeof WhatIfRoute
   '/why-we-wont-call': typeof WhyWeWontCallRoute
   '/account': typeof AuthenticatedAccountRoute
+  '/api/ask': typeof ApiAskRoute
   '/api/coach': typeof ApiCoachRoute
   '/s/$code': typeof SCodeRoute
   '/api/public/digest-unsubscribe': typeof ApiPublicDigestUnsubscribeRoute
@@ -312,6 +319,7 @@ export interface FileRoutesByTo {
   '/what-if': typeof WhatIfRoute
   '/why-we-wont-call': typeof WhyWeWontCallRoute
   '/account': typeof AuthenticatedAccountRoute
+  '/api/ask': typeof ApiAskRoute
   '/api/coach': typeof ApiCoachRoute
   '/s/$code': typeof SCodeRoute
   '/api/public/digest-unsubscribe': typeof ApiPublicDigestUnsubscribeRoute
@@ -353,6 +361,7 @@ export interface FileRoutesById {
   '/what-if': typeof WhatIfRoute
   '/why-we-wont-call': typeof WhyWeWontCallRoute
   '/_authenticated/account': typeof AuthenticatedAccountRoute
+  '/api/ask': typeof ApiAskRoute
   '/api/coach': typeof ApiCoachRoute
   '/s/$code': typeof SCodeRoute
   '/api/public/digest-unsubscribe': typeof ApiPublicDigestUnsubscribeRoute
@@ -394,6 +403,7 @@ export interface FileRouteTypes {
     | '/what-if'
     | '/why-we-wont-call'
     | '/account'
+    | '/api/ask'
     | '/api/coach'
     | '/s/$code'
     | '/api/public/digest-unsubscribe'
@@ -433,6 +443,7 @@ export interface FileRouteTypes {
     | '/what-if'
     | '/why-we-wont-call'
     | '/account'
+    | '/api/ask'
     | '/api/coach'
     | '/s/$code'
     | '/api/public/digest-unsubscribe'
@@ -473,6 +484,7 @@ export interface FileRouteTypes {
     | '/what-if'
     | '/why-we-wont-call'
     | '/_authenticated/account'
+    | '/api/ask'
     | '/api/coach'
     | '/s/$code'
     | '/api/public/digest-unsubscribe'
@@ -513,6 +525,7 @@ export interface RootRouteChildren {
   VybeScoreRoute: typeof VybeScoreRoute
   WhatIfRoute: typeof WhatIfRoute
   WhyWeWontCallRoute: typeof WhyWeWontCallRoute
+  ApiAskRoute: typeof ApiAskRoute
   ApiCoachRoute: typeof ApiCoachRoute
   SCodeRoute: typeof SCodeRoute
   ApiPublicDigestUnsubscribeRoute: typeof ApiPublicDigestUnsubscribeRoute
@@ -760,6 +773,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiCoachRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/ask': {
+      id: '/api/ask'
+      path: '/api/ask'
+      fullPath: '/api/ask'
+      preLoaderRoute: typeof ApiAskRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/account': {
       id: '/_authenticated/account'
       path: '/account'
@@ -835,6 +855,7 @@ const rootRouteChildren: RootRouteChildren = {
   VybeScoreRoute: VybeScoreRoute,
   WhatIfRoute: WhatIfRoute,
   WhyWeWontCallRoute: WhyWeWontCallRoute,
+  ApiAskRoute: ApiAskRoute,
   ApiCoachRoute: ApiCoachRoute,
   SCodeRoute: SCodeRoute,
   ApiPublicDigestUnsubscribeRoute: ApiPublicDigestUnsubscribeRoute,
