@@ -8,6 +8,13 @@
       "when": 1790488009611,
       "tag": "0000_create_monthly_financial_snapshots",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1790490552157,
+      "tag": "0001_create_dashboard_questions",
+      "breakpoints": true
     }
   ]
 }
