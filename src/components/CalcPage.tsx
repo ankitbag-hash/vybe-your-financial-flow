@@ -63,7 +63,7 @@ export function CalcPage({
         <div className="mt-6 text-[11px] font-semibold uppercase tracking-[0.18em] text-sage">
           {eyebrow}
         </div>
-        <h1 className="mt-3 font-display text-4xl sm:text-5xl leading-[1.05] text-balance">
+        <h1 className="mt-3 type-display text-balance">
           {title}
         </h1>
         <p className="mt-5 text-base sm:text-lg text-ink-soft leading-relaxed max-w-2xl">{intro}</p>

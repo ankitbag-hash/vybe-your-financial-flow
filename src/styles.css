@@ -585,6 +585,16 @@ input[type="range"].vybe.on-ink::-moz-range-thumb {
 @keyframes chart-fade-in { from { opacity: 0; } to { opacity: 1; } }
 .chart-draw { animation: chart-fade-in .6s ease-out both; }
 @media (prefers-reduced-motion: reduce) { .chart-grow, .chart-draw { animation: none; } }
+.signature-line { position:absolute; inset:0 0 auto; z-index:0; width:100%; height:100%; min-height:24rem; opacity:.35; color:var(--accent-forest); pointer-events:none; }
+.signature-line line { stroke:var(--line); stroke-width:.6; }
+.signature-line path { fill:none; stroke:currentColor; stroke-width:1.5; vector-effect:non-scaling-stroke; }
+.signature-line circle { fill:currentColor; }
+.signature-line text { fill:currentColor; font:600 10px var(--font-ui); font-variant-numeric:tabular-nums; }
+.signature-path { stroke-dasharray:500; stroke-dashoffset:500; animation:signature-draw 1.4s var(--ease-out) forwards; }
+@keyframes signature-draw { to { stroke-dashoffset:0; } }
+.home-hide-amounts .home-amount { filter:blur(7px); user-select:none; }
+.returning-home article { break-inside:avoid; }
+@media (prefers-reduced-motion: reduce) { .signature-path { animation:none; stroke-dashoffset:0; } }
 
 /* ---- Round 5 density: smaller mobile scale ------------------------- */
 @media (max-width: 767px) {

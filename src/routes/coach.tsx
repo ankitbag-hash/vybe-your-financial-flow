@@ -92,7 +92,7 @@ function CoachPage() {
           <span className="w-1.5 h-1.5 rounded-full bg-sage animate-pulse" />
           Vybe Coach · AI · India-first
         </div>
-        <h1 className="mt-4 font-display text-3xl sm:text-4xl leading-tight">
+        <h1 className="mt-4 type-display">
           Ask a money question. Get an <span className="italic text-terracotta">honest</span> answer.
         </h1>
         <p className="mt-3 text-sm text-ink-soft max-w-xl">
