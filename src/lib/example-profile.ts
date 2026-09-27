@@ -1,6 +1,6 @@
 import { computeQuizScore, type QuizInput } from "@/lib/score-quiz";
 import { computeVybeScore, fullScoreBand } from "@/planner/insights";
-import { corpusAtAge, sipFV } from "@/planner/math";
+import { corpusAtAge, emi, lumpFV, sipFV } from "@/planner/math";
 import type { AssetClass, PlannerState } from "@/planner/store";
 import { nextMoveForKey } from "@/lib/next-move";
 
@@ -8,18 +8,22 @@ export const EXAMPLE_PROFILE = {
   age: 30,
   takeHomePay: 150_000,
   monthlyLivingExpenses: 53_000,
-  monthlyEmis: 52_000,
+  loan: {
+    principal: 1_200_000,
+    annualRate: 9,
+    remainingYears: 3,
+  },
   monthlySip: 25_000,
   cashAndFd: 200_000,
   investments: {
     indianEquity: 2_409_000,
     globalEquity: 803_000,
-    debtAndBonds: 1_188_000,
+    debtAndBonds: 1_760_000,
     gold: 0,
     realEstateAndReits: 0,
     crypto: 0,
   },
-  liabilities: 340_000,
+  liabilities: 1_200_000,
   lifeCover: 20_000_000,
   expectedReturn: 12,
   inflation: 6,
@@ -29,21 +33,27 @@ export const EXAMPLE_PROFILE = {
   sipStepUp: 0,
 } as const;
 
+export const EXAMPLE_MONTHLY_EMIS = emi(
+  EXAMPLE_PROFILE.loan.principal,
+  EXAMPLE_PROFILE.loan.annualRate,
+  EXAMPLE_PROFILE.loan.remainingYears,
+);
+
 export const EXAMPLE_MONTHLY_EXPENSES =
-  EXAMPLE_PROFILE.monthlyLivingExpenses + EXAMPLE_PROFILE.monthlyEmis;
+  EXAMPLE_PROFILE.monthlyLivingExpenses + EXAMPLE_MONTHLY_EMIS;
 export const EXAMPLE_MONTHLY_SAVINGS =
   EXAMPLE_PROFILE.takeHomePay - EXAMPLE_MONTHLY_EXPENSES;
-export const EXAMPLE_FREE_TO_SPEND =
+export const EXAMPLE_SAVED_NOT_INVESTED =
   EXAMPLE_PROFILE.takeHomePay -
   EXAMPLE_PROFILE.monthlyLivingExpenses -
-  EXAMPLE_PROFILE.monthlyEmis -
+  EXAMPLE_MONTHLY_EMIS -
   EXAMPLE_PROFILE.monthlySip;
 
 export const EXAMPLE_QUIZ_INPUT: QuizInput = {
   age: EXAMPLE_PROFILE.age,
   takeHome: EXAMPLE_PROFILE.takeHomePay,
   savings: EXAMPLE_MONTHLY_SAVINGS,
-  emi: EXAMPLE_PROFILE.monthlyEmis,
+  emi: EXAMPLE_MONTHLY_EMIS,
 };
 
 export const EXAMPLE_ASSETS: AssetClass[] = [
@@ -125,6 +135,13 @@ const extraSip = 5_000;
 const horizonYears = 20;
 const fireMultiple = 25;
 
+export function projectExampleAssets(years: number): number {
+  return EXAMPLE_ASSETS.reduce(
+    (sum, asset) => sum + lumpFV(asset.value, asset.expectedReturn, years) + sipFV(asset.monthlySip, asset.expectedReturn, years),
+    0,
+  );
+}
+
 export const EXAMPLE_RESULTS = {
   quick,
   full,
@@ -133,9 +150,9 @@ export const EXAMPLE_RESULTS = {
   opportunity: exampleLabel(sortedFull[0]?.key),
   nextMove: nextMoveForKey(sortedFull[0]?.key).label,
   monthlySavings: EXAMPLE_MONTHLY_SAVINGS,
-  freeToSpend: EXAMPLE_FREE_TO_SPEND,
+  savedNotInvested: EXAMPLE_SAVED_NOT_INVESTED,
   savingsRate: EXAMPLE_MONTHLY_SAVINGS / EXAMPLE_PROFILE.takeHomePay,
-  emiRate: EXAMPLE_PROFILE.monthlyEmis / EXAMPLE_PROFILE.takeHomePay,
+  emiRate: EXAMPLE_MONTHLY_EMIS / EXAMPLE_PROFILE.takeHomePay,
   runwayMonths: EXAMPLE_PROFILE.cashAndFd / EXAMPLE_MONTHLY_EXPENSES,
   totalAssets: currentAssets,
   netWorth: currentAssets - EXAMPLE_PROFILE.liabilities,
@@ -154,9 +171,9 @@ export const EXAMPLE_RESULTS = {
   },
   fire: {
     multiple: fireMultiple,
-    todayRupees: EXAMPLE_MONTHLY_EXPENSES * 12 * fireMultiple,
+    todayRupees: EXAMPLE_PROFILE.monthlyLivingExpenses * 12 * fireMultiple,
     yearsToRetirement: EXAMPLE_PROFILE.retireAge - EXAMPLE_PROFILE.age,
-    projectedCorpus: corpusAtAge(currentAssets, EXAMPLE_PROFILE.monthlySip, 0, EXAMPLE_PROFILE.expectedReturn, EXAMPLE_PROFILE.retireAge - EXAMPLE_PROFILE.age),
+    projectedCorpus: projectExampleAssets(EXAMPLE_PROFILE.retireAge - EXAMPLE_PROFILE.age),
   },
   weakestFullDriver: sortedFull[0],
 } as const;
