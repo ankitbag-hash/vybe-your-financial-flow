@@ -8,6 +8,8 @@ import { ConsultationSection } from "@/components/landing/ConsultationSection";
 import { LandingFAQ } from "@/components/landing/LandingFAQ";
 import { FinancialHome, Interlude, LifeStages, MoneyExplained, ScoreMeaning, ShowcaseRows } from "@/components/landing/HomepageSpine";
 import { FAQS } from "@/lib/marketing-content";
+import { usePlanner } from "@/planner/store";
+import { MoneyDashboard } from "@/components/landing/MoneyDashboard";
 
 const SITE = "https://vybemoney.co.in";
 
@@ -77,6 +79,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Landing() {
+  const hasSavedPlan = usePlanner((state) => state.userTouched);
   // Legacy hash URLs (#tab=x, #planner, #chapters) — bounce to /plan.
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -98,6 +101,7 @@ function Landing() {
     <div className="home-editorial min-h-screen surface-cream text-ink-body selection:bg-accent-forest/15">
       <MarketingNav />
       <main id="main">
+      {hasSavedPlan ? <MoneyDashboard /> : <>
       {/* 1 · Hero (wash) + 2 · Score reveal (ink) */}
       <HeroStory />
       <TrustRow />
@@ -109,6 +113,7 @@ function Landing() {
       <MoneyExplained />
       <ConsultationSection />
       <LandingFAQ />
+      </>}
       </main>
       <MarketingFooter />
     </div>

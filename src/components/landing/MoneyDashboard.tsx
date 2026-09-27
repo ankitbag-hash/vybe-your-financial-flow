@@ -46,7 +46,7 @@ export function MoneyDashboard() {
       </div>
       <nav aria-label="Your money areas" className="mt-7 grid grid-cols-3 divide-x divide-line border-y border-line"><Link to="/plan" className="py-4 text-center font-medium">Plan</Link><Link to="/investment-tracker" className="py-4 text-center font-medium">Track</Link><Link to="/decide" className="py-4 text-center font-medium">Decide</Link></nav>
       <div className="mt-7 grid gap-4 sm:grid-cols-2"><Link to="/methodology" className="border-t border-line pt-4"><span className="type-label text-clay">Learn</span><p className="mt-2 type-card-title">How your Full Vybe Score is calculated</p></Link><Link to="/consultation" className="border-t border-line pt-4"><span className="type-label text-clay">₹199 · 15 minutes</span><p className="mt-2 type-card-title">Put your plan on screen with a second pair of eyes</p></Link></div>
-      <a href="#score" className="mt-8 inline-flex text-sm text-ink-soft underline underline-offset-4">Retake the quick estimate</a>
+      <Link to="/vybe-score" className="mt-8 inline-flex text-sm text-ink-soft underline underline-offset-4">Retake the quick estimate</Link>
       <p className="sr-only">Last Money Date {moneyDate.lastCheckin?dateLabel(moneyDate.lastCheckin):"not yet"}. Blended saved return {blendedReturn(s).toFixed(1)}%.</p>
     </div>
   </section>;
