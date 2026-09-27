@@ -408,6 +408,7 @@
     font-family: var(--font-mono);
   }
 }
+html, body { overflow-x: clip; }
 
 /* Slider styling — the "playable toy" feel */
 input[type="range"].vybe {
