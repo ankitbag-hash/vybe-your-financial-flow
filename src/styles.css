@@ -408,6 +408,7 @@
     font-family: var(--font-mono);
   }
 }
+html, body { overflow-x: clip; }
 
 /* Slider styling — the "playable toy" feel */
 input[type="range"].vybe {
@@ -585,11 +586,12 @@ input[type="range"].vybe.on-ink::-moz-range-thumb {
 @keyframes chart-fade-in { from { opacity: 0; } to { opacity: 1; } }
 .chart-draw { animation: chart-fade-in .6s ease-out both; }
 @media (prefers-reduced-motion: reduce) { .chart-grow, .chart-draw { animation: none; } }
-.signature-line { position:absolute; inset:0 0 auto; z-index:0; width:100%; height:100%; min-height:24rem; opacity:.35; color:var(--accent-forest); pointer-events:none; }
+.signature-line { position:absolute; inset:0 0 auto; z-index:0; width:100%; height:min(35rem,100%); opacity:.35; color:var(--accent-forest); pointer-events:none; }
+.chart-deferred { content-visibility: auto; contain-intrinsic-size: auto 26rem; }
 .signature-line line { stroke:var(--line); stroke-width:.6; }
 .signature-line path { fill:none; stroke:currentColor; stroke-width:1.5; vector-effect:non-scaling-stroke; }
 .signature-line circle { fill:currentColor; }
-.signature-line text { fill:currentColor; font:600 10px var(--font-ui); font-variant-numeric:tabular-nums; }
+.signature-line text { fill:currentColor; font:600 10px var(--font-sans); font-variant-numeric:tabular-nums; }
 .signature-path { stroke-dasharray:500; stroke-dashoffset:500; animation:signature-draw 1.4s var(--ease-out) forwards; }
 @keyframes signature-draw { to { stroke-dashoffset:0; } }
 .home-hide-amounts .home-amount { filter:blur(7px); user-select:none; }
@@ -600,6 +602,8 @@ input[type="range"].vybe.on-ink::-moz-range-thumb {
 @media (max-width: 767px) {
   :root { --type-display: 2.25rem; --type-h2: 1.75rem; --type-h3: 1.25rem; --type-score: 2.75rem; }
   .home-editorial h2 { font-size: var(--type-h2); line-height: 1.1; }
+  .home-editorial h2.type-quiz-question { font-size: var(--type-quiz-question); }
+  .home-editorial h2.type-card-title { font-size: var(--type-card-title); }
   .home-editorial h3 { line-height: 1.2; }
   .home-editorial section > div.py-14 { padding-top: 3rem; padding-bottom: 3rem; }
 }

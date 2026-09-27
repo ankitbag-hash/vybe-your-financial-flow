@@ -39,9 +39,9 @@ Rules: no contact page; modelled benchmark labelled; QA at 390/768/1024/1440 eac
 - [ ] Net worth / portfolio over time — needs saved monthly snapshots (not stored today)
 
 # Round 6 — Correct HTML, trustworthy examples, one returning home
-- [ ] A: crawler HTML, realistic example, card dates, copy cleanup
-- [ ] B: enforced type tokens and measured 390px acceptance
-- [ ] C: one saved-plan monthly home, seven real charts, snapshots, month review, empty states
-- [ ] D: real visitor showcase charts
-- [ ] E: signature line, First Light, chapter bands, lamplight
-- [ ] F: full QA, screenshots and mandatory report
+- [x] A: crawler HTML, realistic example, card dates, copy cleanup
+- [x] B: enforced type tokens and measured 390px acceptance
+- [x] C: one saved-plan monthly home, seven real charts, snapshots, month review, empty states
+- [x] D: real visitor showcase charts
+- [x] E: signature line, First Light, chapter bands, lamplight
+- [x] F: full QA, screenshots and mandatory report

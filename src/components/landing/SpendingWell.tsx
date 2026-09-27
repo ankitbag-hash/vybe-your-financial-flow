@@ -81,7 +81,7 @@ export function SpendingWell() {
               return (
                 <div key={b.id}>
                   <div className="flex items-baseline justify-between gap-3">
-                    <span className="flex min-w-0 items-center gap-2 type-h3 text-[19px] text-ink-body">
+                    <span className="flex min-w-0 items-center gap-2 type-h3 text-ink-body">
                       <span className={`h-2 w-2 shrink-0 rounded-full ${b.dot}`} aria-hidden />
                       <span className="truncate">{b.label}</span>
                     </span>

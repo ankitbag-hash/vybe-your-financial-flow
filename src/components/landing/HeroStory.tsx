@@ -335,7 +335,7 @@ function HeroComposition({ savedScore, savedNextMove }: { savedScore: number | n
       <div className="hero-score-card absolute -bottom-2 left-3 w-[13.5rem] rounded-2xl bg-ink p-5 text-cream shadow-lift sm:-left-6 lg:-bottom-10">
         <p className="text-[10px] uppercase tracking-[0.18em] text-on-inkwell-soft">My Vybe</p>
         <div className="mt-1 flex items-baseline gap-2">
-           <span className="num ledger-total text-[52px] leading-none text-amber">{score}</span>
+           <span className="num ledger-total type-score leading-none text-amber">{score}</span>
            <span className="text-[11px] uppercase tracking-[0.14em]">{band}</span>
         </div>
          <div className="mt-3 h-1 rounded-full bg-inkwell-line"><div className="h-1 rounded-full bg-amber" style={{ width: `${score}%` }} /></div>
