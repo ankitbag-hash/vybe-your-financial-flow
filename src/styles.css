@@ -587,6 +587,7 @@ input[type="range"].vybe.on-ink::-moz-range-thumb {
 .chart-draw { animation: chart-fade-in .6s ease-out both; }
 @media (prefers-reduced-motion: reduce) { .chart-grow, .chart-draw { animation: none; } }
 .signature-line { position:absolute; inset:0 0 auto; z-index:0; width:100%; height:min(35rem,100%); opacity:.35; color:var(--accent-forest); pointer-events:none; }
+.chart-deferred { content-visibility: auto; contain-intrinsic-size: auto 26rem; }
 .signature-line line { stroke:var(--line); stroke-width:.6; }
 .signature-line path { fill:none; stroke:currentColor; stroke-width:1.5; vector-effect:non-scaling-stroke; }
 .signature-line circle { fill:currentColor; }

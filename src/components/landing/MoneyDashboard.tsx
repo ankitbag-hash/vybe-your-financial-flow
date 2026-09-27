@@ -14,7 +14,7 @@ import { AllocationDonut, CashFlow, HBar, LineChart, ScoreRing, SignatureLine } 
 function greeting() { const h=new Date().getHours(); return h<12?"morning":h<17?"afternoon":"evening"; }
 function dateLabel(value:number|null){return value?new Date(value).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}):"NOT YET"}
 function pctChange(a:number,b:number){return a===0?null:((b-a)/Math.abs(a))*100}
-function ChartCard({title,insight,basis,children,id}:{title:string;insight:string;basis:string;children:ReactNode;id:string}){return <article id={id} className="border-t border-line py-7"><h2 className="type-card-title text-ink">{title}</h2><p className="mt-3 type-body text-ink-body">{insight}</p><div className="mt-5">{children}</div><p className="mt-4 type-label text-ink-soft">Basis · {basis}</p></article>}
+function ChartCard({title,insight,basis,children,id}:{title:string;insight:string;basis:string;children:ReactNode;id:string}){return <article id={id} className="chart-deferred border-t border-line py-7"><h2 className="type-card-title text-ink">{title}</h2><p className="mt-3 type-body text-ink-body">{insight}</p><div className="mt-5">{children}</div><p className="mt-4 type-label text-ink-soft">Basis · {basis}</p></article>}
 
 export function MoneyDashboard() {
   const s=usePlanner(); const {firstName,signedIn}=useAuthSession(); const {history,dueForRecheck}=useScoreHistory(); const {state:moneyDate}=useMoneyDate(); const {snapshots}=useMonthlySnapshots();
