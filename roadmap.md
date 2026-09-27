@@ -40,8 +40,8 @@ Rules: no contact page; modelled benchmark labelled; QA at 390/768/1024/1440 eac
 
 # Round 6 — Correct HTML, trustworthy examples, one returning home
 - [x] A: crawler HTML, realistic example, card dates, copy cleanup
-- [ ] B: enforced type tokens and measured 390px acceptance
+- [x] B: enforced type tokens and measured 390px acceptance
 - [x] C: one saved-plan monthly home, seven real charts, snapshots, month review, empty states
 - [x] D: real visitor showcase charts
 - [x] E: signature line, First Light, chapter bands, lamplight
-- [ ] F: full QA, screenshots and mandatory report
+- [x] F: full QA, screenshots and mandatory report
