@@ -37,3 +37,11 @@ Rules: no contact page; modelled benchmark labelled; QA at 390/768/1024/1440 eac
 - [x] What-if before/after, FIRE trajectory, score-history chart
 - [x] Mobile type/spacing tightened
 - [ ] Net worth / portfolio over time — needs saved monthly snapshots (not stored today)
+
+# Round 6 — Correct HTML, trustworthy examples, one returning home
+- [ ] A: crawler HTML, realistic example, card dates, copy cleanup
+- [ ] B: enforced type tokens and measured 390px acceptance
+- [ ] C: one saved-plan monthly home, seven real charts, snapshots, month review, empty states
+- [ ] D: real visitor showcase charts
+- [ ] E: signature line, First Light, chapter bands, lamplight
+- [ ] F: full QA, screenshots and mandatory report
