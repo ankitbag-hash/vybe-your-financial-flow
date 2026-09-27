@@ -43,8 +43,11 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as SCodeRouteImport } from './routes/s.$code'
 import { Route as ApiCoachRouteImport } from './routes/api/coach'
+import { Route as ApiAskRouteImport } from './routes/api/ask'
 import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
+import { Route as AuthenticatedAskIndexRouteImport } from './routes/_authenticated/ask.index'
 import { Route as ApiPublicDigestUnsubscribeRouteImport } from './routes/api/public/digest-unsubscribe'
+import { Route as AuthenticatedAskThreadIdRouteImport } from './routes/_authenticated/ask.$threadId'
 import { Route as ApiPublicOgCodeRouteImport } from './routes/api/public/og.$code'
 import { Route as ApiPublicHooksMonthlyDigestRouteImport } from './routes/api/public/hooks/monthly-digest'
 
@@ -217,9 +220,19 @@ const ApiCoachRoute = ApiCoachRouteImport.update({
   path: '/api/coach',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAskRoute = ApiAskRouteImport.update({
+  id: '/api/ask',
+  path: '/api/ask',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedAccountRoute = AuthenticatedAccountRouteImport.update({
   id: '/account',
   path: '/account',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedAskIndexRoute = AuthenticatedAskIndexRouteImport.update({
+  id: '/ask/',
+  path: '/ask/',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const ApiPublicDigestUnsubscribeRoute =
@@ -227,6 +240,12 @@ const ApiPublicDigestUnsubscribeRoute =
     id: '/api/public/digest-unsubscribe',
     path: '/api/public/digest-unsubscribe',
     getParentRoute: () => rootRouteImport,
+  } as any)
+const AuthenticatedAskThreadIdRoute =
+  AuthenticatedAskThreadIdRouteImport.update({
+    id: '/ask/$threadId',
+    path: '/ask/$threadId',
+    getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const ApiPublicOgCodeRoute = ApiPublicOgCodeRouteImport.update({
   id: '/api/public/og/$code',
@@ -273,9 +292,12 @@ export interface FileRoutesByFullPath {
   '/what-if': typeof WhatIfRoute
   '/why-we-wont-call': typeof WhyWeWontCallRoute
   '/account': typeof AuthenticatedAccountRoute
+  '/api/ask': typeof ApiAskRoute
   '/api/coach': typeof ApiCoachRoute
   '/s/$code': typeof SCodeRoute
+  '/ask/$threadId': typeof AuthenticatedAskThreadIdRoute
   '/api/public/digest-unsubscribe': typeof ApiPublicDigestUnsubscribeRoute
+  '/ask/': typeof AuthenticatedAskIndexRoute
   '/api/public/hooks/monthly-digest': typeof ApiPublicHooksMonthlyDigestRoute
   '/api/public/og/$code': typeof ApiPublicOgCodeRoute
 }
@@ -312,9 +334,12 @@ export interface FileRoutesByTo {
   '/what-if': typeof WhatIfRoute
   '/why-we-wont-call': typeof WhyWeWontCallRoute
   '/account': typeof AuthenticatedAccountRoute
+  '/api/ask': typeof ApiAskRoute
   '/api/coach': typeof ApiCoachRoute
   '/s/$code': typeof SCodeRoute
+  '/ask/$threadId': typeof AuthenticatedAskThreadIdRoute
   '/api/public/digest-unsubscribe': typeof ApiPublicDigestUnsubscribeRoute
+  '/ask': typeof AuthenticatedAskIndexRoute
   '/api/public/hooks/monthly-digest': typeof ApiPublicHooksMonthlyDigestRoute
   '/api/public/og/$code': typeof ApiPublicOgCodeRoute
 }
@@ -353,9 +378,12 @@ export interface FileRoutesById {
   '/what-if': typeof WhatIfRoute
   '/why-we-wont-call': typeof WhyWeWontCallRoute
   '/_authenticated/account': typeof AuthenticatedAccountRoute
+  '/api/ask': typeof ApiAskRoute
   '/api/coach': typeof ApiCoachRoute
   '/s/$code': typeof SCodeRoute
+  '/_authenticated/ask/$threadId': typeof AuthenticatedAskThreadIdRoute
   '/api/public/digest-unsubscribe': typeof ApiPublicDigestUnsubscribeRoute
+  '/_authenticated/ask/': typeof AuthenticatedAskIndexRoute
   '/api/public/hooks/monthly-digest': typeof ApiPublicHooksMonthlyDigestRoute
   '/api/public/og/$code': typeof ApiPublicOgCodeRoute
 }
@@ -394,9 +422,12 @@ export interface FileRouteTypes {
     | '/what-if'
     | '/why-we-wont-call'
     | '/account'
+    | '/api/ask'
     | '/api/coach'
     | '/s/$code'
+    | '/ask/$threadId'
     | '/api/public/digest-unsubscribe'
+    | '/ask/'
     | '/api/public/hooks/monthly-digest'
     | '/api/public/og/$code'
   fileRoutesByTo: FileRoutesByTo
@@ -433,9 +464,12 @@ export interface FileRouteTypes {
     | '/what-if'
     | '/why-we-wont-call'
     | '/account'
+    | '/api/ask'
     | '/api/coach'
     | '/s/$code'
+    | '/ask/$threadId'
     | '/api/public/digest-unsubscribe'
+    | '/ask'
     | '/api/public/hooks/monthly-digest'
     | '/api/public/og/$code'
   id:
@@ -473,9 +507,12 @@ export interface FileRouteTypes {
     | '/what-if'
     | '/why-we-wont-call'
     | '/_authenticated/account'
+    | '/api/ask'
     | '/api/coach'
     | '/s/$code'
+    | '/_authenticated/ask/$threadId'
     | '/api/public/digest-unsubscribe'
+    | '/_authenticated/ask/'
     | '/api/public/hooks/monthly-digest'
     | '/api/public/og/$code'
   fileRoutesById: FileRoutesById
@@ -513,6 +550,7 @@ export interface RootRouteChildren {
   VybeScoreRoute: typeof VybeScoreRoute
   WhatIfRoute: typeof WhatIfRoute
   WhyWeWontCallRoute: typeof WhyWeWontCallRoute
+  ApiAskRoute: typeof ApiAskRoute
   ApiCoachRoute: typeof ApiCoachRoute
   SCodeRoute: typeof SCodeRoute
   ApiPublicDigestUnsubscribeRoute: typeof ApiPublicDigestUnsubscribeRoute
@@ -760,11 +798,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiCoachRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/ask': {
+      id: '/api/ask'
+      path: '/api/ask'
+      fullPath: '/api/ask'
+      preLoaderRoute: typeof ApiAskRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/account': {
       id: '/_authenticated/account'
       path: '/account'
       fullPath: '/account'
       preLoaderRoute: typeof AuthenticatedAccountRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/ask/': {
+      id: '/_authenticated/ask/'
+      path: '/ask'
+      fullPath: '/ask/'
+      preLoaderRoute: typeof AuthenticatedAskIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/api/public/digest-unsubscribe': {
@@ -773,6 +825,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/api/public/digest-unsubscribe'
       preLoaderRoute: typeof ApiPublicDigestUnsubscribeRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/ask/$threadId': {
+      id: '/_authenticated/ask/$threadId'
+      path: '/ask/$threadId'
+      fullPath: '/ask/$threadId'
+      preLoaderRoute: typeof AuthenticatedAskThreadIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/api/public/og/$code': {
       id: '/api/public/og/$code'
@@ -793,10 +852,14 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAccountRoute: typeof AuthenticatedAccountRoute
+  AuthenticatedAskThreadIdRoute: typeof AuthenticatedAskThreadIdRoute
+  AuthenticatedAskIndexRoute: typeof AuthenticatedAskIndexRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAccountRoute: AuthenticatedAccountRoute,
+  AuthenticatedAskThreadIdRoute: AuthenticatedAskThreadIdRoute,
+  AuthenticatedAskIndexRoute: AuthenticatedAskIndexRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
@@ -835,6 +898,7 @@ const rootRouteChildren: RootRouteChildren = {
   VybeScoreRoute: VybeScoreRoute,
   WhatIfRoute: WhatIfRoute,
   WhyWeWontCallRoute: WhyWeWontCallRoute,
+  ApiAskRoute: ApiAskRoute,
   ApiCoachRoute: ApiCoachRoute,
   SCodeRoute: SCodeRoute,
   ApiPublicDigestUnsubscribeRoute: ApiPublicDigestUnsubscribeRoute,

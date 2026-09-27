@@ -13,3 +13,5 @@
 - Privacy mode is a shared local preference synchronized by a browser event and applied through `.amount`; one control must update every mounted view.
 - Charts: shared SVG primitives in src/components/charts take plain props only; every number comes from existing engines (store, insights, math, score history, EXAMPLE_PROFILE) so visuals never duplicate business logic.
 - Monthly financial trends use one genuine snapshot per saved calendar month, mirrored under per-user database policies; never backfill invented points.
+
+- Dashboard explainer: streaming route /api/ask (bearer auth, RLS client) + threads in ask_threads/ask_messages; client sends the computed dashboard summary (src/lib/dashboard-summary.ts), which the PDF report also uses — one source for both.

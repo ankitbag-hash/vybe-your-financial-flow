@@ -1,6 +1,8 @@
 import { useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Eye, EyeOff } from "lucide-react";
+import { ArrowRight, Eye, EyeOff, FileDown, MessageCircleQuestion } from "lucide-react";
+import { buildDashboardSummary } from "@/lib/dashboard-summary";
+import { downloadDashboardPdf } from "@/lib/dashboard-pdf";
 import { usePlanner, blendedReturn, netWorth, totalAssets, totalMonthlySip } from "@/planner/store";
 import { computeVybeScore, equityAllocation, fullScoreBand } from "@/planner/insights";
 import { corpusAtAge, corpusNeeded, fmtINR } from "@/planner/math";
@@ -18,7 +20,7 @@ function ChartCard({title,insight,basis,children,id}:{title:string;insight:strin
 
 export function MoneyDashboard() {
   const s=usePlanner(); const {firstName,signedIn}=useAuthSession(); const {history,dueForRecheck}=useScoreHistory(); const {state:moneyDate}=useMoneyDate(); const {snapshots}=useMonthlySnapshots();
-  const [reveal,setReveal]=useState(false); const vs=computeVybeScore(s),band=fullScoreBand(vs.overall),move=nextMoveForScore(vs);
+  const [reveal,setReveal]=useState(false); const [pdfBusy,setPdfBusy]=useState(false); const vs=computeVybeScore(s),band=fullScoreBand(vs.overall),move=nextMoveForScore(vs);
   const monthRows=[...snapshots].sort((a,b)=>a.month.localeCompare(b.month)).slice(-12);
   const nwPoints=monthRows.map(r=>({x:monthLabel(r.month).slice(0,3),y:r.totalAssets-r.liabilities})); const scorePoints=history.points.length?history.points.slice(-12).map(p=>({x:new Date(p.t).toLocaleDateString("en-IN",{month:"short"}),y:p.s})):[{x:"Now",y:vs.overall}];
   const previousMonth=monthRows.length>1?monthRows.at(-2):null,lastMonth=monthRows.at(-1),nwDelta=previousMonth&&lastMonth?pctChange(previousMonth.totalAssets-previousMonth.liabilities,lastMonth.totalAssets-lastMonth.liabilities):null;
@@ -33,7 +35,7 @@ export function MoneyDashboard() {
     <div className="page-wrap relative z-10 py-8 sm:py-12">
       <p className="statement-header">STATEMENT · {new Date().toLocaleDateString("en-IN",{month:"long",year:"numeric"}).toUpperCase()} · LAST UPDATED {dateLabel(s.savedAt).toUpperCase()}</p>
       <div className="mt-7 flex flex-wrap items-start justify-between gap-5"><div><h1 id="dash-title" className="type-display text-ink">{signedIn&&firstName?`Good ${greeting()}, ${firstName}.`:"Welcome back."}</h1><p className="mt-3 max-w-2xl type-body-lg text-ink-body">{scoreLine}</p></div><button type="button" onClick={()=>setReveal(v=>!v)} aria-pressed={reveal} className="inline-flex min-h-12 items-center gap-2 rounded-[10px] border border-line px-4 text-sm text-ink">{reveal?<EyeOff className="h-4 w-4"/>:<Eye className="h-4 w-4"/>}{reveal?"Hide amounts":"Show amounts"}</button></div>
-      <div className="mt-6 flex flex-wrap gap-3"><Link to="/plan" hash="chapter-3" className="btn-primary">Update this month&apos;s numbers <ArrowRight className="h-4 w-4"/></Link><Link to="/plan" className="btn-quiet">Open my plan</Link></div>
+      <div className="mt-6 flex flex-wrap gap-3"><Link to="/plan" hash="chapter-3" className="btn-primary">Update this month&apos;s numbers <ArrowRight className="h-4 w-4"/></Link><Link to="/plan" className="btn-quiet">Open my plan</Link>{signedIn?<Link to="/ask" className="btn-quiet"><MessageCircleQuestion className="h-4 w-4"/>Ask about my charts</Link>:null}<button type="button" disabled={pdfBusy} onClick={async()=>{setPdfBusy(true);try{await downloadDashboardPdf(buildDashboardSummary(s,history.points,snapshots),firstName)}finally{setPdfBusy(false)}}} className="btn-quiet"><FileDown className="h-4 w-4"/>{pdfBusy?"Preparing…":"Download PDF report"}</button></div>
       <p className="mt-5 type-label text-ink-soft">Full Vybe Score {vs.overall}{history.points.length>1?` · last check ${new Date(history.points.at(-1)?.t??Date.now()).toLocaleDateString("en-IN",{day:"numeric",month:"short"})}: ${history.points.at(-2)?.s} → ${vs.overall}`:""}</p>
       {dueForRecheck?<section aria-labelledby="review-title" className="mt-8 border-y border-line bg-sage-soft px-5 py-5"><p className="type-label text-sage">Month in review</p><h2 id="review-title" className="mt-2 type-card-title">A new month is ready for your check-in.</h2><dl className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-4"><div><dt>Score</dt><dd className="num">{scoreDelta===null?"—":`${scoreDelta>=0?"+":""}${scoreDelta}`}</dd></div><div><dt>Net worth</dt><dd className="num">{nwDelta===null?"—":`${nwDelta>=0?"+":""}${nwDelta.toFixed(1)}%`}</dd></div><div><dt>Savings rate</dt><dd className="num">{lastMonth?.monthlyIncome?`${Math.round((lastMonth.monthlyIncome-lastMonth.monthlyLivingCosts-lastMonth.monthlyEmis)/lastMonth.monthlyIncome*100)}%`:"—"}</dd></div><div><dt>Watch</dt><dd>{watch}</dd></div></dl><p className="mt-4 text-sm text-ink-soft">Comparisons use saved monthly checks only.</p><Link to="/plan" hash="chapter-3" className="mt-4 inline-flex text-sm font-semibold text-sage underline">Update this month&apos;s numbers →</Link></section>:null}
       <div className="mt-10 grid gap-x-8 lg:grid-cols-2">
