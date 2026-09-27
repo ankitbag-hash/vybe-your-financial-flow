@@ -21,7 +21,7 @@ export function LandingFAQ() {
           <li key={f.q}>
             <details className="group py-4">
               <summary className="flex cursor-pointer list-none items-center justify-between">
-                <span className="type-h3 pr-4 text-[19px] text-ink-body">{f.q}</span>
+                <span className="type-h3 pr-4 text-ink-body">{f.q}</span>
                 <span className="text-xl text-accent-forest transition-transform group-open:rotate-45">
                   +
                 </span>

@@ -40,7 +40,7 @@ export function ConsultationSection() {
 
         {/* Editorial pull-quote, not body text. */}
         <blockquote className="border-t border-line pt-4 md:rounded-3xl md:border md:bg-surface-cream md:p-7 sm:p-8">
-          <p className="hidden font-display text-[26px] leading-[1.15] text-accent-forest md:block sm:text-[32px]">
+          <p className="hidden type-h2 text-accent-forest md:block">
              Fifteen minutes, your plan on screen.
           </p>
           <p className="hidden mt-5 type-body text-ink-soft md:block">
