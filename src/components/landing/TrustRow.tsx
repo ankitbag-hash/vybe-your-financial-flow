@@ -1,12 +1,11 @@
 import { Surface } from "@/components/Surface";
-import { ShieldCheck, PhoneOff, Timer, Landmark, Laptop, Cloud } from "lucide-react";
+import { ShieldCheck, PhoneOff, Timer, Laptop, Cloud } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 
 const PROMISES = [
   { icon: Timer, text: "Your number in 60 seconds" },
   { icon: ShieldCheck, text: "No sign-up, no bank login" },
   { icon: PhoneOff, text: "Nobody here will ever call you" },
-  { icon: Landmark, text: "Rates from RBI, EPFO and SEBI sources" },
   { icon: Laptop, text: "Signed-out numbers stay on this device" },
   { icon: Cloud, text: "Account sync is optional and encrypted" },
 ];

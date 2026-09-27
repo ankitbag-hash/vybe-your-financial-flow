@@ -14,7 +14,7 @@ import { track } from "@/lib/analytics";
 import { EXAMPLE_ASSETS, EXAMPLE_PROFILE, EXAMPLE_RESULTS, formatExampleInr } from "@/lib/example-profile";
 import { nextMoveForScore } from "@/lib/next-move";
 import { useAuthSession } from "@/hooks/use-auth-session";
-import { LineChart, AllocationDonut } from "@/components/charts";
+import { LineChart, AllocationDonut, SignatureLine } from "@/components/charts";
 import { corpusAtAge } from "@/planner/math";
 import { MoneyDashboard } from "@/components/landing/MoneyDashboard";
 
@@ -82,7 +82,7 @@ export function HeroStory({ initialScore }: { initialScore?: number } = {}) {
   }, []);
 
   const hasSavedPlan = planner.userTouched;
-  const showPrivateSavedPlan = signedIn && hasSavedPlan;
+  const showPrivateSavedPlan = hasSavedPlan;
   const savedScore = useMemo(
     () => (hasSavedPlan ? Math.round(computeVybeScore(planner).overall) : null),
     [hasSavedPlan, planner],
@@ -120,10 +120,11 @@ export function HeroStory({ initialScore }: { initialScore?: number } = {}) {
       <section ref={heroRef} hidden={showPrivateSavedPlan || undefined} className="first-light-hero relative overflow-hidden">
 
         <div className="first-light-layer" aria-hidden="true" />
+        <SignatureLine score={EXAMPLE_RESULTS.full.overall} label="Example Full Vybe Score" />
         <div className="hero-opening page-wrap grid items-center gap-12 pb-16 pt-10 sm:pt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-10 lg:pb-24 lg:pt-20">
           <div className="relative z-10 min-w-0">
             <p className="hero-eyebrow eyebrow">VybeMoney · Financial health for India</p>
-            <h1 className="hero-headline mt-5 font-display text-[2.9rem] font-normal leading-[0.98] text-ink sm:text-[4.4rem] lg:text-[5.25rem]">
+            <h1 className="hero-headline mt-5 type-display text-ink">
               Your financial health.
               <br />
               <span className="italic text-sage">One number.</span>
@@ -188,7 +189,7 @@ export function HeroStory({ initialScore }: { initialScore?: number } = {}) {
                   exit={reduce ? undefined : { opacity: 0, x: -12 }}
                   transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
                 >
-                  <h2 className="font-display text-[26px] leading-tight text-ink sm:text-[30px]">
+                  <h2 className="type-quiz-question text-ink">
                     {labelFor(s.key, s.q)}
                   </h2>
                   <p className="mt-1.5 text-[14px] text-ink-soft">{s.hint}</p>

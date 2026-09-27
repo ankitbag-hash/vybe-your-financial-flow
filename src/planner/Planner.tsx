@@ -575,7 +575,7 @@ function DashboardModule() {
       <ModuleHead emoji="🏠" title="Where you stand" desc="One current snapshot, without repeated figures" />
       <div className="border-y border-line py-6">
         <p className="eyebrow">Net worth</p>
-        <p className="ledger-total num amount mt-2 inline-block text-4xl text-ink sm:text-5xl">{fmtINR(nw)}</p>
+        <p className="ledger-total num amount mt-2 inline-block type-score text-ink">{fmtINR(nw)}</p>
       </div>
       <dl className="mt-3 grid sm:grid-cols-2 sm:gap-x-8">
         <Stat label="Full Vybe Score" value={`${score.overall} · ${fullScoreBand(score.overall).label}`} sub="Seven-benchmark score" />
@@ -1914,7 +1914,7 @@ function XirrModule() {
           <CardTitle>Annualised return</CardTitle>
           {r != null ? (
             <div className="text-center py-6">
-          <div className="num text-6xl text-sage">{r.toFixed(2)}%</div>
+          <div className="num type-score text-sage">{r.toFixed(2)}%</div>
               <div className="text-xs text-ink-soft mt-2">across {s.xirrFlows.length} cashflows</div>
             </div>
           ) : (
@@ -1940,12 +1940,12 @@ function WrappedModule() {
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <Card>
           <div className="text-[10px] uppercase tracking-widest text-ink-soft">This month you saved</div>
-          <div className="num text-4xl mt-2 text-sage">{fmtINR(sav)}</div>
+          <div className="num type-score mt-2 text-sage">{fmtINR(sav)}</div>
           <div className="text-xs text-ink-soft mt-1">{s.monthlyIncome > 0 ? `${((sav / s.monthlyIncome) * 100).toFixed(0)}% rate` : ""}</div>
         </Card>
         <Card>
           <div className="text-[10px] uppercase tracking-widest text-ink-soft">This year you'll save</div>
-          <div className="num text-4xl mt-2 text-terracotta">{fmtINR(yearSav)}</div>
+          <div className="num type-score mt-2 text-terracotta">{fmtINR(yearSav)}</div>
           <div className="text-xs text-ink-soft mt-1">at current pace</div>
         </Card>
         <Card>
@@ -2340,7 +2340,7 @@ function WhatIfModule() {
         <Card>
           <CardTitle>Vybe Score</CardTitle>
           <div className="flex items-baseline gap-3">
-            <span className="num text-4xl text-sage">{Math.round(scenario.score.overall)}</span>
+            <span className="num type-score text-sage">{Math.round(scenario.score.overall)}</span>
             <span className="text-sm text-ink-soft">vs {Math.round(baseScore.overall)}</span>
           </div>
           <div className={`mt-2 inline-flex items-center gap-1 text-xs font-mono ${scoreDelta >= 0 ? "text-sage" : "text-terracotta"}`}>

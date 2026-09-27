@@ -41,6 +41,51 @@ export type Database = {
         }
         Relationships: []
       }
+      monthly_financial_snapshots: {
+        Row: {
+          created_at: string
+          id: string
+          liabilities: number
+          month: string
+          monthly_emis: number
+          monthly_income: number
+          monthly_living_costs: number
+          monthly_sips: number
+          score: number
+          total_assets: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          liabilities?: number
+          month: string
+          monthly_emis?: number
+          monthly_income?: number
+          monthly_living_costs?: number
+          monthly_sips?: number
+          score: number
+          total_assets?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          liabilities?: number
+          month?: string
+          monthly_emis?: number
+          monthly_income?: number
+          monthly_living_costs?: number
+          monthly_sips?: number
+          score?: number
+          total_assets?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       planner_state: {
         Row: {
           created_at: string

@@ -57,8 +57,6 @@ type Card = {
   applyUrl: string;
 };
 
-const LAST_VERIFIED = "September 2026";
-
 const CARDS: Card[] = [
   {
     slug: "hdfc-infinia",
@@ -406,7 +404,7 @@ function CreditCardsPage() {
             >
               Official page →
             </a>
-            <p className="mt-2 text-[10px] text-ink-soft">Last verified {LAST_VERIFIED} · Official issuer link · No affiliate or referral relationship.</p>
+            <p className="mt-2 text-[10px] text-ink-soft">Terms change often — confirm on the issuer&apos;s page before applying · No affiliate or referral relationship.</p>
           </article>
         ))}
       </section>

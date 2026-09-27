@@ -1,9 +1,9 @@
-import { LineChart, HBar } from "@/components/charts";
+import { LineChart, HBar, CashFlow } from "@/components/charts";
 import { useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { Surface } from "@/components/Surface";
-import { EXAMPLE_PROFILE, EXAMPLE_RESULTS, formatExampleInr } from "@/lib/example-profile";
+import { EXAMPLE_MONTHLY_EMIS, EXAMPLE_PROFILE, EXAMPLE_RESULTS, formatExampleInr, projectExampleAssets } from "@/lib/example-profile";
 import { usePlanner } from "@/planner/store";
 import { corpusAtAge, sipFV } from "@/planner/math";
 
@@ -121,34 +121,25 @@ function DeviceFrame({ kind, children }: { kind: "desktop" | "phone"; children: 
   );
 }
 
-function Bars({ values }: { values: number[] }) {
-  const max = Math.max(...values);
-  return (
-    <div className="flex h-24 items-end gap-1.5" aria-hidden>
-      {values.map((v, i) => <span key={i} className={`flex-1 rounded-t-sm ${i === values.length - 1 ? "bg-accent-forest" : "bg-surface-green-tint"}`} style={{ height: `${(v / max) * 100}%` }} />)}
-    </div>
-  );
-}
-
 function ShowcaseRow({ row, index, compact = false }: { row: Row; index: number; compact?: boolean }) {
-  const [value, setValue] = useState(index === 0 ? EXAMPLE_RESULTS.sip.extraMonthly : index === 1 ? 5 : index === 2 ? EXAMPLE_RESULTS.freeToSpend : EXAMPLE_RESULTS.monthlySavings);
-  const display = index === 0 ? `+${formatExampleInr(sipFV(value, EXAMPLE_RESULTS.sip.rate, EXAMPLE_RESULTS.sip.years))}` : index === 1 ? `Age ${60 - value}` : index === 2 ? formatExampleInr(value, 0) : `+${formatExampleInr(value, 0)}`;
+  const [value, setValue] = useState(index === 0 ? EXAMPLE_RESULTS.sip.extraMonthly : index === 1 ? 5 : index === 2 ? EXAMPLE_RESULTS.savedNotInvested : EXAMPLE_RESULTS.monthlySavings);
+  const display = index === 0 ? `+${formatExampleInr(sipFV(value, EXAMPLE_RESULTS.sip.rate, EXAMPLE_RESULTS.sip.years))}` : index === 1 ? `Age ${EXAMPLE_PROFILE.retireAge - value}` : index === 2 ? formatExampleInr(value, 0) : `+${formatExampleInr(value, 0)}`;
   const min = index === 0 ? 1000 : index === 1 ? 1 : index === 2 ? 5000 : 1000;
   const max = index === 0 ? 25000 : index === 1 ? 10 : index === 2 ? 50000 : 25000;
   const step = index === 0 ? 1000 : index === 1 ? 1 : index === 2 ? 1000 : 500;
-  return <div className={`grid items-center gap-8 ${compact ? "" : "lg:grid-cols-2 lg:gap-16"}`}><div className={index % 2 && !compact ? "lg:order-2" : ""}><h2 className="type-h2 text-ink-body">{row.q}</h2><p className="mt-3 max-w-md type-body text-ink-soft">{row.body}</p><label className="mt-5 block max-w-sm text-xs font-medium text-ink-soft"><span className="flex justify-between"><span>{index === 0 ? "Extra each month" : index === 1 ? "Years earlier" : index === 2 ? "Free to spend" : "Monthly change"}</span><span className="num amount text-ink">{index === 1 ? value : `₹${value.toLocaleString("en-IN")}`}</span></span><input className="vybe mt-3" type="range" min={min} max={max} step={step} value={value} onChange={(e) => setValue(Number(e.target.value))} /></label><Link to={row.to} className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent-forest underline underline-offset-4">Open the full calculator <ArrowRight className="h-4 w-4" /></Link></div><div className="relative"><DeviceFrame kind="desktop"><p className="type-label text-ink-soft">Example result · not a real user</p><p className="mt-3 text-xs uppercase text-ink-soft">{row.label}</p><p className="num ledger-total amount mt-1 inline-block text-3xl font-medium text-ink-body sm:text-4xl">{row.big}</p><p className="mt-2 text-xs text-ink-soft">{row.sub}<sup>1</sup></p><div className="mt-5 border-t border-line pt-4"><Bars values={row.bars} /></div><p className="mt-3 text-[10px] text-ink-soft">¹ Illustrative example; assumptions shown above.</p><div className="mt-4 border-t border-line pt-3"><p className="type-label text-ink-soft">{row.phoneLabel}</p><p className="num amount mt-1 text-xl text-accent-forest">{display}</p></div></DeviceFrame></div></div>;
+  const sipPoints=[0,4,8,12,16,20].map(years=>({x:`Yr ${years}`,y:sipFV(EXAMPLE_RESULTS.sip.monthly+value,EXAMPLE_RESULTS.sip.rate,years)}));
+  const fireAge=EXAMPLE_PROFILE.retireAge-value,fireYears=fireAge-EXAMPLE_PROFILE.age,firePoints=[0,5,10,15,20,fireYears].filter((v,i,a)=>v>=0&&v<=fireYears&&a.indexOf(v)===i).sort((a,b)=>a-b).map(years=>({x:`Age ${EXAMPLE_PROFILE.age+years}`,y:projectExampleAssets(years)}));
+  const nwPoints=Array.from({length:12},(_,i)=>({x:new Date(2025,9+i,1).toLocaleDateString("en-IN",{month:"short"}),y:EXAMPLE_RESULTS.netWorth+EXAMPLE_RESULTS.monthlySavings*i}));
+  const chart=index===0?<LineChart area label="Example SIP corpus: monthly contributions and compounded growth" points={sipPoints} format={formatExampleInr}/>:index===1?<LineChart label="Example projected net worth against the FIRE number" points={firePoints} target={EXAMPLE_RESULTS.fire.todayRupees} format={formatExampleInr}/>:index===2?<CashFlow income={EXAMPLE_PROFILE.takeHomePay} fixed={EXAMPLE_PROFILE.monthlyLivingExpenses} variable={EXAMPLE_MONTHLY_EMIS} investing={EXAMPLE_PROFILE.monthlySip} fmt={(n)=>formatExampleInr(n,0)}/>:<LineChart area label="Illustrative twelve-month net-worth projection" points={nwPoints} format={formatExampleInr}/>;
+  return <div className={`grid items-center gap-8 ${compact ? "" : "lg:grid-cols-2 lg:gap-16"}`}><div className={index % 2 && !compact ? "lg:order-2" : ""}><h2 className="type-h2 text-ink-body">{row.q}</h2><p className="mt-3 max-w-md type-body text-ink-soft">{row.body}</p><label className="mt-5 block max-w-sm text-xs font-medium text-ink-soft"><span className="flex justify-between"><span>{index === 0 ? "Extra each month" : index === 1 ? "Years earlier" : index === 2 ? "Saved—not invested" : "Monthly change"}</span><span className="num amount text-ink">{index === 1 ? value : `₹${value.toLocaleString("en-IN")}`}</span></span><input className="vybe mt-3" type="range" min={min} max={max} step={step} value={value} onChange={(e) => setValue(Number(e.target.value))} /></label><Link to={row.to} className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent-forest underline underline-offset-4">Open the full calculator <ArrowRight className="h-4 w-4" /></Link></div><div className="relative"><DeviceFrame kind="desktop"><p className="type-label text-ink-soft">Example result · not a real user</p><p className="mt-3 text-xs uppercase text-ink-soft">{row.label}</p><p className="num ledger-total amount mt-1 inline-block type-score font-medium text-ink-body">{row.big}</p><p className="mt-2 text-xs text-ink-soft">{row.sub}<sup>1</sup></p><div className="mt-5 border-t border-line pt-4">{chart}</div><p className="mt-3 text-[10px] text-ink-soft">¹ Illustrative example; assumptions shown above.</p><div className="mt-4 border-t border-line pt-3"><p className="type-label text-ink-soft">{row.phoneLabel}</p><p className="num amount mt-1 text-xl text-accent-forest">{display}</p></div></DeviceFrame></div></div>;
 }
 
-type Row = { q: string; body: string; to: string; cta: string; label: string; big: string; sub: string; phoneLabel: string; phoneBig: string; bars: number[] };
-const SIP_SERIES = [4, 8, 12, 16, 20].map((years) => sipFV(EXAMPLE_RESULTS.sip.monthly, EXAMPLE_RESULTS.sip.rate, years));
-const FIRE_SERIES = [5, 10, 15, 20, 25].map((years) => corpusAtAge(EXAMPLE_RESULTS.totalAssets, EXAMPLE_RESULTS.sip.monthly, 0, EXAMPLE_RESULTS.sip.rate, years));
-const BUDGET_SERIES = [EXAMPLE_PROFILE.monthlyLivingExpenses, EXAMPLE_PROFILE.monthlyEmis, EXAMPLE_PROFILE.monthlySip, EXAMPLE_RESULTS.freeToSpend];
-const NET_WORTH_SERIES = [0, 3, 6, 9, 12].map((months) => EXAMPLE_RESULTS.netWorth + EXAMPLE_RESULTS.monthlySavings * months);
+type Row = { q: string; body: string; to: string; cta: string; label: string; big: string; sub: string; phoneLabel: string; phoneBig: string };
 const ROWS: Row[] = [
-  { q: `What if you save ${formatExampleInr(EXAMPLE_RESULTS.sip.extraMonthly, 0)} more?`, body: "See how a slightly bigger SIP compounds into a different future.", to: "/sip-calculator", cta: "Open SIP calculator", label: "Corpus in 20 years", big: formatExampleInr(EXAMPLE_RESULTS.sip.corpus), sub: `${formatExampleInr(EXAMPLE_RESULTS.sip.monthly, 0)}/mo · ${EXAMPLE_RESULTS.sip.rate}% assumed · ${EXAMPLE_RESULTS.sip.years} years`, phoneLabel: `Extra from +${formatExampleInr(EXAMPLE_RESULTS.sip.extraMonthly, 0)}`, phoneBig: `+${formatExampleInr(EXAMPLE_RESULTS.sip.extraCorpus)}`, bars: SIP_SERIES },
-  { q: "Retire five years earlier?", body: "Find the number that makes work optional, and the date you reach it.", to: "/fire-calculator", cta: "Open FIRE calculator", label: "FIRE number", big: formatExampleInr(EXAMPLE_RESULTS.fire.todayRupees), sub: `${EXAMPLE_RESULTS.fire.multiple}× yearly expenses · today's rupees`, phoneLabel: "Projected at age 55", phoneBig: formatExampleInr(EXAMPLE_RESULTS.fire.projectedCorpus), bars: FIRE_SERIES },
-  { q: "Where did your money go?", body: "Split the month into needs, wants and future — and see what is truly free.", to: "/budget-planner", cta: "Open budget planner", label: "Free to spend", big: formatExampleInr(EXAMPLE_RESULTS.freeToSpend, 0), sub: "after living costs, EMIs and SIP", phoneLabel: "Saved this month", phoneBig: formatExampleInr(EXAMPLE_RESULTS.monthlySavings, 0), bars: BUDGET_SERIES },
-  { q: "Is your wealth actually growing?", body: "Track assets, loans and investments in one net-worth line.", to: "/net-worth-calculator", cta: "Open net worth", label: "Net worth", big: formatExampleInr(EXAMPLE_RESULTS.netWorth), sub: "assets minus liabilities", phoneLabel: "Monthly savings", phoneBig: `+${formatExampleInr(EXAMPLE_RESULTS.monthlySavings, 0)}`, bars: NET_WORTH_SERIES },
+  { q: `What if you save ${formatExampleInr(EXAMPLE_RESULTS.sip.extraMonthly, 0)} more?`, body: "See how a slightly bigger SIP compounds into a different future.", to: "/sip-calculator", cta: "Open SIP calculator", label: "Corpus in 20 years", big: formatExampleInr(EXAMPLE_RESULTS.sip.corpus), sub: `${formatExampleInr(EXAMPLE_RESULTS.sip.monthly, 0)}/mo · 12% a year, compounded monthly at the equivalent monthly rate · ${EXAMPLE_RESULTS.sip.years} years`, phoneLabel: `Extra from +${formatExampleInr(EXAMPLE_RESULTS.sip.extraMonthly, 0)}`, phoneBig: `+${formatExampleInr(EXAMPLE_RESULTS.sip.extraCorpus)}` },
+  { q: "Retire five years earlier?", body: "Find the number that makes work optional, and the date you reach it.", to: "/fire-calculator", cta: "Open FIRE calculator", label: "FIRE number", big: formatExampleInr(EXAMPLE_RESULTS.fire.todayRupees), sub: `${EXAMPLE_RESULTS.fire.multiple}× yearly living costs · today's rupees; projection uses class-specific returns`, phoneLabel: "Projected at age 55", phoneBig: formatExampleInr(EXAMPLE_RESULTS.fire.projectedCorpus) },
+  { q: "Where did your money go?", body: "Split the month into living costs, debt, investing and what remains saved.", to: "/budget-planner", cta: "Open budget planner", label: "Saved but not yet invested", big: formatExampleInr(EXAMPLE_RESULTS.savedNotInvested, 0), sub: "after living costs, amortised EMI and SIP", phoneLabel: "Saved but not yet invested", phoneBig: formatExampleInr(EXAMPLE_RESULTS.savedNotInvested, 0) },
+  { q: "Is your wealth actually growing?", body: "Track assets, loans and investments in one net-worth line.", to: "/net-worth-calculator", cta: "Open net worth", label: "Net worth", big: formatExampleInr(EXAMPLE_RESULTS.netWorth), sub: "assets minus liabilities · forward illustration, not history", phoneLabel: "Monthly savings", phoneBig: `+${formatExampleInr(EXAMPLE_RESULTS.monthlySavings, 0)}` },
 ];
 
 export function ShowcaseRows() {
@@ -169,7 +160,7 @@ export function ShowcaseRows() {
 export function Interlude() {
   return (
     <Surface surface="ink" grain className="lamplight" innerClassName="relative z-10 max-w-5xl mx-auto !py-16 sm:!py-40 text-center">
-      <p className="font-display text-5xl leading-[1.05] text-surface-cream sm:text-7xl lg:text-8xl">
+      <p className="type-h2 text-surface-cream">
          Your money isn't a spreadsheet. <span className="italic text-jade">It's a story.</span>
       </p>
     </Surface>
