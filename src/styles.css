@@ -600,6 +600,8 @@ input[type="range"].vybe.on-ink::-moz-range-thumb {
 @media (max-width: 767px) {
   :root { --type-display: 2.25rem; --type-h2: 1.75rem; --type-h3: 1.25rem; --type-score: 2.75rem; }
   .home-editorial h2 { font-size: var(--type-h2); line-height: 1.1; }
+  .home-editorial h2.type-quiz-question { font-size: var(--type-quiz-question); }
+  .home-editorial h2.type-card-title { font-size: var(--type-card-title); }
   .home-editorial h3 { line-height: 1.2; }
   .home-editorial section > div.py-14 { padding-top: 3rem; padding-bottom: 3rem; }
 }
