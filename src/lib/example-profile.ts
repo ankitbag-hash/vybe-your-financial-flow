@@ -14,10 +14,10 @@ export const EXAMPLE_PROFILE = {
     remainingYears: 3,
   },
   monthlySip: 25_000,
-  cashAndFd: 200_000,
+  cashAndFd: 300_000,
   investments: {
-    indianEquity: 2_409_000,
-    globalEquity: 803_000,
+    indianEquity: 2_550_000,
+    globalEquity: 850_000,
     debtAndBonds: 1_760_000,
     gold: 0,
     realEstateAndReits: 0,
