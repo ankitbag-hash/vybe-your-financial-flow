@@ -100,7 +100,7 @@ export async function downloadDashboardPdf(d: DashboardSummary, name: string | n
   text(name ? `${name}'s money dashboard` : "Your money dashboard", 22, INK, true);
   text(`Prepared ${today}. Figures come from your saved plan; projections are modelled, not promised.`, 9, SOFT);
 
-  section("Full Vybe Score", "Seven published benchmarks, weighted 0–100.");
+  section("Full Vybe Score", "Seven published benchmarks, weighted 0-100.");
   text(`${d.score} · ${d.band}`, 26, FOREST, true);
   text(`Next move: ${d.nextMove}`, 11);
 
@@ -113,7 +113,7 @@ export async function downloadDashboardPdf(d: DashboardSummary, name: string | n
   line("Net worth", inr(d.netWorth));
   line("Equity share (actual vs modelled target)", `${d.equityActual} vs ${d.equityTarget}`);
 
-  section("What moves your score?", "Each driver scored 0–100 against its benchmark. Clay marks drivers below 50.");
+  section("What moves your score?", "Each driver scored 0-100 against its benchmark. Clay marks drivers below 50.");
   bars(d.drivers.map((x) => ({ label: x.label, pct: x.score, value: `${x.actual}`, caution: x.score < 50 })));
 
   section("How has your score moved?", "Saved score checks only.");
@@ -137,7 +137,7 @@ export async function downloadDashboardPdf(d: DashboardSummary, name: string | n
   text(`• Today's assets ${inr(d.totalAssets)} plus ${inr(d.monthlySip)} a month in SIPs, stepped up ${d.sipStepup}% a year.`);
   text("• Growth shown at 8%, 10% and 12% a year — illustrative rates, not forecasts.");
   text(`• Required corpus uses today's monthly spending, ${d.inflation}% inflation and a ${d.postRetReturn}% post-retirement return.`);
-  text("• Equity target is a modelled rule of thumb: max(30%, 100 − age).");
+  text("• Equity target is a modelled rule of thumb: max(30%, 100 - age).");
 
   y += 10;
   text("This report explains your own numbers. It is planning guidance, not SEBI-registered advice, and not a recommendation to buy, sell or hold any investment.", 8, SOFT);
