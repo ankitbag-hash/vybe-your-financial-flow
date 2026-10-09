@@ -31,6 +31,7 @@ import { Route as HowYourDataIsStoredRouteImport } from './routes/how-your-data-
 import { Route as HouseholdRouteImport } from './routes/household'
 import { Route as FireCalculatorRouteImport } from './routes/fire-calculator'
 import { Route as DecideRouteImport } from './routes/decide'
+import { Route as CreditcardplannerRouteImport } from './routes/creditcardplanner'
 import { Route as CreditCardsRouteImport } from './routes/credit-cards'
 import { Route as ConsultationRouteImport } from './routes/consultation'
 import { Route as CoachRouteImport } from './routes/coach'
@@ -161,6 +162,11 @@ const DecideRoute = DecideRouteImport.update({
   path: '/decide',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CreditcardplannerRoute = CreditcardplannerRouteImport.update({
+  id: '/creditcardplanner',
+  path: '/creditcardplanner',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CreditCardsRoute = CreditCardsRouteImport.update({
   id: '/credit-cards',
   path: '/credit-cards',
@@ -269,6 +275,7 @@ export interface FileRoutesByFullPath {
   '/coach': typeof CoachRoute
   '/consultation': typeof ConsultationRoute
   '/credit-cards': typeof CreditCardsRoute
+  '/creditcardplanner': typeof CreditcardplannerRoute
   '/decide': typeof DecideRoute
   '/fire-calculator': typeof FireCalculatorRoute
   '/household': typeof HouseholdRoute
@@ -311,6 +318,7 @@ export interface FileRoutesByTo {
   '/coach': typeof CoachRoute
   '/consultation': typeof ConsultationRoute
   '/credit-cards': typeof CreditCardsRoute
+  '/creditcardplanner': typeof CreditcardplannerRoute
   '/decide': typeof DecideRoute
   '/fire-calculator': typeof FireCalculatorRoute
   '/household': typeof HouseholdRoute
@@ -355,6 +363,7 @@ export interface FileRoutesById {
   '/coach': typeof CoachRoute
   '/consultation': typeof ConsultationRoute
   '/credit-cards': typeof CreditCardsRoute
+  '/creditcardplanner': typeof CreditcardplannerRoute
   '/decide': typeof DecideRoute
   '/fire-calculator': typeof FireCalculatorRoute
   '/household': typeof HouseholdRoute
@@ -399,6 +408,7 @@ export interface FileRouteTypes {
     | '/coach'
     | '/consultation'
     | '/credit-cards'
+    | '/creditcardplanner'
     | '/decide'
     | '/fire-calculator'
     | '/household'
@@ -441,6 +451,7 @@ export interface FileRouteTypes {
     | '/coach'
     | '/consultation'
     | '/credit-cards'
+    | '/creditcardplanner'
     | '/decide'
     | '/fire-calculator'
     | '/household'
@@ -484,6 +495,7 @@ export interface FileRouteTypes {
     | '/coach'
     | '/consultation'
     | '/credit-cards'
+    | '/creditcardplanner'
     | '/decide'
     | '/fire-calculator'
     | '/household'
@@ -528,6 +540,7 @@ export interface RootRouteChildren {
   CoachRoute: typeof CoachRoute
   ConsultationRoute: typeof ConsultationRoute
   CreditCardsRoute: typeof CreditCardsRoute
+  CreditcardplannerRoute: typeof CreditcardplannerRoute
   DecideRoute: typeof DecideRoute
   FireCalculatorRoute: typeof FireCalculatorRoute
   HouseholdRoute: typeof HouseholdRoute
@@ -714,6 +727,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DecideRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/creditcardplanner': {
+      id: '/creditcardplanner'
+      path: '/creditcardplanner'
+      fullPath: '/creditcardplanner'
+      preLoaderRoute: typeof CreditcardplannerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/credit-cards': {
       id: '/credit-cards'
       path: '/credit-cards'
@@ -876,6 +896,7 @@ const rootRouteChildren: RootRouteChildren = {
   CoachRoute: CoachRoute,
   ConsultationRoute: ConsultationRoute,
   CreditCardsRoute: CreditCardsRoute,
+  CreditcardplannerRoute: CreditcardplannerRoute,
   DecideRoute: DecideRoute,
   FireCalculatorRoute: FireCalculatorRoute,
   HouseholdRoute: HouseholdRoute,
