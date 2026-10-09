@@ -1,4 +1,8 @@
 # Roadmap — Premium redesign (4 passes, stop for review after each)
+## Standalone Card Planner and beta labels
+- [x] Add static planner mappings without touching owner-managed HTML or planner data (HTML supplied separately by owner)
+- [x] Add nav/footer beta copy and scoped homepage highlight; verify desktop/mobile
+
 - [x] Pass 1: design system, nav, hero, stepped quiz, locked score state
 - [x] Pass 2: result (interpretation, Strength/Opportunity/Next move), "MY VYBE" share card, "Share My Vybe →", return loop
 - [x] Pass 3: homepage lower half incl. One Financial Home (Score→Plan→Track→Decide), less card-heavy

@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import { MarketingNav } from "@/components/MarketingNav";
 import { MarketingFooter } from "@/components/MarketingFooter";
 import { HeroStory } from "@/components/landing/HeroStory";
+import { CreditCardPlannerHighlight } from "@/components/landing/CreditCardPlannerHighlight";
 import { TrustRow } from "@/components/landing/TrustRow";
 import { ConsultationSection } from "@/components/landing/ConsultationSection";
 import { LandingFAQ } from "@/components/landing/LandingFAQ";
@@ -48,7 +49,10 @@ export const Route = createFileRoute("/")({
       { name: "twitter:image", content: `${SITE}/og.jpg` },
 
     ],
-    links: [{ rel: "canonical", href: `${SITE}/` }],
+    links: [
+      { rel: "canonical", href: `${SITE}/` },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Rozha+One&family=Anek+Latin:wght@400;500;600&display=swap" },
+    ],
     scripts: [
       {
         type: "application/ld+json",
@@ -104,6 +108,7 @@ function Landing() {
       {hasSavedPlan ? <MoneyDashboard /> : <>
       {/* 1 · Hero (wash) + 2 · Score reveal (ink) */}
       <HeroStory />
+      <CreditCardPlannerHighlight />
       <TrustRow />
       <ScoreMeaning />
       <FinancialHome />
