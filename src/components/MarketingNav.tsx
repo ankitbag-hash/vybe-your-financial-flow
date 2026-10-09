@@ -231,7 +231,11 @@ export function MarketingNav() {
                 <div key={g.group} className="mt-6">
                   <div className="px-1 pb-2 text-[10px] font-medium uppercase tracking-[0.16em] text-ink-soft">{g.group}</div>
                   <div className="grid grid-cols-2 gap-x-2 border-t border-line">
-                    {g.items.map((i) => (
+                    {g.items.map((i) => i.plain ? (
+                      <a key={i.to} href={i.to} className="flex min-h-[48px] items-center border-b border-line px-1 text-[15px] text-ink">
+                        {i.label}
+                      </a>
+                    ) : (
                       <Link key={i.to} to={i.to} className="flex min-h-[48px] items-center border-b border-line px-1 text-[15px] text-ink">
                         {i.label}
                       </Link>
