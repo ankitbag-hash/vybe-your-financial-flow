@@ -165,7 +165,13 @@ export function MarketingNav() {
         </nav>
 
         <div className="col-span-3 row-start-2 flex items-center justify-end gap-2 pb-2 lg:col-span-1 lg:col-start-3 lg:row-start-1 lg:pb-0">
-           <div className="hidden lg:block"><PlainToggle /></div>
+          <div className="hidden lg:block"><PlainToggle /></div>
+          <a
+            href="/creditcardplanner"
+            className="inline-flex h-11 items-center rounded-[10px] border border-line px-4 text-[13px] text-ink-soft transition-colors hover:text-ink"
+          >
+            Card planner
+          </a>
           <div className="hidden sm:block"><AuthMenu /></div>
           <Link
             to={hasPlan ? "/plan" : "/"}
@@ -220,6 +226,7 @@ export function MarketingNav() {
                 <Link to="/vybe-score" className="rounded-2xl border border-line px-4 py-4 text-[15px] text-ink">Vybe Score</Link>
                 <Link to="/plan" className="rounded-2xl border border-line px-4 py-4 text-[15px] text-ink">Plan</Link>
               </div>
+              <a href="/creditcardplanner" className="mt-2 flex min-h-[48px] items-center justify-between rounded-2xl border border-line px-4 text-[15px] text-ink">Credit Card Planner<span aria-hidden>→</span></a>
               {[...TOOL_GROUPS, { group: "Learn", items: LEARN }].map((g) => (
                 <div key={g.group} className="mt-6">
                   <div className="px-1 pb-2 text-[10px] font-medium uppercase tracking-[0.16em] text-ink-soft">{g.group}</div>
