@@ -71,8 +71,8 @@ a{color:var(--gold-2);text-underline-offset:2px}
 svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 
 /* App frame */
-.app{max-width:760px;margin-inline:auto;padding-inline:16px;padding-block:14px calc(var(--tabh) + 34px + env(safe-area-inset-bottom,0px))}
-.app.wide{max-width:1120px}
+.app{max-width:1040px;margin-inline:auto;padding-inline:16px;padding-block:14px calc(var(--tabh) + 34px + env(safe-area-inset-bottom,0px))}
+.app.wide{max-width:1320px}
 .view{display:flex;flex-direction:column;gap:18px}
 .view>*{min-width:0}
 
@@ -500,6 +500,19 @@ dialog.dlg[open]{animation:sheetUp .24s cubic-bezier(.2,.8,.2,1)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .bk{display:inline-flex;align-items:center;justify-content:center;font:700 9.5px/1 'Anek Latin',system-ui,sans-serif;letter-spacing:.05em;padding:3px 5px 2px;border-radius:4px;background:var(--bk);color:#fff;margin-right:7px;vertical-align:.12em;flex:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
 .art .a-bank{opacity:1}.art .a-bank .bk{font-size:6.4cqi;padding:1cqi 1.6cqi .7cqi;border-radius:1.2cqi;margin:0}
+@media (min-width:960px){
+ .cats{grid-auto-flow:row;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));overflow:visible;margin-inline:0;padding-inline:2px}
+ .sp{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.45fr);gap:4px 28px;align-items:center;padding:18px 22px}
+ .sp-out,.sp-out.idle{margin-top:0;padding-top:0;border-top:0}
+ .sp-out{grid-template-columns:minmax(0,1fr) auto}
+}
+.sgrp .sp + .sp{margin-top:14px}
+.sp-tip.up::before{content:"✦";color:var(--gold);margin-right:7px}
+.sp-tip.lose::before{content:"!";display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--bad);color:var(--bg);font-weight:700;font-size:11px;margin-right:7px}
+.rbar{max-width:240px}
+.per{display:inline-flex;gap:4px;padding:3px;border-radius:999px;border:1px solid var(--line-2);background:var(--bg-2)}
+.per button{border:0;background:none;padding:6px 12px;border-radius:999px;font-size:13px;color:var(--ink-3)}
+.per button[aria-pressed="true"]{background:var(--gold);color:var(--on-gold);font-weight:600}
 </style>
 
 </head>
@@ -509,8 +522,8 @@ dialog.dlg[open]{animation:sheetUp .24s cubic-bezier(.2,.8,.2,1)}
     <a href="#home" data-tab="home"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 4l8.5 6.5V20a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
     <a href="#cards" data-tab="cards"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h13A2.5 2.5 0 0 1 21 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5zM3 10h18M7 15h3"/></svg><span>Cards</span><span class="tb-n" id="tbN" hidden></span></a>
     <a href="#spends" data-tab="spends"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h10M7 9h10M7 4.5h3.2a4.5 4.5 0 0 1 0 9H7l7.5 6.5"/></svg><span>Spends</span></a>
-    <a href="#travel" data-tab="travel"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8c.8 0 1.3.9 1.3 2v5.1l7.2 4.2v1.8l-7.2-2.2v4.6l2.2 1.7v1.4L12 20.6l-3.5.8V20l2.2-1.7v-4.6l-7.2 2.2v-1.8l7.2-4.2V4.8c0-1.1.5-2 1.3-2z"/></svg><span>Travel</span></a>
-    <a href="#plan" data-tab="plan"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6H20M9.5 12H20M9.5 18H20M4 6l1.2 1.2L7.5 5M4 12l1.2 1.2L7.5 11M4 18l1.2 1.2L7.5 17"/></svg><span>Plan</span></a>
+        <a href="#plan" data-tab="plan"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6H20M9.5 12H20M9.5 18H20M4 6l1.2 1.2L7.5 5M4 12l1.2 1.2L7.5 11M4 18l1.2 1.2L7.5 17"/></svg><span>Best cards</span></a>
+<a href="#travel" data-tab="travel"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8c.8 0 1.3.9 1.3 2v5.1l7.2 4.2v1.8l-7.2-2.2v4.6l2.2 1.7v1.4L12 20.6l-3.5.8V20l2.2-1.7v-4.6l-7.2 2.2v-1.8l7.2-4.2V4.8c0-1.1.5-2 1.3-2z"/></svg><span>Redeem</span></a>
   </div>
 </nav>
 
@@ -525,8 +538,8 @@ dialog.dlg[open]{animation:sheetUp .24s cubic-bezier(.2,.8,.2,1)}
     <section class="view" id="v-travel" data-view="travel" aria-labelledby="t-travel" hidden>
       <div class="vhd">
         <div class="vhd-t">
-          <p class="kick">Redeem</p>
-          <h1 class="title" id="t-travel">Turn points into trips</h1>
+          <p class="kick">Redeem and transfer</p>
+          <h1 class="title" id="t-travel">Use your points well</h1>
         </div>
         <button class="avatar" type="button" data-settings aria-label="Settings and point values"></button>
       </div>
@@ -547,13 +560,13 @@ dialog.dlg[open]{animation:sheetUp .24s cubic-bezier(.2,.8,.2,1)}
     <section class="view" id="v-plan" data-view="plan" aria-labelledby="t-plan" hidden>
       <div class="vhd">
         <div class="vhd-t">
-          <p class="kick">Your plan</p>
-          <h1 class="title" id="t-plan">The four-card strategy</h1>
+          <p class="kick">Cards worth getting</p>
+          <h1 class="title" id="t-plan">Best cards for you</h1>
         </div>
         <button class="avatar" type="button" data-settings aria-label="Settings and point values"></button>
       </div>
       <div class="subnav" role="group" aria-label="Plan views">
-        <button type="button" data-sub="build">Strategy</button>
+        <button type="button" data-sub="build">Cards to get</button>
         <button type="button" data-sub="route">By category</button>
         <button type="button" data-sub="accelerate">Accelerate</button>
         <button type="button" data-sub="offers">Offers</button>
@@ -1453,7 +1466,7 @@ const ENG = (() => {
   function msEvents(cfg, c) {
     const pv = pvOf(cfg, c), ev = [];
     (c.ms || []).forEach(m => ev.push({ at: m.at, v: m.pts ? m.pts * pv : m.cash }));
-    if (c.fee && c.waiver && !c.relWaived) {
+    if (c.fee && c.waiver && !c.relWaived && !(cfg.ltf && cfg.ltf[c.id])) {
       const fw = c.fee * 1.18 - (c.renewPts ? c.renewPts * pv : 0);
       if (fw > 0) ev.push({ at: c.waiver, v: fw });
     }
@@ -1621,7 +1634,7 @@ const ENG = (() => {
   }
 
   function feeCalc(cfg, c, yr) {
-    if (!c.fee) return { fee: 0, waived: true, renew: 0, note: 'Lifetime free' };
+    if (!c.fee || (cfg.ltf && cfg.ltf[c.id])) return { fee: 0, waived: true, renew: 0, note: 'Lifetime free' };
     if (c.relWaived) return { fee: 0, waived: true, renew: 0, note: 'Waived for the banking relationship' };
     if (c.waiver && yr >= c.waiver) return { fee: 0, waived: true, renew: 0, note: 'Waived: spend clears ' + shortL(c.waiver) };
     const fee = c.fee * 1.18;
@@ -2057,7 +2070,7 @@ const DEF = () => ({
   v: 5, spend: Object.assign({}, PRESETS.pro.s), preset: 'pro', held: [], find: '', bank: 'All', pvMore: false, name: '',
   gates: { hdfc: false, icici: false, hsbcPremier: false, axisBurgundy: false, axisInvite: false, business: false },
   mode: 'around', max: 4, val: 'simple', pv: pvPreset('simple'), pump: 'hpcl', prime: true, hdfcRel: false,
-  onb: false, theme: 'system', pick: {}, sub: { travel: 'points', plan: 'build' }, use: 'portal', bal: {}, prog: {},
+  onb: false, theme: 'system', per: 'm', ltf: {}, pick: {}, sub: { travel: 'points', plan: 'build' }, use: 'portal', bal: {}, prog: {},
   checks: {}, route: { g: 'All', open: 'hotels' },
   xf: { src: '', amt: 50000, partner: 0 }, fly: { dest: 'europe', fare: 250000, tax: 15000 },
   stay: { rate: 12000, nights: 2, ppv: 2, mcash: 25000, mpts: 40000 },
@@ -2277,6 +2290,9 @@ function statusTag(c) {
 
 /* ---------- Per-spend picks ---------- */
 const spendOf = cat => Math.max(0, +S.spend[cat] || 0);
+const PK = () => S.per === 'y' ? 12 : 1;
+const perWord = () => S.per === 'y' ? 'a year' : 'a month';
+const perToggle = () => `<span class="per" role="group" aria-label="Enter spends per"><button type="button" data-per="m" aria-pressed="${S.per !== 'y'}">Monthly</button><button type="button" data-per="y" aria-pressed="${S.per === 'y'}">Yearly</button></span>`;
 function spendIds() {
   const held = S.held.filter(id => CARD[id]);
   if (held.length) return held;
@@ -2468,7 +2484,7 @@ function renderHome() {
 
   // step 1 first: the wallet
   const wallet = held.length
-    ? `<div class="sec-h"><h2>Your wallet</h2><a class="more" href="#cards">Edit cards</a></div>
+    ? `<div class="sec-h"><h2>Your wallet</h2><span><button class="linkbtn" type="button" data-wizard style="margin-right:14px">Quick setup</button><a class="more" href="#cards">Edit cards</a></span></div>
        <div class="wallet-strip" role="list" aria-label="Cards you hold">${held.map(id => `<a class="ws-card" role="listitem" href="#cards" aria-label="${esc(CARD[id].name)}">${artHTML(CARD[id])}</a>`).join('')}</div>`
     : `<div class="sheet"><span class="step-pill"><b>1</b> Start here</span><h2 class="h3">Which cards do you have?</h2><p class="sub">Tap the cards in your wallet. Then enter your monthly spends and the ledger shows the points and value each one earns on its best card.</p>
        <div class="setup" style="margin-top:14px"><a href="#cards"><span class="n">1</span><b>Your cards</b><small>None added yet</small></a><a href="#spends" class="done"><span class="n">2</span><b>Your spends</b><small>${lakh(totSpend())} a month, sample profile</small></a></div></div>`;
@@ -2731,14 +2747,15 @@ function renderSpends() {
   const el = $('#v-spends');
   const rows = g => CATS.filter(c => c.g === g).map(c => {
     const o = rowOut(c.id);
-    return `<div class="sp" id="row-${c.id}"><div class="sp-top"><span class="sp-ic">${icon(c.id)}</span><label class="sp-nm" for="sp-${c.id}">${esc(c.name)}${c.hint ? `<small>${esc(c.hint)}</small>` : ''}</label><div class="money"><span aria-hidden="true">₹</span><input id="sp-${c.id}" data-sp="${c.id}" inputmode="numeric" autocomplete="off" value="${num(spendOf(c.id))}" aria-describedby="out-${c.id}"></div></div><div class="sp-out${o.idle ? ' idle' : ''}" id="out-${c.id}">${o.html}</div></div>`;
+    return `<div class="sp" id="row-${c.id}"><div class="sp-top"><span class="sp-ic">${icon(c.id)}</span><label class="sp-nm" for="sp-${c.id}">${esc(c.name)}${c.hint ? `<small>${esc(c.hint)}</small>` : ''}</label><div class="money"><span aria-hidden="true">₹</span><input id="sp-${c.id}" data-sp="${c.id}" inputmode="numeric" autocomplete="off" value="${num(Math.round(spendOf(c.id) * PK()))}" aria-describedby="out-${c.id}"></div></div><div class="sp-out${o.idle ? ' idle' : ''}" id="out-${c.id}">${o.html}</div></div>`;
   }).join('');
   el.innerHTML = `
   <div class="vhd">
-    <div class="vhd-t"><span class="step-pill"><b>2</b>Your spends</span><h1 class="title" id="t-spends">What do you spend each month?</h1><p class="lede">Every spend shows its points and rupee value on the best card ${S.held.length ? 'in your wallet' : 'in the recommended stack'}. Tap the card to compare the others.</p></div>
+    <div class="vhd-t"><span class="step-pill"><b>2</b>Your spends</span><h1 class="title" id="t-spends">What do you spend?</h1><p class="lede">Every spend shows its points and rupee value on the best card ${S.held.length ? 'in your wallet' : 'in the recommended stack'}. Tap the card to compare the others.</p></div>
     <button class="avatar" type="button" data-settings aria-label="Settings and point values"></button>
   </div>
   <div class="sum" id="spSum" aria-live="polite">${sumHTML()}</div>
+  <div class="between" style="flex-wrap:wrap;gap:10px"><span class="small">Enter each spend as a monthly or yearly amount. Rewards always show per year.</span>${perToggle()}</div>
   ${usePanel()}
   ${worthHTML(5)}
   ${S.held.length ? '' : `<p class="note">No cards in your wallet yet, so these use the recommended stack. <a href="#cards">Add your cards</a> to see your own numbers.</p>`}
@@ -2746,9 +2763,9 @@ function renderSpends() {
     <p class="small" style="margin:0 2px 8px">Start from a profile, then overwrite it with your own three-month averages.</p>
     <div class="chips scroll" role="group" aria-label="Spend profiles">${Object.entries(PRESETS).map(([k, p]) => `<button class="chip" type="button" data-preset="${k}" aria-pressed="${S.preset === k}">${esc(p.label)}</button>`).join('')}</div>
   </div>
-  ${GROUPS.map(g => `<div class="sgrp"><div class="sgrp-h"><h2>${g}</h2><span class="num" data-gtot="${g}">${lakh(groupTot(g))} a month</span></div>${rows(g)}</div>`).join('')}
+  ${GROUPS.map(g => `<div class="sgrp"><div class="sgrp-h"><h2>${g}</h2><span class="num" data-gtot="${g}">${lakh(groupTot(g) * PK())} ${perWord()}</span></div>${rows(g)}</div>`).join('')}
   <p class="small" style="margin:0 2px">Points are valued ${esc(valNote())}. <button class="linkbtn" type="button" data-settings-open>Change point values</button></p>
-  <a class="btn block" href="#plan">See your four-card plan</a>`;
+  <a class="btn block" href="#plan">See the best cards for you</a>`;
   fillAvatars(el);
 }
 function patchSpends(except) {
@@ -2767,11 +2784,11 @@ function bindSpends() {
   el.addEventListener('input', e => {
     const t = e.target;
     if (!t.dataset.sp) return;
-    S.spend[t.dataset.sp] = parseNum(t.value);
+    S.spend[t.dataset.sp] = parseNum(t.value) / PK();
     if (S.preset) { S.preset = null; $$('[data-preset]', el).forEach(b => b.setAttribute('aria-pressed', 'false')); }
     computeSP(); patchSpends(); recomputeSoon();
   });
-  el.addEventListener('focusout', e => { const t = e.target; if (t.dataset.sp) t.value = num(spendOf(t.dataset.sp)); });
+  el.addEventListener('focusout', e => { const t = e.target; if (t.dataset.sp) t.value = num(Math.round(spendOf(t.dataset.sp) * PK())); });
   el.addEventListener('focusin', e => { const t = e.target; if (t.dataset.sp && t.select) setTimeout(() => t.select(), 0); });
   el.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
@@ -2916,6 +2933,8 @@ function bindSettings() {
 /* ================= Plan: strategy ================= */
 function renderBuild() {
   const B = R.best, el = $('#buildOut');
+  const needSetup = !S.held.length || !CATS.some(c => spendOf(c.id) > 0);
+  if (needSetup) { el.innerHTML = `<div class="sheet"><h2 class="h3">First, tell us your cards and spends</h2><p class="sub">Suggestions are based on what you already hold and what you spend, so they are only accurate once both are filled in.</p><div class="row" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn" type="button" data-wizard>Quick setup</button><a class="btn ghost" href="#cards">Add cards</a><a class="btn ghost" href="#spends">Enter spends</a></div></div>`; return; }
   B.per.forEach(p => { p.label = p.yrSpend < 1 ? 'Idle' : p.role.role; });
   const deck = B.per.slice().reverse();
   const fan = deck.map((p, i) => {
@@ -3687,27 +3706,29 @@ function bindImplement() {
 
 /* ---------- Boot ---------- */
 /* ---------- First-run setup: cards, then points use, then spends ---------- */
+const ELIG = [['hdfc', 'Annual income above ₹24 lakh, or you already hold HDFC Infinia or Diners Black'], ['hsbcPremier', 'Net salary above ₹3 lakh a month credited to HSBC, or ₹40–50 lakh kept with HSBC'], ['axisBurgundy', 'Net salary above ₹3 lakh a month credited to Axis, or ₹10 lakh average balance with Axis'], ['icici', 'ICICI private banking customer (for Emeralde Private Metal or Times Black)'], ['axisInvite', 'You have an invite for Axis Reserve or Olympus'], ['business', 'You run a GST-registered business (for business cards)']];
 let WZ = 0;
 function wizHTML() {
-  const steps = ['Welcome', 'Your cards', 'Your points', 'Your spends'];
+  const steps = ['Welcome', 'Your cards', 'Your spends', 'Your points'];
   const prog = `<div class="small" style="margin:0 0 12px">Step ${WZ + 1} of 4: ${steps[WZ]}</div>`;
   let body = '';
   if (WZ === 0) {
-    body = `<p class="sub" style="margin:0 0 14px">Four quick steps: your name, the cards you hold, how you use points, and what you spend. Everything stays in this browser.</p><label class="lbl" for="wzName">What should we call you?</label><input class="inp" id="wzName" data-wz-name autocomplete="given-name" maxlength="24" placeholder="Your first name" value="${esc(S.name || '')}">`;
+    body = `<p class="sub" style="margin:0 0 14px">Four quick steps: you, the cards you hold, what you spend, and how you use points. Everything stays in this browser.</p><label class="lbl" for="wzName">What should we call you?</label><input class="inp" id="wzName" data-wz-name autocomplete="given-name" maxlength="24" placeholder="Your first name" value="${esc(S.name || '')}"><h3 class="h3" style="margin:22px 0 4px">Card eligibility</h3><p class="small" style="margin:0 0 10px">Tick what applies so we only suggest cards you can get. Leave blank if unsure.</p><div class="stack" style="gap:8px">${ELIG.map(q => `<button class="chip" style="text-align:left;padding:11px 14px;border-radius:14px;white-space:normal;line-height:1.35" type="button" data-wz-gate="${q[0]}" aria-pressed="${!!S.gates[q[0]]}">${esc(q[1])}</button>`).join('')}</div>`;
   } else if (WZ === 1) {
     const banks = [...new Set(CARDS.map(c => c.bank))];
     body = `<p class="sub" style="margin:0 0 12px">Tap every card you hold. You can add cards you don't have later; the app will suggest them.</p>` +
-      banks.map(b => `<p class="small" style="margin:12px 0 6px">${bankBadge(b)}<b>${esc(b)}</b></p><div class="chips">${CARDS.filter(c => c.bank === b).map(c => `<button class="chip" type="button" data-wz-card="${c.id}" aria-pressed="${S.held.includes(c.id)}">${esc(c.short)}</button>`).join('')}</div>`).join('');
-  } else if (WZ === 2) {
-    body = `<p class="sub" style="margin:0 0 12px">How do you redeem points? This sets what each point is worth. If you stay at Accor hotels, HSBC and Axis points are worth about ₹2 each instead of ₹1.</p><div class="stack" style="gap:8px">${USES.map(x => `<button class="chip" style="text-align:left;padding:12px 14px;border-radius:14px" type="button" data-wz-use="${x[0]}" aria-pressed="${S.use === x[0]}"><b>${esc(x[1])}</b><br><span class="small">${esc(x[2])}</span></button>`).join('')}</div>`;
+      banks.map(b => `<p class="small" style="margin:12px 0 6px">${bankBadge(b)}<b>${esc(b)}</b></p><div class="chips">${CARDS.filter(c => c.bank === b).map(c => `<button class="chip" type="button" data-wz-card="${c.id}" aria-pressed="${S.held.includes(c.id)}">${esc(c.short)}</button>`).join('')}</div>`).join('') + `<h3 class="h3" style="margin:22px 0 4px">Lifetime free for you?</h3><p class="small" style="margin:0 0 8px">Tick any card you hold with no annual fee, so its fee is not counted.</p><div class="chips" id="wzLtf">${ltfChips()}</div>`;
+  } else if (WZ === 3) {
+    body = `<p class="sub" style="margin:0 0 12px">How do you redeem points? This sets what each point is worth. If you stay at Accor hotels, HSBC and Axis points are worth about ₹2 each instead of ₹1.</p><div class="stack" style="gap:8px">${USES.map(x => `<button class="chip" style="text-align:left;padding:12px 14px;border-radius:14px;white-space:normal" type="button" data-wz-use="${x[0]}" aria-pressed="${S.use === x[0]}"><b>${esc(x[1])}</b><br><span class="small">${esc(x[2])}</span></button>`).join('')}</div>`;
   } else {
     const gs = [...new Set(CATS.map(c => c.g))];
-    body = `<p class="sub" style="margin:0 0 6px">Monthly amounts. Leave a row at 0 if it doesn't apply. Start from a typical profile if it helps:</p><div class="chips" style="margin-bottom:6px">${Object.entries(PRESETS).map(([k, p]) => `<button class="chip" type="button" data-wz-preset="${k}">${esc(p.label)}</button>`).join('')}</div>` +
-      gs.map(g => `<p class="small" style="margin:14px 0 6px"><b>${esc(g)}</b></p>` + CATS.filter(c => c.g === g).map(c => `<div style="display:flex;gap:10px;align-items:center;justify-content:space-between;margin:6px 0"><label for="wz-${c.id}" style="min-width:0;flex:1">${esc(c.name)}</label><div class="money" style="flex:0 0 132px"><span aria-hidden="true">₹</span><input id="wz-${c.id}" data-wz-sp="${c.id}" inputmode="numeric" autocomplete="off" value="${num(spendOf(c.id))}"></div></div>`).join('')).join('');
+    body = `<p class="sub" style="margin:0 0 6px">How much do you spend on each? Choose monthly or yearly amounts; leave a row at 0 if it doesn't apply.</p><div style="margin:4px 0 10px">${perToggle()}</div><p class="small" style="margin:0 0 6px">Or start from a typical profile:</p><div class="chips" style="margin-bottom:6px">${Object.entries(PRESETS).map(([k, p]) => `<button class="chip" type="button" data-wz-preset="${k}">${esc(p.label)}</button>`).join('')}</div>` +
+      gs.map(g => `<p class="small" style="margin:14px 0 6px"><b>${esc(g)}</b></p>` + CATS.filter(c => c.g === g).map(c => `<div style="display:flex;gap:10px;align-items:center;justify-content:space-between;margin:6px 0"><label for="wz-${c.id}" style="min-width:0;flex:1">${esc(c.name)}</label><div class="money" style="flex:0 0 132px"><span aria-hidden="true">₹</span><input id="wz-${c.id}" data-wz-sp="${c.id}" inputmode="numeric" autocomplete="off" value="${num(Math.round(spendOf(c.id) * PK()))}"></div></div>`).join('')).join('');
   }
   const nav = `<div style="display:flex;gap:10px;margin-top:18px;position:sticky;bottom:0;padding:22px 0 10px;background:linear-gradient(var(--bar0),var(--panel) 40%)">${WZ ? '<button class="btn ghost" type="button" data-wz-back>Back</button>' : '<button class="btn ghost" type="button" data-wz-skip>Skip setup</button>'}<button class="btn" style="flex:1" type="button" data-wz-next>${WZ < 3 ? 'Next' : 'Open my ledger'}</button></div>`;
   return dlgHead('wizT', 'Set up your ledger', '') + prog + body + nav;
 }
+function ltfChips() { const h = S.held.filter(id => CARD[id] && CARD[id].fee); return h.length ? h.map(id => `<button class="chip" type="button" data-wz-ltf="${id}" aria-pressed="${!!S.ltf[id]}">${esc(CARD[id].short)}</button>`).join('') : '<span class="small">Select cards above first.</span>'; }
 function openWizard(step) { WZ = step || 0; $('#wizIn').innerHTML = wizHTML(); openDlg('wizDlg'); }
 function wizDraw() { const d = $('#wizIn'); d.innerHTML = wizHTML(); d.scrollTop = 0; const p = d.closest('dialog'); if (p) p.scrollTop = 0; }
 function wizDone() {
@@ -3718,10 +3739,12 @@ function wizDone() {
 function bindWizard() {
   const d = $('#wizIn');
   d.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.hasAttribute('data-wz-name')) { e.preventDefault(); WZ = 1; wizDraw(); } });
-  d.addEventListener('input', e => { const t = e.target; if (t.hasAttribute('data-wz-name')) { S.name = t.value.slice(0, 24); dirty.home = true; return; } if (t.dataset.wzSp) S.spend[t.dataset.wzSp] = parseNum(t.value); });
+  d.addEventListener('input', e => { const t = e.target; if (t.hasAttribute('data-wz-name')) { S.name = t.value.slice(0, 24); dirty.home = true; return; } if (t.dataset.wzSp) S.spend[t.dataset.wzSp] = parseNum(t.value) / PK(); });
   d.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
-    if (b.dataset.wzCard) { toggleHeld(b.dataset.wzCard); b.setAttribute('aria-pressed', String(S.held.includes(b.dataset.wzCard))); return; }
+    if (b.dataset.wzCard) { toggleHeld(b.dataset.wzCard); b.setAttribute('aria-pressed', String(S.held.includes(b.dataset.wzCard))); const l = $('#wzLtf'); if (l) l.innerHTML = ltfChips(); return; }
+    if (b.dataset.wzLtf) { S.ltf[b.dataset.wzLtf] = !S.ltf[b.dataset.wzLtf]; b.setAttribute('aria-pressed', String(!!S.ltf[b.dataset.wzLtf])); return; }
+    if (b.dataset.wzGate) { S.gates[b.dataset.wzGate] = !S.gates[b.dataset.wzGate]; b.setAttribute('aria-pressed', String(!!S.gates[b.dataset.wzGate])); return; }
     if (b.dataset.wzUse) { applyUse(b.dataset.wzUse); $$('[data-wz-use]', d).forEach(x => x.setAttribute('aria-pressed', String(x === b))); return; }
     if (b.dataset.wzPreset) { S.preset = b.dataset.wzPreset; S.spend = Object.assign({}, PRESETS[b.dataset.wzPreset].s); S.acc.v = null; wizDraw(); return; }
     if (b.hasAttribute('data-wz-back')) { WZ--; wizDraw(); return; }
@@ -3744,6 +3767,7 @@ function boot() {
   // shared controls
   document.addEventListener('click', e => {
     const s = e.target.closest('[data-settings]'); if (s) { openSettings(); return; }
+    const pr = e.target.closest('[data-per]'); if (pr) { S.per = pr.dataset.per; saveSoon(); if ($('#wizDlg').open && WZ === 2) { wizDraw(); } dirty.spends = true; if (tab === 'spends') renderSpends(); return; }
     const th = e.target.closest('[data-theme-set]'); if (th) { S.theme = th.dataset.themeSet; applyTheme(); $$('[data-theme-set]').forEach(x => x.setAttribute('aria-pressed', String(x === th))); saveSoon(); return; }
     const wz = e.target.closest('[data-wizard]'); if (wz) { openWizard(0); return; }
     const u = e.target.closest('[data-use]'); if (u) { applyUse(u.dataset.use); return; }
