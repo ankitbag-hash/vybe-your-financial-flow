@@ -11,7 +11,7 @@ import { PrivacyToggle } from "@/components/PrivacyToggle";
  * Premium, restrained header. Four entries plus one always-visible CTA.
  * Every tool is grouped under Tools by intent — nothing lives in the bar.
  */
-type Item = { to: string; label: string; sub: string };
+type Item = { to: string; label: string; sub: string; plain?: boolean };
 const TOOL_GROUPS: { group: string; items: Item[] }[] = [
   {
     group: "Plan",
@@ -40,6 +40,7 @@ const TOOL_GROUPS: { group: string; items: Item[] }[] = [
       { to: "/decide", label: "Decision engine", sub: "Buy vs rent, sell vs hold" },
       { to: "/coach", label: "Money coach", sub: "Ask a plain question" },
       { to: "/credit-cards", label: "Card rewards", sub: "What your spends earn" },
+      { to: "/creditcardplanner", label: "Card planner", sub: "Which card earns most", plain: true },
     ],
   },
 ];
@@ -100,8 +101,15 @@ function Dropdown({ label, children, wide }: { label: string; children: React.Re
 }
 
 function ItemLink({ i, onClick }: { i: Item; onClick?: () => void }) {
+  const cls = "block rounded-xl px-3 py-2.5 transition-colors hover:bg-cream-2 focus-visible:bg-cream-2 focus-visible:outline-none";
+  if (i.plain) return (
+    <a href={i.to} onClick={onClick} className={cls}>
+      <span className="block text-[14px] text-ink">{i.label}</span>
+      <span className="block text-[12px] text-ink-soft">{i.sub}</span>
+    </a>
+  );
   return (
-    <Link to={i.to} onClick={onClick} className="block rounded-xl px-3 py-2.5 transition-colors hover:bg-cream-2 focus-visible:bg-cream-2 focus-visible:outline-none">
+    <Link to={i.to} onClick={onClick} className={cls}>
       <span className="block text-[14px] text-ink">{i.label}</span>
       <span className="block text-[12px] text-ink-soft">{i.sub}</span>
     </Link>
@@ -157,7 +165,13 @@ export function MarketingNav() {
         </nav>
 
         <div className="col-span-3 row-start-2 flex items-center justify-end gap-2 pb-2 lg:col-span-1 lg:col-start-3 lg:row-start-1 lg:pb-0">
-           <div className="hidden lg:block"><PlainToggle /></div>
+          <div className="hidden lg:block"><PlainToggle /></div>
+          <a
+            href="/creditcardplanner"
+            className="inline-flex h-11 items-center rounded-[10px] border border-line px-4 text-[13px] text-ink-soft transition-colors hover:text-ink"
+          >
+            Card planner
+          </a>
           <div className="hidden sm:block"><AuthMenu /></div>
           <Link
             to={hasPlan ? "/plan" : "/"}
@@ -212,11 +226,16 @@ export function MarketingNav() {
                 <Link to="/vybe-score" className="rounded-2xl border border-line px-4 py-4 text-[15px] text-ink">Vybe Score</Link>
                 <Link to="/plan" className="rounded-2xl border border-line px-4 py-4 text-[15px] text-ink">Plan</Link>
               </div>
+              <a href="/creditcardplanner" className="mt-2 flex min-h-[48px] items-center justify-between rounded-2xl border border-line px-4 text-[15px] text-ink">Credit Card Planner<span aria-hidden>→</span></a>
               {[...TOOL_GROUPS, { group: "Learn", items: LEARN }].map((g) => (
                 <div key={g.group} className="mt-6">
                   <div className="px-1 pb-2 text-[10px] font-medium uppercase tracking-[0.16em] text-ink-soft">{g.group}</div>
                   <div className="grid grid-cols-2 gap-x-2 border-t border-line">
-                    {g.items.map((i) => (
+                    {g.items.map((i) => i.plain ? (
+                      <a key={i.to} href={i.to} className="flex min-h-[48px] items-center border-b border-line px-1 text-[15px] text-ink">
+                        {i.label}
+                      </a>
+                    ) : (
                       <Link key={i.to} to={i.to} className="flex min-h-[48px] items-center border-b border-line px-1 text-[15px] text-ink">
                         {i.label}
                       </Link>
