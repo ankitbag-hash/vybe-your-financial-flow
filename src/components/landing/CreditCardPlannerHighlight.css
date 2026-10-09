@@ -1,0 +1,81 @@
+.card-planner-highlight {
+  --planner-background: #0B0A0F;
+  --planner-heading: #F4EEE3;
+  --planner-body: #CEC5B6;
+  --planner-champagne: #D8B676;
+  --planner-button-ink: #1C1508;
+  --planner-glow: rgba(216,182,118,0.18);
+  --planner-outline: rgba(216,182,118,0.45);
+  margin: 24px auto 40px;
+  width: calc(100% - 32px);
+  max-width: 1152px;
+  border-radius: 28px;
+  padding: 32px 16px;
+  background: radial-gradient(ellipse at top right, var(--planner-glow), transparent 70%), var(--planner-background);
+  color: var(--planner-body);
+  font-family: "Anek Latin", Arial, sans-serif;
+}
+.card-planner-highlight .planner-pill {
+  display: inline-flex;
+  border: 1px solid var(--planner-outline);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 12px;
+  color: var(--planner-champagne);
+}
+.home-editorial .card-planner-highlight h2 {
+  margin: 18px 0 14px;
+  font-family: "Rozha One", Georgia, serif;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--planner-heading);
+}
+.card-planner-highlight .planner-description {
+  max-width: 760px;
+  font-size: 18px;
+  line-height: 1.5;
+}
+.card-planner-highlight .planner-benefits {
+  display: grid;
+  gap: 16px;
+  margin: 26px 0 30px;
+  padding: 0;
+  list-style: none;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.card-planner-highlight .planner-benefits li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.card-planner-highlight .planner-benefits svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--planner-champagne);
+}
+.card-planner-highlight .planner-open {
+  width: 100%;
+  min-height: 52px;
+  padding: 14px 24px;
+  border-radius: 14px;
+  background: var(--planner-champagne);
+  color: var(--planner-button-ink);
+  font-family: "Anek Latin", Arial, sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  box-shadow: none;
+}
+.card-planner-highlight .planner-open:focus-visible {
+  outline: 2px solid var(--planner-heading);
+  outline-offset: 4px;
+}
+@media (min-width: 640px) {
+  .card-planner-highlight { padding: 48px; margin-top: 32px; margin-bottom: 48px; }
+  .home-editorial .card-planner-highlight h2 { font-size: 48px; }
+  .card-planner-highlight .planner-description { font-size: 20px; }
+  .card-planner-highlight .planner-open { width: auto; }
+}
