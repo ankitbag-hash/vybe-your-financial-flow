@@ -130,10 +130,13 @@ export function MarketingNav() {
 
   return (
     <header className={`site-masthead sticky top-0 z-40 bg-cream ${scrolled ? "is-scrolled" : ""}`}>
-      <div className="page-wrap grid h-16 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-4 sm:px-6">
-        <Link to="/" className="font-display text-[26px] leading-none text-ink" aria-label="Vybe Money home">
-          vybe<span className="text-sage">.</span>
-        </Link>
+      <div className="page-wrap grid min-h-16 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 px-4 sm:px-6">
+        <div className="col-span-2 flex min-w-0 items-center gap-2 pt-2 lg:col-span-1 lg:pt-0">
+          <Link to="/" className="font-display text-[26px] leading-none text-ink" aria-label="Vybe Money home">
+            vybe<span className="text-sage">.</span>
+          </Link>
+          <span className="whitespace-nowrap rounded-full border border-line px-2 py-1 font-sans text-[10px] leading-tight text-ink-soft">Beta · work in progress</span>
+        </div>
 
          <nav className="hidden items-center justify-center gap-2 lg:flex" aria-label="Main">
           <Link to="/vybe-score" className={linkCls} activeProps={{ className: "text-ink" }}>Vybe Score</Link>
@@ -153,7 +156,7 @@ export function MarketingNav() {
           </Dropdown>
         </nav>
 
-        <div className="col-start-3 flex items-center gap-2">
+        <div className="col-span-3 row-start-2 flex items-center justify-end gap-2 pb-2 lg:col-span-1 lg:col-start-3 lg:row-start-1 lg:pb-0">
            <div className="hidden lg:block"><PlainToggle /></div>
           <div className="hidden sm:block"><AuthMenu /></div>
           <Link
