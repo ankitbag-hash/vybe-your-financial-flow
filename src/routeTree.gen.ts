@@ -9,197 +9,56 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as WhyWeWontCallRouteImport } from './routes/why-we-wont-call'
-import { Route as WhatIfRouteImport } from './routes/what-if'
-import { Route as VybeScoreRouteImport } from './routes/vybe-score'
-import { Route as UnsubscribeRouteImport } from './routes/unsubscribe'
-import { Route as TaxPlannerRouteImport } from './routes/tax-planner'
-import { Route as StoryRouteImport } from './routes/story'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as SipCalculatorRouteImport } from './routes/sip-calculator'
-import { Route as ScoreHistoryRouteImport } from './routes/score-history'
-import { Route as RetirementCalculatorRouteImport } from './routes/retirement-calculator'
-import { Route as ResetPasswordRouteImport } from './routes/reset-password'
-import { Route as PlaybooksRouteImport } from './routes/playbooks'
-import { Route as PlanRouteImport } from './routes/plan'
-import { Route as NetWorthCalculatorRouteImport } from './routes/net-worth-calculator'
-import { Route as MethodologyRouteImport } from './routes/methodology'
-import { Route as LifeOsRouteImport } from './routes/life-os'
-import { Route as LearnRouteImport } from './routes/learn'
-import { Route as InvestmentTrackerRouteImport } from './routes/investment-tracker'
-import { Route as HowYourDataIsStoredRouteImport } from './routes/how-your-data-is-stored'
-import { Route as HouseholdRouteImport } from './routes/household'
-import { Route as FireCalculatorRouteImport } from './routes/fire-calculator'
-import { Route as DecideRouteImport } from './routes/decide'
-import { Route as CreditcardplannerRouteImport } from './routes/creditcardplanner'
-import { Route as CreditCardsRouteImport } from './routes/credit-cards'
-import { Route as ConsultationRouteImport } from './routes/consultation'
-import { Route as CoachRouteImport } from './routes/coach'
-import { Route as CalculatorsRouteImport } from './routes/calculators'
-import { Route as BudgetPlannerRouteImport } from './routes/budget-planner'
-import { Route as AuthRouteImport } from './routes/auth'
-import { Route as AppRouteImport } from './routes/app'
-import { Route as AboutRouteImport } from './routes/about'
-import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as SCodeRouteImport } from './routes/s.$code'
-import { Route as ApiCoachRouteImport } from './routes/api/coach'
-import { Route as ApiAskRouteImport } from './routes/api/ask'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as AppRouteImport } from './routes/app'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as BudgetPlannerRouteImport } from './routes/budget-planner'
+import { Route as CalculatorsRouteImport } from './routes/calculators'
+import { Route as CoachRouteImport } from './routes/coach'
+import { Route as ConsultationRouteImport } from './routes/consultation'
+import { Route as CreditCardsRouteImport } from './routes/credit-cards'
+import { Route as CreditcardplannerRouteImport } from './routes/creditcardplanner'
+import { Route as DecideRouteImport } from './routes/decide'
+import { Route as FireCalculatorRouteImport } from './routes/fire-calculator'
+import { Route as HouseholdRouteImport } from './routes/household'
+import { Route as HowYourDataIsStoredRouteImport } from './routes/how-your-data-is-stored'
+import { Route as InvestmentTrackerRouteImport } from './routes/investment-tracker'
+import { Route as LearnRouteImport } from './routes/learn'
+import { Route as LifeOsRouteImport } from './routes/life-os'
+import { Route as MethodologyRouteImport } from './routes/methodology'
+import { Route as NetWorthCalculatorRouteImport } from './routes/net-worth-calculator'
+import { Route as PlanRouteImport } from './routes/plan'
+import { Route as PlaybooksRouteImport } from './routes/playbooks'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as RetirementCalculatorRouteImport } from './routes/retirement-calculator'
+import { Route as ScoreHistoryRouteImport } from './routes/score-history'
+import { Route as SipCalculatorRouteImport } from './routes/sip-calculator'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as StoryRouteImport } from './routes/story'
+import { Route as TaxPlannerRouteImport } from './routes/tax-planner'
+import { Route as UnsubscribeRouteImport } from './routes/unsubscribe'
+import { Route as VybeScoreRouteImport } from './routes/vybe-score'
+import { Route as WhatIfRouteImport } from './routes/what-if'
+import { Route as WhyWeWontCallRouteImport } from './routes/why-we-wont-call'
 import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
+import { Route as ApiAskRouteImport } from './routes/api/ask'
+import { Route as ApiCoachRouteImport } from './routes/api/coach'
+import { Route as SCodeRouteImport } from './routes/s.$code'
 import { Route as AuthenticatedAskIndexRouteImport } from './routes/_authenticated/ask.index'
-import { Route as ApiPublicDigestUnsubscribeRouteImport } from './routes/api/public/digest-unsubscribe'
 import { Route as AuthenticatedAskThreadIdRouteImport } from './routes/_authenticated/ask.$threadId'
-import { Route as ApiPublicOgCodeRouteImport } from './routes/api/public/og.$code'
+import { Route as ApiPublicDigestUnsubscribeRouteImport } from './routes/api/public/digest-unsubscribe'
 import { Route as ApiPublicHooksMonthlyDigestRouteImport } from './routes/api/public/hooks/monthly-digest'
+import { Route as ApiPublicOgCodeRouteImport } from './routes/api/public/og.$code'
 
-const WhyWeWontCallRoute = WhyWeWontCallRouteImport.update({
-  id: '/why-we-wont-call',
-  path: '/why-we-wont-call',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const WhatIfRoute = WhatIfRouteImport.update({
-  id: '/what-if',
-  path: '/what-if',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const VybeScoreRoute = VybeScoreRouteImport.update({
-  id: '/vybe-score',
-  path: '/vybe-score',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const UnsubscribeRoute = UnsubscribeRouteImport.update({
-  id: '/unsubscribe',
-  path: '/unsubscribe',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TaxPlannerRoute = TaxPlannerRouteImport.update({
-  id: '/tax-planner',
-  path: '/tax-planner',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const StoryRoute = StoryRouteImport.update({
-  id: '/story',
-  path: '/story',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SipCalculatorRoute = SipCalculatorRouteImport.update({
-  id: '/sip-calculator',
-  path: '/sip-calculator',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ScoreHistoryRoute = ScoreHistoryRouteImport.update({
-  id: '/score-history',
-  path: '/score-history',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RetirementCalculatorRoute = RetirementCalculatorRouteImport.update({
-  id: '/retirement-calculator',
-  path: '/retirement-calculator',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ResetPasswordRoute = ResetPasswordRouteImport.update({
-  id: '/reset-password',
-  path: '/reset-password',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PlaybooksRoute = PlaybooksRouteImport.update({
-  id: '/playbooks',
-  path: '/playbooks',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PlanRoute = PlanRouteImport.update({
-  id: '/plan',
-  path: '/plan',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const NetWorthCalculatorRoute = NetWorthCalculatorRouteImport.update({
-  id: '/net-worth-calculator',
-  path: '/net-worth-calculator',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MethodologyRoute = MethodologyRouteImport.update({
-  id: '/methodology',
-  path: '/methodology',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LifeOsRoute = LifeOsRouteImport.update({
-  id: '/life-os',
-  path: '/life-os',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LearnRoute = LearnRouteImport.update({
-  id: '/learn',
-  path: '/learn',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const InvestmentTrackerRoute = InvestmentTrackerRouteImport.update({
-  id: '/investment-tracker',
-  path: '/investment-tracker',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const HowYourDataIsStoredRoute = HowYourDataIsStoredRouteImport.update({
-  id: '/how-your-data-is-stored',
-  path: '/how-your-data-is-stored',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const HouseholdRoute = HouseholdRouteImport.update({
-  id: '/household',
-  path: '/household',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FireCalculatorRoute = FireCalculatorRouteImport.update({
-  id: '/fire-calculator',
-  path: '/fire-calculator',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DecideRoute = DecideRouteImport.update({
-  id: '/decide',
-  path: '/decide',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CreditcardplannerRoute = CreditcardplannerRouteImport.update({
-  id: '/creditcardplanner',
-  path: '/creditcardplanner',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CreditCardsRoute = CreditCardsRouteImport.update({
-  id: '/credit-cards',
-  path: '/credit-cards',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ConsultationRoute = ConsultationRouteImport.update({
-  id: '/consultation',
-  path: '/consultation',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CoachRoute = CoachRouteImport.update({
-  id: '/coach',
-  path: '/coach',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CalculatorsRoute = CalculatorsRouteImport.update({
-  id: '/calculators',
-  path: '/calculators',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BudgetPlannerRoute = BudgetPlannerRouteImport.update({
-  id: '/budget-planner',
-  path: '/budget-planner',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthRoute = AuthRouteImport.update({
-  id: '/auth',
-  path: '/auth',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AppRoute = AppRouteImport.update({
-  id: '/app',
-  path: '/app',
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -207,28 +66,154 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
-  id: '/_authenticated',
+const AppRoute = AppRouteImport.update({
+  id: '/app',
+  path: '/app',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SCodeRoute = SCodeRouteImport.update({
-  id: '/s/$code',
-  path: '/s/$code',
+const BudgetPlannerRoute = BudgetPlannerRouteImport.update({
+  id: '/budget-planner',
+  path: '/budget-planner',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiCoachRoute = ApiCoachRouteImport.update({
-  id: '/api/coach',
-  path: '/api/coach',
+const CalculatorsRoute = CalculatorsRouteImport.update({
+  id: '/calculators',
+  path: '/calculators',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiAskRoute = ApiAskRouteImport.update({
-  id: '/api/ask',
-  path: '/api/ask',
+const CoachRoute = CoachRouteImport.update({
+  id: '/coach',
+  path: '/coach',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConsultationRoute = ConsultationRouteImport.update({
+  id: '/consultation',
+  path: '/consultation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CreditCardsRoute = CreditCardsRouteImport.update({
+  id: '/credit-cards',
+  path: '/credit-cards',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CreditcardplannerRoute = CreditcardplannerRouteImport.update({
+  id: '/creditcardplanner',
+  path: '/creditcardplanner',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DecideRoute = DecideRouteImport.update({
+  id: '/decide',
+  path: '/decide',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FireCalculatorRoute = FireCalculatorRouteImport.update({
+  id: '/fire-calculator',
+  path: '/fire-calculator',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HouseholdRoute = HouseholdRouteImport.update({
+  id: '/household',
+  path: '/household',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HowYourDataIsStoredRoute = HowYourDataIsStoredRouteImport.update({
+  id: '/how-your-data-is-stored',
+  path: '/how-your-data-is-stored',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InvestmentTrackerRoute = InvestmentTrackerRouteImport.update({
+  id: '/investment-tracker',
+  path: '/investment-tracker',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LearnRoute = LearnRouteImport.update({
+  id: '/learn',
+  path: '/learn',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LifeOsRoute = LifeOsRouteImport.update({
+  id: '/life-os',
+  path: '/life-os',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MethodologyRoute = MethodologyRouteImport.update({
+  id: '/methodology',
+  path: '/methodology',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NetWorthCalculatorRoute = NetWorthCalculatorRouteImport.update({
+  id: '/net-worth-calculator',
+  path: '/net-worth-calculator',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlanRoute = PlanRouteImport.update({
+  id: '/plan',
+  path: '/plan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlaybooksRoute = PlaybooksRouteImport.update({
+  id: '/playbooks',
+  path: '/playbooks',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RetirementCalculatorRoute = RetirementCalculatorRouteImport.update({
+  id: '/retirement-calculator',
+  path: '/retirement-calculator',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ScoreHistoryRoute = ScoreHistoryRouteImport.update({
+  id: '/score-history',
+  path: '/score-history',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SipCalculatorRoute = SipCalculatorRouteImport.update({
+  id: '/sip-calculator',
+  path: '/sip-calculator',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StoryRoute = StoryRouteImport.update({
+  id: '/story',
+  path: '/story',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TaxPlannerRoute = TaxPlannerRouteImport.update({
+  id: '/tax-planner',
+  path: '/tax-planner',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UnsubscribeRoute = UnsubscribeRouteImport.update({
+  id: '/unsubscribe',
+  path: '/unsubscribe',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VybeScoreRoute = VybeScoreRouteImport.update({
+  id: '/vybe-score',
+  path: '/vybe-score',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WhatIfRoute = WhatIfRouteImport.update({
+  id: '/what-if',
+  path: '/what-if',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WhyWeWontCallRoute = WhyWeWontCallRouteImport.update({
+  id: '/why-we-wont-call',
+  path: '/why-we-wont-call',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedAccountRoute = AuthenticatedAccountRouteImport.update({
@@ -236,34 +221,49 @@ const AuthenticatedAccountRoute = AuthenticatedAccountRouteImport.update({
   path: '/account',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const ApiAskRoute = ApiAskRouteImport.update({
+  id: '/api/ask',
+  path: '/api/ask',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiCoachRoute = ApiCoachRouteImport.update({
+  id: '/api/coach',
+  path: '/api/coach',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SCodeRoute = SCodeRouteImport.update({
+  id: '/s/$code',
+  path: '/s/$code',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedAskIndexRoute = AuthenticatedAskIndexRouteImport.update({
   id: '/ask/',
   path: '/ask/',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const ApiPublicDigestUnsubscribeRoute =
-  ApiPublicDigestUnsubscribeRouteImport.update({
-    id: '/api/public/digest-unsubscribe',
-    path: '/api/public/digest-unsubscribe',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 const AuthenticatedAskThreadIdRoute =
   AuthenticatedAskThreadIdRouteImport.update({
     id: '/ask/$threadId',
     path: '/ask/$threadId',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
-const ApiPublicOgCodeRoute = ApiPublicOgCodeRouteImport.update({
-  id: '/api/public/og/$code',
-  path: '/api/public/og/$code',
-  getParentRoute: () => rootRouteImport,
-} as any)
+const ApiPublicDigestUnsubscribeRoute =
+  ApiPublicDigestUnsubscribeRouteImport.update({
+    id: '/api/public/digest-unsubscribe',
+    path: '/api/public/digest-unsubscribe',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicHooksMonthlyDigestRoute =
   ApiPublicHooksMonthlyDigestRouteImport.update({
     id: '/api/public/hooks/monthly-digest',
     path: '/api/public/hooks/monthly-digest',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicOgCodeRoute = ApiPublicOgCodeRouteImport.update({
+  id: '/api/public/og/$code',
+  path: '/api/public/og/$code',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -573,221 +573,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/why-we-wont-call': {
-      id: '/why-we-wont-call'
-      path: '/why-we-wont-call'
-      fullPath: '/why-we-wont-call'
-      preLoaderRoute: typeof WhyWeWontCallRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/what-if': {
-      id: '/what-if'
-      path: '/what-if'
-      fullPath: '/what-if'
-      preLoaderRoute: typeof WhatIfRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/vybe-score': {
-      id: '/vybe-score'
-      path: '/vybe-score'
-      fullPath: '/vybe-score'
-      preLoaderRoute: typeof VybeScoreRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/unsubscribe': {
-      id: '/unsubscribe'
-      path: '/unsubscribe'
-      fullPath: '/unsubscribe'
-      preLoaderRoute: typeof UnsubscribeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/tax-planner': {
-      id: '/tax-planner'
-      path: '/tax-planner'
-      fullPath: '/tax-planner'
-      preLoaderRoute: typeof TaxPlannerRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/story': {
-      id: '/story'
-      path: '/story'
-      fullPath: '/story'
-      preLoaderRoute: typeof StoryRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sip-calculator': {
-      id: '/sip-calculator'
-      path: '/sip-calculator'
-      fullPath: '/sip-calculator'
-      preLoaderRoute: typeof SipCalculatorRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/score-history': {
-      id: '/score-history'
-      path: '/score-history'
-      fullPath: '/score-history'
-      preLoaderRoute: typeof ScoreHistoryRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/retirement-calculator': {
-      id: '/retirement-calculator'
-      path: '/retirement-calculator'
-      fullPath: '/retirement-calculator'
-      preLoaderRoute: typeof RetirementCalculatorRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/reset-password': {
-      id: '/reset-password'
-      path: '/reset-password'
-      fullPath: '/reset-password'
-      preLoaderRoute: typeof ResetPasswordRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/playbooks': {
-      id: '/playbooks'
-      path: '/playbooks'
-      fullPath: '/playbooks'
-      preLoaderRoute: typeof PlaybooksRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/plan': {
-      id: '/plan'
-      path: '/plan'
-      fullPath: '/plan'
-      preLoaderRoute: typeof PlanRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/net-worth-calculator': {
-      id: '/net-worth-calculator'
-      path: '/net-worth-calculator'
-      fullPath: '/net-worth-calculator'
-      preLoaderRoute: typeof NetWorthCalculatorRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/methodology': {
-      id: '/methodology'
-      path: '/methodology'
-      fullPath: '/methodology'
-      preLoaderRoute: typeof MethodologyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/life-os': {
-      id: '/life-os'
-      path: '/life-os'
-      fullPath: '/life-os'
-      preLoaderRoute: typeof LifeOsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/learn': {
-      id: '/learn'
-      path: '/learn'
-      fullPath: '/learn'
-      preLoaderRoute: typeof LearnRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/investment-tracker': {
-      id: '/investment-tracker'
-      path: '/investment-tracker'
-      fullPath: '/investment-tracker'
-      preLoaderRoute: typeof InvestmentTrackerRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/how-your-data-is-stored': {
-      id: '/how-your-data-is-stored'
-      path: '/how-your-data-is-stored'
-      fullPath: '/how-your-data-is-stored'
-      preLoaderRoute: typeof HowYourDataIsStoredRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/household': {
-      id: '/household'
-      path: '/household'
-      fullPath: '/household'
-      preLoaderRoute: typeof HouseholdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/fire-calculator': {
-      id: '/fire-calculator'
-      path: '/fire-calculator'
-      fullPath: '/fire-calculator'
-      preLoaderRoute: typeof FireCalculatorRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/decide': {
-      id: '/decide'
-      path: '/decide'
-      fullPath: '/decide'
-      preLoaderRoute: typeof DecideRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/creditcardplanner': {
-      id: '/creditcardplanner'
-      path: '/creditcardplanner'
-      fullPath: '/creditcardplanner'
-      preLoaderRoute: typeof CreditcardplannerRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/credit-cards': {
-      id: '/credit-cards'
-      path: '/credit-cards'
-      fullPath: '/credit-cards'
-      preLoaderRoute: typeof CreditCardsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/consultation': {
-      id: '/consultation'
-      path: '/consultation'
-      fullPath: '/consultation'
-      preLoaderRoute: typeof ConsultationRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/coach': {
-      id: '/coach'
-      path: '/coach'
-      fullPath: '/coach'
-      preLoaderRoute: typeof CoachRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/calculators': {
-      id: '/calculators'
-      path: '/calculators'
-      fullPath: '/calculators'
-      preLoaderRoute: typeof CalculatorsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/budget-planner': {
-      id: '/budget-planner'
-      path: '/budget-planner'
-      fullPath: '/budget-planner'
-      preLoaderRoute: typeof BudgetPlannerRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/auth': {
-      id: '/auth'
-      path: '/auth'
-      fullPath: '/auth'
-      preLoaderRoute: typeof AuthRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/app': {
-      id: '/app'
-      path: '/app'
-      fullPath: '/app'
-      preLoaderRoute: typeof AppRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/about': {
-      id: '/about'
-      path: '/about'
-      fullPath: '/about'
-      preLoaderRoute: typeof AboutRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated': {
@@ -797,32 +587,221 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/s/$code': {
-      id: '/s/$code'
-      path: '/s/$code'
-      fullPath: '/s/$code'
-      preLoaderRoute: typeof SCodeRouteImport
+    '/app': {
+      id: '/app'
+      path: '/app'
+      fullPath: '/app'
+      preLoaderRoute: typeof AppRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/coach': {
-      id: '/api/coach'
-      path: '/api/coach'
-      fullPath: '/api/coach'
-      preLoaderRoute: typeof ApiCoachRouteImport
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/ask': {
-      id: '/api/ask'
-      path: '/api/ask'
-      fullPath: '/api/ask'
-      preLoaderRoute: typeof ApiAskRouteImport
+    '/budget-planner': {
+      id: '/budget-planner'
+      path: '/budget-planner'
+      fullPath: '/budget-planner'
+      preLoaderRoute: typeof BudgetPlannerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/calculators': {
+      id: '/calculators'
+      path: '/calculators'
+      fullPath: '/calculators'
+      preLoaderRoute: typeof CalculatorsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/coach': {
+      id: '/coach'
+      path: '/coach'
+      fullPath: '/coach'
+      preLoaderRoute: typeof CoachRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/consultation': {
+      id: '/consultation'
+      path: '/consultation'
+      fullPath: '/consultation'
+      preLoaderRoute: typeof ConsultationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/credit-cards': {
+      id: '/credit-cards'
+      path: '/credit-cards'
+      fullPath: '/credit-cards'
+      preLoaderRoute: typeof CreditCardsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/creditcardplanner': {
+      id: '/creditcardplanner'
+      path: '/creditcardplanner'
+      fullPath: '/creditcardplanner'
+      preLoaderRoute: typeof CreditcardplannerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/decide': {
+      id: '/decide'
+      path: '/decide'
+      fullPath: '/decide'
+      preLoaderRoute: typeof DecideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fire-calculator': {
+      id: '/fire-calculator'
+      path: '/fire-calculator'
+      fullPath: '/fire-calculator'
+      preLoaderRoute: typeof FireCalculatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/household': {
+      id: '/household'
+      path: '/household'
+      fullPath: '/household'
+      preLoaderRoute: typeof HouseholdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/how-your-data-is-stored': {
+      id: '/how-your-data-is-stored'
+      path: '/how-your-data-is-stored'
+      fullPath: '/how-your-data-is-stored'
+      preLoaderRoute: typeof HowYourDataIsStoredRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/investment-tracker': {
+      id: '/investment-tracker'
+      path: '/investment-tracker'
+      fullPath: '/investment-tracker'
+      preLoaderRoute: typeof InvestmentTrackerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/learn': {
+      id: '/learn'
+      path: '/learn'
+      fullPath: '/learn'
+      preLoaderRoute: typeof LearnRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/life-os': {
+      id: '/life-os'
+      path: '/life-os'
+      fullPath: '/life-os'
+      preLoaderRoute: typeof LifeOsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/methodology': {
+      id: '/methodology'
+      path: '/methodology'
+      fullPath: '/methodology'
+      preLoaderRoute: typeof MethodologyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/net-worth-calculator': {
+      id: '/net-worth-calculator'
+      path: '/net-worth-calculator'
+      fullPath: '/net-worth-calculator'
+      preLoaderRoute: typeof NetWorthCalculatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/plan': {
+      id: '/plan'
+      path: '/plan'
+      fullPath: '/plan'
+      preLoaderRoute: typeof PlanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/playbooks': {
+      id: '/playbooks'
+      path: '/playbooks'
+      fullPath: '/playbooks'
+      preLoaderRoute: typeof PlaybooksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/retirement-calculator': {
+      id: '/retirement-calculator'
+      path: '/retirement-calculator'
+      fullPath: '/retirement-calculator'
+      preLoaderRoute: typeof RetirementCalculatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/score-history': {
+      id: '/score-history'
+      path: '/score-history'
+      fullPath: '/score-history'
+      preLoaderRoute: typeof ScoreHistoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sip-calculator': {
+      id: '/sip-calculator'
+      path: '/sip-calculator'
+      fullPath: '/sip-calculator'
+      preLoaderRoute: typeof SipCalculatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/story': {
+      id: '/story'
+      path: '/story'
+      fullPath: '/story'
+      preLoaderRoute: typeof StoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tax-planner': {
+      id: '/tax-planner'
+      path: '/tax-planner'
+      fullPath: '/tax-planner'
+      preLoaderRoute: typeof TaxPlannerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/unsubscribe': {
+      id: '/unsubscribe'
+      path: '/unsubscribe'
+      fullPath: '/unsubscribe'
+      preLoaderRoute: typeof UnsubscribeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vybe-score': {
+      id: '/vybe-score'
+      path: '/vybe-score'
+      fullPath: '/vybe-score'
+      preLoaderRoute: typeof VybeScoreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/what-if': {
+      id: '/what-if'
+      path: '/what-if'
+      fullPath: '/what-if'
+      preLoaderRoute: typeof WhatIfRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/why-we-wont-call': {
+      id: '/why-we-wont-call'
+      path: '/why-we-wont-call'
+      fullPath: '/why-we-wont-call'
+      preLoaderRoute: typeof WhyWeWontCallRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/account': {
@@ -832,11 +811,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAccountRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/api/ask': {
+      id: '/api/ask'
+      path: '/api/ask'
+      fullPath: '/api/ask'
+      preLoaderRoute: typeof ApiAskRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/coach': {
+      id: '/api/coach'
+      path: '/api/coach'
+      fullPath: '/api/coach'
+      preLoaderRoute: typeof ApiCoachRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/s/$code': {
+      id: '/s/$code'
+      path: '/s/$code'
+      fullPath: '/s/$code'
+      preLoaderRoute: typeof SCodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/ask/': {
       id: '/_authenticated/ask/'
       path: '/ask'
       fullPath: '/ask/'
       preLoaderRoute: typeof AuthenticatedAskIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/ask/$threadId': {
+      id: '/_authenticated/ask/$threadId'
+      path: '/ask/$threadId'
+      fullPath: '/ask/$threadId'
+      preLoaderRoute: typeof AuthenticatedAskThreadIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/api/public/digest-unsubscribe': {
@@ -846,25 +853,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicDigestUnsubscribeRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/ask/$threadId': {
-      id: '/_authenticated/ask/$threadId'
-      path: '/ask/$threadId'
-      fullPath: '/ask/$threadId'
-      preLoaderRoute: typeof AuthenticatedAskThreadIdRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
+    '/api/public/hooks/monthly-digest': {
+      id: '/api/public/hooks/monthly-digest'
+      path: '/api/public/hooks/monthly-digest'
+      fullPath: '/api/public/hooks/monthly-digest'
+      preLoaderRoute: typeof ApiPublicHooksMonthlyDigestRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/api/public/og/$code': {
       id: '/api/public/og/$code'
       path: '/api/public/og/$code'
       fullPath: '/api/public/og/$code'
       preLoaderRoute: typeof ApiPublicOgCodeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/public/hooks/monthly-digest': {
-      id: '/api/public/hooks/monthly-digest'
-      path: '/api/public/hooks/monthly-digest'
-      fullPath: '/api/public/hooks/monthly-digest'
-      preLoaderRoute: typeof ApiPublicHooksMonthlyDigestRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
