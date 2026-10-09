@@ -11,7 +11,7 @@ import { PrivacyToggle } from "@/components/PrivacyToggle";
  * Premium, restrained header. Four entries plus one always-visible CTA.
  * Every tool is grouped under Tools by intent — nothing lives in the bar.
  */
-type Item = { to: string; label: string; sub: string };
+type Item = { to: string; label: string; sub: string; plain?: boolean };
 const TOOL_GROUPS: { group: string; items: Item[] }[] = [
   {
     group: "Plan",
@@ -40,6 +40,7 @@ const TOOL_GROUPS: { group: string; items: Item[] }[] = [
       { to: "/decide", label: "Decision engine", sub: "Buy vs rent, sell vs hold" },
       { to: "/coach", label: "Money coach", sub: "Ask a plain question" },
       { to: "/credit-cards", label: "Card rewards", sub: "What your spends earn" },
+      { to: "/creditcardplanner", label: "Card planner", sub: "Which card earns most", plain: true },
     ],
   },
 ];
@@ -100,8 +101,15 @@ function Dropdown({ label, children, wide }: { label: string; children: React.Re
 }
 
 function ItemLink({ i, onClick }: { i: Item; onClick?: () => void }) {
+  const cls = "block rounded-xl px-3 py-2.5 transition-colors hover:bg-cream-2 focus-visible:bg-cream-2 focus-visible:outline-none";
+  if (i.plain) return (
+    <a href={i.to} onClick={onClick} className={cls}>
+      <span className="block text-[14px] text-ink">{i.label}</span>
+      <span className="block text-[12px] text-ink-soft">{i.sub}</span>
+    </a>
+  );
   return (
-    <Link to={i.to} onClick={onClick} className="block rounded-xl px-3 py-2.5 transition-colors hover:bg-cream-2 focus-visible:bg-cream-2 focus-visible:outline-none">
+    <Link to={i.to} onClick={onClick} className={cls}>
       <span className="block text-[14px] text-ink">{i.label}</span>
       <span className="block text-[12px] text-ink-soft">{i.sub}</span>
     </Link>
