@@ -35,7 +35,13 @@ export function ScoreReveal({
   income?: number;
 }) {
   const reduce = useReducedMotion();
-  const { history, delta, previousLabel } = useScoreHistory();
+  const { history, delta, previousLabel, record } = useScoreHistory();
+  // Save the settled score (one per month); debounced so slider moves don't each write.
+  useEffect(() => {
+    if (!ready || result.score <= 0) return;
+    const t = window.setTimeout(() => record(result.score), 1500);
+    return () => window.clearTimeout(t);
+  }, [ready, result.score, record]);
   // Generated after mount only — Math.random() at render would break hydration.
   const [code, setCode] = useState("");
   const [copied, setCopied] = useState(false);
