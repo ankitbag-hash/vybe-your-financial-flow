@@ -7,6 +7,7 @@ import { computeVybeScore } from "@/planner/insights";
 import { BigStepper } from "@/components/score/BigStepper";
 import { track } from "@/lib/analytics";
 import { DigestOptIn } from "@/components/DigestOptIn";
+import { useMonthlySnapshots, snapshotFromPlanner } from "@/hooks/use-monthly-snapshots";
 
 function fmtDate(ts: number | null): string {
   if (!ts) return "not yet";
@@ -27,6 +28,7 @@ export function MoneyDatePanel() {
   const { state, hydrated, checkin } = useMoneyDate();
   const { history, record, delta, previousLabel, latest } = useScoreHistory();
   const planner = usePlanner();
+  const { recordSnapshot } = useMonthlySnapshots();
   const [open, setOpen] = useState(false);
 
   const [income, setIncome] = useState(planner.monthlyIncome || 60000);
@@ -81,6 +83,7 @@ export function MoneyDatePanel() {
             onClick={() => {
               checkin();
               if (latest) record(latest.s);
+              void recordSnapshot(snapshotFromPlanner(planner));
             }}
             className="rounded-[10px] border border-inkwell-line text-on-inkwell text-sm px-5 py-3.5"
           >
@@ -125,7 +128,9 @@ export function MoneyDatePanel() {
               whileTap={{ scale: 0.98 }}
               type="button"
               onClick={() => {
-                planner.patch({ monthlyIncome: income, monthlyExpense: Math.max(0, income - saving - emi) });
+                const monthlyExpense = Math.max(0, income - saving - emi);
+                planner.patch({ monthlyIncome: income, monthlyExpense });
+                void recordSnapshot(snapshotFromPlanner({ ...planner, monthlyIncome: income, monthlyExpense }, emi));
                 record(score);
                 checkin();
                 setOpen(false);
