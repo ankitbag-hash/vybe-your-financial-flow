@@ -49,6 +49,7 @@ import { Route as SCodeRouteImport } from './routes/s.$code'
 import { Route as AuthenticatedAskIndexRouteImport } from './routes/_authenticated/ask.index'
 import { Route as AuthenticatedAskThreadIdRouteImport } from './routes/_authenticated/ask.$threadId'
 import { Route as ApiPublicDigestUnsubscribeRouteImport } from './routes/api/public/digest-unsubscribe'
+import { Route as ApiPublicFlightFaresRouteImport } from './routes/api/public/flight-fares'
 import { Route as ApiPublicHooksMonthlyDigestRouteImport } from './routes/api/public/hooks/monthly-digest'
 import { Route as ApiPublicOgCodeRouteImport } from './routes/api/public/og.$code'
 
@@ -253,6 +254,11 @@ const ApiPublicDigestUnsubscribeRoute =
     path: '/api/public/digest-unsubscribe',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicFlightFaresRoute = ApiPublicFlightFaresRouteImport.update({
+  id: '/api/public/flight-fares',
+  path: '/api/public/flight-fares',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicHooksMonthlyDigestRoute =
   ApiPublicHooksMonthlyDigestRouteImport.update({
     id: '/api/public/hooks/monthly-digest',
@@ -304,6 +310,7 @@ export interface FileRoutesByFullPath {
   '/s/$code': typeof SCodeRoute
   '/ask/$threadId': typeof AuthenticatedAskThreadIdRoute
   '/api/public/digest-unsubscribe': typeof ApiPublicDigestUnsubscribeRoute
+  '/api/public/flight-fares': typeof ApiPublicFlightFaresRoute
   '/ask/': typeof AuthenticatedAskIndexRoute
   '/api/public/hooks/monthly-digest': typeof ApiPublicHooksMonthlyDigestRoute
   '/api/public/og/$code': typeof ApiPublicOgCodeRoute
@@ -347,6 +354,7 @@ export interface FileRoutesByTo {
   '/s/$code': typeof SCodeRoute
   '/ask/$threadId': typeof AuthenticatedAskThreadIdRoute
   '/api/public/digest-unsubscribe': typeof ApiPublicDigestUnsubscribeRoute
+  '/api/public/flight-fares': typeof ApiPublicFlightFaresRoute
   '/ask': typeof AuthenticatedAskIndexRoute
   '/api/public/hooks/monthly-digest': typeof ApiPublicHooksMonthlyDigestRoute
   '/api/public/og/$code': typeof ApiPublicOgCodeRoute
@@ -392,6 +400,7 @@ export interface FileRoutesById {
   '/s/$code': typeof SCodeRoute
   '/_authenticated/ask/$threadId': typeof AuthenticatedAskThreadIdRoute
   '/api/public/digest-unsubscribe': typeof ApiPublicDigestUnsubscribeRoute
+  '/api/public/flight-fares': typeof ApiPublicFlightFaresRoute
   '/_authenticated/ask/': typeof AuthenticatedAskIndexRoute
   '/api/public/hooks/monthly-digest': typeof ApiPublicHooksMonthlyDigestRoute
   '/api/public/og/$code': typeof ApiPublicOgCodeRoute
@@ -437,6 +446,7 @@ export interface FileRouteTypes {
     | '/s/$code'
     | '/ask/$threadId'
     | '/api/public/digest-unsubscribe'
+    | '/api/public/flight-fares'
     | '/ask/'
     | '/api/public/hooks/monthly-digest'
     | '/api/public/og/$code'
@@ -480,6 +490,7 @@ export interface FileRouteTypes {
     | '/s/$code'
     | '/ask/$threadId'
     | '/api/public/digest-unsubscribe'
+    | '/api/public/flight-fares'
     | '/ask'
     | '/api/public/hooks/monthly-digest'
     | '/api/public/og/$code'
@@ -524,6 +535,7 @@ export interface FileRouteTypes {
     | '/s/$code'
     | '/_authenticated/ask/$threadId'
     | '/api/public/digest-unsubscribe'
+    | '/api/public/flight-fares'
     | '/_authenticated/ask/'
     | '/api/public/hooks/monthly-digest'
     | '/api/public/og/$code'
@@ -567,6 +579,7 @@ export interface RootRouteChildren {
   ApiCoachRoute: typeof ApiCoachRoute
   SCodeRoute: typeof SCodeRoute
   ApiPublicDigestUnsubscribeRoute: typeof ApiPublicDigestUnsubscribeRoute
+  ApiPublicFlightFaresRoute: typeof ApiPublicFlightFaresRoute
   ApiPublicHooksMonthlyDigestRoute: typeof ApiPublicHooksMonthlyDigestRoute
   ApiPublicOgCodeRoute: typeof ApiPublicOgCodeRoute
 }
@@ -853,6 +866,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicDigestUnsubscribeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/flight-fares': {
+      id: '/api/public/flight-fares'
+      path: '/api/public/flight-fares'
+      fullPath: '/api/public/flight-fares'
+      preLoaderRoute: typeof ApiPublicFlightFaresRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/hooks/monthly-digest': {
       id: '/api/public/hooks/monthly-digest'
       path: '/api/public/hooks/monthly-digest'
@@ -923,6 +943,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiCoachRoute: ApiCoachRoute,
   SCodeRoute: SCodeRoute,
   ApiPublicDigestUnsubscribeRoute: ApiPublicDigestUnsubscribeRoute,
+  ApiPublicFlightFaresRoute: ApiPublicFlightFaresRoute,
   ApiPublicHooksMonthlyDigestRoute: ApiPublicHooksMonthlyDigestRoute,
   ApiPublicOgCodeRoute: ApiPublicOgCodeRoute,
 }
