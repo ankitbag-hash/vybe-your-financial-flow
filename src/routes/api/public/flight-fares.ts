@@ -1,0 +1,164 @@
+import { createFileRoute } from "@tanstack/react-router";
+
+/**
+ * Live cash fares for the standalone credit card planner (/creditcardplanner).
+ * The Ignav API key lives only in the server environment (IGNAV_API_KEY). The planner page posts
+ * { action: "airports" | "search" | "links", ... } here; this route validates input, calls Ignav,
+ * caches identical requests, rate-limits each visitor and caps daily spend.
+ * Ignav bills only successful (HTTP 200) calls, including cache hits on their side.
+ */
+const IGNAV = "https://ignav.com/api";
+const ALLOWED_HOSTS = [/(^|\.)vybemoney\.co\.in$/, /\.lovable\.app$/, /^localhost$/, /^127\.0\.0\.1$/];
+const SEARCH_TTL_MS = 10 * 60 * 1000; // identical fare searches reuse results for 10 minutes
+const AIRPORT_TTL_MS = 24 * 60 * 60 * 1000;
+const LINKS_TTL_MS = 10 * 60 * 1000;
+const PER_IP_PER_HOUR = 20; // paid calls (search + links) per visitor per hour
+const DAILY_CAP = 800; // paid calls per day across all visitors, to protect the bill
+const CABINS = new Set(["economy", "premium_economy", "business", "first"]);
+
+const cache = new Map<string, { at: number; ttl: number; body: unknown }>();
+const hits = new Map<string, number[]>();
+let day = "";
+let dayCount = 0;
+
+const json = (body: unknown, status = 200) =>
+  new Response(JSON.stringify(body), {
+    status,
+    headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
+  });
+
+function hostAllowed(request: Request) {
+  const src = request.headers.get("origin") || request.headers.get("referer") || "";
+  try {
+    const h = new URL(src).hostname;
+    return ALLOWED_HOSTS.some((re) => re.test(h));
+  } catch {
+    return false;
+  }
+}
+function clientIp(request: Request) {
+  return (
+    request.headers.get("x-nf-client-connection-ip") ||
+    request.headers.get("cf-connecting-ip") ||
+    (request.headers.get("x-forwarded-for") || "").split(",")[0].trim() ||
+    "unknown"
+  );
+}
+function allowPaid(ip: string) {
+  const d = new Date().toISOString().slice(0, 10);
+  if (d !== day) { day = d; dayCount = 0; }
+  if (dayCount >= DAILY_CAP) return "Live fares have reached today's limit. Please try again tomorrow.";
+  const now = Date.now();
+  const list = (hits.get(ip) || []).filter((t) => now - t < 3600_000);
+  if (list.length >= PER_IP_PER_HOUR) return "Too many searches in the last hour. Please wait a little and try again.";
+  list.push(now); hits.set(ip, list); dayCount++;
+  return "";
+}
+const isIata = (v: unknown) => typeof v === "string" && /^[A-Z]{3}$/.test(v);
+function isDate(v: unknown) {
+  if (typeof v !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return false;
+  const t = Date.parse(v + "T00:00:00Z");
+  if (Number.isNaN(t)) return false;
+  const today = Date.parse(new Date().toISOString().slice(0, 10) + "T00:00:00Z");
+  return t >= today - 86400_000 && t <= today + 360 * 86400_000;
+}
+
+async function ignav(path: string, init: RequestInit, key: string) {
+  const r = await fetch(IGNAV + path, {
+    ...init,
+    headers: { "X-Api-Key": key, "Content-Type": "application/json", ...(init.headers || {}) },
+  });
+  let body: any = null;
+  try { body = await r.json(); } catch { body = null; }
+  return { status: r.status, body };
+}
+function friendly(status: number) {
+  if (status === 402) return "Live fares are paused (the fare service needs topping up).";
+  if (status === 429) return "The fare service is busy. Please try again in a minute.";
+  if (status === 424) return "The fare service could not complete this search. Please try again, or try other dates.";
+  if (status === 400) return "That search was not accepted. Check the airport codes and dates.";
+  return "Live fares are unavailable right now. Please try again.";
+}
+
+export const Route = createFileRoute("/api/public/flight-fares")({
+  server: {
+    handlers: {
+      POST: async ({ request }) => {
+        if (!hostAllowed(request)) return json({ error: "Not allowed" }, 403);
+        const key = process.env.IGNAV_API_KEY;
+        if (!key) return json({ error: "Live fares are not configured yet." }, 503);
+
+        let b: any;
+        try { b = await request.json(); } catch { return json({ error: "Bad request" }, 400); }
+        const action = b && b.action;
+
+        try {
+          if (action === "airports") {
+            const q = typeof b.q === "string" ? b.q.trim().slice(0, 40) : "";
+            if (q.length < 2) return json({ airports: [] });
+            const ck = "a:" + q.toLowerCase();
+            const c = cache.get(ck);
+            if (c && Date.now() - c.at < c.ttl) return json(c.body);
+            const r = await ignav(`/airports?q=${encodeURIComponent(q)}&limit=8`, { method: "GET" }, key);
+            if (r.status !== 200) return json({ error: friendly(r.status) }, 502);
+            const body = { airports: (Array.isArray(r.body) ? r.body : []).map((a: any) => ({ code: a.code, name: a.name, city: a.city, country: a.country })) };
+            cache.set(ck, { at: Date.now(), ttl: AIRPORT_TTL_MS, body });
+            return json(body);
+          }
+
+          if (action === "search") {
+            const { origin, destination, departure_date, return_date, cabin_class } = b;
+            const adults = Math.min(6, Math.max(1, Math.round(Number(b.adults) || 1)));
+            if (!isIata(origin) || !isIata(destination) || origin === destination) return json({ error: "Enter two different 3-letter airport codes." }, 400);
+            if (!isDate(departure_date)) return json({ error: "Choose a departure date within the next year." }, 400);
+            if (return_date !== undefined && (!isDate(return_date) || return_date < departure_date)) return json({ error: "Check the return date." }, 400);
+            if (!CABINS.has(cabin_class)) return json({ error: "Choose a cabin." }, 400);
+            const payload: Record<string, unknown> = { origin, destination, departure_date, cabin_class, adults, market: "IN" };
+            if (return_date) payload.return_date = return_date;
+            const ck = "s:" + JSON.stringify(payload);
+            const c = cache.get(ck);
+            if (c && Date.now() - c.at < c.ttl) return json(c.body);
+            const block = allowPaid(clientIp(request));
+            if (block) return json({ error: block }, 429);
+            let r = await ignav(return_date ? "/fares/round-trip" : "/fares/one-way", { method: "POST", body: JSON.stringify(payload) }, key);
+            if (r.status === 424) { // Ignav suggests one retry for unable_to_complete_request
+              await new Promise((res) => setTimeout(res, 1200));
+              r = await ignav(return_date ? "/fares/round-trip" : "/fares/one-way", { method: "POST", body: JSON.stringify(payload) }, key);
+            }
+            if (r.status !== 200) {
+              console.error("ignav search", r.status, r.body && r.body.code);
+              return json({ error: friendly(r.status) }, r.status === 429 ? 429 : 502);
+            }
+            const its = (r.body && Array.isArray(r.body.itineraries) ? r.body.itineraries : [])
+              .filter((x: any) => x && x.price && typeof x.price.amount === "number")
+              .sort((x: any, y: any) => x.price.amount - y.price.amount)
+              .slice(0, 15);
+            const body = { observed_at: r.body.observed_at ?? null, itineraries: its };
+            cache.set(ck, { at: Date.now(), ttl: SEARCH_TTL_MS, body });
+            return json(body);
+          }
+
+          if (action === "links") {
+            const id = typeof b.ignav_id === "string" ? b.ignav_id.slice(0, 200) : "";
+            if (!id) return json({ error: "Missing fare" }, 400);
+            const ck = "l:" + id;
+            const c = cache.get(ck);
+            if (c && Date.now() - c.at < c.ttl) return json(c.body);
+            const block = allowPaid(clientIp(request));
+            if (block) return json({ error: block }, 429);
+            const r = await ignav("/fares/booking-links", { method: "POST", body: JSON.stringify({ ignav_id: id }) }, key);
+            if (r.status !== 200) return json({ error: friendly(r.status) }, 502);
+            const body = { booking_options: (r.body && r.body.booking_options) || [] };
+            cache.set(ck, { at: Date.now(), ttl: LINKS_TTL_MS, body });
+            return json(body);
+          }
+
+          return json({ error: "Unknown action" }, 400);
+        } catch (err) {
+          console.error("flight-fares crash", err);
+          return json({ error: "Live fares are unavailable right now. Please try again." }, 500);
+        }
+      },
+    },
+  },
+});
