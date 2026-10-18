@@ -506,9 +506,9 @@ dialog.dlg[open]{animation:sheetUp .24s cubic-bezier(.2,.8,.2,1)}
 
 
 /* ===== Atmosphere (v6): a slow champagne-and-plum night sky behind everything ===== */
-:root{--panel-glass:rgba(23,21,29,.74);--aur-a:rgba(216,182,118,.20);--aur-b:rgba(132,96,214,.18);--aur-c:rgba(84,190,160,.10);--star:rgba(244,238,227,.55);--grain-o:.05}
-@media (prefers-color-scheme: light){:root:not([data-theme="dark"]):not([data-mode="dark"]){--panel-glass:rgba(255,255,255,.72);--aur-a:rgba(214,166,80,.38);--aur-b:rgba(150,118,226,.22);--aur-c:rgba(60,170,140,.16);--star:transparent;--grain-o:.035}}
-:root[data-theme="light"]:not([data-mode="dark"]),:root[data-mode="light"]{--panel-glass:rgba(255,255,255,.72);--aur-a:rgba(214,166,80,.38);--aur-b:rgba(150,118,226,.22);--aur-c:rgba(60,170,140,.16);--star:transparent;--grain-o:.035}
+:root{--panel-glass:rgba(23,21,29,.9);--aur-a:rgba(216,182,118,.20);--aur-b:rgba(132,96,214,.18);--aur-c:rgba(84,190,160,.10);--star:rgba(244,238,227,.55);--grain-o:.05}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]):not([data-mode="dark"]){--panel-glass:rgba(255,255,255,.9);--aur-a:rgba(214,166,80,.38);--aur-b:rgba(150,118,226,.22);--aur-c:rgba(60,170,140,.16);--star:transparent;--grain-o:.035}}
+:root[data-theme="light"]:not([data-mode="dark"]),:root[data-mode="light"]{--panel-glass:rgba(255,255,255,.9);--aur-a:rgba(214,166,80,.38);--aur-b:rgba(150,118,226,.22);--aur-c:rgba(60,170,140,.16);--star:transparent;--grain-o:.035}
 body{background-image:none}
 .app{position:relative;z-index:1}
 .sky{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:var(--bg)}
@@ -600,6 +600,22 @@ details.qual summary::after{content:"＋";float:right;color:var(--ink-3)}details
 .paycta{display:flex;align-items:center;justify-content:space-between;gap:12px;text-decoration:none;color:inherit}.paycta small{display:block;color:var(--ink-3);margin-top:2px}
 .tbl.cmp th[scope=row]{font-weight:500;color:var(--ink-2);text-align:left;white-space:normal;min-width:130px}.tbl.cmp td{text-align:right}.tbl.cmp thead th{text-align:right}
 .applyBox{margin-top:16px;display:grid;gap:6px}.applyBtn{width:100%;text-decoration:none}
+/* speed: no per-panel blur (it re-blurs on every scroll frame); calm sky on phones and for reduced motion */
+.sheet{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+@media (max-width:900px),(pointer:coarse),(prefers-reduced-motion:reduce){.sky i{animation:none!important;will-change:auto}.sky .gr{display:none}}
+.bootmsg{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);z-index:5;display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:999px;background:var(--panel-glass);border:1px solid var(--line,rgba(127,127,127,.25));color:var(--ink,inherit);font-size:14px;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.bootmsg::before,.busy-pill::before{content:"";width:14px;height:14px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.busy-pill{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;display:none;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--panel-glass);border:1px solid var(--line,rgba(127,127,127,.25));color:var(--ink,inherit);font-size:13px}
+body.busy .busy-pill{display:flex}
+body.busy .view{opacity:.6;transition:opacity .12s}
+body.booting .view .seo-static{display:none}
+.applink{display:inline-flex;align-items:center;margin-left:6px;padding:2px 10px;border-radius:999px;background:var(--gold);color:var(--on-gold);font-size:12px;font-weight:600;text-decoration:none;vertical-align:1px}
+.applink:hover,.applink:focus-visible{filter:brightness(1.08)}
+.apply-sheet{border-color:color-mix(in srgb,var(--gold) 45%,transparent)}
+.aplist li{grid-template-columns:minmax(0,1fr) auto}
+.ap-r{display:flex;align-items:center;gap:10px;justify-content:flex-end;flex-wrap:wrap;text-align:right}
+.ap-r small{font-size:11px;opacity:.7;margin-left:2px}
 </style>
 
 
@@ -629,6 +645,7 @@ details.qual summary::after{content:"＋";float:right;color:var(--ink-3)}details
 
 <div class="app" id="app">
   <main id="main">
+    <div class="bootmsg" id="bootMsg" role="status">Working out your best cards…</div><div class="busy-pill" role="status" aria-live="polite">Updating…</div>
     <section class="view" id="v-home" data-view="home" aria-label="Home"><div class="seo-static"><h1>Credit Card Planner for India</h1><p>Enter the credit cards you hold and what you spend each month. The planner shows the best card for every spend after reward caps, annual fees and milestones; what your points are worth; and how to use them for flights, hotels and lounges. Free, no sign-in, and your data stays in your browser.</p><p>Covers HDFC, ICICI, Axis, HSBC, SBI, Amex, IDFC FIRST, IndusInd, YES, RBL, Standard Chartered and co-branded cards, with rates checked October 2026.</p></div></section>
 
     <section class="view" id="v-cards" data-view="cards" aria-labelledby="t-cards" hidden></section>
@@ -689,6 +706,7 @@ details.qual summary::after{content:"＋";float:right;color:var(--ink-3)}details
       </div>
       <div class="subnav" role="group" aria-label="Plan views">
         <button type="button" data-sub="build">Cards to get</button>
+        <button type="button" data-sub="apply">Apply</button>
         <button type="button" data-sub="route">By category</button>
         <button type="button" data-sub="compare">Compare</button>
         <button type="button" data-sub="accelerate">Accelerate</button>
@@ -696,6 +714,7 @@ details.qual summary::after{content:"＋";float:right;color:var(--ink-3)}details
         <button type="button" data-sub="implement">Checklist</button>
       </div>
       <div class="stack" data-mod="build" id="buildOut"></div>
+      <div class="stack" data-mod="apply" id="applyOut" hidden></div>
       <div class="stack" data-mod="route" id="routeOut" hidden></div>
       <div class="stack" data-mod="compare" id="cmpOut" hidden></div>
       <div class="stack" data-mod="accelerate" id="accOut" hidden></div>
@@ -2712,13 +2731,36 @@ const ENG = (() => {
   }
 
   const ON = new Uint8Array(NC);
+  // Speed: a stack only ever uses its own cards' tranches, so route over that sub-list (same order as
+  // the full sorted list, so results are identical) instead of scanning every card's tranches.
+  const BYCARD = new WeakMap();
+  function subList(list, ids) {
+    let by = BYCARD.get(list);
+    if (!by) { by = new Map(); list.forEach((tr, i) => { let a = by.get(tr.ci); if (!a) by.set(tr.ci, a = []); a.push(i); }); BYCARD.set(list, by); }
+    // k-way merge of the cards' already-sorted position lists
+    let pos = null;
+    for (const ci of ids) {
+      const a = by.get(ci); if (!a) continue;
+      if (!pos) { pos = a; continue; }
+      const m = new Array(pos.length + a.length); let i = 0, j = 0, k = 0;
+      while (i < pos.length && j < a.length) m[k++] = pos[i] < a[j] ? pos[i++] : a[j++];
+      while (i < pos.length) m[k++] = pos[i++];
+      while (j < a.length) m[k++] = a[j++];
+      pos = m;
+    }
+    if (!pos) return [];
+    const out = new Array(pos.length);
+    for (let j = 0; j < pos.length; j++) out[j] = list[pos[j]];
+    return out;
+  }
   // The greedy fill counts milestone bonuses pro rata. When a stretch is used but its milestone
   // is not reached, switch that stretch off and route again; keep whichever routing scores best.
   function runList(cfg, M, list, ids, spend, collect, scen, maxIt, exact) {
     // exact mode keeps whichever of the LP and the greedy fill realises more after milestones are settled
+    const sub = subList(list, ids);
     const tryCaps = caps => {
-      let r = finalize(cfg, alloc(M, list, ON, spend, collect, caps), ids, scen);
-      if (exact) { const rl = finalize(cfg, lpAlloc(M, list, ON, spend, collect, caps), ids, scen); if (rl.net > r.net) r = rl; }
+      let r = finalize(cfg, alloc(M, sub, ON, spend, collect, caps), ids, scen);
+      if (exact) { const rl = finalize(cfg, lpAlloc(M, sub, ON, spend, collect, caps), ids, scen); if (rl.net > r.net) r = rl; }
       r.caps = caps; return r;
     };
     let cur = tryCaps(null), best = cur;
@@ -2783,10 +2825,30 @@ const ENG = (() => {
     let arr = [];
     const L = limit || 30;
     return {
+      thr: -Infinity, // net of the L-th best kept so far; anything that cannot beat it can be skipped
       add(ids, net) { arr.push({ ids, net, n: ids.length }); if (arr.length > L * 3) this.trim(); },
-      trim() { arr.sort((a, b) => (b.net - a.net) || (a.n - b.n)); arr = arr.slice(0, L); },
+      trim() { arr.sort((a, b) => (b.net - a.net) || (a.n - b.n)); arr = arr.slice(0, L); if (arr.length >= L) this.thr = arr[L - 1].net; },
       list() { this.trim(); return arr; }
     };
+  }
+  // Branch and bound over stacks: a card never earns more inside a stack than on its own (other cards
+  // take some of its spend, caps are shared, waivers and milestones only get harder), so a stack's net is
+  // at most the sum of its cards' stand-alone nets. Cards are tried strongest first and a branch stops as
+  // soon as even its best case cannot reach the keepers' threshold. The margin keeps this conservative.
+  function boundedCombos(list, alone, k, keepers, fn) {
+    const L = list.slice().sort((a, b) => alone[b] - alone[a]);
+    const thr = () => { let t = Infinity; for (const kp of keepers) t = Math.min(t, kp.thr); return t; };
+    const MARGIN = 1.02, PAD = 500;
+    const rec = (start, cur, sum, depth) => {
+      for (let i = start; i < L.length; i++) {
+        const a = alone[L[i]];
+        if ((sum + a * depth) * MARGIN + PAD < thr()) break;
+        const nxt = cur.concat(L[i]);
+        fn(sortIds(nxt));
+        if (depth > 1) rec(i + 1, nxt, sum + a, depth - 1);
+      }
+    };
+    if (k > 0) rec(0, [], 0, k);
   }
 
   function optimise(cfg) {
@@ -2800,13 +2862,16 @@ const ENG = (() => {
 
     // Every stack of up to three cards; four-card stacks grow from the strongest three-card ones.
     const scratch = topKeeper(60);
-    if (K <= 3 || cands.length <= 14) combos(cands, [], K, ids => scratch.add(ids, score(ids)));
+    const alone = new Float64Array(NC);
+    cands.forEach(i => { alone[i] = Math.max(0, scoreIds(cfg, M, [i], spend, false, 1).net); });
+    if (K <= 3 || cands.length <= 14) boundedCombos(cands, alone, K, [scratch], ids => scratch.add(ids, score(ids)));
     else {
       const three = topKeeper(120);
-      combos(cands, [], 3, ids => { const n = score(ids, 0); scratch.add(ids, n); if (ids.length === 3) three.add(ids, n); });
+      boundedCombos(cands, alone, 3, [scratch, three], ids => { const n = score(ids, 0); scratch.add(ids, n); if (ids.length === 3) three.add(ids, n); });
       const seen = new Set();
-      three.list().forEach(({ ids }) => cands.forEach(i => {
+      three.list().forEach(({ ids, net }) => cands.forEach(i => {
         if (ids.includes(i)) return;
+        if ((Math.max(0, net) + alone[i]) * 1.05 + 1000 < scratch.thr) return; // cannot reach the kept list
         const nx = sortIds(ids.concat(i)), key = nx.join(',');
         if (seen.has(key)) return;
         seen.add(key); scratch.add(nx, score(nx));
@@ -2828,6 +2893,9 @@ const ENG = (() => {
       if (alts.length >= 3) break;
       const k = sortIds(r.ids).join(',');
       if (k === full.key || alts.some(a => a.key === k)) continue;
+      // a bigger stack that only adds a card earning nothing extra is not a real alternative
+      const padded = q => r.ids.length > q.ids.length && q.ids.every(i => r.ids.includes(i)) && r.net <= q.net + 1;
+      if (padded(best) || alts.some(padded)) continue;
       alts.push({ ids: sortIds(r.ids), key: k, net: r.net, cards: idsCards(r.ids) });
     }
     return { M, spend, best: full, current, alts, scratchBest: { ids: sortIds(sb.ids), key: sortIds(sb.ids).join(','), net: sb.net, cards: idsCards(sb.ids) }, heldIdx, cfg };
@@ -3158,7 +3226,7 @@ function load() {
   d.held = [...new Set((Array.isArray(d.held) ? d.held : []).filter(id => CARD[id] && !CARD[id].directoryOnly))];
   for (const cat in d.pick) if (!CATN[cat] || !CARD[d.pick[cat]] || CARD[d.pick[cat]].directoryOnly) delete d.pick[cat];
   if (!['points', 'guide', 'transfer', 'fly', 'stay', 'lounge'].includes(d.sub.travel)) d.sub.travel = 'points';
-  if (!['build', 'route', 'compare', 'accelerate', 'offers', 'implement'].includes(d.sub.plan)) d.sub.plan = 'build';
+  if (!['build', 'apply', 'route', 'compare', 'accelerate', 'offers', 'implement'].includes(d.sub.plan)) d.sub.plan = 'build';
   if (!Array.isArray(d.cmp)) d.cmp = [];
   d.cmp = d.cmp.filter(id => CARD[id] && !CARD[id].directoryOnly).slice(0, 3);
   if (!['ltf', 'fx0', 'lounge', 'miles', 'cash', 'fuel'].includes(d.useF)) d.useF = '';
@@ -3276,7 +3344,7 @@ function scene(id) {
 /* ---------- Optimiser results ---------- */
 let R = null, SP = null, lastKey = null, lastNet = null;
 const dirty = {};
-const MODS = ['build', 'route', 'accelerate', 'offers', 'oneoff', 'merchant', 'abroad', 'tricks', 'guide', 'compare', 'transfer', 'fly', 'stay', 'implement', 'points', 'lounge'];
+const MODS = ['build', 'apply', 'route', 'accelerate', 'offers', 'oneoff', 'merchant', 'abroad', 'tricks', 'guide', 'compare', 'transfer', 'fly', 'stay', 'implement', 'points', 'lounge'];
 const RET = { id: 'infinia', at: 1800000 };
 const catShort = id => { const n = CATN[id].name.split(',')[0]; return /^(Amazon|Flipkart|Swiggy|Zomato|GST|UPI)/.test(n) ? n : n.charAt(0).toLowerCase() + n.slice(1); };
 const andList = a => a.length < 2 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
@@ -3357,7 +3425,12 @@ function recompute() {
   refresh();
   saveSoon();
 }
-const recomputeSoon = debounce(recompute, 220);
+// Heavy: show that something is happening, let the browser paint, then work out the stacks.
+function recomputeLater(cb) {
+  document.body.classList.add('busy');
+  requestAnimationFrame(() => setTimeout(() => { try { recompute(); } finally { document.body.classList.remove('busy'); } if (cb) cb(); }, 0));
+}
+const recomputeSoon = debounce(() => recomputeLater(), 220);
 function fillsOf(c) {
   let best = null;
   CATS.forEach(cat => {
@@ -3476,8 +3549,8 @@ function worthHTML(n) {
 
 /* ---------- Navigation ---------- */
 const TABS = ['home', 'cards', 'spends', 'pay', 'plan', 'travel'];
-const SUBS = { travel: ['points', 'guide', 'transfer', 'fly', 'stay', 'lounge'], plan: ['build', 'route', 'compare', 'accelerate', 'offers', 'implement'], pay: ['merchant', 'oneoff', 'abroad', 'tricks'] };
-const LEGACY = { build: 'plan', route: 'plan', accelerate: 'plan', offers: 'plan', implement: 'plan', compare: 'plan', merchant: 'pay', oneoff: 'pay', abroad: 'pay', tricks: 'pay', transfer: 'travel', fly: 'travel', stay: 'travel', points: 'travel', lounge: 'travel', guide: 'travel' };
+const SUBS = { travel: ['points', 'guide', 'transfer', 'fly', 'stay', 'lounge'], plan: ['build', 'apply', 'route', 'compare', 'accelerate', 'offers', 'implement'], pay: ['merchant', 'oneoff', 'abroad', 'tricks'] };
+const LEGACY = { build: 'plan', apply: 'plan', route: 'plan', accelerate: 'plan', offers: 'plan', implement: 'plan', compare: 'plan', merchant: 'pay', oneoff: 'pay', abroad: 'pay', tricks: 'pay', transfer: 'travel', fly: 'travel', stay: 'travel', points: 'travel', lounge: 'travel', guide: 'travel' };
 let tab = 'home';
 const scrollMem = {};
 function parseHash() {
@@ -3530,6 +3603,7 @@ const INTRO = {
   fly: 'Search live cash fares, then see whether paying with points beats cash. Pick where you want to go and see how many points each route needs. "Good" means each point is worth more than ₹1.40.',
   stay: 'Pay for hotel nights with points. Enter the cash price of the room and see whether points beat paying.',
   lounge: 'Which cards get you into airport lounges, how many visits a year, and what each card costs.',
+  apply: 'Cards you can apply for online, ranked by what each adds to your cards. Apply links may earn us a referral fee; they never change the ranking.',
   build: 'The best cards for what you spend, after annual fees. Each card shows what it adds on top of the others, so these figures do not add up to the total.',
   route: 'For each kind of spend: which card to use, and why.',
   accelerate: 'Bonuses you get for crossing a yearly spend level, and how close you are.',
@@ -3552,7 +3626,7 @@ function addIntro(mod) {
 function render(mod) {
   if (!R || !dirty[mod]) return;
   dirty[mod] = false;
-  ({ build: renderBuild, route: renderRoute, accelerate: renderAcc, offers: renderOffers, oneoff: renderOneOff, merchant: renderMerchant, guide: renderGuide, compare: renderCompare, abroad: renderAbroad, tricks: renderTricks, transfer: renderTransfer, fly: renderFly, stay: renderStay, implement: renderImplement, points: renderPoints, lounge: renderLounge })[mod]();
+  ({ build: renderBuild, apply: renderApply, route: renderRoute, accelerate: renderAcc, offers: renderOffers, oneoff: renderOneOff, merchant: renderMerchant, guide: renderGuide, compare: renderCompare, abroad: renderAbroad, tricks: renderTricks, transfer: renderTransfer, fly: renderFly, stay: renderStay, implement: renderImplement, points: renderPoints, lounge: renderLounge })[mod]();
   addIntro(mod);
 }
 function flashRow(cat) {
@@ -3982,7 +4056,7 @@ function bindSpends() {
     const t = e.target;
     if (!t.matches('[data-jewel-brand]')) return;
     S.jewelBrand = JEWEL_BRANDS[t.value] ? t.value : 'unknown';
-    MKT.clear(); computeSP(); patchSpends(); recompute();
+    MKT.clear(); computeSP(); patchSpends(); recomputeLater();
   });
   el.addEventListener('focusin', e => { const t = e.target; if (t.dataset.sp && t.select) setTimeout(() => t.select(), 0); });
   el.addEventListener('click', e => {
@@ -3991,9 +4065,9 @@ function bindSpends() {
     if (b.dataset.card) { openCard(b.dataset.card); return; }
     if (b.dataset.usebest) { delete S.pick[b.dataset.usebest]; computeSP(); patchSpends(); saveSoon(); return; }
     if (b.hasAttribute('data-settings-open')) { openSettings(); return; }
-    if (b.hasAttribute('data-prime')) { S.prime = !S.prime; computeSP(); patchSpends(); recompute(); return; }
-    if (b.dataset.pump) { S.pump = b.dataset.pump; MKT.clear(); computeSP(); patchSpends(); recompute(); return; }
-    if (b.dataset.preset) { S.preset = b.dataset.preset; S.spend = Object.assign({}, PRESETS[b.dataset.preset].s); S.acc.v = null; computeSP(); const y = window.scrollY; renderSpends(); window.scrollTo(0, y); const f = $(`[data-preset="${S.preset}"]`); if (f) f.focus({ preventScroll: true }); recompute(); }
+    if (b.hasAttribute('data-prime')) { S.prime = !S.prime; computeSP(); patchSpends(); recomputeLater(); return; }
+    if (b.dataset.pump) { S.pump = b.dataset.pump; MKT.clear(); computeSP(); patchSpends(); recomputeLater(); return; }
+    if (b.dataset.preset) { S.preset = b.dataset.preset; S.spend = Object.assign({}, PRESETS[b.dataset.preset].s); S.acc.v = null; computeSP(); const y = window.scrollY; renderSpends(); window.scrollTo(0, y); const f = $(`[data-preset="${S.preset}"]`); if (f) f.focus({ preventScroll: true }); recomputeLater(); }
   });
 }
 // The card picker: every card you hold on this spend, best first, then cards you could add
@@ -4028,6 +4102,8 @@ function bindPick() {
 
 const refOk = c => !!(c && REF[c.id] && /^https:\/\/bitli\.in\/[A-Za-z0-9]+$/.test(REF[c.id]) && c.status !== 'paused' && !c.directoryOnly);
 const applyHTML = c => refOk(c) ? `<div class="applyBox"><a class="btn applyBtn" href="${esc(REF[c.id])}" target="_blank" rel="sponsored noopener noreferrer">Apply for ${esc(c.short || c.name)}</a><p class="small">${esc(REF_NOTE)}</p></div>` : '';
+const applyLink = c => refOk(c) && !S.held.includes(c.id) ? ` <a class="applink" href="${esc(REF[c.id])}" target="_blank" rel="sponsored noopener noreferrer" aria-label="Apply for ${esc(c.name)}">Apply</a>` : '';
+const REF_SHORT = 'Apply links may earn us a referral fee. They never change the ranking.';
 /* Card profile */
 let cardOpen = null;
 function openCard(id) {
@@ -4136,13 +4212,51 @@ function bindSettings() {
       for (const k in CUR) { const i = $('#pv-' + k), v = $('#pvv-' + k); if (i) i.value = S.pv[k]; if (v) v.textContent = '₹' + (+S.pv[k]).toFixed(2); }
       recomputeAll(); saveSoon(); return;
     }
-    if (b.dataset.mode) { S.mode = b.dataset.mode; $$('[data-mode]', el).forEach(x => x.setAttribute('aria-pressed', String(x === b))); recompute(); return; }
-    if (b.dataset.max) { S.max = +b.dataset.max; $$('[data-max]', el).forEach(x => x.setAttribute('aria-pressed', String(x === b))); recompute(); }
+    if (b.dataset.mode) { S.mode = b.dataset.mode; $$('[data-mode]', el).forEach(x => x.setAttribute('aria-pressed', String(x === b))); recomputeLater(); return; }
+    if (b.dataset.max) { S.max = +b.dataset.max; $$('[data-max]', el).forEach(x => x.setAttribute('aria-pressed', String(x === b))); recomputeLater(); }
   });
   $('#setDlg').addEventListener('close', () => { if (tab === 'home' && dirty.home) renderHome(); if (tab === 'spends') { renderSpends(); } });
 }
 
 /* ================= Plan: strategy ================= */
+/* ---------- Apply: cards worth applying for, with referral links (ranking unchanged) ---------- */
+function applyCandidates(B, O) {
+  const seen = new Set(), out = [];
+  const push = (c, why, g) => { if (!c || seen.has(c.id) || S.held.includes(c.id) || !refOk(c) || !ENG.eligible(S, c)) return; seen.add(c.id); out.push({ c, why, g }); };
+  B.per.forEach(p => push(p.c, 'In your best stack above', p.marg));
+  (O.moves || []).forEach(m => { if (m.kind === 'add') push(m.c, 'Add to the cards you hold', m.g); else if (m.kind === 'swap') push(m.c, 'Swap for ' + m.h.short, m.g); });
+  (R.adds || []).forEach(a => push(a.c, 'Adds on top of the stack above', a.n));
+  return out.filter(x => x.g > 0);
+}
+const applyRow = x => `<li><div><b>${esc(x.c.name)}</b><div class="what">${esc(x.why)}${x.c.fee ? (x.c.relWaived ? '; fee waived for the relationship' : '; fee ' + inr(x.c.fee * 1.18)) : '; no fee'}</div></div><div class="ap-r"><span class="num pos">${sinr(x.g)}<small> a year</small></span><a class="btn sm applyBtn2" href="${esc(REF[x.c.id])}" target="_blank" rel="sponsored noopener noreferrer" aria-label="Apply for ${esc(x.c.name)}">Apply</a></div></li>`;
+function applySheetHTML(B, O) {
+  const L = applyCandidates(B, O).slice(0, 4);
+  if (!L.length) return '';
+  return `<div class="sheet apply-sheet"><div class="between"><h3 class="h3">Apply for these cards</h3><button class="more" type="button" data-go="plan" data-gosub="apply">All cards</button></div>
+    <p class="sub">The cards the planner picked for you that you can apply for online, with what each adds a year.</p>
+    <ul class="roles aplist" style="margin-top:6px">${L.map(applyRow).join('')}</ul>
+    <p class="small" style="margin:8px 0 0">${esc(REF_NOTE)}</p></div>`;
+}
+function renderApply() {
+  const el = $('#applyOut'); if (!el || !R) return;
+  const sc = ENG.scorer(S, R.M);
+  const heldOk = S.held.filter(id => CARD[id] && !CARD[id].directoryOnly);
+  const base = heldOk.length ? heldOk : R.best.cards.map(c => c.id);
+  const b0 = sc(base);
+  const rows = CARDS.filter(c => refOk(c) && !base.includes(c.id) && !S.held.includes(c.id) && ENG.eligible(S, c))
+    .map(c => { const f = fillsOf(c); return { c, g: sc(base.concat(c.id)) - b0, why: f ? 'Best on ' + f.cat.name + ' at ' + pct(f.v) : 'No category stands out for your spend' }; })
+    .sort((a, b) => b.g - a.g);
+  const good = rows.filter(r => r.g > 300), rest = rows.filter(r => r.g <= 300);
+  const inStack = R.best.cards.filter(c => refOk(c) && !S.held.includes(c.id));
+  el.innerHTML = `<div class="sheet">
+    <h2 class="h3">Apply for a card</h2>
+    <p class="sub">Every card you can apply for through us, ranked by what it would add a year to ${heldOk.length ? 'the cards you hold' : 'the best stack for your spend'}, after its fee, ${esc(valNote())}. The ranking is the planner's own and is the same with or without these links.</p>
+    ${inStack.length ? `<p class="note" style="margin-top:10px">In your best stack: ${esc(inStack.map(c => c.short).join(', '))}.</p>` : ''}
+    ${good.length ? `<ul class="roles aplist" style="margin-top:8px">${good.map(x => applyRow({ c: x.c, g: x.g, why: x.why })).join('')}</ul>` : `<p class="empty">No card with an Apply link adds more than ₹300 a year to ${heldOk.length ? 'your cards' : 'this stack'} for your spend.</p>`}
+  </div>
+  ${rest.length ? `<details class="acc"><summary>Other cards with Apply links (${rest.length})</summary><div class="body"><ul class="roles aplist">${rest.map(x => `<li><div><b>${esc(x.c.name)}</b><div class="what">${esc(x.why)}${x.c.fee ? '; fee ' + inr(x.c.fee * 1.18) : '; no fee'}</div></div><div class="ap-r"><span class="num">${x.g > 0 ? sinr(x.g) : 'Adds little'}</span><a class="btn ghost sm" href="${esc(REF[x.c.id])}" target="_blank" rel="sponsored noopener noreferrer" aria-label="Apply for ${esc(x.c.name)}">Apply</a></div></li>`).join('')}</ul></div></details>` : ''}
+  <p class="small" style="margin:4px 4px 0">${esc(REF_NOTE)} Approval is the bank's decision; check eligibility and fees on the bank's page.</p>`;
+}
 function renderBuild() {
   const B = R.best, el = $('#buildOut');
   const needSetup = !S.held.length || !CATS.some(c => spendOf(c.id) > 0);
@@ -4177,7 +4291,8 @@ function renderBuild() {
     else if (m.kind === 'drop') { title = 'Drop ' + c.name; what = (c.fee && !c.relWaived ? 'Saves its ' + inr(c.fee * 1.18) + ' fee; ' : '') + 'its spend moves to your other cards. Move its points out first.'; }
     else { title = 'Push ' + c.short + ' to ' + lakh(m.at); what = m.label + '. Move ' + andList(m.moves.map((x, i) => catShort(x.cat) + ' (' + inr(x.amt) + (i ? '' : ' a month') + ')')) + ' to it.'; }
     if (m.kind !== 'drop' && m.kind !== 'top' && !ENG.eligible(S, c) && c.gate) tag = `<span class="tag warn">Needs ${esc(GATES[c.gate].need || GATES[c.gate].label)}</span>`;
-    return `<li><div><b>${esc(title)}</b> ${tag}<div class="what">${esc(what)}</div></div><div class="num pos">${sinr(m.g)}</div></li>`;
+    const ap = (m.kind === 'add' || m.kind === 'swap') && ENG.eligible(S, c) ? applyLink(c) : '';
+    return `<li><div><b>${esc(title)}</b> ${tag}${ap}<div class="what">${esc(what)}</div></div><div class="num pos">${sinr(m.g)}</div></li>`;
   };
   const optList = L => `<ul class="roles duo" style="margin-top:4px">${L.map(optLi).join('')}</ul>`;
   const optSheet = `<div class="sheet" id="optSheet">
@@ -4215,7 +4330,7 @@ function renderBuild() {
     } else {
       what = `${p.role.role}: ${p.role.names.join(', ') || 'base spend'}. Earns ${inr(p.earn)} on ${lakh(p.yrSpend)}.`;
     }
-    return `<li><span class="dot s${p.slot}" aria-hidden="true"></span><div><b>${esc(p.c.name)}</b> ${held ? '<span class="tag good">You hold it</span>' : '<span class="tag ink">New</span>'}<div class="what">${esc(what)}</div></div><div class="num ${p.marg >= 0 ? 'pos' : 'neg'}" title="Net value with the card minus without it">${sinr(p.marg)}</div></li>`;
+    return `<li><span class="dot s${p.slot}" aria-hidden="true"></span><div><b>${esc(p.c.name)}</b> ${held ? '<span class="tag good">You hold it</span>' : '<span class="tag ink">New</span>' + applyLink(p.c)}<div class="what">${esc(what)}</div></div><div class="num ${p.marg >= 0 ? 'pos' : 'neg'}" title="Net value with the card minus without it">${sinr(p.marg)}</div></li>`;
   }).join('');
 
   const slotOf = Object.fromEntries(B.per.map(p => [p.c.id, p.slot]));
@@ -4233,7 +4348,7 @@ function renderBuild() {
   const feeTot = B.per.reduce((a, p) => a + p.fee - p.renew - p.ms.value, 0);
 
   const alts = R.alts.map(a => `<li><div><b>${esc(a.cards.map(c => c.short).join(' + '))}</b></div><div class="num" style="text-align:right">${inr(a.net)}<div class="small neg">${sinr(a.net - B.net)}</div></div></li>`).join('');
-  const adds = R.adds.slice(0, 4).map(a => `<li><div><b>${esc(a.c.name)}</b> ${statusTag(a.c)}<div class="what">${a.fills ? 'Best on ' + esc(a.fills.cat.name) + ' at ' + pct(a.fills.v) : ''}${a.c.fee ? '; fee ' + inr(a.c.fee * 1.18) : '; no fee'}</div></div><div class="num pos">${sinr(a.n)}</div></li>`).join('');
+  const adds = R.adds.slice(0, 4).map(a => `<li><div><b>${esc(a.c.name)}</b> ${statusTag(a.c)}${applyLink(a.c)}<div class="what">${a.fills ? 'Best on ' + esc(a.fills.cat.name) + ' at ' + pct(a.fills.v) : ''}${a.c.fee ? '; fee ' + inr(a.c.fee * 1.18) : '; no fee'}</div></div><div class="num pos">${sinr(a.n)}</div></li>`).join('');
 
   el.innerHTML = `
   <div class="hero">
@@ -4250,6 +4365,7 @@ function renderBuild() {
     </div>
     <div class="hero-ctrl"><a class="btn ghost sm" href="#cards">Edit cards</a><a class="btn ghost sm" href="#spends">Edit spends</a></div>
   </div>
+  ${applySheetHTML(B, O)}
   ${pickNote}
   ${scratchNote}
   ${retSheet}
@@ -4282,8 +4398,8 @@ function bindBuildOut() {
   const el = $('#buildOut');
   el.addEventListener('click', e => {
     const b = e.target.closest('button');
-    if (b && b.dataset.mode) { S.mode = b.dataset.mode; recompute(); return; }
-    if (b && b.dataset.max) { S.max = +b.dataset.max; recompute(); return; }
+    if (b && b.dataset.mode) { S.mode = b.dataset.mode; recomputeLater(); return; }
+    if (b && b.dataset.max) { S.max = +b.dataset.max; recomputeLater(); return; }
     if (b && b.hasAttribute('data-hdfcrel')) { S.hdfcRel = !S.hdfcRel; MODS.forEach(m => { dirty[m] = true; }); render('build'); const t = $('[data-hdfcrel]'); if (t) t.focus(); saveNow(); return; }
     if (b && b.hasAttribute('data-front')) { const slot = b.parentElement; const was = slot.classList.contains('lift'); $$('.cc-slot', el).forEach(s => s.classList.remove('lift')); if (!was) slot.classList.add('lift'); return; }
     const tr = e.target.closest('tr[data-goto]');
@@ -5015,9 +5131,15 @@ const liveOn = () => /(^|\.)vybemoney\.co\.in$|\.lovable\.app$|^localhost$|^127\
 const LV = { busy: false, res: null, err: '', links: {}, linksBusy: '' };
 const AIRPORT_CACHE = new Map();
 async function liveCall(body) {
-  const r = await fetch(LIVE_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  let r;
+  try { r = await fetch(LIVE_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); }
+  catch (e) { throw new Error('Could not reach live fares. Check your connection and try again.'); }
   let j = null; try { j = await r.json(); } catch (e) { j = null; }
-  if (!r.ok || !j || j.error) throw new Error((j && j.error) || 'Live fares are unavailable right now. Please try again.');
+  if (!r.ok || !j || j.error) {
+    const m = (j && j.error) || '';
+    if (/not configured/i.test(m)) throw new Error('Live fares are switching on shortly. Until then, enter a fare you found yourself below to compare points with cash.');
+    throw new Error(m || 'Live fares are unavailable right now. Please try again.');
+  }
   return j;
 }
 const iata = v => String(v || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 3);
@@ -5150,11 +5272,11 @@ function renderCompare() {
       ${row('Lounges in India', c => esc((LOUNGE_BY[c.id] || {}).dom || '—'))}
       ${row('Lounges abroad', c => esc((LOUNGE_BY[c.id] || {}).intl || '—'))}
       ${row('Point value used', c => c.cur === 'cash' ? 'Cashback' : '₹' + ENG.pvOf(S, c).toFixed(2))}
-      ${cards.some(refOk) ? row('Apply', c => refOk(c) ? `<a class="linkbtn" href="${esc(REF[c.id])}" target="_blank" rel="sponsored noopener noreferrer">Apply</a>` : '—') : ''}
+      ${cards.some(c => refOk(c) && !S.held.includes(c.id)) ? row('Apply', c => refOk(c) && !S.held.includes(c.id) ? `<a class="linkbtn" href="${esc(REF[c.id])}" target="_blank" rel="sponsored noopener noreferrer">Apply</a>` : '—') : ''}
       ${row('Status', c => c.status === 'open' ? 'Open' : c.status === 'paused' ? 'Closed to new applicants' : 'Needs ' + esc((GATES[c.gate] || {}).label || 'relationship'))}
       ${cats.map(k => { const vals = cards.map(c => catBest(c, k.id).v); const top = Math.max(...vals.map(v => v ?? -1)); return `<tr><th scope="row">${esc(k.name)}</th>${cards.map((c, i) => { const b = catBest(c, k.id); return `<td title="${esc(b.via || '')}"><span class="num${b.v !== null && b.v === top && b.v > 0 ? ' pos' : ''}">${b.v === null ? '—' : pct(b.v)}</span></td>`; }).join('')}</tr>`; }).join('')}
     </tbody></table></div>
-    <p class="small" style="margin:8px 0 0">${cards.some(refOk) ? esc(REF_NOTE) + ' ' : ''}Category rates are the best route on each card (portals included) before caps; the yearly figure applies caps and counts the fee unless your spend clears the waiver. ${spendCats.length ? 'Showing the categories you spend on.' : 'Enter spends to see your own categories.'}</p>
+    <p class="small" style="margin:8px 0 0">${cards.some(c => refOk(c) && !S.held.includes(c.id)) ? esc(REF_NOTE) + ' ' : ''}Category rates are the best route on each card (portals included) before caps; the yearly figure applies caps and counts the fee unless your spend clears the waiver. ${spendCats.length ? 'Showing the categories you spend on.' : 'Enter spends to see your own categories.'}</p>
   </div>`;
 }
 const spendOfAll = () => CATS.reduce((a, k) => a + spendOf(k.id), 0);
@@ -5424,7 +5546,7 @@ function wizDraw() { const d = $('#wizIn'); d.innerHTML = wizHTML(); d.scrollTop
 function wizDone() {
   S.onb = true; closeDlg($('#wizDlg'));
   MKT.clear(); mktKey = ''; computeSP(); for (const k in dirty) dirty[k] = true; dirty.home = dirty.spends = true;
-  saveSoon(); recompute(); go('home', null, { top: true });
+  saveSoon(); recomputeLater(() => go('home', null, { top: true }));
 }
 function bindWizard() {
   const d = $('#wizIn');
@@ -5502,10 +5624,19 @@ function boot() {
   const h = parseHash();
   if (h && h.sub) S.sub[h.t] = h.sub;
   tab = h ? h.t : 'home';
-  computeSP();
-  recompute();
-  show(tab, { top: true });
-  welcome(() => { if (!S.onb) openWizard(0); });
+  // paint first (header, a status line, the welcome), then do the heavy maths
+  document.body.classList.add('booting');
+  let ready = false, welcomed = false;
+  const finish = () => { if (!S.onb) openWizard(0); };
+  welcome(() => { welcomed = true; if (ready) finish(); });
+  requestAnimationFrame(() => setTimeout(() => {
+    computeSP();
+    recompute();
+    show(tab, { top: true });
+    document.body.classList.remove('booting');
+    const bm = $('#bootMsg'); if (bm) bm.remove();
+    ready = true; if (welcomed) finish();
+  }, 0));
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
