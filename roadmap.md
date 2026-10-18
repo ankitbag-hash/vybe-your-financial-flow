@@ -49,3 +49,6 @@ Rules: no contact page; modelled benchmark labelled; QA at 390/768/1024/1440 eac
 - [x] D: real visitor showcase charts
 - [x] E: signature line, First Light, chapter bands, lamplight
 - [x] F: full QA, screenshots and mandatory report
+
+# Publish
+- [x] Serve the owner's latest planner upload verbatim; publish and verify planner, live fares, nav link and beta labels on the published URL
