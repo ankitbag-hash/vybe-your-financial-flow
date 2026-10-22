@@ -616,6 +616,60 @@ body.booting .view .seo-static{display:none}
 .aplist li{grid-template-columns:minmax(0,1fr) auto}
 .ap-r{display:flex;align-items:center;gap:10px;justify-content:flex-end;flex-wrap:wrap;text-align:right}
 .ap-r small{font-size:11px;opacity:.7;margin-left:2px}
+/* shorter welcome: about 1.2 seconds in all */
+.welcome .rose{animation:roseIn .7s cubic-bezier(.2,.8,.2,1) 0s forwards,roseSpin 40s linear infinite}
+.welcome .deck b{animation-duration:.55s}
+.welcome .deck b:nth-child(1){animation-delay:.05s}.welcome .deck b:nth-child(2){animation-delay:.12s}.welcome .deck b:nth-child(3){animation-delay:.19s}.welcome .deck b:nth-child(4){animation-delay:.26s}
+.welcome .wt{animation:textIn .45s cubic-bezier(.2,.8,.2,1) .4s forwards}
+.welcome h2{animation:sheen 1s ease .5s forwards}
+.welcome .skip{display:none}
+.welcome.out{animation-duration:.4s}
+.paynow{display:grid;gap:10px}
+.pn-row{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr) auto;gap:8px;align-items:center}
+.pn-row .money,.pn-row .inp{min-width:0}
+@media (max-width:520px){.pn-row{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}.pn-row .btn{grid-column:1/-1}}
+.score{display:flex;align-items:center;gap:14px;margin-top:12px}
+.sc-n{font-family:var(--display);font-size:clamp(44px,12vw,62px);line-height:1;color:var(--gold)}
+.sc-t{display:grid;gap:3px;font-weight:600;font-size:16px;color:var(--ink)}
+.sc-t small{font-weight:400;font-size:13px;color:var(--ink-2)}
+.cvb{display:grid;gap:7px;margin-top:12px}
+.cvb-r{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13px;color:var(--ink-2)}
+.cvb-r b{color:var(--ink);font-size:14px;font-weight:600;min-width:6.5em;text-align:right}
+.cvb-t{height:10px;border-radius:999px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden}
+.cvb-t i{display:block;height:100%;border-radius:inherit;background:color-mix(in srgb,var(--ink) 45%,transparent);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.cvb-t.best i{background:var(--gold)}
+.hero-bars{width:min(100%,460px);margin:10px auto 0}
+.calc{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.calc li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start;padding:9px 0;border-top:1px solid var(--line);font-size:14px;color:var(--ink-2)}
+.calc li:first-child{border-top:0}
+.calc li b{color:var(--ink);font-weight:600;white-space:nowrap}
+.calc li.tot{font-weight:600;color:var(--ink);border-top:1px solid var(--gold-line)}
+.calc li.tot b{color:var(--gold)}
+.verdict{border-color:var(--gold-line)}
+.vd-top{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center;margin-top:8px}
+.vd-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.vd-grid small{display:block;font-size:12px;color:var(--ink-2)}
+.vd-grid b{font-size:18px;font-weight:600}
+@media (max-width:520px){.vd-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.qk{display:grid;gap:8px;margin-top:12px}
+.qk-r{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.qk-r:first-child{border-top:0}
+.qk-n{display:grid;gap:2px;min-width:0}.qk-n b{font-weight:600;font-size:15px}.qk-n small{font-size:12.5px;color:var(--ink-2)}
+@media (max-width:380px){.qk-r{grid-template-columns:minmax(0,1fr) 128px}}
+.fl-wrap{overflow-x:auto;margin-top:10px}
+.flow{display:block;width:100%;height:auto}
+.fl-t{font-size:19px;fill:var(--ink)}.fl-s{font-size:16px;fill:var(--ink-2)}
+.fl-b{opacity:0;animation:flIn .6s ease forwards;animation-delay:var(--d)}
+@keyframes flIn{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.fl-b{animation:none;opacity:1}}
+.share{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.cy{padding:12px 0;border-top:1px solid var(--line)}.cy:first-of-type{border-top:0}
+.cy-h{display:grid;gap:8px}.cy-h b{font-weight:600;font-size:15.5px}
+.cy-in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 10px;align-items:center}
+.inp.sm{min-height:40px;padding:6px 10px;font-size:14px}
+.exp{display:grid;grid-template-columns:auto minmax(0,170px);gap:6px 10px;align-items:center;margin-top:10px}
+.exp-n{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.cal{display:inline-flex;flex-wrap:wrap;gap:4px 12px;margin-left:4px;font-size:13px}
 </style>
 
 
@@ -636,10 +690,10 @@ body.booting .view .seo-static{display:none}
   <div class="tabbar-in" id="tabbar">
     <a href="#home" data-tab="home"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 4l8.5 6.5V20a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
     <a href="#cards" data-tab="cards"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h13A2.5 2.5 0 0 1 21 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5zM3 10h18M7 15h3"/></svg><span>Cards</span><span class="tb-n" id="tbN" hidden></span></a>
-    <a href="#spends" data-tab="spends"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h10M7 9h10M7 4.5h3.2a4.5 4.5 0 0 1 0 9H7l7.5 6.5"/></svg><span>Spends</span></a>
+    <a href="#spends" data-tab="spends"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h10M7 9h10M7 4.5h3.2a4.5 4.5 0 0 1 0 9H7l7.5 6.5"/></svg><span>Spending</span></a>
     <a href="#pay" data-tab="pay"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v13H4zM4 9.5h16M8 14.5h2.5M14 14.5h2"/></svg><span>Pay</span></a>
-        <a href="#plan" data-tab="plan"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6H20M9.5 12H20M9.5 18H20M4 6l1.2 1.2L7.5 5M4 12l1.2 1.2L7.5 11M4 18l1.2 1.2L7.5 17"/></svg><span>Best cards</span></a>
-<a href="#travel" data-tab="travel"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8c.8 0 1.3.9 1.3 2v5.1l7.2 4.2v1.8l-7.2-2.2v4.6l2.2 1.7v1.4L12 20.6l-3.5.8V20l2.2-1.7v-4.6l-7.2 2.2v-1.8l7.2-4.2V4.8c0-1.1.5-2 1.3-2z"/></svg><span>Redeem</span></a>
+        <a href="#plan" data-tab="plan"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6H20M9.5 12H20M9.5 18H20M4 6l1.2 1.2L7.5 5M4 12l1.2 1.2L7.5 11M4 18l1.2 1.2L7.5 17"/></svg><span>Optimize</span></a>
+<a href="#travel" data-tab="travel"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8c.8 0 1.3.9 1.3 2v5.1l7.2 4.2v1.8l-7.2-2.2v4.6l2.2 1.7v1.4L12 20.6l-3.5.8V20l2.2-1.7v-4.6l-7.2 2.2v-1.8l7.2-4.2V4.8c0-1.1.5-2 1.3-2z"/></svg><span>Rewards</span></a>
   </div>
 </nav>
 
@@ -662,12 +716,14 @@ body.booting .view .seo-static{display:none}
       </div>
       <div class="subnav" role="group" aria-label="Pay tools">
         <button type="button" data-sub="merchant">Merchant</button>
-        <button type="button" data-sub="oneoff">Big purchase</button>
+        <button type="button" data-sub="oneoff">Before you pay</button>
+        <button type="button" data-sub="trip">Trip</button>
         <button type="button" data-sub="abroad">Abroad</button>
         <button type="button" data-sub="tricks">Tricks</button>
       </div>
       <div class="stack" data-mod="merchant" id="merOut"></div>
       <div class="stack" data-mod="oneoff" id="oneOut" hidden></div>
+      <div class="stack" data-mod="trip" id="tripOut" hidden></div>
       <div class="stack" data-mod="abroad" id="abrOut" hidden></div>
       <div class="stack" data-mod="tricks" id="trkOut" hidden></div>
     </section>
@@ -675,14 +731,14 @@ body.booting .view .seo-static{display:none}
     <section class="view" id="v-travel" data-view="travel" aria-labelledby="t-travel" hidden>
       <div class="vhd">
         <div class="vhd-t">
-          <p class="kick">Redeem and transfer</p>
+          <p class="kick">Rewards</p>
           <h1 class="title" id="t-travel">Use your points well</h1>
         </div>
         <button class="avatar" type="button" data-settings aria-label="Settings and point values"></button>
       </div>
       <div class="subnav" role="group" aria-label="Travel tools">
         <button type="button" data-sub="points">My points</button>
-        <button type="button" data-sub="guide">How to redeem</button>
+        <button type="button" data-sub="guide">Use points</button>
         <button type="button" data-sub="transfer">Transfers</button>
         <button type="button" data-sub="fly">Flights</button>
         <button type="button" data-sub="stay">Hotels</button>
@@ -699,19 +755,19 @@ body.booting .view .seo-static{display:none}
     <section class="view" id="v-plan" data-view="plan" aria-labelledby="t-plan" hidden>
       <div class="vhd">
         <div class="vhd-t">
-          <p class="kick">Cards worth getting</p>
-          <h1 class="title" id="t-plan">Best cards for you</h1>
+          <p class="kick">Optimize</p>
+          <h1 class="title" id="t-plan">Best fit for your spending</h1>
         </div>
         <button class="avatar" type="button" data-settings aria-label="Settings and point values"></button>
       </div>
       <div class="subnav" role="group" aria-label="Plan views">
-        <button type="button" data-sub="build">Cards to get</button>
+        <button type="button" data-sub="build">My stack</button>
         <button type="button" data-sub="apply">Apply</button>
         <button type="button" data-sub="route">By category</button>
         <button type="button" data-sub="compare">Compare</button>
-        <button type="button" data-sub="accelerate">Accelerate</button>
+        <button type="button" data-sub="accelerate">Milestones</button>
         <button type="button" data-sub="offers">Offers</button>
-        <button type="button" data-sub="implement">Checklist</button>
+        <button type="button" data-sub="implement">Action plan</button>
       </div>
       <div class="stack" data-mod="build" id="buildOut"></div>
       <div class="stack" data-mod="apply" id="applyOut" hidden></div>
@@ -847,13 +903,13 @@ const CARDS = [
    flights:[{r:16.67,via:'SmartBuy flights 5X',p:{SB:13.33}},{r:3.33,via:'Airline site, base'}],
    hotels:[{r:33.33,via:'SmartBuy hotels 10X',p:{SB:30}},{r:3.33,via:'Direct, base'}],
    intl:[{r:3.33,via:'Card abroad with the Global Value Programme: 1% back up to ₹1,000 a cycle (₹199 + GST a year; enrol first)',fx:1,fxr:1.36,cap:100000},{r:3.33,via:'Card abroad, 2% + GST markup',fx:1}],
-   amazon:[{r:16.67,via:'Amazon Shopping voucher on SmartBuy, 5X',cap:10000,p:{SB:13.33,GV:13.33}},{r:3.33,via:'Direct on Amazon'}],
-   flipkart:[{r:16.67,via:'Flipkart and Myntra vouchers on SmartBuy, 5X',cap:20000,p:{SB:13.33,GV:13.33}},{r:3.33,via:'Direct'}],
+   amazon:[{r:16.67,via:'Amazon Shopping voucher on SmartBuy, 5X (₹10,000 a month)',cap:10000,p:{SB:13.33,GV:13.33}},{r:3.33,via:'Direct on Amazon'}],
+   flipkart:[{r:16.67,via:'Flipkart and Myntra vouchers on SmartBuy, 5X (₹10,000 a month each)',cap:20000,p:{SB:13.33,GV:13.33}},{r:3.33,via:'Direct'}],
    online:[{r:16.67,via:'Brand vouchers on SmartBuy, 5X',p:{SB:13.33,GV:13.33}},{r:3.33,via:'Direct'}],
    electronics:[{r:16.67,via:'SmartBuy Apple store, 5X',p:{SB:13.33}},{r:3.33,via:'Direct'}],
-   swiggy:[{r:16.67,via:'Swiggy voucher on SmartBuy, 5X',cap:5000,p:{SB:13.33,GV:13.33}},{r:3.33,via:'Direct'}],
-   zomato:[{r:16.67,via:'Zomato voucher on SmartBuy, 5X',cap:2000,p:{SB:13.33,GV:13.33}},{r:3.33,via:'Direct'}],
-   grocery:[{r:16.67,via:'BigBasket voucher on SmartBuy, 5X',cap:1500,p:{SB:13.33,GV:13.33}},{r:3.33,via:'Direct; grocery points stop at ₹60k a month',cap:58500}],
+   swiggy:[{r:16.67,via:'Swiggy Money voucher on SmartBuy, 5X (₹10,000 a month)',cap:10000,p:{SB:13.33,GV:13.33}},{r:3.33,via:'Direct'}],
+   zomato:[{r:16.67,via:'Zepto voucher on SmartBuy, 5X (₹10,000 a month)',cap:10000,p:{SB:13.33,GV:13.33}},{r:16.67,via:'Zomato voucher on SmartBuy, 5X (₹2,000 a month)',cap:2000,p:{SB:13.33,GV:13.33}},{r:16.67,via:'Blinkit voucher on SmartBuy, 5X (₹2,000 a month)',cap:2000,p:{SB:13.33,GV:13.33}},{r:3.33,via:'Direct'}],
+   grocery:[{r:16.67,via:'BigBasket voucher on SmartBuy, 5X (₹2,000 a month)',cap:2000,p:{SB:13.33,GV:13.33}},{r:3.33,via:'Direct; grocery points stop at ₹60k a month',cap:60000}],
    utilities:[{r:3.33,via:'Direct bill payment; monthly reward cap modeled up to ₹60,000',cap:60000}],
    telecom:[{r:3.33,via:'Direct; capped at ₹60k a month',cap:60000}],
    insurance:[{r:3.33,via:'Direct with insurer; ₹3L a month cap',cap:300000}],
@@ -2077,7 +2133,7 @@ const PHASES = [
  {id:'quarterly', t:'Every quarter', items:[
   ['Review balances against expiry','Note any batch within six months of expiring and plan a redemption.'],
   ['Check spend-gated lounge access','Gates count settled spend in the previous month or quarter; refunds do not count.'],
-  ['Track progress to milestones and waivers','Use Accelerate; pull forward real spend such as insurance or school fees if you are close.']]},
+  ['Track progress to milestones and waivers','Use Milestones; pull forward real spend such as insurance or school fees if you are close.']]},
  {id:'yearly', t:'Every year', items:[
   ['Two months before each card anniversary, check the waiver','TravelOne ₹8L, Infinia and EPM ₹10L, Magnus ₹25L, Burgundy ₹30L. Decide to keep, downgrade or close.'],
    ['Infinia retention by 31 March 2027','₹18 lakh of spend in FY 2026-27 including add-ons, or ₹50 lakh relationship value with HDFC.'],
@@ -2390,12 +2446,12 @@ const AWARD_TOOLS = [
 
 /* ---------- Tricks that hold up (each tied to a rule in this planner or the bank's page) ---------- */
 const TRICKS = [
- {g:'Earn more', t:'Use the bank\'s own portal for travel and vouchers', d:'SmartBuy (HDFC), iShop (ICICI), Travel EDGE (Axis), Travel with Points (HSBC) and ShopWise (Amex) multiply points, usually 3X to 12X, inside monthly caps. The Best cards page shows each cap and how much of it your spend uses.'},
+ {g:'Earn more', t:'Use the bank\'s own portal for travel and vouchers', d:'SmartBuy (HDFC), iShop (ICICI), Travel EDGE (Axis), Travel with Points (HSBC) and ShopWise (Amex) multiply points, usually 3X to 12X, inside monthly caps. The Optimize tab shows each cap and how much of it your spend uses.'},
  {g:'Earn more', t:'Pay bills through the app that pays you', d:'Axis ACE pays 5% only on bills paid through Google Pay, Airtel Axis pays 25% on Airtel and 10% on other bills only inside the Airtel Thanks app, and Amazon Pay ICICI pays 2% on bills through Amazon Pay. The same bill paid elsewhere can earn nothing.'},
- {g:'Earn more', t:'Time big purchases to cross a milestone', d:'Many cards pay a bonus at a yearly or quarterly spend level (Diners Black every quarter, TravelOne at ₹12 lakh). Check the Accelerate tab before a big purchase and put it on the card that is closest to its next step.'},
+ {g:'Earn more', t:'Time big purchases to cross a milestone', d:'Many cards pay a bonus at a yearly or quarterly spend level (Diners Black every quarter, TravelOne at ₹12 lakh). Check the Milestones tab before a big purchase and put it on the card that is closest to its next step.'},
  {g:'Earn more', t:'Add-on cards usually count', d:'Spend on add-on cards for family members counts toward the primary card\'s milestones and fee waivers on most cards (HSBC TravelOne states it for its ₹8 lakh waiver).'},
  {g:'Earn more', t:'Split portal bookings around caps', d:'Caps reset monthly, and on iShop daily (10,000 points a day on EPM). A large hotel stay can be split across two months or two days so the extra points are not lost.'},
- {g:'Avoid losses', t:'Check the fee before paying rent, tax or education by card', d:'Rent platforms and tax portals charge 1–2.5% plus GST. It only pays when the card returns more than the fee. The Spends page shows each card\'s return after these fees.'},
+ {g:'Avoid losses', t:'Check the fee before paying rent, tax or education by card', d:'Rent platforms and tax portals charge 1–2.5% plus GST. It only pays when the card returns more than the fee. The Spending tab shows each card\'s return after these fees.'},
  {g:'Avoid losses', t:'Wallet loads, fuel and EMI often earn nothing', d:'Most cards exclude wallet loads and fuel, and converting a purchase to EMI can cancel its points. The Big purchase tool treats EMI as earning nothing for that reason.'},
  {g:'Avoid losses', t:'Vouchers can carry a card fee', d:'iShop charges 2.5% on some card-paid Amazon, Flipkart and Swiggy vouchers (none through NetBanking). Amex ShopWise Amazon Pay vouchers carry 1.5% + GST. The planner subtracts these fees.'},
  {g:'Avoid losses', t:'Do not pay one card\'s bill with another card or debit card for rewards', d:'Banks exclude card bill payments from rewards; HDFC says so for the Millennia debit card.'},
@@ -2431,6 +2487,7 @@ const REDEEM_WHERE = {
 const REF = {"travelone":"https://bitli.in/Oep52LS","liveplus":"https://bitli.in/41eNNh1","regalia":"https://bitli.in/rvj6x4h","dcb":"https://bitli.in/2P0m8a5","marriott":"https://bitli.in/s7Gufpv","millennia":"https://bitli.in/eUS4Bs0","tataneu":"https://bitli.in/rZBiTm8","pixelplay":"https://bitli.in/dcZbGv3","pixelgo":"https://bitli.in/CV1njWb","bizblack":"https://bitli.in/hh4cmfb","bizgrow":"https://bitli.in/YYPSLWr","sbicb":"https://bitli.in/J0C7Gk5","simplyclick":"https://bitli.in/sbnfQgi","simplysave":"https://bitli.in/x1sjwmh","sbiprime":"https://bitli.in/9B0iUuw","sbielite":"https://bitli.in/jwiy1hi","irctcsbi":"https://bitli.in/uFwZ7wn","octane":"https://bitli.in/3AoEml1","bpclsbi":"https://bitli.in/929C7nY","magnus":"https://bitli.in/6QtDpPK","flipkartaxis":"https://bitli.in/aHhHze9","ace":"https://bitli.in/X0R8hSd","horizon":"https://bitli.in/tDjEUgs","airtelaxis":"https://bitli.in/gOwgqjb","myzone":"https://bitli.in/TxrypEA","axisneo":"https://bitli.in/T01Fy39","axisiocl":"https://bitli.in/J3zQDZt","axiscash":"https://bitli.in/0PxU9gW","samsungaxissig":"https://bitli.in/Ap5vgqo","mayura":"https://bitli.in/tauTDt4","powerplus":"https://bitli.in/Wlzs0sr","idfcwow":"https://bitli.in/fWaeiAn","rblxtra":"https://bitli.in/MUrV6W3","rblsafari":"https://bitli.in/lv5r04g","scapia":"https://bitli.in/Vi4S48c","kiwi":"https://bitli.in/87lAC5E"};
 const REF_NOTE = 'We may earn a referral fee if you apply through this link. It never changes the ranking.';
 const CHANGES = [
+ {d:'2027-03-31', bank:'HDFC', t:'SmartBuy pays 10X (10% on other HDFC cards) on Adani One duty free from 1 Sep 2026 to this date.', src:'https://offers.smartbuy.hdfc.bank.in/offer_details/smartbuy/15282'},
  {d:'2027-03-31', bank:'HDFC', t:'SmartBuy 5X flights and 10X hotels for Infinia and Diners Black are listed as valid to this date.', src:'https://offers.smartbuy.hdfcbank.com/'},
  {d:'2026-12-31', bank:'HSBC', t:'Travel with Points (up to 12X hotels, 6X flights on Premier) is listed as valid to this date.', src:'https://www.hsbc.bank.in/credit-cards/rewards/travel-rewards/'},
  {d:'2026-11-15', bank:'Amex', t:'Membership Rewards stop pooling across cards; each card keeps its own balance. Move points you want combined before this date.', src:'https://www.americanexpress.com/in/'},
@@ -2442,6 +2499,110 @@ const CHANGES = [
  {d:'2026-07-31', bank:'HSBC', t:'TravelOne fee waiver counts spend on primary and add-on cards together (₹8 lakh a card year).', src:'https://www.hsbc.bank.in/credit-cards/products/travelone/'},
  {d:'2026-07-26', bank:'HSBC', t:'Live+ adds 10% on utilities; hospitals and local transit stop earning, and spends abroad no longer get 1.5%.', src:'https://www.hsbc.bank.in/credit-cards/products/live-plus/'}
 ];
+
+/* Quick spends: six plain groups; each fills its detailed categories with a typical split */
+const BUCKETS = [
+  { id: 'shop', name: 'Online shopping', hint: 'Amazon, Flipkart, Myntra, other sites', cats: { amazon: .35, flipkart: .25, online: .4 } },
+  { id: 'food', name: 'Food and groceries', hint: 'Delivery apps, restaurants, supermarkets', cats: { swiggy: .2, zomato: .2, dining: .25, grocery: .35 } },
+  { id: 'bills', name: 'Bills', hint: 'Electricity, mobile, broadband, insurance', cats: { utilities: .5, telecom: .25, insurance: .25 } },
+  { id: 'travel', name: 'Travel', hint: 'Flights, hotels, trains', cats: { flights: .5, hotels: .35, rail: .15 } },
+  { id: 'fuel', name: 'Fuel', hint: 'Petrol and diesel', cats: { fuel: 1 } },
+  { id: 'other', name: 'Everything else', hint: 'Shops, card machines, UPI QR', cats: { offline: .6, upi: .4 } }
+];
+const BUCKET_OF = {}; BUCKETS.forEach(b => Object.keys(b.cats).forEach(c => { BUCKET_OF[c] = b.id; }));
+
+/* SmartBuy matrix, checked 23 Oct 2026 against HDFC's own SmartBuy "accelerated earn rules" page (offer valid to 31 Mar 2027)
+   and the Regalia Gold product page. Adds the routes the planner was missing; mo:1 = only when you pay that merchant. */
+(() => {
+  const C = id => CARDS.find(c => c.id === id);
+  const base = (c, cat) => (c.r[cat] || c.r.offline || []).map(t => Object.assign({}, t));
+  const add = (id, cat, ts) => { const c = C(id); if (!c) return; if (!c.r[cat]) c.r[cat] = base(c, cat === 'rail' || cat === 'medical' ? 'offline' : cat); ts.forEach(t => c.r[cat].push(t)); };
+  // Infinia, Diners Black Metal, BizBlack Metal: base 5 per ₹150 (3.33); Regalia Gold: 5 per ₹200 (2.5)
+  const fam = { infinia: { b: 10 / 3, v: 5 }, dcb: { b: 10 / 3, v: 3 }, bizblack: { b: 10 / 3, v: 3 }, regalia: { b: 2.5, v: 5 } };
+  for (const id in fam) {
+    const { b, v } = fam[id], x = n => +(b * n).toFixed(2), bon = n => +(b * (n - 1)).toFixed(2);
+    add(id, 'rail', [{ r: x(3), via: 'IRCTC trains on SmartBuy (ConfirmTkt), 3X', p: { SB: bon(3) }, pt: 1 }]);
+    add(id, 'medical', [{ r: x(10), via: 'PharmEasy on SmartBuy, 10X', p: { SB: bon(10) }, pt: 1, m: ['pharmeasy'], mo: 1 }]);
+    add(id, 'online', [{ r: x(10), via: 'IGP on SmartBuy, 10X', p: { SB: bon(10) }, pt: 1, m: ['igp'], mo: 1 }]);
+    add(id, 'flipkart', [{ r: x(5), via: 'Myntra on SmartBuy, paid direct (not a voucher), 5X', p: { SB: bon(5) }, pt: 1, m: ['myntra'], mo: 1 }]);
+    if (id !== 'infinia') {
+      add(id, 'electronics', [{ r: x(v), via: `Apple Imagine/Tresor on SmartBuy, ${v}X`, p: { SB: bon(v) }, pt: 1 }]);
+      [['swiggy', 'Swiggy Money', 10000], ['zomato', 'Zepto', 10000], ['zomato', 'Zomato', 2000], ['zomato', 'Blinkit', 2000], ['grocery', 'BigBasket', 2000]].forEach(([cat, n, cap]) =>
+        add(id, cat, [{ r: x(v), via: `${n} voucher on SmartBuy, ${v}X`, cap, p: { SB: bon(v), GV: bon(v) }, pt: 1 }]));
+    }
+  }
+  // Regalia Gold's SmartBuy bonus also stops at 2,000 points a day: a single booking cannot use the full 4,000
+  const rg = C('regalia'); if (rg && rg.pools.SB) rg.pools.SB.oneOffCap = 2000;
+  // GyFTR brand limits (checked 23 Oct 2026): Amazon, Flipkart, Myntra, Swiggy and Zepto ₹10,000 a month each; Zomato, BigBasket, Blinkit ₹2,000
+  ['dcb', 'bizblack', 'regalia'].forEach(id => { const c = C(id); if (!c) return;
+    [['amazon', 10000, 'Amazon Shopping voucher'], ['flipkart', 20000, 'Flipkart and Myntra vouchers']].forEach(([cat, cap, n]) => (c.r[cat] || []).forEach(t => {
+      if (t.p && t.p.GV && !t.m && !t.cap) { t.cap = cap; t.via = t.via.replace(/^Vouchers/, n); } })); });
+  // Other HDFC credit cards (cashback cards) earn SmartBuy cashback: 5% flights, hotels, vouchers, Apple; 10% PharmEasy and IGP; ₹1,000 a month and a day
+  ['millennia', 'pixelplay', 'pixelgo', 'paytmselect', 'swiggy'].forEach(id => {
+    const c = C(id); if (!c || c.cur !== 'cash') return;
+    c.pools = c.pools || {};
+    c.pools.SBC = { cap: 1000, label: 'SmartBuy cashback, ₹1,000 a month (and a day)' };
+    [['flights', 5, 'SmartBuy flights, 5% cashback'], ['hotels', 5, 'SmartBuy hotels, 5% cashback'], ['electronics', 5, 'Apple Imagine/Tresor on SmartBuy, 5% cashback'], ['online', 5, 'Brand vouchers on SmartBuy, 5% cashback'],
+     ['zomato', 5, 'Zepto voucher on SmartBuy, 5% cashback', 10000], ['zomato', 5, 'Blinkit voucher on SmartBuy, 5% cashback', 2000], ['grocery', 5, 'BigBasket voucher on SmartBuy, 5% cashback', 2000]]
+      .forEach(([cat, r, via, cap]) => add(id, cat, [Object.assign({ r, via, p: { SBC: r }, pt: 1 }, cap ? { cap } : {})]));
+    add(id, 'rail', [{ r: 1, via: 'IRCTC trains on SmartBuy, 1% cashback', p: { SBC: 1 }, pt: 1 }]);
+    add(id, 'medical', [{ r: 10, via: 'PharmEasy on SmartBuy, 10% cashback', p: { SBC: 10 }, pt: 1, m: ['pharmeasy'], mo: 1 }]);
+    add(id, 'online', [{ r: 10, via: 'IGP on SmartBuy, 10% cashback', p: { SBC: 10 }, pt: 1, m: ['igp'], mo: 1 }]);
+  });
+  // Regalia Gold redemption table on HDFC's product page
+  if (REDEEM.hdfcRG) {
+    REDEEM.hdfcRG = REDEEM.hdfcRG.filter(o => !/^Cashback$/.test(o[0]));
+    REDEEM.hdfcRG.push(['Exclusive Gold Catalogue', '', '0.65', 'Regalia Gold catalogue products'], ['Products and vouchers', '', '0.35', ''], ['Statement credit', '', '0.15', 'Avoid; HDFC lists ₹0.15–0.20']);
+    REDEEM.hdfcRG.forEach(o => { if (/SmartBuy flights and hotels/.test(o[0])) o[3] = 'Up to 70% of a booking; 50,000 points a month'; });
+  }
+})();
+
+/* ICICI iShop, checked 23 Oct 2026 against ICICI's own iShop offer sheet, capping sheet and FAQ:
+   cards on the ICICI reward programme earn 6X on flights and vouchers, 12X on hotels (bonus capped at 15,000 points a month, 8,000 a day);
+   co-branded cards (Amazon Pay, Adani, Emirates, MMT) get 4% cashback, capped at 1,100 a month (500 a day).
+   A 2.5% fee applies to card-paid Amazon e-Pay, Flipkart and Swiggy Money vouchers, so those are left out here. */
+(() => {
+  const C = id => CARDS.find(c => c.id === id);
+  const add = (c, cat, t) => { if (!c.r[cat]) c.r[cat] = (c.r.offline || []).map(x => Object.assign({}, x)); c.r[cat].unshift(t); };
+  ['icicicoral', 'icicirubyx', 'icicisapphiro'].forEach(id => {
+    const c = C(id); if (!c) return;
+    c.pools = c.pools || {};
+    c.pools.IS = { cap: 15000, label: 'iShop bonus pool, 15,000 points a month (8,000 a day)' };
+    [['flights', 6, 'iShop flights, 6X'], ['hotels', 12, 'iShop hotels, 12X'], ['online', 6, 'Tata CLiQ and other no-fee vouchers on iShop, 6X', 30000],
+     ['electronics', 6, 'Croma voucher on iShop, 6X, no fee', 100000], ['grocery', 6, 'BigBasket voucher on iShop, 6X', 2000]]
+      .forEach(([cat, x, via, cap]) => add(c, cat, Object.assign({ r: 2 * x, via, p: { IS: 2 * (x - 1) }, pt: 1 }, cap ? { cap } : {})));
+    c.notes = (c.notes || []).concat('iShop: 6X on flights and vouchers, 12X on hotels; bonus stops at 15,000 points a month. Amazon e-Pay, Flipkart and Swiggy vouchers carry a 2.5% card fee, so they are not used.');
+  });
+  ['amazonpay', 'icicimmt'].forEach(id => {
+    const c = C(id); if (!c) return;
+    c.pools = c.pools || {};
+    c.pools.ISC = { cap: 1100, label: 'iShop cashback for co-branded cards, ₹1,100 a month (₹500 a day)' };
+    [['flights', 'iShop flights, 4% cashback'], ['hotels', 'iShop hotels, 4% cashback'], ['online', 'No-fee vouchers on iShop, 4% cashback', 30000],
+     ['electronics', 'Croma voucher on iShop, 4% cashback', 100000], ['grocery', 'BigBasket voucher on iShop, 4% cashback', 2000]]
+      .forEach(([cat, via, cap]) => add(c, cat, Object.assign({ r: 4, via, p: { ISC: 4 }, pt: 1 }, cap ? { cap } : {})));
+    c.notes = (c.notes || []).concat('iShop gives co-branded ICICI cards 4% cashback on flights, hotels and vouchers, up to ₹1,100 a month.');
+  });
+})();
+
+/* Voucher notes from HDFC's offer pages (23 Oct 2026) */
+(() => {
+  const C = id => CARDS.find(c => c.id === id);
+  const n = 'Voucher limits on SmartBuy (GyFTR) each month: Amazon, Flipkart, Myntra, Swiggy Money and Zepto ₹10,000 each; Zomato, BigBasket and Blinkit ₹2,000 each. All voucher bonus shares one 3,000-point monthly cap inside the overall SmartBuy cap. Instead of points you can pick an instant discount (Insta Deals) with base points only.';
+  ['infinia', 'dcb', 'bizblack', 'regalia'].forEach(id => { const c = C(id); if (c) c.notes = (c.notes || []).concat(n); });
+  const inf = C('infinia'); if (inf) inf.notes.push('HDFC\'s Flipkart voucher page also lists a 5% instant discount on top of 5X for Infinia, but its own savings figure counts only the points; check at checkout before relying on it.');
+})();
+
+/* Voucher routes only apply at the brand the voucher is for: in the Pay tab a Zomato voucher must not show up for Zepto or DMart */
+(() => {
+  const BRANDS = [
+    [/Swiggy( Money)? voucher/i, ['swiggy', 'instamart', 'dineout']], [/Zepto voucher/i, ['zepto']], [/Zomato voucher/i, ['zomato']],
+    [/Blinkit voucher/i, ['blinkit']], [/BigBasket voucher/i, ['bigbasket']], [/Amazon (Shopping|e-Pay) voucher/i, ['amazon']],
+    [/Flipkart and Myntra vouchers/i, ['flipkart', 'myntra']], [/Flipkart voucher/i, ['flipkart']], [/Croma voucher/i, ['croma']]
+  ];
+  CARDS.forEach(c => { for (const cat in c.r) (c.r[cat] || []).forEach(t => {
+    if (!t.pt || t.m) return; const hit = BRANDS.find(([re]) => re.test(t.via || '')); if (hit) t.m = hit[1].slice();
+  }); });
+})();
 /* ===== Engine: allocation and stack search (no DOM) ===== */
 const ENG = (() => {
   const CAT_IDS = CATS.map(c => c.id);
@@ -2474,6 +2635,7 @@ const ENG = (() => {
   }
   const ruleEligible = (cfg, t, catId) => {
     if (catId === 'jewel' && cfg.jewelBrand === 'scheme') return false;
+    if (t.mo && !(cfg.merchant && t.m && t.m.includes(cfg.merchant))) return false; // merchant-only route, never in the yearly plan
     if (cfg.merchant) {
       // merchant lookup: brand-only rules need that brand, and portal or voucher routes need the portal
       if (t.m && !t.m.includes(cfg.merchant)) return false;
@@ -3207,8 +3369,8 @@ const DEF = () => ({
   v: 6, spend: Object.assign({}, PRESETS.pro.s), preset: 'pro', held: [], find: '', bank: 'All', pvMore: false, name: '',
   gates: { hdfc: false, icici: false, hsbcPremier: false, axisBurgundy: false, axisInvite: false, business: false },
   mode: 'around', max: 4, val: 'simple', pv: pvPreset('simple'), pump: 'hpcl', jewelBrand: 'unknown', prime: true, hdfcRel: false,
-  onb: false, theme: 'system', per: 'm', ltf: {}, stays: {}, pick: {}, sub: { travel: 'points', plan: 'build', pay: 'merchant' }, guide: '', cmp: [], useF: '', live: { from: '', to: '', date: '', ret: '', cabin: 'business', adults: 1 }, pay: { q: '', key: '', cat: 'offline', amt: 5000, fxSpend: 100000, fxCash: 40000, fxN: 2 }, use: 'portal', bal: {}, prog: {},
-  checks: {}, route: { g: 'All', open: 'hotels' },
+  onb: false, spMode: 'quick', theme: 'system', per: 'm', ltf: {}, stays: {}, pick: {}, sub: { travel: 'points', plan: 'build', pay: 'merchant' }, guide: '', cmp: [], useF: '', live: { from: '', to: '', date: '', ret: '', cabin: 'business', adults: 1 }, pay: { q: '', key: '', cat: 'offline', amt: 5000, fxSpend: 100000, fxCash: 40000, fxN: 2 }, use: 'portal', bal: {}, prog: {},
+  checks: {}, route: { g: 'All', open: 'hotels' }, cy: {}, exp: {}, want: '', trip: { flights: 120000, hotels: 90000, intl: 150000, cash: 0, nights: 5 },
   xf: { src: '', amt: 50000, partner: 0 }, fly: { dest: 'europe', fare: 250000, tax: 15000 },
   stay: { rate: 12000, nights: 2, ppv: 2, mcash: 25000, mpts: 40000 },
   off: Object.assign({}, OFFER_PRESETS[0], { pv: 1 }), acc: { portal: 'smartbuy', v: null }
@@ -3227,10 +3389,15 @@ function load() {
   for (const cat in d.pick) if (!CATN[cat] || !CARD[d.pick[cat]] || CARD[d.pick[cat]].directoryOnly) delete d.pick[cat];
   if (!['points', 'guide', 'transfer', 'fly', 'stay', 'lounge'].includes(d.sub.travel)) d.sub.travel = 'points';
   if (!['build', 'apply', 'route', 'compare', 'accelerate', 'offers', 'implement'].includes(d.sub.plan)) d.sub.plan = 'build';
+  if (!['quick', 'detail'].includes(s.spMode)) d.spMode = (!s.preset && CATS.some(c => !BUCKET_OF[c.id] && +(d.spend || {})[c.id] > 0)) ? 'detail' : 'quick';
+  for (const id in d.cy) { const v = d.cy[id]; if (!CARD[id] || !v || typeof v !== 'object') { delete d.cy[id]; continue; } v.m = Math.min(12, Math.max(0, Math.round(+v.m || 0))); v.spent = Math.max(0, Math.min(1e9, +v.spent || 0)); }
+  for (const k in d.exp) if (typeof d.exp[k] !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(d.exp[k])) delete d.exp[k];
+  if (typeof d.want !== 'string') d.want = '';
+  ['flights', 'hotels', 'intl', 'cash', 'nights'].forEach(k => { d.trip[k] = Math.max(0, Math.min(1e8, +d.trip[k] || 0)); });
   if (!Array.isArray(d.cmp)) d.cmp = [];
   d.cmp = d.cmp.filter(id => CARD[id] && !CARD[id].directoryOnly).slice(0, 3);
   if (!['ltf', 'fx0', 'lounge', 'miles', 'cash', 'fuel'].includes(d.useF)) d.useF = '';
-  if (!['merchant', 'oneoff', 'abroad', 'tricks'].includes(d.sub.pay)) d.sub.pay = 'merchant';
+  if (!['merchant', 'oneoff', 'trip', 'abroad', 'tricks'].includes(d.sub.pay)) d.sub.pay = 'merchant';
   if (typeof d.pay.q !== 'string') d.pay.q = '';
   ['from', 'to', 'date', 'ret', 'cabin'].forEach(k => { if (typeof d.live[k] !== 'string') d.live[k] = DEF().live[k]; });
   if (!['economy', 'premium_economy', 'business', 'first'].includes(d.live.cabin)) d.live.cabin = 'business';
@@ -3344,7 +3511,7 @@ function scene(id) {
 /* ---------- Optimiser results ---------- */
 let R = null, SP = null, lastKey = null, lastNet = null;
 const dirty = {};
-const MODS = ['build', 'apply', 'route', 'accelerate', 'offers', 'oneoff', 'merchant', 'abroad', 'tricks', 'guide', 'compare', 'transfer', 'fly', 'stay', 'implement', 'points', 'lounge'];
+const MODS = ['build', 'apply', 'route', 'accelerate', 'offers', 'oneoff', 'trip', 'merchant', 'abroad', 'tricks', 'guide', 'compare', 'transfer', 'fly', 'stay', 'implement', 'points', 'lounge'];
 const RET = { id: 'infinia', at: 1800000 };
 const catShort = id => { const n = CATN[id].name.split(',')[0]; return /^(Amazon|Flipkart|Swiggy|Zomato|GST|UPI)/.test(n) ? n : n.charAt(0).toLowerCase() + n.slice(1); };
 const andList = a => a.length < 2 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
@@ -3453,6 +3620,23 @@ function statusTag(c) {
 
 /* ---------- Per-spend picks ---------- */
 const spendOf = cat => Math.max(0, +S.spend[cat] || 0);
+/* Quick spends: six plain buckets that fill the detailed categories with a typical split */
+const bucketTot = b => Object.keys(b.cats).reduce((a, c) => a + spendOf(c), 0);
+function setBucket(b, v) {
+  const cur = bucketTot(b), cats = Object.keys(b.cats);
+  cats.forEach(c => { S.spend[c] = cur > 0 ? spendOf(c) * v / cur : v * b.cats[c]; });
+}
+const otherTot = () => CATS.reduce((a, c) => a + (BUCKET_OF[c.id] ? 0 : spendOf(c.id)), 0);
+function quickHTML() {
+  const oth = otherTot(), n = CATS.filter(c => !BUCKET_OF[c.id] && spendOf(c.id) > 0).length;
+  return `<div class="sheet quick">
+    <div class="between"><h2 class="h3">Roughly what do you spend?</h2><span class="small">${perWord()}</span></div>
+    <p class="sub">Six groups are enough for a good answer. We split each one the usual way; set exact categories below for a sharper one.</p>
+    <div class="qk">${BUCKETS.map(b => `<label class="qk-r" for="bk-${b.id}"><span class="qk-n"><b>${esc(b.name)}</b><small>${esc(b.hint)}</small></span><span class="money"><span aria-hidden="true">₹</span><input id="bk-${b.id}" data-bk="${b.id}" inputmode="numeric" autocomplete="off" value="${num(Math.round(bucketTot(b) * PK()))}"></span></label>`).join('')}</div>
+    ${oth > 0 ? `<p class="small" style="margin:10px 0 0">Also counted: ${inr(oth * PK())} ${perWord()} in ${n} more ${n === 1 ? 'category' : 'categories'} (like spends abroad or rent). <button class="linkbtn" type="button" data-spmode="detail">See them</button></p>` : ''}
+    <button class="btn ghost block" type="button" data-spmode="detail" style="margin-top:12px">Make it more accurate: set every category</button>
+  </div>`;
+}
 const PK = () => S.per === 'y' ? 12 : 1;
 const perWord = () => S.per === 'y' ? 'a year' : 'a month';
 const perToggle = () => `<span class="per" role="group" aria-label="Enter spends per"><button type="button" data-per="m" aria-pressed="${S.per !== 'y'}">Monthly</button><button type="button" data-per="y" aria-pressed="${S.per === 'y'}">Yearly</button></span>`;
@@ -3549,8 +3733,8 @@ function worthHTML(n) {
 
 /* ---------- Navigation ---------- */
 const TABS = ['home', 'cards', 'spends', 'pay', 'plan', 'travel'];
-const SUBS = { travel: ['points', 'guide', 'transfer', 'fly', 'stay', 'lounge'], plan: ['build', 'apply', 'route', 'compare', 'accelerate', 'offers', 'implement'], pay: ['merchant', 'oneoff', 'abroad', 'tricks'] };
-const LEGACY = { build: 'plan', apply: 'plan', route: 'plan', accelerate: 'plan', offers: 'plan', implement: 'plan', compare: 'plan', merchant: 'pay', oneoff: 'pay', abroad: 'pay', tricks: 'pay', transfer: 'travel', fly: 'travel', stay: 'travel', points: 'travel', lounge: 'travel', guide: 'travel' };
+const SUBS = { travel: ['points', 'guide', 'transfer', 'fly', 'stay', 'lounge'], plan: ['build', 'apply', 'route', 'compare', 'accelerate', 'offers', 'implement'], pay: ['merchant', 'oneoff', 'trip', 'abroad', 'tricks'] };
+const LEGACY = { build: 'plan', apply: 'plan', route: 'plan', accelerate: 'plan', offers: 'plan', implement: 'plan', compare: 'plan', merchant: 'pay', oneoff: 'pay', trip: 'pay', abroad: 'pay', tricks: 'pay', transfer: 'travel', fly: 'travel', stay: 'travel', points: 'travel', lounge: 'travel', guide: 'travel' };
 let tab = 'home';
 const scrollMem = {};
 function parseHash() {
@@ -3613,6 +3797,7 @@ const INTRO = {
   merchant: 'Paying somewhere right now? Type the shop or app and the amount to see which card to use.',
   abroad: 'Travelling? Compare what your cards cost abroad, the cheapest way to get cash, and the debit cards worth carrying.',
   tricks: 'Habits that add up: where the extra points are, and the fees and exclusions that quietly cancel them.',
+  trip: 'Going on a trip? See which card to use for flights, hotels and spends abroad, and the cheapest way to carry cash.',
   oneoff: 'Planning one big spend, like a phone, jewellery or a trip? See which of your cards, or which card worth getting, earns the most on it.',
   implement: 'A short to-do list: what to set up once, and what to check every month, quarter and year.'
 };
@@ -3626,7 +3811,7 @@ function addIntro(mod) {
 function render(mod) {
   if (!R || !dirty[mod]) return;
   dirty[mod] = false;
-  ({ build: renderBuild, apply: renderApply, route: renderRoute, accelerate: renderAcc, offers: renderOffers, oneoff: renderOneOff, merchant: renderMerchant, guide: renderGuide, compare: renderCompare, abroad: renderAbroad, tricks: renderTricks, transfer: renderTransfer, fly: renderFly, stay: renderStay, implement: renderImplement, points: renderPoints, lounge: renderLounge })[mod]();
+  ({ build: renderBuild, apply: renderApply, route: renderRoute, accelerate: renderAcc, offers: renderOffers, oneoff: renderOneOff, trip: renderTrip, merchant: renderMerchant, guide: renderGuide, compare: renderCompare, abroad: renderAbroad, tricks: renderTricks, transfer: renderTransfer, fly: renderFly, stay: renderStay, implement: renderImplement, points: renderPoints, lounge: renderLounge })[mod]();
   addIntro(mod);
 }
 function flashRow(cat) {
@@ -3665,6 +3850,80 @@ function greeting() {
   const h = new Date().getHours();
   return h < 5 ? 'Good night' : h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
 }
+/* Wallet score: what your cards make today as a share of the best fit for your spending */
+function walletScore() {
+  if (!R || !R.current || !S.held.length) return null;
+  const best = Math.max(R.best.net, R.scratchBest ? R.scratchBest.net : -Infinity);
+  if (!(best > 0)) return null;
+  const cur = R.current.net;
+  const sb = R.scratchBest && R.scratchBest.net > R.best.net;
+  return { cur, best, cards: sb ? R.scratchBest.cards : R.best.cards, fromScratch: sb, pct: Math.max(0, Math.min(100, Math.round(100 * Math.max(0, cur) / best))), gap: Math.max(0, best - cur) };
+}
+function barsHTML(W) {
+  const w = v => Math.max(2, Math.min(100, 100 * Math.max(0, v) / W.best)).toFixed(1) + '%';
+  return `<div class="cvb" role="img" aria-label="Your cards today ${esc(inr(W.cur))} a year; best fit ${esc(inr(W.best))} a year">
+    <div class="cvb-r"><span>Your cards today</span><span class="cvb-t"><i style="width:${w(W.cur)}"></i></span><b class="num">${inr(W.cur)}</b></div>
+    <div class="cvb-r"><span>Best fit</span><span class="cvb-t best"><i style="width:100%"></i></span><b class="num">${inr(W.best)}</b></div>
+  </div>`;
+}
+const scoreLine = W => W.gap > 500 ? `You're leaving <b>${inr(W.gap)}</b> a year on the table.` : `You don't need another card for this spend.`;
+function payNowHTML() {
+  const P = S.pay;
+  return `<form class="sheet paynow" id="payNow" autocomplete="off">
+    <div class="between"><h2 class="h3">Paying now?</h2><span class="small">Which card to use</span></div>
+    <div class="pn-row">
+      <div class="money pn-amt"><span aria-hidden="true">₹</span><input id="pn-amt" inputmode="numeric" aria-label="Amount" placeholder="Amount" value="${+P.amt > 0 ? num(P.amt) : ''}"></div>
+      <input class="inp pn-q" id="pn-q" list="pn-list" aria-label="Where are you paying?" placeholder="at… Swiggy, Croma, IRCTC" value="${esc(P.q || '')}"><datalist id="pn-list">${MERCHANTS.map(x => `<option value="${esc(x[1])}"></option>`).join('')}</datalist>
+      <button class="btn sm" type="submit">Which card?</button>
+    </div>
+  </form>`;
+}
+/* Where your money goes: each spend flows to the card that pays most; spend past every cap earns nothing */
+function flowHTML(B) {
+  const cats = B.cats.filter(x => x.spend > 0).sort((a, b) => b.spend - a.spend);
+  if (!cats.length) return '';
+  const top = cats.slice(0, 7), rest = cats.slice(7);
+  const slotOf = Object.fromEntries(B.per.map(p => [p.c.id, p.slot]));
+  const L = top.map(x => ({ id: x.id, name: CAT_SHORT[x.id] || CATN[x.id].name, amt: x.spend, list: x.list, rem: x.list.length ? Math.max(0, x.rem) : x.spend }));
+  if (rest.length) {
+    const merged = {}; let rem = 0, amt = 0;
+    rest.forEach(x => { amt += x.spend; if (x.list.length) { rem += Math.max(0, x.rem); x.list.forEach(a => { merged[a.c.id] = (merged[a.c.id] || 0) + a.amt; }); } else rem += x.spend; });
+    L.push({ id: 'more', name: rest.length + ' more', amt, list: Object.entries(merged).map(([id, v]) => ({ c: CARD[id], amt: v })), rem });
+  }
+  const right = B.per.filter(p => p.yrSpend > 0).map(p => ({ id: p.c.id, name: p.c.short, slot: p.slot, amt: 0 }));
+  const none = { id: 'none', name: 'Earns nothing', slot: 0, amt: 0 };
+  const flows = [];
+  L.forEach(l => {
+    l.list.forEach(a => { const r = right.find(x => x.id === a.c.id); if (r && a.amt > 0.5) { flows.push({ l, r, amt: a.amt }); r.amt += a.amt; } });
+    if (l.rem > 0.5) { flows.push({ l, r: none, amt: l.rem }); none.amt += l.rem; }
+  });
+  const R2 = right.concat(none.amt > 0.5 ? [none] : []);
+  const total = L.reduce((a, l) => a + l.amt, 0);
+  const W = 600, gap = 12, H = Math.max(300, 46 * Math.max(L.length, R2.length) + 40);
+  const k = (H - gap * (Math.max(L.length, R2.length) - 1)) / total;
+  const lay = arr => { let y = 4; arr.forEach(x => { x.h = Math.max(2, x.amt * k); x.y = y; x.off = 0; y += Math.max(x.h, 34) + gap; }); return y; };
+  const used = Math.max(lay(L), lay(R2));
+  const shift = (arr, end) => { const d = (used - end) / 2; arr.forEach(x => { x.y += d; }); };
+  shift(L, lay(L)); shift(R2, lay(R2));
+  const x1 = 170, x2 = 380, nw = 9;
+  const col = s => s ? `var(--s${s})` : 'var(--ink-3, #888)';
+  const bands = flows.map((f, i) => {
+    const h = Math.max(1, f.amt * k), ya = f.l.y + f.l.off, yb = f.r.y + f.r.off; f.l.off += h; f.r.off += h;
+    const m = (x1 + nw + x2) / 2;
+    return `<path class="fl-b" style="--d:${(i * 0.04).toFixed(2)}s" d="M${x1 + nw},${ya.toFixed(1)} C${m},${ya.toFixed(1)} ${m},${yb.toFixed(1)} ${x2},${yb.toFixed(1)} L${x2},${(yb + h).toFixed(1)} C${m},${(yb + h).toFixed(1)} ${m},${(ya + h).toFixed(1)} ${x1 + nw},${(ya + h).toFixed(1)} Z" fill="${col(f.r.slot)}" fill-opacity="${f.r.slot ? .42 : .22}"><title>${esc(f.l.name)} → ${esc(f.r.name)}: ${esc(inr(f.amt))} a month</title></path>`;
+  }).join('');
+  const lt = L.map(l => `<rect x="${x1}" y="${l.y.toFixed(1)}" width="${nw}" height="${l.h.toFixed(1)}" rx="2" fill="var(--ink-2)"/><text x="${x1 - 10}" y="${(l.y + l.h / 2 - 9).toFixed(1)}" text-anchor="end" dominant-baseline="middle" class="fl-t">${esc(l.name)}<tspan class="fl-s" x="${x1 - 10}" dy="19">${esc(lakh(l.amt))}</tspan></text>`).join('');
+  const rt = R2.map(r => `<rect x="${x2}" y="${r.y.toFixed(1)}" width="${nw}" height="${r.h.toFixed(1)}" rx="2" fill="${col(r.slot)}"/><text x="${x2 + nw + 10}" y="${(r.y + r.h / 2 - 9).toFixed(1)}" dominant-baseline="middle" class="fl-t">${esc(r.name)}<tspan class="fl-s" x="${x2 + nw + 10}" dy="19">${esc(lakh(r.amt))}</tspan></text>`).join('');
+  return `<div class="sheet"><div class="between"><h3 class="h3">Where your money goes</h3><span class="small">A month</span></div>
+    <p class="sub">Each spend flows to the card that pays most on it until that card's cap is used, then on to the next.${none.amt > 0.5 ? ` ${inr(none.amt)} a month goes past every cap and earns nothing.` : ''}</p>
+    <div class="fl-wrap"><svg class="flow" viewBox="0 0 ${W} ${Math.ceil(used + 4)}" role="img" aria-label="Spends flowing to cards">${bands}${lt}${rt}</svg></div></div>`;
+}
+/* Share: the score and yearly value only, never spend amounts */
+function shareHTML(W) {
+  const url = 'https://vybemoney.co.in/creditcardplanner';
+  const txt = `My credit cards are ${W.pct}% optimised ✨ About ${inr(W.cur)} a year in rewards after fees. Check yours, free and private: ${url}`;
+  return `<div class="share"><a class="btn ghost sm" href="https://wa.me/?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener noreferrer">Share on WhatsApp</a><button class="btn ghost sm" type="button" data-copy="${esc(txt)}">Copy</button></div>`;
+}
 function renderHome() {
   dirty.home = false;
   const el = $('#v-home');
@@ -3692,14 +3951,15 @@ function renderHome() {
     const cmp = R.current && held.length
       ? (d > 500 ? `Your cards today make ${inr(R.current.net)}. <b>${sinr(d)}</b> a year with this stack.` : `Your cards are already the best mix for this spend.`)
       : `The best stack you can apply for${Object.values(S.gates).some(Boolean) ? ' with the relationships you switched on' : ''}.`;
+    const W = walletScore();
     ledger = `<div class="ledger">
       <div class="guil-slot"></div>
       <div class="ledger-in">
-        <div class="between"><span class="badge">${held.length ? 'Your best stack' : 'Best stack to apply for'}</span><span class="small">${esc(valNote())}</span></div>
-        <div class="big num" id="homeBig">${inr(B.net)}</div>
-        <div class="cap">a year from your spend, after card fees</div>
+        <div class="between"><span class="badge">${held.length ? 'Your wallet' : 'Best stack to apply for'}</span><span class="small">${esc(valNote())}</span></div>
+        ${W ? `<div class="score"><span class="sc-n num">${W.pct}%</span><span class="sc-t">Your wallet is ${W.pct}% optimised<small>${inr(W.cur)} a year from your cards today, after fees</small></span></div>${barsHTML(W)}<p class="cmp" style="margin:6px 0 0">${scoreLine(W)}</p>${shareHTML(W)}`
+          : `<div class="big num" id="homeBig">${inr(B.net)}</div><div class="cap">a year from your spend, after card fees</div>`}
         <div class="fan" aria-label="${esc(B.cards.map(c => c.short).join(', '))}" role="img">${fan}</div>
-        <div class="row-b"><div class="cmp">${cmp}</div><a class="btn sm" href="#plan">Open the plan</a></div>
+        <div class="row-b"><div class="cmp">${W ? 'Best fit: ' + esc(W.cards.map(c => c.short).join(' + ')) : cmp}</div><a class="btn sm" href="#plan">${W && W.gap > 500 ? 'Improve my setup' : 'Open the plan'}</a></div>
       </div>
     </div>`;
   }
@@ -3721,7 +3981,11 @@ function renderHome() {
 
   const live = LIVE.filter(liveNow).slice(0, 4).map(l => `<div><b>${esc(l.t)}</b><span class="tag">${esc(l.tag)}</span><small>${esc(l.when)}. ${esc(l.d)}</small></div>`).join('');
   const today = new Date(); today.setHours(0, 0, 0, 0);
-  const dls = DEADLINES.map(d => ({ d, dt: new Date(d.date + 'T00:00:00') })).filter(x => x.dt >= today).slice(0, 3).map(({ d, dt }) => {
+  // your own dates first: points expiring and card-year spend targets within 60 days
+  const mineDl = [];
+  for (const k in S.exp) { const dt = new Date(S.exp[k] + 'T00:00:00'); const days = (dt - today) / 864e5; if (CUR[k] && days >= 0 && days <= 60) mineDl.push({ d: { t: CUR[k].label.replace(/ at \d+:\d+$/, '') + ' expire', d: 'Use or transfer them before this date.' }, dt }); }
+  for (const id in S.cy) { const v = S.cy[id], c = CARD[id]; if (!c || !v.m || !S.held.includes(id) || !c.waiver || !c.fee || c.relWaived || S.ltf[id] || v.spent >= c.waiver) continue; const dt = cardYearEnd(v.m); if ((dt - today) / 864e5 <= 60) mineDl.push({ d: { t: c.short + ': ' + inr(c.waiver - v.spent) + ' more to waive the fee', d: 'Saves ' + inr(c.fee * 1.18) + '. Card year ends on this date.' }, dt }); }
+  const dls = mineDl.concat(DEADLINES.map(d => ({ d, dt: new Date(d.date + 'T00:00:00') })).filter(x => x.dt >= today)).sort((a, b) => a.dt - b.dt).slice(0, 4).map(({ d, dt }) => {
     const days = Math.round((dt - today) / 86400000);
     return `<div class="dl"><div class="when">${esc(dt.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }))}<small>${days > 1 ? days + ' days left' : days === 1 ? 'Tomorrow' : 'Today'}</small></div><div><b>${esc(d.t)}</b><div class="small">${esc(d.d)}</div></div></div>`;
   }).join('');
@@ -3731,18 +3995,18 @@ function renderHome() {
     <div><p class="hello-k">${esc(greeting())}</p><h1 class="hello-t">${name ? esc(name) : 'Your card ledger'}</h1></div>
     <button class="avatar" type="button" data-settings aria-label="Settings and point values"></button>
   </div>
-  <div class="search" role="search">${icon('search', 's-ic')}<input id="q" type="search" placeholder="Search cards, spends or airlines" autocomplete="off" spellcheck="false" aria-label="Search cards, spends and transfer partners" aria-controls="qRes" aria-expanded="false" enterkeyhint="search"><div class="q-res" id="qRes" hidden></div></div>
-  <div class="cats" role="group" aria-label="Spend categories">${chips}</div>
-  ${wallet}
+  ${payNowHTML()}
   ${ledger}
-  <a class="sheet paycta" href="#pay"><span style="min-width:0"><b>Paying somewhere now?</b><small>Type the shop and amount to see which card to use, plus tips for paying abroad.</small></span><span class="btn sm" aria-hidden="true">Check</span></a>
+  ${wallet}
   ${worthHTML(3)}
   ${tops}
+  <div class="search" role="search">${icon('search', 's-ic')}<input id="q" type="search" placeholder="Search cards, spends or airlines" autocomplete="off" spellcheck="false" aria-label="Search cards, spends and transfer partners" aria-controls="qRes" aria-expanded="false" enterkeyhint="search"><div class="q-res" id="qRes" hidden></div></div>
+  <div class="cats" role="group" aria-label="Spend categories">${chips}</div>
   <div class="sec-h"><h2>Featured redemptions</h2><button class="more" type="button" data-go="travel" data-gosub="fly">See all</button></div>
   <div class="feat" role="list">${feats}</div>
   <div class="sec-h"><h2>Live this month</h2><button class="more" type="button" data-go="plan" data-gosub="offers">All offers</button></div>
   <div class="sheet"><div class="live">${live}</div></div>
-  ${dls ? `<div class="sec-h"><h2>Coming up</h2><button class="more" type="button" data-go="plan" data-gosub="implement">Checklist</button></div><div class="sheet">${dls}</div>` : ''}`;
+  ${dls ? `<div class="sec-h"><h2>Coming up</h2><button class="more" type="button" data-go="plan" data-gosub="implement">Action plan</button></div><div class="sheet">${dls}</div>` : ''}`;
   fillAvatars(el);
   const gs = $('.guil-slot', el); if (gs) gs.replaceWith(guilNode('home'));
   const big = $('#homeBig');
@@ -3782,6 +4046,14 @@ function runSearch(q) {
 }
 function bindHome() {
   const el = $('#v-home');
+  el.addEventListener('submit', e => {
+    if (e.target.id !== 'payNow') return;
+    e.preventDefault();
+    const q = ($('#pn-q').value || '').trim().slice(0, 60), amt = parseNum($('#pn-amt').value);
+    S.pay.q = q; S.pay.key = ''; if (amt > 0) S.pay.amt = amt;
+    const hits = findMerchants(q); if (hits.length === 1) S.pay.cat = hits[0][3];
+    dirty.merchant = true; saveSoon(); go('pay', 'merchant', { top: true });
+  });
   el.addEventListener('input', e => { if (e.target.id === 'q') runSearch(e.target.value); });
   el.addEventListener('keydown', e => {
     if (e.target.id === 'q' && e.key === 'Escape') { e.target.value = ''; runSearch(''); }
@@ -3993,7 +4265,7 @@ function renderSpends() {
   }).join('');
   el.innerHTML = `
   <div class="vhd">
-    <div class="vhd-t"><span class="step-pill"><b>2</b>Your spends</span><h1 class="title" id="t-spends">What do you spend?</h1><p class="lede">Every spend shows its points and rupee value on the best card ${S.held.length ? 'in your wallet' : 'in the recommended stack'}. Tap the card to compare the others.</p></div>
+    <div class="vhd-t"><span class="step-pill"><b>2</b>My spending</span><h1 class="title" id="t-spends">What do you spend?</h1><p class="lede">Every spend shows its points and rupee value on the best card ${S.held.length ? 'in your wallet' : 'in the recommended stack'}. Tap the card to compare the others.</p></div>
     <button class="avatar" type="button" data-settings aria-label="Settings and point values"></button>
   </div>
   ${S.held.length ? '' : `<p class="note">No cards in your wallet yet, so these use the recommended stack. <a href="#cards">Add your cards</a> to see your own numbers.</p>`}
@@ -4002,7 +4274,7 @@ function renderSpends() {
     <div class="chips scroll" role="group" aria-label="Spend profiles">${Object.entries(PRESETS).map(([k, p]) => `<button class="chip" type="button" data-preset="${k}" aria-pressed="${S.preset === k}">${esc(p.label)}</button>`).join('')}</div>
   </div>
   <div class="between" style="flex-wrap:wrap;gap:10px"><span class="small">Enter each spend as a monthly or yearly amount. Rewards always show per year.</span>${perToggle()}</div>
-  ${GROUPS.map(g => `<div class="sgrp"><div class="sgrp-h"><h2>${g}</h2><span class="num" data-gtot="${g}">${lakh(groupTot(g) * PK())} ${perWord()}</span></div>${rows(g)}</div>`).join('')}
+  ${S.spMode === 'quick' ? quickHTML() : `<div class="between" style="gap:10px"><span class="small">Every category, for the sharpest answer.</span><button class="linkbtn" type="button" data-spmode="quick">Back to quick view</button></div>` + GROUPS.map(g => `<div class="sgrp"><div class="sgrp-h"><h2>${g}</h2><span class="num" data-gtot="${g}">${lakh(groupTot(g) * PK())} ${perWord()}</span></div>${rows(g)}</div>`).join('')}
   <div class="sum" id="spSum" aria-live="polite">${sumHTML()}</div>
   ${usePanel()}
   <p class="note">This repeats your typical month for 12 months. It cannot infer one-off purchase dates, statement or quarter boundaries, merchant IDs, bill sizes, refunds or EMI. Fuel waivers, possible utility/fuel fees and fixed per-leg travel fees are not included in the reward total; check the issuer terms before paying.</p>
@@ -4043,6 +4315,15 @@ function bindSpends() {
   const el = $('#v-spends');
   el.addEventListener('input', e => {
     const t = e.target;
+    if (t.dataset.bk) {
+      const b = BUCKETS.find(x => x.id === t.dataset.bk); if (!b) return;
+      const p = parseAmount(t.value);
+      t.setAttribute('aria-invalid', String(!p.ok));
+      setBucket(b, p.ok ? p.value / PK() : 0);
+      if (S.preset) { S.preset = null; $$('[data-preset]', el).forEach(x => x.setAttribute('aria-pressed', 'false')); }
+      computeSP(); patchSpends(); recomputeSoon(); saveSoon();
+      return;
+    }
     if (!t.dataset.sp) return;
     const parsed = parseAmount(t.value);
     if (!parsed.ok) { invalidSpend.add(t.dataset.sp); t.value = ''; t.setAttribute('aria-invalid', 'true'); }
@@ -4052,6 +4333,8 @@ function bindSpends() {
     computeSP(); patchSpends(); recomputeSoon();
   });
   el.addEventListener('focusout', e => { const t = e.target; if (t.dataset.sp && !invalidSpend.has(t.dataset.sp)) t.value = num(Math.round(spendOf(t.dataset.sp) * PK())); });
+  el.addEventListener('focusout', e => { const t = e.target; if (t.dataset.bk) { const b = BUCKETS.find(x => x.id === t.dataset.bk); if (b) t.value = num(Math.round(bucketTot(b) * PK())); } });
+  el.addEventListener('click', e => { const m = e.target.closest('[data-spmode]'); if (!m) return; S.spMode = m.dataset.spmode; saveSoon(); const y = window.scrollY; renderSpends(); window.scrollTo(0, y); });
   el.addEventListener('change', e => {
     const t = e.target;
     if (!t.matches('[data-jewel-brand]')) return;
@@ -4270,11 +4553,38 @@ function renderBuild() {
   }).join('');
 
   let pill = '';
+  const W = walletScore();
   if (R.current && S.held.length) {
     const d = B.net - R.current.net;
-    pill = d > 500 ? `<div class="pill up">${sinr(d)} a year over your current ${R.current.per.length === 1 ? 'card' : R.current.per.length + ' cards'}</div>`
-      : `<div class="pill flat">Your current cards are already the best mix for this spend</div>`;
+    pill = (d > 500 ? `<div class="pill up">${sinr(d)} a year more than your cards make today</div>`
+      : `<div class="pill flat">${W && W.gap > 500 ? 'Keeping all your cards, this is already the best mix' : 'You don\'t need another card for this spend'}</div>`) + (W ? `<div class="hero-bars">${barsHTML(W)}<p class="small" style="margin:6px 0 0;text-align:center">Your wallet is ${W.pct}% optimised${W.fromScratch && S.mode === 'around' ? `. The best fit, ${esc(W.cards.map(c => c.short).join(' + '))}, needs new cards: switch to “Start from scratch” to see it` : ''}.</p></div>` : '');
   }
+  // what each card you hold adds (net of its fee), against the same cards without it
+  let addsSheet = '';
+  const heldIds = S.held.filter(id => CARD[id] && !CARD[id].directoryOnly);
+  if (heldIds.length) {
+    const sc = ENG.scorer(S, R.M), all = sc(heldIds);
+    const L = heldIds.map(id => ({ c: CARD[id], m: all - sc(heldIds.filter(x => x !== id)) })).sort((a, b) => b.m - a.m);
+    addsSheet = `<div class="sheet"><div class="between"><h3 class="h3">What each of your cards adds</h3><span class="small">A year, after its fee</span></div>
+      <p class="sub">Your cards together make ${inr(all)} a year. This is what you would lose without each one, with its spend moved to your other cards.</p>
+      <ul class="roles aplist" style="margin-top:6px">${L.map(x => `<li><div><b>${esc(x.c.name)}</b> ${x.m < -100 ? '<span class="tag warn">Consider closing</span>' : x.m < 300 ? '<span class="tag">Adds little</span>' : ''}<div class="what">${x.m < -100 ? 'Its fee is more than it earns you. Use or move its points before you close it.' : x.m < 300 ? 'Your other cards do almost the same job.' : 'Worth keeping for this spend.'}</div></div><div class="num ${x.m >= 0 ? 'pos' : 'neg'}">${sinr(x.m)}</div></li>`).join('')}</ul></div>`;
+  }
+  // how the headline number is built
+  const yrSp = B.per.reduce((a, p) => a + p.yrSpend, 0), earn = B.per.reduce((a, p) => a + p.earn, 0);
+  const extra = B.per.reduce((a, p) => a + p.ms.value + p.renew, 0), feeY = B.per.reduce((a, p) => a + p.fee, 0);
+  const idle = B.cats.reduce((a, x) => a + (x.rem > 1 && x.list.length ? x.rem : 0), 0) * 12;
+  const adj = B.net - (earn + extra - feeY);
+  const howSheet = `<details class="acc how"><summary>How we calculate ${inr(B.net)}</summary><div class="body">
+    <ol class="calc">
+      <li><span>Your spend a year</span><b class="num">${inr(yrSp)}</b></li>
+      <li><span>Rewards earned on it, card by card, at the best rate each spend can get, after every monthly and yearly cap${idle > 1 ? ` (${inr(idle)} a year of spend is past its caps and earns nothing)` : ''}; points valued ${esc(valNote())}</span><b class="num pos">+${inr(earn)}</b></li>
+      <li><span>Milestone bonuses you reach and renewal benefits</span><b class="num pos">+${inr(extra)}</b></li>
+      <li><span>Annual fees, with GST, unless your spend clears the waiver</span><b class="num neg">−${inr(feeY)}</b></li>
+      ${Math.abs(adj) > 1 ? `<li><span>Cards with almost no spend are counted at zero, not at their renewal benefit</span><b class="num">${adj > 0 ? '+' : '−'}${inr(Math.abs(adj))}</b></li>` : ''}
+      <li class="tot"><span>A year, after fees</span><b class="num">${inr(B.net)}</b></li>
+    </ol>
+    <p class="small" style="margin:8px 0 0">The planner tries every mix of up to ${S.max} cards, routes each spend to the card that pays most until its cap is used, then moves the rest to the next best. Change point values in Settings.</p>
+  </div></details>`;
   let scratchNote = '';
   if (S.mode === 'around' && R.scratchBest.net - B.net > 2000) {
     scratchNote = `<p class="note">Starting from scratch, ${esc(R.scratchBest.cards.map(c => c.short).join(' + '))} would make ${inr(R.scratchBest.net)}, ${sinr(R.scratchBest.net - B.net)} more. Switch the approach to "Start from scratch" to see it.</p>`;
@@ -4298,9 +4608,9 @@ function renderBuild() {
   const optSheet = `<div class="sheet" id="optSheet">
     <div class="between"><h3 class="h3">Your options</h3><span class="small">Gain a year</span></div>
     <p class="sub">${O.held ? 'Each move compared with the cards you hold today, after fees, ' + vn + '.' : 'Compared with the stack above, ' + vn + '. Pick the cards you hold to see what to add, swap or drop.'}</p>
-    ${O.moves.length ? optList(O.moves) : (O.held ? '<p class="empty">No single add or swap gains more than ₹500 a year.</p>' : '')}
-    ${O.tops.length ? '<div class="h4 sp">Milestones within reach</div>' + optList(O.tops) : ''}
-    ${O.drops.length ? '<div class="h4 sp">Costing more than they earn</div>' + optList(O.drops) : ''}
+    ${O.moves.length ? optList(O.moves) : (O.held ? '<p class="empty">You don\'t need another card: no single add or swap gains more than ₹500 a year.</p>' : '')}
+    ${O.tops.length ? '<div class="h4 sp">A little more spend unlocks a bonus</div>' + optList(O.tops) : ''}
+    ${O.drops.length ? '<div class="h4 sp">These fees aren\'t worth it</div>' + optList(O.drops) : ''}
     ${O.gated.length ? '<div class="h4 sp">If you qualify</div><p class="sub">What each card behind a relationship or invite would add to the stack above.</p>' + optList(O.gated) : ''}
   </div>`;
   let retSheet = '';
@@ -4365,6 +4675,9 @@ function renderBuild() {
     </div>
     <div class="hero-ctrl"><a class="btn ghost sm" href="#cards">Edit cards</a><a class="btn ghost sm" href="#spends">Edit spends</a></div>
   </div>
+  ${flowHTML(B)}
+  ${howSheet}
+  ${addsSheet}
   ${applySheetHTML(B, O)}
   ${pickNote}
   ${scratchNote}
@@ -4522,6 +4835,62 @@ function accResults(P) {
         <dl class="kv" style="margin-top:12px"><dt>Points this month</dt><dd>${num(pts)}</dd><dt>Worth at ₹${pv.toFixed(2)} a point</dt><dd>${inr(pts * pv)}</dd><dt>Effective return</dt><dd>${spendT ? pct(pts * pv / spendT) : '–'}</dd></dl>
         ${over > 0 ? `<p class="note warn">${inr(over)} of bookings sit beyond the pool and earn only the base rate. Move them to your next portal or into next month.</p>` : ''}`;
 }
+/* ---------- Reminders: Google Calendar link and an .ics file, no account needed ---------- */
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const ymd = d => d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
+const dIN = d => d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+const today0 = () => { const t = new Date(); t.setHours(0, 0, 0, 0); return t; };
+function calLinks(title, date, details) {
+  const d = new Date(date); const n = new Date(d); n.setDate(n.getDate() + 1);
+  const g = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(title) + '&dates=' + ymd(d) + '/' + ymd(n) + '&details=' + encodeURIComponent(details);
+  return `<span class="cal"><a class="linkbtn" href="${esc(g)}" target="_blank" rel="noopener noreferrer">Add to Google Calendar</a>${liveOn() ? `<button class="linkbtn" type="button" data-ics="${esc(JSON.stringify([title, ymd(d), ymd(n), details]))}">Apple / Outlook (.ics)</button>` : ''}</span>`;
+}
+function icsDownload(b) {
+  const [title, d1, d2, details] = JSON.parse(b.dataset.ics);
+  const clean = s => String(s).replace(/[\\,;]/g, m => '\\' + m).replace(/\n/g, '\\n');
+  const body = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//VybeMoney//Card planner//EN', 'BEGIN:VEVENT', 'UID:' + d1 + '-' + Math.random().toString(36).slice(2) + '@vybemoney.co.in', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z', 'DTSTART;VALUE=DATE:' + d1, 'DTEND;VALUE=DATE:' + d2, 'SUMMARY:' + clean(title), 'DESCRIPTION:' + clean(details), 'BEGIN:VALARM', 'TRIGGER:-PT0M', 'ACTION:DISPLAY', 'DESCRIPTION:' + clean(title), 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  try {
+    const url = URL.createObjectURL(new Blob([body], { type: 'text/calendar' }));
+    const a = document.createElement('a'); a.href = url; a.download = 'vybemoney-reminder.ics'; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    b.textContent = 'Saved'; setTimeout(() => { b.textContent = 'Apple / Outlook (.ics)'; }, 1800);
+  } catch (e) { b.textContent = 'Not available here'; }
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-ics]'); if (b) icsDownload(b); });
+
+/* ---------- Card year: fee waivers and milestones against real spend so far ---------- */
+function cardYearEnd(m) {
+  // card year starts on the 1st of the anniversary month; it ends on the last day of the month before
+  const t = today0(); let end = new Date(t.getFullYear(), m - 1, 0);
+  while (end < t) end = new Date(end.getFullYear() + 1, m - 1, 0);
+  return end;
+}
+const annualMs = c => (c.ms || []).filter(x => !/quarter|calendar/i.test(x.label));
+function cardYearHTML() {
+  const held = S.held.map(id => CARD[id]).filter(c => c && !c.directoryOnly && ((c.fee && c.waiver && !c.relWaived && !S.ltf[c.id]) || annualMs(c).length));
+  if (!held.length) return `<div class="sheet"><h3 class="h3">Your card year</h3><p class="sub">Add cards that have a fee waiver or yearly milestone on the Cards tab to track them here.</p></div>`;
+  const per = R.current ? Object.fromEntries(R.current.per.map(p => [p.c.id, p.cnt / 12])) : {};
+  const rows = held.map(c => {
+    const v = S.cy[c.id] || { m: 0, spent: 0 };
+    const head = `<div class="cy-h"><b>${esc(c.name)}</b><span class="cy-in"><label class="small" for="cym-${c.id}">Card year starts</label><select class="inp sm" id="cym-${c.id}" data-cym="${c.id}"><option value="0">Month…</option>${MONTHS.map((n, i) => `<option value="${i + 1}" ${v.m === i + 1 ? 'selected' : ''}>${n}</option>`).join('')}</select>
+      <label class="small" for="cys-${c.id}">Spent so far</label><span class="money"><span aria-hidden="true">₹</span><input id="cys-${c.id}" data-cys="${c.id}" inputmode="numeric" autocomplete="off" value="${num(v.spent)}"></span></span></div>`;
+    if (!v.m) return `<div class="cy">${head}<p class="small" style="margin:6px 0 0">Pick the month your annual fee is charged (shown on the statement) to see your deadline.</p></div>`;
+    const end = cardYearEnd(v.m), days = Math.round((end - today0()) / 864e5), monthsLeft = Math.max(0, days / 30.4);
+    const rate = per[c.id] || 0, proj = v.spent + rate * monthsLeft;
+    const targets = [];
+    if (c.fee && c.waiver && !c.relWaived && !S.ltf[c.id]) targets.push({ at: c.waiver, what: 'fee waiver', worth: c.fee * 1.18 });
+    annualMs(c).forEach(x => targets.push({ at: x.at, what: x.label, worth: x.pts ? x.pts * ENG.pvOf(S, c) : (x.cash || 0) }));
+    const lines = targets.sort((a, b) => a.at - b.at).map(tg => {
+      const k = Math.min(1, v.spent / tg.at), done = v.spent >= tg.at, need = tg.at - v.spent;
+      const status = done ? '<span class="tag good">Done</span>' : proj >= tg.at ? '<span class="tag good">On track</span>' : `<span class="tag warn">${inr(tg.at - proj)} short at your usual spend</span>`;
+      const remind = new Date(end); remind.setDate(remind.getDate() - 30);
+      return `<div class="prog"><span>${esc(tg.what === 'fee waiver' ? 'Fee waiver at ' + lakh(tg.at) : tg.what)}</span><span class="num small">${lakh(v.spent)} of ${lakh(tg.at)}</span><span class="track"><i class="${done ? '' : k < .6 ? 'warn' : ''}" style="width:${(k * 100).toFixed(1)}%"></i></span>
+        <span class="d">${done ? 'Reached for this card year.' : `<b>${inr(need)} more by ${esc(dIN(end))}</b> ${tg.worth ? (tg.what === 'fee waiver' ? 'saves the ' + inr(tg.worth) + ' fee' : 'earns about ' + inr(tg.worth)) : ''}. `}${status}${!done && remind > today0() ? ' ' + calLinks(`${c.short}: ${inr(need)} more spend by ${dIN(end)}`, remind, `${c.name}: spend ${inr(need)} more by ${dIN(end)} for the ${tg.what}. Check your statement for the exact figure. Reminder from VybeMoney.`) : ''}</span></div>`;
+    }).join('');
+    return `<div class="cy">${head}<p class="small" style="margin:6px 0 4px">Card year ends ${esc(dIN(end))}, ${days} days away${rate ? `; at your usual ${inr(rate)} a month on this card you reach ${lakh(proj)}` : ''}. Annual fee is charged in ${MONTHS[v.m - 1]}.</p>${lines}</div>`;
+  }).join('');
+  return `<div class="sheet"><h3 class="h3">Your card year</h3><p class="sub">Enter what you have spent on each card since its card year started (your statements show it). We show what is left to spend, by when, and whether your usual spend gets you there. Yearly milestones only; quarterly ones reset sooner.</p>${rows}</div>`;
+}
 function renderAcc() {
   if (!S.acc.v) S.acc.v = { hotels: +S.spend.hotels || 0, flights: +S.spend.flights || 0, vouchers: (+S.spend.amazon || 0) + (+S.spend.flipkart || 0) + (+S.spend.online || 0) };
   const P = curPortal();
@@ -4541,6 +4910,7 @@ function renderAcc() {
     return `<div class="prog"><span><span class="dot s${x.slot}" aria-hidden="true" style="margin:0 6px 0 0"></span>${esc(x.label)}</span><span class="num small">${lakh(x.have)} of ${lakh(x.at)}</span><span class="track"><i class="${done ? '' : (k < .6 ? 'warn' : '')}" style="width:${(k * 100).toFixed(1)}%"></i></span><span class="d">${done ? '' : lakh(x.at - x.have) + ' to go at today\'s routing. '}${esc(x.d)}</span></div>`;
   }).join('');
   $('#accOut').innerHTML = `
+  ${cardYearHTML()}
   <div class="sheet">
     <h3 class="h3">Portal planner</h3>
     <p class="sub">Every portal pays its multiplier from a monthly bonus pool. Slide in a month's bookings to see where the pool runs out.</p>
@@ -4603,6 +4973,14 @@ function renderAcc() {
 function bindAcc() {
   const el = $('#accOut');
   el.addEventListener('click', e => { const b = e.target.closest('[data-portal]'); if (!b) return; S.acc.portal = b.dataset.portal; dirty.accelerate = true; render('accelerate'); saveSoon(); });
+  el.addEventListener('change', e => {
+    const t = e.target, id = t.dataset.cym || t.dataset.cys; if (!id || !CARD[id]) return;
+    const v = S.cy[id] = S.cy[id] || { m: 0, spent: 0 };
+    if (t.dataset.cym) v.m = Math.min(12, Math.max(0, +t.value || 0));
+    else { const p = parseAmount(t.value); v.spent = p.ok ? Math.min(1e9, p.value) : 0; }
+    saveSoon(); const y = window.scrollY; dirty.accelerate = true; render('accelerate'); window.scrollTo(0, y);
+    const f = $(t.dataset.cym ? '#cys-' + id : '#cym-' + id); if (f && t.dataset.cym) f.focus({ preventScroll: true });
+  });
   el.addEventListener('input', e => {
     const t = e.target; if (!t.dataset.acc) return;
     S.acc.v[t.dataset.acc] = +t.value;
@@ -4714,6 +5092,51 @@ const xfCalc = (X, P, amt) => {
   if (S.xf.src === 'hdfc' && /Qatar|British/.test(P.p)) calc += ` Via Finnair at 1:1 the same points become <b>${num(amt)}</b> Avios, twice as many.`;
   return calc;
 };
+/* ---------- Path finder: every way to reach one programme, from the points you hold first ---------- */
+const AVIOS_T = 'Avios (Qatar or British Airways)';
+function wantTargets() {
+  const s = new Set();
+  Object.values(XFER).forEach(X => X.partners.forEach(p => { if (p.a > 0 && p.v !== 'gone') s.add(p.p); }));
+  return [AVIOS_T].concat([...s].filter(p => !/\(Avios\)/.test(p)).sort());
+}
+function wantPaths(target) {
+  const out = [], hc = heldCurs();
+  Object.entries(XFER).forEach(([k, X]) => X.partners.forEach(p => {
+    if (!(p.a > 0) || p.v === 'gone') return;
+    let hit = false, via = '';
+    if (target === AVIOS_T) {
+      if (/Qatar|British Airways/.test(p.p)) hit = true;
+      else if (/Finnair/.test(p.p)) { hit = true; via = 'Lands in Finnair Plus; then combine 1:1 into Qatar or BA at avios.com. Finnair Avios expire after 18 months without activity.'; }
+    } else hit = p.p === target;
+    if (!hit) return;
+    out.push({ k, X, p, via, held: hc.includes(k), rate: p.b / p.a });
+  }));
+  // keep the best route per currency
+  const best = {};
+  out.forEach(r => { if (!best[r.k] || r.rate > best[r.k].rate) best[r.k] = r; });
+  return Object.values(best).sort((a, b) => (b.held - a.held) || (b.rate - a.rate));
+}
+function wantHTML() {
+  const T = wantTargets();
+  if (!S.want || !T.includes(S.want)) S.want = AVIOS_T;
+  const need = Math.max(0, +S.xf.need || 0);
+  const L = wantPaths(S.want);
+  const rows = L.map(r => {
+    const pts = need > 0 ? Math.ceil(need / r.rate / 100) * 100 : 0;
+    const notes = [...new Set((r.via || r.p.note || '').split(/(?<=\.)\s+/).filter(Boolean))].join(' ');
+    return `<li><div><b>${esc(r.X.label)}</b> ${r.held ? '<span class="tag good">You hold</span>' : ''} ${(() => { const [vl, vc] = VERD[r.p.v] || ['', '']; return vl ? `<span class="tag ${vc}">${vl}</span>` : ''; })()}
+      <div class="what">To ${esc(r.p.p)} at ${esc(ratioTxt(r.p))}; lands in ${esc(r.X.time.split(/[;,]/)[0].toLowerCase())}.${notes ? ' ' + esc(notes) : ''}</div></div>
+      <div class="num" style="text-align:right">${need > 0 ? num(pts) : num(Math.round(10000 * r.rate))}<small style="display:block;font-weight:400" class="small">${need > 0 ? 'points to move' : 'per 10,000 points'}</small></div></li>`;
+  }).join('');
+  return `<div class="sheet"><h3 class="h3">Find a path to a programme</h3>
+    <p class="sub">Pick where you want to end up. Every bank currency that can get there is listed, the points you hold first, best ratio first.</p>
+    <div class="grid-inp" style="margin-top:12px">
+      <div><label class="lbl" for="want-p">I want</label><select class="inp" id="want-p" data-want>${T.map(t => `<option ${t === S.want ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></div>
+      <div><label class="lbl" for="want-n">Miles or points needed (optional)</label><div class="money"><span aria-hidden="true">#</span><input id="want-n" data-wantn inputmode="numeric" autocomplete="off" value="${need ? num(need) : ''}" placeholder="e.g. 70,000"></div></div>
+    </div>
+    ${L.length ? `<ul class="roles aplist" style="margin-top:8px">${rows}</ul>` : '<p class="empty">No bank currency in the planner transfers there.</p>'}
+    <p class="small" style="margin:8px 0 0">Ratios as listed by each bank; check the live transfer page and any yearly caps before moving points. Transfers cannot be undone.</p></div>`;
+}
 function renderTransfer() {
   const bn = $('#bn-transfer'); if (bn && !bn.childElementCount) bn.innerHTML = `${scene('transfer')}<span class="shade"></span><span class="txt"><b>Move points where they are worth most</b><small>Ratios decide everything. Transfer only after the seat or room is confirmed.</small></span>`;
   const hc = heldCurs();
@@ -4738,6 +5161,7 @@ function renderTransfer() {
   ];
   const goalHTML = goals.map(g => `<div class="sheet"><div class="h4">${esc(g.t)}</div><ol class="small" style="margin:8px 0 0;padding-left:18px;color:var(--ink-2)">${g.r.map(([cu, txt]) => `<li style="margin:4px 0">${esc(txt)} ${hc.includes(cu) ? '<span class="tag good">You can</span>' : ''}</li>`).join('')}</ol>${g.avoid ? `<p class="small" style="margin:8px 0 0"><span class="neg">Avoid:</span> ${esc(g.avoid)}</p>` : ''}</div>`).join('');
   $('#xfOut').innerHTML = `
+  <div id="wantBox">${wantHTML()}</div>
   <div class="sheet">
     <h3 class="h3">Choose the points you hold</h3>
     <div class="chips" style="margin-top:12px" role="group" aria-label="Bank currency">${chips}</div>
@@ -4774,6 +5198,14 @@ function renderTransfer() {
 function bindTransfer() {
   const el = $('#xfOut');
   el.addEventListener('click', e => { const b = e.target.closest('[data-src]'); if (!b) return; S.xf.src = b.dataset.src; S.xf.partner = 0; dirty.transfer = true; render('transfer'); saveSoon(); });
+  el.addEventListener('change', e => {
+    const t = e.target;
+    if (t.matches('[data-want]')) S.want = t.value;
+    else if (t.matches('[data-wantn]')) S.xf.need = Math.min(1e8, parseNum(t.value));
+    else return;
+    saveSoon(); const box = $('#wantBox'); if (box) box.innerHTML = wantHTML();
+    const f = $(t.matches('[data-want]') ? '#want-p' : '#want-n'); if (f) f.focus({ preventScroll: true });
+  });
   el.addEventListener('input', e => {
     const t = e.target, k = t.dataset.xf; if (!k) return;
     if (k === 'amt') S.xf.amt = parseNum(t.value);
@@ -4790,6 +5222,18 @@ function curOptions(k) {
   if (!L.length && CUR[k]) L.push({ t: CUR[k].how, r: '', v: CUR[k].simple, n: '' });
   return L.sort((a, b) => b.v - a.v);
 }
+/* Points expiry: a date per balance, a warning inside 60 days, and a calendar reminder 30 days before */
+function expHTML(k, label, worth) {
+  const v = S.exp[k] || '';
+  let note = '';
+  if (v) {
+    const d = new Date(v + 'T00:00:00'), days = Math.round((d - today0()) / 864e5);
+    const rem = new Date(d); rem.setDate(rem.getDate() - 30); if (rem < today0()) rem.setTime(today0().getTime() + 864e5);
+    note = days < 0 ? '<span class="tag warn">Date has passed</span>'
+      : `${days <= 60 ? `<span class="tag warn">Expires in ${days} day${days === 1 ? '' : 's'}</span> ` : `<span class="small">${days} days left. </span>`}${calLinks(`${label} expire on ${dIN(d)}`, rem, `Your ${label}${worth > 0 ? ' (about ' + inr(worth) + ')' : ''} expire on ${dIN(d)}. Use or transfer them before then. Reminder from VybeMoney.`)}`;
+  }
+  return `<div class="exp"><label class="small" for="exp-${k}">Points expire on</label><input class="inp sm" type="date" id="exp-${k}" data-exp="${k}" value="${esc(v)}"><span class="exp-n">${note || '<span class="small">Optional: add the earliest expiry date from your statement.</span>'}</span></div>`;
+}
 function renderPoints() {
   const hc = heldCurs();
   const curs = [...new Set(hc.concat(Object.keys(S.bal).filter(k => +S.bal[k] > 0)))].filter(k => CUR[k]);
@@ -4799,6 +5243,7 @@ function renderPoints() {
     total += bal * (best ? best.v : 0);
     const who = S.held.filter(id => CARD[id].cur === k).map(id => CARD[id].short).join(', ') || CUR[k].who;
     return `<div class="sheet"><div class="between" style="align-items:flex-start"><div><h3 class="h3">${bankBadge((CARDS.find(c => c.cur === k) || {}).bank)}${esc(CUR[k].label)}</h3><p class="small" style="margin:2px 0 0">${esc(who)}</p></div><div class="money" style="max-width:150px"><span aria-hidden="true">#</span><input data-bal="${k}" inputmode="numeric" aria-label="${esc(CUR[k].label)} balance" value="${num(bal)}"></div></div>
+      ${expHTML(k, CUR[k].label.replace(/ at \d+:\d+$/, ''), bal * (best ? best.v : 0))}
       <ul class="bests" style="margin-top:10px">${L.map((o, i) => `<li><span class="ic">${i === 0 ? icon('check') : icon('swap')}</span><span style="min-width:0"><b style="font-weight:600;font-size:14.5px">${esc(o.t)}</b>${i === 0 ? ' <span class="tag ink">Best</span>' : ''}<small>${o.r ? 'Ratio ' + esc(o.r) + '. ' : ''}${o.e ? 'Business ₹' + o.v.toFixed(2) + ', economy ₹' + o.e.toFixed(2) + ' a point' : '₹' + o.v.toFixed(2) + ' a point'}${o.n ? '. ' + esc(o.n) : ''}</small></span><span class="v">${bal ? inr(bal * o.v) : '–'}${o.e && bal ? `<small style="display:block;font-weight:400">economy ${inr(bal * o.e)}</small>` : ''}</span></li>`).join('')}</ul></div>`;
   }).join('');
   const progHTML = PROGRAMS.map(P => {
@@ -4825,6 +5270,7 @@ function bindPoints() {
     const t = e.target;
     if (t.dataset.bal) S.bal[t.dataset.bal] = parseNum(t.value);
     else if (t.dataset.prog) S.prog[t.dataset.prog] = parseNum(t.value);
+    else if (t.dataset.exp) { if (/^\d{4}-\d{2}-\d{2}$/.test(t.value)) S.exp[t.dataset.exp] = t.value; else delete S.exp[t.dataset.exp]; }
     else return;
     saveSoon(); const y = window.scrollY; renderPoints(); window.scrollTo(0, y);
   });
@@ -4912,14 +5358,30 @@ function merResHTML(m, cat) {
   const market = merchantCalc(key, cat, amt, ext, false, pool).filter(x => x.val > 0.5).sort((a, b) => b.val - a.val).slice(0, 3);
   const portal = held.length ? merchantCalc(key, cat, amt, ext, true, held).sort((a, b) => b.val - a.val)[0] : null;
   const bestMine = mine[0] ? mine[0].val : 0;
-  const portalNote = portal && portal.val > bestMine * 1.05 + 1 && portal.lines[0] && portal.lines[0].t.pt
+  const brandV = portal && portal.val > bestMine * 1.05 + 1 && portal.lines[0] && portal.lines[0].t.pt && key && portal.lines[0].t.m && portal.lines[0].t.m.includes(key);
+  const voucherBox = brandV ? `<div class="sheet verdict"><p class="kick" style="margin:0">Better: buy a voucher first</p>
+      <div class="vd-top">${artHTML(portal.c)}<div style="min-width:0"><h3 class="h3" style="margin:0">${esc(portal.lines[0].t.via)}</h3><p class="small" style="margin:2px 0 0">Buy it with ${esc(portal.c.name)}, then pay ${esc(m[1])} with the voucher.</p></div></div>
+      <div class="vd-grid"><div><small>You get</small><b class="num">${inr(portal.val)}</b></div><div><small>Effective return</small><b class="num">${esc(pct(portal.val / amt))}</b></div>
+      <div><small>Paying direct</small><b class="num">${inr(bestMine)}</b></div><div><small>Extra</small><b class="num pos">${sinr(portal.val - bestMine)}</b></div></div>
+      <p class="small" style="margin:8px 0 0">${portal.lines.length > 1 ? '⚠ The voucher limit or bonus cap covers only part of this; the rest is counted at the normal rate.' : '✓ Fits inside the monthly voucher limit, if you have not used it this month.'} The monthly voucher bonus is shared across all brands.</p></div>` : '';
+  const portalNote = !brandV && portal && portal.val > bestMine * 1.05 + 1 && portal.lines[0] && portal.lines[0].t.pt
     ? `<p class="note">Through your bank's portal or a gift voucher, ${esc(portal.c.short)} could earn ${inr(portal.val)} (${esc(portal.lines[0].t.via)}). That only works if this merchant is on the portal or sells vouchers there.</p>` : '';
   const tip = TIPS[cat] ? `<p class="note">${esc(TIPS[cat])}</p>` : '';
   const mineHTML = held.length
     ? `<div class="sheet"><div class="between"><h3 class="h3">Your cards</h3><span class="small">Reward on ${inr(amt)}</span></div><div class="opts" style="margin-top:8px">${mine.slice(0, 6).map((x, i) => payRow(x, amt, { tag: i === 0 && x.val > 0.5 ? '<span class="tag ink">Use this</span>' : '' })).join('')}</div>${bestMine <= 0.5 ? '<p class="note">None of your cards earns here. Check whether the merchant is excluded on each card (fuel, wallets, rent and tax often are).</p>' : ''}${portalNote}</div>`
     : `<div class="sheet"><p class="sub" style="margin:0">Add the cards you hold on the Cards page to see which of yours wins here.</p></div>`;
-  const marketHTML = market.length ? `<div class="sheet"><div class="between"><h3 class="h3">Best cards you could get</h3><span class="small">This purchase only</span></div><div class="opts" style="margin-top:8px">${market.map(x => payRow(x, amt, { fee: true, tag: statusTag(x.c) })).join('')}</div><p class="small" style="margin:8px 2px 0">A card is worth getting for your whole spend, not one purchase; the Best cards page weighs that, after fees.</p></div>` : '';
-  return `${mineHTML}${marketHTML}${tip}<p class="small" style="margin:0 2px">Assumes this month's bonus limits are still unused, and values points ${esc(valNote())}. Rewards depend on how the merchant's payment is coded, so a few may differ.</p>`;
+  const marketHTML = market.length ? `<div class="sheet"><div class="between"><h3 class="h3">Best cards you could get</h3><span class="small">This purchase only</span></div><div class="opts" style="margin-top:8px">${market.map(x => payRow(x, amt, { fee: true, tag: statusTag(x.c) })).join('')}</div><p class="small" style="margin:8px 2px 0">A card is worth getting for your whole spend, not one purchase; the Optimize tab weighs that, after fees.</p></div>` : '';
+  let verdict = '';
+  if (held.length && mine[0] && mine[0].val > 0.5) {
+    const a = mine[0], b2 = mine[1];
+    const capped = a.lines.length > 1 || (a.covered > 0 && a.covered < amt - 1);
+    verdict = `<div class="sheet verdict"><p class="kick" style="margin:0">${brandV ? 'If you pay direct' : 'Use this card'}</p>
+      <div class="vd-top">${artHTML(a.c)}<div style="min-width:0"><h3 class="h3" style="margin:0">${esc(a.c.name)}</h3><p class="small" style="margin:2px 0 0">${esc(a.lines[0].t.via)}</p></div></div>
+      <div class="vd-grid"><div><small>You get</small><b class="num">${inr(a.val)}</b></div><div><small>Effective return</small><b class="num">${esc(pct(a.val / amt))}</b></div>
+      <div><small>Next best${b2 ? ': ' + esc(b2.c.short) : ''}</small><b class="num">${b2 && b2.val > 0.5 ? inr(b2.val) : '₹0'}</b></div><div><small>Difference</small><b class="num pos">${sinr(a.val - (b2 ? Math.max(0, b2.val) : 0))}</b></div></div>
+      <p class="small" style="margin:8px 0 0">${capped ? '⚠ Part of this goes past the bonus cap and earns a lower rate; the figures already allow for that.' : '✓ Cap checked: the whole amount fits inside the bonus limit, if you have not used it this month.'}</p></div>`;
+  }
+  return `${voucherBox}${verdict}${mineHTML}${marketHTML}${tip}<p class="small" style="margin:0 2px">Assumes this month's bonus limits are still unused, and values points ${esc(valNote())}. Rewards depend on how the merchant's payment is coded, so a few may differ.</p>`;
 }
 function patchMerchant() {
   const P = S.pay;
@@ -4989,8 +5451,74 @@ function renderTricks() {
   $('#trkOut').innerHTML = changesHTML() + groups.map(g => `<div class="sheet"><h2 class="h3">${esc(g)}</h2><ul class="roles" style="margin-top:6px">${TRICKS.filter(t => t.g === g).map(t => `<li style="grid-template-columns:minmax(0,1fr)"><div><b>${esc(t.t)}</b><div class="what">${esc(t.d)}</div></div></li>`).join('')}</ul></div>`).join('');
 }
 
+/* ================= Pay: trip planner ================= */
+const TRIP_PARTS = [['flights', 'Flights', 'Booked online in rupees'], ['hotels', 'Hotels', 'Booked online in rupees'], ['intl', 'Card spends abroad', 'Shops, restaurants, transport in foreign currency']];
+function tripHTML() {
+  const T = S.trip, held = S.held.map(id => CARD[id]).filter(c => c && !c.directoryOnly);
+  const inputs = TRIP_PARTS.map(([k, n, h]) => `<label class="qk-r" for="tr-${k}"><span class="qk-n"><b>${n}</b><small>${h}</small></span><span class="money"><span aria-hidden="true">₹</span><input id="tr-${k}" data-trip="${k}" inputmode="numeric" autocomplete="off" value="${num(T[k])}"></span></label>`).join('') +
+    `<label class="qk-r" for="tr-cash"><span class="qk-n"><b>Cash abroad</b><small>ATM withdrawals or forex cash</small></span><span class="money"><span aria-hidden="true">₹</span><input id="tr-cash" data-trip="cash" inputmode="numeric" autocomplete="off" value="${num(T.cash)}"></span></label>`;
+  let res = '';
+  if (!held.length) res = `<p class="note">Add the cards you hold on the Cards tab to see which one to use for each part of the trip.</p>`;
+  else {
+    let tot = 0;
+    // flights and hotels share monthly portal caps when they go on the same card, so plan them together
+    const run = (c, portalOk) => {
+      const zero = Object.fromEntries(CATS.map(x => [x.id, 0]));
+      const cfg = Object.assign({}, S, { oneOff: true, merchant: '__unlisted', portalOk, spend: Object.assign(zero, { flights: T.flights, hotels: T.hotels }) });
+      const r = ENG.spendPlan(cfg, { flights: c.id, hotels: c.id }).by;
+      const one = k => ({ val: r[k].lines.reduce((a, L) => a + L.val, 0), via: r[k].lines[0] ? r[k].lines[0].t.via : '', pt: !!(r[k].lines[0] && r[k].lines[0].t.pt) });
+      return { flights: one('flights'), hotels: one('hotels') };
+    };
+    const opts = [];
+    held.forEach(c => [false, true].forEach(p => opts.push({ c, p, r: run(c, p) })));
+    let pick = null;
+    opts.forEach(f => opts.forEach(h => {
+      const same = f.c.id === h.c.id;
+      if (same && f.p !== h.p) return;
+      const v = (T.flights ? f.r.flights.val : 0) + (T.hotels ? h.r.hotels.val : 0);
+      // two different cards: caps are not shared, so the separate figures stand
+      if (!pick || v > pick.v + 0.5) pick = { v, f, h };
+    }));
+    const tripPick = { flights: pick && { c: pick.f.c, ...pick.f.r.flights }, hotels: pick && { c: pick.h.c, ...pick.h.r.hotels } };
+    const rows = TRIP_PARTS.filter(([k]) => T[k] > 0).map(([k, n]) => {
+      if (k !== 'intl') {
+        const x = tripPick[k]; const val = x ? x.val : 0; tot += val;
+        return `<li><div><b>${esc(n)}: ${x && val > 0.5 ? esc(x.c.name) : 'none of your cards'}</b>${x && x.pt ? ' <span class="tag ink">Book on the bank portal</span>' : ''}<div class="what">${esc(x && val > 0.5 ? x.via : 'Earns nothing here')}</div></div><div class="num pos">${inr(val)}<small class="small" style="display:block;font-weight:400">${inr(T[k])} spend</small></div></li>`;
+      }
+      const mine = merchantCalc('', k, T[k], null, false, held).sort((a, b) => b.val - a.val);
+      const portal = null;
+      let a = mine[0], via = a && a.lines[0] ? a.lines[0].t.via : '';
+      // abroad: a card whose markup beats its reward still costs money; show the least bad
+      let val = a ? a.val : 0;
+      if (k === 'intl' && (!a || a.val <= 0.5)) {
+        const worst = held.filter(c => c.r.intl && c.r.intl.length).map(c => ({ c, v: Math.max(...c.r.intl.map(t => ENG.trancheVal(S, c, t))) * T[k] })).sort((x, y) => y.v - x.v)[0];
+        if (worst) { a = { c: worst.c }; val = worst.v; via = 'Least costly of your cards abroad after its forex markup'; }
+      }
+      const pBetter = portal && a && portal.val > val * 1.05 + 1 && portal.lines[0] && portal.lines[0].t.pt;
+      tot += val + 0;
+      return `<li><div><b>${esc(n)}: ${a ? esc(a.c.name) : 'none of your cards'}</b><div class="what">${esc(via || 'Earns nothing here')}${pBetter ? `. Booking through ${esc(portal.c.short)}'s portal instead earns ${inr(portal.val)} (${esc(portal.lines[0].t.via)})` : ''}</div></div><div class="num ${val >= 0 ? 'pos' : 'neg'}">${val >= 0 ? inr(val) : '−' + inr(-val)}<small class="small" style="display:block;font-weight:400">${inr(T[k])} spend</small></div></li>`;
+    }).join('');
+    let cashRow = '';
+    if (T.cash > 0) { const c0 = abroadCash(T.cash, 2)[0]; tot -= c0.total; cashRow = `<li><div><b>Cash: ${esc(c0.o.name)}</b><div class="what">Cheapest way to get this cash, assuming two withdrawals. ${esc(c0.o.note || '')}</div></div><div class="num neg">−${inr(c0.total)}<small class="small" style="display:block;font-weight:400">fees and interest</small></div></li>`; }
+    res = `<ul class="roles aplist" style="margin-top:8px">${rows}${cashRow}</ul><div class="between" style="margin-top:8px;padding-top:10px;border-top:1px solid var(--gold-line)"><b>This trip earns you</b><b class="num ${tot >= 0 ? 'pos' : 'neg'}">${tot >= 0 ? inr(tot) : '−' + inr(-tot)}</b></div>`;
+    const pool = CARDS.filter(c => !S.held.includes(c.id) && c.status === 'open' && ENG.eligible(S, c));
+    const intlV = c => T.intl > 0 ? merchantCalc('', 'intl', T.intl, null, false, [c])[0].val : 0;
+    const score = c => Math.max(...[false, true].map(p => { const r = run(c, p); return (T.flights ? r.flights.val : 0) + (T.hotels ? r.hotels.val : 0); })) + intlV(c);
+    const mineBest = (pick ? pick.v : 0) + Math.max(0, ...held.map(intlV));
+    const better = pool.map(c => ({ c, g: score(c) - mineBest })).filter(x => x.g > 500).sort((a, b) => b.g - a.g).slice(0, 2);
+    if (better.length) res += `<p class="small" style="margin:12px 0 4px">Cards that would earn more on this trip alone (a card is worth getting for your whole year, so check Optimize too):</p><ul class="roles aplist">${better.map(x => `<li><div><b>${esc(x.c.name)}</b>${applyLink(x.c)}<div class="what">${esc(tileFee(x.c))}</div></div><div class="num pos">${sinr(x.g)}</div></li>`).join('')}</ul>${better.some(x => refOk(x.c)) ? `<p class="small" style="margin:6px 0 0">${esc(REF_NOTE)}</p>` : ''}`;
+  }
+  return `<div class="sheet"><h3 class="h3">Plan a trip's spends</h3><p class="sub">Enter rough amounts for one trip. You see the card to use for each part, what the trip earns, and the cheapest way to carry cash.</p><div class="qk">${inputs}</div></div>
+    <div class="sheet" id="tripRes" aria-live="polite"><h3 class="h3">Use these cards</h3>${res}<p class="small" style="margin:10px 0 0">Assumes this month's bonus limits are unused and values points ${esc(valNote())}. Paying hotels at the desk abroad counts as spends abroad, not an online booking.</p></div>`;
+}
+function renderTrip() { $('#tripOut').innerHTML = tripHTML(); }
 function bindPay() {
   const el = $('#v-pay');
+  el.addEventListener('change', e => {
+    const t = e.target; if (!t.dataset.trip) return;
+    const p = parseAmount(t.value); S.trip[t.dataset.trip] = p.ok ? Math.min(1e8, p.value) : 0; saveSoon();
+    const y = window.scrollY, id = t.id; renderTrip(); window.scrollTo(0, y);
+  });
   const reMer = debounce(() => { patchMerchant(); saveSoon(); }, 180);
   el.addEventListener('input', e => {
     const t = e.target;
@@ -5521,24 +6049,28 @@ function bindImplement() {
 const ELIG = [['hdfc', 'Annual income above ₹24 lakh, or you already hold HDFC Infinia or Diners Black'], ['hsbcPremier', 'Net salary above ₹3 lakh a month credited to HSBC, or ₹40–50 lakh kept with HSBC'], ['axisBurgundy', 'Net salary above ₹3 lakh a month credited to Axis, or ₹10 lakh average balance with Axis'], ['icici', 'ICICI private banking customer (for Emeralde Private Metal or Times Black)'], ['axisInvite', 'You have an invite for Axis Reserve or Olympus'], ['business', 'You run a GST-registered business (for business cards)']];
 let WZ = 0;
 function wizHTML() {
-  const steps = ['Welcome', 'Your cards', 'Your spends', 'Your points'];
+  const steps = ['Your cards', 'Rough spends', 'What matters', 'Your result'];
   const prog = `<div class="small" style="margin:0 0 12px">Step ${WZ + 1} of 4: ${steps[WZ]}</div>`;
   let body = '';
   if (WZ === 0) {
-    body = `<p class="sub" style="margin:0 0 14px">Four quick steps: you, the cards you hold, what you spend, and how you use points. Everything stays in this browser.</p><label class="lbl" for="wzName">What should we call you?</label><input class="inp" id="wzName" data-wz-name autocomplete="given-name" maxlength="24" placeholder="Your first name" value="${esc(S.name || '')}"><h3 class="h3" style="margin:22px 0 4px">Card eligibility</h3><p class="small" style="margin:0 0 10px">Tick what applies so we only suggest cards you can get. Leave blank if unsure.</p><div class="stack" style="gap:8px">${ELIG.map(q => `<button class="chip" style="text-align:left;padding:11px 14px;border-radius:14px;white-space:normal;line-height:1.35" type="button" data-wz-gate="${q[0]}" aria-pressed="${!!S.gates[q[0]]}">${esc(q[1])}</button>`).join('')}</div>`;
-  } else if (WZ === 1) {
     const banks = [...new Set(CARDS.map(c => c.bank))];
-    body = `<p class="sub" style="margin:0 0 12px">Tap every card you hold. You can add cards you don't have later; the app will suggest them.</p>` +
+    body = `<p class="sub" style="margin:0 0 12px">Tap every card you hold. No bank login and no sign-up: everything stays in this browser.</p>` +
       banks.map(b => `<p class="small" style="margin:12px 0 6px">${bankBadge(b)}<b>${esc(b)}</b></p><div class="chips">${CARDS.filter(c => c.bank === b).map(c => `<button class="chip" type="button" data-wz-card="${c.id}" aria-pressed="${S.held.includes(c.id)}">${esc(c.short)}</button>`).join('')}</div>`).join('') + `<h3 class="h3" style="margin:22px 0 4px">Lifetime free for you?</h3><p class="small" style="margin:0 0 8px">Tick any card you hold with no annual fee, so its fee is not counted.</p><div class="chips" id="wzLtf">${ltfChips()}</div>`;
-  } else if (WZ === 3) {
-    body = `<p class="sub" style="margin:0 0 12px">How do you redeem points? This sets what each point is worth. If you stay at Accor hotels, HSBC and Axis points are worth about ₹2 each instead of ₹1.</p><div class="stack" style="gap:8px">${USES.map(x => `<button class="chip" style="text-align:left;padding:12px 14px;border-radius:14px;white-space:normal" type="button" data-wz-use="${x[0]}" aria-pressed="${S.use === x[0]}"><b>${esc(x[1])}</b><br><span class="small">${esc(x[2])}</span></button>`).join('')}</div>${stayToggle()}`;
+  } else if (WZ === 1) {
+    body = `<p class="sub" style="margin:0 0 8px">Roughly what do you spend? Round numbers are fine; you can set every category later on the Spending tab.</p><div style="margin:4px 0 10px">${perToggle()}</div>
+      <div class="qk">${BUCKETS.map(b => `<label class="qk-r" for="wzb-${b.id}"><span class="qk-n"><b>${esc(b.name)}</b><small>${esc(b.hint)}</small></span><span class="money"><span aria-hidden="true">₹</span><input id="wzb-${b.id}" data-wz-bk="${b.id}" inputmode="numeric" autocomplete="off" value="${num(Math.round(bucketTot(b) * PK()))}"></span></label>`).join('')}</div>
+      <p class="small" style="margin:14px 0 6px">Or start from a typical profile:</p><div class="chips">${Object.entries(PRESETS).map(([k, p]) => `<button class="chip" type="button" data-wz-preset="${k}" aria-pressed="${S.preset === k}">${esc(p.label)}</button>`).join('')}</div>`;
+  } else if (WZ === 2) {
+    const opts = [['portal', 'Simple cashback', 'Points worth about ₹1 each, used as cashback or vouchers'], ['air', 'Flights', 'Moving points to airlines for business-class seats'], ['accor', 'Hotel stays', 'Using points for Accor and other hotels'], ['both', 'Flights and hotels', 'Both, at transfer values'], ['portal', 'Not sure', 'We use the safe ₹1 a point']];
+    body = `<p class="sub" style="margin:0 0 12px">What matters most to you? This sets what your points are worth.</p><div class="stack" style="gap:8px">${opts.map(([u, t, d], i) => `<button class="chip" style="text-align:left;padding:12px 14px;border-radius:14px;white-space:normal" type="button" data-wz-use="${u}" data-wz-i="${i}" aria-pressed="${S.use === u && (i < 4 ? S.wzI !== 4 : S.wzI === 4)}"><b>${esc(t)}</b><br><span class="small">${esc(d)}</span></button>`).join('')}</div>`;
   } else {
-    const gs = [...new Set(CATS.map(c => c.g))];
-    body = `<p class="sub" style="margin:0 0 6px">How much do you spend on each? Choose monthly or yearly amounts; leave a row at 0 if it doesn't apply.</p><div style="margin:4px 0 10px">${perToggle()}</div><p class="small" style="margin:0 0 6px">Or start from a typical profile:</p><div class="chips" style="margin-bottom:6px">${Object.entries(PRESETS).map(([k, p]) => `<button class="chip" type="button" data-wz-preset="${k}">${esc(p.label)}</button>`).join('')}</div>` +
-      gs.map(g => `<p class="small" style="margin:14px 0 6px"><b>${esc(g)}</b></p>` + CATS.filter(c => c.g === g).map(c => `<div style="display:flex;gap:10px;align-items:center;justify-content:space-between;margin:6px 0"><label for="wz-${c.id}" style="min-width:0;flex:1">${esc(c.name)}</label><div class="money" style="flex:0 0 132px"><span aria-hidden="true">₹</span><input id="wz-${c.id}" data-wz-sp="${c.id}" inputmode="numeric" autocomplete="off" value="${num(Math.round(spendOf(c.id) * PK()))}"></div></div>`).join('')).join('');
+    const W = walletScore(), B = R && R.best;
+    body = !B ? '<p class="sub">Working out your best cards…</p>' : W
+      ? `<div class="score" style="margin-top:0"><span class="sc-n num">${W.pct}%</span><span class="sc-t">Your wallet is ${W.pct}% optimised<small>${inr(W.cur)} a year from your cards today, after fees</small></span></div>${barsHTML(W)}<p class="p" style="margin:12px 0 0">${scoreLine(W)} ${W.gap > 500 ? 'Best fit: <b>' + esc(W.cards.map(c => c.short).join(' + ')) + '</b>.' : ''}</p>`
+      : `<p class="kick" style="margin:0">Best cards for your spending</p><div class="big num" style="font-family:var(--display);font-size:44px;margin:6px 0 4px">${inr(B.net)}</div><p class="small" style="margin:0">a year after fees with <b>${esc(B.cards.map(c => c.short).join(' + '))}</b>. Add the cards you hold to see how far you are from this.</p>`;
   }
-  const nav = `<div style="display:flex;gap:10px;margin-top:18px;position:sticky;bottom:0;padding:22px 0 10px;background:linear-gradient(var(--bar0),var(--panel) 40%)">${WZ ? '<button class="btn ghost" type="button" data-wz-back>Back</button>' : '<button class="btn ghost" type="button" data-wz-skip>Skip setup</button>'}<button class="btn" style="flex:1" type="button" data-wz-next>${WZ < 3 ? 'Next' : 'Open my ledger'}</button></div>`;
-  return dlgHead('wizT', 'Set up your ledger', '') + prog + body + nav;
+  const nav = `<div style="display:flex;gap:10px;margin-top:18px;position:sticky;bottom:0;padding:22px 0 10px;background:linear-gradient(var(--bar0),var(--panel) 40%)">${WZ ? '<button class="btn ghost" type="button" data-wz-back>Back</button>' : '<button class="btn ghost" type="button" data-wz-skip>Skip setup</button>'}<button class="btn" style="flex:1" type="button" data-wz-next>${WZ < 2 ? 'Next' : WZ === 2 ? 'Show my result' : 'See my plan'}</button></div>`;
+  return dlgHead('wizT', 'Set up in a minute', '') + prog + body + nav;
 }
 function ltfChips() { const h = S.held.filter(id => CARD[id] && CARD[id].fee); return h.length ? h.map(id => `<button class="chip" type="button" data-wz-ltf="${id}" aria-pressed="${!!S.ltf[id]}">${esc(CARD[id].short)}</button>`).join('') : '<span class="small">Select cards above first.</span>'; }
 function openWizard(step) { WZ = step || 0; $('#wizIn').innerHTML = wizHTML(); openDlg('wizDlg'); }
@@ -5550,18 +6082,22 @@ function wizDone() {
 }
 function bindWizard() {
   const d = $('#wizIn');
-  d.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.hasAttribute('data-wz-name')) { e.preventDefault(); WZ = 1; wizDraw(); } });
-  d.addEventListener('input', e => { const t = e.target; if (t.hasAttribute('data-wz-name')) { S.name = t.value.slice(0, 24); dirty.home = true; return; } if (t.dataset.wzSp) S.spend[t.dataset.wzSp] = parseNum(t.value) / PK(); });
+  d.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.dataset.wzBk) { e.preventDefault(); e.target.blur(); } });
+  d.addEventListener('input', e => { const t = e.target; if (t.hasAttribute('data-wz-name')) { S.name = t.value.slice(0, 24); dirty.home = true; return; } if (t.dataset.wzSp) S.spend[t.dataset.wzSp] = parseNum(t.value) / PK(); if (t.dataset.wzBk) { const b = BUCKETS.find(x => x.id === t.dataset.wzBk); if (b) { setBucket(b, parseNum(t.value) / PK()); S.preset = null; } } });
   d.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.wzCard) { toggleHeld(b.dataset.wzCard); b.setAttribute('aria-pressed', String(S.held.includes(b.dataset.wzCard))); const l = $('#wzLtf'); if (l) l.innerHTML = ltfChips(); return; }
     if (b.dataset.wzLtf) { S.ltf[b.dataset.wzLtf] = !S.ltf[b.dataset.wzLtf]; b.setAttribute('aria-pressed', String(!!S.ltf[b.dataset.wzLtf])); return; }
     if (b.dataset.wzGate) { S.gates[b.dataset.wzGate] = !S.gates[b.dataset.wzGate]; b.setAttribute('aria-pressed', String(!!S.gates[b.dataset.wzGate])); return; }
-    if (b.dataset.wzUse) { applyUse(b.dataset.wzUse); $$('[data-wz-use]', d).forEach(x => x.setAttribute('aria-pressed', String(x === b))); return; }
+    if (b.dataset.wzUse) { applyUse(b.dataset.wzUse); S.wzI = +b.dataset.wzI; $$('[data-wz-use]', d).forEach(x => x.setAttribute('aria-pressed', String(x === b))); return; }
     if (b.dataset.wzPreset) { S.preset = b.dataset.wzPreset; S.spend = Object.assign({}, PRESETS[b.dataset.wzPreset].s); S.acc.v = null; wizDraw(); return; }
     if (b.hasAttribute('data-wz-back')) { WZ--; wizDraw(); return; }
     if (b.hasAttribute('data-wz-skip')) { wizDone(); return; }
-    if (b.hasAttribute('data-wz-next')) { if (WZ < 3) { WZ++; wizDraw(); } else wizDone(); }
+    if (b.hasAttribute('data-wz-next')) {
+      if (WZ < 2) { WZ++; wizDraw(); }
+      else if (WZ === 2) { WZ = 3; S.onb = true; MKT.clear(); mktKey = ''; computeSP(); for (const k in dirty) dirty[k] = true; saveSoon(); b.disabled = true; b.textContent = 'Working it out…'; recomputeLater(() => wizDraw()); }
+      else { closeDlg($('#wizDlg')); go('plan', 'build', { top: true }); }
+    }
   });
   $('#wizDlg').addEventListener('close', () => { if (!S.onb) { S.onb = true; saveSoon(); } });
 }
@@ -5585,11 +6121,11 @@ function welcome(done) {
     <span class="skip">Tap anywhere to skip</span>`;
   document.body.appendChild(w);
   let gone = false;
-  const close = () => { if (gone) return; gone = true; w.classList.add('out'); setTimeout(() => { w.remove(); done(); }, 650); document.removeEventListener('keydown', key); };
+  const close = () => { if (gone) return; gone = true; w.classList.add('out'); setTimeout(() => { w.remove(); done(); }, 380); document.removeEventListener('keydown', key); };
   const key = e => { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') close(); };
   w.addEventListener('click', close);
   document.addEventListener('keydown', key);
-  setTimeout(close, 2700);
+  setTimeout(close, 1000);
 }
 function boot() {
   applyTheme();
@@ -5601,12 +6137,15 @@ function boot() {
   document.addEventListener('click', e => {
     const s = e.target.closest('[data-settings]'); if (s) { openSettings(); return; }
     const st = e.target.closest('[data-stay]'); if (st) { S.stays = S.stays || {}; S.stays[st.dataset.stay] = !S.stays[st.dataset.stay]; $$('[data-stay]').forEach(x => x.setAttribute('aria-pressed', String(!!S.stays[x.dataset.stay]))); MKT.clear(); mktKey = ''; computeSP(); for (const k in dirty) dirty[k] = true; saveSoon(); recomputeSoon(); if (tab === 'spends') patchSpends(); return; }
-    const pr = e.target.closest('[data-per]'); if (pr) { S.per = pr.dataset.per; saveSoon(); if ($('#wizDlg').open && WZ === 2) { wizDraw(); } dirty.spends = true; if (tab === 'spends') renderSpends(); return; }
+    const pr = e.target.closest('[data-per]'); if (pr) { S.per = pr.dataset.per; saveSoon(); if ($('#wizDlg').open && WZ === 1) { wizDraw(); } dirty.spends = true; if (tab === 'spends') renderSpends(); return; }
     const th = e.target.closest('[data-theme-set]'); if (th) { S.theme = th.dataset.themeSet; applyTheme(); $$('[data-theme-set]').forEach(x => x.setAttribute('aria-pressed', String(x === th))); saveSoon(); return; }
     const wz = e.target.closest('[data-wizard]'); if (wz) { openWizard(0); return; }
     const u = e.target.closest('[data-use]'); if (u) { applyUse(u.dataset.use); return; }
     const so = e.target.closest('[data-settings-open]'); if (so && !so.closest('#v-spends')) { openSettings(); return; }
     const cd = e.target.closest('.opt[data-card]'); if (cd) { openCard(cd.dataset.card); return; }
+    const cp = e.target.closest('[data-copy]');
+    if (cp) { const t = cp.dataset.copy; const done = () => { cp.textContent = 'Copied'; setTimeout(() => { cp.textContent = 'Copy'; }, 1500); };
+      try { navigator.clipboard.writeText(t).then(done, () => { cp.textContent = 'Select and copy'; }); } catch (err) { cp.textContent = 'Select and copy'; } return; }
     const sb = e.target.closest('.subnav [data-sub]');
     if (sb) {
       const view = sb.closest('.view'), v = view.dataset.view;
