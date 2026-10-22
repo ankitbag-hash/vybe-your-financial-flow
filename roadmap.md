@@ -52,3 +52,5 @@ Rules: no contact page; modelled benchmark labelled; QA at 390/768/1024/1440 eac
 
 # Publish
 - [x] Serve the owner's latest planner upload verbatim; publish and verify planner, live fares, nav link and beta labels on the published URL
+- [x] Serve the owner's updated planner upload (creditcardplanner-index-4.html) verbatim; verify tabs, live fares and nav link in preview
+- [ ] Publish the updated planner so the live site serves it (owner asked only for the swap this round)
