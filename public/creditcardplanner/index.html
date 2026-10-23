@@ -838,11 +838,13 @@ const CATS = [
 const GROUPS = ['Travel','Shopping','Food','Bills','Everyday','Business'];
 
 const PRESETS = {
-  pro:{label:'Senior professional', s:{flights:20000,hotels:25000,intl:15000,amazon:12000,flipkart:6000,online:6000,electronics:8000,samsung:0,samsungStore:0,swiggy:8000,zomato:4000,dining:10000,grocery:12000,utilities:7000,telecom:2500,insurance:12000,ppInsurance:0,ppUtilities:0,education:0,fuel:8000,upi:12000,phonepe:0,offline:25000,govt:0}},
-  trav:{label:'Frequent traveller', s:{flights:60000,hotels:70000,intl:45000,amazon:10000,flipkart:5000,online:8000,electronics:6000,samsung:0,samsungStore:0,swiggy:6000,zomato:3000,dining:18000,grocery:8000,utilities:6000,telecom:2500,insurance:10000,ppInsurance:0,ppUtilities:0,education:0,fuel:6000,upi:8000,phonepe:0,offline:30000,govt:0}},
-  fam:{label:'Family household', s:{flights:15000,hotels:12000,intl:5000,amazon:18000,flipkart:10000,online:8000,electronics:10000,samsung:0,samsungStore:0,swiggy:10000,zomato:6000,dining:8000,grocery:25000,utilities:12000,telecom:3500,insurance:20000,ppInsurance:0,ppUtilities:0,education:25000,fuel:12000,upi:15000,phonepe:0,offline:20000,govt:0}},
-  biz:{label:'Business owner', s:{flights:30000,hotels:30000,intl:15000,amazon:10000,flipkart:5000,online:5000,electronics:15000,samsung:0,samsungStore:0,swiggy:6000,zomato:3000,dining:15000,grocery:10000,utilities:10000,telecom:5000,insurance:15000,ppInsurance:0,ppUtilities:0,education:0,fuel:10000,upi:10000,phonepe:0,offline:30000,govt:60000}},
-  start:{label:'Starter, about ₹60k a month', s:{flights:5000,hotels:4000,intl:0,amazon:6000,flipkart:4000,online:3000,electronics:2000,samsung:0,samsungStore:0,swiggy:5000,zomato:3000,dining:4000,grocery:8000,utilities:3000,telecom:1000,insurance:3000,ppInsurance:0,ppUtilities:0,education:0,fuel:4000,upi:4000,phonepe:0,offline:4000,govt:0}}
+  genz:{label:'Gen-Z first job, about ₹28k a month', s:{flights:400,hotels:400,intl:0,amazon:4200,flipkart:0,online:2200,electronics:0,samsung:0,samsungStore:0,swiggy:3000,zomato:2000,dining:2800,grocery:1500,utilities:500,telecom:300,insurance:0,ppInsurance:0,ppUtilities:0,education:0,fuel:800,upi:8500,phonepe:0,offline:1400,govt:0,medical:0}},
+  young:{label:'Young professional, about ₹85k a month', s:{flights:10000,hotels:12000,intl:0,amazon:8000,flipkart:4000,online:0,electronics:0,samsung:0,samsungStore:0,swiggy:5000,zomato:4000,dining:7500,grocery:6000,utilities:3000,telecom:1000,insurance:2500,ppInsurance:0,ppUtilities:0,education:0,fuel:4500,upi:12500,phonepe:0,offline:5000,govt:0,medical:0}},
+  senior:{label:'Retired couple, about ₹75k a month', s:{flights:7500,hotels:4500,intl:0,amazon:4000,flipkart:2000,online:0,electronics:0,samsung:0,samsungStore:0,swiggy:0,zomato:0,dining:0,grocery:15000,utilities:9000,telecom:2000,insurance:12000,ppInsurance:0,ppUtilities:0,education:0,fuel:0,upi:6000,phonepe:0,offline:7000,govt:0,medical:6000}},
+  pro:{label:'Senior professional, about ₹1.9L a month', s:{flights:20000,hotels:25000,intl:15000,amazon:12000,flipkart:6000,online:6000,electronics:8000,samsung:0,samsungStore:0,swiggy:8000,zomato:4000,dining:10000,grocery:12000,utilities:7000,telecom:2500,insurance:12000,ppInsurance:0,ppUtilities:0,education:0,fuel:8000,upi:12000,phonepe:0,offline:25000,govt:0}},
+  trav:{label:'Frequent traveller, about ₹3L a month', s:{flights:60000,hotels:70000,intl:45000,amazon:10000,flipkart:5000,online:8000,electronics:6000,samsung:0,samsungStore:0,swiggy:6000,zomato:3000,dining:18000,grocery:8000,utilities:6000,telecom:2500,insurance:10000,ppInsurance:0,ppUtilities:0,education:0,fuel:6000,upi:8000,phonepe:0,offline:30000,govt:0}},
+  fam:{label:'Family household, about ₹2.3L a month', s:{flights:15000,hotels:12000,intl:5000,amazon:18000,flipkart:10000,online:8000,electronics:10000,samsung:0,samsungStore:0,swiggy:10000,zomato:6000,dining:8000,grocery:25000,utilities:12000,telecom:3500,insurance:20000,ppInsurance:0,ppUtilities:0,education:25000,fuel:12000,upi:15000,phonepe:0,offline:20000,govt:0}},
+  biz:{label:'Business owner, about ₹2.8L a month', s:{flights:30000,hotels:30000,intl:15000,amazon:10000,flipkart:5000,online:5000,electronics:15000,samsung:0,samsungStore:0,swiggy:6000,zomato:3000,dining:15000,grocery:10000,utilities:10000,telecom:5000,insurance:15000,ppInsurance:0,ppUtilities:0,education:0,fuel:10000,upi:10000,phonepe:0,offline:30000,govt:60000}},
 };
 for (const p of Object.values(PRESETS)) for (const c of CATS) if (p.s[c.id] == null) p.s[c.id] = 0;
 
@@ -854,7 +856,7 @@ const CUR = {
   titanVoucher:{label:'Titan brand voucher value', who:'Titan SBI Card', simple:1, savvy:1, max:1, how:'Shown at face value only when you can use the restricted Titan/Tanishq voucher; it is not cash.'},
   phonepeRP:{label:'PhonePe SBI Reward Points', who:'PhonePe SBI SELECT BLACK, PURPLE', simple:1, savvy:1, max:1, how:'The issuer states 1 Reward Point = ₹1; actual channel and monthly reward caps apply.'},
   hdfc:{label:'HDFC points', who:'Infinia, Diners Black, Biz Black', simple:1, savvy:1.6, max:3, how:'₹1 on SmartBuy flights and hotels; ₹1.6+ moved 1:1 to KrisFlyer or Avios for business class'},
-  hdfcRG:{label:'HDFC points', who:'Regalia Gold', simple:0.5, savvy:1, max:2, how:'₹0.50 on SmartBuy; about ₹1 via Accor at 2:1'},
+  hdfcRG:{label:'HDFC points', who:'Regalia Gold, BizPower', simple:0.5, savvy:1, max:2, how:'₹0.50 on SmartBuy; about ₹1 via Accor at 2:1'},
   icici:{label:'ICICI points', who:'Emeralde Private Metal, Times Black', simple:1, savvy:1.2, max:2.5, how:'₹1 on iShop; 1:1 to Air India'},
   hsbc:{label:'HSBC points', who:'Premier, TravelOne', simple:1, savvy:2, max:3, how:'About ₹2 at Accor (1:1); 1:1 to Qatar, KrisFlyer, JAL'},
   axisRP:{label:'Axis EDGE points at 5:4', who:'Magnus for Burgundy', simple:0.8, savvy:1.28, max:3, how:'5:4 to KrisFlyer, Air India and most airlines; 5:2 to Avios, Qatar, Accor and Cathay', xa:{cap:200000, b:0.8}},
@@ -879,6 +881,10 @@ const CUR = {
   axisEdge:{label:'Axis EDGE Reward Points', who:'My Zone, Neo, IndianOil Axis', simple:0.2, savvy:0.2, max:0.2, how:'1 point = ₹0.20 on the EDGE Rewards catalogue, as stated in Axis card terms; ₹99 redemption fee'},
   iciciStd:{label:'ICICI Reward Points (standard cards)', who:'Coral, Rubyx, Sapphiro', simple:0.25, savvy:0.25, max:0.25, how:'Estimate: about ₹0.25 a point on the ICICI Rewards catalogue or statement credit. ICICI does not publish a value; ₹99 + GST fee per redemption'},
   mmtCash:{label:'MakeMyTrip myCash', who:'MakeMyTrip ICICI', simple:1, savvy:1, max:1, how:'1 myCash = ₹1 off MakeMyTrip bookings only; cannot be cashed out'},
+  bobRP:{label:'BOBCARD Reward Points', who:'HPCL ENERGIE BOBCARD', simple:0.25, savvy:0.25, max:0.25, how:'1 point = ₹0.25, as BOBCARD states'},
+  scRP:{label:'Standard Chartered reward points', who:'SC Ultimate', simple:1, savvy:1, max:1, how:'1 point = ₹1, as Standard Chartered states'},
+  kotakAM:{label:'Kotak Solitaire Air Miles', who:'Kotak Solitaire', simple:1, savvy:1.2, max:2, how:'₹1 on Kotak Unbox travel; 1:1 to Air India, 2:1 to Etihad, Qatar, BA and Accor; ₹0.50 on vouchers'},
+  etihad:{label:'Etihad Guest miles', who:'BOBCARD Etihad Guest Premium', simple:0.8, savvy:1, max:1.6, how:'Estimate: Etihad and partner award flights; Etihad does not publish a rupee value'},
   irctcSbiRP:{label:'IRCTC SBI Reward Points', who:'IRCTC SBI Card', simple:1, savvy:1, max:1, how:'₹1 a point only against IRCTC train tickets; ₹0.25 as statement credit'}
 };
 
@@ -888,6 +894,7 @@ const GATES = {
   hsbcPremier:{label:'HSBC Premier', need:'HSBC Premier banking', d:'₹50 lakh with HSBC (₹40 lakh for accounts opened before 2026) or ₹3 lakh net monthly salary credited there'},
   axisBurgundy:{label:'Axis Burgundy', need:'Axis Burgundy banking', d:'₹10 lakh average balance, ₹30 lakh relationship value, or over ₹3 lakh monthly salary credited to Axis'},
   axisInvite:{label:'Axis Reserve or Olympus invite', need:'an Axis invite', d:'Invite-only Axis cards; Olympus mostly for former Citi Prestige holders'},
+  kotakSolitaire:{label:'Kotak Solitaire banking', need:'a Kotak Solitaire invite', d:'Invite-only for Kotak Solitaire banking customers; the fee is nil while you stay in the programme'},
   business:{label:'GST-registered business', need:'a GST-registered business', d:'Needed for HDFC Biz Black and BizGrow'}
 };
 
@@ -916,7 +923,7 @@ const CARDS = [
    education:[{r:3.33,via:"Institution's own site or card machine"}]
   }),
   perks:'Unlimited lounges for primary and add-on cards, golf, 2% + GST forex markup',
-  notes:['Amazon Pay vouchers lost the SmartBuy accelerator; with the ~4.13% voucher fee they now lose money.','Retention test for FY 2026-27: ₹18 lakh of spend including add-ons, or ₹50 lakh relationship value with HDFC. This is separate from the ₹10 lakh fee waiver.','Utilities are shown before any bill-level surcharge. HDFC’s fee depends on an individual bill crossing the threshold; a monthly total cannot establish the fee.','Redemption limits: 1.5 lakh points a month to flights, hotels and miles; 12,500 points come back when the fee is paid.'],
+  notes:['A Myntra order with any gold or silver item loses the SmartBuy bonus for the whole order; Weekly Deals give only the instant discount and normal points.','Amazon Pay vouchers lost the SmartBuy accelerator; with the ~4.13% voucher fee they now lose money.','Retention test for FY 2026-27: ₹18 lakh of spend including add-ons, or ₹50 lakh relationship value with HDFC. This is separate from the ₹10 lakh fee waiver.','Utilities are shown before any bill-level surcharge. HDFC’s fee depends on an individual bill crossing the threshold; a monthly total cannot establish the fee.','Redemption limits: 1.5 lakh points a month to flights, hotels and miles; 12,500 points come back when the fee is paid.'],
   source:'https://v.hdfcbank.com/content/dam/hdfc-aem-microsites/htdocs/common/pdf/oct/Infinia_Downgrade_FAQs_31_Oct_2025_NB_1.pdf'},
 
  {id:'dcb', name:'HDFC Diners Club Black Metal', short:'Diners Black', bank:'HDFC', cur:'hdfc', fee:10000, waiver:800000, status:'gated', gate:'hdfc', a:'#2c2c31', b:'#0c0c0e', fx:2.36,
@@ -939,7 +946,7 @@ const CARDS = [
   notes:['The quarterly bonus is shown as yearly steps of ₹4L. It is paid only when ₹4L lands inside one calendar quarter, so lumpy spending can miss it.','Weekend dining 2X is Saturday and Sunday only at participating restaurants; the planner cannot split your dining by day, so put only weekend bills on that route.','Grocery, utility and telecom each stop earning at 2,000 points a month (₹60,000 of spend); insurance stops at 5,000 points.','Utility reward figures are before any transaction-based surcharge. HDFC may charge 1% + GST when an individual consumer-card bill exceeds ₹50,000; this monthly estimate cannot calculate that fee.'],
   source:'https://www.hdfcbank.com/content/bbp/repositories/723fb80a-2dde-42a3-9793-7ae1be57c87f/?path=%2FPersonal%2FPay%2FCards%2FCredit+Card%2FCredit+Card+Landing+Page%2FManage+Your+Credit+Cards+PDFs%2FMITC+1.64.pdf'},
 
- {id:'bizblack', name:'HDFC Diners Biz Black Metal', short:'Biz Black', bank:'HDFC', cur:'hdfc', fee:10000, waiver:750000, status:'gated', gate:'business', a:'#212427', b:'#070809', fx:2.36,
+ {id:'bizblack', name:'HDFC Diners Biz Black Metal', short:'Biz Black', bank:'HDFC', cur:'hdfc', fee:10000, waiver:750000, status:'gated', gate:'business', poolMin:{BZ:50000}, a:'#212427', b:'#070809', fx:2.36,
   pools:{SB:{cap:10000, label:'SmartBuy bonus pool, 10,000 points a month (and a day)'}, GV:{cap:3000, label:'Voucher bonus, 3,000 points a month'}, BZ:{cap:7500, label:'5X business bucket (tax, GST, SmartPay/PayZapp bills, MMT MyBiz), 7,500 points a cycle'}},
   r:Object.assign(base(3.33,'Base 5 points per ₹150',['electronics','swiggy','zomato','dining','offline']),{
    grocery:[{r:3.33,via:'Base; 2,000 points a month cap',cap:60000}],
@@ -975,7 +982,7 @@ const CARDS = [
   }),
   ms:[{at:500000,cash:4000,label:'₹5,000 flight voucher at ₹5L (valued at ₹4,000)'},{at:600000,cash:6000,label:'₹1,500 Myntra or Nykaa voucher for each quarter with ₹1.5L spend (all four quarters)'},{at:750000,cash:4000,label:'Another ₹5,000 flight voucher at ₹7.5L'}],
   perks:'Lounges need ₹60,000 of spend a quarter; ₹5,000 flight vouchers at ₹5L and ₹7.5L; ₹1,500 voucher each quarter with ₹1.5L spend',
-  notes:['Base earn cut to 5 points per ₹200 from 15 May 2026. The entry route to Infinia.','SmartBuy bonus stops at 4,000 points a month and 2,000 a day, so split a big hotel booking across days.','The 5X at Myntra, Nykaa, Marks & Spencer and Reliance Digital stops at 5,000 bonus points a month across the four brands. Utility and telecom stop earning at 2,000 points a month each.','The quarterly voucher is shown as one yearly step; it needs ₹1.5L inside each calendar quarter. HDFC\'s older T&C PDF lists only the ₹7.5L flight voucher; the product page lists two.'],
+  notes:['Base earn cut to 5 points per ₹200 from 15 May 2026. The entry route to Infinia.','SmartBuy bonus stops at 4,000 points a month and 2,000 a day, so split a big hotel booking across days.','A Myntra order with any gold or silver item loses the SmartBuy bonus for the whole order; Weekly Deals give only the instant discount and normal points.','The 5X at Myntra, Nykaa, Marks & Spencer and Reliance Digital stops at 5,000 bonus points a month across the four brands. Utility and telecom stop earning at 2,000 points a month each.','The quarterly voucher is shown as one yearly step; it needs ₹1.5L inside each calendar quarter. HDFC\'s older T&C PDF lists only the ₹7.5L flight voucher; the product page lists two.'],
   source:'https://www.hdfc.bank.in/credit-cards/regalia-gold-credit-card'},
 
  {source:'https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/swiggy-hdfc-bank-credit-card/pdf/terms-and-conditions-swiggy-hdfc-bank-credit-card-18092026.pdf', id:'swiggy', name:'Swiggy HDFC Bank', short:'Swiggy HDFC', bank:'HDFC', cur:'cash', fee:500, waiver:200000, status:'paused', a:'#6d3616', b:'#25110a', fx:4.13,
@@ -995,8 +1002,9 @@ const CARDS = [
 
  {id:'tataneu', name:'Tata Neu Infinity HDFC', short:'Tata Neu Infinity', bank:'HDFC', cur:'neu', fee:1499, waiver:300000, status:'open', upi:1, a:'#3d2659', b:'#140b22', fx:2.36,
   pools:{NU:{cap:500, label:'UPI NeuCoins, 500 a month'}, NI:{cap:2000, label:'Insurance NeuCoins, 2,000 a month'}, NL:{cap:2000, label:'Utility NeuCoins, 2,000 a month'}, NT:{cap:2000, label:'Telecom NeuCoins, 2,000 a month'}, TN:{cap:7500, oneOffCap:30000, label:'Tanishq eligible-spend cap: annual limit averaged monthly; one-off view assumes fresh period'}},
-  r:Object.assign(base(1.5,'1.5% on non-Tata spends',['hotels','amazon','flipkart','online','swiggy','zomato','dining','offline']),{
+  r:Object.assign(base(1.5,'1.5% on non-Tata spends',['amazon','flipkart','online','swiggy','zomato','dining','offline']),{
    flights:[{r:5,via:'5% on Air India or Air India Express booked in Tata Neu'},{r:1.5,via:'1.5%'}],
+   hotels:[{r:5,via:'5% on Taj, Vivanta, SeleQtions or Ginger (IHCL) booked in Tata Neu'},{r:1.5,via:'1.5% on other hotels'}],
    grocery:[{r:5,via:'5% on BigBasket in Tata Neu, paid with this card'},{r:1.5,via:'1.5%; grocery stops at 2,000 NeuCoins a month',cap:133000}],
    electronics:[{r:5,via:'5% at Croma via Tata Neu'},{r:1.5,via:'1.5%'}],
    samsung:[{r:1.5,via:'1.5% on non-Tata brand spend; Croma-only 5% does not apply'}],
@@ -1101,7 +1109,8 @@ const CARDS = [
    insurance:[{r:3,via:'Special-category bucket, ₹1L a month shared',p:{SC:3}}],
    utilities:[{r:3,via:'Special-category bucket',p:{SC:3}}],
    education:[{r:3,via:'Special-category bucket',p:{SC:3}}],
-   govt:[{r:3,fee:1,via:'Special-category bucket; ~1% portal fee',p:{SC:3}}]
+   govt:[{r:3,fee:1,via:'Special-category bucket; ~1% portal fee',p:{SC:3}}],
+   jewel:[{r:3,via:'Special-category bucket (jewellery shares the ₹1L a month cap)',p:{SC:3}}]
   }),
   perks:'₹12,000 joining fee after activation; ₹20,000 renewal fee waived for Premier customers; unlimited lounges; 20,000 welcome points',
   notes:['Insurance, utilities, tax, education, rent, jewellery, wallet loads and similar share one ₹1 lakh monthly bucket at 3 points per ₹100 (HSBC\'s own terms PDF could not be read; this follows two trackers).','Travel with Points charges ₹300 per passenger-leg domestic and ₹700 international. Airline and travel sites usually charge a similar convenience fee, so it is not deducted. Compare the portal fare with the airline\'s own fare before booking; a higher portal fare costs more than the fee.','Travel with Points 12X hotels and 6X flights are listed to 31 Dec 2026; the 18,000-point monthly cap on accelerated (bonus) points counts on each card separately.','Fuel earns nothing.'],
@@ -1159,12 +1168,21 @@ const CARDS = [
   source:'https://gokiwi.in/rewards-policy',
   notes:['Monthly cap is 1% of your credit limit; the ledger assumes a ₹1 lakh limit.']},
 
+ {id:'kiwineon', name:'Kiwi RuPay with Neon', short:'Kiwi Neon', bank:'Kiwi', cur:'cash', fee:999, status:'open', upi:1, a:'#1f6b3a', b:'#0a2414',
+  r:{upi:[{r:2,via:'2% on Scan & Pay with Neon, per full ₹100; regular cashback capped at 1% of your limit',cap:50000}], online:[{r:0.5,via:'0.5% online'}]},
+  ms:[{at:50000,cash:500,label:'Tops up to 3% at ₹50,000 a year'},{at:100000,cash:1500,label:'Tops up to 4% at ₹1L a year'},{at:150000,cash:2500,label:'Tops up to 5% at ₹1.5L a year'}],
+  perks:'₹999 + GST a year; 2% Scan & Pay rising to 5% with yearly spend; one lounge visit at each milestone',
+  source:'https://gokiwi.in/neon/neon2/',
+  notes:['Milestone cashback is the tier rate on all eligible spend that year, less what you already earned, and is not limited by the 1%-of-limit cap. Spend above ₹1.5L also earns 5%, which the steps here do not add.','The ledger assumes a ₹1 lakh limit (₹1,000 a month regular cap).']},
+
  {id:'supermoney', name:'Axis SuperMoney RuPay', short:'SuperMoney', bank:'Axis', cur:'cash', fee:0, status:'open', upi:1, a:'#3e3e70', b:'#14142a', fx:4.13,
-  r:Object.assign(base(1,'1% uncapped',['upi','offline','online','dining','grocery','flights','hotels','amazon','flipkart','electronics','swiggy','zomato','medical','transport','subscriptions']),{
+  pools:{SQ:{cap:100,label:'3% on super.money app QR payments: ₹100 a cycle guaranteed'}},
+  r:Object.assign(base(1,'1% uncapped',['offline','online','dining','grocery','flights','hotels','amazon','flipkart','electronics','swiggy','zomato','medical','transport','subscriptions']),{
+   upi:[{r:3,via:'3% on QR Scan & Pay in the super.money app; counted up to the guaranteed ₹100 a cycle',p:{SQ:3}},{r:1,via:'1% on other UPI'}],
    intl:[{r:1,fx:1,via:'1% abroad; 3.5% + GST markup'}]
   }),
   perks:'Lifetime free',
-  notes:['The 3% on QR payments in the super.money app is capped at the cashback you earn elsewhere that cycle, or ₹100 if that is lower. It is not modeled.','Transactions under ₹100 earn nothing.','Utilities, telecom, fuel, jewellery, insurance, education, government, rent, wallet loads, gift cards, tolls and EMI earn nothing.'],
+  notes:['The 3% on QR payments in the super.money app is capped at the cashback you earn on your other spends that cycle, with a ₹100 floor (since 1 Jan 2026). The model counts only the guaranteed ₹100; with more spend elsewhere the 3% can pay more.','Transactions under ₹100 earn nothing.','Utilities, telecom, fuel, jewellery, insurance, education, government, rent, wallet loads, gift cards, tolls and EMI earn nothing.'],
   source:'https://www.axis.bank.in/docs/default-source/default-document-library/credit-cards/axis-bank-supermoney-rupay-credit-card.pdf'},
 
  {source:'https://www.federal.bank.in/credit-cards', id:'scapia', name:'Scapia Federal', short:'Scapia', bank:'Federal', cur:'scapia', fee:0, status:'open', upi:1, a:'#2a4e5f', b:'#0c1b22', fx:0,
@@ -1593,7 +1611,29 @@ CARDS.push(
   notes:['The base was cut to 1 CashPoint per ₹200 on 15 May 2026. A CashPoint is worth ₹0.15 as statement credit, so even the 10X brands return about 0.75%.','Fuel, rent, wallet loads, government, EMI and online gaming earn nothing. 500 CashPoints come back when the fee is paid.'],
   source:'https://www.hdfc.bank.in/credit-cards/freedom-credit-card'},
 
- {id:'bizgrow', name:'HDFC Bank BizGrow', short:'BizGrow', bank:'HDFC', cur:'hdfcBizCP', fee:500, waiver:100000, status:'gated', gate:'business', a:'#3e4a55', b:'#101719', fx:4.13,
+ {id:'bizpower', name:'HDFC Bank BizPower', short:'BizPower', bank:'HDFC', cur:'hdfcRG', fee:2500, waiver:400000, status:'gated', gate:'business', poolMin:{BP:25000}, a:'#2c3e50', b:'#0e141b',
+  pools:{SB:{cap:4000, label:'SmartBuy bonus pool, 4,000 points a month (2,000 a day)'}, BP:{cap:6000, label:'5X business essentials, 7,500 points a cycle (needs ₹25,000 non-tax spend)'}},
+  r:Object.assign(base(2.5,'Base 5 points per ₹200',['swiggy','zomato','dining','offline']),{
+   flights:[{r:12.5,via:'SmartBuy flights 5X',p:{SB:10}},{r:12.5,via:'MMT MyBiz via SmartBuy BizDeals, 5X',p:{BP:10}},{r:2.5,via:'Direct'}],
+   hotels:[{r:25,via:'SmartBuy hotels 10X',p:{SB:22.5}},{r:12.5,via:'MMT MyBiz via SmartBuy BizDeals, 5X',p:{BP:10}},{r:2.5,via:'Direct'}],
+   amazon:[{r:12.5,via:'Vouchers on SmartBuy, 5X (not Weekly Deals)',p:{SB:10}},{r:2.5,via:'Direct'}],
+   flipkart:[{r:12.5,via:'Myntra on SmartBuy or vouchers, 5X (no gold or silver in the order)',p:{SB:10}},{r:2.5,via:'Direct'}],
+   online:[{r:12.5,via:'Nykaa, Myntra or vouchers on SmartBuy, 5X',p:{SB:10}},{r:2.5,via:'Direct'}],
+   electronics:[{r:12.5,via:'Reliance Digital, 5X',p:{BP:10}},{r:12.5,via:'Apple Imagine on SmartBuy, 5X',p:{SB:10}},{r:2.5,via:'Direct'}],
+   medical:[{r:25,via:'PharmEasy on SmartBuy, 10X',p:{SB:22.5}},{r:2.5,via:'Direct'}],
+   utilities:[{r:12.5,via:'Bills through SmartPay or PayZapp, 5X',p:{BP:10}},{r:2.5,via:'Base; 2,000 points a month cap',cap:80000}],
+   telecom:[{r:12.5,via:'Bills through SmartPay or PayZapp, 5X',p:{BP:10}},{r:2.5,via:'Base; 2,000 points a month cap',cap:80000}],
+   insurance:[{r:2.5,via:'Base; 2,000 points a month cap',cap:80000}],
+   grocery:[{r:2.5,via:'Base; 2,000 points a month cap',cap:80000}],
+   govt:[{r:12.5,fee:1,via:'Income tax or GST portal, 5X; only the first 2 tax and 2 GST payments a cycle earn; ~1% portal fee',p:{BP:10}},{r:2.5,fee:1,via:'Base'}],
+   business:[{r:12.5,via:'Google Ads, or Nuclei software on SmartBuy BizDeals, 5X',p:{BP:10}},{r:2.5,via:'Base'}]
+  }),
+  ms:[{at:1000000,cash:16000,label:'₹5,000 MakeMyTrip or Reliance Digital voucher for each calendar quarter with ₹2.5L spend (all four; valued at ₹4,000 each)'}],
+  perks:'5X on tax, GST, business bills and software; SmartBuy 10X hotels; ₹5,000 voucher a quarter on ₹2.5L',
+  notes:['Needs a business or GST registration. 5X needs ₹25,000 of non-tax spend in the cycle; the planner checks total card spend, so keep at least ₹25,000 of other spend on it.','Only the first 2 income-tax and 2 GST payments a cycle earn any points, so pay each in one go.','Fee and ₹4L waiver are from the CashOverflow playbook; HDFC\'s page did not load. Lounges (2 a quarter) need ₹75,000 spend in the prior quarter.'],
+  source:'https://www.hdfc.bank.in/content/dam/hdfcbankpws/biz-power-credit-card/biz-power-rewards-programme-tnc.pdf'},
+
+ {id:'bizgrow', name:'HDFC Bank BizGrow', short:'BizGrow', bank:'HDFC', cur:'hdfcBizCP', fee:500, waiver:100000, status:'gated', gate:'business', poolMin:{BG:10000}, a:'#3e4a55', b:'#101719', fx:4.13,
   pools:{BG:{cap:1500,label:'10X business spends, 1,500 CashPoints a cycle (needs ₹10,000 spend in the cycle)'}},
   r:Object.assign(base(1,'2 CashPoints per ₹200',['amazon','flipkart','online','electronics','swiggy','zomato','dining','offline']),{
    utilities:[{r:10,via:'Bills paid through PayZapp or SmartPay, 10X',p:{BG:9}},{r:1,via:'Base'}],
@@ -1847,10 +1887,10 @@ CARDS.push(
    utilities:[{r:0.5,via:'1X: 1 point per ₹200'}],
    insurance:[{r:0.5,via:'1X: 1 point per ₹200'}],
    rail:[{r:0.5,via:'1X: 1 point per ₹200'}],
-   intl:[{r:1.5,fx:1,via:'3 points per ₹200 abroad; 0% markup'}]
+   intl:[{r:5,fx:1,via:'10X: 10 points per ₹200 on international spends; 0% markup'}]
   }),
   perks:'Lifetime free (₹199 + GST on the UPI variant); 0% forex; needs ₹12L income',
-  notes:['Foreign spend earns the normal 3X at 0% markup; IDFC FIRST cancelled its plan to stop points abroad (bank release, 18 Sep 2026).','Rent, education, government and wallet loads are excluded from 10X; the issuer implies 3X but does not say so, so they are not scored.','Fuel, EMI and cash earn nothing. Points are earned only up to the credit limit each cycle and post only if the minimum due is paid on time. ₹99 + GST per redemption.'],
+  notes:['International spends earn 10X at 0% markup (IDFC notice, effective 18 Jun 2026); the old ₹20,000-a-cycle threshold for 10X is gone.','Rent, education, government and wallet loads are excluded from 10X; the issuer implies 3X but does not say so, so they are not scored.','Fuel, EMI and cash earn nothing. Points are earned only up to the credit limit each cycle and post only if the minimum due is paid on time. ₹99 + GST per redemption.'],
   source:'https://www.idfcfirst.bank.in/credit-card/select'},
 
  {id:'idfcwow', name:'IDFC FIRST WOW!', short:'FIRST WOW!', bank:'IDFC FIRST', cur:'idfc', fee:0, status:'open', a:'#783140', b:'#1e1016', fx:0,
@@ -1890,6 +1930,54 @@ CARDS.push(
   perks:'Lifetime free for a limited period; 0% forex; 10% off ixigo flights and hotels (up to ₹3,000, once a month); train PG-fee waivers',
   notes:['Fuel, rent, insurance, wallets, education, government, BBPS and international spends earn no points.','Point value of about ₹0.25 is from a tracker, not AU; ₹99 + GST per redemption.'],
   source:'https://www.au.bank.in/personal-banking/credit-cards/ixigo-au-credit-card'}
+ ,{id:'energie', name:'HPCL ENERGIE BOBCARD', short:'ENERGIE', bank:'BOBCARD', cur:'bobRP', fee:499, waiver:50000, status:'open', a:'#1d4f8a', b:'#0a1a30',
+  pools:{EF:{cap:1000,label:'HPCL accelerated points, 1,000 a statement'}, EU:{cap:1000,label:'Utility and departmental-store accelerated points, 1,000 a statement'}},
+  r:Object.assign(base(1.33,'2 points per ₹150',['flights','hotels','amazon','flipkart','online','electronics','swiggy','zomato','dining','grocery','telecom','offline']),{
+   fuel:[{r:16,pump:'hpcl',via:'24 points per ₹150 at HPCL (fuel, LPG, HP Pay app); 1,000 accelerated points a statement',p:{EF:14.67}}],
+   utilities:[{r:6.67,via:'10 points per ₹150 on utilities; 1,000 accelerated points a statement',p:{EU:5.33}},{r:1.33,via:'Base'}]
+  }),
+  perks:'4% back in points at HPCL plus a 1% surcharge waiver (₹100 a statement); 500 welcome points on ₹5,000 spend in 60 days',
+  notes:['A point is worth ₹0.25, so the 1,000-point HPCL cap is about ₹250 a statement (roughly ₹6,250 of fuel).','BOBCARD also gives 10 points per ₹150 at departmental stores; supermarkets are not named, so grocery is shown at the base rate.','HP Pay wallet loads and direct debit do not qualify; UPI earns base points only.','Paying through the HP Pay app can add HP Pay\'s own rewards on top; any card earns those, so they do not change the ranking. The 1% surcharge waiver is also left out, as for every fuel card here.'],
+  source:'https://www.bobcard.co.in/view-cards/hpcl-energie'}
+ ,{id:'bobetihad', name:'BOBCARD Etihad Guest Premium', short:'Etihad Premium', bank:'BOBCARD', cur:'etihad', fee:5000, waiver:500000, renewPts:5000, status:'open', a:'#8a6a3a', b:'#2a1f10', fx:0,
+  r:Object.assign(base(2,'2 Etihad Guest miles per ₹100',['flights','hotels','amazon','flipkart','online','electronics','dining','utilities','offline']),{
+   intl:[{r:2,fx:1,via:'2 miles per ₹100 abroad; 0% forex markup'}],
+   grocery:[{r:0,via:'Supermarkets earn no miles'}], telecom:[{r:0,via:'Telecom earns no miles'}], education:[{r:0,via:'Education earns no miles'}],
+   medical:[{r:0,via:'Hospitals earn no miles'}], swiggy:[{r:0,via:'Fast food earns no miles'}], zomato:[{r:0,via:'Fast food earns no miles'}],
+   insurance:[{r:0,via:'Insurance earns no miles'}], govt:[{r:0,via:'Government payments earn no miles'}]
+  }),
+  ms:[{at:1200000,pts:24000,label:'24,000 miles at ₹12L a year'}],
+  perks:'0% forex; Etihad Guest Silver on first use; 6 miles per ₹100 on Etihad Airways; 5,000 miles on renewal',
+  notes:['Etihad Airways bookings earn 6 miles per ₹100; the planner keeps flights at 2 because most flight spend is on other airlines.','Supermarkets, telecom, education, hospitals, fast food, insurance, government and fuel earn nothing (exclusions from CardExpert; BOBCARD points to its MITC).','BOBCARD also lists 500 monthly and 4,000 quarterly bonus miles but does not publish the conditions, so they are not counted. The miles value is an estimate.'],
+  source:'https://bobcard.co.in/credit-card-types/bobcard-etihad-guest-premium'}
+ ,{id:'scultimate', name:'Standard Chartered Ultimate', short:'SC Ultimate', bank:'Standard Chartered', cur:'scRP', fee:5000, status:'open', a:'#1b3b5a', b:'#08131f', fx:2.36,
+  r:Object.assign(base(3.33,'5 points per ₹150 (₹1 a point)',['flights','hotels','amazon','flipkart','online','electronics','swiggy','zomato','dining','telecom','offline']),{
+   intl:[{r:3.33,fx:1,via:'5 points per ₹150 abroad; 2% + GST markup'}],
+   grocery:[{r:2,via:'3 points per ₹150 at supermarkets'}],
+   utilities:[{r:2,via:'3 points per ₹150 on utilities'}],
+   insurance:[{r:2,via:'3 points per ₹150 on insurance'}],
+   education:[{r:2,via:'3 points per ₹150 at schools'}],
+   rent:[{r:2,fee:1,via:'3 points per ₹150; 1% + GST rent fee'}],
+   govt:[{r:2,via:'3 points per ₹150 on government payments'}]
+  }),
+  perks:'6,000 points (₹6,000) on paying the joining fee; 5% cashback on duty-free; 4 domestic lounge visits a quarter',
+  notes:['Standard Chartered states no fee-waiver spend; the ₹5,000 fee is offset only by the 6,000 joining points in year one.','Fuel earns nothing (1% surcharge waiver up to ₹1,000 a month). No monthly points cap.'],
+  source:'https://www.sc.bank.in/credit-cards/ultimate-card/'}
+ ,{id:'solitaire', name:'Kotak Solitaire', short:'Solitaire', bank:'Kotak', cur:'kotakAM', fee:25000, relWaived:1, status:'gated', gate:'kotakSolitaire', a:'#3a3a40', b:'#111114', fx:0,
+  pools:{KU:{cap:100000,label:'Kotak Unbox travel bonus, 1 lakh Air Miles a cycle'}},
+  r:Object.assign(base(3,'3 Air Miles per ₹100',['amazon','flipkart','online','electronics','swiggy','zomato','dining','grocery','offline']),{
+   flights:[{r:10,via:'10 Air Miles per ₹100 on Kotak Unbox',p:{KU:7}},{r:3,via:'Direct'}],
+   hotels:[{r:10,via:'10 Air Miles per ₹100 on Kotak Unbox',p:{KU:7}},{r:3,via:'Direct'}],
+   govt:[{r:3,fee:1,via:'Tax payments earn 3 per ₹100; ~1% portal fee'}],
+   intl:[{r:0,fx:1,via:'International spends earn no Air Miles; 0% markup'}],
+   telecom:[{r:0,via:'Telecom earns no Air Miles'}],
+   utilities:[{r:0,via:'Utilities earn no Air Miles'}],
+   insurance:[{r:0,via:'Insurance earns no Air Miles'}],
+   education:[{r:0,via:'Education earns no Air Miles'}]
+  }),
+  perks:'Invite-only metal card; nil fee for Solitaire banking customers; 0% forex; up to 3 metal add-ons',
+  notes:['Rent, wallet, fuel, utilities, telecom, insurance, education, government (except tax), gaming, EMI and international spends earn nothing.','The fee becomes ₹25,000 + GST if you leave the Solitaire programme.'],
+  source:'https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-solitaire-credit-card/features.html'}
 );
 
 const DIRECTORY = [
@@ -2290,6 +2378,10 @@ const REDEEM = {
  rbl:[['Flights and hotels on RBL Rewards','','0.25','₹99 + GST per redemption day'],['Other catalogue','','0.05','Avoid']],
  scapia:[['Scapia app travel','','0.2','']],
  phonepeHdfcRP:[['Statement credit','','1.00','1 point = ₹1']],
+ bobRP:[['BOBCARD rewards catalogue or statement','','0.25','1 point = ₹0.25']],
+ scRP:[['Statement or catalogue','','1.00','1 point = ₹1']],
+ kotakAM:[['Kotak Unbox travel','','1.00',''],['Air India (1:1)','1:1','1.2','Best on Air India awards'],['Vouchers','','0.50','Avoid']],
+ etihad:[['Etihad Guest award flights','','1.0','Estimate']],
  hdfcFreedomCP:[['Statement credit','','0.15','Minimum 3,334 CashPoints; ₹50 fee'],['Catalogue','','0.15','₹99 + tax per redemption']],
  hdfcBizCP:[['Business catalogue','','0.30','Up to ₹0.30'],['SmartBuy flights and hotels','','0.25','Up to 50% of a booking'],['Statement credit','','0.20','Minimum 2,500 CashPoints']],
  sbiRP:[['Statement credit or vouchers','4:1','0.25','Statement credit capped at 60,000 points a month from April 2026']],
@@ -2469,6 +2561,7 @@ const TRICKS = [
 /* ---------- Where each currency is redeemed (entry point only; steps are built per option type) ---------- */
 const REDEEM_WHERE = {
  hdfc:'HDFC Bank NetBanking or the SmartBuy site (sign in with your card), Redeem Reward Points', hdfcRG:'HDFC Bank NetBanking or the SmartBuy site, Redeem Reward Points',
+ bobRP:'BOBCARD One app, Rewards', scRP:'SC Mobile app, Rewards', kotakAM:'Kotak app, Kotak Unbox', etihad:'Etihad Guest app or etihad.com',
  hdfcFreedomCP:'HDFC Bank NetBanking, Cards, Redeem Reward Points', hdfcBizCP:'HDFC Bank NetBanking or SmartBuy BizDeals, Redeem Reward Points', phonepeHdfcRP:'HDFC Bank NetBanking or MyCards, Redeem Reward Points',
  neu:'Tata Neu app: NeuCoins apply at checkout on Tata brands', marriott:'Marriott Bonvoy app or marriott.com',
  icici:'ICICI iMobile or NetBanking, Rewards', iciciStd:'ICICI iMobile or NetBanking, Rewards', mmtCash:'MakeMyTrip app or site: myCash applies at checkout',
@@ -2945,10 +3038,24 @@ const ENG = (() => {
   function runList(cfg, M, list, ids, spend, collect, scen, maxIt, exact) {
     // exact mode keeps whichever of the LP and the greedy fill realises more after milestones are settled
     const sub = subList(list, ids);
-    const tryCaps = caps => {
+    const tryRaw = caps => {
       let r = finalize(cfg, alloc(M, sub, ON, spend, collect, caps), ids, scen);
       if (exact) { const rl = finalize(cfg, lpAlloc(M, sub, ON, spend, collect, caps), ids, scen); if (rl.net > r.net) r = rl; }
       r.caps = caps; return r;
+    };
+    // A bonus pool that needs a minimum monthly spend on the card (BizBlack 5X needs ₹50k in the cycle,
+    // BizGrow 10X needs ₹10k): if the routing leaves the card short, switch that pool off and route again.
+    const gated = ids.filter(ci => CARDS[ci].poolMin);
+    const tryCaps = caps => {
+      let r = tryRaw(caps);
+      for (let guard = 0; guard < 4 && gated.length; guard++) {
+        let nc = null;
+        for (const ci of gated) { const c = CARDS[ci];
+          for (const k in c.poolMin) { const pid = M.poolKey.get((c.pools[k] && c.pools[k].shared) || (c.id + ':' + k)); if (pid === undefined) continue;
+            const base = nc || r.caps || M.poolCap; if (base[pid] > 0 && r.A.cs[ci] < c.poolMin[k] - 1) { nc = (nc || base.slice()); nc[pid] = 0; } } }
+        if (!nc) break; r = tryRaw(nc);
+      }
+      return r;
     };
     let cur = tryCaps(null), best = cur;
     for (let it = 0; it < (maxIt ?? 4); it++) {
@@ -3243,7 +3350,7 @@ const ENG = (() => {
      Each category is paid with one chosen card. Rules fill from the best rate down; a card's bonus
      pools and rule caps are shared by every category routed to it, the Axis ₹1.5L tier and the
      Group A transfer cap are settled per card. Earn only: fees and milestones live in the plan. */
-  function spendPlan(cfg, sel) {
+  function spendPlan(cfg, sel, zero) {
     const items = [], cap = new Map(), neg = {};
     for (const cat of CAT_IDS) {
       const amt = Math.max(0, +cfg.spend[cat] || 0), id = sel[cat];
@@ -3254,7 +3361,7 @@ const ENG = (() => {
         const v = trancheVal(cfg, c, t);
         if (!(v > 0) && !(t.tier && c.tier)) { neg[cat] = Math.max(neg[cat] ?? -Infinity, v); return; }
         const P = [];
-        if (t.p) for (const k in t.p) { const key = c.pools[k].shared || (c.id + ':' + k); if (!cap.has(key)) cap.set(key, cfg.oneOff && c.pools[k].oneOffCap != null ? c.pools[k].oneOffCap : c.pools[k].cap); P.push([key, t.p[k] / 100]); }
+        if (t.p) for (const k in t.p) { const key = c.pools[k].shared || (c.id + ':' + k); if (!cap.has(key)) cap.set(key, zero && zero.has(key) ? 0 : cfg.oneOff && c.pools[k].oneOffCap != null ? c.pools[k].oneOffCap : c.pools[k].cap); P.push([key, t.p[k] / 100]); }
         if (t.cap) { const key = c.id + ':' + cat + ':' + ti; if (!cap.has(key)) cap.set(key, t.cap); P.push([key, 1]); }
         items.push({ cat, c, t, v, P, r: rateOf(cfg, t) });
       });
@@ -3301,6 +3408,11 @@ const ENG = (() => {
         }
       }
     }
+    // minimum-spend pools (BizBlack ₹50k, BizGrow ₹10k): off when the card carries less than that this month
+    if (!cfg.oneOff) { const z = new Set(zero || []);
+      for (const id in perCard) { const c = CARDS[IDX[id]]; if (!c.poolMin) continue; const tot = perCard[id].reduce((a, x) => a + x.amt, 0) + CAT_IDS.reduce((a, k) => a + (sel[k] === id ? rem[k] : 0), 0);
+        for (const k in c.poolMin) { const key = c.pools[k].shared || (c.id + ':' + k); if (tot < c.poolMin[k] - 1 && !z.has(key)) z.add(key); } }
+      if (z.size > (zero ? zero.size : 0)) return spendPlan(cfg, sel, z); }
     let total = 0;
     for (const cat of CAT_IDS) {
       const b = by[cat];
@@ -3421,7 +3533,7 @@ function load() {
   ['flights', 'hotels', 'intl', 'cash', 'nights'].forEach(k => { d.trip[k] = Math.max(0, Math.min(1e8, +d.trip[k] || 0)); });
   if (!Array.isArray(d.cmp)) d.cmp = [];
   d.cmp = d.cmp.filter(id => CARD[id] && !CARD[id].directoryOnly).slice(0, 3);
-  if (!['ltf', 'fx0', 'lounge', 'miles', 'cash', 'fuel'].includes(d.useF)) d.useF = '';
+  if (!['ltf', 'fx0', 'lounge', 'miles', 'cash', 'fuel', 'upi', 'biz'].includes(d.useF)) d.useF = '';
   if (!['merchant', 'oneoff', 'trip', 'abroad', 'tricks'].includes(d.sub.pay)) d.sub.pay = 'merchant';
   if (typeof d.pay.q !== 'string') d.pay.q = '';
   ['from', 'to', 'date', 'ret', 'cabin'].forEach(k => { if (typeof d.live[k] !== 'string') d.live[k] = DEF().live[k]; });
@@ -3602,6 +3714,7 @@ function options(sc) {
   return { held: held.length, moves: moves.sort(by).slice(0, 5), gated: gated.sort(by).slice(0, 4), drops: drops.sort(by), tops: tops.sort(by).slice(0, 3) };
 }
 function recompute() {
+  planStale = false;
   R = ENG.optimise(S);
   const sc = ENG.scorer(S, R.M);
   const ids = R.best.cards.map(c => c.id);
@@ -3780,6 +3893,7 @@ function show(t, opts) {
   const prev = tab;
   if (prev !== t) scrollMem[prev] = window.scrollY;
   tab = t;
+  if (planStale && prev === 'cards' && t !== 'cards') { planStale = false; recomputeLater(); }
   $$('.view').forEach(v => { v.hidden = v.dataset.view !== t; });
   $$('#tabbar a').forEach(a => { if (a.dataset.tab === t) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   $('#app').classList.toggle('wide', t === 'travel' || t === 'plan' || t === 'pay');
@@ -3876,6 +3990,28 @@ function greeting() {
   return h < 5 ? 'Good night' : h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
 }
 /* Wallet score: what your cards make today as a share of the best fit for your spending */
+/* Keep / downgrade / close verdict for a held card, from what it adds to the rest of the wallet */
+const keepUnused = x => x.p && x.p.yrSpend < 6000;
+function keepTag(x) {
+  if (x.m < -100) return keepUnused(x) ? '<span class="tag warn">Not used: close or go free</span>' : '<span class="tag warn">Fee outweighs it</span>';
+  if (x.m < 300) return '<span class="tag">Adds little</span>';
+  return '<span class="tag good">Keep</span>';
+}
+function keepWhy(x) {
+  const fee = x.p && x.p.fee > 0 ? inr(x.p.fee) + ' fee' : 'fee';
+  if (x.m < -100) return keepUnused(x)
+    ? `Your other cards take all its spend, so its ${fee} is pure cost. Before renewal, ask for a lifetime-free version or close it, after using or moving its points.`
+    : `Its ${fee} is more than it adds over your other cards. At renewal, ask for a waiver or a lifetime-free switch; otherwise use its points and close it.`;
+  if (x.m < 300) return 'Your other cards do almost the same job.';
+  return 'Worth keeping for this spend.';
+}
+function feeDragHTML() {
+  if (!R || !R.current || S.held.length < 2) return '';
+  const bad = R.current.per.filter(p => p.marg < -100).sort((a, b) => a.marg - b.marg);
+  if (!bad.length) return '';
+  const names = bad.map(p => `${esc(p.c.short)} (${sinr(p.marg)})`).join(', ');
+  return `<p class="small" style="margin:6px 0 0"><span class="tag warn">${bad.length === 1 ? '1 card costs more than it adds' : bad.length + ' cards cost more than they add'}</span> ${names} a year. <a href="#plan">See what each card adds</a></p>`;
+}
 function walletScore() {
   if (!R || !R.current || !S.held.length) return null;
   const best = Math.max(R.best.net, R.scratchBest ? R.scratchBest.net : -Infinity);
@@ -3981,7 +4117,7 @@ function renderHome() {
       <div class="guil-slot"></div>
       <div class="ledger-in">
         <div class="between"><span class="badge">${held.length ? 'Your wallet' : 'Best stack to apply for'}</span><span class="small">${esc(valNote())}</span></div>
-        ${W ? `<div class="score"><span class="sc-n num">${W.pct}%</span><span class="sc-t">Your wallet is ${W.pct}% optimised<small>${inr(W.cur)} a year from your cards today, after fees</small></span></div>${barsHTML(W)}<p class="cmp" style="margin:6px 0 0">${scoreLine(W)}</p>${shareHTML(W)}`
+        ${W ? `<div class="score"><span class="sc-n num">${W.pct}%</span><span class="sc-t">Your wallet is ${W.pct}% optimised<small>${inr(W.cur)} a year from your cards today, after fees</small></span></div>${barsHTML(W)}<p class="cmp" style="margin:6px 0 0">${scoreLine(W)}</p>${feeDragHTML()}${shareHTML(W)}`
           : `<div class="big num" id="homeBig">${inr(B.net)}</div><div class="cap">a year from your spend, after card fees</div>`}
         <div class="fan" aria-label="${esc(B.cards.map(c => c.short).join(', '))}" role="img">${fan}</div>
         <div class="row-b"><div class="cmp">${W ? 'Best fit: ' + esc(W.cards.map(c => c.short).join(' + ')) : cmp}</div><a class="btn sm" href="#plan">${W && W.gap > 500 ? 'Improve my setup' : 'Open the plan'}</a></div>
@@ -4109,7 +4245,7 @@ function bindHome() {
 }
 
 /* ================= Cards (step 1) ================= */
-const BANK_ORDER = ['HDFC', 'ICICI', 'Axis', 'HSBC', 'Amex', 'SBI', 'IDFC FIRST', 'AU', 'YES', 'IndusInd', 'Federal', 'RBL', 'Kotak', 'Standard Chartered', 'Kiwi'];
+const BANK_ORDER = ['HDFC', 'ICICI', 'Axis', 'HSBC', 'Amex', 'SBI', 'IDFC FIRST', 'AU', 'YES', 'IndusInd', 'Federal', 'RBL', 'Kotak', 'Standard Chartered', 'BOBCARD', 'Kiwi'];
 function banks() { const seen = [...new Set(CATALOG.map(c => c.bank))]; return BANK_ORDER.filter(b => seen.includes(b)).concat(seen.filter(b => !BANK_ORDER.includes(b))); }
 const bankCards = b => CATALOG.filter(c => c.bank === b).sort((x, y) => ((!!x.directoryOnly) - (!!y.directoryOnly)) || ((x.status === 'paused') - (y.status === 'paused')) || ((y.fee || 0) - (x.fee || 0)));
 const MAIN_BANKS = ['HDFC', 'ICICI', 'Axis', 'HSBC', 'Amex'];
@@ -4175,8 +4311,11 @@ function toggleHeld(id) {
   const dk = $('#dkN'); if (dk) dk.textContent = heldTxt();
   const n = $('#tbN'); if (n) { n.hidden = !S.held.length; n.textContent = S.held.length; }
   computeSP(); dirty.spends = true; dirty.home = true;
-  saveSoon(); recomputeSoon();
+  saveSoon(); planChanged();
 }
+// Picking cards stays instant: the full plan (a second or two on a phone) is worked out once you leave the Cards tab.
+let planStale = false;
+function planChanged() { if (tab === 'cards') planStale = true; else recomputeSoon(); }
 function bindCards() {
   const el = $('#v-cards');
   el.addEventListener('input', e => { if (e.target.id === 'cardFind') { S.find = e.target.value; applyFind(); saveSoon(); } });
@@ -4186,7 +4325,7 @@ function bindCards() {
     if (b.dataset.card) { openCard(b.dataset.card); return; }
     if (b.dataset.usef) { S.useF = S.useF === b.dataset.usef ? '' : b.dataset.usef; $$('[data-usef]', el).forEach(x => x.setAttribute('aria-pressed', String(S.useF === x.dataset.usef))); applyFind(); saveSoon(); return; }
     if (b.dataset.bankf) { S.bank = b.dataset.bankf; $$('[data-bankf]', el).forEach(x => x.setAttribute('aria-pressed', String(x === b))); applyFind(); saveSoon(); return; }
-    if (b.dataset.gate) { S.gates[b.dataset.gate] = !S.gates[b.dataset.gate]; b.setAttribute('aria-checked', String(!!S.gates[b.dataset.gate])); MKT.clear(); mktKey = ''; computeSP(); dirty.spends = true; saveSoon(); recomputeSoon(); }
+    if (b.dataset.gate) { S.gates[b.dataset.gate] = !S.gates[b.dataset.gate]; b.setAttribute('aria-checked', String(!!S.gates[b.dataset.gate])); MKT.clear(); mktKey = ''; computeSP(); dirty.spends = true; saveSoon(); planChanged(); }
   });
 }
 
@@ -4589,10 +4728,11 @@ function renderBuild() {
   const heldIds = S.held.filter(id => CARD[id] && !CARD[id].directoryOnly);
   if (heldIds.length) {
     const sc = ENG.scorer(S, R.M), all = sc(heldIds);
-    const L = heldIds.map(id => ({ c: CARD[id], m: all - sc(heldIds.filter(x => x !== id)) })).sort((a, b) => b.m - a.m);
+    const perC = R.current ? Object.fromEntries(R.current.per.map(p => [p.c.id, p])) : {};
+    const L = heldIds.map(id => ({ c: CARD[id], m: all - sc(heldIds.filter(x => x !== id)), p: perC[id] })).sort((a, b) => b.m - a.m);
     addsSheet = `<div class="sheet"><div class="between"><h3 class="h3">What each of your cards adds</h3><span class="small">A year, after its fee</span></div>
       <p class="sub">Your cards together make ${inr(all)} a year. This is what you would lose without each one, with its spend moved to your other cards.</p>
-      <ul class="roles aplist" style="margin-top:6px">${L.map(x => `<li><div><b>${esc(x.c.name)}</b> ${x.m < -100 ? '<span class="tag warn">Consider closing</span>' : x.m < 300 ? '<span class="tag">Adds little</span>' : ''}<div class="what">${x.m < -100 ? 'Its fee is more than it earns you. Use or move its points before you close it.' : x.m < 300 ? 'Your other cards do almost the same job.' : 'Worth keeping for this spend.'}</div></div><div class="num ${x.m >= 0 ? 'pos' : 'neg'}">${sinr(x.m)}</div></li>`).join('')}</ul></div>`;
+      <ul class="roles aplist" style="margin-top:6px">${L.map(x => `<li><div><b>${esc(x.c.name)}</b> ${keepTag(x)}<div class="what">${esc(keepWhy(x))}</div></div><div class="num ${x.m >= 0 ? 'pos' : 'neg'}">${sinr(x.m)}</div></li>`).join('')}</ul></div>`;
   }
   // how the headline number is built
   const yrSp = B.per.reduce((a, p) => a + p.yrSpend, 0), earn = B.per.reduce((a, p) => a + p.earn, 0);
@@ -4761,6 +4901,30 @@ function capText(c, t) {
   if (t.p) for (const k in t.p) parts.push(c.pools[k].label);
   return parts.join('; ');
 }
+/* Family cheat sheet: which card to use first for each spend, and where to switch. Card names and switch points only. */
+function cheatText(B) {
+  const short = v => { const s = String(v || '').split(/[;(]/)[0].trim(); return s.length <= 48 ? s : ''; };
+  const rows = B.cats.filter(x => x.spend > 0 && x.list.length).sort((a, b) => b.spend - a.spend).slice(0, 12).map(x => {
+    const segs = [];
+    x.list.forEach(a => { const l = segs[segs.length - 1]; if (l && l.c === a.c) l.amt += a.amt; else segs.push({ c: a.c, t: a.t, amt: a.amt }); });
+    const s = segs.filter(z => z.amt >= 1).slice(0, 3);
+    if (!s.length) return '';
+    const label = z => z.c.short + (/SmartBuy|iShop|voucher|Hopper|Travel EDGE|Travel with Points|Unbox|Tata Neu|PayZapp|SmartPay|PhonePe|app/i.test(z.t.via || '') && short(z.t.via) ? ' (' + short(z.t.via) + ')' : '');
+    const r100 = n => inr(Math.max(100, Math.round(n / 100) * 100));
+    const lab = (z, i) => (i && short(z.t.via) === short(s[i - 1].t.via) && z.c !== s[i - 1].c) ? z.c.short : label(z);
+    const txt = s.map((z, i) => i === 0 ? (s.length > 1 ? `${lab(z, i)} for the first ${r100(z.amt)} a month` : lab(z, i)) : i < s.length - 1 ? `then ${lab(z, i)} for the next ${r100(z.amt)}` : `then ${lab(z, i)}`).join(', ');
+    return `• ${CATN[x.id].name.split(',')[0]}: ${txt}`;
+  }).filter(Boolean);
+  if (!rows.length) return '';
+  return `Which card to use\n${rows.join('\n')}\nMade with vybemoney.co.in/creditcardplanner`;
+}
+function cheatHTML(B) {
+  const txt = cheatText(B); if (!txt) return '';
+  return `<div class="sheet"><div class="between"><h3 class="h3">Cheat sheet for the family</h3><span class="small">Card names and switch points only</span></div>
+    <p class="sub">Send this to whoever else swipes your cards, so they pick the right one at the counter.</p>
+    <pre class="small" style="white-space:pre-wrap;margin:8px 0 0;font:inherit;line-height:1.55">${esc(txt)}</pre>
+    <div class="share"><a class="btn ghost sm" href="https://wa.me/?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener noreferrer">Send on WhatsApp</a><button class="btn ghost sm" type="button" data-copy="${esc(txt)}">Copy</button></div></div>`;
+}
 function renderRoute() {
   const B = R.best, el = $('#routeOut');
   const ids = B.cards.map(c => c.id);
@@ -4805,6 +4969,7 @@ function renderRoute() {
     <div class="chips" style="margin-top:14px" role="group" aria-label="Filter categories">${['All'].concat(GROUPS).map(x => `<button class="chip" type="button" data-g="${x}" aria-pressed="${g === x}">${x}</button>`).join('')}</div>
     <div style="margin-top:8px">${list}</div>
   </div>
+  ${cheatHTML(B)}
   <div class="sheet">
     <h3 class="h3">Rent needs a separate fee check</h3>
     <p class="p">Most rent routes lose value after the platform fee, GST and any card-specific issuer fee. A few exceptions earn points on eligible rent: HSBC Premier uses its shared ₹1 lakh monthly special-category limit; Axis Magnus for Burgundy earns on rent only up to ₹50,000/month and charges 1% + GST; Axis Burgundy Private – The One Card lists rent eligibility up to ₹1 lakh/month, but is not scored here because its ₹5 crore relationship test and ₹1 lakh conditional fee can dominate the value. HDFC Infinia, Diners Club Black and Biz Black do not earn rent rewards. SBI and select ICICI cards also exclude rent. Confirm merchant classification, the current platform fee and the amount of shared cap already used before paying.</p>
@@ -4916,6 +5081,36 @@ function cardYearHTML() {
   }).join('');
   return `<div class="sheet"><h3 class="h3">Your card year</h3><p class="sub">Enter what you have spent on each card since its card year started (your statements show it). We show what is left to spend, by when, and whether your usual spend gets you there. Yearly milestones only; quarterly ones reset sooner.</p>${rows}</div>`;
 }
+/* Portal vs direct: does the portal's extra points beat a lower direct price? */
+function pdRes(P) {
+  const pd = S.acc.pd || {}, L = P.lines.find(l => l.k === pd.k) || P.lines[0];
+  const pp = +pd.p || 0, dp = +pd.d || 0;
+  if (!(pp > 0 && dp > 0)) return '<p class="small" style="margin:6px 0 0">Enter both prices to compare.</p>';
+  const pv = ENG.pvOf(S, CARD[P.card]);
+  const eP = pp * L.total / 100 * pv, eD = dp * P.base / 100 * pv;
+  const nP = pp - eP, nD = dp - eD, diff = Math.abs(nP - nD);
+  const win = nP < nD - 1 ? `<b class="pos">Book on the portal</b>: it costs ${inr(diff)} less after points, even at ${inr(pp - dp)} more in cash.` : nD < nP - 1 ? `<b>Book direct</b>: ${inr(diff)} cheaper even after the portal's ${L.mult} points.` : 'About the same either way.';
+  return `<p class="small" style="margin:6px 0 0">${win}</p><p class="small" style="margin:4px 0 0;color:var(--ink-2)">Portal ${inr(pp)} − ${inr(eP)} points = ${inr(nP)}. Direct ${inr(dp)} − ${inr(eD)} base points = ${inr(nD)}. Points at ₹${pv.toFixed(2)}; assumes the bonus pool above still has room.</p>`;
+}
+function pdHTML(P) {
+  const pd = S.acc.pd || {}, k = (P.lines.find(l => l.k === pd.k) || P.lines[0]).k;
+  return `<div style="margin-top:14px"><div class="h4">Portal price or direct price?</div>
+    <div class="chips" role="group" aria-label="Booking type" style="margin-top:6px">${P.lines.filter(l => l.k !== 'vouchers').map(l => `<button class="chip" type="button" data-pdk="${l.k}" aria-pressed="${l.k === k}">${esc(l.label)}</button>`).join('')}</div>
+    <div class="pn-row" style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+      <div class="money"><span aria-hidden="true">₹</span><input id="pd-p" data-pd="p" inputmode="numeric" aria-label="Price on ${esc(P.name)}" placeholder="On ${esc(P.name)}" value="${+pd.p > 0 ? num(pd.p) : ''}"></div>
+      <div class="money"><span aria-hidden="true">₹</span><input id="pd-d" data-pd="d" inputmode="numeric" aria-label="Price direct or on another site" placeholder="Direct or other site" value="${+pd.d > 0 ? num(pd.d) : ''}"></div>
+    </div><div id="pdRes" aria-live="polite">${pdRes(P)}</div></div>`;
+}
+/* When a milestone's clock resets, only where the rule itself says so */
+function resetOf(label) {
+  const s = String(label || '');
+  if (/calendar year|by 31 December/i.test(s)) return 'Calendar year';
+  if (/calendar quarter|each quarter|a quarter|quarterly/i.test(s)) return 'Each quarter';
+  if (/statement cycle|a cycle|each cycle/i.test(s)) return 'Each statement cycle';
+  if (/calendar month/i.test(s)) return 'Each calendar month';
+  if (/fee waiver/i.test(s)) return 'Card year';
+  return '';
+}
 function renderAcc() {
   if (!S.acc.v) S.acc.v = { hotels: +S.spend.hotels || 0, flights: +S.spend.flights || 0, vouchers: (+S.spend.amazon || 0) + (+S.spend.flipkart || 0) + (+S.spend.online || 0) };
   const P = curPortal();
@@ -4932,7 +5127,8 @@ function renderAcc() {
   });
   const progHTML = prog.map(x => {
     const done = x.done || x.have >= x.at, k = done ? 1 : Math.min(1, x.have / x.at);
-    return `<div class="prog"><span><span class="dot s${x.slot}" aria-hidden="true" style="margin:0 6px 0 0"></span>${esc(x.label)}</span><span class="num small">${lakh(x.have)} of ${lakh(x.at)}</span><span class="track"><i class="${done ? '' : (k < .6 ? 'warn' : '')}" style="width:${(k * 100).toFixed(1)}%"></i></span><span class="d">${done ? '' : lakh(x.at - x.have) + ' to go at today\'s routing. '}${esc(x.d)}</span></div>`;
+    const rs0 = resetOf(x.label), rs = rs0 && !x.label.toLowerCase().includes(rs0.toLowerCase()) ? rs0 : "";
+    return `<div class="prog"><span><span class="dot s${x.slot}" aria-hidden="true" style="margin:0 6px 0 0"></span>${esc(x.label)}${rs ? ` <span class="tag">${rs}</span>` : ''}</span><span class="num small">${lakh(x.have)} of ${lakh(x.at)}</span><span class="track"><i class="${done ? '' : (k < .6 ? 'warn' : '')}" style="width:${(k * 100).toFixed(1)}%"></i></span><span class="d">${done ? '' : lakh(x.at - x.have) + ' to go at today\'s routing. '}${esc(x.d)}</span></div>`;
   }).join('');
   $('#accOut').innerHTML = `
   ${cardYearHTML()}
@@ -4947,6 +5143,7 @@ function renderAcc() {
       </div>
       <div id="accRes" aria-live="polite">${accResults(P)}</div>
     </div>
+    ${pdHTML(P)}
     <ul class="small" style="margin:12px 0 0;padding-left:18px">${P.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>
   </div>
   ${(() => { const H = S.held.map(id => CARD[id]).filter(c => (c.ms || []).length || c.waiver); return H.length ? `<div class="sheet"><h3 class="h3">Milestone benefits on your cards</h3><ul class="roles" style="margin-top:6px">${H.map(c => `<li style="grid-template-columns:minmax(0,1fr)"><div><b>${esc(c.name)}</b><div class="what">${esc((c.ms || []).map(m => m.label).concat(c.waiver ? ['Fee waived at ' + lakh(c.waiver) + ' a year'] : []).join('. '))}.</div></div></li>`).join('')}</ul></div>` : ''; })()}
@@ -4997,6 +5194,7 @@ function renderAcc() {
 }
 function bindAcc() {
   const el = $('#accOut');
+  el.addEventListener('click', e => { const k = e.target.closest('[data-pdk]'); if (k) { S.acc.pd = Object.assign({}, S.acc.pd, { k: k.dataset.pdk }); $$('[data-pdk]', el).forEach(x => x.setAttribute('aria-pressed', String(x === k))); const r = $('#pdRes'); if (r) r.innerHTML = pdRes(curPortal()); saveSoon(); } });
   el.addEventListener('click', e => { const b = e.target.closest('[data-portal]'); if (!b) return; S.acc.portal = b.dataset.portal; dirty.accelerate = true; render('accelerate'); saveSoon(); });
   el.addEventListener('change', e => {
     const t = e.target, id = t.dataset.cym || t.dataset.cys; if (!id || !CARD[id]) return;
@@ -5007,7 +5205,9 @@ function bindAcc() {
     const f = $(t.dataset.cym ? '#cys-' + id : '#cym-' + id); if (f && t.dataset.cym) f.focus({ preventScroll: true });
   });
   el.addEventListener('input', e => {
-    const t = e.target; if (!t.dataset.acc) return;
+    const t = e.target;
+    if (t.dataset.pd) { const p = parseAmount(t.value); S.acc.pd = Object.assign({}, S.acc.pd, { [t.dataset.pd]: p.ok ? Math.min(1e8, p.value) : 0 }); const r = $('#pdRes'); if (r) r.innerHTML = pdRes(curPortal()); saveSoon(); return; }
+    if (!t.dataset.acc) return;
     S.acc.v[t.dataset.acc] = +t.value;
     const v = $('#acv-' + t.dataset.acc); if (v) v.textContent = inr(+t.value);
     const box = $('#accRes'); if (box) box.innerHTML = accResults(curPortal());
@@ -5712,7 +5912,7 @@ function liveFormHTML() {
       <div><label class="lbl" for="lv-ret">Return (optional)</label><input class="inp" type="date" id="lv-ret" data-lv="ret" min="${today()}" value="${esc(F.ret)}"></div>
       <div><label class="lbl" for="lv-cabin">Cabin</label><select class="inp" id="lv-cabin" data-lv="cabin">${[['economy', 'Economy'], ['premium_economy', 'Premium economy'], ['business', 'Business'], ['first', 'First']].map(([v, l]) => `<option value="${v}" ${F.cabin === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
       <div><label class="lbl" for="lv-ad">Adults</label><select class="inp" id="lv-ad" data-lv="adults">${[1, 2, 3, 4, 5, 6].map(n => `<option ${+F.adults === n ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
-      ${['BOM', 'NMI'].includes(iata(F.from)) || ['BOM', 'NMI'].includes(iata(F.to)) ? `<label class="small" style="grid-column:1/-1;display:flex;gap:8px;align-items:center"><input type="checkbox" data-lv-near ${F.near ? 'checked' : ''}> Include both Mumbai airports (BOM and Navi Mumbai NMI)</label>` : ''}
+      ${['BOM', 'NMI'].includes(iata(F.from)) || ['BOM', 'NMI'].includes(iata(F.to)) ? `<label class="small" style="grid-column:1/-1;display:flex;gap:8px;align-items:center"><input type="checkbox" data-lv-near ${F.near !== false ? 'checked' : ''}> Include both Mumbai airports (BOM and Navi Mumbai NMI)</label>` : ''}
       <div style="grid-column:1/-1"><button class="btn block" type="submit" ${liveOn() && !LV.busy ? '' : 'disabled'}>${LV.busy ? 'Searching…' : 'Search live fares'}</button></div>
     </form>
     <div id="liveRes" aria-live="polite">${liveResHTML()}</div>
@@ -5768,7 +5968,7 @@ function awardPrice(segs, cabin, dateStr) {
     const idx = AI_CAB[cabin] || AI_CAB.economy, sum = i => legs.every(l => l[i]) ? legs.reduce((a, l) => a + l[i], 0) : null;
     const base = { prog: 'airindia', unit: 'Maharaja points', legs: legs.length, est, range: est && legs.length === 1 ? range : null, src: AI_AWARD_SRC };
     if (idx.length === 2) { const v = sum(0), pr = sum(1); if (!v && !pr) return null;
-      return Object.assign(base, { pts: early ? (v || pr) : (pr || v), kind: early ? 'Economy Value' : 'Economy Prime', alt: early ? (pr ? { pts: pr, kind: 'Prime, if Value seats are gone' } : null) : (v ? { pts: v, kind: 'Value, if any seats are left' } : null) }); }
+      return Object.assign(base, { pts: v || pr, kind: v ? 'Economy Value, if seats are left' : 'Economy Prime', alt: v && pr ? { pts: pr, kind: 'Economy Prime, once Value seats are gone' } : null }); }
     const n = sum(idx[0]); if (!n) return null;
     return Object.assign(base, { pts: n, kind: { 2: 'Premium Economy', 3: 'Business', 4: 'First' }[idx[0]], alt: null });
   }
@@ -5786,10 +5986,25 @@ function awardPrice(segs, cabin, dateStr) {
   return null;
 }
 const aiAward = (segs, cabin, dateStr) => awardPrice(segs, cabin, dateStr);
+/* Points from several banks can land in the same airline account: the cheapest split that covers an award */
+function poolFor(feeds, need) {
+  const have = feeds.map(fd => ({ fd, bal: +S.bal[fd.cur] || 0 })).filter(x => x.bal > 0);
+  if (have.length < 2 || !(need > 0)) return null;
+  if (have.some(x => Math.floor(x.bal * x.fd.b / x.fd.a) >= need)) return null; // one card already covers it
+  const miles = have.reduce((s, x) => s + Math.floor(x.bal * x.fd.b / x.fd.a), 0);
+  let left = need; const split = [];
+  have.slice().sort((p, q) => (p.fd.a / p.fd.b) - (q.fd.a / q.fd.b)).forEach(x => {
+    if (left <= 0) return;
+    const m = Math.min(left, Math.floor(x.bal * x.fd.b / x.fd.a)); if (m <= 0) return;
+    split.push({ fd: x.fd, miles: m, pts: Math.ceil(m * x.fd.a / x.fd.b) }); left -= m;
+  });
+  return { miles, need, ok: left <= 0, split };
+}
 function fareFacts(x, held, hc) {
   const o = x.outbound || {}, seg = o.segments || [], first = seg[0] || {}, last = seg[seg.length - 1] || {};
-  const p = x.price, price = p.currency === 'INR' ? p.amount : null;
-  const f = { x, o, first, last, stops: Math.max(0, seg.length - 1), price, dur: o.duration_minutes || 0, dep: tm(first.departure_time_local), arr: tm(last.arrival_time_local),
+  const p = x.price, L0 = (LV.links[x.ignav_id] || []).filter(k => k.price && k.price.currency === 'INR' && k.price.amount > 0).sort((a, b) => a.price.amount - b.price.amount)[0];
+  const price = p.currency === 'INR' ? (L0 && L0.price.amount < p.amount ? L0.price.amount : p.amount) : null;
+  const f = { seller: L0 && L0.price.amount < p.amount - 1 ? L0 : null, x, o, first, last, stops: Math.max(0, seg.length - 1), price, dur: o.duration_minutes || 0, dep: tm(first.departure_time_local), arr: tm(last.arrival_time_local),
     air: o.carrier || first.operating_carrier_name || 'Flight', earn: null, portal: null, eff: price, pts: null, award: null };
   const h = +(f.dep || '00:00').slice(0, 2); f.win = (DEP_WIN.find(w => h >= w[2] && h < w[3]) || DEP_WIN[0])[0];
   if (price && held.length) {
@@ -5802,13 +6017,15 @@ function fareFacts(x, held, hc) {
     if (opts[0]) { const q = opts[0], cover = price * q.cap; f.pts = { q, n: Math.ceil(cover / q.v), cash: Math.max(0, Math.round(price - cover)), bal: +S.bal[q.cur] || 0 }; }
   }
   f.ai = aiAward(o.segments || [], S.live.cabin, S.live.date);
-  if (f.ai && price) { f.ai.perPt = price / Math.max(1, +S.live.adults || 1) / f.ai.pts; const feeds = (PROGS[f.ai.prog] ? PROGS[f.ai.prog].feeds : []).filter(fd => hc.includes(fd.cur)); f.ai.from = feeds.map(fd => ({ fd, n: Math.ceil(f.ai.pts * fd.a / fd.b), bal: +S.bal[fd.cur] || 0 })).sort((a, b) => a.n - b.n); }
+  if (f.ai && price) { f.ai.perPt = price / Math.max(1, +S.live.adults || 1) / f.ai.pts; const feeds = (PROGS[f.ai.prog] ? PROGS[f.ai.prog].feeds : []).filter(fd => hc.includes(fd.cur)); f.ai.from = feeds.map(fd => ({ fd, n: Math.ceil(f.ai.pts * fd.a / fd.b), bal: +S.bal[fd.cur] || 0 })).sort((a, b) => a.n - b.n); f.ai.total = f.ai.pts * Math.max(1, +S.live.adults || 1); }
+  if (f.ai && f.ai.from) f.ai.pool = poolFor(f.ai.from.map(x => x.fd), f.ai.total);
   // every way to pay with points the user can actually fund, valued in rupees per card point
   f.popts = [];
   if (price) {
     const pp = price / Math.max(1, +S.live.adults || 1), lbl = cur => ((CUR[cur] || {}).label || 'points').replace(/ at \d+:\d+$/, '');
-    if (f.ai) (f.ai.from || []).forEach(x => f.popts.push({ kind: 'award', cur: x.fd.cur, n: x.n, cash: 0, vpp: pp / x.n, bal: x.bal,
-      text: `${num(x.n)} ${lbl(x.fd.cur)} → ${num(f.ai.pts)} ${f.ai.unit} (${f.ai.kind}) + taxes`, how: x.fd.how }));
+    const ad = Math.max(1, +S.live.adults || 1);
+    if (f.ai) (f.ai.from || []).forEach(x => f.popts.push({ kind: 'award', cur: x.fd.cur, n: x.n * ad, cash: 0, vpp: pp / x.n, bal: x.bal,
+      text: `${num(x.n * ad)} ${lbl(x.fd.cur)} → ${num(f.ai.pts * ad)} ${f.ai.unit} (${f.ai.kind})${ad > 1 ? ' for ' + ad + ' travellers' : ''} + taxes`, how: x.fd.how }));
     hc.map(payWithPoints).filter(Boolean).forEach(q => { const cover = price * q.cap, n = Math.ceil(cover / q.v);
       f.popts.push({ kind: 'portal', cur: q.cur, n, cash: Math.max(0, Math.round(price - cover)), vpp: q.v, bal: +S.bal[q.cur] || 0,
         text: `${num(n)} ${lbl(q.cur)}${price - cover > 1 ? ' + ' + inr(price - cover) : ''} on ${q.how}`, how: `₹${q.v.toFixed(2)} a point${q.cap < 1 ? ', up to ' + Math.round(q.cap * 100) + '% of the fare' : ''}` }); });
@@ -5854,11 +6071,14 @@ function liveResHTML() {
     if (cashBest) ways.push(`<b>Pay cash:</b> ${esc(cashBest.c.short)}${cashBest === f.portal ? ' on ' + esc(cashBest.lines[0].t.via) : ' on the airline or travel site'}. Earns ${inr(cashBest.val)}, so it costs you ${inr(f.price - cashBest.val)}.`);
     const verdict = o => o.usual ? (o.vpp >= o.usual * 1.15 ? '<span class="tag good">Good use</span>' : o.vpp >= o.usual * 0.85 ? '<span class="tag">Fair</span>' : '<span class="tag warn">Pay cash</span>') : '';
     const best = f.popts[0];
-    if (best) ways.push(`<b>Pay with points:</b> ${esc(best.text)}. Worth ₹${best.vpp.toFixed(2)} a point${best.usual ? ' (your points are usually worth ₹' + best.usual.toFixed(2) + ')' : ''} ${verdict(best)}${best.bal ? (best.bal >= best.n ? ' You have enough.' : ' You have ' + num(best.bal) + '.') : ''}`);
+    if (best) ways.push(`<b>Pay with points:</b> ${esc(best.text)}. Worth ₹${best.vpp.toFixed(2)} a point${best.kind === 'award' ? ' before award taxes' : ''}${best.usual ? ' (your points are usually worth ₹' + best.usual.toFixed(2) + ')' : ''} ${verdict(best)}${best.bal ? (best.bal >= best.n ? ' You have enough.' : ' You have ' + num(best.bal) + '.') : ''}`);
     else if (f.ai) ways.push(`<b>Points price:</b> ${f.ai.est ? 'about ' : ''}${num(f.ai.pts)} ${esc(f.ai.unit)} + taxes (${esc(f.ai.kind)})${PROGS[f.ai.prog] ? '. Points from ' + esc(PROGS[f.ai.prog].feeds.slice(0, 3).map(fd => fd.how.split(' ')[0]).join(', ')) + ' cards move here' : ''}.`);
     else if (f.award) ways.push(`<b>Points:</b> ${esc(f.award.prog.name)} prices awards off the cash fare; check its site.`);
-    const more = f.popts.slice(1).map(o => `${esc(o.text)}: ₹${o.vpp.toFixed(2)} a point ${verdict(o)}`);
-    if (f.ai && f.ai.alt) more.unshift(`${esc(f.ai.unit)}: ${num(f.ai.alt.pts)} at ${esc(f.ai.alt.kind)}`);
+    if (f.ai && f.ai.pool) { const P = f.ai.pool, lb = cur => ((CUR[cur] || {}).label || 'points').replace(/ at \d+:\d+$/, ''); ways.push(P.ok
+      ? `<b>Combine your cards:</b> ${P.split.map(s => num(s.pts) + ' ' + esc(lb(s.fd.cur))).join(' + ')} cover the ${num(P.need)} ${esc(f.ai.unit)}. Each bank transfers into the same ${esc(PROGS[f.ai.prog] ? PROGS[f.ai.prog].name : 'airline')} account.`
+      : `<b>Together</b> your cards reach ${num(P.miles)} of the ${num(P.need)} ${esc(f.ai.unit)} needed.`); }
+    const more = f.popts.slice(1).map(o => `${esc(o.text)}: ₹${o.vpp.toFixed(2)} a point${o.kind === 'award' ? ' before award taxes' : ''} ${verdict(o)}`);
+    if (f.ai && f.ai.alt) more.unshift(`${esc(f.ai.unit)}: ${num(f.ai.alt.pts * Math.max(1, +S.live.adults || 1))} at ${esc(f.ai.alt.kind)}`);
     if (f.ai && f.ai.est) more.push(`Estimate: this Air India route is not in the published chart, so it uses similar-distance routes${f.ai.range ? ' (Value ' + num(f.ai.range[0]) + '–' + num(f.ai.range[1]) + ')' : ''}.`);
     if (f.ai) more.push('Award seats must be open on your date: check the airline before you transfer points. Transfers usually cannot be reversed.');
     let aiLine = '';
@@ -5867,13 +6087,19 @@ function liveResHTML() {
       ${ways.slice(1).map(w => `<div class="small" style="margin-top:4px;color:var(--ink-2)">${w}</div>`).join('')}
       ${more.length ? `<details style="margin-top:4px"><summary class="small" style="cursor:pointer;font-weight:600">All points options (${more.length})</summary>${more.map(w => `<div class="small" style="margin-top:6px;color:var(--ink-2)">${w}</div>`).join('')}</details>` : ''}
       <div class="row" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn sm ghost" type="button" data-lv-links="${esc(x.ignav_id)}" ${LV.linksBusy === x.ignav_id ? 'disabled' : ''}>${LV.linksBusy === x.ignav_id ? 'Loading…' : 'Where to book'}</button>${f.price ? `<button class="btn sm ghost" type="button" data-lv-use="${f.price}">Points or cash?</button>` : ''}</div>${links}</div>
-      <div class="num" style="text-align:right">${p.currency === 'INR' ? inr(p.amount) : esc(p.currency + ' ' + num(p.amount))}${f.price && f.eff < f.price - 1 ? `<div class="small pos">${inr(f.eff)} after rewards</div>` : ''}${f.ai ? `<div class="small" style="color:var(--gold-ink,var(--ink-2))">or ${f.ai.est ? '~' : ''}${num(f.ai.pts)} pts + tax</div>` : ''}<div class="small">${p.status === 'verified' ? 'checked' : 'indicative'}</div></div></li>`;
+      <div class="num" style="text-align:right">${f.seller ? inr(f.price) + `<div class="small">on ${esc(f.seller.provider_name)}; ${inr(p.amount)} elsewhere</div>` : p.currency === 'INR' ? inr(p.amount) : esc(p.currency + ' ' + num(p.amount))}${f.price && f.eff < f.price - 1 ? `<div class="small pos">${inr(f.eff)} after rewards</div>` : ''}${f.ai ? `<div class="small" style="color:var(--gold-ink,var(--ink-2))">or ${f.ai.est ? '~' : ''}${num(f.ai.pts * Math.max(1, +S.live.adults || 1))} pts + tax</div>` : ''}<div class="small">${p.status === 'verified' ? 'checked' : 'indicative'}</div></div></li>`;
   }).join('');
   const when = R0.observed_at ? new Date(R0.observed_at).toLocaleString('en-IN', { hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'short' }) : '';
   return `${dstrip}${summary}${tabs}${filters}
     ${list.length ? `<ul class="roles" style="margin-top:12px">${rows}</ul>${list.length > shown.length ? `<button class="btn ghost block" type="button" data-lv-more style="margin-top:8px">Show all ${list.length} flights</button>` : ''}` : '<p class="empty">No flights match these filters.</p>'}
-    <p class="small" style="margin:8px 0 0">Total for ${esc(String(S.live.adults))} adult${+S.live.adults > 1 ? 's' : ''}${when ? ', fetched ' + esc(when) : ''}. "After rewards" uses your best card for that fare at ${esc(valNote())}, and assumes this month's portal cap is unused. Bank portal fares can differ slightly from the airline's. Points prices are one-way, per person, from published charts: Air India's route chart (Value seats are limited; Prime applies when they run out) <a href="${AI_AWARD_SRC}" target="_blank" rel="noopener">source</a>, KrisFlyer Saver for Singapore Airlines <a href="${KF_SRC}" target="_blank" rel="noopener">source</a>, and Qatar Privilege Club's partner chart for British Airways, Cathay, JAL, Finnair, Malaysia, SriLankan, Qantas and other partners <a href="${AVIOS_SRC}" target="_blank" rel="noopener">source</a>. Qatar Airways, Emirates, Etihad, IndiGo, Air France-KLM, Lufthansa and most others price awards off the cash fare, so no fixed number is shown. Taxes are extra and award seats must be open on the date. Fares change quickly; the booking site shows the final price.</p>`;
+    ${(() => { const F = S.live, o = iata(F.from), d = iata(F.to), dt = (F.date || '').replace(/-/g, ''); if (o.length !== 3 || d.length !== 3 || !dt) return '';
+      const ss = `https://www.skyscanner.co.in/transport/flights/${o.toLowerCase()}/${d.toLowerCase()}/${dt.slice(2)}/${F.ret ? F.ret.replace(/-/g, '').slice(2) + '/' : ''}?adultsv2=${+F.adults || 1}&cabinclass=${F.cabin === 'premium_economy' ? 'premiumeconomy' : F.cabin}`;
+      const gf = `https://www.google.com/travel/flights?q=${encodeURIComponent('Flights from ' + o + ' to ' + d + ' on ' + F.date + (F.ret ? ' returning ' + F.ret : '') + ' ' + (F.cabin || 'economy'))}`;
+      const av = `https://search.aviasales.com/flights/?origin_iata=${o}&destination_iata=${d}&depart_date=${F.date}${F.ret ? '&return_date=' + F.ret : ''}&adults=${Math.min(9, +F.adults || 1)}&children=0&infants=0&trip_class=${F.cabin === 'business' || F.cabin === 'first' ? 1 : 0}&marker=${TP_MARKER}`;
+      return `<p class="small" style="margin:10px 0 0">Compare with travel sites that check many sellers: <a href="${ss}" target="_blank" rel="noopener nofollow">Skyscanner</a> · <a href="${gf}" target="_blank" rel="noopener nofollow">Google Flights</a> · <a href="${av}" target="_blank" rel="noopener nofollow sponsored">Aviasales</a> (partner link: we may earn a commission; it never changes the results). Then use "Points or cash?" with the fare you find.</p>`; })()}
+    <p class="small" style="margin:8px 0 0">Total for ${esc(String(S.live.adults))} adult${+S.live.adults > 1 ? 's' : ''}${when ? ', fetched ' + esc(when) : ''}. "After rewards" uses your best card for that fare at ${esc(valNote())}, and assumes this month's portal cap is unused. Bank portal fares can differ slightly from the airline's. Points prices are one-way, per person, from published charts: Air India's route chart (Value seats are limited; Prime applies when they run out) <a href="${AI_AWARD_SRC}" target="_blank" rel="noopener">source</a>, KrisFlyer Saver for Singapore Airlines <a href="${KF_SRC}" target="_blank" rel="noopener">source</a>, and Qatar Privilege Club's partner chart for British Airways, Cathay, JAL, Finnair, Malaysia, SriLankan, Qantas and other partners <a href="${AVIOS_SRC}" target="_blank" rel="noopener">source</a>. Qatar Airways, Emirates, Etihad, IndiGo, Air France-KLM, Lufthansa and most others price awards off the cash fare, so no fixed number is shown. Taxes are extra and award seats must be open on the date. Prices come from one fare feed and the sellers it returns (we check sellers for the 6 cheapest flights), so travel sites with more sellers, offer codes or logged-in prices can be lower. Fares change quickly; the booking site shows the final price.</p>`;
 }
+const TP_MARKER = '589797'; // Travelpayouts partner ID (public)
 function renderLive() { const s = $('#liveSheet'); if (s) s.outerHTML = liveFormHTML(); }
 function renderLiveRes() { const r = $('#liveRes'); if (r) { const op = !!r.querySelector('details.lv-filt[open]'); r.innerHTML = liveResHTML(); const d = r.querySelector('details.lv-filt'); if (d && op) d.open = true; } }
 async function liveSearch() {
@@ -5884,7 +6110,7 @@ async function liveSearch() {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(F.date) || F.date < today()) { LV.err = 'Choose a departure date from today onwards.'; renderLive(); return; }
   if (F.ret && F.ret < F.date) { LV.err = 'The return date must be on or after the departure date.'; renderLive(); return; }
   LV.busy = true; renderLive();
-  const MUM = ['BOM', 'NMI'], alt = c => F.near && MUM.includes(c) ? MUM : [c];
+  const MUM = ['BOM', 'NMI'], alt = c => F.near !== false && MUM.includes(c) ? MUM : [c];
   const pairs = []; alt(from).forEach(o => alt(to).forEach(d => { if (o !== d) pairs.push([o, d]); }));
   try {
     const got = await Promise.allSettled(pairs.map(([o, d]) => liveCall({ action: 'search', origin: o, destination: d, departure_date: F.date, return_date: F.ret || undefined, cabin_class: F.cabin, adults: +F.adults || 1 })));
@@ -5895,6 +6121,17 @@ async function liveSearch() {
   }
   catch (e) { LV.err = e.message; }
   LV.busy = false; renderLive();
+  if (LV.res) prefetchSellers();
+}
+// ask for booking links on the 6 cheapest flights so the list shows the lowest seller price, not just one source
+async function prefetchSellers() {
+  const its = (LV.res.itineraries || []).filter(x => x && x.price && x.price.amount > 0 && !LV.links[x.ignav_id]).sort((a, b) => a.price.amount - b.price.amount).slice(0, 6);
+  const tag = LV.res;
+  for (const x of its) {
+    try { const j = await liveCall({ action: 'links', ignav_id: x.ignav_id }); if (LV.res !== tag) return; LV.links[x.ignav_id] = (j.booking_options || []).flatMap(o => o.links || []); }
+    catch (e) { if (LV.res !== tag) return; }
+  }
+  if (LV.res === tag) renderLiveRes();
 }
 const liveAirports = debounce(async (q, listId) => {
   q = String(q || '').trim(); if (q.length < 2 || !liveOn()) return;
@@ -5987,7 +6224,9 @@ const USE_F = [
  ['lounge', 'Lounge access', c => { const l = LOUNGE_BY[c.id]; return !!l && !/^none/i.test(l.dom || '') ; }],
  ['miles', 'Airline transfers', c => !!XFER[c.cur]],
  ['cash', 'Cashback', c => c.cur === 'cash'],
- ['fuel', 'Fuel', c => (c.r.fuel || []).some(t => t.r > 0)]
+ ['fuel', 'Fuel', c => (c.r.fuel || []).some(t => t.r > 0)],
+ ['upi', 'RuPay UPI', c => !!c.upi],
+ ['biz', 'Business', c => c.gate === 'business']
 ];
 const cardTags = c => USE_F.filter(([, , f]) => { try { return f(c); } catch (e) { return false; } }).map(([k]) => k).join(' ');
 
