@@ -54,6 +54,13 @@ export const Route = createFileRoute("/")({
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Rozha+One&family=Anek+Latin:wght@400;500;600&display=swap" },
     ],
     scripts: [
+      // Travelpayouts Drive verification snippet — homepage only, never the planner.
+      {
+        "data-noptimize": "1",
+        "data-cfasync": "false",
+        "data-cmp-ab": "2",
+        children: `(function () { var script = document.createElement("script"); script.async = 1; script.setAttribute("data-cmp-ab","2"); script.src = 'https://tp-em.com/NTg5Nzk3.js?t=589797'; document.head.appendChild(script); })();`,
+      },
       {
         type: "application/ld+json",
         children: JSON.stringify({
