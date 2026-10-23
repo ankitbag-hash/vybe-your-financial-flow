@@ -6148,8 +6148,10 @@ function liveResHTML() {
   const priced = all.filter(f => f.price), cheapest = priced.slice().sort((a, b) => a.price - b.price)[0], bestEff = priced.slice().sort((a, b) => a.eff - b.eff)[0], fastest = all.slice().sort((a, b) => (a.dur || 1e9) - (b.dur || 1e9))[0];
   const chip = (grp, v, label) => { const on = LVF[grp].includes(v); return `<button class="chip" type="button" aria-pressed="${on}" data-lv-f="${grp}:${esc(v)}">${esc(label)}</button>`; };
   const D0 = S.live.date, dates = [-3, -2, -1, 0, 1, 2, 3].map(k => { const d = new Date(D0 + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + k); return d.toISOString().slice(0, 10); }).filter(d => d >= today());
-  const dstrip = `<div class="chips scroll" role="group" aria-label="Nearby dates" style="margin-top:12px">${dates.map(d => { const dt = new Date(d + 'T00:00:00Z'); return `<button class="chip" type="button" aria-pressed="${d === D0}" data-lv-day="${d}" ${LV.busy ? 'disabled' : ''}>${dt.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' })}</button>`; }).join('')}</div>`;
-  const summary = `<div class="vd-grid" style="margin-top:12px">
+  const dstrip = `<div class="chips scroll" role="group" aria-label="Nearby dates" style="margin-top:12px">${dates.map(d => { const dt = new Date(d + 'T00:00:00Z'); const tp = LV.tp && LV.tp.tag === R0 ? LV.tp.byDay[d] : null; return `<button class="chip" type="button" aria-pressed="${d === D0}" data-lv-day="${d}" ${LV.busy ? 'disabled' : ''}>${dt.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' })}${tp ? ' · from ' + inr(tp.price) : ''}</button>`; }).join('')}</div>`;
+  const tpDay = LV.tp && LV.tp.tag === R0 ? LV.tp.byDay[D0] : null;
+  const tpLine = tpDay ? `<p class="small" style="margin:10px 0 0">Cheapest seen on travel sites for this date: <b>${inr(tpDay.price)}</b>${tpDay.airline ? ' (' + esc(({ '6E': 'IndiGo', AI: 'Air India', IX: 'Air India Express', SG: 'SpiceJet', QP: 'Akasa Air', UK: 'Vistara', EK: 'Emirates', QR: 'Qatar Airways', EY: 'Etihad', SQ: 'Singapore Airlines' })[tpDay.airline] || (typeof AVIOS_CARRIERS !== 'undefined' && AVIOS_CARRIERS[tpDay.airline]) || tpDay.airline) + ')' : ''}, from Aviasales searches in the last 48 hours. Prices change, so check the live fare with the compare links below the results.</p>` : '';
+  const summary = tpLine + `<div class="vd-grid" style="margin-top:12px">
     <div><small>Cheapest fare</small><b class="num">${cheapest ? inr(cheapest.price) : '—'}</b><div class="small">${cheapest ? esc(cheapest.air + ' ' + cheapest.dep) : ''}</div></div>
     <div><small>Lowest after rewards</small><b class="num pos">${bestEff && held.length ? inr(bestEff.eff) : '—'}</b><div class="small">${bestEff && held.length ? esc(bestEff.air + ' ' + bestEff.dep) : 'Add your cards to see this'}</div></div>
     <div><small>Fastest</small><b class="num">${fastest && fastest.dur ? hm(fastest.dur) : '—'}</b><div class="small">${fastest ? esc(fastest.air + ' ' + fastest.dep) : ''}</div></div>
@@ -6194,7 +6196,7 @@ function liveResHTML() {
       const ss = `https://www.skyscanner.co.in/transport/flights/${o.toLowerCase()}/${d.toLowerCase()}/${dt.slice(2)}/${F.ret ? F.ret.replace(/-/g, '').slice(2) + '/' : ''}?adultsv2=${+F.adults || 1}&cabinclass=${F.cabin === 'premium_economy' ? 'premiumeconomy' : F.cabin}`;
       const gf = `https://www.google.com/travel/flights?q=${encodeURIComponent('Flights from ' + o + ' to ' + d + ' on ' + F.date + (F.ret ? ' returning ' + F.ret : '') + ' ' + (F.cabin || 'economy'))}`;
       const av = `https://search.aviasales.com/flights/?origin_iata=${o}&destination_iata=${d}&depart_date=${F.date}${F.ret ? '&return_date=' + F.ret : ''}&adults=${Math.min(9, +F.adults || 1)}&children=0&infants=0&trip_class=${F.cabin === 'business' || F.cabin === 'first' ? 1 : 0}&marker=${TP_MARKER}`;
-      return `<p class="small" style="margin:10px 0 0">Compare with travel sites that check many sellers: <a href="${ss}" target="_blank" rel="noopener nofollow">Skyscanner</a> · <a href="${gf}" target="_blank" rel="noopener nofollow">Google Flights</a> · <a href="${av}" target="_blank" rel="noopener nofollow sponsored">Aviasales</a> (partner link: we may earn a commission; it never changes the results). Then use "Points or cash?" with the fare you find.</p>`; })()}
+      return `<p class="small" style="margin:10px 0 0">Compare with travel sites that check many sellers: <a href="${ss}" target="_blank" rel="noopener nofollow">Skyscanner</a> · <a href="${gf}" target="_blank" rel="noopener nofollow">Google Flights</a>. Then use "Points or cash?" with the fare you find.</p>`; })()}
     <p class="small" style="margin:8px 0 0">Total for ${esc(String(S.live.adults))} adult${+S.live.adults > 1 ? 's' : ''}${when ? ', fetched ' + esc(when) : ''}. "After rewards" uses your best card for that fare at ${esc(valNote())}, and assumes this month's portal cap is unused. Bank portal fares can differ slightly from the airline's. Points prices are one-way, per person, from published charts: Air India's route chart (Value seats are limited; Prime applies when they run out) <a href="${AI_AWARD_SRC}" target="_blank" rel="noopener">source</a>, KrisFlyer Saver for Singapore Airlines <a href="${KF_SRC}" target="_blank" rel="noopener">source</a>, and Qatar Privilege Club's partner chart for British Airways, Cathay, JAL, Finnair, Malaysia, SriLankan, Qantas and other partners <a href="${AVIOS_SRC}" target="_blank" rel="noopener">source</a>. Qatar Airways, Emirates, Etihad, IndiGo, Air France-KLM, Lufthansa and most others price awards off the cash fare, so no fixed number is shown. Taxes are extra and award seats must be open on the date. Prices come from one fare feed and the sellers it returns (we check sellers for the 6 cheapest flights), so travel sites with more sellers, offer codes or logged-in prices can be lower. Fares change quickly; the booking site shows the final price.</p>`;
 }
 const TP_MARKER = '589797'; // Travelpayouts partner ID (public)
@@ -6219,7 +6221,23 @@ async function liveSearch() {
   }
   catch (e) { LV.err = e.message; }
   LV.busy = false; renderLive();
-  if (LV.res) prefetchSellers();
+  if (LV.res) { prefetchSellers(); tpPrices(); }
+}
+/* Travelpayouts (Aviasales) cached prices: cheapest fares travel agencies showed in the last 48 hours, by date. Hidden if unavailable. */
+async function tpPrices() {
+  const F = S.live, o = iata(F.from), d = iata(F.to), tag = LV.res;
+  if (F.ret) return; // one-way only for now
+  const months = [...new Set([-3, 3].map(k => { const t = new Date(F.date + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() + k); return t.toISOString().slice(0, 7); }))];
+  try {
+    const got = await Promise.allSettled(months.map(m => liveCall({ action: 'tpprices', origin: o, destination: d, month: m })));
+    if (LV.res !== tag) return;
+    const rows = got.filter(g => g.status === 'fulfilled').flatMap(g => g.value.prices || []).filter(x => x && x.price > 0 && x.departure_at);
+    if (!rows.length) return;
+    const byDay = {};
+    rows.forEach(x => { const k = String(x.departure_at).slice(0, 10); if (!byDay[k] || x.price < byDay[k].price) byDay[k] = x; });
+    LV.tp = { tag, byDay };
+    renderLiveRes();
+  } catch (e) {}
 }
 // ask for booking links on the 6 cheapest flights so the list shows the lowest seller price, not just one source
 async function prefetchSellers() {

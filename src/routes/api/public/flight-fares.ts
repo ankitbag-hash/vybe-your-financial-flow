@@ -54,6 +54,14 @@ function allowPaid(ip: string) {
   list.push(now); hits.set(ip, list); dayCount++;
   return "";
 }
+function allowVisitor(ip: string) {
+  const now = Date.now();
+  const list = (hits.get(ip) || []).filter((t) => now - t < 3600_000);
+  if (list.length >= PER_IP_PER_HOUR) return "Too many searches in the last hour. Please wait a little and try again.";
+  list.push(now); hits.set(ip, list);
+  return "";
+}
+const TP_TTL_MS = 60 * 60 * 1000;
 const isIata = (v: unknown) => typeof v === "string" && /^[A-Z]{3}$/.test(v);
 function isDate(v: unknown) {
   if (typeof v !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return false;
@@ -85,12 +93,36 @@ export const Route = createFileRoute("/api/public/flight-fares")({
     handlers: {
       POST: async ({ request }) => {
         if (!hostAllowed(request)) return json({ error: "Not allowed" }, 403);
-        const key = process.env.IGNAV_API_KEY;
-        if (!key) return json({ error: "Live fares are not configured yet." }, 503);
 
         let b: any;
         try { b = await request.json(); } catch { return json({ error: "Bad request" }, 400); }
         const action = b && b.action;
+
+        if (action === "tpprices") {
+          const { origin, destination, month } = b;
+          if (!isIata(origin) || !isIata(destination) || typeof month !== "string" || !/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) return json({ error: "Bad request" }, 400);
+          const ck = `tp:${origin}:${destination}:${month}`;
+          const c = cache.get(ck);
+          if (c && Date.now() - c.at < c.ttl) return json(c.body);
+          const block = allowVisitor(clientIp(request));
+          if (block) return json({ error: block }, 429);
+          const token = process.env.TRAVELPAYOUTS_TOKEN;
+          if (!token) return json({ prices: [] });
+          try {
+            const qs = new URLSearchParams({ origin, destination, departure_at: month, one_way: "true", direct: "false", currency: "inr", market: "in", sorting: "price", limit: "100" });
+            const r = await fetch(`https://api.travelpayouts.com/aviasales/v3/prices_for_dates?${qs}`, { headers: { "X-Access-Token": token } });
+            if (!r.ok) return json({ prices: [] });
+            const d: any = await r.json();
+            const body = { prices: (Array.isArray(d && d.data) ? d.data : []).map((x: any) => ({ departure_at: x.departure_at, price: x.price, airline: x.airline, transfers: x.transfers, flight_number: x.flight_number })) };
+            cache.set(ck, { at: Date.now(), ttl: TP_TTL_MS, body });
+            return json(body);
+          } catch {
+            return json({ prices: [] });
+          }
+        }
+
+        const key = process.env.IGNAV_API_KEY;
+        if (!key) return json({ error: "Live fares are not configured yet." }, 503);
 
         try {
           if (action === "airports") {
@@ -118,22 +150,35 @@ export const Route = createFileRoute("/api/public/flight-fares")({
             const ck = "s:" + JSON.stringify(payload);
             const c = cache.get(ck);
             if (c && Date.now() - c.at < c.ttl) return json(c.body);
-            const block = allowPaid(clientIp(request));
+            const ip = clientIp(request);
+            const block = allowPaid(ip) || allowPaid(ip); // two paid calls per search
             if (block) return json({ error: block }, 429);
-            let r = await ignav(return_date ? "/fares/round-trip" : "/fares/one-way", { method: "POST", body: JSON.stringify(payload) }, key);
-            if (r.status === 424) { // Ignav suggests one retry for unable_to_complete_request
-              await new Promise((res) => setTimeout(res, 1200));
-              r = await ignav(return_date ? "/fares/round-trip" : "/fares/one-way", { method: "POST", body: JSON.stringify(payload) }, key);
-            }
-            if (r.status !== 200) {
+            const path = return_date ? "/fares/round-trip" : "/fares/one-way";
+            const run = async (p: Record<string, unknown>) => {
+              let res = await ignav(path, { method: "POST", body: JSON.stringify(p) }, key);
+              if (res.status === 424) { // Ignav suggests one retry for unable_to_complete_request
+                await new Promise((ok) => setTimeout(ok, 1200));
+                res = await ignav(path, { method: "POST", body: JSON.stringify(p) }, key);
+              }
+              return res;
+            };
+            const [r, r2] = await Promise.all([
+              run(payload),
+              run({ ...payload, airlines_include: ["SG", "QP", "IX", "I5"] }).catch(() => ({ status: 0, body: null as any })),
+            ]);
+            if (r.status !== 200 && r2.status !== 200) {
               console.error("ignav search", r.status, r.body && r.body.code);
               return json({ error: friendly(r.status) }, r.status === 429 ? 429 : 502);
             }
-            const its = (r.body && Array.isArray(r.body.itineraries) ? r.body.itineraries : [])
+            const list = (res: { status: number; body: any }) => (res.status === 200 && res.body && Array.isArray(res.body.itineraries) ? res.body.itineraries : []);
+            const seen = new Set<string>();
+            const its = [...list(r), ...list(r2)]
               .filter((x: any) => x && x.price && typeof x.price.amount === "number")
+              .filter((x: any) => { if (!x.ignav_id) return true; if (seen.has(x.ignav_id)) return false; seen.add(x.ignav_id); return true; })
               .sort((x: any, y: any) => x.price.amount - y.price.amount)
-              .slice(0, 15);
-            const body = { observed_at: r.body.observed_at ?? null, itineraries: its };
+              .slice(0, 25);
+            const ok = r.status === 200 ? r : r2;
+            const body = { observed_at: ok.body.observed_at ?? null, itineraries: its };
             cache.set(ck, { at: Date.now(), ttl: SEARCH_TTL_MS, body });
             return json(body);
           }
