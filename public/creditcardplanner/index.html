@@ -885,6 +885,7 @@ const CUR = {
   scRP:{label:'Standard Chartered reward points', who:'SC Ultimate', simple:1, savvy:1, max:1, how:'1 point = ₹1, as Standard Chartered states'},
   kotakAM:{label:'Kotak Solitaire Air Miles', who:'Kotak Solitaire', simple:1, savvy:1.2, max:2, how:'₹1 on Kotak Unbox travel; 1:1 to Air India, 2:1 to Etihad, Qatar, BA and Accor; ₹0.50 on vouchers'},
   etihad:{label:'Etihad Guest miles', who:'BOBCARD Etihad Guest Premium', simple:0.8, savvy:1, max:1.6, how:'Estimate: Etihad and partner award flights; Etihad does not publish a rupee value'},
+  iocFP:{label:'IndianOil HDFC Fuel Points', who:'IndianOil HDFC', simple:0.96, savvy:0.96, max:0.96, how:'₹0.96 a point as free IndianOil fuel via XtraRewards; only ₹0.20 as statement credit or catalogue'},
   irctcSbiRP:{label:'IRCTC SBI Reward Points', who:'IRCTC SBI Card', simple:1, savvy:1, max:1, how:'₹1 a point only against IRCTC train tickets; ₹0.25 as statement credit'}
 };
 
@@ -999,6 +1000,68 @@ const CARDS = [
   },
   perks:'Swiggy BLCK (₹1,000 fee) pays the same 10% with extra Swiggy perks',
   notes:['Orders under ₹249 earn only 1% since April 2026. Genie is no longer in the 10% (September 2026 terms).','The 5% online rate is for a list of shop types (clothes, electronics, department and discount stores, pharmacies, local cabs, entertainment) and Cleartrip, not every online site.','HDFC began phasing this card out in September 2026; holders are being moved to Swiggy ORNGE or BLCK by March 2027, so it is not suggested to new applicants.']},
+
+ {id:'swiggyblck', name:'Swiggy BLCK HDFC Bank', short:'Swiggy BLCK', bank:'HDFC', cur:'cash', fee:1000, status:'open', a:'#1a1a1a', b:'#050505', fx:4.13,
+  pools:{SW:{cap:1500, label:'10% on Swiggy, ₹1,500 a month'}, ON:{cap:1500, label:'5% online, ₹1,500 a month'}, OT:{cap:1000, label:'1% elsewhere, ₹1,000 a month'}},
+  r:{
+   swiggy:[{r:10,via:'10% on Swiggy food, Instamart and Dineout (₹249 minimum order)',p:{SW:10}},{r:1,via:'1% after the cap',p:{OT:1}}],
+   amazon:[{r:5,via:'5% online',p:{ON:5}},{r:1,via:'1%',p:{OT:1}}], flipkart:[{r:5,via:'5% online',p:{ON:5}},{r:1,via:'1%',p:{OT:1}}],
+   online:[{r:5,via:'5% online',p:{ON:5}},{r:1,via:'1%',p:{OT:1}}], electronics:[{r:5,via:'5% online',p:{ON:5}},{r:1,via:'1%',p:{OT:1}}],
+   zomato:[{r:1,via:'1%',p:{OT:1}}], dining:[{r:1,via:'1%',p:{OT:1}}], grocery:[{r:1,via:'1%',p:{OT:1}}], offline:[{r:1,via:'1%',p:{OT:1}}], telecom:[{r:1,via:'1%',p:{OT:1}}]
+  },
+  perks:'10% on Swiggy, Instamart and Dineout up to ₹1,500 a month; 3 months of Swiggy BLCK membership',
+  notes:['Orders under ₹249 earn 1%, not 10%.','HDFC and Swiggy do not state a fee waiver, so the ₹1,000 + GST fee is charged every year here.','Replaces the old Swiggy HDFC card, whose holders are being moved to BLCK or ORNGE.'],
+  source:'https://www.swiggy.com/swiggy-hdfc-bank-credit-card'},
+
+ {id:'swiggyornge', name:'Swiggy ORNGE HDFC Bank', short:'Swiggy ORNGE', bank:'HDFC', cur:'cash', fee:500, status:'open', a:'#fc8019', b:'#4a2105', fx:4.13,
+  pools:{ON:{cap:1500, label:'5% on Swiggy and online, ₹1,500 a month shared'}, OT:{cap:1000, label:'1% elsewhere, ₹1,000 a month'}},
+  r:{
+   swiggy:[{r:5,via:'5% on Swiggy food, Instamart and Dineout (₹249 minimum order)',p:{ON:5}},{r:1,via:'1% after the cap',p:{OT:1}}],
+   amazon:[{r:5,via:'5% online, shared cap with Swiggy',p:{ON:5}},{r:1,via:'1%',p:{OT:1}}], flipkart:[{r:5,via:'5% online, shared cap',p:{ON:5}},{r:1,via:'1%',p:{OT:1}}],
+   online:[{r:5,via:'5% online, shared cap',p:{ON:5}},{r:1,via:'1%',p:{OT:1}}], electronics:[{r:5,via:'5% online, shared cap',p:{ON:5}},{r:1,via:'1%',p:{OT:1}}],
+   zomato:[{r:1,via:'1%',p:{OT:1}}], dining:[{r:1,via:'1%',p:{OT:1}}], grocery:[{r:1,via:'1%',p:{OT:1}}], offline:[{r:1,via:'1%',p:{OT:1}}], telecom:[{r:1,via:'1%',p:{OT:1}}]
+  },
+  perks:'5% on Swiggy and online up to ₹1,500 a month; 12 months of Swiggy One',
+  notes:['Swiggy and online share one ₹1,500 monthly cap.','No fee waiver is stated, so the ₹500 + GST fee is charged every year here.'],
+  source:'https://www.swiggy.com/swiggy-hdfc-bank-credit-card'},
+
+ {id:'eternalsbi', name:'Eternal SBI Card (Zomato)', short:'Eternal SBI', bank:'SBI', cur:'cash', fee:499, waiver:200000, status:'open', a:'#cb202d', b:'#3d070b', fx:4.13,
+  pools:{ET:{cap:2000, label:'10% on Zomato, District, Bistro and Blinkit electronics/beauty, ₹2,000 a month shared'}, EP:{cap:1000, label:'5% on Uber, Apollo 24/7, ixigo and Urban Company, ₹1,000 a month'}, EB:{cap:500, label:'1% elsewhere, ₹500 a month'}},
+  r:Object.assign((()=>{const o={};['amazon','flipkart','online','electronics','swiggy','telecom','offline'].forEach(c=>{o[c]=[{r:1,via:'1% on other spends; ₹500 a month',p:{EB:1}}];});return o;})(),{
+   zomato:[{r:10,via:'10% instant discount on Zomato (and Blinkit electronics or beauty); ₹2,000 a month shared with District and Bistro',p:{ET:10}},{r:5,via:'5% instant discount on other Blinkit orders (no cap stated)'},{r:1,via:'1%',p:{EB:1}}],
+   dining:[{r:10,via:'10% on dine-out bills paid in District; inside the shared ₹2,000 cap',p:{ET:10}},{r:1,via:'1%',p:{EB:1}}],
+   transport:[{r:5,via:'5% on Uber; ₹1,000 a month shared with Apollo 24/7, ixigo and Urban Company',p:{EP:5}},{r:1,via:'1%',p:{EB:1}}],
+   medical:[{r:5,via:'5% on Apollo 24/7; shared ₹1,000 cap',p:{EP:5}},{r:1,via:'1%',p:{EB:1}}],
+   flights:[{r:5,via:'5% on ixigo; shared ₹1,000 cap',p:{EP:5}},{r:1,via:'1%',p:{EB:1}}],
+   hotels:[{r:5,via:'5% on ixigo; shared ₹1,000 cap',p:{EP:5}},{r:1,via:'1%',p:{EB:1}}]
+  }),
+  perks:'Launched 22 Oct 2026; 10% off Zomato, District and Bistro up to ₹2,000 a month; 6 months of Zomato Gold; buy-one-get-one movie ticket on District each month',
+  notes:['The 10% and 5% are instant discounts at checkout, not cashback later.','Zepto is not a partner: only Zomato, Blinkit, District and Bistro get the discounts.','Fuel, wallets, rent, tax, insurance, jewellery, education, utilities, gaming and EMI earn nothing. Mastercard or RuPay.'],
+  source:'https://nsearchives.nseindia.com/corporate/SBICARDS_15102026150353_SEfilingpressreleaseoct2026.pdf'},
+
+ {id:'flipkartsbi', name:'Flipkart SBI Card', short:'Flipkart SBI', bank:'SBI', cur:'cash', fee:500, waiver:350000, status:'open', a:'#2874f0', b:'#0b2552', fx:4.13,
+  pools:{FM:{cap:1333,label:'7.5% on Myntra, ₹4,000 a quarter'}, FK:{cap:1333,label:'5% on Flipkart and Shopsy, ₹4,000 a quarter'}, FC:{cap:1333,label:'5% on Cleartrip, ₹4,000 a quarter'}, FP:{cap:1333,label:'4% on Uber, Zomato, Netmeds and PVR, ₹4,000 a quarter'}},
+  r:Object.assign(base(1,'1% elsewhere, uncapped',['amazon','online','electronics','swiggy','dining','offline','telecom']),{
+   flipkart:[{r:7.5,via:'7.5% on Myntra (₹4,000 a quarter)',p:{FM:7.5}},{r:5,via:'5% on Flipkart and Shopsy (₹4,000 a quarter)',p:{FK:5}},{r:1,via:'1%'}],
+   grocery:[{r:5,via:'5% on Flipkart Minutes and Flipkart groceries (inside the Flipkart cap)',p:{FK:5}},{r:1,via:'1%'}],
+   flights:[{r:5,via:'5% on Cleartrip',p:{FC:5}},{r:1,via:'1%'}], hotels:[{r:5,via:'5% on Cleartrip',p:{FC:5}},{r:1,via:'1%'}],
+   zomato:[{r:4,via:'4% on Zomato, a partner merchant',p:{FP:4}},{r:1,via:'1%'}],
+   transport:[{r:4,via:'4% on Uber, a partner merchant',p:{FP:4}},{r:1,via:'1%'}],
+   medical:[{r:4,via:'4% on Netmeds, a partner merchant',p:{FP:4}},{r:1,via:'1%'}]
+  }),
+  perks:'7.5% Myntra, 5% Flipkart and Cleartrip, 4% partners; each with ₹4,000 a quarter; fee waived at ₹3.5L',
+  notes:['Caps are per quarter; the planner spreads each one evenly over the months.','Fuel, wallets, vouchers, rent, government, education, jewellery, insurance, gaming and EMI earn nothing.','The partner list can change; check the SBI Card offer page.'],
+  source:'https://www.sbicard.com/en/personal/credit-cards/rewards/flipkart-sbi-card.page'},
+
+ {id:'eazydiner', name:'EazyDiner IndusInd Bank', short:'EazyDiner IndusInd', bank:'IndusInd', cur:'cash', fee:2999, status:'open', a:'#d62e4b', b:'#3d0a14', fx:4.13,
+  pools:{ED:{cap:2000,label:'25% off via PayEazy, ₹2,000 a month (₹5,000 after ₹30,000 non-dining spend the month before)'}},
+  r:{
+   dining:[{r:25,via:'25% off the bill via PayEazy in the EazyDiner app, up to ₹1,000 a bill; only at PayEazy restaurants',p:{ED:25}}],
+   flights:[{r:1,via:'10 points per ₹100 on travel at ₹0.10 a point'}], hotels:[{r:1,via:'10 points per ₹100 on travel at ₹0.10 a point'}]
+  },
+  perks:'25% off at PayEazy restaurants (₹2,000 a month, ₹5,000 with ₹30,000 other spend the month before); EazyDiner Prime',
+  notes:['The discount works only when you pay through PayEazy at participating restaurants; elsewhere dining earns nothing.','Since July 2025 dining earns no points and the card has no lounge visits. Renewal fee ₹2,999 + GST, partly offset by a Postcard Hotels voucher (not counted).'],
+  source:'https://livefromalounge.com/indusind-eazydiner-credit-card-limits-benefits-loses-lounge-access/'},
 
  {id:'tataneu', name:'Tata Neu Infinity HDFC', short:'Tata Neu Infinity', bank:'HDFC', cur:'neu', fee:1499, waiver:300000, status:'open', upi:1, a:'#3d2659', b:'#140b22', fx:2.36,
   pools:{NU:{cap:500, label:'UPI NeuCoins, 500 a month'}, NI:{cap:2000, label:'Insurance NeuCoins, 2,000 a month'}, NL:{cap:2000, label:'Utility NeuCoins, 2,000 a month'}, NT:{cap:2000, label:'Telecom NeuCoins, 2,000 a month'}, TN:{cap:7500, oneOffCap:30000, label:'Tanishq eligible-spend cap: annual limit averaged monthly; one-off view assumes fresh period'}},
@@ -1227,6 +1290,17 @@ const CARDS = [
   perks:'RuPay; separate Happy Coins are available for qualifying HP Pay fuel payments',
   notes:['This model shows up to 5% in bank Reward Points, capped at 2,400 points (₹600/month, about ₹12,000 fuel). It does not add separate Happy Coins.','A 1% fuel fee applies if statement-cycle fuel spend exceeds ₹30,000. Monthly category totals cannot test that threshold or compute transaction-level fees, so the shown reward is before this possible fee. Minimum ₹150 transaction and authorized HPCL MID required.'],
   source:'https://www.idfcfirstbank.com/content/dam/idfcfirstbank/pdf/FIRST-Power-plus-Product-Guide-26th-Sept.pdf'},
+
+ {id:'iochdfc', name:'IndianOil HDFC Bank', short:'IndianOil HDFC', bank:'HDFC', cur:'iocFP', fee:500, waiver:50000, status:'open', a:'#e2582b', b:'#3a1508',
+  pools:{IF:{cap:150,label:'IndianOil Fuel Points, 150 a month (250 in the first 6 months)'}, IG:{cap:100,label:'Grocery Fuel Points, 100 a month'}, IB:{cap:100,label:'Bill payment Fuel Points, 100 a month'}},
+  r:Object.assign(base(0.67,'1 Fuel Point per ₹150',['flights','hotels','amazon','flipkart','online','electronics','swiggy','zomato','dining','telecom','offline','upi']),{
+   fuel:[{r:5,pump:'iocl',via:'5% back in Fuel Points at IndianOil; 150 points a month after the first 6 months',p:{IF:5}}],
+   grocery:[{r:5,via:'5% back in Fuel Points on groceries; 100 points a month',p:{IG:5}},{r:0.67,via:'1 Fuel Point per ₹150'}],
+   utilities:[{r:5,via:'5% back in Fuel Points on bill payments; 100 points a month',p:{IB:5}},{r:0.67,via:'1 Fuel Point per ₹150'}]
+  }),
+  perks:'Free IndianOil fuel from points (₹0.96 a point via XtraRewards); 1% surcharge waiver up to ₹250 a cycle',
+  notes:['The 5% stops at 150 Fuel Points a month (about ₹3,000 of fuel) after the first 6 months; 250 points before that.','Points are worth ₹0.96 only as IndianOil fuel; as statement credit they are worth ₹0.20.','Fee of ₹500 is from comparison sites; HDFC\'s page lists the ₹50,000 first-year renewal waiver but leaves the fee blank.'],
+  source:'https://hdfcbank.com/personal/credit_card/indianOil-hdfc-bank-credit-card'},
 
  {id:'axisioilprem', name:'Axis IndianOil Premium', short:'IOCL Premium', bank:'Axis', cur:'axisFuel', fee:1000, waiver:100000, status:'open', a:'#4b1a36', b:'#170714', fx:4.13,
   pools:{IO:{cap:600,label:'IOCL accelerated EDGE Miles, 600/month'}},
@@ -1983,6 +2057,12 @@ CARDS.push(
 const DIRECTORY = [
 ];
 
+/* Fuel surcharge waivers: shown on the fuel rule, never added to the reward value (most cards waive it; counting it would favour fuel cards unfairly) */
+(() => {
+  const SW = { rblxtra:'₹200 a month', octane:'₹100 a cycle, fills up to ₹4,000', bpclsbi:'₹100 a cycle', axisiocl:'₹50 a cycle', energie:'₹100 a statement, fills of ₹400–₹5,000', icicihpcl:'fills of ₹400–₹4,000', iochdfc:'₹250 a cycle, fills from ₹400' };
+  for (const id in SW) { const c = CARDS.find(x => x.id === id); if (!c || !c.r.fuel) continue; c.sw = SW[id];
+    c.r.fuel.forEach((t, i) => { if (i === 0 && t.r > 0) t.via += `. Plus 1% surcharge waiver (${SW[id]}), not counted`; }); }
+})();
 /* Jewellery, rent and education rules added October 2026 */
 (() => {
   const C = id => CARDS.find(x => x.id === id);
@@ -2273,12 +2353,12 @@ const TIPS = {
   rail:'IRCTC SBI Card earns only on eligible IRCTC bookings; card class, booking channel and convenience fees matter. Other card rules use an ordinary-spend estimate and can be excluded by the issuer.',
  intl:'Always pay in local currency: dynamic currency conversion costs 2–3.5% on Axis cards and 2% on EPM. HSBC Premier charges 0.99% + GST; Scapia and every IDFC FIRST credit card (since September 2026) charge nothing. Tax collected at source can apply to forex and debit card spends above a yearly threshold; check the current rule before a large trip. The Pay tab compares cash and card options abroad.',
   amazon:'Amazon Pay vouchers no longer earn the SmartBuy accelerator. Amazon e-Pay vouchers on iShop have a 2.5% card processing fee on select card-paid purchases; NetBanking avoids it. Amazon Shopping vouchers still earn 5X on SmartBuy inside the voucher cap.',
-  flipkart:'Flipkart Axis caps 5% at ₹4,000 a quarter; Myntra earns 7.5% with its own cap. Current iShop FAQ lists a 2.5% processing fee for select card-paid Flipkart vouchers, with no fee via NetBanking.',
+  flipkart:'Flipkart SBI and Flipkart Axis both pay 7.5% on Myntra and 5% on Flipkart, each with ₹4,000-a-quarter caps, so two cards double the capped spend. A Myntra order with any gold or silver item loses the SmartBuy bonus. Current iShop FAQ lists a 2.5% processing fee for card-paid Flipkart vouchers.',
   online:'On iShop, Tata CLiQ (₹30k) and Croma (₹1L) vouchers carry no fee. Select Amazon e-Pay, Flipkart and Swiggy Money vouchers have a 2.5% processing fee when paid by card; NetBanking avoids that fee. HSBC Live+ pays 10% on non-marketplace shopping inside its shared cap.',
  electronics:'Croma vouchers on iShop earn 18% on EPM; the SmartBuy Apple store pays 16.7% inside Infinia\'s pool. Stack the bank\'s instant discount, and confirm an EMI conversion keeps the points.',
-  swiggy:'Swiggy HDFC (being phased out; holders move to Swiggy BLCK or ORNGE) needs a ₹249 minimum order for 10%. Swiggy Money vouchers on iShop are now 1X; select card-paid voucher purchases carry a 2.5% processing fee, while NetBanking has no fee.',
- zomato:'Live+ pays 10% on Zomato and quick commerce inside its ₹1,200 shared cap; RuPay Cashback pays 10% inside a ₹400 cap.',
- dining:'Live+ 10% inside its shared cap, plus up to 15% off at partner restaurants. Dineout through Swiggy counts as Swiggy.',
+  swiggy:'Swiggy BLCK (₹1,000) pays 10% on Swiggy, Instamart and Dineout up to ₹1,500 a month; ORNGE (₹500) pays 5% inside a ₹1,500 cap shared with online. Orders under ₹249 earn only 1%. Old Swiggy HDFC holders are being moved to one of the two. Swiggy Money vouchers on SmartBuy earn the voucher multiplier on Infinia and Regalia Gold.',
+ zomato:'Eternal SBI (from 22 Oct 2026) takes 10% off Zomato, District and Bistro up to ₹2,000 a month, and 5% off other Blinkit orders. Live+ pays 10% on Zomato and quick commerce inside its ₹1,200 shared cap; RuPay Cashback 10% inside ₹400. Zepto is not an Eternal partner.',
+ dining:'EazyDiner IndusInd takes 25% off when you pay through PayEazy at participating restaurants (₹1,000 a bill, ₹2,000 a month, ₹5,000 after ₹30,000 other spend the month before). Live+ pays 10% inside its shared cap. Dineout through Swiggy counts as Swiggy.',
  grocery:'Infinia\'s grocery points stop at ₹60,000 a month; EPM\'s at 1,000 points a cycle.',
   utilities:'HDFC utility reward value is shown before any surcharge. A fee may apply when an individual bill crosses the threshold; the monthly total cannot tell us the bill size or net return.',
  telecom:'Infinia caps telecom at ₹60,000 a month. Amazon Pay ICICI pays 2% on recharges through Amazon Pay.',
@@ -2310,6 +2390,19 @@ const SOURCES = [
 ];
 
 /* ===== Lounges (2026 comparisons; issuers change these often) ===== */
+/* Airport lounge finder: lounges from SBI Card's participating-lounge list (w.e.f. 10 Jan 2026); LoungeOne = Adani's own access app */
+const AIRPORT_LOUNGES = [
+ {code:'BOM', city:'Mumbai', l:[['Adani Lounge','T1 domestic'],['Travel Club','T2 domestic'],['Adani East Lounge','T2 international']], one:true},
+ {code:'DEL', city:'Delhi', l:[['Encalm Lounge','T1 domestic'],['Encalm Lounge','T3 domestic'],['Encalm Lounge','T3 international']], one:true},
+ {code:'BLR', city:'Bengaluru', l:[['080 Domestic Lounge','T1 domestic'],['080 International Lounge','T2 international']], one:true},
+ {code:'HYD', city:'Hyderabad', l:[['Encalm Lounge','domestic'],['Encalm Lounge','international']], one:true},
+ {code:'MAA', city:'Chennai', l:[['Travel Club Lounge','T1 domestic'],['Travel Club Lounge','T2 international']], one:false},
+ {code:'CCU', city:'Kolkata', l:[['Travel Club Lounge','domestic'],['Travel Club Lounge','international']], one:false},
+ {code:'AMD', city:'Ahmedabad', l:[['The Lounge','T1 domestic']], one:true},
+ {code:'PNQ', city:'Pune', l:[['Elysian Lounge','domestic']], one:false},
+ {code:'JAI', city:'Jaipur', l:[], one:true}, {code:'LKO', city:'Lucknow', l:[], one:true}, {code:'GAU', city:'Guwahati', l:[], one:true},
+ {code:'TRV', city:'Thiruvananthapuram', l:[], one:true}, {code:'IXE', city:'Mangaluru', l:[], one:true}, {code:'NMI', city:'Navi Mumbai', l:[], one:true}
+];
 const LOUNGES = [
  {card:'infinia', dom:'Unlimited', intl:'Unlimited (Priority Pass)', guest:'None', rule:'No spend needed; add-ons unlimited too'},
  {card:'dcb', dom:'Unlimited', intl:'Unlimited', guest:'None', rule:'No spend needed'},
@@ -2382,6 +2475,7 @@ const REDEEM = {
  scRP:[['Statement or catalogue','','1.00','1 point = ₹1']],
  kotakAM:[['Kotak Unbox travel','','1.00',''],['Air India (1:1)','1:1','1.2','Best on Air India awards'],['Vouchers','','0.50','Avoid']],
  etihad:[['Etihad Guest award flights','','1.0','Estimate']],
+ iocFP:[['Free IndianOil fuel via XtraRewards','','0.96','1 point = 96 paise'],['Statement or catalogue','','0.20','Avoid']],
  hdfcFreedomCP:[['Statement credit','','0.15','Minimum 3,334 CashPoints; ₹50 fee'],['Catalogue','','0.15','₹99 + tax per redemption']],
  hdfcBizCP:[['Business catalogue','','0.30','Up to ₹0.30'],['SmartBuy flights and hotels','','0.25','Up to 50% of a booking'],['Statement credit','','0.20','Minimum 2,500 CashPoints']],
  sbiRP:[['Statement credit or vouchers','4:1','0.25','Statement credit capped at 60,000 points a month from April 2026']],
@@ -2549,6 +2643,10 @@ const TRICKS = [
  {g:'Avoid losses', t:'Do not pay one card\'s bill with another card or debit card for rewards', d:'Banks exclude card bill payments from rewards; HDFC says so for the Millennia debit card.'},
  {g:'Redeem well', t:'Find the seat before you move points', d:'Transfers to airlines and hotels cannot be reversed. Search award space first (Flights tab lists search tools), then transfer.'},
  {g:'Redeem well', t:'Pool points into one programme', d:'Several bank currencies feed the same programme: HSBC, HDFC (through Finnair) and Axis all reach Avios. The My points page adds up what you could pool.'},
+ {g:'Redeem well', t:'Open airline accounts early', d:'JAL needs the account to be 60 days old before you redeem. Since 2026 British Airways, Iberia, Aer Lingus and Vueling accounts must be 30 days old before Avios can move out to another Avios programme (the old Iberia 90-day rule no longer applies). Open them before you need them.'},
+ {g:'Earn more', t:'Stack a cashback site on top of your card', d:'Clicking through a cashback site such as CashKaro before buying on Amazon, Myntra or similar adds its payout on top of the card reward, as long as you finish in the same session and do not open another coupon site.'},
+ {g:'Earn more', t:'On SmartBuy, pay through PayZapp or the card button', d:'Use the Pay with PayZapp button or a direct card payment; guest checkouts can miss the bonus. Book on SmartBuy only if it is no more than about 10% dearer than other sites; the Accelerate tab checks this for you.'},
+ {g:'Earn more', t:'Big electronics: check instant discounts first', d:'For phones and laptops, the bank\'s instant discount on EMI (HDFC MyEMIShop gives up to ₹10,000) can beat points. HDFC allows one Apple product a quarter to be bought with points.'},
  {g:'Redeem well', t:'Accor is the simple sure thing', d:'An Accor point is worth €0.02 at any Accor hotel, so HSBC points moved 1:1 are worth about ₹2 each with no award search.'},
  {g:'Redeem well', t:'Avoid cash and statement credit redemptions', d:'They usually give ₹0.20–0.50 a point against ₹1–2 through transfers. The My points page ranks every option for each balance.'},
  {g:'Abroad', t:'Pay in local currency, every time', d:'Refuse rupee conversion at shops and ATMs abroad. It typically costs 2–3.5% more on top of your card\'s own markup.'},
@@ -2561,7 +2659,7 @@ const TRICKS = [
 /* ---------- Where each currency is redeemed (entry point only; steps are built per option type) ---------- */
 const REDEEM_WHERE = {
  hdfc:'HDFC Bank NetBanking or the SmartBuy site (sign in with your card), Redeem Reward Points', hdfcRG:'HDFC Bank NetBanking or the SmartBuy site, Redeem Reward Points',
- bobRP:'BOBCARD One app, Rewards', scRP:'SC Mobile app, Rewards', kotakAM:'Kotak app, Kotak Unbox', etihad:'Etihad Guest app or etihad.com',
+ iocFP:'HDFC NetBanking: convert to IndianOil XtraRewards, then redeem at the pump', bobRP:'BOBCARD One app, Rewards', scRP:'SC Mobile app, Rewards', kotakAM:'Kotak app, Kotak Unbox', etihad:'Etihad Guest app or etihad.com',
  hdfcFreedomCP:'HDFC Bank NetBanking, Cards, Redeem Reward Points', hdfcBizCP:'HDFC Bank NetBanking or SmartBuy BizDeals, Redeem Reward Points', phonepeHdfcRP:'HDFC Bank NetBanking or MyCards, Redeem Reward Points',
  neu:'Tata Neu app: NeuCoins apply at checkout on Tata brands', marriott:'Marriott Bonvoy app or marriott.com',
  icici:'ICICI iMobile or NetBanking, Rewards', iciciStd:'ICICI iMobile or NetBanking, Rewards', mmtCash:'MakeMyTrip app or site: myCash applies at checkout',
@@ -6068,7 +6166,7 @@ function liveResHTML() {
     const links = L ? (L.length ? `<div class="chips" style="margin-top:8px">${L.slice(0, 6).map(k => `<a class="chip" href="${esc(k.url)}" target="_blank" rel="noopener nofollow">${esc(k.provider_name)}${k.price && k.price.amount ? ' · ' + esc((k.price.currency === 'INR' ? '₹' : k.price.currency + ' ') + num(k.price.amount)) : ''}</a>`).join('')}</div>` : '<p class="small">No booking links returned; search the airline\'s site.</p>') : '';
     const ways = [];
     const cashBest = f.portal && (!f.earn || f.portal.val >= f.earn.val) ? f.portal : f.earn;
-    if (cashBest) ways.push(`<b>Pay cash:</b> ${esc(cashBest.c.short)}${cashBest === f.portal ? ' on ' + esc(cashBest.lines[0].t.via) : ' on the airline or travel site'}. Earns ${inr(cashBest.val)}, so it costs you ${inr(f.price - cashBest.val)}.`);
+    if (cashBest) ways.push(`<b>Pay cash:</b> ${esc(cashBest.c.short)}${cashBest === f.portal ? ' on ' + esc(String(cashBest.lines[0].t.via).split(/;\s*/)[0]) : ' on the airline or travel site'}. Earns ${inr(cashBest.val)}, so it costs you ${inr(f.price - cashBest.val)}.`);
     const verdict = o => o.usual ? (o.vpp >= o.usual * 1.15 ? '<span class="tag good">Good use</span>' : o.vpp >= o.usual * 0.85 ? '<span class="tag">Fair</span>' : '<span class="tag warn">Pay cash</span>') : '';
     const best = f.popts[0];
     if (best) ways.push(`<b>Pay with points:</b> ${esc(best.text)}. Worth ₹${best.vpp.toFixed(2)} a point${best.kind === 'award' ? ' before award taxes' : ''}${best.usual ? ' (your points are usually worth ₹' + best.usual.toFixed(2) + ')' : ''} ${verdict(best)}${best.bal ? (best.bal >= best.n ? ' You have enough.' : ' You have ' + num(best.bal) + '.') : ''}`);
@@ -6087,7 +6185,7 @@ function liveResHTML() {
       ${ways.slice(1).map(w => `<div class="small" style="margin-top:4px;color:var(--ink-2)">${w}</div>`).join('')}
       ${more.length ? `<details style="margin-top:4px"><summary class="small" style="cursor:pointer;font-weight:600">All points options (${more.length})</summary>${more.map(w => `<div class="small" style="margin-top:6px;color:var(--ink-2)">${w}</div>`).join('')}</details>` : ''}
       <div class="row" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn sm ghost" type="button" data-lv-links="${esc(x.ignav_id)}" ${LV.linksBusy === x.ignav_id ? 'disabled' : ''}>${LV.linksBusy === x.ignav_id ? 'Loading…' : 'Where to book'}</button>${f.price ? `<button class="btn sm ghost" type="button" data-lv-use="${f.price}">Points or cash?</button>` : ''}</div>${links}</div>
-      <div class="num" style="text-align:right">${f.seller ? inr(f.price) + `<div class="small">on ${esc(f.seller.provider_name)}; ${inr(p.amount)} elsewhere</div>` : p.currency === 'INR' ? inr(p.amount) : esc(p.currency + ' ' + num(p.amount))}${f.price && f.eff < f.price - 1 ? `<div class="small pos">${inr(f.eff)} after rewards</div>` : ''}${f.ai ? `<div class="small" style="color:var(--gold-ink,var(--ink-2))">or ${f.ai.est ? '~' : ''}${num(f.ai.pts * Math.max(1, +S.live.adults || 1))} pts + tax</div>` : ''}<div class="small">${p.status === 'verified' ? 'checked' : 'indicative'}</div></div></li>`;
+      <div class="num" style="text-align:right">${f.seller ? inr(f.price) + `<div class="small">on ${esc(f.seller.provider_name)}; ${inr(p.amount)} elsewhere</div>` : p.currency === 'INR' ? inr(p.amount) : esc(p.currency + ' ' + num(p.amount))}${f.price && f.eff < f.price - 1 ? `<div class="small pos">${inr(f.eff)} after rewards</div>` : ''}${f.ai ? `<div class="small" style="color:var(--gold-ink,var(--ink-2))">or ${f.ai.est ? '~' : ''}${num(f.ai.pts * Math.max(1, +S.live.adults || 1))} pts + tax</div>` : ''}<div class="small">${p.status === 'verified' ? 'Price confirmed' : 'Price may change'}</div></div></li>`;
   }).join('');
   const when = R0.observed_at ? new Date(R0.observed_at).toLocaleString('en-IN', { hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'short' }) : '';
   return `${dstrip}${summary}${tabs}${filters}
@@ -6290,11 +6388,31 @@ function changesHTML() {
 
 /* ================= Travel: lounges ================= */
 const feeLabel = (c, l) => l && l.fee ? l.fee : !c.fee ? 'Lifetime free' : '₹' + num(c.fee) + ' + GST' + (c.relWaived ? ', waived for relationship' : '');
+/* At the airport: which lounges, how to get in, and which of your cards qualify */
+function airportHTML() {
+  const A = AIRPORT_LOUNGES.find(x => x.code === S.lngAp) || AIRPORT_LOUNGES[0];
+  const mine = S.held.map(id => LOUNGE_BY[id] && CARD[id] ? { c: CARD[id], l: LOUNGE_BY[id] } : null).filter(x => x && !/^none/i.test(x.l.dom || ''));
+  const appBanks = ['Axis', 'ICICI', 'Kotak'];
+  return `<div class="sheet"><h3 class="h3">At the airport</h3><p class="sub">Pick your departure airport to see its lounges and how your cards get in.</p>
+    <div class="chips scroll" role="group" aria-label="Airport" style="margin-top:10px">${AIRPORT_LOUNGES.map(x => `<button class="chip" type="button" data-lngap="${x.code}" aria-pressed="${x.code === A.code}">${esc(x.city)}</button>`).join('')}</div>
+    ${A.l.length ? `<ul class="roles" style="margin-top:10px">${A.l.map(([n, t]) => `<li style="grid-template-columns:minmax(0,1fr)"><div><b>${esc(n)}</b><div class="what">${esc(t)}</div></div></li>`).join('')}</ul>` : '<p class="small" style="margin-top:10px">Card lounges here are listed in the Adani One app.</p>'}
+    <ul class="small" style="margin:10px 0 0;padding-left:18px">
+      <li>Most banks: show your card at the lounge desk; a ₹2 or similar test charge is authorised and reversed.</li>
+      ${A.one ? `<li><b>Lounges on Adani's LoungeOne platform (Adani and Encalm lounges):</b> Axis, ICICI and Kotak cards need a QR from LoungeOne in the Adani One app first: log in, save the card, pick the airport, show the QR.${mine.some(x => appBanks.includes(x.c.bank)) ? ' <b>This applies to your ' + esc(mine.filter(x => appBanks.includes(x.c.bank)).map(x => x.c.short).join(', ')) + '.</b>' : ''}</li>` : ''}
+      <li>Axis Priority Pass no longer works at domestic lounges in India (since 28 Aug 2026); use the Axis card itself.</li>
+      <li>Spend-linked cards check the previous quarter's spend at the desk, so confirm in your bank app before you fly.</li>
+    </ul>
+    ${S.held.length ? `<p class="small" style="margin-top:10px">${mine.length ? 'Your cards with domestic lounge access: ' + mine.map(x => `<b>${esc(x.c.short)}</b> (${esc(x.l.dom)})`).join(', ') + '.' : 'None of your cards has free domestic lounge access.'}</p>` : ''}
+  </div>`;
+}
 function renderLounge() {
+  const el = $('#lngOut');
+  if (el && !el.dataset.b) { el.dataset.b = 1; el.addEventListener('click', e => { const b = e.target.closest('[data-lngap]'); if (!b) return; S.lngAp = b.dataset.lngap; saveSoon(); const y = window.scrollY; renderLounge(); window.scrollTo(0, y); }); }
   const rows = LOUNGES.map(l => ({ l, c: CARD[l.card] || { id: '', short: l.name, bank: l.bank || '' } })).sort((a, b) => (S.held.includes(b.c.id) - S.held.includes(a.c.id)));
   $('#lngOut').innerHTML = `
   <div class="sheet"><h3 class="h3">Lounge access by card</h3><p class="sub">Your cards first. Unlimited-access cards need no spend; most mid-range cards now tie visits to quarterly spend. Rules change often, so confirm before you travel.</p>
   <div class="tbl-wrap" style="margin-top:10px"><table class="tbl"><thead><tr><th style="min-width:150px">Card</th><th>Annual fee</th><th>Domestic</th><th>International</th><th>Guests</th></tr></thead><tbody>${rows.map(({ l, c }) => `<tr><td>${bankBadge(c.bank)}<b>${esc(c.short)}</b> ${S.held.includes(c.id) ? '<span class="tag good">Yours</span>' : ''}<div class="small">${esc(l.rule)}</div></td><td class="num" style="white-space:nowrap">${esc(feeLabel(c, l))}</td><td>${esc(l.dom)}</td><td>${esc(l.intl)}</td><td>${esc(l.guest)}</td></tr>`).join('')}</tbody></table></div></div>
+  ${airportHTML()}
   <div class="sheet"><h3 class="h3">Picks</h3><ul class="roles" style="margin-top:6px">
     <li style="grid-template-columns:minmax(0,1fr)"><div><b>Family travel: HSBC Premier</b><div class="what">Unlimited for you plus 8 guest visits a year, with no spend condition.</div></div></li>
     <li style="grid-template-columns:minmax(0,1fr)"><div><b>Unlimited without a relationship: Infinia, Diners Black or EPM</b><div class="what">Primary and add-on cards unlimited; guests pay.</div></div></li>
