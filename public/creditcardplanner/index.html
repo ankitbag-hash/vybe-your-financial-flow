@@ -14,17 +14,14 @@
 <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22VybeMoney%20Card%20Planner%22%2C%22short_name%22%3A%22Card%20Planner%22%2C%22start_url%22%3A%22/creditcardplanner/%22%2C%22scope%22%3A%22/creditcardplanner/%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230B0A0F%22%2C%22theme_color%22%3A%22%230B0A0F%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage/svg%2Bxml%2C%253Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%253E%253Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%25230B0A0F%27/%253E%253Crect%20x%3D%2710%27%20y%3D%2718%27%20width%3D%2744%27%20height%3D%2728%27%20rx%3D%275%27%20fill%3D%27%2523D8B676%27/%253E%253Crect%20x%3D%2710%27%20y%3D%2725%27%20width%3D%2744%27%20height%3D%275%27%20fill%3D%27%25230B0A0F%27/%253E%253Crect%20x%3D%2715%27%20y%3D%2736%27%20width%3D%2712%27%20height%3D%274%27%20rx%3D%272%27%20fill%3D%27%25230B0A0F%27/%253E%253C/svg%253E%22%2C%22sizes%22%3A%22any%22%2C%22type%22%3A%22image/svg%2Bxml%22%7D%5D%7D">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,300..700&family=Rozha+One&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,300..700&family=Rozha+One&family=Space+Grotesk:wght@400;500;600;700&display=swap">
 <style>
-/* Design plan, v5 "night lounge"
-   Subject: an Indian premium credit-card desk for a senior professional, used mostly on a phone at night.
-   Direction (from the brief): a dark luxury travel app, warm champagne accent, greeting and search up top,
-   round category chips, a large hero card, a row of scenic feature cards and a bottom tab bar.
-   Colour: obsidian #0B0A0F ground with a violet bias, ivory ink #F4EEE3, champagne #D8B676 for the one
-   accent, jade #6FD0A8 for gains, rose #F29A9A for losses and caps. Card art keeps each card's own metal.
-   Type: Rozha One (Indian Type Foundry) for greetings and rupee figures; Anek Latin (Ek Type, Mumbai) for everything else.
-   Bold element: the ledger card on Home, a black-metal panel with a gold guilloche rosette and the stack fanned on it.
-   Everything else is quiet glass panels. The look is committed dark, whatever the device theme. */
+/* Design plan, v48: four looks over one engine and one saved profile (html[data-ux]).
+   pro      = "night lounge": obsidian ground, champagne accent, Rozha One figures, guilloche ledger (the original look)
+   everyday = warm paper ground, green for gains, wallet score first (default for new visitors)
+   quick    = bright white with a lime highlight and Space Grotesk; merchant-first for students and first jobbers
+   easy     = white, high contrast, large sans type, no motion; three big actions
+   Every look has a light and a dark palette and follows the device setting unless the user picks one. */
 :root{
   --bg:#0B0A0F; --bg-2:#110F16; --panel:#17151D; --panel-2:#1F1C27; --panel-3:#292532;
   --line:rgba(244,238,227,.08); --line-2:rgba(244,238,227,.14); --line-3:rgba(244,238,227,.22);
@@ -820,6 +817,107 @@ details.chg summary,details.faq summary{cursor:pointer}
 @media (max-width:520px){.ben-sum{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ben-sum .sheet{padding:10px}.ben-sum b{font-size:24px}.ben-sum span{font-size:12.5px}}
 .foot .linkbtn{display:inline-block;padding:4px 2px;min-height:24px}
 .chip[aria-pressed="true"] .cs{opacity:1}
+
+/* phone section navigation */
+.wherebar{position:sticky;z-index:19;margin:-12px -16px 0;padding:4px 16px 6px;background:linear-gradient(180deg,var(--bar) 70%,var(--bar0))}
+.wb{display:flex;align-items:center;gap:6px;width:100%;min-height:36px;border:1px solid var(--line-2);background:var(--panel);border-radius:12px;padding:6px 10px;font-size:13.5px;color:var(--ink-3);text-align:left}
+.wb-l{white-space:nowrap;color:var(--acc);font-weight:650}.wb-s{color:var(--ink-4)}
+.wb b{font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.wb-c{margin-left:auto;display:grid;place-items:center;color:var(--ink-3)}.wb-c svg{width:18px;height:18px}
+.totop.sec{background:var(--ink);color:var(--bg);border-color:var(--ink);padding:9px 16px}
+.sec-list{display:flex;flex-direction:column;gap:4px}
+.sec-r{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:left;border:0;background:none;border-radius:12px;padding:12px 12px;font-size:16px;font-weight:600;color:var(--ink);min-height:44px}
+.sec-r.act{background:color-mix(in srgb,var(--a-plan) 0%,var(--panel-2));box-shadow:inset 3px 0 0 var(--gold)}
+.sec-in{display:flex;flex-direction:column;margin:2px 0 8px 14px;border-left:1px solid var(--line-2);padding-left:6px}
+.sec-h2{font-size:15px;font-weight:500;color:var(--ink-2);padding:10px 10px;min-height:40px}
+.sec-h2.here{color:var(--ink);font-weight:650;background:var(--gold-soft)}
+.here-t{font-size:12px;font-weight:600;color:var(--gold-2);white-space:nowrap}
+@media (min-width:1180px){.wherebar{display:none}}
+.wherebar.idle{visibility:hidden;height:0;padding:0;margin-bottom:-6px;overflow:hidden}
+.lv-check{display:grid;gap:4px;margin-top:12px;padding:12px 14px;border-radius:14px;border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);background:var(--gold-soft);font-size:14.5px;color:var(--ink-2)}
+.lv-check b{color:var(--ink)}.lv-ck-l{font-weight:600}
+
+/* ===== v48 looks ===== */
+.tabbar-in{grid-template-columns:repeat(var(--tabs,6),minmax(0,1fr))!important}
+html[data-ux="quick"] .tabbar-in,html[data-ux="everyday"] .tabbar-in{max-width:440px}
+html[data-ux="easy"] .tabbar-in{max-width:400px}
+html[data-ux="easy"] .tabbar a{font-size:14px;font-weight:650}
+/* quick: light */
+html:root[data-ux="quick"]{--display:"Space Grotesk","Anek Latin",system-ui,sans-serif;--sans:"Space Grotesk","Anek Latin",system-ui,sans-serif}
+@media (prefers-color-scheme: light){html:root[data-ux="quick"]:not([data-mode="dark"]){--bg:#F7F7FB;--bg-2:#EFEFF6;--panel:#FFFFFF;--panel-2:#F4F4FA;--panel-3:#E7E6F0;--line:rgba(20,18,31,.10);--line-2:rgba(20,18,31,.16);--line-3:rgba(20,18,31,.28);--ink:#14121F;--ink-2:#3E3A52;--ink-3:#57526C;--ink-4:#57526C;--gold:#14121F;--gold-2:#4136B0;--gold-3:#6A6680;--gold-soft:rgba(158,206,20,.20);--gold-line:rgba(20,18,31,.22);--on-gold:#D4FF4A;--good:#157347;--hero-a:#FFFFFF;--hero-b:#F1F0F8;--bar:rgba(247,247,251,.94);--bar0:rgba(247,247,251,0);--tab-bg:rgba(255,255,255,.94);--sum-bg:rgba(255,255,255,.95);--dock-bg:rgba(255,255,255,.94);--a-home:#4136B0}}
+html:root[data-ux="quick"][data-mode="light"]{--bg:#F7F7FB;--bg-2:#EFEFF6;--panel:#FFFFFF;--panel-2:#F4F4FA;--panel-3:#E7E6F0;--line:rgba(20,18,31,.10);--line-2:rgba(20,18,31,.16);--line-3:rgba(20,18,31,.28);--ink:#14121F;--ink-2:#3E3A52;--ink-3:#57526C;--ink-4:#57526C;--gold:#14121F;--gold-2:#4136B0;--gold-3:#6A6680;--gold-soft:rgba(158,206,20,.20);--gold-line:rgba(20,18,31,.22);--on-gold:#D4FF4A;--good:#157347;--hero-a:#FFFFFF;--hero-b:#F1F0F8;--bar:rgba(247,247,251,.94);--bar0:rgba(247,247,251,0);--tab-bg:rgba(255,255,255,.94);--sum-bg:rgba(255,255,255,.95);--dock-bg:rgba(255,255,255,.94);--a-home:#4136B0}
+@media (prefers-color-scheme: dark){html:root[data-ux="quick"]:not([data-mode="light"]){--bg:#0E0D16;--bg-2:#14131F;--panel:#1A1928;--panel-2:#222132;--panel-3:#2C2B3F;--gold:#C6F432;--gold-2:#D4FF4A;--gold-soft:rgba(198,244,50,.13);--gold-line:rgba(198,244,50,.35);--on-gold:#14121F;--a-home:#C6F432}}
+html:root[data-ux="quick"][data-mode="dark"]{--bg:#0E0D16;--bg-2:#14131F;--panel:#1A1928;--panel-2:#222132;--panel-3:#2C2B3F;--gold:#C6F432;--gold-2:#D4FF4A;--gold-soft:rgba(198,244,50,.13);--gold-line:rgba(198,244,50,.35);--on-gold:#14121F;--a-home:#C6F432}
+/* everyday: warm light with green */
+@media (prefers-color-scheme: light){html:root[data-ux="everyday"]:not([data-mode="dark"]){--gold:#1A7552;--gold-2:#135A3F;--gold-3:#3E8E6C;--gold-soft:rgba(26,117,82,.11);--gold-line:rgba(26,117,82,.34);--on-gold:#FFFFFF;--a-home:#1A7552}}
+html:root[data-ux="everyday"][data-mode="light"]{--gold:#1A7552;--gold-2:#135A3F;--gold-3:#3E8E6C;--gold-soft:rgba(26,117,82,.11);--gold-line:rgba(26,117,82,.34);--on-gold:#FFFFFF;--a-home:#1A7552}
+@media (prefers-color-scheme: dark){html:root[data-ux="everyday"]:not([data-mode="light"]){--gold:#74D3AB;--gold-2:#9BE3C2;--gold-soft:rgba(116,211,171,.13);--gold-line:rgba(116,211,171,.35);--on-gold:#0B0A0F;--a-home:#74D3AB}}
+html:root[data-ux="everyday"][data-mode="dark"]{--gold:#74D3AB;--gold-2:#9BE3C2;--gold-soft:rgba(116,211,171,.13);--gold-line:rgba(116,211,171,.35);--on-gold:#0B0A0F;--a-home:#74D3AB}
+/* easy: high contrast */
+html:root[data-ux="easy"]{--display:"Anek Latin",system-ui,sans-serif}
+@media (prefers-color-scheme: light){html:root[data-ux="easy"]:not([data-mode="dark"]){--bg:#FFFFFF;--bg-2:#F4F6F9;--panel:#FFFFFF;--panel-2:#F2F5F9;--panel-3:#E3E8EF;--line:rgba(0,0,0,.18);--line-2:rgba(0,0,0,.28);--line-3:rgba(0,0,0,.42);--ink:#111111;--ink-2:#222222;--ink-3:#3A3A3A;--ink-4:#3A3A3A;--gold:#0E4D92;--gold-2:#0B3F78;--gold-3:#0E4D92;--gold-soft:rgba(14,77,146,.10);--gold-line:rgba(14,77,146,.42);--on-gold:#FFFFFF;--good:#0B6B3A;--bad:#A1261C;--hero-a:#FFFFFF;--hero-b:#F4F6F9;--bar:rgba(255,255,255,.96);--bar0:rgba(255,255,255,0);--tab-bg:#FFFFFF;--sum-bg:#FFFFFF;--dock-bg:#FFFFFF;--a-home:#0E4D92;--a-pay:#0E4D92;--a-plan:#0B6B3A;--a-cards:#0E4D92;--a-spends:#7A3E00;--a-travel:#6B2C91}}
+html:root[data-ux="easy"][data-mode="light"]{--bg:#FFFFFF;--bg-2:#F4F6F9;--panel:#FFFFFF;--panel-2:#F2F5F9;--panel-3:#E3E8EF;--line:rgba(0,0,0,.18);--line-2:rgba(0,0,0,.28);--line-3:rgba(0,0,0,.42);--ink:#111111;--ink-2:#222222;--ink-3:#3A3A3A;--ink-4:#3A3A3A;--gold:#0E4D92;--gold-2:#0B3F78;--gold-3:#0E4D92;--gold-soft:rgba(14,77,146,.10);--gold-line:rgba(14,77,146,.42);--on-gold:#FFFFFF;--good:#0B6B3A;--bad:#A1261C;--hero-a:#FFFFFF;--hero-b:#F4F6F9;--bar:rgba(255,255,255,.96);--bar0:rgba(255,255,255,0);--tab-bg:#FFFFFF;--sum-bg:#FFFFFF;--dock-bg:#FFFFFF;--a-home:#0E4D92;--a-pay:#0E4D92;--a-plan:#0B6B3A;--a-cards:#0E4D92;--a-spends:#7A3E00;--a-travel:#6B2C91}
+@media (prefers-color-scheme: dark){html:root[data-ux="easy"]:not([data-mode="light"]){--bg:#000000;--bg-2:#0A0A0A;--panel:#111111;--panel-2:#1A1A1A;--panel-3:#262626;--line:rgba(255,255,255,.22);--line-2:rgba(255,255,255,.32);--line-3:rgba(255,255,255,.48);--ink:#FFFFFF;--ink-2:#EDEDED;--ink-3:#D2D2D2;--ink-4:#D2D2D2;--gold:#8EC5FF;--gold-2:#B5D9FF;--gold-soft:rgba(142,197,255,.14);--gold-line:rgba(142,197,255,.45);--on-gold:#000000;--a-home:#8EC5FF}}
+html:root[data-ux="easy"][data-mode="dark"]{--bg:#000000;--bg-2:#0A0A0A;--panel:#111111;--panel-2:#1A1A1A;--panel-3:#262626;--line:rgba(255,255,255,.22);--line-2:rgba(255,255,255,.32);--line-3:rgba(255,255,255,.48);--ink:#FFFFFF;--ink-2:#EDEDED;--ink-3:#D2D2D2;--ink-4:#D2D2D2;--gold:#8EC5FF;--gold-2:#B5D9FF;--gold-soft:rgba(142,197,255,.14);--gold-line:rgba(142,197,255,.45);--on-gold:#000000;--a-home:#8EC5FF}
+html[data-ux="easy"] .sky,html[data-ux="easy"] .guil-slot{display:none}
+html[data-ux="easy"] *,html[data-ux="easy"] *::before,html[data-ux="easy"] *::after{animation:none!important;transition:none!important}
+html[data-ux="easy"] body{font-size:17px}
+html[data-ux="easy"] .small{font-size:15px}html[data-ux="easy"] .sub{font-size:16.5px}
+html[data-ux="quick"] .sky .b1,html[data-ux="quick"] .sky .b2,html[data-ux="quick"] .sky .b3,html[data-ux="everyday"] .sky .b3{display:none}
+/* look switch and chooser */
+.uxpill{border:1px solid var(--line-2);background:var(--panel);color:var(--ink-2);border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:600;min-height:34px;white-space:nowrap}
+.uxopts{display:grid;gap:10px;margin:6px 0 12px}
+.uxopt{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;text-align:left;border:1.5px solid var(--line-2);background:var(--panel);border-radius:16px;padding:12px;color:var(--ink)}
+.uxopt[aria-checked="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.uxopt b{display:block;font-size:16px}.uxopt small{display:block;font-size:13.5px;color:var(--ink-3);line-height:1.35}
+.uxic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:20px;font-weight:700}
+.ux-quick .uxic{background:#E6F9B5;color:#14121F}.ux-everyday .uxic{background:#DDF0E6;color:#1A7552}.ux-pro .uxic{background:#2A2531;color:#EFD8A6}.ux-easy .uxic{background:#DCE8F6;color:#0E4D92}
+.uxbiz{display:flex;gap:10px;align-items:center;font-size:14.5px;color:var(--ink-2);margin:0 0 14px}.uxbiz input{width:20px;height:20px}
+.wsw{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--panel-2);border:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.wsw a{flex:1;text-align:center;white-space:nowrap;padding:9px 12px;border-radius:10px;font-size:14px;font-weight:600;color:var(--ink-3);text-decoration:none}
+.wsw a[aria-current="page"]{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.home-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+/* quick home */
+.qask{margin:2px 0 10px;font-family:var(--display);font-size:clamp(28px,7.6vw,38px);font-weight:700;letter-spacing:-.01em;line-height:1.08}
+.qpay{display:flex;flex-direction:column;gap:10px}
+.qrow{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:8px}
+.qrow .inp{border:2px solid var(--ink);font-size:17px;font-weight:500;min-height:52px}.qamt{border:2px solid var(--ink)!important;min-height:52px}
+.qchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.qchips .chip{min-height:34px;font-size:13.5px}
+.qwin{border-radius:22px;padding:16px;background:#C6F432;color:#14121F}
+.qwin small{font-size:12px;font-weight:700;letter-spacing:.04em;opacity:.8}.qwin .qc{font-size:21px;font-weight:700;margin-top:2px}
+.qwin .qv{font-size:40px;font-weight:700;line-height:1;margin-top:8px}.qwin .qv span{font-size:15px;font-weight:500}
+.qwin .qhow{font-size:13.5px;margin-top:8px;opacity:.85}
+.qwin.none{background:var(--panel-2);color:var(--ink);display:grid;gap:4px}.qwin.none span{font-size:14px;color:var(--ink-2)}
+.qvs{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:14px;background:var(--panel);border:1px solid var(--line);font-size:14.5px}
+.qscore{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-radius:18px;padding:12px 14px;background:#14121F;color:#fff;font-size:14.5px}
+.qscore b{font-size:32px;color:#C6F432;font-weight:700}.qscore span:last-child{margin-left:auto;font-size:20px}
+.qcards{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.qcard-hd{all:unset;cursor:pointer;display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center}
+.qcard-hd b{display:block;font-size:15.5px}.qcard-hd small{color:var(--ink-3);font-size:13px}
+.qgain{margin:10px 0;font-size:14.5px;color:var(--ink-2)}.qgain b{font-size:20px}
+/* everyday home */
+.ev-t{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(28px,7.4vw,40px);line-height:1.08;text-wrap:balance}
+.evscore{display:grid;gap:8px}
+.evrow{display:flex;align-items:baseline;gap:10px}.evn{font-family:var(--display);font-size:56px;line-height:1;color:var(--gold)}
+.evbar{display:block;height:10px;border-radius:5px;background:var(--panel-3);overflow:hidden}.evbar i{display:block;height:100%;background:var(--gold);border-radius:5px}
+.evdo{display:grid;gap:8px}
+.evdo-i{display:grid;gap:3px;text-align:left;border:1px solid var(--line);border-left:5px solid var(--c);background:var(--panel);border-radius:14px;padding:12px 14px;color:var(--ink)}
+.evdo-i b{font-size:15.5px}.evdo-i span{font-size:14px;color:var(--ink-3)}
+/* easy home */
+.ez-t{margin:4px 0 6px;font-size:clamp(28px,8vw,36px);font-weight:700;line-height:1.15}
+.ezbtns{display:grid;gap:12px}
+.ezb{display:flex;align-items:center;gap:14px;text-align:left;border:2px solid var(--ink);background:var(--panel);color:var(--ink);border-radius:18px;padding:18px;font-size:20px;font-weight:650;min-height:72px}
+.ezb span{font-size:26px;width:30px;text-align:center}
+.ezb.p{background:var(--gold);border-color:var(--gold);color:var(--on-gold)}
+.ezans{display:grid;gap:4px;background:var(--gold-soft);border:1px solid var(--gold-line);border-radius:16px;padding:16px;font-size:18px;line-height:1.4;color:var(--ink)}
+.ezans b{font-size:21px}.ezans.light{background:var(--panel-2);border-color:var(--line)}
+/* trust strip */
+ul.trust{list-style:none;margin:4px 0 0;padding:12px 14px;display:flex;flex-wrap:wrap;gap:8px 18px;border:1px solid var(--line);border-radius:16px;background:var(--panel);font-size:13.5px;color:var(--ink-2)}
+ul.trust li::before{content:"✓ ";color:var(--good);font-weight:700}
+@media (max-width:600px){.vhd-r .mode{display:none}}
+.vhd-r{flex-wrap:nowrap}
+.qscore{border:1px solid var(--line-2)}
+html[data-ux="easy"] #v-plan .subnav,html[data-ux="easy"] #v-plan .intro{display:none}
 </style>
 
 
@@ -930,11 +1028,13 @@ details.chg summary,details.faq summary{cursor:pointer}
       <div class="stack" data-mod="offers" id="offOut" hidden></div>
       <div class="stack" data-mod="implement" id="impOut" hidden></div>
     </section>
-    <p class="foot" style="text-align:center;margin-top:22px">Beta · Rates, caps and transfer ratios checked October 2026 and change often; confirm on the bank's page before a large spend. A planning tool, not financial advice.<br><button class="linkbtn" type="button" data-info="privacy">Privacy</button> · <button class="linkbtn" type="button" data-info="terms">Terms</button> · <button class="linkbtn" type="button" data-info="method">How it works</button> · <button class="linkbtn" type="button" data-info="contact">Contact</button> · <button class="linkbtn" type="button" id="installBtn" hidden>Install as an app</button> · <a href="/">Part of VybeMoney</a></p>
+    <p class="foot" style="text-align:center;margin-top:22px">Rates, caps and transfer ratios checked October 2026 and change often; confirm on the bank's page before a large spend. A planning tool, not financial advice.<br><button class="linkbtn" type="button" data-info="privacy">Privacy</button> · <button class="linkbtn" type="button" data-info="terms">Terms</button> · <button class="linkbtn" type="button" data-info="method">How it works</button> · <button class="linkbtn" type="button" data-info="contact">Contact</button> · <button class="linkbtn" type="button" id="installBtn" hidden>Install as an app</button> · <a href="/">Part of VybeMoney</a></p>
   </main>
 </div>
 
 <button class="totop" id="toTop" type="button" hidden aria-label="Back to top">↑ Top</button>
+<dialog class="dlg" id="uxDlg" aria-labelledby="uxT"><div class="dlg-in" id="uxIn"></div></dialog>
+<dialog class="dlg" id="secDlg" aria-labelledby="secT"><div class="dlg-in" id="secIn"></div></dialog>
 <dialog class="dlg" id="infoDlg" aria-labelledby="infoT"><div class="dlg-in" id="infoIn"></div></dialog>
 <dialog class="dlg" id="pickDlg" aria-labelledby="pickT">
   <div class="dlg-in" id="pickIn"></div>
@@ -3366,6 +3466,7 @@ const ENG = (() => {
     if (cfg.held.includes(c.id)) return true;
     if (c.status === 'paused') return false;
     if (c.status === 'gated') return !!cfg.gates[c.gate];
+    if (cfg.feeCap && (c.fee || 0) > cfg.feeCap) return false;
     return true;
   }
 
@@ -3788,7 +3889,7 @@ const DEF = () => ({
   gates: { hdfc: false, icici: false, hsbcPremier: false, axisBurgundy: false, axisInvite: false, business: false },
   mode: 'around', max: 4, val: 'simple', pv: pvPreset('simple'), pump: 'hpcl', jewelBrand: 'unknown', prime: true, hdfcRel: false,
   onb: false, spMode: 'quick', theme: 'system', per: 'm', ltf: {}, stays: {}, pick: {}, sub: { travel: 'points', plan: 'build', pay: 'merchant' }, guide: '', cmp: [], useF: '', live: { from: '', to: '', date: '', ret: '', cabin: 'economy', adults: 1 }, pay: { q: '', key: '', cat: 'offline', amt: 5000, fxSpend: 100000, fxCash: 40000, fxN: 2 }, use: 'portal', bal: {}, prog: {},
-  opts: {}, mode2: '', recentQ: [], monthSeen: '', ts: 0, seenAt: '', cSort: 'bank', scen: [], sample: 0, trkF: 'all', perAsk: 0, cmpView: '', checks: {}, route: { g: 'All', open: 'hotels' }, cy: {}, exp: {}, want: '', trip: { flights: 120000, hotels: 90000, intl: 150000, cash: 0, nights: 5 },
+  opts: {}, mode2: '', ux: '', feeCap: 0, recentQ: [], monthSeen: '', ts: 0, seenAt: '', cSort: 'bank', scen: [], sample: 0, trkF: 'all', perAsk: 0, cmpView: '', checks: {}, route: { g: 'All', open: 'hotels' }, cy: {}, exp: {}, want: '', trip: { flights: 120000, hotels: 90000, intl: 150000, cash: 0, nights: 5 },
   xf: { src: '', amt: 50000, partner: 0 }, fly: { dest: 'europe', fare: 250000, tax: 15000 },
   stay: { rate: 12000, nights: 2, ppv: 2, mcash: 25000, mpts: 40000 },
   off: Object.assign({}, OFFER_PRESETS[0], { pv: 1 }), acc: { portal: 'smartbuy', v: null }
@@ -3831,6 +3932,8 @@ function load() {
   if (!['unknown','tanishq','mia','other','scheme'].includes(d.jewelBrand)) d.jewelBrand = 'unknown';
   if (!(s.v >= 7)) d.per = 'm'; // monthly is the default view from v7
   if (!['', 'easy', 'expert'].includes(d.mode2)) d.mode2 = '';
+  if (!['', 'quick', 'everyday', 'pro', 'easy'].includes(d.ux)) d.ux = '';
+  d.feeCap = Math.max(0, Math.min(100000, +d.feeCap || 0));
   d.v = 7;
   return d;
 }
@@ -4231,10 +4334,11 @@ function show(t, opts) {
   tab = t;
   if (planStale && prev === 'cards' && t !== 'cards') { planStale = false; recomputeLater(); }
   $$('.view').forEach(v => { v.hidden = v.dataset.view !== t; });
-  $$('#tabbar a').forEach(a => { if (a.dataset.tab === t) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  markTab();
   $('#app').classList.toggle('wide', t === 'travel' || t === 'plan' || t === 'pay');
   if (SUBS[t]) showSub(t, S.sub[t], true);
   refresh();
+  wallSwitch(); fillModes();
   if (prev !== t && !opts.boot) { const h1 = $('#v-' + t + ' h1'); if (h1) { h1.setAttribute('tabindex', '-1'); setTimeout(() => h1.focus({ preventScroll: true }), 30); } }
   if (opts.keepScroll) return;
   if (opts.top || prev === t) { if (prev !== t) window.scrollTo(0, 0); }
@@ -4335,7 +4439,109 @@ const EASY_PROG = /Accor|Air India|Marriott|Club ITC|\bITC\b|IHG|Taj|NeuCoins|Ta
 const EXPERT_OPT = /Avios|Qatar|British Airways|Finnair|Iberia|KrisFlyer|Flying Blue|JAL|Asia Miles|Cathay|Etihad|Turkish|Lufthansa|Miles ?& ?More|Qantas|United|Emirates|Thai|Lotusmiles|Vietnam|AirAsia|SpiceJet|Ethiopian|Aeroplan|Malaysia|Enrich|Velocity|Saudia|Virgin|Delta|EVA|Air Canada|Japan/i;
 const easyOpt = o => !EXPERT_OPT.test(o.t || o.p || '') || EASY_PROG.test(o.t || o.p || '');
 const modeToggle = () => `<span class="mode" role="group" aria-label="Detail level"><button type="button" data-mode2="easy" aria-pressed="${!isExpert()}">Simple</button><button type="button" data-mode2="expert" aria-pressed="${isExpert()}">Expert</button></span>`;
-function fillModes() { $$('.modeslot').forEach(s => { s.innerHTML = modeToggle(); }); document.documentElement.classList.toggle('mode-easy', !isExpert()); }
+/* ===== Four looks over one engine and one saved profile =====
+   quick    = students and first job: merchant first, light and bright, cards with modest fees
+   everyday = salaried and families: wallet score and three next steps (the default)
+   pro      = travellers and premium cards: the full night-lounge planner
+   easy     = larger text, fewer screens, plain words, no motion */
+const UX = {
+  quick: { name: 'Quick answers', who: 'Students, first job, 18–27', q: '"Which card right now?"', ic: '⚡' },
+  everyday: { name: 'Everyday planner', who: 'Salaried and families', q: '"Is my wallet right?"', ic: '⌂' },
+  pro: { name: 'Points pro', who: 'Travel, premium cards, transfers', q: 'Every detail', ic: '✈' },
+  easy: { name: 'Easy to read', who: 'Large text, fewer screens, plain words', q: '', ic: 'Aa' }
+};
+const ux = () => S.ux || 'everyday';
+// tab bar per look: [tab it opens, label, icon, views that light it up]
+const TABSETS = {
+  pro: [['home', 'Home', 'home', ['home']], ['cards', 'Cards', 'cards', ['cards']], ['spends', 'Spending', 'spends', ['spends']], ['pay', 'Pay', 'pay', ['pay']], ['plan', 'Optimize', 'plan', ['plan']], ['travel', 'Rewards', 'travel', ['travel']]],
+  everyday: [['home', 'Home', 'home', ['home']], ['pay', 'Pay', 'pay', ['pay']], ['cards', 'Wallet', 'cards', ['cards', 'spends', 'plan']], ['travel', 'Rewards', 'travel', ['travel']]],
+  quick: [['home', 'Pay', 'bolt', ['home', 'pay']], ['cards', 'My cards', 'cards', ['cards', 'spends']], ['plan', 'Best cards', 'star', ['plan']], ['travel', 'Points', 'travel', ['travel']]],
+  easy: [['home', 'Home', 'home', ['home', 'travel']], ['pay', 'Pay', 'pay', ['pay']], ['cards', 'My cards', 'cards', ['cards', 'spends', 'plan']]]
+};
+const TAB_IC = {
+  home: 'M3.5 10.5 12 4l8.5 6.5V20a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z',
+  cards: 'M3 7.5A2.5 2.5 0 0 1 5.5 5h13A2.5 2.5 0 0 1 21 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5zM3 10h18M7 15h3',
+  spends: 'M7 4.5h10M7 9h10M7 4.5h3.2a4.5 4.5 0 0 1 0 9H7l7.5 6.5',
+  pay: 'M4 5.5h16v13H4zM4 9.5h16M8 14.5h2.5M14 14.5h2',
+  plan: 'M9.5 6H20M9.5 12H20M9.5 18H20M4 6l1.2 1.2L7.5 5M4 12l1.2 1.2L7.5 11M4 18l1.2 1.2L7.5 17',
+  travel: 'M12 2.8c.8 0 1.3.9 1.3 2v5.1l7.2 4.2v1.8l-7.2-2.2v4.6l2.2 1.7v1.4L12 20.6l-3.5.8V20l2.2-1.7v-4.6l-7.2 2.2v-1.8l7.2-4.2V4.8c0-1.1.5-2 1.3-2z',
+  bolt: 'M13 2.5 5 13.5h6l-1 8 8-11h-6z',
+  star: 'M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z'
+};
+// views that share one tab get a small switcher at the top
+const WSW = { cards: 'My cards', spends: 'My spending', plan: 'Best fit', pay: 'Pay tools', home: 'Home', travel: 'Points' };
+const wswLabel = t => ux() === 'quick' && t === 'home' ? 'Quick pay' : ux() === 'quick' && t === 'pay' ? 'More pay tools' : ux() === 'easy' && t === 'plan' ? 'Are they good?' : WSW[t];
+const VIEW_TXT = {
+  pro: { pay: ['At the till', 'Pay with the right card'], plan: ['Optimize', 'Best fit for your spending'], travel: ['Rewards', 'Use your points well'] },
+  everyday: { pay: ['Pay', 'Which card should I use?'], plan: ['Wallet', 'Fix my wallet'], travel: ['Rewards', 'Use your points'] },
+  quick: { pay: ['Pay', 'Which card wins this?'], plan: ['Best cards', 'Best cards for you'], travel: ['Points', 'Your points'] },
+  easy: { pay: ['Pay', 'Which card should I pay with?'], plan: ['My cards', 'Are my cards good for me?'], travel: ['Points', 'Use my points'] }
+};
+function tabOwner(t) { const T = TABSETS[ux()]; return (T.find(x => x[3].includes(t)) || T[0])[0]; }
+function renderTabbar() {
+  const T = TABSETS[ux()], bar = $('#tabbar'); if (!bar) return;
+  const n = $('#tbN'), cnt = S.held.length;
+  bar.innerHTML = T.map(([t, l, ic]) => `<a href="#${t}" data-tab="${t}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${TAB_IC[ic]}"/></svg><span>${esc(l)}</span>${t === 'cards' ? `<span class="tb-n" id="tbN"${cnt ? '' : ' hidden'}>${cnt || ''}</span>` : ''}</a>`).join('');
+  bar.style.setProperty('--tabs', T.length);
+  markTab();
+}
+function markTab() { const own = tabOwner(tab); $$('#tabbar a').forEach(a => { if (a.dataset.tab === own) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }); }
+function wallSwitch() {
+  $$('.wsw').forEach(x => x.remove());
+  const own = TABSETS[ux()].find(x => x[3].includes(tab)); if (!own || own[3].length < 2) return;
+  const v = $('#v-' + tab), hd = v && $('.vhd, .home-top', v); if (!hd) return;
+  hd.insertAdjacentHTML('afterend', `<nav class="wsw" aria-label="${esc(own[1])}">${own[3].map(t => `<a href="#${t}" ${t === tab ? 'aria-current="page"' : ''}>${esc(wswLabel(t))}</a>`).join('')}</nav>`);
+}
+function viewText() {
+  const M = VIEW_TXT[ux()];
+  ['pay', 'plan', 'travel'].forEach(t => { const v = $('#v-' + t); if (!v) return; const k = $('.kick', v), h = $('#t-' + t); if (k) k.textContent = M[t][0]; if (h) h.textContent = M[t][1]; });
+}
+const uxPill = () => `<button class="uxpill" type="button" data-uxopen aria-label="Change how the planner looks. Now: ${esc(UX[ux()].name)}">${esc({ quick: 'Quick', everyday: 'Everyday', pro: 'Pro', easy: 'Easy' }[ux()])} <span aria-hidden="true">▾</span></button>`;
+function fillModes() {
+  const lockSimple = ux() === 'quick' || ux() === 'easy';
+  $$('.modeslot').forEach(s => { s.innerHTML = uxPill() + (lockSimple || s.closest('.home-top') ? '' : modeToggle()); });
+  document.documentElement.classList.toggle('mode-easy', !isExpert());
+}
+function applyUx(k, opts) {
+  opts = opts || {};
+  S.ux = k;
+  if (opts.fresh) {
+    S.mode2 = k === 'pro' ? 'expert' : 'easy';
+    S.feeCap = k === 'quick' ? 1500 : 0;
+    if (k === 'easy') S.ts = Math.max(S.ts || 0, 1);
+    if (k === 'quick' && !S.held.length && (!S.preset || S.preset === 'pro')) { S.preset = 'genz'; S.spend = Object.assign({}, PRESETS.genz.s); }
+  }
+  if (k === 'quick' || k === 'easy') S.mode2 = 'easy';
+  document.documentElement.setAttribute('data-ux', k);
+  applyTs(); renderTabbar(); viewText(); fillModes();
+  MKT.clear(); mktKey = ''; computeSP(); for (const kk in dirty) dirty[kk] = true;
+  saveSoon();
+}
+function openUx(first) {
+  const cur = S.ux || 'everyday';
+  $('#uxIn').innerHTML = dlgHead('uxT', first ? 'How should we show things for you?' : 'Change the look', first ? 'Pick one. You can change it any time; your cards and spends stay the same.' : 'Your cards, spends and points stay the same.') +
+    `<div class="uxopts" role="radiogroup" aria-label="Look">${Object.entries(UX).map(([k, u]) => `<button type="button" class="uxopt ux-${k}" role="radio" aria-checked="${k === cur}" data-uxpick="${k}"><span class="uxic" aria-hidden="true">${esc(u.ic)}</span><span><b>${esc(u.name)}</b><small>${esc(u.who)}${u.q ? '. ' + esc(u.q) : ''}</small></span></button>`).join('')}</div>
+    <label class="uxbiz"><input type="checkbox" id="uxBiz" ${S.gates.business ? 'checked' : ''}> I also run a business (GST, business cards)</label>
+    <button class="btn block" type="button" data-uxgo>Continue</button>
+    ${first ? '<button class="linkbtn" type="button" data-uxskip style="display:block;margin:12px auto 0">Skip for now</button>' : ''}`;
+  $('#uxIn').dataset.pick = cur; $('#uxIn').dataset.first = first ? '1' : '';
+  openDlg('uxDlg');
+}
+function bindUx() {
+  $('#uxIn').addEventListener('click', e => {
+    const p = e.target.closest('[data-uxpick]'); if (p) { $('#uxIn').dataset.pick = p.dataset.uxpick; $$('[data-uxpick]').forEach(x => x.setAttribute('aria-checked', String(x === p))); return; }
+    const go1 = e.target.closest('[data-uxgo]'), skip = e.target.closest('[data-uxskip]');
+    if (!go1 && !skip) return;
+    const first = $('#uxIn').dataset.first === '1', k = skip ? 'everyday' : ($('#uxIn').dataset.pick || 'everyday');
+    const biz = $('#uxBiz') && $('#uxBiz').checked;
+    if (biz !== !!S.gates.business) S.gates.business = biz;
+    closeDlg($('#uxDlg'));
+    applyUx(k, { fresh: first || k !== S.ux });
+    track('look_' + k);
+    recomputeLater(() => { show(tab === 'home' || first ? 'home' : tab, { top: true }); if (first && !S.onb && k !== 'quick') openWizard(0); else if (first) { S.onb = true; saveSoon(); } });
+  });
+}
+document.addEventListener('click', e => { if (e.target.closest('[data-uxopen]')) openUx(false); const f = e.target.closest('[data-feecap]'); if (f) { S.feeCap = +f.dataset.feecap; saveSoon(); MKT.clear(); mktKey = ''; computeSP(); recomputeLater(); } });
 const expertMore = (n, what) => n > 0 ? `<p class="xmore">${n} more ${esc(what)} in Expert mode. <button class="linkbtn" type="button" data-mode2="expert">Show them</button></p>` : '';
 function greeting() {
   const h = new Date().getHours();
@@ -4480,8 +4686,112 @@ function shareImage() {
   g.fillStyle = '#9A9184'; g.font = '400 34px system-ui, sans-serif'; g.fillText('Check yours free: vybemoney.co.in/creditcardplanner', 80, 980);
   cv.toBlob(b => { if (!b) return; const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'my-card-score.png'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }, 'image/png');
 }
-document.addEventListener('click', e => { if (e.target.closest('[data-shareimg]')) shareImage(); if (e.target.closest('#toTop')) window.scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' }); if (e.target.closest('a[rel~="sponsored"]')) track('apply'); if (e.target.closest('[data-go="plan"][data-gosub="compare"]')) track('compare'); });
+document.addEventListener('click', e => { if (e.target.closest('[data-shareimg]')) shareImage(); if (e.target.closest('#toTop') && !$('#toTop').classList.contains('sec')) window.scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' }); if (e.target.closest('a[rel~="sponsored"]')) track('apply'); if (e.target.closest('[data-go="plan"][data-gosub="compare"]')) track('compare'); });
+const homeHead = () => { const name = (S.name || '').trim(); return `<div class="home-top"><div><p class="hello-k">${esc(greeting())}${name ? ', ' + esc(name) : ''}</p></div><div class="vhd-r"><span class="modeslot"></span><button class="avatar" type="button" data-settings aria-label="Settings and point values"></button></div></div>`; };
+// the card that wins at a merchant, from the cards you hold (or, with none, the open cards worth getting)
+function quickWin(q, amt) {
+  const hits = q ? findMerchants(q) : [];
+  const m = hits.length ? (hits.find(h => normQ(h[1]) === normQ(q)) || hits[0]) : null;
+  const cat = m ? m[3] : 'offline', key = m ? m[0] : '', ext = m ? m[4] : null;
+  const held = S.held.map(id => CARD[id]).filter(c => c && !c.directoryOnly);
+  const pool = held.length ? held : CARDS.filter(c => c.status === 'open' && ENG.eligible(S, c));
+  const L = merchantCalc(key, cat, amt, ext, false, pool).sort((a, b) => b.val - a.val);
+  return { m, cat, L, mine: !!held.length };
+}
+function quickResHTML() {
+  const P = S.pay, amt = +P.amt || 0, q = (P.q || '').trim();
+  if (!q || !(amt > 0)) return '<p class="small" style="margin:4px 2px 0">Type where you are paying and how much.</p>';
+  const W = quickWin(q, amt), a = W.L[0], b = W.L[1];
+  if (!a || a.val <= 0.5) return `<div class="qwin none"><b>${W.mine ? 'None of your cards earns here' : 'No card earns here'}</b><span>${esc(TIPS[W.cat] || 'Rent, fuel, wallets and tax are often excluded.')}</span></div>`;
+  return `<div class="qwin"><small>${W.mine ? 'USE THIS CARD' : 'BEST CARD TO GET FOR THIS'}</small><div class="qc">${esc(a.c.name)}</div><div class="qv num">${inr(a.val)} <span>back · ${esc(pct(a.val / amt))}</span></div><div class="qhow">${esc((a.lines[0] && a.lines[0].t.via || '').replace(/;.*$/, ''))}</div></div>
+    ${b && b.val > 0.5 ? `<div class="qvs"><span>Next best: ${esc(b.c.short)}</span><b class="num">${inr(b.val)}</b></div>` : ''}
+    <p class="small" style="margin:6px 2px 0">${W.m ? 'Matched ' + esc(W.m[1]) + '. ' : 'Not a known shop, so counted as an everyday spend. '}<button class="linkbtn" type="button" data-go="pay" data-gosub="merchant">Full answer</button></p>`;
+}
+const QK_CHIPS = ['Swiggy', 'Zomato', 'Amazon', 'Flipkart', 'Myntra', 'Blinkit', 'Uber', 'BookMyShow', 'Electricity bill', 'IRCTC train tickets'];
+function quickBestCards(n) {
+  if (!R) return '';
+  const held = S.held.filter(id => CARD[id] && !CARD[id].directoryOnly);
+  const sc = ENG.scorer(S, R.M), base = held.length ? sc(held) : 0;
+  const rows = CARDS.filter(c => c.status === 'open' && ENG.eligible(S, c) && !held.includes(c.id)).map(c => ({ c, g: sc(held.concat(c.id)) - base })).filter(x => x.g > 300).sort((a, b) => b.g - a.g).slice(0, n);
+  if (!rows.length) return '';
+  return `<div class="sec-h"><h2>${held.length ? 'Cards that would add the most' : 'Best cards to start with'}</h2><button class="more" type="button" data-go="plan">See all</button></div>
+    <div class="qcards">${rows.map(x => `<div class="sheet qcard"><button class="qcard-hd" type="button" data-card="${x.c.id}">${artHTML(x.c)}<span><b>${esc(x.c.name)}</b><small>${esc(tileFee(x.c))}</small></span></button><div class="qgain"><b class="num pos">${sinr(x.g)}</b> a year for you, after fees</div>${refOk(x.c) ? `<a class="btn block applyBtn" href="${esc(REF[x.c.id])}" target="_blank" rel="sponsored noopener noreferrer">Apply: ${esc(sinr(x.g))} a year</a><p class="small" style="margin:6px 0 0">Opens ${esc(x.c.bank)} through a partner link that may pay us. It never changes the order.</p>` : ''}</div>`).join('')}</div>`;
+}
+function scoreStrip() {
+  const W = walletScore(); if (!W) return '';
+  const O = R && R.opts, m = O && O.moves && O.moves[0];
+  const to = m ? Math.min(100, Math.round((W.cur + m.g) / Math.max(W.cur + m.g, W.best) * 100)) : 0;
+  return `<button class="qscore" type="button" data-go="plan"><b class="num">${W.pct}</b><span>Your card score out of 100.${m && to > W.pct ? ` One change gets you to ${to}.` : ' You are close to the best.'}</span><span aria-hidden="true">→</span></button>`;
+}
+function homeQuick() {
+  dirty.home = false;
+  const el = $('#v-home'), P = S.pay;
+  el.innerHTML = `${homeHead()}
+  <form class="qpay" id="qPay" autocomplete="off"><h1 class="qask">Paying somewhere?</h1>
+    <div class="qrow"><input class="inp" id="qk-q" list="pn-list2" aria-label="Where are you paying?" placeholder="Swiggy, Amazon, a shop…" value="${esc(P.q || '')}"><datalist id="pn-list2">${MERCHANTS.map(x => `<option value="${esc(x[1])}"></option>`).join('')}</datalist><div class="money qamt"><span aria-hidden="true">₹</span><input id="qk-amt" inputmode="numeric" aria-label="Amount" value="${+P.amt > 0 ? num(P.amt) : ''}"></div></div>
+    <div class="chips qchips">${QK_CHIPS.map(c => `<button class="chip" type="button" data-qkq="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+    <div id="qkRes" aria-live="polite">${quickResHTML()}</div></form>
+  ${scoreStrip()}
+  ${S.held.length ? '' : `<div class="sheet"><h2 class="h3">Add the cards you have</h2><p class="sub">Then every answer uses your own cards.</p><a class="btn sm" href="#cards" style="margin-top:10px">Add my cards</a></div>`}
+  ${quickBestCards(3)}
+  <div class="sheet qmore"><h2 class="h3">More help</h2><div class="chips" style="margin-top:8px"><button class="chip" type="button" data-go="pay" data-gosub="oneoff">A big purchase</button><button class="chip" type="button" data-go="pay" data-gosub="trip">Travel or abroad</button><button class="chip" type="button" data-go="pay" data-gosub="tricks">Money-saving tips</button><button class="chip" type="button" data-go="travel" data-gosub="points">My points</button></div></div>
+  ${trustStrip()}`;
+  fillAvatars(el); fillModes();
+}
+function homeEveryday() {
+  dirty.home = false;
+  const el = $('#v-home'), held = S.held.filter(id => CARD[id]), W = walletScore(), B = R && R.best;
+  const earn = R && R.current && held.length ? R.current.net : B ? B.net : 0;
+  const todo = [];
+  if (R && R.current) {
+    const fw = R.current.per.filter(p => p.c.fee && p.c.waiver && !p.c.relWaived && !p.waived && p.c.fee * 1.18 > 500 && p.c.waiver - p.cnt < p.c.waiver * 0.35).sort((a, b) => (a.c.waiver - a.cnt) / a.c.waiver - (b.c.waiver - b.cnt) / b.c.waiver)[0];
+    if (fw) todo.push({ c: 'var(--a-spends)', t: `${inr(fw.c.waiver - fw.cnt)} more spend a year saves the ${fw.c.short} fee`, d: `Its ${inr(fw.c.fee * 1.18)} fee is waived at ${lakh(fw.c.waiver)} a year. See whether moving spends is worth it`, go: 'plan', sub: 'accelerate' });
+    const ms = []; R.current.per.forEach(p => (p.c.ms || []).forEach(m => { if (m.at > p.cnt && m.at - p.cnt < m.at * 0.3) ms.push({ p, m }); }));
+    ms.sort((a, b) => (a.m.at - a.p.cnt) - (b.m.at - b.p.cnt)).slice(0, 1).forEach(({ p, m }) => todo.push({ c: 'var(--gold)', t: `${inr(m.at - p.cnt)} more to a ${p.c.short} bonus`, d: m.label, go: 'plan', sub: 'accelerate' }));
+  }
+  const today0d = today0();
+  for (const k in S.exp) { const dt = new Date(S.exp[k] + 'T00:00:00'), days = Math.round((dt - today0d) / 864e5); if (CUR[k] && days >= 0 && days <= 90) todo.push({ c: 'var(--a-pay)', t: `${CUR[k].label.replace(/ at \d+:\d+$/, '')} expire in ${days} days`, d: 'See the best way to use them', go: 'travel', sub: 'guide' }); }
+  const mv = R && R.opts && R.opts.moves && R.opts.moves[0];
+  if (mv && mv.g > 1000) todo.push({ c: 'var(--a-plan)', t: `${mv.kind === 'swap' ? 'Swap ' + mv.h.short + ' for ' + mv.c.short : 'Add ' + mv.c.short}: ${sinr(mv.g)} a year`, d: 'Should you? See the details', card: mv.c.id });
+  if (todo.length < 3) todo.push({ c: 'var(--a-plan)', t: 'Paying now?', d: 'Find the right card in two taps', go: 'pay', sub: 'merchant' });
+  if (todo.length < 3) todo.push({ c: 'var(--a-travel)', t: 'Your card benefits', d: 'Lounges, insurance and offers you already have', go: 'travel', sub: 'benefits' });
+  el.innerHTML = `${homeHead()}
+  <h1 class="ev-t">${held.length ? `Your cards earn ${inr(earn)} a year` : B ? `The right cards could earn you ${inr(B.net)} a year` : 'Your card planner'}</h1>
+  ${W ? `<div class="sheet evscore"><div class="evrow"><span class="evn num">${W.pct}</span><span class="small">out of 100 for your spending</span></div><span class="evbar"><i style="width:${W.pct}%"></i></span><p class="small" style="margin:0">${W.gap > 500 ? `${inr(W.gap)} a year still on the table` : 'Your cards already fit your spending well'}</p><button class="btn block" type="button" data-go="plan" data-gosub="build" style="margin-top:10px">${W.gap > 500 ? 'Fix my wallet' : 'See how it is worked out'}</button></div>`
+    : `<div class="sheet"><h2 class="h3">${S.sample ? 'You are looking at a sample' : 'Start with your cards'}</h2><ul class="pts-b"><li>Tap the cards you have, then roughly what you spend.</li><li>We show the best card for every spend and how good your wallet is.</li></ul><a class="btn sm" href="#cards" style="margin-top:10px">Add my cards</a></div>`}
+  <div class="sec-h"><h2>Do these next</h2></div>
+  <div class="evdo">${todo.slice(0, 3).map(x => `<button type="button" class="evdo-i" style="--c:${x.c}" ${x.card ? `data-card="${x.card}"` : `data-go="${x.go}" data-gosub="${x.sub}"`}><b>${esc(x.t)}</b><span>${esc(x.d)}</span></button>`).join('')}</div>
+  ${payNowHTML()}
+  ${monthHTML()}
+  ${changedHTML()}
+  <div class="sec-h"><h2>Easy ways to use points</h2><button class="more" type="button" data-go="travel" data-gosub="guide">See all</button></div>
+  <div class="feat">${[['transfer', 'Air India Maharaja Club', 'Domestic flights', 'Pool HSBC, ICICI and Axis points in one account', 'One-step transfer', 'guide'], ['stay', 'ALL Accor', 'Hotel nights', 'HSBC points move 1:1; an Accor point is worth about ₹2', 'About ₹2 a point', 'stay'], ['europe', 'Bank portals', 'Flights and hotels on points', 'No transfers needed', 'About ₹0.50–₹1 a point', 'fly']].map(([sc, badge, t, d, v, sub]) => `<button class="scene" type="button" data-go="travel" data-gosub="${sub}">${scene(sc)}<span class="shade"></span><span class="badge dark">${esc(badge)}</span><span class="txt"><b>${esc(t)}</b><small>${esc(d)}</small><span class="pts">${esc(v)}</span></span></button>`).join('')}</div>
+  ${trustStrip()}
+  <details class="sheet faq"><summary><b>Common questions</b></summary>${FAQ.map(([q, x]) => `<div class="faq-q"><b>${esc(q)}</b><p>${esc(x)}</p></div>`).join('')}</details>`;
+  fillAvatars(el); fillModes();
+}
+function homeEasy() {
+  dirty.home = false;
+  const el = $('#v-home'), held = S.held.filter(id => CARD[id]);
+  const m = R && R.current && held.length ? R.current.net / 12 : 0, W = walletScore();
+  el.innerHTML = `${homeHead()}
+  <h1 class="ez-t">What would you like to do?</h1>
+  <div class="ezbtns">
+    <button class="ezb p" type="button" data-go="pay" data-gosub="merchant"><span aria-hidden="true">₹</span>Which card should I pay with?</button>
+    <button class="ezb" type="button" data-go="plan" data-gosub="build"><span aria-hidden="true">▣</span>Are my cards good for me?</button>
+    <button class="ezb" type="button" data-go="travel" data-gosub="guide"><span aria-hidden="true">✈</span>Use my points</button>
+  </div>
+  ${held.length ? `<div class="ezans"><b>${W && W.gap > 1000 ? 'Your cards could do better.' : 'Your cards are doing well.'}</b>They give you about ${inr(m)} back each month, after their fees.${W && W.gap > 1000 ? ` Better cards could add about ${inr(W.gap / 12)} a month.` : ''}</div>`
+    : `<div class="ezans"><b>First, tell us your cards.</b>Tap the cards you have. It takes a minute. We never ask for card numbers.<a class="btn" href="#cards" style="margin-top:12px">Add my cards</a></div>`}
+  <div class="ezans light"><b>Good to know</b>Pay your card bill in full every month. Interest costs much more than any reward.</div>
+  ${trustStrip()}`;
+  fillAvatars(el); fillModes();
+}
+const trustStrip = () => `<ul class="trust" aria-label="Your privacy"><li>No bank login, no card numbers</li><li>Your data stays on this device</li><li>Referral fees never change the ranking</li><li><button class="linkbtn" type="button" data-info="method">How every answer is worked out</button></li></ul>`;
 function renderHome() {
+  if (ux() === 'quick') return homeQuick();
+  if (ux() === 'everyday') return homeEveryday();
+  if (ux() === 'easy') return homeEasy();
   dirty.home = false;
   const el = $('#v-home');
   setTimeout(() => { const t = new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10); if (S.seenAt !== t) { S.seenNext = t; } }, 0);
@@ -4553,7 +4863,7 @@ function renderHome() {
   el.innerHTML = `
   <div class="home-top">
     <div><p class="hello-k">${esc(greeting())}</p><h1 class="hello-t">${name ? esc(name) : 'Your card planner'}</h1></div>
-    <button class="avatar" type="button" data-settings aria-label="Settings and point values"></button>
+    <div class="vhd-r"><span class="modeslot"></span><button class="avatar" type="button" data-settings aria-label="Settings and point values"></button></div>
   </div>
   ${payNowHTML()}
   ${ledger}
@@ -4578,23 +4888,70 @@ function renderHome() {
   if (B) lastNet = B.net;
 }
 // On wide screens each tab gets a vertical list of its sections; it reuses the sub-tabs and the section headings.
+// headings of the visible part of a tab, shared by the desktop list and the phone sheet
+function navHeads(v) {
+  const vis = $$('[data-mod]', v).filter(m => !m.hidden), scope = vis.length ? vis : [v], heads = [];
+  scope.forEach(sc => $$('.sec-h h2, .sheet > h2.h3, .sheet > .between > h2.h3, details.acc > summary', sc).forEach(h => { if (h.closest('.sidenav') || h.closest('dialog') || h.closest('.cmp-c') || h.closest('.ben-card') || h.closest('.trk') || h.closest('.wherebar') || h.offsetParent === null) return; if (h.closest('details:not([open])') && h.tagName !== 'SUMMARY') return; if (!h.id) h.id = 'sx-' + Math.random().toString(36).slice(2, 8); heads.push(h); }));
+  return heads.slice(0, 16);
+}
+const headTxt = h => h.textContent.replace(/\s+/g, ' ').trim().replace(/^More detail: .*/, 'More detail').slice(0, 40);
+/* Phones: a slim "you are here" bar under the section buttons, and a Sections pill that opens a bottom sheet */
+const PHONE_NAV = ['cards', 'spends', 'pay', 'plan', 'travel'];
+const TAB_NAME = { home: 'Home', cards: 'Cards', spends: 'Spending', pay: 'Pay', plan: 'Optimize', travel: 'Rewards' };
+const tabName = t => t === 'plan' || t === 'pay' || t === 'travel' ? VIEW_TXT[ux()][t][0] : TAB_NAME[t];
+function phoneNav() {
+  const v = $('#v-' + tab); if (!v) return;
+  const on = innerWidth < 1180 && PHONE_NAV.includes(tab);
+  let wb = $('.wherebar', v);
+  const pill = $('#toTop');
+  if (!on) { if (wb) wb.hidden = true; if (pill) pill.classList.remove('sec'); return; }
+  if (!wb) { wb = document.createElement('div'); wb.className = 'wherebar'; const sn = $('.subnav', v); if (sn) sn.after(wb); else { const hd = $('.vhd', v); if (hd) hd.after(wb); else v.prepend(wb); } }
+  wb.hidden = false;
+  const sn = $('.subnav', v); wb.style.top = sn ? Math.max(0, sn.offsetHeight - 10) + 'px' : '0px';
+  if (pill) { pill.classList.add('sec'); pill.innerHTML = '<span aria-hidden="true">☰</span> Sections'; pill.setAttribute('aria-label', 'Sections on this page'); }
+  whereNow();
+}
+function whereNow() {
+  const v = $('#v-' + tab), wb = v && $('.wherebar', v); if (!wb || wb.hidden) return;
+  const heads = navHeads(v); let cur = null;
+  heads.forEach(h => { if (h.getBoundingClientRect().top < 150) cur = h; });
+  const subB = $('.subnav button[aria-pressed="true"]', v);
+  const lead = subB ? subB.textContent.trim() : tabName(tab);
+  const html = `<button type="button" class="wb" data-secopen aria-label="You are in ${esc(lead)}${cur ? ', ' + esc(headTxt(cur)) : ''}. Open the list of sections"><span class="wb-l">${esc(lead)}</span>${cur ? `<span class="wb-s" aria-hidden="true">›</span><b>${esc(headTxt(cur))}</b>` : '<b>Top</b>'}<span class="wb-c" aria-hidden="true">${icon('chev')}</span></button>`;
+  if (wb.innerHTML !== html) wb.innerHTML = html;
+  wb.classList.toggle('idle', !cur); // nothing to show at the very top
+}
+function openSections() {
+  const v = $('#v-' + tab); if (!v) return;
+  const subs = $$('.subnav button', v), heads = navHeads(v);
+  let cur = null; heads.forEach(h => { if (h.getBoundingClientRect().top < 150) cur = h; });
+  const hl = heads.map(h => `<button type="button" class="sec-r sec-h2${h === cur ? ' here' : ''}" data-jumpclose="${h.id}">${esc(headTxt(h))}${h === cur ? '<span class="here-t">You are here</span>' : ''}</button>`).join('');
+  $('#secIn').innerHTML = dlgHead('secT', tabName(tab), '') + `<div class="sec-list">${subs.length ? subs.map(b => { const act = b.getAttribute('aria-pressed') === 'true'; return `<button type="button" class="sec-r sec-sub${act ? ' act' : ''}" data-subclose="${b.dataset.sub}">${esc(b.textContent)}</button>${act && hl ? `<div class="sec-in">${hl}</div>` : ''}`; }).join('') : `<div class="sec-in">${hl}</div>`}</div><button class="btn ghost block" type="button" data-topclose style="margin-top:14px">↑ Back to top</button>`;
+  openDlg('secDlg');
+}
+window.addEventListener('scroll', debounce(() => whereNow(), 80), { passive: true });
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-secopen]') || (e.target.closest('#toTop') && $('#toTop').classList.contains('sec'))) { e.stopPropagation(); openSections(); return; }
+  const d = $('#secDlg');
+  const j = e.target.closest('[data-jumpclose]'); if (j) { closeDlg(d); const h = document.getElementById(j.dataset.jumpclose); if (h) setTimeout(() => { const y = h.getBoundingClientRect().top + window.scrollY - 120; window.scrollTo({ top: Math.max(0, y), behavior: reduced() ? 'auto' : 'smooth' }); }, 60); return; }
+  const s = e.target.closest('[data-subclose]'); if (s) { closeDlg(d); showSub(tab, s.dataset.subclose); window.scrollTo(0, 0); return; }
+  if (e.target.closest('[data-topclose]')) { closeDlg(d); window.scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' }); }
+}, true);
 function sideNav() {
   const v = $('#v-' + tab); if (!v) return;
+  phoneNav();
   let sn = $('.sidenav', v);
   if (innerWidth < 1180) { if (sn) sn.hidden = true; v.classList.remove('has-side'); return; }
   if (!sn) { sn = document.createElement('nav'); sn.className = 'sidenav'; sn.setAttribute('aria-label', 'On this page'); v.appendChild(sn); }
   sn.hidden = false; v.classList.add('has-side');
   const subs = $$('.subnav button', v);
-  const vis = $$('[data-mod]', v).filter(m => !m.hidden);
-  const scope = vis.length ? vis : [v];
-  const heads = [];
-  scope.forEach(sc => $$('.sec-h h2, .sheet > h2.h3, .sheet > .between > h2.h3, details.acc > summary', sc).forEach(h => { if (h.closest('.sidenav') || h.closest('dialog') || h.closest('.cmp-c') || h.closest('.ben-card') || h.closest('.trk') || h.offsetParent === null) return; if (h.closest('details:not([open])') && h.tagName !== 'SUMMARY') return; if (!h.id) h.id = 'sx-' + Math.random().toString(36).slice(2, 8); heads.push(h); }));
+  const heads = navHeads(v);
   const hl = heads.slice(0, 14).map(h => `<a href="#${tab}" data-jump="${h.id}">${esc(h.textContent.replace(/\s+/g, ' ').trim().replace(/^More detail: .*/, 'More detail').slice(0, 40))}</a>`).join('');
   const html = (subs.length ? `<p class="sn-h">Sections</p>${subs.map(b => `<button type="button" data-sub="${b.dataset.sub}" aria-pressed="${b.getAttribute('aria-pressed')}">${esc(b.textContent)}</button>${b.getAttribute('aria-pressed') === 'true' && hl ? `<div class="sn-in">${hl}</div>` : ''}`).join('')}` : (hl ? `<p class="sn-h">On this page</p><div class="sn-in">${hl}</div>` : ''));
   if (sn.innerHTML !== html) sn.innerHTML = html;
 }
 window.addEventListener('resize', debounce(() => sideNav(), 200));
-window.addEventListener('scroll', debounce(() => { const b = $('#toTop'); if (b) b.hidden = window.scrollY < 1400; }, 120), { passive: true });
+window.addEventListener('scroll', debounce(() => { const b = $('#toTop'); if (b) b.hidden = window.scrollY < (b.classList.contains('sec') ? 260 : 1400); }, 120), { passive: true });
 document.addEventListener('click', e => {
   const j = e.target.closest('[data-jump]'); if (j) { e.preventDefault(); const h = document.getElementById(j.dataset.jump); if (h) { const y = h.getBoundingClientRect().top + window.scrollY - 90; window.scrollTo({ top: Math.max(0, y), behavior: reduced() ? 'auto' : 'smooth' }); } return; }
   const sb = e.target.closest('.sidenav [data-sub]'); if (sb) { const v = sb.closest('.view'); showSub(v.dataset.view, sb.dataset.sub); window.scrollTo(0, 0); }
@@ -4632,6 +4989,10 @@ function runSearch(q) {
 }
 function bindHome() {
   const el = $('#v-home');
+  const qkUpdate = debounce(() => { const r = $('#qkRes'); if (r) r.innerHTML = quickResHTML(); }, 250);
+  el.addEventListener('input', e => { if (e.target.id === 'qk-q') { S.pay.q = e.target.value.slice(0, 60); S.pay.key = ''; saveSoon(); qkUpdate(); } if (e.target.id === 'qk-amt') { const v = parseNum(e.target.value); if (v > 0) S.pay.amt = v; saveSoon(); qkUpdate(); } });
+  el.addEventListener('submit', e => { if (e.target.id === 'qPay') { e.preventDefault(); qkUpdate(); } });
+  el.addEventListener('click', e => { const c = e.target.closest('[data-qkq]'); if (!c) return; S.pay.q = c.dataset.qkq; S.pay.key = ''; const i = $('#qk-q'); if (i) i.value = S.pay.q; saveSoon(); const r = $('#qkRes'); if (r) r.innerHTML = quickResHTML(); track('quick_pay'); });
   el.addEventListener('click', e => { const s = e.target.closest('[data-seg]'); if (s) applySeg(s.dataset.seg); });
   el.addEventListener('submit', e => {
     if (e.target.id !== 'payNow') return;
@@ -4707,7 +5068,7 @@ function renderCards() {
   el.innerHTML = `
   <div class="vhd">
     <div class="vhd-t"><span class="step-pill"><b>1</b>Your cards</span><h1 class="title" id="t-cards">Which cards do you have?</h1><p class="lede">Tap every card you hold. ${CARDS.length} cards from ${new Set(CARDS.map(c => c.bank)).size} banks, rates checked October 2026.</p></div>
-    <button class="avatar" type="button" data-settings aria-label="Settings and point values"></button>
+    <div class="vhd-r"><span class="modeslot"></span><button class="avatar" type="button" data-settings aria-label="Settings and point values"></button></div>
   </div>
   <div class="wallet-strip${S.held.length ? '' : ' empty'}" id="wStrip" aria-label="Your wallet">${walletStrip()}</div>
   <div class="search">${icon('search', 's-ic')}<input id="cardFind" type="search" placeholder="Find a card or bank" aria-label="Find a card or bank" autocomplete="off" spellcheck="false" value="${esc(S.find || '')}"></div>
@@ -4867,7 +5228,7 @@ function renderSpends() {
   el.innerHTML = `
   <div class="vhd">
     <div class="vhd-t"><span class="step-pill"><b>2</b>My spending</span><h1 class="title" id="t-spends">What do you spend?</h1><p class="lede">Each spend shows the best card ${S.held.length ? 'in your wallet' : 'in the recommended stack'} and what it earns. Tap a card to compare.</p></div>
-    <button class="avatar" type="button" data-settings aria-label="Settings and point values"></button>
+    <div class="vhd-r"><span class="modeslot"></span><button class="avatar" type="button" data-settings aria-label="Settings and point values"></button></div>
   </div>
   ${S.held.length ? '' : `<p class="note">No cards in your wallet yet, so these use the recommended stack. <a href="#cards">Add your cards</a> to see your own numbers.</p>`}
   <div>
@@ -5033,7 +5394,7 @@ function openCard(id) {
      ${(c.notes || []).length ? `<ul class="srcs">${c.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
      ${shouldGetHTML(c)}
      <p style="margin:12px 0 0"><button class="btn ghost sm" type="button" data-cmpdlg="${id}">${(S.cmp || []).includes(id) ? 'In comparison: open it' : 'Compare with other cards'}</button></p>
-     ${S.held.includes(id) ? '' : applyHTML(c)}
+     ${S.held.includes(id) || shouldGetHTML(c).includes('applyBtn') ? '' : applyHTML(c)}
      ${sourceUrl ? `<p class="small" style="margin-top:14px"><a href="${esc(sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(sourceLabel)}</a></p>` : ''}`;
   openDlg('cardDlg');
 }
@@ -5049,7 +5410,8 @@ function shouldGetHTML(c) {
   const pay = fee > 0 && gain > 0 ? Math.max(1, Math.round(fee / ((gain + fee) / 12))) : 0;
   return `<div class="sheet sg"><div class="between"><p class="opts-h" style="margin:0">Should I get it?</p><span class="tag ${verdict[0]}">${verdict[1]}</span></div>
     <ul class="pts-b"><li>Adds <b class="num ${gain >= 0 ? 'pos' : 'neg'}">${sinr(gain)}</b> a year to your cards, after its fee.</li>${pay ? `<li>The first-year fee pays back in about ${pay} month${pay === 1 ? '' : 's'}.</li>` : ''}${beats.length ? `<li>It would take over: ${esc(andList(beats.map(x => catShort(x.k.id))))}.</li>` : '<li>None of your spends earns more on it than on your cards today.</li>'}</ul>
-    ${!ENG.eligible(S, c) && c.gate ? `<p class="small" style="margin:6px 0 0">Needs ${esc((GATES[c.gate] || {}).label || 'a relationship')}.</p>` : ''}</div>`;
+    ${!ENG.eligible(S, c) && c.gate ? `<p class="small" style="margin:6px 0 0">Needs ${esc((GATES[c.gate] || {}).label || 'a relationship')}.</p>` : ''}
+    ${gain > 1500 && refOk(c) ? `<a class="btn block applyBtn" href="${esc(REF[c.id])}" target="_blank" rel="sponsored noopener noreferrer" style="margin-top:10px">Apply: ${esc(sinr(gain))} a year for you</a><p class="small" style="margin:6px 0 0">Opens ${esc(c.bank)} through a partner link that may pay us. It never changes the ranking.</p>` : ''}</div>`;
 }
 function bindCard() {
   $('#cardIn').addEventListener('click', e => {
@@ -5070,6 +5432,7 @@ function openSettings() {
   <div class="stack">
     <div class="sheet"><p class="lbl" style="margin:0 0 8px">Appearance</p><div class="chips" role="group" aria-label="Appearance">${[['system', 'Match my phone'], ['light', 'Light'], ['dark', 'Dark']].map(t => `<button class="chip" type="button" data-theme-set="${t[0]}" aria-pressed="${S.theme === t[0]}">${t[1]}</button>`).join('')}</div></div>
     <div class="sheet"><p class="lbl" style="margin:0 0 8px">Text size</p><div class="chips" role="group" aria-label="Text size">${[[0, 'Normal'], [1, 'Larger'], [2, 'Largest']].map(([k, l]) => `<button class="chip" type="button" data-ts="${k}" aria-pressed="${(S.ts || 0) === k}">${l}</button>`).join('')}</div>
+      <p class="lbl" style="margin:14px 0 8px">Look</p><button class="btn ghost sm" type="button" data-uxopen>${esc(UX[ux()].name)}: change</button>
       <p class="lbl" style="margin:14px 0 8px">Detail level</p>${modeToggle()}<p class="small" style="margin:6px 0 0">Simple shows cashback, portals and one-step transfers. Expert adds airline transfers abroad and business-class awards.</p></div>
     <div class="sheet"><label class="lbl" for="nm">Your first name, for the greeting</label><input class="inp" id="nm" data-name autocomplete="given-name" maxlength="24" placeholder="Optional" value="${esc(S.name || '')}"></div>
     <div class="sheet">
@@ -5345,6 +5708,7 @@ function renderBuild() {
     </div>
     <div class="hero-ctrl"><a class="btn ghost sm" href="#cards">Edit cards</a><a class="btn ghost sm" href="#spends">Edit spends</a></div>
   </div>
+  ${S.feeCap ? `<p class="note">Showing cards with an annual fee up to ${inr(S.feeCap)}, so suggestions stay realistic. <button class="linkbtn" type="button" data-feecap="0">Show all cards</button></p>` : ''}
   ${pickNote}
   ${optSheet}
   ${netChartHTML(B)}
@@ -6577,9 +6941,9 @@ function liveResHTML() {
   const priced = all.filter(f => f.price), cheapest = priced.slice().sort((a, b) => a.price - b.price)[0], bestEff = priced.slice().sort((a, b) => a.eff - b.eff)[0], fastest = all.slice().sort((a, b) => (a.dur || 1e9) - (b.dur || 1e9))[0];
   const chip = (grp, v, label) => { const on = LVF[grp].includes(v); return `<button class="chip" type="button" aria-pressed="${on}" data-lv-f="${grp}:${esc(v)}">${esc(label)}</button>`; };
   const D0 = S.live.date, dates = [-3, -2, -1, 0, 1, 2, 3].map(k => { const d = new Date(D0 + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + k); return d.toISOString().slice(0, 10); }).filter(d => d >= today());
-  const dstrip = `<div class="chips scroll" role="group" aria-label="Nearby dates" style="margin-top:12px">${dates.map(d => { const dt = new Date(d + 'T00:00:00Z'); const tp = LV.tp && LV.tp.tag === R0 ? LV.tp.byDay[d] : null; return `<button class="chip" type="button" aria-pressed="${d === D0}" data-lv-day="${d}" ${LV.busy ? 'disabled' : ''}>${dt.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' })}${tp ? ' · from ' + inr(tp.price) : ''}</button>`; }).join('')}</div>`;
+  const dstrip = `<div class="chips scroll" role="group" aria-label="Nearby dates" style="margin-top:12px">${dates.map(d => { const dt = new Date(d + 'T00:00:00Z'); const tp = LV.tp && LV.tp.tag === R0 ? LV.tp.byDay[d] : null; return `<button class="chip" type="button" aria-pressed="${d === D0}" data-lv-day="${d}" ${LV.busy ? 'disabled' : ''}>${dt.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' })}${tp ? ' · ≈' + inr(tp.price) : ''}</button>`; }).join('')}</div>${dates.some(d => LV.tp && LV.tp.tag === R0 && LV.tp.byDay[d]) ? '<p class="small" style="margin:6px 2px 0">≈ prices on dates are earlier sightings on travel sites (up to 2 days old), not live. Tap a date for live fares.</p>' : ''}`;
   const tpDay = LV.tp && LV.tp.tag === R0 ? LV.tp.byDay[D0] : null;
-  const tpLine = tpDay ? `<p class="small" style="margin:10px 0 0">Cheapest seen on travel sites for this date: <b>${inr(tpDay.price)}</b>${tpDay.airline ? ' (' + esc(({ '6E': 'IndiGo', AI: 'Air India', IX: 'Air India Express', SG: 'SpiceJet', QP: 'Akasa Air', UK: 'Vistara', EK: 'Emirates', QR: 'Qatar Airways', EY: 'Etihad', SQ: 'Singapore Airlines' })[tpDay.airline] || (typeof AVIOS_CARRIERS !== 'undefined' && AVIOS_CARRIERS[tpDay.airline]) || tpDay.airline) + ')' : ''}, from Aviasales searches in the last 48 hours. Prices change, so check the live fare with the compare links below the results.</p>` : '';
+  const tpLine = tpDay ? `<p class="small" style="margin:10px 0 0">Cheapest seen on travel sites for this date: <b>${inr(tpDay.price)}</b>${tpDay.airline ? ' (' + esc(({ '6E': 'IndiGo', AI: 'Air India', IX: 'Air India Express', SG: 'SpiceJet', QP: 'Akasa Air', UK: 'Vistara', EK: 'Emirates', QR: 'Qatar Airways', EY: 'Etihad', SQ: 'Singapore Airlines' })[tpDay.airline] || (typeof AVIOS_CARRIERS !== 'undefined' && AVIOS_CARRIERS[tpDay.airline]) || tpDay.airline) + ')' : ''}, from Aviasales searches in the last 48 hours. This is not a live price; use the links above to check today's fare.</p>` : '';
   const summary = tpLine + `<div class="vd-grid" style="margin-top:12px">
     <div><small>Cheapest fare</small><b class="num">${cheapest ? inr(cheapest.price) : '—'}</b><div class="small">${cheapest ? esc(cheapest.air + ' ' + cheapest.dep) : ''}</div></div>
     <div><small>Lowest after rewards</small><b class="num pos">${bestEff && held.length ? inr(bestEff.eff) : '—'}</b><div class="small">${bestEff && held.length ? esc(bestEff.air + ' ' + bestEff.dep) : 'Add your cards to see this'}</div></div>
@@ -6619,15 +6983,16 @@ function liveResHTML() {
       <div class="num" style="text-align:right">${f.seller ? inr(f.price) + `<div class="small">on ${esc(f.seller.provider_name)}; ${inr(p.amount)} elsewhere</div>` : p.currency === 'INR' ? inr(p.amount) : esc(p.currency + ' ' + num(p.amount))}${f.price && f.eff < f.price - 1 ? `<div class="small pos">${inr(f.eff)} after rewards</div>` : ''}${f.ai ? `<div class="small" style="color:var(--gold-ink,var(--ink-2))">or ${f.ai.est ? '~' : ''}${num(f.ai.pts * Math.max(1, +S.live.adults || 1))} pts + tax</div>` : ''}<div class="small">${p.status === 'verified' ? 'Price confirmed' : 'Price may change'}</div></div></li>`;
   }).join('');
   const when = R0.observed_at ? new Date(R0.observed_at).toLocaleString('en-IN', { hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'short' }) : '';
-  return `${dstrip}${summary}${tabs}${filters}
+  const cmpBar = (() => { const F = S.live, o = iata(F.from), d = iata(F.to), dt = (F.date || '').replace(/-/g, ''); if (o.length !== 3 || d.length !== 3 || !dt) return '';
+    const ss = `https://www.skyscanner.co.in/transport/flights/${o.toLowerCase()}/${d.toLowerCase()}/${dt.slice(2)}/${F.ret ? F.ret.replace(/-/g, '').slice(2) + '/' : ''}?adultsv2=${+F.adults || 1}&cabinclass=${F.cabin === 'premium_economy' ? 'premiumeconomy' : F.cabin}`;
+    const gf = `https://www.google.com/travel/flights?q=${encodeURIComponent('Flights from ' + o + ' to ' + d + ' on ' + F.date + (F.ret ? ' returning ' + F.ret : '') + ' ' + (F.cabin || 'economy'))}`;
+    const airs = [...new Set(all.map(f => f.air))].map(a => AIR_SITE[a] ? `<a href="${AIR_SITE[a]}" target="_blank" rel="noopener nofollow">${esc(a)}</a>` : '').filter(Boolean);
+    return `<div class="lv-check"><b>Check before you book</b><span>Travel agents and airline sites are often ₹300–₹800 cheaper than these fares, and may list airlines missing here.</span><span class="lv-ck-l"><a href="${gf}" target="_blank" rel="noopener nofollow">Google Flights</a> · <a href="${ss}" target="_blank" rel="noopener nofollow">Skyscanner</a>${airs.length ? ' · ' + airs.join(' · ') : ''}</span><span class="small">Found a lower fare? Use "Points or cash?" with that amount.</span></div>`; })();
+  return `${dstrip}${cmpBar}${summary}${tabs}${filters}
     ${list.length ? `<ul class="roles" style="margin-top:12px">${rows}</ul>${list.length > shown.length ? `<button class="btn ghost block" type="button" data-lv-more style="margin-top:8px">Show all ${list.length} flights</button>` : ''}` : '<p class="empty">No flights match these filters.</p>'}
-    ${(() => { const F = S.live, o = iata(F.from), d = iata(F.to), dt = (F.date || '').replace(/-/g, ''); if (o.length !== 3 || d.length !== 3 || !dt) return '';
-      const ss = `https://www.skyscanner.co.in/transport/flights/${o.toLowerCase()}/${d.toLowerCase()}/${dt.slice(2)}/${F.ret ? F.ret.replace(/-/g, '').slice(2) + '/' : ''}?adultsv2=${+F.adults || 1}&cabinclass=${F.cabin === 'premium_economy' ? 'premiumeconomy' : F.cabin}`;
-      const gf = `https://www.google.com/travel/flights?q=${encodeURIComponent('Flights from ' + o + ' to ' + d + ' on ' + F.date + (F.ret ? ' returning ' + F.ret : '') + ' ' + (F.cabin || 'economy'))}`;
-      const av = `https://search.aviasales.com/flights/?origin_iata=${o}&destination_iata=${d}&depart_date=${F.date}${F.ret ? '&return_date=' + F.ret : ''}&adults=${Math.min(9, +F.adults || 1)}&children=0&infants=0&trip_class=${F.cabin === 'business' || F.cabin === 'first' ? 1 : 0}&marker=${TP_MARKER}`;
-      return `<p class="small" style="margin:10px 0 0">Compare with travel sites that check many sellers: <a href="${ss}" target="_blank" rel="noopener nofollow">Skyscanner</a> · <a href="${gf}" target="_blank" rel="noopener nofollow">Google Flights</a> · <a href="${av}" target="_blank" rel="noopener nofollow">Aviasales</a> <span class="small">(partner link: we may earn a commission; it never changes the results)</span>. Then use "Points or cash?" with the fare you find.</p>`; })()}
     <p class="small" style="margin:8px 0 0">Total for ${esc(String(S.live.adults))} adult${+S.live.adults > 1 ? 's' : ''}${when ? ', fetched ' + esc(when) : ''}. "After rewards" uses your best card for that fare at ${esc(valNote())}, and assumes this month's portal cap is unused. Bank portal fares can differ slightly from the airline's. Points prices are one-way, per person, from published charts: Air India's route chart (Value seats are limited; Prime applies when they run out) <a href="${AI_AWARD_SRC}" target="_blank" rel="noopener">source</a>, KrisFlyer Saver for Singapore Airlines <a href="${KF_SRC}" target="_blank" rel="noopener">source</a>, and Qatar Privilege Club's partner chart for British Airways, Cathay, JAL, Finnair, Malaysia, SriLankan, Qantas and other partners <a href="${AVIOS_SRC}" target="_blank" rel="noopener">source</a>. Qatar Airways, Emirates, Etihad, IndiGo, Air France-KLM, Lufthansa and most others price awards off the cash fare, so no fixed number is shown. Taxes are extra and award seats must be open on the date. Prices come from one fare feed and the sellers it returns (we check sellers for the 6 cheapest flights), so travel sites with more sellers, offer codes or logged-in prices can be lower. Fares change quickly; the booking site shows the final price.</p>`;
 }
+const AIR_SITE = { 'Akasa Air': 'https://www.akasaair.com', IndiGo: 'https://www.goindigo.in', 'Air India': 'https://www.airindia.com', 'Air India Express': 'https://www.airindiaexpress.com', SpiceJet: 'https://www.spicejet.com' };
 const TP_MARKER = '589797'; // Travelpayouts partner ID (public)
 function renderLive() { const s = $('#liveSheet'); if (s) s.outerHTML = liveFormHTML(); }
 function renderLiveRes() { const r = $('#liveRes'); if (r) { const op = !!r.querySelector('details.lv-filt[open]'); r.innerHTML = liveResHTML(); const d = r.querySelector('details.lv-filt'); if (d && op) d.open = true; } }
@@ -7227,7 +7592,7 @@ function applyTheme() {
 function welcome(done) {
   let seen = false;
   try { seen = sessionStorage.getItem('ccp-welcome') === '1'; sessionStorage.setItem('ccp-welcome', '1'); } catch (e) { seen = false; }
-  if (seen || reduced()) { done(); return; }
+  if (seen || reduced() || ux() !== 'pro' || !S.ux) { done(); return; }
   const deck = [['#2d426c', '#10192c'], ['#34343a', '#101012'], ['#5c1324', '#1a050b'], ['#6d727c', '#2a2d33']];
   const w = document.createElement('div');
   w.className = 'welcome'; w.setAttribute('role', 'presentation');
@@ -7247,9 +7612,10 @@ let installEvt = null;
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; const b = $('#installBtn'); if (b) b.hidden = false; });
 document.addEventListener('click', e => { if (!e.target.closest('#installBtn') || !installEvt) return; installEvt.prompt(); installEvt = null; e.target.closest('#installBtn').hidden = true; });
 function boot() {
-  applyTheme(); applyTs();
+  document.documentElement.setAttribute('data-ux', ux());
+  applyTheme(); applyTs(); renderTabbar(); viewText();
   document.documentElement.style.setProperty('--guil-card', cardPattern());
-  bindDialogs(); bindHome(); bindCards(); bindSpends(); bindOneOff(); bindPay(); bindGuide(); bindLive(); bindDeals(); bindCompare(); bindPick(); bindCard(); bindSettings();
+  bindDialogs(); bindUx(); bindHome(); bindCards(); bindSpends(); bindOneOff(); bindPay(); bindGuide(); bindLive(); bindDeals(); bindCompare(); bindPick(); bindCard(); bindSettings();
   bindBuildOut(); bindRoute(); bindPoints(); bindAcc(); bindOffers(); bindTransfer(); bindFly(); bindStay(); bindImplement(); bindWizard();
   fillAvatars(document); fillModes();
   // shared controls
@@ -7287,7 +7653,7 @@ function boot() {
   // paint first (header, a status line, the welcome), then do the heavy maths
   document.body.classList.add('booting');
   let ready = false, welcomed = false;
-  const finish = () => { if (!S.onb) openWizard(0); };
+  const finish = () => { if (!S.ux) openUx(true); else if (!S.onb && ux() !== 'quick') openWizard(0); };
   welcome(() => { welcomed = true; if (ready) finish(); });
   requestAnimationFrame(() => setTimeout(async () => {
     computeSP();
