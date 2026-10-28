@@ -928,6 +928,72 @@ ul.why-l .num{text-align:right;white-space:nowrap;font-weight:650;color:var(--go
 .roles .why-b li,.why-b ul.pts-b li{display:list-item;border:0;padding:0;margin:0;grid-template-columns:none;background:none}
 .roles .why-b ul.why-l li{display:flex}
 .why-b ul.pts-b{margin-top:10px;font-size:14px}
+/* v52 merchant finder */
+.mer-h{margin:16px 0 0;font-weight:650;font-size:15.5px;color:var(--ink)}
+.mtg{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:14px 8px;margin-top:12px}
+@media (max-width:440px){.mtg{grid-template-columns:repeat(4,minmax(0,1fr))}}@media (max-width:360px){.mtg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.mt{display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;padding:4px 2px;color:var(--ink);text-align:center;border-radius:14px;min-width:0}
+.mt:hover{background:var(--panel-2)}
+.mt-c{--g:var(--gold);display:grid;place-items:center;width:56px;height:56px;border-radius:50%;font-weight:700;font-size:17px;letter-spacing:.02em;color:var(--g);color:color-mix(in srgb,var(--g) 75%,var(--ink));background:var(--panel-2);background:color-mix(in srgb,var(--g) 14%,var(--panel));border:1px solid color-mix(in srgb,var(--g) 40%,transparent)}
+.mt-c.sm{width:38px;height:38px;font-size:13px;flex:none}
+.g-shop{--g:var(--a-pay)} .g-groc{--g:var(--a-plan)} .g-food{--g:var(--a-spends)} .g-fash{--g:var(--a-travel)} .g-fly{--g:var(--a-cards)} .g-stay{--g:var(--a-home)}
+.g-travel{--g:var(--a-cards)} .g-fun{--g:var(--a-travel)} .g-bills{--g:var(--a-pay)} .g-gov{--g:var(--ink-3)} .g-health{--g:var(--a-plan)} .g-jewel{--g:var(--a-home)} .g-fuel{--g:var(--a-spends)}
+.mt-b{margin-top:-12px;position:relative;padding:2px 8px;border-radius:999px;background:var(--good);color:var(--bg);font-size:11.5px;font-weight:700;white-space:nowrap}
+.mt-n{font-size:13px;font-weight:600;line-height:1.25;max-width:100%;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.mt-g{font-size:11.5px;color:var(--ink-3)}
+.azl{list-style:none;margin:0;padding:0}
+.azl li.az-h{font-weight:700;color:var(--ink-3);font-size:13px;padding:10px 4px 2px}
+.azl button{display:grid;grid-template-columns:38px minmax(0,1fr) 18px;gap:12px;align-items:center;width:100%;padding:8px 4px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);text-align:left}
+.azl button b{display:block;font-weight:600;font-size:14.5px}.azl button small{display:block;color:var(--ink-3);font-size:12.5px}
+.azl button svg{transform:rotate(-90deg);color:var(--ink-3);width:16px;height:16px}
+.mer-tabs{position:sticky;top:6px;z-index:5}
+.vd-big{font-size:30px;font-weight:700;margin:4px 0 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.verdict .art{width:96px;flex:none}
+ol.chain{list-style:none;margin:12px 0 0;padding:0;position:relative}
+ol.chain li{position:relative;padding:0 0 14px 30px}
+ol.chain li::before{content:"";position:absolute;left:7px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--good)}
+ol.chain li:not(:last-child)::after{content:"";position:absolute;left:12px;top:18px;bottom:0;border-left:2px dashed var(--line-3)}
+ol.chain .st-k{display:block;font-size:12px;font-weight:700;color:var(--good);letter-spacing:.02em}
+ol.chain b{font-size:15.5px}ol.chain small{display:block;color:var(--ink-3);font-size:13px;line-height:1.45;margin-top:2px}
+/* v52 bell, alerts and tracker */
+.bell{position:relative;flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line-2);background:var(--panel);color:var(--ink-2);padding:0}
+.bell svg{width:21px;height:21px}
+.bell-n{position:absolute;top:-3px;right:-3px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--bad);color:var(--bg);font-size:11px;font-weight:700;line-height:19px;text-align:center}
+ul.alerts{list-style:none;margin:6px 0 0;padding:0}
+li.al{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+li.al:first-child{border-top:0}
+.al-d b{display:block;font-size:15px}.al-d small{display:block;color:var(--ink-3);font-size:12px}
+.al-due .al-d b{color:var(--bad)} .al-warn .al-d b{color:var(--gold-2)} .al-info .al-d b{color:var(--ink-2)}
+.al-t b{display:block;font-weight:600;font-size:14.5px;line-height:1.3}.al-t small{display:block;color:var(--ink-3);font-size:13px;line-height:1.4;margin-top:2px}
+.al-a{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:4px;font-size:13.5px}
+.trk-sum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:720px){.trk-sum{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.trk-sum>div{padding:12px 14px;border-radius:16px;background:var(--panel);border:1px solid var(--line);min-width:0}
+.trk-sum small{display:block;color:var(--ink-3);font-size:12.5px}.trk-sum b{display:block;font-size:18px;font-weight:650;margin:2px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bill{padding:14px 0;border-top:1px solid var(--line)}
+.bill:first-of-type{border-top:0}
+.bill-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.bill-h b{font-weight:600}
+.bill-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px 10px;margin-top:10px;align-items:end}
+.bill-in label{display:grid;gap:4px;font-size:12.5px;color:var(--ink-3);min-width:0}
+.bill-in .inp.sm{min-height:40px;font-size:15px;padding:0 10px}
+.bill-in select.inp.sm{padding-right:28px}
+label.bill-auto{display:flex;align-items:center;gap:8px;min-height:40px;font-size:14px;color:var(--ink-2)}
+label.bill-auto input{width:20px;height:20px;accent-color:var(--gold)}
+.bill-st{margin:8px 0 0;line-height:1.6}
+.xcard{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.xcard .row .inp{flex:1;min-width:0}
+ul.vlist{list-style:none;margin:10px 0 0;padding:0}
+li.vrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-top:1px solid var(--line)}
+li.vrow:first-child{border-top:0}
+li.vrow.used .vr-m b{color:var(--ink-3);text-decoration:line-through}
+.vr-m b{display:block;font-weight:600;font-size:15px}.vr-m small{display:block;color:var(--ink-3);font-size:12.5px;margin-top:2px}
+.vr-v{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:4px}.vr-v b{font-size:16px}.vr-v small{color:var(--ink-3);font-size:12px}
+.vr-a{grid-column:1/-1;display:flex;gap:16px;font-size:13.5px}
+form.vform{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px 12px}
+form.vform label{display:grid;gap:5px;font-size:13px;color:var(--ink-3);min-width:0}
+form.vform .inp{min-height:44px}
+.vform-b{grid-column:1/-1;display:flex;gap:10px}
+#vPaste{min-height:110px;padding:10px 12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
 </style>
 
 
@@ -1000,12 +1066,14 @@ ul.why-l .num{text-align:right;white-space:nowrap;font-weight:650;color:var(--go
         <div class="vhd-r"><span class="modeslot"></span><button class="avatar" type="button" data-settings aria-label="Settings and point values"></button></div>
       </div>
       <div class="subnav" role="group" aria-label="Travel tools">
+        <button type="button" data-sub="track">Tracker</button>
         <button type="button" data-sub="points">My points</button>
         <button type="button" data-sub="benefits">My benefits</button>
         <button type="button" data-sub="guide">Use and transfer</button>
         <button type="button" data-sub="fly">Flights</button>
         <button type="button" data-sub="stay">Hotels</button>
       </div>
+      <div class="stack" data-mod="track" id="trkrOut" hidden></div>
       <div class="stack" data-mod="points" id="ptsOut"></div>
       <div class="stack" data-mod="benefits" id="benOut" hidden></div>
       <div class="stack" data-mod="guide" id="guideOut" hidden></div>
@@ -1045,6 +1113,7 @@ ul.why-l .num{text-align:right;white-space:nowrap;font-weight:650;color:var(--go
 <button class="totop" id="toTop" type="button" hidden aria-label="Back to top">↑ Top</button>
 <dialog class="dlg" id="uxDlg" aria-labelledby="uxT"><div class="dlg-in" id="uxIn"></div></dialog>
 <dialog class="dlg" id="secDlg" aria-labelledby="secT"><div class="dlg-in" id="secIn"></div></dialog>
+<dialog class="dlg" id="alertDlg" aria-labelledby="alertT"><div class="dlg-in" id="alertIn"></div></dialog>
 <dialog class="dlg" id="infoDlg" aria-labelledby="infoT"><div class="dlg-in" id="infoIn"></div></dialog>
 <dialog class="dlg" id="pickDlg" aria-labelledby="pickT">
   <div class="dlg-in" id="pickIn"></div>
@@ -1143,12 +1212,14 @@ const CUR = {
   phonepeHdfcRP:{label:'PhonePe HDFC Reward Points', who:'PhonePe HDFC Uno, Ultimo', simple:1, savvy:1, max:1, how:'1 point = ₹1 as statement credit'},
   hdfcFreedomCP:{label:'HDFC Freedom CashPoints', who:'HDFC Freedom', simple:0.15, savvy:0.15, max:0.15, how:'₹0.15 a CashPoint as statement credit (minimum 3,334, ₹50 fee)'},
   hdfcBizCP:{label:'HDFC BizGrow CashPoints', who:'HDFC BizGrow', simple:0.2, savvy:0.25, max:0.3, how:'₹0.20 against the statement; up to ₹0.25 on SmartBuy flights and hotels, ₹0.30 on the business catalogue'},
-  sbiRP:{label:'SBI Card Reward Points', who:'SimplyCLICK, SimplySAVE, PRIME, ELITE, Reliance PRIME', simple:0.25, savvy:0.25, max:0.25, how:'4 points = ₹1 as statement credit or vouchers'},
+  sbiRP:{label:'SBI Card Reward Points', who:'SimplyCLICK, SimplySAVE, PRIME, ELITE, Reliance PRIME, AURUM', simple:0.25, savvy:0.25, max:0.25, how:'4 points = ₹1 as statement credit or vouchers'},
   axisEdge:{label:'Axis EDGE Reward Points', who:'My Zone, Neo, IndianOil Axis', simple:0.2, savvy:0.2, max:0.2, how:'1 point = ₹0.20 on the EDGE Rewards catalogue, as stated in Axis card terms; ₹99 redemption fee'},
-  iciciStd:{label:'ICICI Reward Points (standard cards)', who:'Coral, Rubyx, Sapphiro', simple:0.25, savvy:0.25, max:0.25, how:'Estimate: about ₹0.25 a point on the ICICI Rewards catalogue or statement credit. ICICI does not publish a value; ₹99 + GST fee per redemption'},
+  iciciStd:{label:'ICICI Reward Points (standard cards)', who:'Coral, Rubyx, Sapphiro, Emeralde', simple:0.25, savvy:0.25, max:0.25, how:'Estimate: about ₹0.25 a point on the ICICI Rewards catalogue or statement credit. ICICI does not publish a value; ₹99 + GST fee per redemption'},
   mmtCash:{label:'MakeMyTrip myCash', who:'MakeMyTrip ICICI', simple:1, savvy:1, max:1, how:'1 myCash = ₹1 off MakeMyTrip bookings only; cannot be cashed out'},
   bobRP:{label:'BOBCARD Reward Points', who:'HPCL ENERGIE BOBCARD', simple:0.25, savvy:0.25, max:0.25, how:'1 point = ₹0.25, as BOBCARD states'},
   scRP:{label:'Standard Chartered reward points', who:'SC Ultimate', simple:1, savvy:1, max:1, how:'1 point = ₹1, as Standard Chartered states'},
+  axisPR:{label:'Axis Primus EDGE Miles', who:'Axis Primus', simple:1, savvy:5, max:8, how:'₹1 a Mile on Travel EDGE; a 1:5 airline transfer ratio is reported but is not in Axis\'s public transfer table, so confirm the partner list with your relationship manager'},
+  indusRP:{label:'IndusInd Reward Points', who:'IndusInd Pioneer Heritage', simple:1, savvy:1, max:1, how:'1 point = ₹1 as cash credit (up to 30,000 points a month); KrisFlyer at 2 points a mile is worth less'},
   kotakAM:{label:'Kotak Solitaire Air Miles', who:'Kotak Solitaire', simple:1, savvy:1.2, max:2, how:'₹1 on Kotak Unbox travel; 1:1 to Air India, 2:1 to Etihad, Qatar, BA and Accor; ₹0.50 on vouchers'},
   etihad:{label:'Etihad Guest miles', who:'BOBCARD Etihad Guest Premium', simple:0.8, savvy:1, max:1.6, how:'Estimate: Etihad and partner award flights; Etihad does not publish a rupee value'},
   iocFP:{label:'IndianOil HDFC Fuel Points', who:'IndianOil HDFC', simple:0.96, savvy:0.96, max:0.96, how:'₹0.96 a point as free IndianOil fuel via XtraRewards; only ₹0.20 as statement credit or catalogue'},
@@ -1160,7 +1231,8 @@ const GATES = {
   icici:{label:'ICICI private banking', need:'ICICI private banking', d:'Emeralde Private Metal and Times Black are invite-only'},
   hsbcPremier:{label:'HSBC Premier', need:'HSBC Premier banking', d:'₹50 lakh with HSBC (₹40 lakh for accounts opened before 2026) or ₹3 lakh net monthly salary credited there'},
   axisBurgundy:{label:'Axis Burgundy', need:'Axis Burgundy banking', d:'₹10 lakh average balance, ₹30 lakh relationship value, or over ₹3 lakh monthly salary credited to Axis'},
-  axisInvite:{label:'Axis Reserve or Olympus invite', need:'an Axis invite', d:'Invite-only Axis cards; Olympus mostly for former Citi Prestige holders'},
+  axisInvite:{label:'Axis Reserve, Olympus or Primus invite', need:'an Axis invite', d:'Invite-only Axis cards; Olympus mostly for former Citi Prestige holders, Primus for Burgundy Private clients'},
+  indusPioneer:{label:'IndusInd Pioneer banking', need:'IndusInd Pioneer banking', d:'₹10 lakh average quarterly balance, or ₹30 lakh relationship value with ₹1 lakh in savings or current'},
   kotakSolitaire:{label:'Kotak Solitaire banking', need:'a Kotak Solitaire invite', d:'Invite-only for Kotak Solitaire banking customers; the fee is nil while you stay in the programme'},
   business:{label:'GST-registered business', need:'a GST-registered business', d:'Needed for HDFC Biz Black and BizGrow'}
 };
@@ -2320,6 +2392,49 @@ CARDS.push(
   source:'https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-solitaire-credit-card/features.html'}
 );
 
+CARDS.push(
+ {id:'emeralde', name:'ICICI Bank Emeralde', short:'ICICI Emeralde', bank:'ICICI', cur:'iciciStd', fee:12000, waiver:1000000, status:'open', a:'#1f5a48', b:'#0a1f19', fx:2.36,
+  pools:{EI:{cap:15000, label:'iShop travel points, 15,000 a month'}},
+  r:Object.assign(base(4,'4 Reward Points per ₹100',['amazon','flipkart','online','electronics','swiggy','zomato','dining','offline','telecom','medical','transport','subscriptions']),{
+   flights:[{r:6,via:'6 points per ₹100 on iShop flights',p:{EI:6}},{r:4,via:'4 points per ₹100 elsewhere'}],
+   hotels:[{r:6,via:'6 points per ₹100 on iShop hotels (ICICI advertises up to 12X; not confirmed, so 6 is used)',p:{EI:6}},{r:4,via:'4 points per ₹100 elsewhere'}],
+   grocery:[{r:4,via:'4 points per ₹100 on up to ₹40,000 a cycle',cap:40000}],
+   utilities:[{r:1,via:'1 point per ₹100 on up to ₹80,000 a cycle',cap:80000}],
+   insurance:[{r:1,via:'1 point per ₹100 on up to ₹80,000 a cycle',cap:80000}],
+   govt:[{r:1,via:'1 point per ₹100; counted as a utility',cap:80000}],
+   intl:[{r:4,fx:1,via:'4 points per ₹100 abroad; 2% + GST markup'}]
+  }),
+  perks:'Not the Emeralde Private Metal. Joining and annual fee ₹12,000 + GST each, annual fee waived at ₹10 lakh; unlimited lounges for the primary card; golf, ₹5,000 birthday voucher, cancellation cover up to ₹12,000 twice a year',
+  notes:['Points are worth about ₹0.25 as statement credit and up to about ₹0.40 on iShop bookings; 6 points move to 1 Air India mile, about ₹0.17. Expect roughly 1–1.6% back.','No points on fuel, rent, cash advances or wallet loads. ICICI does not say whether education earns, so it is left out.','BookMyShow: buy one, get one up to ₹750, 4 times a month, with ₹25,000 of spend the previous quarter. Golf: one round per ₹50,000 spent the previous month, up to 4.','The ₹12,000 + GST joining fee is due even if you spend ₹10 lakh; ask ICICI to waive it on an upgrade.'],
+  source:'https://www.icici.bank.in/personal-banking/cards/credit-card/emeralde-credit-card'},
+
+ {id:'aurum', name:'SBI Card AURUM', short:'AURUM', bank:'SBI', cur:'sbiRP', fee:9999, waiver:1200000, status:'open', a:'#5a4a2a', b:'#1c160b', fx:2.35,
+  r:Object.assign(base(4,'4 Reward Points per ₹100',['flights','hotels','amazon','flipkart','online','electronics','swiggy','zomato','dining','grocery','offline','medical','transport','subscriptions']),{
+   intl:[{r:4,fx:1,via:'4 points per ₹100 abroad; 1.99% + GST markup'}]
+  }),
+  ms:[{at:500000,cash:4000,label:'₹5,000 Tata CLiQ Luxury voucher at ₹5L a year (valued at ₹4,000)'},{at:1000000,cash:7500,label:'₹10,000 Taj voucher at ₹10L a year (valued at ₹7,500)'},{at:1200000,cash:14400,label:'₹1,500 Tata CLiQ voucher for each month with ₹1L of spend (12 a year, valued at ₹1,200 each)'},{at:2000000,cash:16000,label:'₹20,000 Apple voucher at ₹20L a year (valued at ₹16,000)'}],
+  perks:'₹9,999 + GST fee, waived at ₹12 lakh; 40,000 welcome points; unlimited international lounges through DreamFolks and 4 domestic a quarter; BookMyShow tickets worth ₹1,000 a month',
+  notes:['The vouchers are most of the value: at about ₹2 lakh a month the card returns about 3% if you use the Tata CLiQ, Taj and Apple vouchers; below ₹1 lakh a month it is about 1%.','The ₹1,500 monthly voucher needs ₹1 lakh in each month. With your usual month repeated, that means ₹12 lakh a year; a lumpy month can still earn one, which the plan does not count.','SBI\'s FAQ lists the Taj voucher as ₹8,000 at ₹8 lakh while other pages say ₹10,000 at ₹10 lakh; confirm with SBI.','No points on fuel, utilities (telecom included, to be safe), insurance, education, government payments, rent or wallet loads. The 40,000 welcome points are not counted.'],
+  source:'https://www.sbicard.com/en/personal/credit-cards/lifestyle/aurum.page'},
+
+ {id:'pioneerheritage', name:'IndusInd Pioneer Heritage Metal', short:'Pioneer Heritage', bank:'IndusInd', cur:'indusRP', fee:25000, waiver:1000000, status:'gated', gate:'indusPioneer', a:'#3d2f22', b:'#140f0a', fx:0,
+  r:Object.assign(base(1,'1 Reward Point per ₹100 (₹1 each)',['flights','hotels','amazon','flipkart','online','electronics','swiggy','zomato','dining','grocery','telecom','offline','medical','transport','subscriptions']),{
+   intl:[{r:2.5,fx:1,via:'2.5 points per ₹100 abroad; no forex markup reported'}]
+  }),
+  perks:'For IndusInd Pioneer customers; fees vary by offer (reported: ₹90,000 joining plus ₹25,000 a year, or a one-time ₹1.8 lakh + GST); unlimited lounges and golf (4 games and 4 lessons a month)',
+  notes:['Sources disagree on the fee and forex markup. Recent reviews say 0% forex (from 5 Oct 2024) and a ₹25,000 annual fee waived at ₹10 lakh; IndusInd\'s own older page says 1.8% markup. Check your offer letter.','Cash credit is capped at 30,000 points a month.','Wallet loads, EMI and insurance earn nothing; utilities, education, government, rent and fuel are left out because IndusInd does not confirm them.'],
+  source:'https://www.indusind.bank.in/in/en/personal/cards/credit-card/pioneer-heritage-credit-card.html'},
+
+ {id:'primus', name:'Axis Primus', short:'Primus', bank:'Axis', cur:'axisPR', fee:300000, renewPts:15000, status:'gated', gate:'axisInvite', a:'#2b2b2e', b:'#0a0a0b', fx:0,
+  r:Object.assign(base(1,'1 EDGE Mile per ₹100',['flights','hotels','amazon','flipkart','online','electronics','swiggy','zomato','dining','grocery','telecom','utilities','insurance','education','offline','medical','transport','subscriptions']),{
+   intl:[{r:1,fx:1,via:'1 EDGE Mile per ₹100 abroad; no forex markup'}]
+  }),
+  ms:[{at:8000000,pts:60000,label:'15,000 Miles for each calendar quarter with ₹20L of spend (₹80L a year)'},{at:12000000,pts:40000,label:'25,000 a quarter instead at ₹30L a quarter'},{at:20000000,pts:40000,label:'35,000 a quarter instead at ₹50L a quarter'}],
+  perks:'Invite-only for Axis Burgundy Private clients; ₹5 lakh + GST joining fee and ₹3 lakh + GST a year, no spend waiver; 15,000 Miles or a ₹20,000 ITC voucher on renewal; no forex markup; unlimited lounges and golf',
+  notes:['The 1:5 airline transfer ratio often quoted is not in Axis\'s public transfer table; confirm partners and caps with your relationship manager. Points are valued at ₹1 each unless you choose transfers.','The quarterly bonus needs the spend inside one calendar quarter. With your usual month repeated, the plan counts it only when the yearly total reaches four times the quarterly level.','Axis publishes no exclusion list for Primus; rent, fuel and government payments are left out to be safe.','At ₹1 a Mile the card needs over ₹3 crore a year of spend to cover the fee; even at the reported 1:5 ratio it needs about ₹70 lakh.'],
+  source:'https://cardadvisor.in/cards/axis-primus'}
+);
+
 const DIRECTORY = [
 ];
 
@@ -2546,7 +2661,7 @@ const OFFER_PRESETS = [
  {id:'rent', label:'Rent via HSBC Premier (illustration)', card:'premier', pts:3, fee:2, gst:1, fixed:0, disc:0, spend:50000, cap:0, fb:0},
  {id:'tax', label:'Income tax by card', card:'infinia', pts:0, fee:0.85, gst:1, fixed:0, disc:0, spend:100000, cap:0, fb:0}
 ];
-const BASE_R = {infinia:3.33, dcb:3.33, bizblack:3.33, regalia:2.5, epm:3, timesblack:2, travelone:2, premier:3, m4b:6, magnus:6, reserve:7.5, olympus:1, horizon:2, atlas:2, tataneu:1.5, scapia:10, marriott:1.33, amexpt:2, amexplat:2.5, amexmrcc:2, amexgold:2, marquee:9, aviosind:1.5, mayura:3.33};
+const BASE_R = {emeralde:4, aurum:4, pioneerheritage:1, primus:1, infinia:3.33, dcb:3.33, bizblack:3.33, regalia:2.5, epm:3, timesblack:2, travelone:2, premier:3, m4b:6, magnus:6, reserve:7.5, olympus:1, horizon:2, atlas:2, tataneu:1.5, scapia:10, marriott:1.33, amexpt:2, amexplat:2.5, amexmrcc:2, amexgold:2, marquee:9, aviosind:1.5, mayura:3.33};
 
 /* ===== Implementation ===== */
 const PHASES = [
@@ -2680,6 +2795,10 @@ const LOUNGES = [
  {card:'amexplat', dom:'Unlimited', intl:'Unlimited (Priority Pass and Centurion)', guest:'Priority Pass guests', rule:'Closed to new applicants'},
  {card:'reserve', dom:'Unlimited', intl:'Unlimited', guest:'12 domestic and 12 international a year', rule:'Invite only'},
  {card:'olympus', dom:'Unlimited', intl:'Unlimited', guest:'10 domestic and 10 international a year', rule:'Invite only'},
+ {card:'primus', dom:'Unlimited', intl:'Unlimited (Priority Pass)', guest:'12 a year', rule:'Invite only; Priority Pass no longer works at Indian domestic lounges from 28 Aug 2026'},
+ {card:'emeralde', dom:'Unlimited', intl:'Unlimited (Priority Pass)', guest:'None', rule:'No spend needed; primary card only'},
+ {card:'pioneerheritage', dom:'Unlimited', intl:'Unlimited', guest:'Paid, about $27–35 a visit', rule:'Pioneer relationship'},
+ {card:'aurum', dom:'4 a quarter', intl:'Unlimited (DreamFolks)', guest:'1 a quarter', rule:'No spend needed'},
  {card:'m4b', dom:'Unlimited', intl:'Unlimited', guest:'4 domestic and 4 international a year', rule:'Burgundy relationship'},
  {card:'magnus', dom:'Unlimited', intl:'Unlimited', guest:'4 international a year', rule:'Check current spend condition'},
  {card:'marquee', dom:'6 a quarter', intl:'Unlimited', guest:'2 domestic a quarter, 4 international a year', rule:'No spend needed'},
@@ -2707,7 +2826,8 @@ const MOVIES = [
  ['Axis Reserve and Burgundy Private','BOGO up to ₹500 movies, ₹1,000 non-movies, 5 a month','','reserve'],
  ['IDFC FIRST Mayura','BOGO up to ₹500, 2 a month','','mayura'],
  ['Amex Platinum Charge','BOGO up to ₹500, 2 a month, plus popcorn','','amexplat'],
- ['SBI Aurum','4 free tickets a month or ₹1,000 off','',null],
+ ['SBI AURUM','Tickets worth ₹1,000 a month, up to ₹500 a booking','','aurum'],
+ ['ICICI Emeralde','BOGO up to ₹750, 4 a month','Needs ₹25,000 of spend the previous quarter','emeralde'],
  ['IDFC FIRST Private','BOGO up to ₹750, 2 a month, movies, events and F&B','',null],
  ['IndusInd Tiger','BOGO up to ₹500, once in six months','',null]
 ];
@@ -2751,6 +2871,8 @@ const REDEEM = {
  sbiRP:[['Statement credit or vouchers','4:1','0.25','Statement credit capped at 60,000 points a month from April 2026']],
  axisEdge:[['EDGE Rewards catalogue or vouchers','','0.20','₹99 fee per redemption']],
  iciciStd:[['ICICI Rewards catalogue or statement credit','','0.25','Estimate; ICICI does not publish a value. ₹99 + GST per redemption']],
+ axisPR:[['Travel EDGE flights and hotels','','1.00','₹1 a Mile'],['Airline partners','1:5 (reported)','5.0','Not in Axis\'s public transfer table; confirm the partner list and caps with your relationship manager']],
+ indusRP:[['Cash credit','','1.00','Up to 30,000 points a month'],['KrisFlyer','2:1','0.8','Up to 10,000 points a month; worth less than cash']],
  mmtCash:[['MakeMyTrip bookings','','1.00','Only on MakeMyTrip; cannot be cashed out']],
  irctcSbiRP:[['IRCTC train tickets','','1.00','Only on IRCTC bookings'],['Statement credit','4:1','0.25','Avoid']]
 };
@@ -2819,6 +2941,84 @@ const MERCHANTS = [
  ['apollo247','Apollo 24|7 app',['apollo 247','apollo24x7'],'medical'], ['apollopharmacy','Apollo Pharmacy store',['apollo pharmacy'],'medical'], ['netmeds','Netmeds',[],'medical'], ['tata1mg','Tata 1mg',['1mg'],'medical'], ['pharmeasy','PharmEasy',[],'medical'], ['hospital','Hospital or clinic',['doctor','clinic'],'medical'],
  ['netflix','Netflix',[],'subscriptions'], ['spotify','Spotify',[],'subscriptions'], ['youtube','YouTube Premium',['youtube premium'],'subscriptions'], ['hotstar','JioHotstar',['hotstar','disney hotstar'],'subscriptions']
 ];
+
+/* ---------- More merchants (v52) and how they are grouped for browsing ---------- */
+MERCHANTS.push(
+ // fashion and lifestyle stores (counted as in-store spend; buying on the brand's app or site counts as online)
+ ['hm','H&M',['h and m','handm'],'offline'], ['zara','Zara',[],'offline'], ['uniqlo','Uniqlo',[],'offline'], ['nike','Nike',[],'offline'], ['adidas','Adidas',[],'offline'], ['puma','Puma',[],'offline'],
+ ['levis',"Levi's",['levis','levi'],'offline'], ['biba','Biba',[],'offline'], ['trends','Reliance Trends',['trends'],'offline'], ['westside','Westside',[],'offline'], ['pantaloons','Pantaloons',[],'offline'],
+ ['lifestyle','Lifestyle stores',['lifestyle'],'offline'], ['shoppersstop','Shoppers Stop',['shoppers stop'],'offline'], ['maxfashion','Max Fashion',['max'],'offline'], ['decathlon','Decathlon',[],'offline'], ['bata','Bata',[],'offline'],
+ ['ikea','IKEA',[],'offline'], ['pepperfry','Pepperfry',[],'online'], ['urbanladder','Urban Ladder',['urban ladder'],'online'], ['amazonfresh','Amazon Fresh',['amazon fresh'],'amazon'],
+ // food
+ ['kfc','KFC',[],'dining'], ['pizzahut','Pizza Hut',['pizza hut'],'dining'], ['burgerking','Burger King',['burger king'],'dining'], ['subway','Subway',[],'dining'], ['costa','Costa Coffee',['costa'],'dining'],
+ ['barbequenation','Barbeque Nation',['bbq nation','barbeque nation'],'dining'], ['haldirams',"Haldiram's",['haldiram'],'dining'], ['eatsure','EatSure',['eat sure'],'online'],
+ // entertainment
+ ['pvr','PVR INOX',['pvr','inox','pvr inox'],'online'], ['cinepolis','Cinépolis',['cinepolis'],'online'], ['ticketnew','TicketNew',['ticket new'],'online'], ['sonyliv','SonyLIV',['sony liv'],'subscriptions'], ['zee5','ZEE5',['zee 5'],'subscriptions'],
+ ['cultfit','Cult.fit',['cult','cultfit','cure fit'],'online'],
+ // travel, buses and cabs
+ ['redbus','redBus',['red bus'],'transport'], ['abhibus','AbhiBus',['abhi bus'],'transport'], ['klook','Klook',[],'online'], ['mumbaimetro','Mumbai Metro',['metro card','mumbai one'],'transport'],
+ ['lufthansa','Lufthansa',[],'flights'], ['etihad','Etihad Airways',['etihad'],'flights'], ['cathay','Cathay Pacific',['cathay'],'flights'], ['turkish','Turkish Airlines',['turkish'],'flights'], ['thai','Thai Airways',['thai airways'],'flights'],
+ ['treebo','Treebo',[],'hotels'], ['fabhotels','FabHotels',['fab hotels'],'hotels'],
+ // bills
+ ['actfibernet','ACT Fibernet',['act broadband'],'telecom'], ['excitel','Excitel',[],'telecom'], ['lpg','LPG cylinder (Indane, Bharatgas, HP Gas)',['indane','bharatgas','hp gas','gas cylinder'],'utilities'],
+ // government
+ ['passport','Passport Seva fees',['passport'],'govt'], ['vfs','VFS Global visa fees',['vfs','visa fees'],'govt'], ['stampduty','Stamp duty and property registration',['stamp duty','property registration'],'govt'],
+ // health and education
+ ['apollohospital','Apollo Hospitals',['apollo hospital'],'medical'], ['fortis','Fortis Hospital',['fortis'],'medical'], ['manipal','Manipal Hospitals',['manipal'],'medical'], ['narayana','Narayana Health',['narayana'],'medical'],
+ ['lalpath','Dr Lal PathLabs',['lal path labs','lal pathlabs'],'medical'], ['metropolis','Metropolis Labs',['metropolis'],'medical'], ['practo','Practo',[],'medical'], ['aakash','Aakash Institute',['aakash'],'education'],
+ // jewellery
+ ['senco','Senco Gold',['senco'],'jewel',{jBrand:'other'}], ['png','PNG Jewellers',['p n gadgil','png'],'jewel',{jBrand:'other'}], ['bhima','Bhima Jewellers',['bhima'],'jewel',{jBrand:'other'}]
+);
+const MER_GROUPS = [
+ ['all','All'], ['shop','Shopping'], ['groc','Groceries'], ['food','Food'], ['fash','Fashion'], ['fly','Flights'], ['stay','Hotels'], ['travel','Travel and cabs'],
+ ['fun','Entertainment'], ['bills','Bills'], ['gov','Government and tax'], ['health','Health and education'], ['jewel','Jewellery'], ['fuel','Fuel']
+];
+const MER_GROUP = (() => {
+  const byCat = { flights:'fly', hotels:'stay', rail:'travel', transport:'travel', amazon:'shop', flipkart:'shop', online:'shop', electronics:'shop', samsung:'shop', offline:'shop', car:'shop',
+    jewel:'jewel', swiggy:'food', zomato:'food', dining:'food', grocery:'groc', telecom:'bills', utilities:'bills', insurance:'bills', rent:'bills', education:'health', medical:'health', govt:'gov', fuel:'fuel', subscriptions:'fun' };
+  const o = {};
+  MERCHANTS.forEach(m => { o[m[0]] = byCat[m[3]] || 'shop'; });
+  TRAVEL_SITES.forEach(k => { o[k] = 'travel'; });
+  ['myntra','ajio','hm','zara','uniqlo','nike','adidas','puma','levis','biba','trends','westside','pantaloons','lifestyle','shoppersstop','maxfashion','bata','mands'].forEach(k => { o[k] = 'fash'; });
+  ['instamart','zepto','blinkit','amazonfresh'].forEach(k => { o[k] = 'groc'; });
+  ['bookmyshow','pvr','cinepolis','ticketnew','district','cultfit','klook'].forEach(k => { o[k] = 'fun'; });
+  ['lenskart','tata1mg','netmeds','pharmeasy','apollo247'].forEach(k => { o[k] = 'health'; });
+  ['irctc','uber','ola','rapido'].forEach(k => { o[k] = 'travel'; });
+  return o;
+})();
+// the first eight shown for each group, most used first
+const MER_POPULAR = {
+ all:['amazon','flipkart','swiggy','zomato','mmt','airindia','taj','myntra'],
+ shop:['amazon','flipkart','croma','tatacliq','nykaa','reliancedigital','apple','ikea'],
+ groc:['bigbasket','blinkit','zepto','instamart','dmart','jiomart','amazonfresh','reliancesmart'],
+ food:['swiggy','zomato','mcdonalds','kfc','dominos','starbucks','pizzahut','barbequenation'],
+ fash:['myntra','ajio','hm','zara','nike','puma','westside','levis'],
+ fly:['airindia','indigo','akasa','airindiaexpress','emirates','qatarairways','singaporeair','lufthansa'],
+ stay:['taj','marriott','itc','accor','hyatt','oberoi','radisson','ihg'],
+ travel:['mmt','cleartrip','irctc','uber','ola','redbus','easemytrip','rapido'],
+ fun:['bookmyshow','pvr','district','cinepolis','netflix','hotstar','spotify','cultfit'],
+ bills:['airtel','jio','electricity','tataplay','insurance','lpg','actfibernet','vi'],
+ gov:['incometax','passport','vfs','stampduty'],
+ health:['apollohospital','lalpath','lenskart','fortis','apollo247','tata1mg','schoolfees','practo'],
+ jewel:['tanishq','caratlane','kalyan','malabar','joyalukkas','senco','png','bhima'],
+ fuel:['indianoil','hpcl','bpcl','shell','nayara']
+};
+/* Where a merchant sells gift vouchers you can buy first and then spend at the merchant.
+   sb = HDFC SmartBuy (GyFTR/Woohoo); is = ICICI iShop; sw = Amex ShopWise (existing holders); gy = GyFTR's own store, % off.
+   'check' = the brand is usually listed but not confirmed on that portal today. Discounts on GyFTR change daily. */
+const VPLAT = {
+ sb:{name:'HDFC SmartBuy', short:'SmartBuy', url:'https://offers.smartbuy.hdfcbank.com/', re:/SmartBuy/, how:'Buy the brand voucher on SmartBuy with your HDFC card, then pay the merchant with the voucher.', cap:'Voucher bonus is capped at 3,000 points a month on Infinia, Diners Black and Regalia Gold, and 1,000 on most other HDFC cards (from 1 Jul 2026); after that vouchers earn base points.'},
+ is:{name:'ICICI iShop', short:'iShop', url:'https://www.icici.bank.in/ishop', re:/iShop/, how:'Buy the voucher on iShop with your ICICI card, then pay the merchant with it.', cap:'Monthly limits: Amazon ₹12,000, Flipkart ₹12,000, Tata CLiQ ₹30,000, Croma ₹1 lakh, BigBasket and Blinkit ₹2,000. Amazon, Flipkart and Swiggy vouchers paid by card carry a 2.5% fee (none through NetBanking).'},
+ sw:{name:'Amex ShopWise', short:'ShopWise', url:'https://www.americanexpress.com/in/', re:/ShopWise/, how:'Buy the voucher on ShopWise with your Amex card, then pay the merchant with it.', cap:'For existing Amex cardholders; Amex has paused new applications.'},
+ gy:{name:'GyFTR', short:'GyFTR', url:'https://www.gyftr.com/', re:null, how:'Buy the voucher at a discount on GyFTR with any card, then pay the merchant with it. You earn the discount plus your card\'s normal points on what you pay.', cap:'Discounts change daily; check the price at checkout.'}
+};
+const VOUCHER_AT = {
+ amazon:{sb:1, is:1, sw:1}, flipkart:{sb:1, is:1, sw:1}, myntra:{sb:1, gy:2}, swiggy:{sb:1, is:1, sw:1}, instamart:{sb:1}, zomato:{sb:1, sw:1, gy:1}, blinkit:{sb:1, is:1}, zepto:{sb:1, gy:4},
+ bigbasket:{sb:1, is:1, gy:3}, tatacliq:{is:1}, croma:{is:1, sb:'check', gy:2}, jiomart:{gy:4}, ajio:{sb:'check', gy:5}, westside:{sb:'check', gy:2}, hotstar:{gy:7}, sonyliv:{gy:35}, zee5:{gy:23},
+ eatsure:{gy:12}, barbequenation:{sb:'check', gy:5}, mmt:{sb:'check', gy:6.5}, cleartrip:{sb:'check', gy:6.5}, klook:{gy:8}, nykaa:{sb:'check', gy:6.5}, decathlon:{sb:'check', gy:4},
+ reliancedigital:{sb:'check'}, pvr:{sb:'check'}, bookmyshow:{sb:'check'}, uber:{sb:'check'}, lifestyle:{sb:'check'}, pantaloons:{sb:'check'}, shoppersstop:{sb:'check'}, hm:{sb:'check'}, levis:{sb:'check'},
+ puma:{sb:'check'}, nike:{sb:'check'}, adidas:{sb:'check'}, starbucks:{sb:'check'}, dominos:{sb:'check'}, kfc:{sb:'check'}, pizzahut:{sb:'check'}, burgerking:{sb:'check'}, lenskart:{sb:'check'}, taj:{sb:'check'}, apollopharmacy:{sb:'check'}
+};
 
 /* Brand-only and portal tags on existing card rules. [card, category, rule index, merchants] */
 (function () {
@@ -2940,7 +3140,7 @@ const REDEEM_WHERE = {
  icici:'ICICI iMobile or NetBanking, Rewards', iciciStd:'ICICI iMobile or NetBanking, Rewards', mmtCash:'MakeMyTrip app or site: myCash applies at checkout',
  hsbc:'HSBC India app or NetBanking, Rewards', axisRP:'Axis Mobile app or Travel EDGE, Rewards', axisM:'Axis Mobile app or Travel EDGE, Rewards',
  axisOL:'Axis Mobile app or Travel EDGE, Rewards', axisHZ:'Axis Mobile app or Travel EDGE, Rewards', axisEM:'Axis Mobile app or Travel EDGE, Rewards',
- axisEdge:'Axis Mobile app, EDGE Rewards', axisFuel:'Axis Mobile app, EDGE Rewards', amex:'Amex India app, Membership Rewards',
+ axisPR:'Axis Mobile app or Travel EDGE, Rewards', indusRP:'IndusInd Bank app, Rewards', axisEdge:'Axis Mobile app, EDGE Rewards', axisFuel:'Axis Mobile app, EDGE Rewards', amex:'Amex India app, Membership Rewards',
  sbiRP:'SBI Card app or sbicard.com, Rewards', irctcSbiRP:'IRCTC site or app at payment, or the SBI Card app for statement credit', bpcl:'At a participating BPCL outlet, or the SBI Card app',
  phonepeRP:'PhonePe app or SBI Card app, Rewards', titanVoucher:'SBI Card app, Rewards: Titan vouchers', yes:'YES Bank app, YES Rewardz',
  idfc:'IDFC FIRST Bank app, Rewards', idfcFuel:'IDFC FIRST Bank app, Rewards', au1:'AU Bank app, Rewards', auPts:'AU Bank app, Rewards',
@@ -3903,13 +4103,14 @@ const KEY = 'four-card-ledger.v1';
 const pvPreset = k => { const o = {}; for (const c in CUR) o[c] = CUR[c][k === 'savvy' ? 'savvy' : 'simple']; return o; };
 const DEF = () => ({
   v: 7, spend: Object.assign({}, PRESETS.pro.s), preset: 'pro', held: [], find: '', bank: 'All', pvMore: false, name: '',
-  gates: { hdfc: false, icici: false, hsbcPremier: false, axisBurgundy: false, axisInvite: false, business: false },
+  gates: { hdfc: false, icici: false, hsbcPremier: false, axisBurgundy: false, axisInvite: false, indusPioneer: false, business: false },
   mode: 'around', max: 4, val: 'simple', pv: pvPreset('simple'), pump: 'hpcl', jewelBrand: 'unknown', prime: true, hdfcRel: false,
-  onb: false, spMode: 'quick', theme: 'system', per: 'm', ltf: {}, stays: {}, pick: {}, sub: { travel: 'points', plan: 'build', pay: 'merchant' }, guide: '', cmp: [], useF: '', live: { from: '', to: '', date: '', ret: '', cabin: 'economy', adults: 1 }, pay: { q: '', key: '', cat: 'offline', amt: 5000, fxSpend: 100000, fxCash: 40000, fxN: 2 }, use: 'portal', bal: {}, prog: {},
+  onb: false, spMode: 'quick', theme: 'system', per: 'm', ltf: {}, stays: {}, pick: {}, sub: { travel: 'points', plan: 'build', pay: 'merchant' }, guide: '', cmp: [], useF: '', live: { from: '', to: '', date: '', ret: '', cabin: 'economy', adults: 1 }, pay: { q: '', key: '', cat: 'offline', amt: 5000, fxSpend: 100000, fxCash: 40000, fxN: 2, grp: 'all', view: 'best', recent: [] }, use: 'portal', bal: {}, prog: {},
   opts: {}, mode2: '', ux: '', feeCap: 0, recentQ: [], monthSeen: '', ts: 0, seenAt: '', cSort: 'bank', scen: [], sample: 0, trkF: 'all', perAsk: 0, cmpView: '', checks: {}, route: { g: 'All', open: 'hotels' }, cy: {}, exp: {}, want: '', trip: { flights: 120000, hotels: 90000, intl: 150000, cash: 0, nights: 5 },
   xf: { src: '', amt: 50000, partner: 0 }, fly: { dest: 'europe', fare: 250000, tax: 15000 },
   stay: { rate: 12000, nights: 2, ppv: 2, mcash: 25000, mpts: 40000 },
-  off: Object.assign({}, OFFER_PRESETS[0], { pv: 1 }), acc: { portal: 'smartbuy', v: null }
+  off: Object.assign({}, OFFER_PRESETS[0], { pv: 1 }), acc: { portal: 'smartbuy', v: null },
+  bills: {}, xcards: [], vouch: [], al: {}
 });
 function load() {
   const d = DEF();
@@ -3923,7 +4124,12 @@ function load() {
   }
   d.held = [...new Set((Array.isArray(d.held) ? d.held : []).filter(id => CARD[id] && !CARD[id].directoryOnly))];
   for (const cat in d.pick) if (!CATN[cat] || !CARD[d.pick[cat]] || CARD[d.pick[cat]].directoryOnly) delete d.pick[cat];
-  if (!['points', 'benefits', 'guide', 'transfer', 'fly', 'stay', 'lounge'].includes(d.sub.travel)) d.sub.travel = 'points';
+  if (!['track', 'points', 'benefits', 'guide', 'transfer', 'fly', 'stay', 'lounge'].includes(d.sub.travel)) d.sub.travel = 'points';
+  if (!d.bills || typeof d.bills !== 'object' || Array.isArray(d.bills)) d.bills = {};
+  for (const k in d.bills) { const b = d.bills[k]; if (!b || typeof b !== 'object') { delete d.bills[k]; continue; } ['st', 'due', 'fm'].forEach(f => { const v = Math.round(+b[f] || 0); if (v >= 1 && v <= (f === 'fm' ? 12 : 31)) b[f] = v; else delete b[f]; }); if (!/^\d{4}$/.test(b.l4 || '')) delete b.l4; if (b.paid && !/^\d{4}-\d{2}-\d{2}$/.test(b.paid)) delete b.paid; b.auto = !!b.auto; }
+  d.xcards = (Array.isArray(d.xcards) ? d.xcards : []).filter(x => x && /^x[a-z0-9]{1,10}$/.test(x.id) && typeof x.name === 'string').map(x => ({ id: x.id, name: x.name.slice(0, 40) })).slice(0, 20);
+  d.vouch = (Array.isArray(d.vouch) ? d.vouch : []).filter(v => v && typeof v === 'object' && typeof v.id === 'string').map(v => ({ id: v.id.slice(0, 12), card: String(v.card || '').slice(0, 40), item: String(v.item || '').slice(0, 80), type: ['Voucher', 'Free night', 'Points', 'Buy one get one', 'Other'].includes(v.type) ? v.type : 'Voucher', partner: String(v.partner || '').slice(0, 40), pts: Math.max(0, Math.min(1e9, +v.pts || 0)), val: Math.max(0, Math.min(1e9, +v.val || 0)), exp: /^\d{4}-\d{2}-\d{2}$/.test(v.exp || '') ? v.exp : '', fee: Math.max(0, Math.min(1e8, +v.fee || 0)), used: !!v.used })).slice(0, 300);
+  if (!d.al || typeof d.al !== 'object') d.al = {};
   if (d.sub.travel === 'lounge') d.sub.travel = 'benefits';
   if (!['build', 'apply', 'route', 'compare', 'accelerate', 'offers', 'implement'].includes(d.sub.plan)) d.sub.plan = 'build';
   ['travel', 'plan', 'pay'].forEach(t => { const m = { transfer: 'guide', apply: 'build', offers: 'accelerate', abroad: 'trip' }[d.sub[t]]; if (m) d.sub[t] = m; });
@@ -3942,6 +4148,9 @@ function load() {
   d.live.adults = Math.min(6, Math.max(1, Math.round(+d.live.adults || 1)));
   if (!MERCHANTS.some(m => m[0] === d.pay.key)) d.pay.key = '';
   if (!CATN[d.pay.cat]) d.pay.cat = 'offline';
+  d.pay.recent = (Array.isArray(d.pay.recent) ? d.pay.recent : []).filter(k => MERCHANTS.some(m => m[0] === k)).slice(0, 6);
+  if (!MER_GROUPS.some(g => g[0] === d.pay.grp)) d.pay.grp = 'all';
+  if (!['best', 'direct', 'upi'].includes(d.pay.view)) d.pay.view = 'best';
   ['amt', 'fxSpend', 'fxCash', 'fxN'].forEach(k => { const v = +d.pay[k]; d.pay[k] = isFinite(v) && v >= 0 && v <= MAX_INPUT ? v : DEF().pay[k]; });
   const sp = (s.pv && typeof s.pv === 'object') ? s.pv : {};
   for (const k in CUR) if (sp[k] == null) d.pv[k] = CUR[k][d.val === 'savvy' ? 'savvy' : 'simple'];
@@ -3984,6 +4193,7 @@ const PATHS = {
   rent: 'M8 14.5a4 4 0 1 1 3.9-4.9H21v3h-2v2h-3v-2h-4.1A4 4 0 0 1 8 14.5zM8 10.5v.01',
   search: 'M10.5 18a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15zM16 16l5 5',
   chev: 'M6.5 9.5 12 15l5.5-5.5',
+  bell: 'M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15zM10 20.5a2 2 0 0 0 4 0',
   chevR: 'M9.5 6l6 6-6 6',
   close: 'M6 6l12 12M18 6 6 18',
   check: 'M5 12.5l4.5 4.5L19 7.5',
@@ -4055,7 +4265,7 @@ function scene(id) {
 /* ---------- Optimiser results ---------- */
 let R = null, SP = null, lastKey = null, lastNet = null;
 const dirty = {};
-const MODS = ['benefits', 'build', 'apply', 'route', 'accelerate', 'offers', 'oneoff', 'trip', 'merchant', 'abroad', 'tricks', 'guide', 'compare', 'transfer', 'fly', 'stay', 'implement', 'points', 'lounge'];
+const MODS = ['track', 'benefits', 'build', 'apply', 'route', 'accelerate', 'offers', 'oneoff', 'trip', 'merchant', 'abroad', 'tricks', 'guide', 'compare', 'transfer', 'fly', 'stay', 'implement', 'points', 'lounge'];
 const RET = { id: 'infinia', at: 1800000 };
 const catShort = id => { const n = CATN[id].name.split(',')[0]; return /^(Amazon|Flipkart|Swiggy|Zomato|GST|UPI)/.test(n) ? n : n.charAt(0).toLowerCase() + n.slice(1); };
 const andList = a => a.length < 2 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
@@ -4326,8 +4536,8 @@ const TABS = ['home', 'cards', 'spends', 'pay', 'plan', 'travel'];
 // merged sections: the child renders under its parent's button
 const GROUPED = { build: ['build', 'apply'], accelerate: ['accelerate', 'offers'], trip: ['trip', 'abroad'], guide: ['guide', 'transfer'], benefits: ['benefits', 'lounge'] };
 const PARENT = { apply: 'build', offers: 'accelerate', abroad: 'trip', transfer: 'guide', lounge: 'benefits' };
-const SUBS = { travel: ['points', 'benefits', 'guide', 'transfer', 'fly', 'stay', 'lounge'], plan: ['build', 'apply', 'route', 'compare', 'accelerate', 'offers', 'implement'], pay: ['merchant', 'oneoff', 'trip', 'abroad', 'tricks'] };
-const LEGACY = { build: 'plan', apply: 'plan', route: 'plan', accelerate: 'plan', offers: 'plan', implement: 'plan', compare: 'plan', merchant: 'pay', oneoff: 'pay', trip: 'pay', abroad: 'pay', tricks: 'pay', transfer: 'travel', fly: 'travel', stay: 'travel', points: 'travel', lounge: 'travel', guide: 'travel', benefits: 'travel' };
+const SUBS = { travel: ['track', 'points', 'benefits', 'guide', 'transfer', 'fly', 'stay', 'lounge'], plan: ['build', 'apply', 'route', 'compare', 'accelerate', 'offers', 'implement'], pay: ['merchant', 'oneoff', 'trip', 'abroad', 'tricks'] };
+const LEGACY = { track: 'travel', build: 'plan', apply: 'plan', route: 'plan', accelerate: 'plan', offers: 'plan', implement: 'plan', compare: 'plan', merchant: 'pay', oneoff: 'pay', trip: 'pay', abroad: 'pay', tricks: 'pay', transfer: 'travel', fly: 'travel', stay: 'travel', points: 'travel', lounge: 'travel', guide: 'travel', benefits: 'travel' };
 let tab = 'home';
 const scrollMem = {};
 function parseHash() {
@@ -4383,6 +4593,7 @@ function refresh() {
   const n = $('#tbN'); if (n) { n.hidden = !S.held.length; n.textContent = S.held.length; }
 }
 const INTRO = {
+  track: 'Your bill, fee and expiry dates in one place, with reminders in the bell at the top.',
   benefits: 'Everything your cards give you besides points, and how to use it.',
   points: 'Type in how many points you have. Each balance shows what it is worth and the best way to use it, best option first.',
   transfer: 'Bank points can be moved to airline and hotel programmes, often for more than their cash value. Only move points after you have found the seat or room: transfers cannot be undone.',
@@ -4413,7 +4624,7 @@ function addIntro(mod) {
 function render(mod) {
   if (!R || !dirty[mod]) return;
   dirty[mod] = false;
-  ({ build: renderBuild, apply: renderApply, route: renderRoute, accelerate: renderAcc, offers: renderOffers, oneoff: renderOneOff, trip: renderTrip, merchant: renderMerchant, guide: renderGuide, compare: renderCompare, abroad: renderAbroad, tricks: renderTricks, transfer: renderTransfer, fly: renderFly, stay: renderStay, implement: renderImplement, points: renderPoints, lounge: renderLounge, benefits: renderBenefits })[mod]();
+  ({ build: renderBuild, apply: renderApply, route: renderRoute, accelerate: renderAcc, offers: renderOffers, oneoff: renderOneOff, trip: renderTrip, merchant: renderMerchant, track: renderTracker, guide: renderGuide, compare: renderCompare, abroad: renderAbroad, tricks: renderTricks, transfer: renderTransfer, fly: renderFly, stay: renderStay, implement: renderImplement, points: renderPoints, lounge: renderLounge, benefits: renderBenefits })[mod]();
   addIntro(mod);
   if (tab && innerWidth >= 1180) setTimeout(sideNav, 0);
 }
@@ -4748,6 +4959,7 @@ function homeQuick() {
     <div class="qrow"><input class="inp" id="qk-q" list="pn-list2" aria-label="Where are you paying?" placeholder="Swiggy, Amazon, a shop…" value="${esc(P.q || '')}"><datalist id="pn-list2">${MERCHANTS.map(x => `<option value="${esc(x[1])}"></option>`).join('')}</datalist><div class="money qamt"><span aria-hidden="true">₹</span><input id="qk-amt" inputmode="numeric" aria-label="Amount" value="${+P.amt > 0 ? num(P.amt) : ''}"></div></div>
     <div class="chips qchips">${QK_CHIPS.map(c => `<button class="chip" type="button" data-qkq="${esc(c)}">${esc(c)}</button>`).join('')}</div>
     <div id="qkRes" aria-live="polite">${quickResHTML()}</div></form>
+  ${homeAlertsHTML()}
   ${scoreStrip()}
   ${S.held.length ? '' : `<div class="sheet"><h2 class="h3">Add the cards you have</h2><p class="sub">Then every answer uses your own cards.</p><a class="btn sm" href="#cards" style="margin-top:10px">Add my cards</a></div>`}
   ${quickBestCards(3)}
@@ -4761,7 +4973,7 @@ function homeEveryday() {
   const earn = R && R.current && held.length ? R.current.net : B ? B.net : 0;
   const todo = [];
   if (R && R.current) {
-    const fw = R.current.per.filter(p => p.c.fee && p.c.waiver && !p.c.relWaived && !p.waived && p.c.fee * 1.18 > 500 && p.c.waiver - p.cnt < p.c.waiver * 0.35).sort((a, b) => (a.c.waiver - a.cnt) / a.c.waiver - (b.c.waiver - b.cnt) / b.c.waiver)[0];
+    const fw = R.current.per.filter(p => p.c.fee && p.c.waiver && !p.c.relWaived && !p.waived && p.c.fee * 1.18 > 500 && p.c.waiver - p.cnt > 1000 && p.c.waiver - p.cnt < p.c.waiver * 0.35).sort((a, b) => (a.c.waiver - a.cnt) / a.c.waiver - (b.c.waiver - b.cnt) / b.c.waiver)[0];
     if (fw) todo.push({ c: 'var(--a-spends)', t: `${inr(fw.c.waiver - fw.cnt)} more spend a year saves the ${fw.c.short} fee`, d: `Its ${inr(fw.c.fee * 1.18)} fee is waived at ${lakh(fw.c.waiver)} a year. See whether moving spends is worth it`, go: 'plan', sub: 'accelerate' });
     const ms = []; R.current.per.forEach(p => (p.c.ms || []).forEach(m => { if (m.at > p.cnt && m.at - p.cnt < m.at * 0.3) ms.push({ p, m }); }));
     ms.sort((a, b) => (a.m.at - a.p.cnt) - (b.m.at - b.p.cnt)).slice(0, 1).forEach(({ p, m }) => todo.push({ c: 'var(--gold)', t: `${inr(m.at - p.cnt)} more to a ${p.c.short} bonus`, d: m.label, go: 'plan', sub: 'accelerate' }));
@@ -4776,6 +4988,7 @@ function homeEveryday() {
   <h1 class="ev-t">${held.length ? `Your cards earn ${inr(earn)} a year` : B ? `The right cards could earn you ${inr(B.net)} a year` : 'Your card planner'}</h1>
   ${W ? `<div class="sheet evscore"><div class="evrow"><span class="evn num">${W.pct}</span><span class="small">out of 100 for your spending</span></div><span class="evbar"><i style="width:${W.pct}%"></i></span><p class="small" style="margin:0">${W.gap > 500 ? `${inr(W.gap)} a year still on the table` : 'Your cards already fit your spending well'}</p><button class="btn block" type="button" data-go="plan" data-gosub="build" style="margin-top:10px">${W.gap > 500 ? 'Fix my wallet' : 'See how it is worked out'}</button></div>`
     : `<div class="sheet"><h2 class="h3">${S.sample ? 'You are looking at a sample' : 'Start with your cards'}</h2><ul class="pts-b"><li>Tap the cards you have, then roughly what you spend.</li><li>We show the best card for every spend and how good your wallet is.</li></ul><a class="btn sm" href="#cards" style="margin-top:10px">Add my cards</a></div>`}
+  ${homeAlertsHTML()}
   <div class="sec-h"><h2>Do these next</h2></div>
   <div class="evdo">${todo.slice(0, 3).map(x => `<button type="button" class="evdo-i" style="--c:${x.c}" ${x.card ? `data-card="${x.card}"` : `data-go="${x.go}" data-gosub="${x.sub}"`}><b>${esc(x.t)}</b><span>${esc(x.d)}</span></button>`).join('')}</div>
   ${payNowHTML()}
@@ -4798,6 +5011,7 @@ function homeEasy() {
     <button class="ezb" type="button" data-go="plan" data-gosub="build"><span aria-hidden="true">▣</span>Are my cards good for me?</button>
     <button class="ezb" type="button" data-go="travel" data-gosub="guide"><span aria-hidden="true">✈</span>Use my points</button>
   </div>
+  ${homeAlertsHTML()}
   ${held.length ? `<div class="ezans"><b>${W && W.gap > 1000 ? 'Your cards could do better.' : 'Your cards are doing well.'}</b>They give you about ${inr(m)} back each month, after their fees.${W && W.gap > 1000 ? ` Better cards could add about ${inr(W.gap / 12)} a month.` : ''}</div>`
     : `<div class="ezans"><b>First, tell us your cards.</b>Tap the cards you have. It takes a minute. We never ask for card numbers.<a class="btn" href="#cards" style="margin-top:12px">Add my cards</a></div>`}
   <div class="ezans light"><b>Good to know</b>Pay your card bill in full every month. Interest costs much more than any reward.</div>
@@ -4869,9 +5083,7 @@ function renderHome() {
   const live = LIVE.filter(liveNow).slice(0, 4).map(l => `<div><b>${esc(l.t)}</b><span class="tag">${esc(l.tag)}</span><small>${esc(l.when)}. ${esc(l.d)}</small></div>`).join('');
   const today = new Date(); today.setHours(0, 0, 0, 0);
   // your own dates first: points expiring and card-year spend targets within 60 days
-  const mineDl = [];
-  for (const k in S.exp) { const dt = new Date(S.exp[k] + 'T00:00:00'); const days = (dt - today) / 864e5; if (CUR[k] && days >= 0 && days <= 60) mineDl.push({ d: { t: CUR[k].label.replace(/ at \d+:\d+$/, '') + ' expire', d: 'Use or transfer them before this date.' }, dt }); }
-  for (const id in S.cy) { const v = S.cy[id], c = CARD[id]; if (!c || !v.m || !S.held.includes(id) || !c.waiver || !c.fee || c.relWaived || S.ltf[id] || v.spent >= c.waiver) continue; const dt = cardYearEnd(v.m); if ((dt - today) / 864e5 <= 60) mineDl.push({ d: { t: c.short + ': ' + inr(c.waiver - v.spent) + ' more to waive the fee', d: 'Saves ' + inr(c.fee * 1.18) + '. Card year ends on this date.' }, dt }); }
+  const mineDl = buildAlerts().filter(a => a.days >= 0 && a.days <= 60 && a.kind !== 'news').map(a => ({ d: { t: a.title, d: a.detail }, dt: a.when }));
   const dls = mineDl.concat(DEADLINES.map(d => ({ d, dt: new Date(d.date + 'T00:00:00') })).filter(x => x.dt >= today)).sort((a, b) => a.dt - b.dt).slice(0, 4).map(({ d, dt }) => {
     const days = Math.round((dt - today) / 86400000);
     return `<div class="dl"><div class="when">${esc(dt.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }))}<small>${days > 1 ? days + ' days left' : days === 1 ? 'Tomorrow' : 'Today'}</small></div><div><b>${esc(d.t)}</b><div class="small">${esc(d.d)}</div></div></div>`;
@@ -4973,7 +5185,7 @@ document.addEventListener('click', e => {
   const j = e.target.closest('[data-jump]'); if (j) { e.preventDefault(); const h = document.getElementById(j.dataset.jump); if (h) { const y = h.getBoundingClientRect().top + window.scrollY - 90; window.scrollTo({ top: Math.max(0, y), behavior: reduced() ? 'auto' : 'smooth' }); } return; }
   const sb = e.target.closest('.sidenav [data-sub]'); if (sb) { const v = sb.closest('.view'); showSub(v.dataset.view, sb.dataset.sub); window.scrollTo(0, 0); }
 });
-function fillAvatars(root) { $$('[data-settings]', root).forEach(b => { if (!b.firstChild) b.innerHTML = rosette(84, 7, 9, 3.6, 160, 1.1, 0.16); }); }
+function fillAvatars(root) { $$('[data-settings]', root).forEach(b => { if (!b.firstChild) b.innerHTML = rosette(84, 7, 9, 3.6, 160, 1.1, 0.16); if (!b.previousElementSibling || !b.previousElementSibling.classList.contains('bell')) b.insertAdjacentHTML('beforebegin', `<button class="bell" type="button" data-alerts aria-label="Alerts">${icon('bell')}<span class="bell-n" hidden></span></button>`); }); if (typeof updateBells === 'function' && R) updateBells(); }
 function countUp(el, from, to) {
   const t0 = performance.now(), dur = 650;
   const step = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = inr(from + (to - from) * e); if (k < 1) requestAnimationFrame(step); };
@@ -6431,6 +6643,247 @@ function bindPoints() {
     saveSoon(); const y = window.scrollY; renderPoints(); window.scrollTo(0, y);
   });
 }
+/* ================= Rewards: tracker (bill dates, fee dates, vouchers) and alerts (v52) ================= */
+const VTYPES = ['Voucher', 'Free night', 'Points', 'Buy one get one', 'Other'];
+const VPARTNERS = ['Taj', 'Marriott', 'Accor', 'ITC', 'Hyatt', 'EaseMyTrip', 'MakeMyTrip', 'Amazon', 'Flipkart', 'Tata CLiQ', 'Apple', 'Croma', 'Visa', 'Puma', 'BookMyShow', 'Air India', 'Anywhere'];
+const trkCards = () => S.held.filter(id => CARD[id] && !CARD[id].directoryOnly).map(id => ({ id, name: CARD[id].name, short: CARD[id].short, c: CARD[id] })).concat((S.xcards || []).map(x => ({ id: x.id, name: x.name, short: x.name, c: null })));
+const cardLabel = v => CARD[v] ? CARD[v].short : ((S.xcards || []).find(x => x.id === v) || {}).name || v || '';
+const dayIn = (y, m, d) => new Date(y, m, Math.min(d, new Date(y, m + 1, 0).getDate()));
+function nextDay(d, from) { const t = from || today0(); let x = dayIn(t.getFullYear(), t.getMonth(), d); if (x < t) x = dayIn(t.getFullYear(), t.getMonth() + 1, d); return x; }
+function prevDay(d) { const t = today0(); let x = dayIn(t.getFullYear(), t.getMonth(), d); if (x > t) x = dayIn(t.getFullYear(), t.getMonth() - 1, d); return x; }
+const daysTo = d => Math.round((d - today0()) / 864e5);
+const dShort = d => d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+const isoD = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const feeMonth = id => (CARD[id] ? (S.cy[id] || {}).m : ((S.bills[id] || {}).fm)) || 0;
+function billInfo(id) {
+  const b = S.bills[id] || {}, o = { st: null, due: null, fee: null };
+  if (b.st) o.st = nextDay(b.st);
+  if (b.due) { o.due = nextDay(b.due); o.paid = b.paid === isoD(o.due); }
+  const fm = feeMonth(id);
+  if (fm) { const end = cardYearEnd(fm); o.fee = new Date(end.getFullYear(), end.getMonth() + 1, 1); o.feeEnd = end; }
+  return o;
+}
+function vValue(v) { if (+v.val > 0) return +v.val; const c = CARD[v.card]; return +v.pts > 0 && c ? +v.pts * ENG.pvOf(S, c) : 0; }
+// every dated item the person has told us about, soonest first
+function buildAlerts() {
+  const out = [], t0 = today0();
+  trkCards().forEach(k => {
+    const b = S.bills[k.id] || {}, I = billInfo(k.id), nm = k.short + (b.l4 ? ' ••' + b.l4 : '');
+    if (I.due && !I.paid) { const d = daysTo(I.due); if (d <= 10) out.push({ key: 'due|' + k.id + '|' + isoD(I.due), when: I.due, days: d, sev: d <= 3 ? 'due' : 'warn', kind: 'bill', id: k.id, title: `${nm} bill due ${d === 0 ? 'today' : d === 1 ? 'tomorrow' : 'on ' + dShort(I.due)}`, detail: b.auto ? 'Autopay is on; keep enough balance in the linked account.' : 'Pay the full statement amount to avoid interest and a late fee.' }); }
+    if (b.st) { const last = prevDay(b.st), d = daysTo(last); if (d >= -2 && d <= 0) out.push({ key: 'st|' + k.id + '|' + isoD(last), when: last, days: d, sev: 'info', kind: 'st', id: k.id, title: `${nm} statement is out`, detail: 'Check the amount, the reward points credited and any fee charged.' }); }
+    if (I.fee && k.c && k.c.fee && !k.c.relWaived && !S.ltf[k.id]) {
+      const d = daysTo(I.fee), v = S.cy[k.id] || { spent: 0 }, need = k.c.waiver ? k.c.waiver - (+v.spent || 0) : 0;
+      if (d <= 45) out.push({ key: 'fee|' + k.id + '|' + isoD(I.fee), when: I.fee, days: d, sev: d <= 14 ? 'warn' : 'info', kind: 'fee', id: k.id, title: `${k.short} annual fee around ${dShort(I.fee)}`, detail: k.c.waiver ? (!(+v.spent > 0) ? `The ${inr(k.c.fee * 1.18)} fee is waived at ${lakh(k.c.waiver)} of spend in the card year ending ${dShort(I.feeEnd)}. Enter your spend so far under Optimize, Milestones to see how close you are.` : need > 0 ? `${inr(need)} more spend by ${dShort(I.feeEnd)} waives the ${inr(k.c.fee * 1.18)} fee (going by the spend you entered).` : 'Your entered spend clears the fee waiver; check the statement.') : `${inr(k.c.fee * 1.18)} is charged; there is no spend waiver. Ask for a waiver or downgrade if the card no longer pays its way.` });
+    }
+  });
+  (S.vouch || []).forEach(v => { if (v.used || !v.exp) return; const dt = new Date(v.exp + 'T00:00:00'), d = daysTo(dt); if (d >= -7 && d <= 60) out.push({ key: 'v|' + v.id, when: dt, days: d, sev: d < 0 ? 'due' : d <= 14 ? 'due' : 'warn', kind: 'voucher', vid: v.id, title: `${v.item || v.type}${v.partner ? ' (' + v.partner + ')' : ''} ${d < 0 ? 'expired' : 'expires'} ${d === 0 ? 'today' : dShort(dt)}`, detail: `${vValue(v) ? 'Worth about ' + inr(vValue(v)) + '. ' : ''}${cardLabel(v.card) ? 'From ' + cardLabel(v.card) + '. ' : ''}${d < 0 ? 'Mark it used or delete it.' : 'Use or book it before then.'}` }); });
+  for (const k in S.exp) { const dt = new Date(S.exp[k] + 'T00:00:00'), d = daysTo(dt); if (CUR[k] && d >= 0 && d <= 60) out.push({ key: 'px|' + k + '|' + S.exp[k], when: dt, days: d, sev: d <= 14 ? 'due' : 'warn', kind: 'points', title: `${CUR[k].label.replace(/ at \d+:\d+$/, '')} expire ${dShort(dt)}`, detail: 'Use or transfer them before this date.' }); }
+  for (const id in S.cy) { const v = S.cy[id], c = CARD[id]; if (!c || !v.m || !S.held.includes(id)) continue; const end = cardYearEnd(v.m), d = daysTo(end);
+    annualMs(c).forEach(x => { if (v.spent < x.at && d <= 45 && v.spent > 0) out.push({ key: 'ms|' + id + '|' + x.at + '|' + isoD(end), when: end, days: d, sev: 'info', kind: 'ms', id, title: `${c.short}: ${inr(x.at - v.spent)} more for a milestone`, detail: `${x.label}. Card year ends ${dShort(end)}.` }); }); }
+  DEADLINES.forEach(x => { const dt = new Date(x.date + 'T00:00:00'), d = daysTo(dt); if (d >= 0 && d <= 14) out.push({ key: 'dl|' + x.date + '|' + x.t, when: dt, days: d, sev: 'info', kind: 'news', title: x.t, detail: x.d }); });
+  return out.sort((a, b) => a.when - b.when);
+}
+const urgentN = A => A.filter(a => a.sev === 'due' || (a.sev === 'warn' && a.days <= 7)).length;
+function updateBells() {
+  const A = buildAlerts(), n = urgentN(A);
+  $$('.bell').forEach(b => { const i = $('.bell-n', b); if (i) { i.hidden = !n; i.textContent = n > 9 ? '9+' : n; } b.setAttribute('aria-label', n ? `Alerts, ${n} need attention` : 'Alerts'); });
+  return A;
+}
+const alertRow = a => `<li class="al al-${a.sev}"><span class="al-d"><b>${a.days < 0 ? 'Past' : a.days === 0 ? 'Today' : a.days === 1 ? 'Tmrw' : esc(dShort(a.when))}</b><small>${a.days > 1 ? a.days + ' days' : ''}</small></span><span class="al-t"><b>${esc(a.title)}</b><small>${esc(a.detail)}</small>
+  <span class="al-a">${a.kind === 'bill' ? `<button class="linkbtn" type="button" data-bill-paid="${esc(a.id)}">Mark paid</button>` : ''}${a.kind === 'voucher' ? `<button class="linkbtn" type="button" data-v-used="${esc(a.vid)}">Mark used</button>` : ''}${a.kind === 'bill' || a.kind === 'st' || a.kind === 'fee' || a.kind === 'voucher' ? `<button class="linkbtn" type="button" data-go="travel" data-gosub="track" data-close>Open tracker</button>` : a.kind === 'points' ? `<button class="linkbtn" type="button" data-go="travel" data-gosub="points" data-close>My points</button>` : a.kind === 'ms' ? `<button class="linkbtn" type="button" data-go="plan" data-gosub="accelerate" data-close>Milestones</button>` : ''}</span></span></li>`;
+function alertsListHTML(A, max) {
+  if (!A.length) return `<p class="empty">Nothing due. Add your bill dates and vouchers in the tracker to get reminders here.</p>`;
+  const soon = A.filter(a => a.days <= 7), later = A.filter(a => a.days > 7);
+  return `${soon.length ? `<p class="mer-h">This week</p><ul class="alerts">${soon.slice(0, max || 99).map(alertRow).join('')}</ul>` : ''}${later.length ? `<p class="mer-h">Coming up</p><ul class="alerts">${later.slice(0, max ? Math.max(0, max - soon.length) : 99).map(alertRow).join('')}</ul>` : ''}`;
+}
+const notifOk = () => typeof Notification !== 'undefined';
+function openAlerts() {
+  const A = updateBells(), cfg = S.al || {};
+  const nState = !notifOk() ? 'This browser cannot show notifications.' : Notification.permission === 'denied' ? 'Notifications are blocked for this site in your browser settings.' : cfg.notif && Notification.permission === 'granted' ? 'On: when you open this site, you get a notification for anything due in the next two days.' : '';
+  $('#alertIn').innerHTML = dlgHead('alertT', 'Alerts', 'Bill due dates, annual fees, vouchers and points expiring. Worked out on this device from what you entered.') + alertsListHTML(A) +
+    `<div class="sheet" style="margin-top:14px"><h3 class="h4">Get reminded</h3>
+      <ul class="pts-b"><li>This site cannot message you while it is closed. For reminders that always arrive, add the dates to your calendar.</li><li>Bill due dates repeat every month; voucher and points dates are one-off.</li></ul>
+      <div class="chips" style="margin-top:10px">${liveOn() ? '<button class="btn sm" type="button" data-ics-all>Add all dates to my calendar (.ics)</button>' : '<span class="small">Calendar download works on vybemoney.co.in.</span>'}${notifOk() && Notification.permission !== 'denied' && !(cfg.notif && Notification.permission === 'granted') ? '<button class="btn sm ghost" type="button" data-notif-on>Turn on notifications</button>' : ''}${cfg.notif ? '<button class="btn sm ghost" type="button" data-notif-off>Turn off notifications</button>' : ''}</div>
+      ${nState ? `<p class="small" style="margin:8px 0 0">${esc(nState)}</p>` : ''}</div>`;
+  openDlg('alertDlg');
+}
+function icsAll() {
+  const clean = s => String(s).replace(/[\\,;]/g, m => '\\' + m).replace(/\n/g, '\\n');
+  const stamp = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z', ev = [];
+  const add = (d, title, desc, rule, alarmDays) => { const n = new Date(d); n.setDate(n.getDate() + 1); ev.push(['BEGIN:VEVENT', 'UID:' + ymd(d) + '-' + Math.random().toString(36).slice(2) + '@vybemoney.co.in', 'DTSTAMP:' + stamp, 'DTSTART;VALUE=DATE:' + ymd(d), 'DTEND;VALUE=DATE:' + ymd(n)].concat(rule ? ['RRULE:' + rule] : [], ['SUMMARY:' + clean(title), 'DESCRIPTION:' + clean(desc), 'BEGIN:VALARM', 'TRIGGER:-P' + alarmDays + 'D', 'ACTION:DISPLAY', 'DESCRIPTION:' + clean(title), 'END:VALARM', 'END:VEVENT']).join('\r\n')); };
+  trkCards().forEach(k => { const b = S.bills[k.id] || {}, I = billInfo(k.id), nm = k.short + (b.l4 ? ' ••' + b.l4 : '');
+    if (I.due) add(I.due, nm + ' credit card bill due', 'Pay the full statement amount. Reminder from VybeMoney.', 'FREQ=MONTHLY;BYMONTHDAY=' + Math.min(28, b.due) , 2);
+    if (I.fee && k.c && k.c.fee && !k.c.relWaived && !S.ltf[k.id]) add(I.fee, k.short + ' annual fee month', (k.c.waiver ? 'Fee waived at ' + lakh(k.c.waiver) + ' of spend in the card year. ' : '') + 'Reminder from VybeMoney.', 'FREQ=YEARLY', 30); });
+  (S.vouch || []).forEach(v => { if (!v.used && v.exp) add(new Date(v.exp + 'T00:00:00'), (v.item || v.type) + (v.partner ? ' (' + v.partner + ')' : '') + ' expires', (vValue(v) ? 'Worth about ' + inr(vValue(v)) + '. ' : '') + 'Reminder from VybeMoney.', '', 7); });
+  for (const k in S.exp) if (CUR[k]) add(new Date(S.exp[k] + 'T00:00:00'), CUR[k].label.replace(/ at \d+:\d+$/, '') + ' expire', 'Use or transfer them before this date. Reminder from VybeMoney.', '', 14);
+  if (!ev.length) return false;
+  const body = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//VybeMoney//Card planner//EN'].concat(ev, ['END:VCALENDAR']).join('\r\n');
+  try { const url = URL.createObjectURL(new Blob([body], { type: 'text/calendar' })); const a = document.createElement('a'); a.href = url; a.download = 'vybemoney-dates.ics'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000); } catch (e) { return false; }
+  return true;
+}
+function notifyOnOpen() {
+  try {
+    const cfg = S.al || {}; if (!cfg.notif || !notifOk() || Notification.permission !== 'granted') return;
+    const t = isoD(today0()); if (cfg.last === t) return;
+    const A = buildAlerts().filter(a => a.days <= 2 && a.sev !== 'info'); if (!A.length) return;
+    new Notification(A.length === 1 ? A[0].title : `${A.length} card reminders`, { body: A.slice(0, 3).map(a => a.title).join('\n'), tag: 'vybemoney-' + t });
+    S.al.last = t; saveSoon();
+  } catch (e) { /* phones need an installed app for notifications */ }
+}
+function homeAlertsHTML() {
+  const A = buildAlerts().filter(a => a.days <= 30);
+  if (!A.length) return trkCards().length && !Object.keys(S.bills || {}).length && !(S.vouch || []).length ? `<div class="sheet"><h2 class="h3">Never miss a due date</h2><p class="sub">Add your bill dates and vouchers once; we remind you here and in the bell at the top.</p><button class="btn sm" type="button" data-go="travel" data-gosub="track" style="margin-top:10px">Open the tracker</button></div>` : '';
+  return `<div class="sheet"><div class="between"><h2 class="h3">Coming up</h2><button class="more linkbtn" type="button" data-alerts>All alerts</button></div>${alertsListHTML(A, 4)}</div>`;
+}
+/* --- the tracker page --- */
+function vParse(txt) {
+  const rows = String(txt).replace(/\r/g, '').split('\n').map(l => l.split(l.includes('\t') ? '\t' : ',').map(x => x.trim())).filter(r => r.some(x => x));
+  if (!rows.length) return [];
+  const H = { card: /^card/i, item: /voucher|item|benefit|description/i, partner: /partner|brand|where/i, pts: /^points?$/i, val: /value|worth|amount/i, exp: /valid|expir|date/i, fee: /fee|cost/i, type: /^type/i };
+  let cols = { card: 0, item: 1, partner: 2, pts: 3, val: 4, exp: 5, fee: 6 }, start = 0;
+  if (rows[0].some(x => /card|voucher|validity|value/i.test(x))) { cols = {}; rows[0].forEach((h, i) => { for (const k in H) if (cols[k] === undefined && H[k].test(h)) { cols[k] = i; break; } }); start = 1; if (cols.partner === undefined && rows[0].length < 6) { /* card, voucher, value, validity */ } }
+  const n = s => { const v = parseFloat(String(s || '').replace(/[₹,\s]/g, '')); return isFinite(v) ? v : 0; };
+  const MON = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
+  const dt = s => { s = String(s || '').trim(); let m;
+    if (!s || /no ?date|none|n\/a|^-$/i.test(s)) return '';
+    if ((m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/))) return isoD(new Date(+m[1], +m[2] - 1, +m[3]));
+    if ((m = s.match(/^(\d{1,2})[-\s/]([A-Za-z]{3})[A-Za-z]*[-\s/,]*(\d{2,4})$/)) && MON[m[2].toLowerCase()] !== undefined) return isoD(new Date((+m[3] < 100 ? 2000 : 0) + +m[3], MON[m[2].toLowerCase()], +m[1]));
+    if ((m = s.match(/^(\d{1,2})[/.-](\d{1,2})[/.-](\d{2,4})$/))) return isoD(new Date((+m[3] < 100 ? 2000 : 0) + +m[3], +m[2] - 1, +m[1]));
+    return ''; };
+  const matchCard = s => { const q = normQ(s); if (!q) return ''; const toks = q.split(' ');
+    const ok = c => { const names = [c.short, c.name, c.id].map(normQ); return names.some(nm => nm === q) || toks.every(t => names.some(nm => nm.split(' ').some(w => w.startsWith(t)))); };
+    const held = S.held.map(id => CARD[id]).filter(Boolean).find(ok) || CARDS.find(ok); return held ? held.id : s.trim().slice(0, 40); };
+  let lastCard = '';
+  return rows.slice(start).map(r => {
+    const g = k => cols[k] !== undefined ? r[cols[k]] : '';
+    const cardTxt = g('card') || lastCard; if (g('card')) lastCard = g('card');
+    const item = (g('item') || '').slice(0, 80); if (!item && !n(g('val')) && !n(g('pts'))) return null;
+    const type = /voucher/i.test(item) ? 'Voucher' : /night|stay/i.test(item) ? 'Free night' : /point/i.test(item) ? 'Points' : /buy 1|bogo|buy one/i.test(item) ? 'Buy one get one' : 'Voucher';
+    return { id: 'v' + Math.random().toString(36).slice(2, 9), card: matchCard(cardTxt), item, type, partner: (g('partner') || '').slice(0, 40), pts: n(g('pts')), val: n(g('val')), exp: dt(g('exp')), fee: n(g('fee')), used: false };
+  }).filter(Boolean).slice(0, 300);
+}
+const vTSV = () => ['Card\tVoucher\tPartner\tType\tPoints\tValue\tValidity\tFees\tUsed'].concat((S.vouch || []).map(v => [cardLabel(v.card), v.item, v.partner, v.type, v.pts || '', Math.round(vValue(v)) || '', v.exp ? new Date(v.exp + 'T00:00:00').toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: '2-digit' }).replace(/ /g, '-') : 'No date', v.fee || '', v.used ? 'Yes' : ''].join('\t'))).join('\n');
+function vFormHTML(v) {
+  v = v || { card: '', item: '', type: 'Voucher', partner: '', pts: '', val: '', exp: '', fee: '' };
+  const cards = trkCards();
+  return `<form class="vform" id="vForm" data-vid="${esc(v.id || '')}" autocomplete="off">
+    <label>Card<select class="inp" name="card"><option value="">None</option>${cards.map(k => `<option value="${esc(k.id)}" ${v.card === k.id ? 'selected' : ''}>${esc(k.short)}</option>`).join('')}${v.card && !cards.some(k => k.id === v.card) ? `<option value="${esc(v.card)}" selected>${esc(cardLabel(v.card))}</option>` : ''}</select></label>
+    <label>What is it<input class="inp" name="item" maxlength="80" required placeholder="e.g. Taj stay voucher" value="${esc(v.item)}"></label>
+    <label>Type<select class="inp" name="type">${VTYPES.map(t => `<option ${v.type === t ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+    <label>Partner<input class="inp" name="partner" maxlength="40" list="vpartners" placeholder="Taj, Accor, EaseMyTrip…" value="${esc(v.partner)}"><datalist id="vpartners">${VPARTNERS.map(p => `<option value="${esc(p)}"></option>`).join('')}</datalist></label>
+    <label>Points (optional)<input class="inp" name="pts" inputmode="numeric" value="${v.pts ? num(v.pts) : ''}"></label>
+    <label>Value in ₹<input class="inp" name="val" inputmode="numeric" placeholder="Blank = points × point value" value="${v.val ? num(v.val) : ''}"></label>
+    <label>Valid until<input class="inp" type="date" name="exp" value="${esc(v.exp || '')}"><small class="small">Leave blank if there is no expiry</small></label>
+    <label>Fee paid for it (optional)<input class="inp" name="fee" inputmode="numeric" value="${v.fee ? num(v.fee) : ''}"></label>
+    <div class="vform-b"><button class="btn sm" type="submit">${v.id ? 'Save changes' : 'Add to tracker'}</button>${v.id ? '<button class="btn sm ghost" type="button" data-v-cancel>Cancel</button>' : ''}</div>
+  </form>`;
+}
+const T_UI = { f: 'active', edit: '' };
+function renderTracker() {
+  const el = $('#trkrOut'); if (!el) return;
+  const cards = trkCards(), A = buildAlerts();
+  const V = (S.vouch || []).slice().sort((a, b) => (a.exp || '9999') < (b.exp || '9999') ? -1 : 1);
+  const live = v => !v.used && (!v.exp || daysTo(new Date(v.exp + 'T00:00:00')) >= 0);
+  const act = V.filter(live), exp60 = act.filter(v => v.exp && daysTo(new Date(v.exp + 'T00:00:00')) <= 60);
+  const tot = act.reduce((a, v) => a + vValue(v), 0), totExp = exp60.reduce((a, v) => a + vValue(v), 0);
+  const nextDue = cards.map(k => ({ k, I: billInfo(k.id) })).filter(x => x.I.due && !x.I.paid).sort((a, b) => a.I.due - b.I.due)[0];
+  const sum = `<div class="trk-sum"><div><small>Next bill due</small><b>${nextDue ? esc(nextDue.k.short) + ', ' + esc(dShort(nextDue.I.due)) : '—'}</b><span class="small">${nextDue ? (daysTo(nextDue.I.due) === 0 ? 'today' : daysTo(nextDue.I.due) + ' days') : 'add due dates below'}</span></div><div><small>Vouchers and stays</small><b class="num">${inr(tot)}</b><span class="small">${act.length} active</span></div><div><small>Expiring in 60 days</small><b class="num${totExp ? ' neg' : ''}">${inr(totExp)}</b><span class="small">${exp60.length} item${exp60.length === 1 ? '' : 's'}</span></div><div><small>Alerts</small><b>${urgentN(A)}</b><span class="small"><button class="linkbtn" type="button" data-alerts>Open</button></span></div></div>`;
+  const dayOpts = (sel) => `<option value="0">Day…</option>${Array.from({ length: 31 }, (_, i) => `<option value="${i + 1}" ${sel === i + 1 ? 'selected' : ''}>${i + 1}</option>`).join('')}`;
+  const billRows = cards.map(k => {
+    const b = S.bills[k.id] || {}, I = billInfo(k.id), fm = feeMonth(k.id), id = esc(k.id);
+    const st = [];
+    if (I.st) st.push(`Next statement ${esc(dShort(I.st))}`);
+    if (I.due) st.push(I.paid ? `<span class="tag good">Paid for ${esc(dShort(I.due))}</span> <button class="linkbtn" type="button" data-bill-unpaid="${id}">Undo</button>` : `<b>Due ${esc(dShort(I.due))}</b> (${daysTo(I.due) === 0 ? 'today' : daysTo(I.due) + ' days'}) <button class="linkbtn" type="button" data-bill-paid="${id}">Mark paid</button>`);
+    if (I.fee && k.c && k.c.fee && !k.c.relWaived && !S.ltf[k.id]) { const v = S.cy[k.id] || { spent: 0 }, need = k.c.waiver ? k.c.waiver - (+v.spent || 0) : 0; st.push(`Fee ${esc(MONTHS[fm - 1].slice(0, 3))}: ${k.c.waiver ? (!(+v.spent > 0) ? 'waived at ' + lakh(k.c.waiver) + ' a card year' : need > 0 ? inr(need) + ' more spend by ' + esc(dShort(I.feeEnd)) + ' waives it' : 'waiver reached') : inr(k.c.fee * 1.18) + ', no waiver'}`); }
+    return `<div class="bill">
+      <div class="bill-h">${k.c ? swatch(k.c) : '<span class="sw" style="--a:#555;--b:#222"></span>'}<b>${esc(k.name)}</b>${b.l4 ? `<span class="tag">••${esc(b.l4)}</span>` : ''}${k.c ? '' : `<button class="linkbtn" type="button" data-xcard-del="${id}">Remove</button>`}</div>
+      <div class="bill-in">
+        <label>Last 4 digits<input class="inp sm" data-bill="${id}" data-f="l4" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="Optional" value="${esc(b.l4 || '')}"></label>
+        <label>Statement day<select class="inp sm" data-bill="${id}" data-f="st">${dayOpts(b.st)}</select></label>
+        <label>Due day<select class="inp sm" data-bill="${id}" data-f="due">${dayOpts(b.due)}</select></label>
+        <label>Fee month<select class="inp sm" data-bill="${id}" data-f="fm"><option value="0">Month…</option>${MONTHS.map((n, i) => `<option value="${i + 1}" ${fm === i + 1 ? 'selected' : ''}>${n.slice(0, 3)}</option>`).join('')}</select></label>
+        <label class="bill-auto"><input type="checkbox" data-bill="${id}" data-f="auto" ${b.auto ? 'checked' : ''}> Autopay on</label>
+      </div>
+      ${st.length ? `<p class="small bill-st">${st.join(' · ')}</p>` : ''}
+    </div>`;
+  }).join('');
+  const f = T_UI.f, list = V.filter(v => f === 'all' ? true : f === 'used' ? v.used : f === 'soon' ? live(v) && v.exp && daysTo(new Date(v.exp + 'T00:00:00')) <= 60 : !v.used);
+  const vRows = list.map(v => { const d = v.exp ? daysTo(new Date(v.exp + 'T00:00:00')) : null, val = vValue(v);
+    return `<li class="vrow${v.used ? ' used' : ''}"><span class="vr-m"><b>${esc(v.item || v.type)}</b><small>${[cardLabel(v.card), v.partner, v.type !== 'Voucher' ? v.type : '', v.pts ? num(v.pts) + ' points' : '', v.fee ? 'fee ' + inr(v.fee) : ''].filter(Boolean).map(esc).join(' · ')}</small></span>
+      <span class="vr-v"><b class="num">${val ? inr(val) : '–'}</b>${v.used ? '<span class="tag">Used</span>' : d === null ? '<small>No expiry</small>' : `<span class="tag ${d < 0 ? 'warn' : d <= 30 ? 'warn' : d <= 60 ? 'ink' : ''}">${d < 0 ? 'Expired' : esc(dShort(new Date(v.exp + 'T00:00:00'))) + (d <= 60 ? ', ' + d + 'd' : '')}</span>`}</span>
+      <span class="vr-a"><button class="linkbtn" type="button" data-v-used="${esc(v.id)}">${v.used ? 'Not used' : 'Used'}</button><button class="linkbtn" type="button" data-v-edit="${esc(v.id)}">Edit</button><button class="linkbtn" type="button" data-v-del="${esc(v.id)}">Delete</button></span></li>`; }).join('');
+  const sugg = S.held.map(id => CARD[id]).filter(c => c && !c.directoryOnly).flatMap(c => (c.ms || []).filter(x => /voucher|night|stay/i.test(x.label)).map(x => ({ c, x }))).slice(0, 6);
+  const ed = T_UI.edit ? (S.vouch || []).find(v => v.id === T_UI.edit) : null;
+  el.innerHTML = `${sum}
+  <div class="sheet"><h2 class="h3">Card bills and dates</h2><p class="sub">Pick the statement and due day for each card (both are on your statement). Add the month the annual fee is charged to get a fee reminder; enter spend so far under Optimize, Milestones to see how far you are from the waiver.</p>
+    ${billRows || '<p class="empty">Add your cards on the Cards page, or add one below.</p>'}
+    <form class="xcard" id="xcardF" autocomplete="off"><label class="lbl" for="xcard-n">A card not in our list</label><div class="row"><input class="inp" id="xcard-n" maxlength="40" placeholder="e.g. Federal Scapia"><button class="btn sm ghost" type="submit">Add</button></div></form>
+    <p class="small" style="margin:10px 0 0">Only the last 4 digits, and only if you want them. Never the full card number. Everything stays in this browser.</p>
+  </div>
+  <div class="sheet"><div class="between"><h2 class="h3">Vouchers, free nights and points</h2><span class="small">${(S.vouch || []).length} tracked</span></div>
+    <p class="sub">Track what you have and when it expires. No codes or PINs; keep those in the bank's app or email.</p>
+    <div class="seg" role="group" aria-label="Show" style="margin-top:10px">${[['active', 'Active'], ['soon', 'Expiring soon'], ['used', 'Used'], ['all', 'All']].map(([k, l]) => `<button type="button" data-v-f="${k}" aria-pressed="${f === k}">${l}</button>`).join('')}</div>
+    ${vRows ? `<ul class="vlist">${vRows}</ul>` : `<p class="empty">${(S.vouch || []).length ? 'Nothing here.' : 'Nothing tracked yet. Add an item below, or paste your Excel sheet.'}</p>`}
+    <details class="acc" ${ed || !(S.vouch || []).length ? 'open' : ''}><summary>${ed ? 'Edit item' : 'Add an item'}</summary><div class="body">${vFormHTML(ed)}
+      ${sugg.length && !ed ? `<p class="small" style="margin:10px 0 6px">From your cards' milestones:</p><div class="chips">${sugg.map(({ c, x }, i) => `<button class="chip" type="button" data-v-sugg="${esc(c.id)}|${esc(x.label.slice(0, 70))}">${esc(c.short)}: ${esc(x.label.replace(/\s*\(valued.*\)/, '').slice(0, 48))}</button>`).join('')}</div>` : ''}</div></details>
+    <details class="acc"><summary>Paste from Excel or Google Sheets</summary><div class="body">
+      <p class="small" style="margin:0 0 8px">Copy your rows including the header row (Card, Voucher, Partner, Points, Value, Validity, Fees, in any order) and paste here. Dates like 01-May-26 work; "No date" means no expiry. Blank card cells take the card from the row above.</p>
+      <textarea class="inp" id="vPaste" rows="5" aria-label="Paste rows"></textarea>
+      <div class="chips" style="margin-top:8px"><button class="btn sm" type="button" data-v-import>Add these rows</button><span class="small" id="vPasteMsg" role="status"></span></div>
+    </div></details>
+    <details class="acc"><summary>Copy back to Excel</summary><div class="body"><p class="small" style="margin:0 0 8px">Copies every item as a table you can paste into a sheet.</p><button class="btn sm ghost" type="button" data-copy="${esc(vTSV())}">Copy</button></div></details>
+  </div>
+  <div class="sheet"><h2 class="h3">Points balances</h2><p class="sub">Balances and expiry dates for bank points and hotel or airline programmes are on My points; expiry dates there feed the same alerts.</p><button class="btn sm ghost" type="button" data-go="travel" data-gosub="points" style="margin-top:8px">Open My points</button></div>`;
+}
+function bindTracker() {
+  const el = $('#trkrOut'); if (!el) return;
+  const redraw = () => { saveSoon(); const y = window.scrollY; renderTracker(); window.scrollTo(0, y); updateBells(); dirty.home = true; };
+  el.addEventListener('change', e => {
+    const t = e.target, id = t.dataset.bill; if (!id) return;
+    const f = t.dataset.f; S.bills[id] = S.bills[id] || {};
+    if (f === 'l4') { const v = t.value.replace(/\D/g, '').slice(0, 4); t.value = v; if (v.length === 4) S.bills[id].l4 = v; else { delete S.bills[id].l4; if (v) { t.setAttribute('aria-invalid', 'true'); return; } } }
+    else if (f === 'auto') S.bills[id].auto = t.checked;
+    else if (f === 'fm') { const m = +t.value || 0; if (CARD[id]) { S.cy[id] = S.cy[id] || { m: 0, spent: 0 }; S.cy[id].m = m; dirty.accelerate = true; } else S.bills[id].fm = m; }
+    else S.bills[id][f] = +t.value || 0;
+    redraw();
+  });
+  el.addEventListener('submit', e => {
+    e.preventDefault();
+    if (e.target.id === 'xcardF') { const n = $('#xcard-n').value.trim().slice(0, 40); if (!n) return; S.xcards = (S.xcards || []).concat({ id: 'x' + Math.random().toString(36).slice(2, 8), name: n }).slice(0, 20); redraw(); return; }
+    if (e.target.id !== 'vForm') return;
+    const F = new FormData(e.target), g = k => String(F.get(k) || '').trim(), n = k => parseNum(g(k)) || 0;
+    const item = g('item').slice(0, 80); if (!item) return;
+    const exp = /^\d{4}-\d{2}-\d{2}$/.test(g('exp')) ? g('exp') : '';
+    const rec = { card: g('card').slice(0, 40), item, type: VTYPES.includes(g('type')) ? g('type') : 'Voucher', partner: g('partner').slice(0, 40), pts: n('pts'), val: n('val'), exp, fee: n('fee') };
+    const vid = e.target.dataset.vid;
+    if (vid) { const v = S.vouch.find(x => x.id === vid); if (v) Object.assign(v, rec); T_UI.edit = ''; }
+    else S.vouch = (S.vouch || []).concat(Object.assign({ id: 'v' + Math.random().toString(36).slice(2, 9), used: false }, rec)).slice(0, 300);
+    track('voucher_add'); redraw();
+  });
+  el.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.vF) { T_UI.f = b.dataset.vF; redraw(); return; }
+    if (b.dataset.vEdit) { T_UI.edit = b.dataset.vEdit; redraw(); const f = $('#vForm'); if (f) f.scrollIntoView({ block: 'center' }); return; }
+    if (b.hasAttribute('data-v-cancel')) { T_UI.edit = ''; redraw(); return; }
+    if (b.dataset.vDel) { if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Tap again to delete'; setTimeout(() => { if (b.isConnected) { b.dataset.armed = ''; b.textContent = 'Delete'; } }, 3000); return; } S.vouch = S.vouch.filter(v => v.id !== b.dataset.vDel); redraw(); return; }
+    if (b.dataset.vSugg) { const [cid, lab] = b.dataset.vSugg.split('|'); const det = b.closest('details'); const f = $('#vForm'); if (!f) return; f.card.value = cid; f.item.value = lab.replace(/\s*\(valued.*\)/, ''); f.partner.value = (VPARTNERS.find(p => new RegExp(p, 'i').test(lab)) || ''); f.item.focus(); if (det) det.open = true; return; }
+    if (b.xcardDel || b.dataset.xcardDel) { const id = b.dataset.xcardDel; S.xcards = (S.xcards || []).filter(x => x.id !== id); delete S.bills[id]; redraw(); return; }
+    if (b.hasAttribute('data-v-import')) { const rows = vParse($('#vPaste').value); const msg = $('#vPasteMsg'); if (!rows.length) { msg.textContent = 'No rows found. Include a header row, or columns in the order Card, Voucher, Partner, Points, Value, Validity, Fees.'; return; } S.vouch = (S.vouch || []).concat(rows).slice(0, 300); T_UI.f = 'all'; track('voucher_import'); redraw(); const m2 = $('#vPasteMsg'); if (m2) m2.textContent = ''; const s = $('.vlist'); if (s) s.insertAdjacentHTML('beforebegin', `<p class="note">Added ${rows.length} item${rows.length === 1 ? '' : 's'}. Check the card and dates on each.</p>`); return; }
+  });
+}
+// shared alert actions (bell, dialog, home, tracker)
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-alerts],[data-bill-paid],[data-bill-unpaid],[data-v-used],[data-ics-all],[data-notif-on],[data-notif-off]'); if (!b) return;
+  if (b.hasAttribute('data-alerts')) { openAlerts(); return; }
+  const after = () => { saveSoon(); updateBells(); dirty.home = true; if ($('#alertDlg').open) openAlerts(); if (tab === 'travel' && S.sub.travel === 'track') { const y = window.scrollY; renderTracker(); window.scrollTo(0, y); } if (tab === 'home') renderHome(); };
+  if (b.dataset.billPaid) { const id = b.dataset.billPaid, I = billInfo(id); if (I.due) { S.bills[id] = S.bills[id] || {}; S.bills[id].paid = isoD(I.due); } after(); return; }
+  if (b.dataset.billUnpaid) { const id = b.dataset.billUnpaid; if (S.bills[id]) delete S.bills[id].paid; after(); return; }
+  if (b.dataset.vUsed) { const v = (S.vouch || []).find(x => x.id === b.dataset.vUsed); if (v) v.used = !v.used; after(); return; }
+  if (b.hasAttribute('data-ics-all')) { const ok = icsAll(); b.textContent = ok ? 'Saved' : 'Nothing to add yet'; return; }
+  if (b.hasAttribute('data-notif-on')) { try { Notification.requestPermission().then(p => { S.al = Object.assign({}, S.al, { notif: p === 'granted' }); saveSoon(); openAlerts(); }); } catch (er) { /* unsupported */ } return; }
+  if (b.hasAttribute('data-notif-off')) { S.al = Object.assign({}, S.al, { notif: false }); saveSoon(); openAlerts(); return; }
+});
+
 /* ================= Pay: merchant lookup ================= */
 const normQ = s => String(s || '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9|]+/g, ' ').replace(/\s+/g, ' ').trim();
 const M_INDEX = MERCHANTS.map(m => ({ m, names: [...new Set([m[1], m[0], ...m[2]].map(normQ))] }));
@@ -6479,23 +6932,6 @@ function payRow(x, amt, opts) {
   const share = x.covered > 0 && x.covered < amt - 1 ? ` Only ${inr(x.covered)} of it earns at this rate.` : '';
   return `<button class="opt" type="button" data-card="${c.id}"><span>${artHTML(c)}</span><span class="ot"><b>${esc(c.name)}</b><small>${esc(how)}.${x.val > 0.5 ? ' You get ' + esc(payUnit(c, x.pts)) + '.' : ''}${esc(share)}${opts && opts.fee ? ' ' + esc(tileFee(c)) + '.' : ''}</small>${opts && opts.tag ? opts.tag : ''}${c.status === 'paused' && !S.held.includes(c.id) ? '<span class="tag warn">Closed to new applicants</span>' : ''}</span><span class="ov"><b class="num${x.val > 0.5 ? '' : ' z'}">${x.val > 0.5 ? inr(x.val) : '₹0'}</b><small>${x.val > 0.5 ? esc(pct(x.val / amt)) : 'no reward'}</small></span></button>`;
 }
-function renderMerchant() {
-  const P = S.pay;
-  const hits = P.key ? [MER[P.key]].filter(Boolean) : findMerchants(P.q);
-  const m = hits.length === 1 ? hits[0] : null;
-  const cat = m ? m[3] : P.cat;
-  $('#merOut').innerHTML = `
-  <div class="sheet">
-    <h2 class="h3">Which card should I use here?</h2>
-    <p class="sub">Type where you are paying and how much. You see the best of your cards first, then the best cards you could get.</p>
-    <div class="grid-inp" style="margin-top:12px">
-      <div style="min-width:0"><label class="lbl" for="mer-q">Merchant</label><input class="inp" id="mer-q" data-mer="q" list="mer-list" autocomplete="off" placeholder="e.g. Swiggy, Croma, Marriott, IRCTC" value="${esc(P.q)}"><datalist id="mer-list">${MERCHANTS.map(x => `<option value="${esc(x[1])}"></option>`).join('')}</datalist></div>
-      <div><label class="lbl" for="mer-amt">Amount</label><div class="money"><span aria-hidden="true">₹</span><input id="mer-amt" data-mer="amt" inputmode="numeric" autocomplete="off" value="${num(P.amt)}"></div></div>
-    </div>
-    <div id="merPick">${merPickHTML(hits, m)}</div>
-  </div>
-  <div id="merRes" aria-live="polite">${merResHTML(m, cat)}</div>`;
-}
 function merPickHTML(hits, m) {
   const P = S.pay;
   if (m) return `<p class="small" style="margin:10px 0 0">Counted as <b>${esc(CATN[m[3]].name)}</b>${m[4] && m[4].pump ? ', ' + esc(PUMPS[m[4].pump]) + ' pump' : ''}.${m[3] === 'hotels' || m[3] === 'flights' ? ' This assumes you book and pay online; paying at a hotel desk or airport counter usually earns the everyday rate instead.' : ''} <button class="linkbtn" type="button" data-mer-clear>Not right? Choose the category</button></p>`;
@@ -6503,49 +6939,169 @@ function merPickHTML(hits, m) {
   const known = normQ(P.q).length >= 2;
   return `${known ? '<p class="small" style="margin:10px 0 6px">This merchant is not in our list yet, so pick what it is. Brand-only offers are not applied.</p>' : ''}<label class="lbl" for="mer-cat" style="margin-top:10px">Category</label><select class="inp" id="mer-cat" data-mer="cat">${CATS.map(c => `<option value="${c.id}" ${P.cat === c.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select>`;
 }
+
+/* v52 merchant finder: browse by group, best value through vouchers or portals, direct card, UPI */
+const GIFT_EXCL = new Set(CARDS.filter(c => /gift card/i.test((c.notes || []).join(' ') + ' ' + (c.perks || ''))).map(c => c.id));
+const GRP_N = Object.fromEntries(MER_GROUPS);
+const GRP_IC = { shop: 'online', groc: 'grocery', food: 'swiggy', fash: 'online', fly: 'flights', stay: 'hotels', travel: 'transport', fun: 'subscriptions', bills: 'utilities', gov: 'govt', health: 'medical', jewel: 'jewel', fuel: 'fuel' };
+const merShort = m => String(m[1]).split(/[,(]/)[0].trim();
+const monogram = m => { const w = merShort(m).replace(/[^A-Za-z0-9 ]/g, ' ').trim().split(/\s+/); return (w.length > 1 && /^[A-Z0-9]/.test(w[1]) ? w[0][0] + w[1][0] : w[0].slice(0, 2)).toUpperCase(); };
+const platOf = via => /SmartBuy|BizDeals/.test(via) ? 'SmartBuy' : /iShop/.test(via) ? 'iShop' : /ShopWise/.test(via) ? 'ShopWise' : /Travel EDGE/.test(via) ? 'Axis Travel EDGE' : /Travel with Points/.test(via) ? 'HSBC Travel with Points' : /Unbox/.test(via) ? 'Kotak Unbox' : 'the bank\'s portal';
+// every way to pay this merchant with each card: direct, a bank voucher or portal, or a discounted GyFTR voucher
+function routeOpts(m, cat, amt, cards) {
+  const key = m ? m[0] : '', ext = m ? m[4] : null, va = (m && VOUCHER_AT[key]) || {}, out = [];
+  const travel = cat === 'flights' || cat === 'hotels';
+  cards.forEach(c => {
+    const d = merchantCalc(key, cat, amt, ext, false, [c])[0];
+    out.push({ kind: 'direct', c, val: d.val, pts: d.pts, x: d });
+    const seen = new Set();
+    for (const p of ['sb', 'is', 'sw']) {
+      if (!va[p]) continue;
+      let best = null;
+      [...new Set([cat, 'online'])].forEach(ct => { const x = merchantCalc(key, ct, amt, ext, true, [c])[0]; const L = x.lines[0]; if (L && L.t.pt && VPLAT[p].re.test(L.t.via) && (!best || x.val > best.val)) best = x; });
+      if (best && best.val > d.val + 0.5) { out.push({ kind: 'voucher', plat: p, c, val: best.val, pts: best.pts, x: best, check: va[p] === 'check' }); seen.add(p); }
+    }
+    if (travel) {
+      const x = merchantCalc(key, cat, amt, ext, true, [c])[0], L = x.lines[0];
+      if (L && L.t.pt && x.val > d.val + 0.5 && !/voucher/i.test(L.t.via)) out.push({ kind: 'portal', c, val: x.val, pts: x.pts, x, pname: platOf(L.t.via) });
+    }
+    if (va.gy && !GIFT_EXCL.has(c.id)) {
+      const pay = Math.round(amt * (1 - va.gy / 100)), r = merchantCalc('', 'online', pay, null, false, [c])[0];
+      out.push({ kind: 'gy', plat: 'gy', c, val: amt - pay + r.val, pts: r.pts, x: r, disc: amt - pay, pay });
+    }
+  });
+  return out.filter(o => o.val > 0.5 || o.kind === 'direct').sort((a, b) => b.val - a.val);
+}
+const MBEST = new Map();
+function merBest(key) {
+  const m = MER[key]; if (!m) return null;
+  const amt = +S.pay.amt > 0 ? +S.pay.amt : 10000;
+  const held = S.held.map(id => CARD[id]).filter(c => c && !c.directoryOnly);
+  const sig = key + '|' + amt + '|' + held.map(c => c.id).join(',') + '|' + S.val + '|' + JSON.stringify(S.pv);
+  if (MBEST.has(sig)) return MBEST.get(sig);
+  const cards = held.length ? held : CARDS.filter(c => c.status === 'open' && ENG.eligible(S, c));
+  const o = routeOpts(m, m[3], amt, cards).filter(x => !x.check)[0];
+  const r = o && o.val > 0.5 ? { pct: o.val / amt, mine: !!held.length } : null;
+  if (MBEST.size > 400) MBEST.clear();
+  MBEST.set(sig, r); return r;
+}
+const merTile = (key, badge) => { const m = MER[key]; if (!m) return ''; const b = badge ? merBest(key) : null; const g = MER_GROUP[key] || 'shop';
+  return `<button class="mt" type="button" data-mer-key="${key}"><span class="mt-c g-${g}" aria-hidden="true">${esc(monogram(m))}</span>${b ? `<span class="mt-b">${b.mine ? '' : 'up to '}${(b.pct * 100).toFixed(b.pct < 0.1 ? 1 : 0)}%</span>` : ''}<span class="mt-n">${esc(merShort(m))}</span><span class="mt-g">${esc(GRP_N[g])}</span></button>`; };
+function merBrowseHTML() {
+  const P = S.pay, g = GRP_N[P.grp] ? P.grp : 'all';
+  const list = MERCHANTS.filter(m => g === 'all' || MER_GROUP[m[0]] === g).sort((a, b) => a[1].localeCompare(b[1]));
+  const pop = (MER_POPULAR[g] || []).filter(k => MER[k]);
+  const rec = (P.recent || []).filter(k => MER[k]);
+  let last = '';
+  const az = list.map(m => { const L = m[1][0].toUpperCase().replace(/[^A-Z]/, '#'); const h = L !== last ? `<li class="az-h" aria-hidden="true">${L}</li>` : ''; last = L; return `${h}<li><button type="button" data-mer-key="${m[0]}"><span class="mt-c sm g-${MER_GROUP[m[0]] || 'shop'}" aria-hidden="true">${esc(monogram(m))}</span><span><b>${esc(m[1])}</b><small>${esc(CATN[m[3]].name)}</small></span>${icon('chev')}</button></li>`; }).join('');
+  return `<div class="sheet mer-br">
+    <div class="chips scroll" role="group" aria-label="Merchant groups">${MER_GROUPS.map(([k, n]) => `<button class="chip" type="button" data-mer-grp="${k}" aria-pressed="${k === g}">${esc(n)}</button>`).join('')}</div>
+    <p class="mer-h">Popular${g === 'all' ? '' : ' in ' + esc(GRP_N[g].toLowerCase())}</p>
+    <p class="small" style="margin:2px 0 0">${S.held.length ? 'Best return with your cards' : 'Best return with cards you could get'} on ${inr(+P.amt > 0 ? +P.amt : 10000)}, including vouchers and portals.</p>
+    <div class="mtg">${pop.map(k => merTile(k, true)).join('')}</div>
+    ${rec.length ? `<p class="mer-h">Recent</p><div class="chips" style="margin-top:8px">${rec.map(k => `<button class="chip" type="button" data-mer-key="${k}">${esc(MER[k][1].replace(/\s*\(.*\)$/, ''))}</button>`).join('')}</div>` : ''}
+    <details class="acc az" ${g !== 'all' ? 'open' : ''}><summary>All ${g === 'all' ? '' : esc(GRP_N[g].toLowerCase()) + ' '}merchants, A to Z (${list.length})</summary><ul class="azl">${az}</ul></details>
+  </div>`;
+}
+function renderMerchant() {
+  const P = S.pay;
+  const hits = P.key ? [MER[P.key]].filter(Boolean) : findMerchants(P.q);
+  const m = hits.length === 1 ? hits[0] : null;
+  const cat = m ? m[3] : P.cat;
+  $('#merOut').innerHTML = `
+  <div class="sheet">
+    <h2 class="h3">Where are you paying?</h2>
+    <p class="sub">Search ${MERCHANTS.length} shops, apps and bills, or browse below. You see the best way to pay with your cards, including vouchers and bank portals.</p>
+    <div class="grid-inp" style="margin-top:12px">
+      <div style="min-width:0"><label class="lbl" for="mer-q">Merchant</label><input class="inp" id="mer-q" data-mer="q" list="mer-list" autocomplete="off" placeholder="e.g. Flipkart, Croma, Taj, IRCTC" value="${esc(P.q)}"><datalist id="mer-list">${MERCHANTS.map(x => `<option value="${esc(x[1])}"></option>`).join('')}</datalist></div>
+      <div><label class="lbl" for="mer-amt">Amount</label><div class="money"><span aria-hidden="true">₹</span><input id="mer-amt" data-mer="amt" inputmode="numeric" autocomplete="off" value="${num(P.amt)}"></div></div>
+    </div>
+    <div id="merPick">${merPickHTML(hits, m)}</div>
+  </div>
+  <div id="merRes" aria-live="polite">${merResHTML(m, cat)}</div>
+  <div id="merBrowse">${merBrowseHTML()}</div>`;
+}
+function stepHTML(o, m, amt) {
+  const c = o.c, nm = m ? m[1].replace(/\s*\(.*\)$/, '') : 'the merchant', L = o.x.lines[0], unit = o.val > 0.5 ? payUnit(c, o.pts) : '';
+  const cardStep = `<li><span class="st-k">Pay with</span><b>${esc(c.name)}</b><small>${o.kind === 'gy' ? `Pay ${inr(o.pay)} on GyFTR. ${L ? esc(L.t.via) + '. ' : ''}${o.pts ? 'You get ' + esc(payUnit(c, o.pts)) + ' worth ' + inr(o.val - o.disc) + '.' : 'No points on this card for gift vouchers.'}` : `${L ? esc(L.t.via) + '. ' : ''}${unit ? 'You get ' + esc(unit) + '.' : ''}`}</small></li>`;
+  if (o.kind === 'direct') return `<ol class="chain">${cardStep.replace('Pay with', 'Pay ' + esc(nm) + ' directly with')}</ol>`;
+  if (o.kind === 'portal') return `<ol class="chain"><li><span class="st-k">Book on</span><b>${esc(o.pname)}</b><small>Book the same ${m && m[3] === 'hotels' ? 'stay' : 'ticket'} on the bank's travel portal instead of ${esc(nm)}. Compare the price with ${esc(nm)} first; a higher fare can cancel the extra points.</small></li>${cardStep}</ol>`;
+  const p = VPLAT[o.plat];
+  return `<ol class="chain"><li><span class="st-k">Buy a voucher on</span><b>${esc(p.name)}</b> <a class="linkbtn" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Open</a><small>${o.kind === 'gy' ? `${esc(nm)} voucher at about ${VOUCHER_AT[m[0]].gy}% off: ${inr(amt)} of voucher for ${inr(o.pay)}.` : esc(p.how)}${o.check ? ' Check the brand is listed and shows the bonus before you buy.' : o.kind === 'gy' ? ' The discount changes daily; check it at checkout.' : ''}</small></li>${cardStep}<li><span class="st-k">Then</span><b>Pay ${esc(nm)} with the voucher</b><small>${esc(p.cap)}</small></li></ol>`;
+}
+const optName = (o, m) => o.kind === 'direct' ? 'Pay direct' : o.kind === 'portal' ? 'Book on ' + o.pname : o.kind === 'gy' ? 'GyFTR voucher at ' + VOUCHER_AT[m[0]].gy + '% off' : VPLAT[o.plat].short + ' voucher';
+function bestValueHTML(m, cat, amt) {
+  const held = S.held.map(id => CARD[id]).filter(c => c && !c.directoryOnly);
+  const mine = held.length ? routeOpts(m, cat, amt, held) : [];
+  const pool = CARDS.filter(c => !S.held.includes(c.id) && c.status === 'open' && ENG.eligible(S, c));
+  const top = mine[0];
+  const mkt = routeOpts(m, cat, amt, pool).filter(o => o.val > (top ? top.val : 0) + 1).slice(0, 2);
+  const others = mine.slice(1).filter(o => o.val > 0.5).slice(0, 5);
+  const direct = mine.find(o => o.kind === 'direct');
+  const head = top && top.val > 0.5 ? `<div class="sheet verdict"><div class="between" style="align-items:flex-start"><div><p class="kick" style="margin:0">Best value: ${esc(optName(top, m))}</p><p class="vd-big num">${inr(top.val)} <span class="tag good">${esc(pct(top.val / amt))} back</span></p></div>${artHTML(top.c)}</div>
+      ${stepHTML(top, m, amt)}
+      ${top.kind !== 'direct' && direct ? `<p class="small" style="margin:6px 0 0">Paying ${esc(m ? m[1].replace(/\s*\(.*\)$/, '') : 'direct')} directly, your best is ${inr(direct.val)} on ${esc(direct.c.short)}, so this route adds <b class="pos">${sinr(top.val - Math.max(0, mine.filter(o => o.kind === 'direct')[0].val))}</b>.</p>` : ''}
+      ${top.x.lines.length > 1 ? '<p class="small" style="margin:6px 0 0">⚠ Part of this goes past a monthly limit and earns less; the figure allows for that.</p>' : ''}</div>`
+    : held.length ? `<div class="sheet"><p class="sub" style="margin:0">None of your cards earns here, directly or through a voucher.</p></div>` : `<div class="sheet"><p class="sub" style="margin:0">Add the cards you hold on the Cards page to see your best route here.</p></div>`;
+  const oth = others.length ? `<div class="sheet"><h2 class="h3">Other options with your cards</h2><div class="opts" style="margin-top:8px">${others.map(o => `<button class="opt" type="button" data-card="${o.c.id}"><span>${artHTML(o.c)}</span><span class="ot"><b>${o.kind === 'direct' ? 'Pay ' + esc(m ? merShort(m) : 'direct') + ' directly with ' + esc(o.c.short) : esc(optName(o, m)) + ' with ' + esc(o.c.short)}</b><small>${esc(o.kind === 'gy' ? 'Discount ' + inr(o.disc) + ' plus card points' : (o.x.lines[0] ? o.x.lines[0].t.via : ''))}${o.check && o.kind !== 'gy' ? '. Check the brand is listed' : ''}</small></span><span class="ov"><b class="num">${inr(o.val)}</b><small>${esc(pct(o.val / amt))}</small></span></button>`).join('')}</div></div>` : '';
+  const mk = mkt.length ? `<div class="sheet"><div class="between"><h2 class="h3">Better with a card you don't hold</h2><span class="small">This purchase only</span></div><div class="opts" style="margin-top:8px">${mkt.map(o => `<button class="opt" type="button" data-card="${o.c.id}"><span>${artHTML(o.c)}</span><span class="ot"><b>${esc(o.c.name)}</b><small>${esc(optName(o, m))}. ${esc(tileFee(o.c))}.</small>${statusTag(o.c)}</span><span class="ov"><b class="num">${inr(o.val)}</b><small>${esc(pct(o.val / amt))}</small></span></button>`).join('')}</div><p class="small" style="margin:8px 2px 0">Judge a new card on your whole spend; the Optimize tab weighs that after fees.</p></div>` : '';
+  const va = m ? VOUCHER_AT[m[0]] : null;
+  const where = va ? `<p class="small" style="margin:0 2px">Vouchers for ${esc(m[1].replace(/\s*\(.*\)$/, ''))}: ${Object.keys(va).map(p => esc(VPLAT[p].name) + (p === 'gy' ? ' (about ' + va.gy + '% off)' : va[p] === 'check' ? ' (usually listed)' : '')).join(', ')}.</p>` : '';
+  return head + oth + mk + where;
+}
+function upiHTML(m, cat, amt) {
+  const held = S.held.map(id => CARD[id]).filter(c => c && !c.directoryOnly && c.r.upi);
+  const mine = held.length ? merchantCalc('', 'upi', amt, null, false, held).sort((a, b) => b.val - a.val) : [];
+  const pool = CARDS.filter(c => !S.held.includes(c.id) && c.status === 'open' && c.r.upi && ENG.eligible(S, c));
+  const mkt = merchantCalc('', 'upi', amt, null, false, pool).filter(x => x.val > 0.5).sort((a, b) => b.val - a.val).slice(0, 3);
+  return `<div class="sheet"><h2 class="h3">Paying by UPI</h2><p class="sub">Only RuPay credit cards linked to a UPI app earn on UPI payments, and not on every merchant type. Paying a person (not a shop) never counts.</p>
+    ${mine.length ? `<div class="opts" style="margin-top:10px">${mine.map((x, i) => payRow(x, amt, { tag: i === 0 && x.val > 0.5 ? '<span class="tag ink">Use this</span>' : '' })).join('')}</div>` : '<p class="note">None of your cards earns on UPI. A RuPay credit card linked to your UPI app would.</p>'}
+    ${mkt.length ? `<h2 class="h4 sp">RuPay cards you could get</h2><div class="opts" style="margin-top:8px">${mkt.map(x => payRow(x, amt, { fee: true, tag: statusTag(x.c) })).join('')}</div>` : ''}</div>`;
+}
 function merResHTML(m, cat) {
   const P = S.pay, amt = +P.amt || 0;
   if (!(amt > 0)) return '<p class="empty">Enter an amount above ₹0.</p>';
   if (!m && normQ(P.q).length >= 2 && findMerchants(P.q).length > 1) return '';
+  if (!m && normQ(P.q).length < 2) return '';
+  const v = ['best', 'direct', 'upi'].includes(P.view) ? P.view : 'best';
+  const tabs = `<div class="seg mer-tabs" role="group" aria-label="How to pay">${[['best', 'Best value'], ['direct', 'Card directly'], ['upi', 'UPI']].map(([k, l]) => `<button type="button" data-mer-view="${k}" aria-pressed="${k === v}">${l}</button>`).join('')}</div>`;
+  const body = v === 'upi' ? upiHTML(m, cat, amt) : v === 'direct' ? directHTML(m, cat) : bestValueHTML(m, cat, amt);
+  return `<div class="stack">${tabs}${body}<p class="small" style="margin:0 2px">Assumes this month's bonus limits are still unused, and values points ${esc(valNote())}. Rewards depend on how the merchant's payment is coded, so a few may differ.</p></div>`;
+}
+function directHTML(m, cat) {
+  const P = S.pay, amt = +P.amt || 0;
   const key = m ? m[0] : '', ext = m ? m[4] : null;
   const held = S.held.map(id => CARD[id]).filter(c => c && !c.directoryOnly);
   const mine = merchantCalc(key, cat, amt, ext, false, held).sort((a, b) => b.val - a.val);
   const pool = CARDS.filter(c => !S.held.includes(c.id) && c.status === 'open' && ENG.eligible(S, c));
   const market = merchantCalc(key, cat, amt, ext, false, pool).filter(x => x.val > 0.5).sort((a, b) => b.val - a.val).slice(0, 3);
-  const portal = held.length ? merchantCalc(key, cat, amt, ext, true, held).sort((a, b) => b.val - a.val)[0] : null;
   const bestMine = mine[0] ? mine[0].val : 0;
-  const brandV = portal && portal.val > bestMine * 1.05 + 1 && portal.lines[0] && portal.lines[0].t.pt && key && portal.lines[0].t.m && portal.lines[0].t.m.includes(key);
-  const voucherBox = brandV ? `<div class="sheet verdict"><p class="kick" style="margin:0">Better: buy a voucher first</p>
-      <div class="vd-top">${artHTML(portal.c)}<div style="min-width:0"><h2 class="h3" style="margin:0">${esc(portal.lines[0].t.via)}</h2><p class="small" style="margin:2px 0 0">Buy it with ${esc(portal.c.name)}, then pay ${esc(m[1])} with the voucher.</p></div></div>
-      <div class="vd-grid"><div><small>You get</small><b class="num">${inr(portal.val)}</b></div><div><small>Effective return</small><b class="num">${esc(pct(portal.val / amt))}</b></div>
-      <div><small>Paying direct</small><b class="num">${inr(bestMine)}</b></div><div><small>Extra</small><b class="num pos">${sinr(portal.val - bestMine)}</b></div></div>
-      <p class="small" style="margin:8px 0 0">${portal.lines.length > 1 ? '⚠ The voucher limit or bonus cap covers only part of this; the rest is counted at the normal rate.' : '✓ Fits inside the monthly voucher limit, if you have not used it this month.'} The monthly voucher bonus is shared across all brands.</p></div>` : '';
-  const portalNote = !brandV && portal && portal.val > bestMine * 1.05 + 1 && portal.lines[0] && portal.lines[0].t.pt
-    ? `<p class="note">Through your bank's portal or a gift voucher, ${esc(portal.c.short)} could earn ${inr(portal.val)} (${esc(portal.lines[0].t.via)}). That only works if this merchant is on the portal or sells vouchers there.</p>` : '';
   const tip = TIPS[cat] ? `<p class="note">${esc(TIPS[cat])}</p>` : '';
   const mineHTML = held.length
-    ? `<div class="sheet"><div class="between"><h2 class="h3">Your cards</h2><span class="small">Reward on ${inr(amt)}</span></div><div class="opts" style="margin-top:8px">${mine.slice(0, 6).map((x, i) => payRow(x, amt, { tag: i === 0 && x.val > 0.5 ? '<span class="tag ink">Use this</span>' : '' })).join('')}</div>${bestMine <= 0.5 ? '<p class="note">None of your cards earns here. Check whether the merchant is excluded on each card (fuel, wallets, rent and tax often are).</p>' : ''}${portalNote}</div>`
+    ? `<div class="sheet"><div class="between"><h2 class="h3">Your cards</h2><span class="small">Reward on ${inr(amt)}</span></div><div class="opts" style="margin-top:8px">${mine.slice(0, 6).map((x, i) => payRow(x, amt, { tag: i === 0 && x.val > 0.5 ? '<span class="tag ink">Use this</span>' : '' })).join('')}</div>${bestMine <= 0.5 ? '<p class="note">None of your cards earns here. Check whether the merchant is excluded on each card (fuel, wallets, rent and tax often are).</p>' : ''}</div>`
     : `<div class="sheet"><p class="sub" style="margin:0">Add the cards you hold on the Cards page to see which of yours wins here.</p></div>`;
-  const marketHTML = market.length ? `<div class="sheet"><div class="between"><h2 class="h3">Best cards you could get</h2><span class="small">This purchase only</span></div><div class="opts" style="margin-top:8px">${market.map(x => payRow(x, amt, { fee: true, tag: statusTag(x.c) })).join('')}</div><p class="small" style="margin:8px 2px 0">A card is worth getting for your whole spend, not one purchase; the Optimize tab weighs that, after fees.</p></div>` : '';
+  const marketHTML = market.length ? `<div class="sheet"><div class="between"><h2 class="h3">Best cards you could get</h2><span class="small">This purchase only</span></div><div class="opts" style="margin-top:8px">${market.map(x => payRow(x, amt, { fee: true, tag: statusTag(x.c) })).join('')}</div></div>` : '';
   let verdict = '';
   if (held.length && mine[0] && mine[0].val > 0.5) {
     const a = mine[0], b2 = mine[1];
     const capped = a.lines.length > 1 || (a.covered > 0 && a.covered < amt - 1);
-    verdict = `<div class="sheet verdict"><p class="kick" style="margin:0">${brandV ? 'If you pay direct' : 'Use this card'}</p>
+    verdict = `<div class="sheet verdict"><p class="kick" style="margin:0">Use this card</p>
       <div class="vd-top">${artHTML(a.c)}<div style="min-width:0"><h2 class="h3" style="margin:0">${esc(a.c.name)}</h2><p class="small" style="margin:2px 0 0">${esc(a.lines[0].t.via)}</p></div></div>
       <div class="vd-grid"><div><small>You get</small><b class="num">${inr(a.val)}</b></div><div><small>Effective return</small><b class="num">${esc(pct(a.val / amt))}</b></div>
       <div><small>Next best${b2 ? ': ' + esc(b2.c.short) : ''}</small><b class="num">${b2 && b2.val > 0.5 ? inr(b2.val) : '₹0'}</b></div><div><small>Difference</small><b class="num pos">${sinr(a.val - (b2 ? Math.max(0, b2.val) : 0))}</b></div></div>
       <p class="small" style="margin:8px 0 0">${capped ? '⚠ Part of this goes past the bonus cap and earns a lower rate; the figures already allow for that.' : '✓ Cap checked: the whole amount fits inside the bonus limit, if you have not used it this month.'}</p></div>`;
   }
-  return `${voucherBox}${verdict}${mineHTML}${marketHTML}${tip}<p class="small" style="margin:0 2px">Assumes this month's bonus limits are still unused, and values points ${esc(valNote())}. Rewards depend on how the merchant's payment is coded, so a few may differ.</p>`;
+  return `${verdict}${mineHTML}${marketHTML}${tip}`;
 }
 function patchMerchant() {
   const P = S.pay;
   const hits = P.key ? [MER[P.key]].filter(Boolean) : findMerchants(P.q);
   const m = hits.length === 1 ? hits[0] : null;
+  if (m && (P.recent || [])[0] !== m[0]) { P.recent = [m[0]].concat((P.recent || []).filter(k => k !== m[0])).slice(0, 6); }
   const pick = $('#merPick'); if (pick) pick.innerHTML = merPickHTML(hits, m);
   const res = $('#merRes'); if (res) res.innerHTML = merResHTML(m, m ? m[3] : P.cat);
 }
+function patchBrowse() { const b = $('#merBrowse'); if (b) b.innerHTML = merBrowseHTML(); }
 
 /* ================= Pay: abroad ================= */
 function abroadCash(amt, n) {
@@ -6685,10 +7241,11 @@ function bindPay() {
     const y = window.scrollY, id = t.id; renderTrip(); window.scrollTo(0, y);
   });
   const reMer = debounce(() => { patchMerchant(); saveSoon(); }, 180);
+  const reBrowse = debounce(patchBrowse, 500);
   el.addEventListener('input', e => {
     const t = e.target;
     if (t.dataset.mer === 'q') { S.pay.q = t.value.slice(0, 80); S.pay.key = ''; reMer(); return; }
-    if (t.dataset.mer === 'amt') { const p = parseAmount(t.value); S.pay.amt = p.ok && p.value <= MAX_INPUT ? p.value : 0; t.setAttribute('aria-invalid', String(!(p.ok && p.value <= MAX_INPUT))); reMer(); return; }
+    if (t.dataset.mer === 'amt') { const p = parseAmount(t.value); S.pay.amt = p.ok && p.value <= MAX_INPUT ? p.value : 0; t.setAttribute('aria-invalid', String(!(p.ok && p.value <= MAX_INPUT))); reMer(); reBrowse(); return; }
     if (t.dataset.fx) {
       const p = parseAmount(t.value); let v = p.ok && p.value <= MAX_INPUT ? p.value : 0;
       if (t.dataset.fx === 'fxN') v = Math.min(50, Math.max(1, Math.round(v || 1)));
@@ -6700,7 +7257,9 @@ function bindPay() {
   el.addEventListener('focusout', e => { const t = e.target; if (t.dataset.mer === 'amt') t.value = num(S.pay.amt); });
   el.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
-    if (b.dataset.merKey) { const m = MER[b.dataset.merKey]; if (!m) return; S.pay.key = m[0]; S.pay.q = m[1]; const q = $('#mer-q'); if (q) q.value = m[1]; patchMerchant(); saveSoon(); return; }
+    if (b.dataset.merKey) { const m = MER[b.dataset.merKey]; if (!m) return; S.pay.key = m[0]; S.pay.q = m[1]; const q = $('#mer-q'); if (q) q.value = m[1]; patchMerchant(); patchBrowse(); saveSoon(); if (b.closest('#merBrowse')) { const r = $('#merOut'); if (r) r.scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' }); } return; }
+    if (b.dataset.merGrp) { S.pay.grp = b.dataset.merGrp; patchBrowse(); saveSoon(); return; }
+    if (b.dataset.merView) { S.pay.view = b.dataset.merView; patchMerchant(); saveSoon(); return; }
     if (b.hasAttribute('data-mer-clear')) { const hits = S.pay.key ? [MER[S.pay.key]] : findMerchants(S.pay.q); if (hits[0]) S.pay.cat = hits[0][3]; S.pay.key = ''; S.pay.q = ''; const q = $('#mer-q'); if (q) q.value = ''; patchMerchant(); saveSoon(); return; }
   });
 }
@@ -7580,7 +8139,7 @@ function bindImplement() {
 
 /* ---------- Boot ---------- */
 /* ---------- First-run setup: cards, then points use, then spends ---------- */
-const ELIG = [['hdfc', 'Annual income above ₹24 lakh, or you already hold HDFC Infinia or Diners Black'], ['hsbcPremier', 'Net salary above ₹3 lakh a month credited to HSBC, or ₹40–50 lakh kept with HSBC'], ['axisBurgundy', 'Net salary above ₹3 lakh a month credited to Axis, or ₹10 lakh average balance with Axis'], ['icici', 'ICICI private banking customer (for Emeralde Private Metal or Times Black)'], ['axisInvite', 'You have an invite for Axis Reserve or Olympus'], ['business', 'You run a GST-registered business (for business cards)']];
+const ELIG = [['hdfc', 'Annual income above ₹24 lakh, or you already hold HDFC Infinia or Diners Black'], ['hsbcPremier', 'Net salary above ₹3 lakh a month credited to HSBC, or ₹40–50 lakh kept with HSBC'], ['axisBurgundy', 'Net salary above ₹3 lakh a month credited to Axis, or ₹10 lakh average balance with Axis'], ['icici', 'ICICI private banking customer (for Emeralde Private Metal or Times Black)'], ['axisInvite', 'You have an invite for Axis Reserve, Olympus or Primus'], ['indusPioneer', 'IndusInd Pioneer customer (₹10 lakh average balance or ₹30 lakh relationship value)'], ['business', 'You run a GST-registered business (for business cards)']];
 let WZ = 0;
 function wizHTML() {
   const steps = ['Your cards', 'Rough spends', 'What matters', 'Your result'];
@@ -7670,7 +8229,7 @@ function boot() {
   applyTheme(); applyTs(); renderTabbar(); viewText();
   document.documentElement.style.setProperty('--guil-card', cardPattern());
   bindDialogs(); bindUx(); bindHome(); bindCards(); bindSpends(); bindOneOff(); bindPay(); bindGuide(); bindLive(); bindDeals(); bindCompare(); bindPick(); bindCard(); bindSettings();
-  bindBuildOut(); bindRoute(); bindPoints(); bindAcc(); bindOffers(); bindTransfer(); bindFly(); bindStay(); bindImplement(); bindWizard();
+  bindBuildOut(); bindRoute(); bindPoints(); bindTracker(); bindAcc(); bindOffers(); bindTransfer(); bindFly(); bindStay(); bindImplement(); bindWizard();
   fillAvatars(document); fillModes();
   // shared controls
   document.addEventListener('click', e => {
@@ -7718,6 +8277,7 @@ function boot() {
     document.body.classList.remove('booting');
     const bm = $('#bootMsg'); if (bm) bm.remove();
     ready = true; if (welcomed) finish();
+    updateBells(); setTimeout(notifyOnOpen, 1500);
   }, 0));
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
