@@ -16,7 +16,7 @@ function providers(): Record<string, { url: string; key: string; model: string }
   "groq":        { url: "https://api.groq.com/openai/v1/chat/completions", key: "GROQ_API_KEY", model: env("GROQ_MODEL") || "openai/gpt-oss-120b" },
   "claude":      { url: "https://api.anthropic.com/v1/messages", key: "ANTHROPIC_API_KEY", model: env("CLAUDE_MODEL") || "claude-haiku-5-5" },
 }; }
-const DAILY_PER_VISITOR = 20;     // messages per visitor per day (each tool round counts once)
+const DAILY_PER_VISITOR = 40;     // messages per visitor per day (each tool round counts once)
 const DAILY_TOTAL = 3000;         // all visitors together; protects your monthly bill
 const ALLOWED = ["https://vybemoney.co.in", "https://www.vybemoney.co.in"];
 
@@ -138,7 +138,7 @@ async function askOpenAI(p: { url: string; key: string; model: string }, system:
     headers: { "Authorization": "Bearer " + env(p.key), "content-type": "application/json" },
     body: JSON.stringify({ model: p.model, messages: msgs, tools, tool_choice: "auto", max_tokens: 1500, temperature: 0.2,
       // The planner does its own maths; keep Gemini thinking light.
-      ...(p.url.includes("generativelanguage") ? { reasoning_effort: env("GEMINI_EFFORT") || "low" } : {}) }),
+      ...(p.url.includes("generativelanguage") && (env("GEMINI_EFFORT") || "low") !== "off" ? { reasoning_effort: env("GEMINI_EFFORT") || "low" } : {}) }),
   });
   if (r.status === 429) return 429;
   if (!r.ok) return null;
