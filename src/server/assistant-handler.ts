@@ -7,7 +7,7 @@ const env = (k: string): string | undefined => process.env[k];
 // Tools run in the visitor's browser on the planner's own engine, so all figures come from the planner.
 // Providers are tried in the order of the PROVIDERS secret (default "gemini,gemini-3.6,gemini-lite,gemini-3.1-lite,groq"); a provider whose key is missing is skipped.
 
-const MODEL_TIMEOUT_MS = 10_000;
+const MODEL_TIMEOUT_MS = 6_000;
 function providers(): Record<string, { url: string; key: string; model: string }> { return {
   "gemini":      { url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", key: "GEMINI_API_KEY", model: env("GEMINI_MODEL") || "gemini-3.8-flash" },
   "gemini-lite": { url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", key: "GEMINI_API_KEY", model: env("GEMINI_LITE_MODEL") || "gemini-3.5-flash-lite" },

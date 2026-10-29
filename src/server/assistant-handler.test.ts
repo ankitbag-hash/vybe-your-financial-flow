@@ -40,7 +40,7 @@ describe("planner assistant provider settings", () => {
     expect(out.model).toBe("gemini-3.8-flash");
   });
 
-  it("sets a 10-second limit on every model while retaining configured order", async () => {
+  it("sets a 6-second limit on every model while retaining configured order", async () => {
     vi.stubEnv("PROVIDERS", "gemini,groq");
     vi.stubEnv("GEMINI_API_KEY", "test-key"); vi.stubEnv("GROQ_API_KEY", "test-key");
     const timeout = vi.spyOn(AbortSignal, "timeout");
@@ -51,7 +51,7 @@ describe("planner assistant provider settings", () => {
       return Response.json({ choices: [{ message: { content: "Test reply" } }] });
     }));
     const out = await (await handleAssistant(request())).json();
-    expect(timeout.mock.calls).toEqual([[10000], [10000]]);
+    expect(timeout.mock.calls).toEqual([[6000], [6000]]);
     expect(out.provider).toBe("groq");
     expect(bodies[1]).not.toHaveProperty("reasoning_effort");
   });
