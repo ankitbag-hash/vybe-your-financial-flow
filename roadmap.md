@@ -51,6 +51,10 @@ Rules: no contact page; modelled benchmark labelled; QA at 390/768/1024/1440 eac
 - [x] F: full QA, screenshots and mandatory report
 
 # Publish
+- [x] Update planner assistant Gemini effort and model timeout; measure five requests (three full answers; two blocked by existing daily cap).
+- [x] Replace planner with latest owner upload verbatim and verify serving.
+- [x] Verify visitor-ID header handling with simulated different networks. Latest message supersedes eight-second/order change: retain gemini-3.8-flash first and ten-second timeout; five timing tests ran, two hit the existing daily cap.
+- [ ] Confirm published deployment and post-deploy reply timing — waiting on deployment and daily allowance.
 - [x] Serve the owner's latest planner upload verbatim; publish and verify planner, live fares, nav link and beta labels on the published URL
 - [x] Serve the owner's updated planner upload (creditcardplanner-index-4.html) verbatim; verify tabs, live fares and nav link in preview
 - [x] Serve the owner's latest planner upload (creditcardplanner-index-5.html) verbatim; verify tabs, live fares and beta labels in preview

@@ -1,0 +1,58 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { handleAssistant } from "./assistant-handler";
+
+const { rpc } = vi.hoisted(() => ({ rpc: vi.fn(async (_name: string, _args: { p_visitor: string }) => ({ data: [{ mine: 1, total: 1 }], error: null })) }));
+vi.mock("@/integrations/supabase/client.server", () => ({ supabaseAdmin: { rpc } }));
+
+afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
+
+const request = () => new Request("https://vybemoney.co.in/api/public/assistant", {
+  method: "POST", headers: { origin: "https://vybemoney.co.in", "content-type": "application/json" },
+  body: JSON.stringify({ messages: [{ role: "user", content: "is Infinia worth it?" }] }),
+});
+
+describe("planner assistant provider settings", () => {
+  it("assigns different IDs to different network addresses and respects header priority", async () => {
+    vi.stubEnv("PROVIDERS", "none"); vi.stubEnv("ASSIST_SALT", "test-only-salt");
+    const send = async (headers: Record<string, string>) => {
+      const req = request(); Object.entries(headers).forEach(([k, v]) => req.headers.set(k, v));
+      await handleAssistant(req);
+      return rpc.mock.calls.at(-1)?.[1]?.p_visitor;
+    };
+    const first = await send({ "x-forwarded-for": "192.0.2.1, 192.0.2.99", "cf-connecting-ip": "198.51.100.1" });
+    const second = await send({ "cf-connecting-ip": "198.51.100.1" });
+    expect(typeof first).toBe("string"); expect(typeof second).toBe("string");
+    expect(first === second).toBe(false);
+    expect(first === await send({ "x-real-ip": "192.0.2.1" })).toBe(true);
+    expect(second === await send({ "cf-connecting-ip": "198.51.100.1", "x-real-ip": "192.0.2.1" })).toBe(true);
+  });
+  it("keeps gemini-3.8-flash first and sends low reasoning effort", async () => {
+    vi.stubEnv("GEMINI_API_KEY", "test-key"); vi.stubEnv("GEMINI_MODEL", "");
+    vi.stubEnv("GEMINI_EFFORT", ""); vi.stubEnv("PROVIDERS", "");
+    const calls: Record<string, unknown>[] = [];
+    vi.stubGlobal("fetch", vi.fn(async (_url, init) => {
+      calls.push(JSON.parse(init.body));
+      return Response.json({ choices: [{ message: { content: "Test reply" } }] });
+    }));
+    const out = await (await handleAssistant(request())).json();
+    expect(calls[0].model).toBe("gemini-3.8-flash");
+    expect(calls[0].reasoning_effort).toBe("low");
+    expect(out.model).toBe("gemini-3.8-flash");
+  });
+
+  it("sets a 10-second limit on every model while retaining configured order", async () => {
+    vi.stubEnv("PROVIDERS", "gemini,groq");
+    vi.stubEnv("GEMINI_API_KEY", "test-key"); vi.stubEnv("GROQ_API_KEY", "test-key");
+    const timeout = vi.spyOn(AbortSignal, "timeout");
+    const bodies: Record<string, unknown>[] = [];
+    vi.stubGlobal("fetch", vi.fn(async (_url, init) => {
+      bodies.push(JSON.parse(init.body));
+      if (bodies.length === 1) throw new DOMException("Timed out", "TimeoutError");
+      return Response.json({ choices: [{ message: { content: "Test reply" } }] });
+    }));
+    const out = await (await handleAssistant(request())).json();
+    expect(timeout.mock.calls).toEqual([[10000], [10000]]);
+    expect(out.provider).toBe("groq");
+    expect(bodies[1]).not.toHaveProperty("reasoning_effort");
+  });
+});

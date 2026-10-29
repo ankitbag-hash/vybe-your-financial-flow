@@ -1012,6 +1012,104 @@ ul.ak-b{margin:4px 0 0;padding-left:18px}ul.ak-b li{margin:3px 0}
 .ak-q{margin:8px 0}
 form.ak-f{display:flex;gap:8px;align-items:flex-end;position:sticky;bottom:0;background:var(--panel);padding-top:6px}
 form.ak-f textarea{font-family:inherit;font-size:15px;flex:1;min-width:0;min-height:48px;padding:10px 12px;resize:none;line-height:1.4}
+
+/* ===== Rupi: floating AI assistant ===== */
+.rupi-fab{position:fixed;right:16px;bottom:calc(var(--tabh) + 26px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;flex-direction:row-reverse;align-items:center;gap:10px;padding:0;border:0;background:none;cursor:pointer;color:#F3F2FF;-webkit-tap-highlight-color:transparent}
+body:has(.view:not([hidden]) .dock) .rupi-fab{bottom:calc(var(--tabh) + 100px + env(safe-area-inset-bottom,0px))}
+@media (min-width:960px){.rupi-fab,body:has(.view:not([hidden]) .dock) .rupi-fab{right:28px;bottom:28px}}
+.rf-orb{position:relative;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;flex:none}
+.rf-orb::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,#7C5CFF,#22D3EE,#F472B6,#FBBF24,#7C5CFF);animation:rfSpin 4s linear infinite;box-shadow:0 10px 30px rgba(124,92,255,.55),0 0 0 1px rgba(255,255,255,.08)}
+.rf-core{position:relative;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2A2363,#0B0920 70%);display:grid;place-items:center;overflow:hidden}
+.rf-core .rbot{width:40px;height:40px;animation:rfBob 3.2s ease-in-out infinite}
+.rf-halo{position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(124,92,255,.6);animation:rfPing 2.8s cubic-bezier(.2,.6,.3,1) infinite}
+.rf-ai{position:absolute;top:-3px;right:-5px;padding:2px 6px;border-radius:999px;background:linear-gradient(135deg,#F472B6,#FBBF24);color:#1A0F2E;font:800 10.5px/1.2 system-ui,sans-serif;letter-spacing:.04em;box-shadow:0 2px 8px rgba(244,114,182,.5)}
+.rf-lbl{display:flex;flex-direction:column;align-items:flex-start;padding:9px 16px 9px 15px;border-radius:18px;background:rgba(12,10,32,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(167,139,250,.35);box-shadow:0 10px 26px rgba(10,6,30,.45);text-align:left;animation:rfIn .5s .4s both cubic-bezier(.2,.8,.2,1)}
+.rf-lbl b{font-size:14.5px;font-weight:700;letter-spacing:.01em;background:linear-gradient(90deg,#FFFFFF,#C4B5FD);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rf-lbl small{font-size:11.5px;color:#B7B4E0}
+.rupi-fab.mini .rf-lbl{display:none}
+.rupi-fab:hover .rf-orb::before,.rupi-fab:focus-visible .rf-orb::before{animation-duration:1.4s}
+.rupi-fab:focus-visible{outline:none}.rupi-fab:focus-visible .rf-orb{outline:3px solid #A78BFA;outline-offset:4px}
+.rb-eyes{transform-origin:24px 22.8px;animation:rbBlink 4.6s infinite}
+.rb-ant{animation:rbAnt 1.8s ease-in-out infinite}
+@keyframes rfSpin{to{transform:rotate(360deg)}}
+@keyframes rfBob{0%,100%{transform:translateY(1px)}50%{transform:translateY(-2px)}}
+@keyframes rfPing{0%{transform:scale(.92);opacity:.9}70%,100%{transform:scale(1.35);opacity:0}}
+@keyframes rfIn{from{opacity:0;transform:translateX(10px)}}
+@keyframes rbBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes rbAnt{0%,100%{fill:#5EF2FF;opacity:1}50%{fill:#F472B6;opacity:.75}}
+.vhd-r .ask-b{display:none}
+.app{padding-bottom:calc(var(--tabh) + 120px + env(safe-area-inset-bottom,0px))}@media (min-width:960px){.app{padding-bottom:120px}}
+.undo-t{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--tabh) + 26px + env(safe-area-inset-bottom,0px));z-index:70;display:flex;gap:14px;align-items:center;padding:12px 18px;border-radius:16px;background:var(--ink);color:var(--panel);font-size:14.5px;box-shadow:0 12px 30px rgba(0,0,0,.35);max-width:calc(100% - 32px)}
+.undo-t .linkbtn{color:inherit;font-weight:700;text-decoration:underline}
+@media (min-width:960px){.undo-t{bottom:28px}}
+
+/* ===== Rupi chat: the "AI world" (one deliberate dark look in every theme) ===== */
+dialog.aiw{--ink:#EEEDFF;--ink-2:#D5D3F5;--ink-3:#A9A6D6;--line:rgba(255,255,255,.1);--line-2:rgba(255,255,255,.16);--panel:#0B0920;--panel-2:rgba(255,255,255,.06);color-scheme:dark;background:#08061A;color:var(--ink);height:min(94dvh,860px);max-height:none}
+@media (min-width:720px){dialog.aiw{width:min(620px,calc(100% - 32px));height:min(88vh,820px)}}
+dialog.aiw::backdrop{background:rgba(4,3,14,.7)}
+dialog.aiw[open]{animation:awIn .42s cubic-bezier(.2,.8,.2,1)}
+@keyframes awIn{from{opacity:0;transform:translateY(24px) scale(.97)}}
+dialog.aiw .dlg-in{height:100%;max-height:none;padding:0;overflow:hidden}
+.aw{position:relative;height:100%;display:flex;flex-direction:column;isolation:isolate}
+.aw-sky{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.aw-sky i{position:absolute;width:62%;aspect-ratio:1;border-radius:50%;filter:blur(60px);opacity:.5}
+.aw-sky i:nth-child(1){background:#6D4CFF;left:-18%;top:-14%;animation:awA 14s ease-in-out infinite alternate}
+.aw-sky i:nth-child(2){background:#0FB5D6;right:-22%;top:24%;opacity:.32;animation:awB 17s ease-in-out infinite alternate}
+.aw-sky i:nth-child(3){background:#E2489B;left:12%;bottom:-30%;opacity:.26;animation:awA 19s ease-in-out infinite alternate-reverse}
+.aw-sky b{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.22) 1px,transparent 1.2px);background-size:22px 22px;-webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 10%,transparent 70%);mask-image:radial-gradient(ellipse at 50% 0%,#000 10%,transparent 70%);opacity:.5}
+@keyframes awA{to{transform:translate(18%,12%) scale(1.15)}}
+@keyframes awB{to{transform:translate(-20%,-10%) scale(.9)}}
+.aw-hd{display:flex;align-items:center;gap:12px;padding:12px 16px 12px;border-bottom:1px solid var(--line);background:rgba(8,6,26,.55);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.aw-hd .rf-orb{width:44px;height:44px}.aw-hd .rf-core{width:38px;height:38px}.aw-hd .rf-core .rbot{width:28px;height:28px}
+.aw-hd .rf-orb::before{box-shadow:0 4px 16px rgba(124,92,255,.5)}
+.aw-ttl{flex:1;min-width:0}
+.aw-ttl h2{margin:0;font-size:19px;font-weight:700;letter-spacing:.01em;line-height:1.2;background:linear-gradient(90deg,#FFFFFF,#C4B5FD 60%,#67E8F9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.aw-ttl p{margin:2px 0 0;font-size:12.5px;color:var(--ink-3);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.aw-dot{width:7px;height:7px;border-radius:50%;background:#34D399;box-shadow:0 0 0 3px rgba(52,211,153,.18)}
+.aw-hd .x{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line-2);background:rgba(255,255,255,.06);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.aw-hd .x svg{width:18px;height:18px}
+.aw-log{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:12px;padding:18px 16px 10px;scroll-behavior:smooth}
+.aw .ak{max-width:88%;padding:11px 14px;border-radius:18px;font-size:14.5px;line-height:1.55;animation:akIn .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes akIn{from{opacity:0;transform:translateY(8px)}}
+.aw .ak-me{background:linear-gradient(135deg,#7C5CFF,#3B82F6);color:#fff;border:0;border-bottom-right-radius:6px;box-shadow:0 6px 18px rgba(92,80,255,.35)}
+.aw .ak-bot{background:rgba(255,255,255,.065);border:1px solid rgba(255,255,255,.11);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom-left-radius:6px;color:var(--ink)}
+.aw .ak-bot b{color:#fff}
+.aw .ak-bot .pos{color:#6EE7B7}
+.aw .ak .chip{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:var(--ink);min-height:34px;font-size:13.5px}
+.aw .ak .btn{min-height:40px;font-size:14px;border-radius:12px;background:linear-gradient(135deg,#7C5CFF,#22D3EE);color:#fff;border:0}
+.aw .ak .btn.ghost{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2)}
+.aw .linkbtn{color:#C4B5FD}
+.aw .small{color:var(--ink-3)}
+.aw-hello{display:flex;flex-direction:column;align-items:center;text-align:center;padding:14px 8px 4px;gap:6px}
+.aw-hello .rf-orb{width:88px;height:88px;margin-bottom:8px}.aw-hello .rf-core{width:78px;height:78px}.aw-hello .rf-core .rbot{width:58px;height:58px}
+.aw-hello h3{margin:0;font-size:24px;font-weight:700;letter-spacing:-.01em;color:#fff;text-wrap:balance}
+.aw-hello p{margin:0;color:var(--ink-3);font-size:14.5px;max-width:34ch;text-wrap:pretty}
+.aw-sugg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.aw-sugg button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:13px 13px 12px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:var(--ink);text-align:left;cursor:pointer;font-size:13.5px;line-height:1.35;transition:border-color .2s,background .2s,transform .2s}
+.aw-sugg button:hover{border-color:rgba(167,139,250,.6);background:rgba(124,92,255,.12);transform:translateY(-1px)}
+.aw-sugg button span{font-size:18px;line-height:1}
+.aw-sugg button b{font-size:14px;color:#fff}
+.aw-sugg button small{color:var(--ink-3);font-size:12.5px}
+.aw-typing{display:flex;align-items:center;gap:10px;align-self:flex-start;padding:10px 14px;border-radius:18px;border-bottom-left-radius:6px;background:rgba(255,255,255,.065);border:1px solid rgba(255,255,255,.11);font-size:13px;color:var(--ink-3)}
+.aw-typing i{display:inline-flex;gap:4px}
+.aw-typing i::before,.aw-typing i::after,.aw-typing i span{content:"";width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,#A78BFA,#22D3EE);animation:awDot 1.1s ease-in-out infinite}
+.aw-typing i span{animation-delay:.15s}.aw-typing i::after{animation-delay:.3s}
+@keyframes awDot{0%,80%,100%{transform:translateY(0);opacity:.5}40%{transform:translateY(-5px);opacity:1}}
+.aw-bars{list-style:none;margin:8px 0;padding:0;display:grid;gap:7px}
+.aw-bars li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:13.5px}
+.aw-bars li i{grid-column:1/-1;height:6px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden}
+.aw-bars li i::before{content:"";display:block;height:100%;width:var(--w);border-radius:inherit;background:linear-gradient(90deg,#7C5CFF,#22D3EE)}
+.aw-tot{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:2px 0 4px}
+.aw-tot b{font-size:22px;font-weight:700;color:#fff;font-variant-numeric:tabular-nums}
+.aw ul.ak-l li{border-top-color:rgba(255,255,255,.1)}
+.aw-f{display:flex;gap:8px;align-items:flex-end;padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:rgba(8,6,26,.7);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.aw-f textarea{flex:1;min-width:0;min-height:48px;max-height:140px;padding:13px 16px;border-radius:24px;border:1px solid rgba(167,139,250,.35);background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:15px;line-height:1.4;resize:none}
+.aw-f textarea::placeholder{color:#8F8CBC}
+.aw-f textarea:focus{outline:none;border-color:#A78BFA;box-shadow:0 0 0 3px rgba(124,92,255,.3)}
+.aw-send{flex:none;width:48px;height:48px;border-radius:50%;border:0;display:grid;place-items:center;background:linear-gradient(135deg,#7C5CFF,#22D3EE);color:#fff;cursor:pointer;box-shadow:0 6px 18px rgba(92,80,255,.45)}
+.aw-send svg{width:20px;height:20px}
+.aw-send:disabled{opacity:.5;cursor:default}
+.aw-note{margin:0;padding:0 16px 2px;font-size:11.5px;color:#8F8CBC;text-align:center}
 </style>
 
 
@@ -1131,7 +1229,14 @@ form.ak-f textarea{font-family:inherit;font-size:15px;flex:1;min-width:0;min-hei
 <button class="totop" id="toTop" type="button" hidden aria-label="Back to top">↑ Top</button>
 <dialog class="dlg" id="uxDlg" aria-labelledby="uxT"><div class="dlg-in" id="uxIn"></div></dialog>
 <dialog class="dlg" id="secDlg" aria-labelledby="secT"><div class="dlg-in" id="secIn"></div></dialog>
-<dialog class="dlg" id="askDlg" aria-labelledby="askT"><div class="dlg-in" id="askIn"></div></dialog>
+<dialog class="dlg aiw" id="askDlg" aria-labelledby="askT"><div class="dlg-in" id="askIn"></div></dialog>
+<dialog class="dlg" id="guardDlg" aria-labelledby="guardT"><div class="dlg-in" id="guardIn"></div></dialog>
+<button class="rupi-fab" id="rupiFab" type="button" data-ask aria-label="Ask Rupi, the AI card assistant"><span class="rf-orb" aria-hidden="true"><span class="rf-halo"></span><span class="rf-core"><svg class="rbot" viewBox="0 0 48 48"><use href="#rbot"/></svg></span><span class="rf-ai">AI</span></span><span class="rf-lbl" aria-hidden="true"><b>Ask Rupi</b><small>Your card co-pilot</small></span></button>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="rbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D9DBFF"/></linearGradient>
+<linearGradient id="reye" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5EF2FF"/><stop offset="1" stop-color="#A78BFA"/></linearGradient>
+<symbol id="rbot" viewBox="0 0 48 48"><line x1="24" y1="6.5" x2="24" y2="11.5" stroke="#E4E6FF" stroke-width="2" stroke-linecap="round"/><circle class="rb-ant" cx="24" cy="5" r="2.8" fill="#5EF2FF"/><rect x="5.5" y="19.5" width="3.5" height="9" rx="1.75" fill="#C9CCF7"/><rect x="39" y="19.5" width="3.5" height="9" rx="1.75" fill="#C9CCF7"/><rect x="9" y="11.5" width="30" height="25" rx="10" fill="url(#rbg)"/><rect x="13" y="16.5" width="22" height="12.5" rx="6.25" fill="#110E2E"/><g class="rb-eyes"><ellipse cx="19.4" cy="22.8" rx="2.5" ry="3.1" fill="url(#reye)"/><ellipse cx="28.6" cy="22.8" rx="2.5" ry="3.1" fill="url(#reye)"/></g><path d="M20.5 32.2q3.5 2.4 7 0" fill="none" stroke="#6B5CE7" stroke-width="1.8" stroke-linecap="round"/></symbol>
+</defs></svg>
 <dialog class="dlg" id="alertDlg" aria-labelledby="alertT"><div class="dlg-in" id="alertIn"></div></dialog>
 <dialog class="dlg" id="infoDlg" aria-labelledby="infoT"><div class="dlg-in" id="infoIn"></div></dialog>
 <dialog class="dlg" id="pickDlg" aria-labelledby="pickT">
@@ -4216,7 +4321,7 @@ const invalidSpend = new Set();
 const KEY = 'four-card-ledger.v1';
 const pvPreset = k => { const o = {}; for (const c in CUR) o[c] = CUR[c][k === 'savvy' ? 'savvy' : 'simple']; return o; };
 const DEF = () => ({
-  v: 7, spend: Object.assign({}, PRESETS.pro.s), preset: 'pro', held: [], find: '', bank: 'All', pvMore: false, name: '',
+  v: 8, spend: Object.fromEntries(CATS.map(c => [c.id, 0])), preset: null, askSeen: 0, held: [], find: '', bank: 'All', pvMore: false, name: '',
   gates: { hdfc: false, icici: false, hsbcPremier: false, axisBurgundy: false, axisInvite: false, indusPioneer: false, business: false },
   mode: 'around', max: 4, val: 'simple', pv: pvPreset('simple'), pump: 'hpcl', jewelBrand: 'unknown', prime: true, hdfcRel: false,
   onb: false, spMode: 'quick', theme: 'system', per: 'm', ltf: {}, stays: {}, pick: {}, sub: { travel: 'points', plan: 'build', pay: 'merchant' }, guide: '', cmp: [], useF: '', live: { from: '', to: '', date: '', ret: '', cabin: 'economy', adults: 1 }, pay: { q: '', key: '', cat: 'offline', amt: 5000, fxSpend: 100000, fxCash: 40000, fxN: 2, grp: 'all', view: 'best', recent: [] }, use: 'portal', bal: {}, prog: {},
@@ -4274,7 +4379,9 @@ function load() {
   if (!['', 'easy', 'expert'].includes(d.mode2)) d.mode2 = '';
   if (!['', 'quick', 'everyday', 'pro', 'easy'].includes(d.ux)) d.ux = '';
   d.feeCap = Math.max(0, Math.min(100000, +d.feeCap || 0));
-  d.v = 7;
+  // v8: spends start at zero. A visitor still on the untouched old default (Senior pro sample) is reset to zero.
+  if (!(s.v >= 8) && s.preset === 'pro' && CATS.every(c => (+(s.spend || {})[c.id] || 0) === (PRESETS.pro.s[c.id] || 0))) { d.spend = Object.fromEntries(CATS.map(c => [c.id, 0])); d.preset = null; }
+  d.v = 8;
   return d;
 }
 let S = load();
@@ -4637,7 +4744,7 @@ const payOpts = () => `<div class="chips" style="margin-top:10px" role="group" a
 const stayToggle = () => `<div class="chips" style="margin-top:10px" role="group" aria-label="Hotel stays"><button class="chip" type="button" data-stay="marriott" aria-pressed="${!!(S.stays && S.stays.marriott)}">I stay at Marriott hotels</button></div><p class="small" style="margin:6px 0 0">Tick this only if you would use a Marriott free night. Otherwise the Marriott Bonvoy card's free nights are not counted.</p>`;
 const usePanel = () => `<div class="sheet"><h2 class="h3">How do you use your points?</h2><ul class="pts-b"><li>This sets what a point is worth, and can change which card wins.</li><li>A point is worth more than ₹1 mainly on business-class flights abroad, which fewer than 1 in 100 people book.</li></ul><div class="chips" style="margin-top:12px" role="group" aria-label="How you use points">${USES.map(u => `<button class="chip" type="button" data-use="${u[0]}" aria-pressed="${S.use === u[0]}" title="${esc(u[2])}">${esc(u[1])}</button>`).join('')}</div><p class="small" style="margin:10px 0 0">${esc((USES.find(u => u[0] === S.use) || USES[0])[2])}. <button class="linkbtn" type="button" data-settings-open>Fine-tune each currency</button> · <button class="linkbtn" type="button" data-wizard>Run setup again</button></p>${stayToggle()}${payOpts()}</div>`;
 function worthHTML(n) {
-  if (!R) return '';
+  if (!R || totSpend() <= 0) return '';
   const O = R.opts || { moves: [] };
   let rows = [];
   if (S.held.length) rows = O.moves.slice(0, n).map(m => ({ c: m.c, g: m.g, t: m.kind === 'swap' ? 'Swap ' + m.h.short + ' for it' : 'Add it' }));
@@ -4852,7 +4959,6 @@ function applyUx(k, opts) {
     S.mode2 = k === 'pro' ? 'expert' : 'easy';
     S.feeCap = k === 'quick' ? 1500 : 0;
     if (k === 'easy') S.ts = Math.max(S.ts || 0, 1);
-    if (k === 'quick' && !S.held.length && (!S.preset || S.preset === 'pro')) { S.preset = 'genz'; S.spend = Object.assign({}, PRESETS.genz.s); }
   }
   if (k === 'quick' || k === 'easy') S.mode2 = 'easy';
   document.documentElement.setAttribute('data-ux', k);
@@ -4914,7 +5020,7 @@ function feeDragHTML() {
   return `<p class="small" style="margin:6px 0 0"><span class="tag warn">${bad.length === 1 ? '1 card costs more than it adds' : bad.length + ' cards cost more than they add'}</span> ${names} a year. <a href="#plan">See what each card adds</a></p>`;
 }
 function walletScore() {
-  if (!R || !R.current || !S.held.length) return null;
+  if (!R || !R.current || !S.held.length || totSpend() <= 0) return null;
   const best = Math.max(R.best.net, R.scratchBest ? R.scratchBest.net : -Infinity);
   if (!(best > 0)) return null;
   const cur = R.current.net;
@@ -5005,7 +5111,8 @@ function changedHTML() {
 }
 // quick ways in for different people
 const SEGS = [['first', 'First card or student'], ['young', 'Salaried'], ['fam', 'Family'], ['senior', 'Retired'], ['biz', 'Business owner'], ['trav', 'Frequent traveller']];
-function applySeg(k) {
+function applySeg(k) { guardSpends((SEGS.find(x => x[0] === k) || [0, 'This'])[1], () => applySegNow(k)); }
+function applySegNow(k) {
   if (k === 'first') { S.preset = 'genz'; S.spend = Object.assign({}, PRESETS.genz.s); S.useF = 'first'; S.mode2 = 'easy'; S.cSort = 'value'; }
   else { S.preset = k; S.spend = Object.assign({}, PRESETS[k].s); S.useF = ''; }
   if (k === 'senior') { S.mode2 = 'easy'; S.ts = Math.max(S.ts || 0, 1); applyTs(); }
@@ -5085,7 +5192,7 @@ function homeQuick() {
 }
 function homeEveryday() {
   dirty.home = false;
-  const el = $('#v-home'), held = S.held.filter(id => CARD[id]), W = walletScore(), B = R && R.best;
+  const el = $('#v-home'), held = S.held.filter(id => CARD[id]), W = walletScore(), B = R && totSpend() > 0 && R.best;
   const earn = R && R.current && held.length ? R.current.net : B ? B.net : 0;
   const todo = [];
   if (R && R.current) {
@@ -5101,8 +5208,9 @@ function homeEveryday() {
   if (todo.length < 3) todo.push({ c: 'var(--a-plan)', t: 'Paying now?', d: 'Find the right card in two taps', go: 'pay', sub: 'merchant' });
   if (todo.length < 3) todo.push({ c: 'var(--a-travel)', t: 'Your card benefits', d: 'Lounges, insurance and offers you already have', go: 'travel', sub: 'benefits' });
   el.innerHTML = `${homeHead()}
-  <h1 class="ev-t">${held.length ? `Your cards earn ${inr(earn)} a year` : B ? `The right cards could earn you ${inr(B.net)} a year` : 'Your card planner'}</h1>
+  <h1 class="ev-t">${held.length && totSpend() > 0 ? `Your cards earn ${inr(earn)} a year` : B ? `The right cards could earn you ${inr(B.net)} a year` : held.length ? 'Now tell us what you spend' : 'Your card planner'}</h1>
   ${W ? `<div class="sheet evscore"><div class="evrow"><span class="evn num">${W.pct}</span><span class="small">out of 100 for your spending</span></div><span class="evbar"><i style="width:${W.pct}%"></i></span><p class="small" style="margin:0">${W.gap > 500 ? `${inr(W.gap)} a year still on the table` : 'Your cards already fit your spending well'}</p><button class="btn block" type="button" data-go="plan" data-gosub="build" style="margin-top:10px">${W.gap > 500 ? 'Fix my wallet' : 'See how it is worked out'}</button></div>`
+    : held.length && totSpend() <= 0 ? `<div class="sheet"><h2 class="h3">Your cards are in. Now your spends.</h2><p class="sub">Roughly what you spend each month decides which card wins. Type it to ${BOT} in plain words, or fill it in yourself.</p><div class="chips" style="margin-top:12px"><button class="btn" type="button" data-ask>Tell ${BOT}</button><a class="btn ghost" href="#spends">Enter my spends</a></div></div>`
     : `<div class="sheet"><h2 class="h3">${S.sample ? 'You are looking at a sample' : 'Start with your cards'}</h2><ul class="pts-b"><li>Tap the cards you have, then roughly what you spend.</li><li>We show the best card for every spend and how good your wallet is.</li></ul><a class="btn sm" href="#cards" style="margin-top:10px">Add my cards</a></div>`}
   ${askCardHTML()}
   ${homeAlertsHTML()}
@@ -5145,7 +5253,7 @@ function renderHome() {
   const el = $('#v-home');
   setTimeout(() => { const t = new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10); if (S.seenAt !== t) { S.seenNext = t; } }, 0);
   const held = S.held.filter(id => CARD[id]);
-  const B = R ? R.best : null;
+  const B = R && totSpend() > 0 ? R.best : null;
   const name = (S.name || '').trim();
   const catsWithSpend = new Set(CATS.filter(c => spendOf(c.id) > 0).map(c => c.id));
   const chips = CATS.map(c => `<button class="cat-c${catsWithSpend.has(c.id) ? ' on' : ''}" type="button" data-gocat="${c.id}" aria-label="${esc(c.name)}"><span class="ring">${icon(c.id)}${catsWithSpend.has(c.id) ? '<i aria-hidden="true"></i>' : ''}</span><span>${esc(CAT_SHORT[c.id])}</span></button>`).join('');
@@ -5155,7 +5263,7 @@ function renderHome() {
     ? `<div class="sec-h"><h2>Your wallet</h2><span><button class="linkbtn" type="button" data-wizard style="margin-right:14px">Quick setup</button><a class="more" href="#cards">Edit cards</a></span></div>
        <div class="wallet-strip" aria-label="Cards you hold">${held.map(id => `<a class="ws-card" href="#cards" aria-label="${esc(CARD[id].name)}">${artHTML(CARD[id])}</a>`).join('')}</div>`
     : `<div class="sheet"><span class="step-pill"><b>1</b> Start here</span><h2 class="h3">${S.sample ? 'You are looking at a sample' : 'Which cards do you have?'}</h2><ul class="pts-b">${S.sample ? '<li>This uses a young professional spending about ₹85,000 a month, and the best cards anyone can apply for.</li>' : ''}<li>Tap the cards in your wallet, then enter your monthly spends.</li><li>You will see the best card for every spend and what it earns.</li></ul>
-       <div class="setup" style="margin-top:14px"><a href="#cards"><span class="n">1</span><b>Your cards</b><small>None added yet</small></a><a href="#spends" class="done"><span class="n">2</span><b>Your spends</b><small>${lakh(totSpend())} a month, sample profile</small></a></div></div>`;
+       <div class="setup" style="margin-top:14px"><a href="#cards"><span class="n">1</span><b>Your cards</b><small>None added yet</small></a><a href="#spends"${totSpend() > 0 ? ' class="done"' : ''}><span class="n">2</span><b>Your spends</b><small>${totSpend() > 0 ? lakh(totSpend()) + ' a month' + (S.preset ? ', sample profile' : '') : 'Not entered yet'}</small></a></div></div>`;
 
   let ledger = '';
   if (B) {
@@ -5477,6 +5585,26 @@ function bindCards() {
 /* ================= Spends (step 2) ================= */
 function groupTot(g) { return CATS.filter(c => c.g === g).reduce((a, c) => a + spendOf(c.id), 0); }
 function totSpend() { return CATS.reduce((a, c) => a + spendOf(c.id), 0); }
+/* A spend profile must not silently wipe numbers the visitor typed (by hand or through the assistant).
+   "Own numbers" = some spend entered and no profile currently selected. */
+const ownSpends = () => !S.preset && totSpend() > 0;
+let guardGo = null;
+function guardSpends(label, apply) {
+  if (!ownSpends()) { apply(); return; }
+  guardGo = () => { const bak = { spend: Object.assign({}, S.spend), preset: S.preset }; apply(); undoToast(`${label} applied.`, () => { S.spend = bak.spend; S.preset = bak.preset; S.acc.v = null; computeSP(); for (const k in dirty) dirty[k] = true; saveSoon(); recomputeLater(); }); };
+  $('#guardIn').innerHTML = dlgHead('guardT', 'Replace your own numbers?', '') +
+    `<p class="p" style="margin:0 0 6px">You have entered your own spends, <b>${inr(totSpend())} a month</b>. The <b>${esc(label)}</b> profile would replace all of them with typical figures.</p>
+     <p class="small" style="margin:0 0 16px">Most people keep their own numbers. A profile is only a starting point.</p>
+     <div class="stack" style="gap:10px"><button class="btn" type="button" data-close data-autofocus>Keep my numbers</button><button class="btn ghost" type="button" data-guard-ok>Replace with the profile</button></div>`;
+  openDlg('guardDlg');
+}
+function undoToast(msg, undo) {
+  let t = $('#undoT'); if (!t) { t = document.createElement('div'); t.id = 'undoT'; t.className = 'undo-t'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+  t.innerHTML = `<span>${esc(msg)}</span><button class="linkbtn" type="button">Undo</button>`; t.hidden = false;
+  clearTimeout(t._h); t._h = setTimeout(() => { t.hidden = true; }, 9000);
+  t.querySelector('button').onclick = () => { t.hidden = true; undo(); };
+}
+document.addEventListener('click', e => { if (!e.target.closest('[data-guard-ok]')) return; closeDlg($('#guardDlg')); const g = guardGo; guardGo = null; if (g) g(); });
 const ONEOFF = { cat:'otherbig', amount:100000, surcharge:0, surchargeGst:true, eligibility:'unknown', emi:false, pump:'hpcl', jewelBrand:'unknown', invalid:false };
 function oneOffResults() {
   if (ONEOFF.invalid) return '<p class="sp-tip lose" role="alert">That amount or fee was rejected. Enter zero or a positive number within the allowed range.</p>';
@@ -5574,7 +5702,7 @@ function renderSpends() {
   }).join('');
   el.innerHTML = `
   <div class="vhd">
-    <div class="vhd-t"><span class="step-pill"><b>2</b>My spending</span><h1 class="title" id="t-spends">What do you spend?</h1><p class="lede">Each spend shows the best card ${S.held.length ? 'in your wallet' : 'in the recommended stack'} and what it earns. Tap a card to compare.</p><button class="btn sm ghost" type="button" data-ask style="margin-top:10px">${icon('chat')} Type your spends in words</button></div>
+    <div class="vhd-t"><span class="step-pill"><b>2</b>My spending</span><h1 class="title" id="t-spends">What do you spend?</h1><p class="lede">Each spend shows the best card ${S.held.length ? 'in your wallet' : 'in the recommended stack'} and what it earns. Tap a card to compare.</p><button class="btn sm ghost" type="button" data-ask style="margin-top:10px">${icon('chat')} Tell Rupi your spends</button></div>
     <div class="vhd-r"><span class="modeslot"></span><button class="avatar" type="button" data-settings aria-label="Settings and point values"></button></div>
   </div>
   ${S.held.length ? '' : `<p class="note">No cards in your wallet yet, so these use the recommended stack. <a href="#cards">Add your cards</a> to see your own numbers.</p>`}
@@ -5664,7 +5792,7 @@ function bindSpends() {
     if (b.hasAttribute('data-settings-open')) { openSettings(); return; }
     if (b.hasAttribute('data-prime')) { S.prime = !S.prime; computeSP(); patchSpends(); recomputeLater(); return; }
     if (b.dataset.pump) { S.pump = b.dataset.pump; MKT.clear(); computeSP(); patchSpends(); recomputeLater(); return; }
-    if (b.dataset.preset) { S.preset = b.dataset.preset; S.spend = Object.assign({}, PRESETS[b.dataset.preset].s); S.acc.v = null; computeSP(); const y = window.scrollY; renderSpends(); window.scrollTo(0, y); const f = $(`[data-preset="${S.preset}"]`); if (f) f.focus({ preventScroll: true }); recomputeLater(); }
+    if (b.dataset.preset) { const k = b.dataset.preset; guardSpends(PRESETS[k].label.split(',')[0], () => { b.dataset.preset = k; S.preset = b.dataset.preset; S.spend = Object.assign({}, PRESETS[b.dataset.preset].s); S.acc.v = null; computeSP(); const y = window.scrollY; renderSpends(); window.scrollTo(0, y); const f = $(`[data-preset="${S.preset}"]`); if (f) f.focus({ preventScroll: true }); recomputeLater(); }); return; }
   });
 }
 // The card picker: every card you hold on this spend, best first, then cards you could add
@@ -7040,8 +7168,10 @@ function askSpends(text) {
   });
   return out;
 }
+const BOT = 'Rupi';
 const ASK = { log: [], ai: null, busy: false, msgs: [], pend: null };
-function askAddLog(who, html) { ASK.log.push({ who, html }); if (ASK.log.length > 40) ASK.log.shift(); const L = $('#askLog'); if (L) { L.insertAdjacentHTML('beforeend', `<div class="ak ak-${who}">${html}</div>`); L.scrollTop = L.scrollHeight; } }
+const askScroll = () => { const L = $('#askLog'); if (L) L.scrollTop = L.scrollHeight; };
+function askAddLog(who, html) { ASK.log.push({ who, html }); if (ASK.log.length > 40) ASK.log.shift(); const L = $('#askLog'); if (L) { const h = $('.aw-hello', L); if (h) h.remove(); const ty = $('#awTyping'); L.insertAdjacentHTML('beforeend', `<div class="ak ak-${who}">${html}</div>`); if (ty) L.appendChild(ty); askScroll(); } }
 function askSpendTable(items) {
   const agg = {}; items.forEach(x => { agg[x.cat] = (agg[x.cat] || 0) + x.m; });
   ASK.pend = agg;
@@ -7054,17 +7184,27 @@ function askApply(mode) {
   if (mode === 'replace') CATS.forEach(c => { S.spend[c.id] = 0; });
   for (const c in agg) S.spend[c] = agg[c];
   S.preset = null; ASK.pend = null; track('ask_apply');
-  computeSP(); dirty.spends = true; saveSoon();
-  askAddLog('bot', `<p>Done: ${Object.keys(agg).length} spend${Object.keys(agg).length === 1 ? '' : 's'} ${mode === 'replace' ? 'replaced your list' : 'added'}. Working out your best cards…</p>`);
-  recomputeLater(() => askAddLog('bot', askRecoHTML(true)));
+  computeSP(); for (const k in dirty) dirty[k] = true; saveSoon();
+  askAddLog('bot', `<p>Done. Your planner now uses these numbers on every page. Working out your best cards…</p>`);
+  recomputeLater(() => askAddLog('bot', askRecoHTML(false) + `<p class="small" style="margin-top:10px">You can close this chat any time; everything else on the site now uses your spends.</p>`));
 }
+// the visitor's spending at a glance: total, then the biggest categories as bars
+function askSpendSummaryHTML() {
+  const L = CATS.map(c => ({ c, v: spendOf(c.id) })).filter(x => x.v > 0).sort((a, b) => b.v - a.v);
+  if (!L.length) return '';
+  const tot = L.reduce((a, x) => a + x.v, 0), top = L.slice(0, 5), max = top[0].v;
+  return `<p style="margin:0">First, your spending as I have it:</p><div class="aw-tot"><b>${inr(tot)}</b><span class="small">a month, ${lakh(tot * 12)} a year</span></div>
+    <ul class="aw-bars">${top.map(x => `<li><span>${esc(x.c.name)}</span><b class="num">${inr(x.v)}</b><i style="--w:${Math.max(4, Math.round(x.v / max * 100))}%"></i></li>`).join('')}</ul>${L.length > 5 ? `<p class="small" style="margin:0 0 4px">Plus ${L.length - 5} smaller ${L.length - 5 === 1 ? 'category' : 'categories'}.</p>` : ''}`;
+}
+const ASK_NEED = `<p>To pick cards I first need roughly what you spend each month. Type it the way you'd say it, for example:</p><p><b>"25k Swiggy, 60k rent, 15k petrol, 20k groceries, 2 lakh flights a year"</b></p><div class="chips" style="margin-top:8px"><button class="chip" type="button" data-ask-q="25k Swiggy, 60k rent, 15k petrol, 20k groceries, 2 lakh flights a year">Use this example</button><button class="chip" type="button" data-go="spends" data-close>Enter them on the page</button></div>`;
 function askRecoHTML(short) {
+  if (totSpend() <= 0) return ASK_NEED;
   if (!R) return '<p>Still working it out; try again in a moment.</p>';
   const held = S.held.length && R.current;
   const top = (R.adds || []).slice(0, 3);
-  const head = held ? `<p>Your cards earn about <b>${inr(R.current.net)}</b> a year on these spends, after fees. The best set for you would earn <b>${inr(R.best.net)}</b>.</p>` : `<p>The best set of cards for these spends: <b>${R.best.cards.map(c => esc(c.short)).join(', ')}</b>, about <b>${inr(R.best.net)}</b> a year after fees.</p>`;
+  const head = held ? `<p>Your cards earn about <b>${inr(R.current.net)}</b> a year on this, after fees. The best set for you would earn <b>${inr(R.best.net)}</b>.</p>` : `<p>Best set of cards for this spending: <b>${R.best.cards.map(c => esc(c.short)).join(', ')}</b>, about <b>${inr(R.best.net)}</b> a year after fees.</p>`;
   const adds = top.length ? `<p>${held ? 'Cards worth adding' : 'Other strong picks'}:</p><ul class="ak-l">${top.map(a => `<li><span><button class="linkbtn" type="button" data-card="${a.c.id}" data-close>${esc(a.c.name)}</button>${a.fills ? `<small>Best for ${esc(a.fills.cat.name.toLowerCase())}</small>` : ''}</span><b class="num pos">${sinr(a.n)}/yr</b></li>`).join('')}</ul>` : '';
-  return head + (short ? adds : adds + '<p class="small">Figures are after annual fees, at your point values. Judge a new card on the whole year, not one purchase.</p>') + `<div class="chips" style="margin-top:8px"><button class="chip" type="button" data-go="plan" data-gosub="build" data-close>Open Optimize</button><button class="chip" type="button" data-go="spends" data-close>See my spends</button></div>`;
+  return askSpendSummaryHTML() + head + adds + (short ? '' : '<p class="small">Figures are after annual fees, at your point values. Judge a new card on the whole year, not one purchase.</p>') + `<div class="chips" style="margin-top:8px"><button class="chip" type="button" data-go="plan" data-gosub="build" data-close>See full plan</button><button class="chip" type="button" data-go="spends" data-close>Card for each spend</button>${S.held.length ? '' : '<button class="chip" type="button" data-go="cards" data-close>Add cards I hold</button>'}</div>`;
 }
 function askMerchantHTML(m, amt) {
   const held = S.held.map(id => CARD[id]).filter(c => c && !c.directoryOnly);
@@ -7076,7 +7216,21 @@ function askMerchantHTML(m, amt) {
     ${L.length > 1 ? `<ul class="ak-l">${L.slice(1).map(x => `<li><span>${esc(optName(x, m))}${x.kind === 'icash' ? '' : ', ' + esc(x.c.short)}</span><b class="num">${inr(x.val)}</b></li>`).join('')}</ul>` : ''}
     <div class="chips" style="margin-top:8px"><button class="chip" type="button" data-ask-pay="${m[0]}|${amt}" data-close>See the steps</button></div>`;
 }
-const ASK_HELP = `<p>I can help with:</p><ul class="ak-b"><li><b>Your spends in words</b>: "25k Swiggy, 60k rent, 15k petrol, 2 lakh flights a year"</li><li><b>Best card at a shop</b>: "best card for Croma 20000"</li><li><b>Which card to add</b>: "which card should I get?"</li><li><b>Dates</b>: "what's due?"</li></ul>`;
+const ASK_HELP = `<p>I can help with:</p><ul class="ak-b"><li><b>Your spends in words</b>: "25k Swiggy, 60k rent, 15k petrol, 2 lakh flights a year"</li><li><b>Best card at a shop</b>: "best card for Croma 20000"</li><li><b>Which card to get</b>: "which card should I get?"</li><li><b>Dates</b>: "what's due?"</li></ul>`;
+const askMer = t => { const toks = t.replace(/[^a-z0-9& ]/g, ' ').split(/\s+/).filter(Boolean); for (let n = Math.min(4, toks.length); n >= 1; n--) for (let i = 0; i + n <= toks.length; i++) { const w = toks.slice(i, i + n).join(' '); if (/^(best|card|cards|pay|use|for|the|at|on|my|which|get|good|are|is|me|i|to|a|an|in|of|and|what|how|should|do|can|with|it|this|top)$/.test(w)) continue; const h = findMerchants(w); if (h.length === 1) { const q = normQ(w); if (M_INDEX.find(x => x.m === h[0]).names.some(x => x === q || (q.length >= 4 && x.startsWith(q)) || (x.length >= 4 && (' ' + q + ' ').includes(' ' + x + ' ')))) return h[0]; } } return null; };
+// instant answers on this device. Returns HTML when sure, '' when the AI should take it.
+function askRoute(text) {
+  const t = String(text).toLowerCase().trim();
+  if (/^(hi+|hey+|hello+|namaste|yo|hola|good (morning|evening|afternoon))\b[\s!.?]*$/.test(t)) return `<p>Hi! I'm ${BOT}. I work out answers from this planner's own card data.</p>` + ASK_HELP;
+  if (/\b(due|bill date|expir|voucher|reminder|alert)/.test(t) && !/\bbest\b|\bwhich card\b/.test(t)) return askLocal(text);
+  const sp = askSpends(text), isAsk = /\b(best|which|what|where|should|use|pay|swipe)\b/.test(t);
+  if (isAsk && sp.length <= 1) { const m = askMer(t); if (m) return askMerchantHTML(m, askAmount(t) || +S.pay.amt || 5000); }
+  if (isAsk && sp.length > 1 && askMer(t)) return ''; // a shop question mixed with spends: let the AI handle both
+  if (/\b(best|which|recommend|suggest|good|right|better|top)\b.*\bcards?\b|\bcards?\b.*\b(should i|to get|to apply|for me)\b|\bwhat cards?\b|\bupgrade\b/.test(t) && sp.length <= 1) return askRecoHTML(false);
+  const amounts = String(text).toLowerCase().split(/[\n;,]+|\band\b|\bplus\b/).filter(seg => askAmount(seg)).length;
+  if (sp.length && sp.length >= amounts) return askSpendTable(sp);
+  return '';
+}
 // the free path: no AI, everything on this device
 function askLocal(text) {
   const t = String(text).toLowerCase();
@@ -7084,16 +7238,8 @@ function askLocal(text) {
     const A = buildAlerts().slice(0, 4);
     return A.length ? `<p>Coming up:</p><ul class="ak-l">${A.map(a => `<li><span>${esc(a.title)}</span><b>${a.days <= 0 ? 'Today' : a.days + 'd'}</b></li>`).join('')}</ul><div class="chips" style="margin-top:8px"><button class="chip" type="button" data-go="travel" data-gosub="track" data-close>Open the tracker</button></div>` : `<p>Nothing due that I know of. Add bill dates and vouchers in the tracker and I'll remind you.</p><div class="chips" style="margin-top:8px"><button class="chip" type="button" data-go="travel" data-gosub="track" data-close>Open the tracker</button></div>`;
   }
-  const isAsk = /\b(best|which|what|where|should|use|pay|swipe)\b/.test(t);
+  const r = askRoute(text); if (r) return r;
   const sp = askSpends(text);
-  if (isAsk && (sp.length <= 1)) {
-    const amt = askAmount(t) || +S.pay.amt || 5000;
-    const toks = t.replace(/[^a-z0-9& ]/g, ' ').split(/\s+/).filter(Boolean);
-    let m = null;
-    for (let n = Math.min(4, toks.length); n >= 1 && !m; n--) for (let i = 0; i + n <= toks.length && !m; i++) { const h = findMerchants(toks.slice(i, i + n).join(' ')); if (h.length === 1 && !/^(best|card|pay|use|for|the|at|on)$/.test(toks.slice(i, i + n).join(' '))) m = h[0]; }
-    if (m) return askMerchantHTML(m, amt);
-    if (/\b(get|add|apply|new card|better card|recommend|upgrade|swap)\b/.test(t)) return askRecoHTML(false);
-  }
   if (sp.length) return askSpendTable(sp);
   if (/\b(get|add|apply|new card|better card|recommend|upgrade|swap|good|earn)\b/.test(t)) return askRecoHTML(false);
   if (/\b(point|redeem|transfer|miles|lounge)/.test(t)) return `<p>Your points and how to use them are under Rewards.</p><div class="chips" style="margin-top:8px"><button class="chip" type="button" data-go="travel" data-gosub="points" data-close>My points</button><button class="chip" type="button" data-go="travel" data-gosub="guide" data-close>Use and transfer</button></div>`;
@@ -7137,18 +7283,24 @@ function askTool(name, input) {
   }
   return { error: 'Unknown tool' };
 }
+// planner facts sent with each AI question, so the model needs no extra round trip to read them
+function askContext() { const p = askTool('get_profile'); return `\n\n[Planner data, for your answer only: ${JSON.stringify({ monthly_spends: p.monthly_spends, cards_held: p.cards_held, point_values: S.val })}]`; }
+const SHOW_TOOLS = ['best_for_merchant', 'recommend_cards', 'propose_spends'];
 async function askAI(text) {
   const cfg = await askConfig(); if (!cfg) return false; const url = cfg.url;
-  ASK.msgs.push({ role: 'user', content: text });
-  ASK.msgs = ASK.msgs.slice(-16);
-  for (let step = 0; step < 5; step++) {
+  ASK.msgs.push({ role: 'user', content: text + askContext() });
+  ASK.msgs = ASK.msgs.slice(-14);
+  while (ASK.msgs.length && !(ASK.msgs[0].role === 'user' && typeof ASK.msgs[0].content === 'string')) ASK.msgs.shift();
+  for (let step = 0; step < 4; step++) {
     let res;
+    const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 18000);
     try {
-      const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: ASK.msgs, categories: CATS.map(c => [c.id, c.name]) }) });
-      if (r.status === 429) { askAddLog('bot', '<p>The AI assistant has hit today\'s limit. Quick answers still work:</p>' + askLocal(text)); return true; }
+      const r = await fetch(url, { method: 'POST', signal: ac.signal, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: ASK.msgs, categories: CATS.map(c => [c.id, c.name]) }) });
+      if (r.status === 429) { askAddLog('bot', '<p>The AI has hit today\'s limit. Quick answers still work:</p>' + askLocal(text)); return true; }
       if (!r.ok) throw new Error('http ' + r.status);
       res = await r.json();
-    } catch (e) { return false; }
+    } catch (e) { if (step) { askAddLog('bot', '<p>The AI is slow right now. Here is what the planner says:</p>' + askLocal(text)); return true; } return false; }
+    finally { clearTimeout(tm); }
     const blocks = Array.isArray(res.content) ? res.content : [];
     ASK.msgs.push({ role: 'assistant', content: blocks });
     const txt = blocks.filter(b => b.type === 'text').map(b => b.text).join('\n').trim();
@@ -7156,39 +7308,63 @@ async function askAI(text) {
     const uses = blocks.filter(b => b.type === 'tool_use');
     if (!uses.length || res.stop_reason !== 'tool_use') return true;
     ASK.msgs.push({ role: 'user', content: uses.map(u => ({ type: 'tool_result', tool_use_id: u.id, content: JSON.stringify(askTool(u.name, u.input)) })) });
+    // answers the planner can show itself are drawn at once, with no second AI round
+    if (uses.every(u => SHOW_TOOLS.includes(u.name))) {
+      uses.forEach(u => {
+        if (u.name === 'best_for_merchant') { const m = findMerchants((u.input || {}).merchant || '')[0]; if (m) askAddLog('bot', askMerchantHTML(m, Math.min(MAX_INPUT, Math.round(+(u.input || {}).amount || 5000)))); }
+        if (u.name === 'recommend_cards') askAddLog('bot', askRecoHTML(false));
+      });
+      ASK.msgs.push({ role: 'assistant', content: [{ type: 'text', text: 'Shown the planner result above.' }] });
+      return true;
+    }
   }
   return true;
 }
+function askTyping(on) {
+  const L = $('#askLog'); let ty = $('#awTyping'); clearTimeout(askTyping.h);
+  if (!on) { if (ty) ty.remove(); return; }
+  if (!L) return;
+  if (!ty) { L.insertAdjacentHTML('beforeend', `<div class="aw-typing" id="awTyping" role="status"><i><span></span></i><em>${BOT} is thinking…</em></div>`); ty = $('#awTyping'); }
+  askScroll();
+  askTyping.h = setTimeout(() => { const e = $('#awTyping em'); if (e) e.textContent = 'Checking the numbers…'; }, 5000);
+}
 async function askSend(text) {
   text = String(text || '').trim().slice(0, 600); if (!text || ASK.busy) return;
-  askAddLog('me', '<p>' + esc(text) + '</p>'); const qq = $('.ak-q'); if (qq) qq.hidden = true;
-  ASK.busy = true; const b = $('#askBusy'); if (b) b.hidden = false;
+  askAddLog('me', '<p>' + esc(text) + '</p>');
   track('ask_msg');
+  const quick = askRoute(text);
+  if (quick) { askTyping(true); setTimeout(() => { askTyping(false); askAddLog('bot', quick); }, reduced() ? 0 : 450); return; }
+  ASK.busy = true; const sb = $('.aw-send'); if (sb) sb.disabled = true; askTyping(true);
   try { const done = await askAI(text); if (!done) askAddLog('bot', askLocal(text)); }
   catch (e) { askAddLog('bot', askLocal(text)); }
-  finally { ASK.busy = false; if (b) b.hidden = true; }
+  finally { ASK.busy = false; askTyping(false); if (sb) sb.disabled = false; }
 }
+const orbHTML = () => `<span class="rf-orb" aria-hidden="true"><span class="rf-core"><svg class="rbot" viewBox="0 0 48 48"><use href="#rbot"/></svg></span></span>`;
+const AW_SUGG = [['💬', 'Fill my spends', '"25k Swiggy, 60k rent, 15k petrol"', '25k Swiggy, 60k rent, 15k petrol, 20k groceries, 2 lakh flights a year'], ['🏆', 'Best cards for me', 'From your own spending', 'Which cards are best for me?'], ['🛒', 'Paying at a shop', '"Best card for Croma 20000"', 'Best card for Croma 20000'], ['⏰', "What's due?", 'Bills, fees, vouchers', "What's due?"]];
 async function openAsk(prefill) {
   const ai = await askConfig();
-  $('#askIn').innerHTML = dlgHead('askT', ai ? 'Ask the planner' : 'Tell me in words', ai ? esc(`AI assistant (${ai.provider}). It answers from this planner's own figures.`) : 'Type your spends or a question. Works on this device; nothing is sent anywhere.') +
-    `<div class="ak-log" id="askLog" aria-live="polite">${ASK.log.length ? ASK.log.map(x => `<div class="ak ak-${x.who}">${x.html}</div>`).join('') : `<div class="ak ak-bot">${ASK_HELP}</div>`}</div>
-     <p class="small" id="askBusy" hidden>Thinking…</p>
-     <div class="chips ak-q"${ASK.log.length > 1 ? ' hidden' : ''}>${['25k Swiggy, 60k rent, 15k petrol, 2 lakh flights a year', 'Best card for Croma 20000', 'Which card should I get?', "What's due?"].map(q => `<button class="chip" type="button" data-ask-q="${esc(q)}">${esc(q)}</button>`).join('')}</div>
-     <form class="ak-f" id="askF" autocomplete="off"><label class="vh" for="askTxt">Your message</label><textarea class="inp" id="askTxt" rows="2" maxlength="600" placeholder="e.g. 30k groceries, 10k Zomato, rent 45k">${esc(prefill || '')}</textarea><button class="btn" type="submit">Send</button></form>`;
+  S.askSeen = 1; saveSoon(); const fab = $('#rupiFab'); if (fab) fab.classList.add('mini');
+  const hello = `<div class="aw-hello">${orbHTML()}<h3>Hi, I'm ${BOT}</h3><p>${totSpend() > 0 ? 'Ask me which card to use, which card to get, or update your spends in plain words.' : 'Tell me what you spend in plain words and I\'ll fill in the planner, then find your best cards.'}</p><div class="aw-sugg">${AW_SUGG.map(([e, b, s, q]) => `<button type="button" data-ask-q="${esc(q)}"><span aria-hidden="true">${e}</span><b>${esc(b)}</b><small>${esc(s)}</small></button>`).join('')}</div></div>`;
+  $('#askIn').innerHTML = `<div class="aw"><div class="aw-sky" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+    <div class="aw-hd">${orbHTML()}<div class="aw-ttl"><h2 id="askT">${BOT}</h2><p><span class="aw-dot" aria-hidden="true"></span>${ai ? `AI card co-pilot · ${esc(ai.provider)}` : 'Card co-pilot · works on this device'}</p></div><button class="x" type="button" data-close aria-label="Close chat">${icon('close')}</button></div>
+    <div class="aw-log" id="askLog" aria-live="polite">${ASK.log.length ? ASK.log.map(x => `<div class="ak ak-${x.who}">${x.html}</div>`).join('') : hello}</div>
+    <form class="aw-f" id="askF" autocomplete="off"><label class="vh" for="askTxt">Message ${BOT}</label><textarea id="askTxt" rows="1" maxlength="600" placeholder="Type your spends or ask anything…">${esc(prefill || '')}</textarea><button class="aw-send" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form>
+    <p class="aw-note">${BOT} answers from this planner's figures. Not financial advice.</p></div>`;
   openDlg('askDlg');
-  const L = $('#askLog'); if (L) L.scrollTop = L.scrollHeight;
-  setTimeout(() => { const t = $('#askTxt'); if (t) t.focus(); }, 50);
+  askScroll();
+  setTimeout(() => { const t = $('#askTxt'); if (t) t.focus(); }, 60);
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-ask],[data-ask-q],[data-ask-apply],[data-ask-pay]'); if (!b) return;
   if (b.hasAttribute('data-ask')) { openAsk(); return; }
   if (b.dataset.askQ) { askSend(b.dataset.askQ); return; }
-  if (b.dataset.askApply) { askApply(b.dataset.askApply); return; }
+  if (b.dataset.askApply) { b.closest('.chips') && b.closest('.chips').querySelectorAll('button').forEach(x => { x.disabled = true; }); askApply(b.dataset.askApply); return; }
   if (b.dataset.askPay) { const [k, a] = b.dataset.askPay.split('|'); const m = MER[k]; if (!m) return; S.pay.key = k; S.pay.q = m[1]; S.pay.amt = +a || S.pay.amt; S.pay.view = 'best'; dirty.merchant = true; saveSoon(); go('pay', 'merchant', { top: true }); return; }
 });
-document.addEventListener('submit', e => { if (e.target.id !== 'askF') return; e.preventDefault(); const t = $('#askTxt'); const v = t.value; t.value = ''; askSend(v); });
+document.addEventListener('submit', e => { if (e.target.id !== 'askF') return; e.preventDefault(); const t = $('#askTxt'); const v = t.value; t.value = ''; t.style.height = ''; askSend(v); });
 document.addEventListener('keydown', e => { if (e.target.id === 'askTxt' && e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); const f = $('#askF'); if (f) f.requestSubmit ? f.requestSubmit() : f.dispatchEvent(new Event('submit')); } });
-const askCardHTML = () => `<button class="sheet askcard" type="button" data-ask><span class="ak-ic" aria-hidden="true">${icon('chat')}</span><span><b>Tell me in words</b><small>"25k Swiggy, 60k rent, 15k petrol" fills your spends. Or ask "best card for Croma 20000".</small></span></button>`;
+document.addEventListener('input', e => { if (e.target.id !== 'askTxt') return; const t = e.target; t.style.height = 'auto'; t.style.height = Math.min(140, t.scrollHeight) + 'px'; });
+const askCardHTML = () => `<button class="sheet askcard" type="button" data-ask><span class="ak-ic" aria-hidden="true">${icon('chat')}</span><span><b>${totSpend() > 0 ? `Ask ${BOT}` : `Tell ${BOT} your spends`}</b><small>${totSpend() > 0 ? `"Best card for Croma 20000" or "which card should I get?"` : `Type "25k Swiggy, 60k rent, 15k petrol" and ${BOT} fills in the planner for you.`}</small></span></button>`;
 
 /* ================= Pay: merchant lookup ================= */
 const normQ = s => String(s || '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9|]+/g, ' ').replace(/\s+/g, ' ').trim();
@@ -8140,7 +8316,7 @@ function bindCompare() {
 /* ================= Footer pages: privacy, terms, method, contact ================= */
 const CONTACT_EMAIL = ''; // set to the published support address
 const INFO = {
-  privacy: ['Privacy', ['No sign-in and no bank login. We never ask for card numbers.', 'Your cards, spends and settings are saved only in this browser (local storage). Clear them any time in Settings.', 'Flight searches send the route, dates, cabin and number of travellers to our server, which asks Ignav and Travelpayouts for fares. They do not receive your cards or spends.', 'The "Tell me in words" box works on your device. If the AI assistant is switched on, your messages and a summary of your spends and cards (no card numbers, no tracker data) go through our server to the AI provider named in the chat window. Our server does not keep them. The bills and vouchers tracker never leaves your browser.', 'We count simple events (for example, "setup finished" or "apply clicked") without any amounts, cards or personal details, to see which features help.', 'Apply links go to the bank through partner links that may pay us a referral fee. The bank then handles your application under its own privacy policy.', 'Questions or a data request: use the Contact link.']],
+  privacy: ['Privacy', ['No sign-in and no bank login. We never ask for card numbers.', 'Your cards, spends and settings are saved only in this browser (local storage). Clear them any time in Settings.', 'Flight searches send the route, dates, cabin and number of travellers to our server, which asks Ignav and Travelpayouts for fares. They do not receive your cards or spends.', 'Rupi works on your device for spends, shops and card picks. If the AI assistant is switched on, your messages and a summary of your spends and cards (no card numbers, no tracker data) go through our server to the AI provider named in the chat window. Our server does not keep them. The bills and vouchers tracker never leaves your browser.', 'We count simple events (for example, "setup finished" or "apply clicked") without any amounts, cards or personal details, to see which features help.', 'Apply links go to the bank through partner links that may pay us a referral fee. The bank then handles your application under its own privacy policy.', 'Questions or a data request: use the Contact link.']],
   terms: ['Terms', ['A planning tool, not financial, legal or tax advice.', 'Rates, caps, fees and partner ratios are checked against bank pages but change often. Confirm on the bank\'s page before a large payment or transfer.', 'Live fares are a beta feature from third-party feeds and can be wrong or out of date. Always check the final price before you pay.', 'Pay your card bill in full. Interest and late fees cost far more than any reward.', 'Referral links never change the ranking; the planner ranks cards by value for your spend.']],
   method: ['How it works', ['You tell us the cards you hold and what you spend each month.', 'For every spend, the planner finds the card that pays most until its monthly cap, then the next best card, and so on.', 'It adds milestone bonuses you actually reach and subtracts annual fees (with GST) unless your spend clears the waiver.', 'It tries every mix of up to four cards and keeps the best after fees.', 'Points are valued at ₹1 by default; you can switch to transfer values in Settings.', 'Method designed by a Chartered Accountant. Tested with fixed answers worked out by hand from bank rules and thousands of random profiles.']],
   contact: ['Contact', ['Found a wrong rate or a missing card? Tell us and we fix it, usually within a week.', 'Grievances and data requests are handled by the VybeMoney team.']]
@@ -8475,8 +8651,8 @@ function wizHTML() {
     const opts = [['portal', 'Simple cashback', 'Points worth about ₹1 each, used as cashback or vouchers. Right for most people'], ['accor', 'Economy flights and hotel stays', 'One-step transfers to Air India, Accor and hotel programmes'], ['air', 'Business class abroad', 'Moving points to foreign airlines for business-class seats'], ['both', 'Business class and hotels', 'Both, at transfer values'], ['portal', 'Not sure', 'We use the safe ₹1 a point']];
     body = `<p class="sub" style="margin:0 0 12px">What matters most to you? This sets what your points are worth.</p><div class="stack" style="gap:8px">${opts.map(([u, t, d], i) => `<button class="chip" style="text-align:left;padding:12px 14px;border-radius:14px;white-space:normal" type="button" data-wz-use="${u}" data-wz-i="${i}" aria-pressed="${S.use === u && (i < 4 ? S.wzI !== 4 : S.wzI === 4)}"><b>${esc(t)}</b><br><span class="small">${esc(d)}</span></button>`).join('')}</div>`;
   } else {
-    const W = walletScore(), B = R && R.best;
-    body = !B ? '<p class="sub">Working out your best cards…</p>' : W
+    const W = walletScore(), B = R && totSpend() > 0 && R.best;
+    body = !B ? (R && totSpend() <= 0 ? '<p class="sub">Add your monthly spends in the previous step to see your best cards.</p>' : '<p class="sub">Working out your best cards…</p>') : W
       ? `<div class="score" style="margin-top:0"><span class="sc-n num">${W.pct}%</span><span class="sc-t">Your wallet is ${W.pct}% optimised<small>${inr(W.cur)} a year from your cards today, after fees</small></span></div>${barsHTML(W)}<p class="p" style="margin:12px 0 0">${scoreLine(W)} ${W.gap > 500 ? 'Best fit: <b>' + esc(W.cards.map(c => c.short).join(' + ')) + '</b>.' : ''}</p>`
       : `<p class="kick" style="margin:0">Best cards for your spending</p><div class="big num" style="font-family:var(--display);font-size:44px;margin:6px 0 4px">${inr(B.net)}</div><p class="small" style="margin:0">a year after fees with <b>${esc(B.cards.map(c => c.short).join(' + '))}</b>. Add the cards you hold to see how far you are from this.</p>`;
   }
@@ -8500,9 +8676,9 @@ function bindWizard() {
     if (b.dataset.wzCard) { toggleHeld(b.dataset.wzCard); b.setAttribute('aria-pressed', String(S.held.includes(b.dataset.wzCard))); const l = $('#wzLtf'); if (l) l.innerHTML = ltfChips(); return; }
     if (b.dataset.wzLtf) { S.ltf[b.dataset.wzLtf] = !S.ltf[b.dataset.wzLtf]; b.setAttribute('aria-pressed', String(!!S.ltf[b.dataset.wzLtf])); return; }
     if (b.dataset.wzGate) { S.gates[b.dataset.wzGate] = !S.gates[b.dataset.wzGate]; b.setAttribute('aria-pressed', String(!!S.gates[b.dataset.wzGate])); return; }
-    if (b.hasAttribute('data-wz-sample')) { S.held = []; S.preset = 'young'; S.spend = Object.assign({}, PRESETS.young.s); S.sample = 1; wizDone(); return; }
+    if (b.hasAttribute('data-wz-sample')) { guardSpends('Sample', () => { S.held = []; S.preset = 'young'; S.spend = Object.assign({}, PRESETS.young.s); S.sample = 1; wizDone(); }); return; }
     if (b.dataset.wzUse) { applyUse(b.dataset.wzUse); S.mode2 = ['air', 'both'].includes(b.dataset.wzUse) ? 'expert' : 'easy'; fillModes(); S.wzI = +b.dataset.wzI; $$('[data-wz-use]', d).forEach(x => x.setAttribute('aria-pressed', String(x === b))); return; }
-    if (b.dataset.wzPreset) { S.preset = b.dataset.wzPreset; S.spend = Object.assign({}, PRESETS[b.dataset.wzPreset].s); S.acc.v = null; wizDraw(); return; }
+    if (b.dataset.wzPreset) { const k = b.dataset.wzPreset; guardSpends(PRESETS[k].label.split(',')[0], () => { S.preset = k; S.spend = Object.assign({}, PRESETS[k].s); S.acc.v = null; wizDraw(); }); return; }
     if (b.hasAttribute('data-wz-back')) { WZ--; wizDraw(); return; }
     if (b.hasAttribute('data-wz-skip')) { wizDone(); return; }
     if (b.hasAttribute('data-wz-next')) {
@@ -8546,7 +8722,7 @@ function boot() {
   document.documentElement.setAttribute('data-ux', ux());
   applyTheme(); applyTs(); renderTabbar(); viewText();
   document.documentElement.style.setProperty('--guil-card', cardPattern());
-  bindDialogs(); bindUx(); bindHome(); bindCards(); bindSpends(); bindOneOff(); bindPay(); bindGuide(); bindLive(); bindDeals(); bindCompare(); bindPick(); bindCard(); bindSettings();
+  bindDialogs(); { const f = $("#rupiFab"); if (f && S.askSeen) f.classList.add("mini"); } bindUx(); bindHome(); bindCards(); bindSpends(); bindOneOff(); bindPay(); bindGuide(); bindLive(); bindDeals(); bindCompare(); bindPick(); bindCard(); bindSettings();
   bindBuildOut(); bindRoute(); bindPoints(); bindTracker(); bindAcc(); bindOffers(); bindTransfer(); bindFly(); bindStay(); bindImplement(); bindWizard();
   fillAvatars(document); fillModes();
   // shared controls
