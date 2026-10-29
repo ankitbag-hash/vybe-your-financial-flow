@@ -15,6 +15,13 @@
       "when": 1790490552157,
       "tag": "0001_create_dashboard_questions",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1793301742069,
+      "tag": "0002_assist_usage",
+      "breakpoints": true
     }
   ]
 }

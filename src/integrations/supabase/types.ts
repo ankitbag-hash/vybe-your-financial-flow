@@ -76,6 +76,24 @@ export type Database = {
         }
         Relationships: []
       }
+      assist_usage: {
+        Row: {
+          day: string
+          n: number
+          visitor: string
+        }
+        Insert: {
+          day?: string
+          n?: number
+          visitor: string
+        }
+        Update: {
+          day?: string
+          n?: number
+          visitor?: string
+        }
+        Relationships: []
+      }
       digest_optins: {
         Row: {
           active: boolean
@@ -246,6 +264,13 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      assist_hit: {
+        Args: { p_visitor: string }
+        Returns: {
+          mine: number
+          total: number
+        }[]
+      }
       digest_unsubscribe: { Args: { _token: string }; Returns: boolean }
       score_checks_this_week: { Args: never; Returns: number }
       score_percentile: {
