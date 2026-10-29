@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { handleAssistant } from "./assistant-handler";
 
-const { rpc } = vi.hoisted(() => ({ rpc: vi.fn(async () => ({ data: [{ mine: 1, total: 1 }], error: null })) }));
+const { rpc } = vi.hoisted(() => ({ rpc: vi.fn(async (_name: string, _args: { p_visitor: string }) => ({ data: [{ mine: 1, total: 1 }], error: null })) }));
 vi.mock("@/integrations/supabase/client.server", () => ({ supabaseAdmin: { rpc } }));
 
 afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
