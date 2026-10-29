@@ -994,6 +994,24 @@ form.vform label{display:grid;gap:5px;font-size:13px;color:var(--ink-3);min-widt
 form.vform .inp{min-height:44px}
 .vform-b{grid-column:1/-1;display:flex;gap:10px}
 #vPaste{min-height:110px;padding:10px 12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+
+/* v54 assistant */
+.ask-b svg{width:20px;height:20px}
+@media (max-width:420px){.vhd-r .ask-b{display:none}}
+button.askcard{display:flex;gap:14px;align-items:center;width:100%;text-align:left;color:var(--ink);cursor:pointer}
+.askcard b{display:block;font-size:16px;font-weight:650}.askcard small{display:block;color:var(--ink-3);font-size:13.5px;margin-top:2px;line-height:1.4}
+.ak-ic{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--gold-soft);color:var(--gold-2);border:1px solid var(--gold-line)}
+.ak-log{display:flex;flex-direction:column;gap:10px;max-height:52vh;overflow-y:auto;padding:4px 2px 8px}
+.ak{max-width:92%;padding:10px 13px;border-radius:16px;font-size:14.5px;line-height:1.5}
+.ak p{margin:0 0 6px}.ak p:last-child{margin-bottom:0}
+.ak-me{align-self:flex-end;background:var(--gold);color:var(--on-gold);border-bottom-right-radius:4px}
+.ak-bot{align-self:flex-start;background:var(--panel-2);border:1px solid var(--line);border-bottom-left-radius:4px}
+ul.ak-l{list-style:none;margin:6px 0;padding:0}ul.ak-l li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-top:1px solid var(--line)}ul.ak-l li:first-child{border-top:0}
+ul.ak-l small{display:block;color:var(--ink-3);font-size:12.5px}
+ul.ak-b{margin:4px 0 0;padding-left:18px}ul.ak-b li{margin:3px 0}
+.ak-q{margin:8px 0}
+form.ak-f{display:flex;gap:8px;align-items:flex-end;position:sticky;bottom:0;background:var(--panel);padding-top:6px}
+form.ak-f textarea{font-family:inherit;font-size:15px;flex:1;min-width:0;min-height:48px;padding:10px 12px;resize:none;line-height:1.4}
 </style>
 
 
@@ -1113,6 +1131,7 @@ form.vform .inp{min-height:44px}
 <button class="totop" id="toTop" type="button" hidden aria-label="Back to top">↑ Top</button>
 <dialog class="dlg" id="uxDlg" aria-labelledby="uxT"><div class="dlg-in" id="uxIn"></div></dialog>
 <dialog class="dlg" id="secDlg" aria-labelledby="secT"><div class="dlg-in" id="secIn"></div></dialog>
+<dialog class="dlg" id="askDlg" aria-labelledby="askT"><div class="dlg-in" id="askIn"></div></dialog>
 <dialog class="dlg" id="alertDlg" aria-labelledby="alertT"><div class="dlg-in" id="alertIn"></div></dialog>
 <dialog class="dlg" id="infoDlg" aria-labelledby="infoT"><div class="dlg-in" id="infoIn"></div></dialog>
 <dialog class="dlg" id="pickDlg" aria-labelledby="pickT">
@@ -4289,6 +4308,7 @@ const PATHS = {
   search: 'M10.5 18a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15zM16 16l5 5',
   chev: 'M6.5 9.5 12 15l5.5-5.5',
   bell: 'M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15zM10 20.5a2 2 0 0 0 4 0',
+  chat: 'M4 5.5h16v10H9l-4 3.5v-3.5H4zM8 9.5h8M8 12.5h5',
   chevR: 'M9.5 6l6 6-6 6',
   close: 'M6 6l12 12M18 6 6 18',
   check: 'M5 12.5l4.5 4.5L19 7.5',
@@ -5055,6 +5075,7 @@ function homeQuick() {
     <div class="chips qchips">${QK_CHIPS.map(c => `<button class="chip" type="button" data-qkq="${esc(c)}">${esc(c)}</button>`).join('')}</div>
     <div id="qkRes" aria-live="polite">${quickResHTML()}</div></form>
   ${homeAlertsHTML()}
+  ${askCardHTML()}
   ${scoreStrip()}
   ${S.held.length ? '' : `<div class="sheet"><h2 class="h3">Add the cards you have</h2><p class="sub">Then every answer uses your own cards.</p><a class="btn sm" href="#cards" style="margin-top:10px">Add my cards</a></div>`}
   ${quickBestCards(3)}
@@ -5083,6 +5104,7 @@ function homeEveryday() {
   <h1 class="ev-t">${held.length ? `Your cards earn ${inr(earn)} a year` : B ? `The right cards could earn you ${inr(B.net)} a year` : 'Your card planner'}</h1>
   ${W ? `<div class="sheet evscore"><div class="evrow"><span class="evn num">${W.pct}</span><span class="small">out of 100 for your spending</span></div><span class="evbar"><i style="width:${W.pct}%"></i></span><p class="small" style="margin:0">${W.gap > 500 ? `${inr(W.gap)} a year still on the table` : 'Your cards already fit your spending well'}</p><button class="btn block" type="button" data-go="plan" data-gosub="build" style="margin-top:10px">${W.gap > 500 ? 'Fix my wallet' : 'See how it is worked out'}</button></div>`
     : `<div class="sheet"><h2 class="h3">${S.sample ? 'You are looking at a sample' : 'Start with your cards'}</h2><ul class="pts-b"><li>Tap the cards you have, then roughly what you spend.</li><li>We show the best card for every spend and how good your wallet is.</li></ul><a class="btn sm" href="#cards" style="margin-top:10px">Add my cards</a></div>`}
+  ${askCardHTML()}
   ${homeAlertsHTML()}
   <div class="sec-h"><h2>Do these next</h2></div>
   <div class="evdo">${todo.slice(0, 3).map(x => `<button type="button" class="evdo-i" style="--c:${x.c}" ${x.card ? `data-card="${x.card}"` : `data-go="${x.go}" data-gosub="${x.sub}"`}><b>${esc(x.t)}</b><span>${esc(x.d)}</span></button>`).join('')}</div>
@@ -5106,6 +5128,7 @@ function homeEasy() {
     <button class="ezb" type="button" data-go="plan" data-gosub="build"><span aria-hidden="true">▣</span>Are my cards good for me?</button>
     <button class="ezb" type="button" data-go="travel" data-gosub="guide"><span aria-hidden="true">✈</span>Use my points</button>
   </div>
+  ${askCardHTML()}
   ${homeAlertsHTML()}
   ${held.length ? `<div class="ezans"><b>${W && W.gap > 1000 ? 'Your cards could do better.' : 'Your cards are doing well.'}</b>They give you about ${inr(m)} back each month, after their fees.${W && W.gap > 1000 ? ` Better cards could add about ${inr(W.gap / 12)} a month.` : ''}</div>`
     : `<div class="ezans"><b>First, tell us your cards.</b>Tap the cards you have. It takes a minute. We never ask for card numbers.<a class="btn" href="#cards" style="margin-top:12px">Add my cards</a></div>`}
@@ -5280,7 +5303,7 @@ document.addEventListener('click', e => {
   const j = e.target.closest('[data-jump]'); if (j) { e.preventDefault(); const h = document.getElementById(j.dataset.jump); if (h) { const y = h.getBoundingClientRect().top + window.scrollY - 90; window.scrollTo({ top: Math.max(0, y), behavior: reduced() ? 'auto' : 'smooth' }); } return; }
   const sb = e.target.closest('.sidenav [data-sub]'); if (sb) { const v = sb.closest('.view'); showSub(v.dataset.view, sb.dataset.sub); window.scrollTo(0, 0); }
 });
-function fillAvatars(root) { $$('[data-settings]', root).forEach(b => { if (!b.firstChild) b.innerHTML = rosette(84, 7, 9, 3.6, 160, 1.1, 0.16); if (!b.previousElementSibling || !b.previousElementSibling.classList.contains('bell')) b.insertAdjacentHTML('beforebegin', `<button class="bell" type="button" data-alerts aria-label="Alerts">${icon('bell')}<span class="bell-n" hidden></span></button>`); }); if (typeof updateBells === 'function' && R) updateBells(); }
+function fillAvatars(root) { $$('[data-settings]', root).forEach(b => { if (!b.firstChild) b.innerHTML = rosette(84, 7, 9, 3.6, 160, 1.1, 0.16); if (!b.previousElementSibling || !b.previousElementSibling.classList.contains('bell')) b.insertAdjacentHTML('beforebegin', `<button class="bell ask-b" type="button" data-ask aria-label="Ask the planner">${icon('chat')}</button><button class="bell" type="button" data-alerts aria-label="Alerts">${icon('bell')}<span class="bell-n" hidden></span></button>`); }); if (typeof updateBells === 'function' && R) updateBells(); }
 function countUp(el, from, to) {
   const t0 = performance.now(), dur = 650;
   const step = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = inr(from + (to - from) * e); if (k < 1) requestAnimationFrame(step); };
@@ -5551,7 +5574,7 @@ function renderSpends() {
   }).join('');
   el.innerHTML = `
   <div class="vhd">
-    <div class="vhd-t"><span class="step-pill"><b>2</b>My spending</span><h1 class="title" id="t-spends">What do you spend?</h1><p class="lede">Each spend shows the best card ${S.held.length ? 'in your wallet' : 'in the recommended stack'} and what it earns. Tap a card to compare.</p></div>
+    <div class="vhd-t"><span class="step-pill"><b>2</b>My spending</span><h1 class="title" id="t-spends">What do you spend?</h1><p class="lede">Each spend shows the best card ${S.held.length ? 'in your wallet' : 'in the recommended stack'} and what it earns. Tap a card to compare.</p><button class="btn sm ghost" type="button" data-ask style="margin-top:10px">${icon('chat')} Type your spends in words</button></div>
     <div class="vhd-r"><span class="modeslot"></span><button class="avatar" type="button" data-settings aria-label="Settings and point values"></button></div>
   </div>
   ${S.held.length ? '' : `<p class="note">No cards in your wallet yet, so these use the recommended stack. <a href="#cards">Add your cards</a> to see your own numbers.</p>`}
@@ -6781,7 +6804,7 @@ function buildAlerts() {
 const urgentN = A => A.filter(a => a.sev === 'due' || (a.sev === 'warn' && a.days <= 7)).length;
 function updateBells() {
   const A = buildAlerts(), n = urgentN(A);
-  $$('.bell').forEach(b => { const i = $('.bell-n', b); if (i) { i.hidden = !n; i.textContent = n > 9 ? '9+' : n; } b.setAttribute('aria-label', n ? `Alerts, ${n} need attention` : 'Alerts'); });
+  $$('.bell[data-alerts]').forEach(b => { const i = $('.bell-n', b); if (i) { i.hidden = !n; i.textContent = n > 9 ? '9+' : n; } b.setAttribute('aria-label', n ? `Alerts, ${n} need attention` : 'Alerts'); });
   return A;
 }
 const alertRow = a => `<li class="al al-${a.sev}"><span class="al-d"><b>${a.days < 0 ? 'Past' : a.days === 0 ? 'Today' : a.days === 1 ? 'Tmrw' : esc(dShort(a.when))}</b><small>${a.days > 1 ? a.days + ' days' : ''}</small></span><span class="al-t"><b>${esc(a.title)}</b><small>${esc(a.detail)}</small>
@@ -6978,6 +7001,194 @@ document.addEventListener('click', e => {
   if (b.hasAttribute('data-notif-on')) { try { Notification.requestPermission().then(p => { S.al = Object.assign({}, S.al, { notif: p === 'granted' }); saveSoon(); openAlerts(); }); } catch (er) { /* unsupported */ } return; }
   if (b.hasAttribute('data-notif-off')) { S.al = Object.assign({}, S.al, { notif: false }); saveSoon(); openAlerts(); return; }
 });
+
+/* ================= Assistant (v54): free word-parser always; AI chat when assist.json names a backend ================= */
+// Words that mean a planner category, tried after the merchant list. Order matters: specific first.
+const ASK_WORDS = [
+  [/\b(house )?rent\b/, 'rent'], [/\b(petrol|diesel|fuel|cng)\b/, 'fuel'], [/\b(electricity|power bill|water bill|gas bill|piped gas|utilit)/, 'utilities'],
+  [/\b(mobile|phone bills?|postpaid|prepaid|recharges?|broadband|wifi|dth|internet)\b/, 'telecom'], [/\b(insurance|premium|lic)\b/, 'insurance'],
+  [/\b(schools?|college|tuition|education|fees)\b/, 'education'], [/\b(grocer|supermarket|kirana|vegetable|milk)/, 'grocery'], [/\b(dining|restaurants?|eating out|dine out|cafes?|bars?|pubs?)\b/, 'dining'],
+  [/\b(food delivery|order food|takeaway)\b/, 'swiggy'], [/\b(quick commerce|instant delivery)\b/, 'zomato'], [/\b(flights?|air tickets?|airlines?|flying|fly|airfare)\b/, 'flights'], [/\b(hotel|stay|resort)s?\b/, 'hotels'],
+  [/\b(abroad|international|foreign|forex|overseas)\b/, 'intl'], [/\b(trains?|rail|railways?|irctc)\b/, 'rail'], [/\b(income tax|gst|advance tax|tax)\b/, 'govt'],
+  [/\b(medical|medicines?|pharmacy|hospitals?|doctors?|health)\b/, 'medical'], [/\b(cabs?|taxis?|autos?|metro|bus|buses|commute|uber|ola)\b/, 'transport'],
+  [/\b(ott|subscriptions?|netflix|spotify|prime video|hotstar)\b/, 'subscriptions'], [/\b(jewel|gold|silver)/, 'jewel'], [/\b(electronics|gadgets?|laptops?|mobile phones?|appliances?)\b/, 'electronics'],
+  [/\bupi\b/, 'upi'], [/\b(online shopping|shopping online|online)\b/, 'online'], [/\b(shopping|clothes|apparel|misc|other|everything else|general)\b/, 'offline']
+];
+// "25k", "25,000", "₹1.5 lakh", "2L", "1 cr" -> rupees
+function askAmount(s) {
+  const m = String(s).toLowerCase().replace(/rs\.?|inr|₹/g, ' ').match(/(\d[\d,]*(?:\.\d+)?)\s*(k|thousand|l|lac|lakh|lakhs|cr|crore)?\b/);
+  if (!m) return 0;
+  let v = parseFloat(m[1].replace(/,/g, '')); const u = m[2] || '';
+  if (/^k|thousand/.test(u)) v *= 1e3; else if (/^l/.test(u)) v *= 1e5; else if (/^c/.test(u)) v *= 1e7;
+  return isFinite(v) && v > 0 && v <= MAX_INPUT ? Math.round(v) : 0;
+}
+const askPeriod = s => /\b(a|per|every|each)\s+(year|annum)|\byearly|\bannual|\bp\.?\s?a\b|\/\s?y(ea)?r/.test(s) ? 12 : /\b(a|per|every|each)\s+quarter|quarterly/.test(s) ? 3 : 1;
+// split free text into spends: [{cat, m (monthly), from, key}]
+function askSpends(text) {
+  const out = [];
+  String(text).toLowerCase().split(/[\n;,]+|\band\b|\bplus\b/).forEach(seg => {
+    seg = seg.trim(); if (!seg) return;
+    const amt = askAmount(seg); if (!amt) return;
+    const words = seg.replace(/[\d,.₹]+\s*(k|l|lac|lakh|lakhs|cr|crore|thousand)?\b/g, ' ').replace(/\b(on|at|for|in|a|per|every|each|month|monthly|year|yearly|annual|quarter|spend|spent|i|my|about|around|roughly|approx|rs|inr)\b/g, ' ').replace(/\s+/g, ' ').trim();
+    let cat = '', key = '';
+    const toks = words.split(' ').filter(Boolean);
+    for (let n = Math.min(4, toks.length); n >= 1 && !cat; n--) for (let i = 0; i + n <= toks.length && !cat; i++) { const h = findMerchants(toks.slice(i, i + n).join(' ')); if (h.length === 1) { cat = h[0][3]; key = h[0][0]; } }
+    if (!cat) for (const [re, c] of ASK_WORDS) if (re.test(seg)) { cat = c; break; }
+    if (!cat || !CATN[cat]) return;
+    if (cat === 'samsungStore' || cat === 'ppInsurance' || cat === 'ppUtilities') cat = CATN.online ? 'online' : cat;
+    out.push({ cat, m: Math.round(amt / askPeriod(seg)), from: seg.slice(0, 60), key });
+  });
+  return out;
+}
+const ASK = { log: [], ai: null, busy: false, msgs: [], pend: null };
+function askAddLog(who, html) { ASK.log.push({ who, html }); if (ASK.log.length > 40) ASK.log.shift(); const L = $('#askLog'); if (L) { L.insertAdjacentHTML('beforeend', `<div class="ak ak-${who}">${html}</div>`); L.scrollTop = L.scrollHeight; } }
+function askSpendTable(items) {
+  const agg = {}; items.forEach(x => { agg[x.cat] = (agg[x.cat] || 0) + x.m; });
+  ASK.pend = agg;
+  return `<p>I read these monthly spends:</p><ul class="ak-l">${Object.entries(agg).map(([c, v]) => `<li><span>${esc(CATN[c].name)}</span><b class="num">${inr(v)}</b></li>`).join('')}</ul>
+    <div class="chips" style="margin-top:8px"><button class="btn sm" type="button" data-ask-apply="add">Add to my spends</button><button class="btn sm ghost" type="button" data-ask-apply="replace">Replace all my spends</button></div>
+    <p class="small" style="margin:6px 0 0">"Add" keeps your other categories and sets these. Yearly amounts were divided by 12.</p>`;
+}
+function askApply(mode) {
+  const agg = ASK.pend; if (!agg) return;
+  if (mode === 'replace') CATS.forEach(c => { S.spend[c.id] = 0; });
+  for (const c in agg) S.spend[c] = agg[c];
+  S.preset = null; ASK.pend = null; track('ask_apply');
+  computeSP(); dirty.spends = true; saveSoon();
+  askAddLog('bot', `<p>Done: ${Object.keys(agg).length} spend${Object.keys(agg).length === 1 ? '' : 's'} ${mode === 'replace' ? 'replaced your list' : 'added'}. Working out your best cards…</p>`);
+  recomputeLater(() => askAddLog('bot', askRecoHTML(true)));
+}
+function askRecoHTML(short) {
+  if (!R) return '<p>Still working it out; try again in a moment.</p>';
+  const held = S.held.length && R.current;
+  const top = (R.adds || []).slice(0, 3);
+  const head = held ? `<p>Your cards earn about <b>${inr(R.current.net)}</b> a year on these spends, after fees. The best set for you would earn <b>${inr(R.best.net)}</b>.</p>` : `<p>The best set of cards for these spends: <b>${R.best.cards.map(c => esc(c.short)).join(', ')}</b>, about <b>${inr(R.best.net)}</b> a year after fees.</p>`;
+  const adds = top.length ? `<p>${held ? 'Cards worth adding' : 'Other strong picks'}:</p><ul class="ak-l">${top.map(a => `<li><span><button class="linkbtn" type="button" data-card="${a.c.id}" data-close>${esc(a.c.name)}</button>${a.fills ? `<small>Best for ${esc(a.fills.cat.name.toLowerCase())}</small>` : ''}</span><b class="num pos">${sinr(a.n)}/yr</b></li>`).join('')}</ul>` : '';
+  return head + (short ? adds : adds + '<p class="small">Figures are after annual fees, at your point values. Judge a new card on the whole year, not one purchase.</p>') + `<div class="chips" style="margin-top:8px"><button class="chip" type="button" data-go="plan" data-gosub="build" data-close>Open Optimize</button><button class="chip" type="button" data-go="spends" data-close>See my spends</button></div>`;
+}
+function askMerchantHTML(m, amt) {
+  const held = S.held.map(id => CARD[id]).filter(c => c && !c.directoryOnly);
+  const cards = held.length ? held : CARDS.filter(c => c.status === 'open' && ENG.eligible(S, c));
+  const L = routeOpts(m, m[3], amt, cards).slice(0, 3);
+  if (!L.length || L[0].val <= 0.5) return `<p>None of ${held.length ? 'your cards' : 'the cards I know'} earns at ${esc(merShort(m))}.</p>`;
+  const o = L[0];
+  return `<p>Best way to pay <b>${inr(amt)}</b> at <b>${esc(merShort(m))}</b>${held.length ? ' with your cards' : ''}: <b>${esc(optName(o, m))}</b>${o.kind === 'icash' ? '' : ' with <b>' + esc(o.c.short) + '</b>'}, about <b>${inr(o.val)}</b> (${esc(pct(o.val / amt))}).</p>
+    ${L.length > 1 ? `<ul class="ak-l">${L.slice(1).map(x => `<li><span>${esc(optName(x, m))}${x.kind === 'icash' ? '' : ', ' + esc(x.c.short)}</span><b class="num">${inr(x.val)}</b></li>`).join('')}</ul>` : ''}
+    <div class="chips" style="margin-top:8px"><button class="chip" type="button" data-ask-pay="${m[0]}|${amt}" data-close>See the steps</button></div>`;
+}
+const ASK_HELP = `<p>I can help with:</p><ul class="ak-b"><li><b>Your spends in words</b>: "25k Swiggy, 60k rent, 15k petrol, 2 lakh flights a year"</li><li><b>Best card at a shop</b>: "best card for Croma 20000"</li><li><b>Which card to add</b>: "which card should I get?"</li><li><b>Dates</b>: "what's due?"</li></ul>`;
+// the free path: no AI, everything on this device
+function askLocal(text) {
+  const t = String(text).toLowerCase();
+  if (/\b(due|bill|expir|voucher|reminder|alert)/.test(t) && !/\bbest\b|\bwhich card\b/.test(t)) {
+    const A = buildAlerts().slice(0, 4);
+    return A.length ? `<p>Coming up:</p><ul class="ak-l">${A.map(a => `<li><span>${esc(a.title)}</span><b>${a.days <= 0 ? 'Today' : a.days + 'd'}</b></li>`).join('')}</ul><div class="chips" style="margin-top:8px"><button class="chip" type="button" data-go="travel" data-gosub="track" data-close>Open the tracker</button></div>` : `<p>Nothing due that I know of. Add bill dates and vouchers in the tracker and I'll remind you.</p><div class="chips" style="margin-top:8px"><button class="chip" type="button" data-go="travel" data-gosub="track" data-close>Open the tracker</button></div>`;
+  }
+  const isAsk = /\b(best|which|what|where|should|use|pay|swipe)\b/.test(t);
+  const sp = askSpends(text);
+  if (isAsk && (sp.length <= 1)) {
+    const amt = askAmount(t) || +S.pay.amt || 5000;
+    const toks = t.replace(/[^a-z0-9& ]/g, ' ').split(/\s+/).filter(Boolean);
+    let m = null;
+    for (let n = Math.min(4, toks.length); n >= 1 && !m; n--) for (let i = 0; i + n <= toks.length && !m; i++) { const h = findMerchants(toks.slice(i, i + n).join(' ')); if (h.length === 1 && !/^(best|card|pay|use|for|the|at|on)$/.test(toks.slice(i, i + n).join(' '))) m = h[0]; }
+    if (m) return askMerchantHTML(m, amt);
+    if (/\b(get|add|apply|new card|better card|recommend|upgrade|swap)\b/.test(t)) return askRecoHTML(false);
+  }
+  if (sp.length) return askSpendTable(sp);
+  if (/\b(get|add|apply|new card|better card|recommend|upgrade|swap|good|earn)\b/.test(t)) return askRecoHTML(false);
+  if (/\b(point|redeem|transfer|miles|lounge)/.test(t)) return `<p>Your points and how to use them are under Rewards.</p><div class="chips" style="margin-top:8px"><button class="chip" type="button" data-go="travel" data-gosub="points" data-close>My points</button><button class="chip" type="button" data-go="travel" data-gosub="guide" data-close>Use and transfer</button></div>`;
+  return `<p>I didn't catch a spend or a shop in that.</p>${ASK_HELP}`;
+}
+/* --- AI mode: the backend relays to the model; tools run here, on the planner's own engine --- */
+async function askConfig() {
+  if (ASK.ai !== null) return ASK.ai;
+  ASK.ai = false;
+  try { const r = await fetch('assist.json', { cache: 'no-store' }); if (r.ok) { const j = await r.json(); if (j && /^https:\/\//.test(j.url || '')) ASK.ai = { url: j.url, provider: String(j.provider || 'an AI provider').slice(0, 40), trains: !!j.trains }; } } catch (e) { /* no backend: free mode */ }
+  return ASK.ai;
+}
+function askTool(name, input) {
+  input = input || {};
+  if (name === 'get_profile') {
+    const sp = {}; CATS.forEach(c => { if (spendOf(c.id) > 0) sp[c.id] = Math.round(spendOf(c.id)); });
+    return { monthly_spends: sp, cards_held: S.held.map(id => CARD[id] && CARD[id].name).filter(Boolean), point_values: S.val, current_net_per_year: R && R.current ? Math.round(R.current.net) : null };
+  }
+  if (name === 'propose_spends') {
+    const items = (input.items || []).filter(x => CATN[x.category] && +x.monthly_amount > 0).map(x => ({ cat: x.category, m: Math.min(MAX_INPUT, Math.round(+x.monthly_amount)) }));
+    if (!items.length) return { shown: false, error: 'No valid items. Use category ids from the list.' };
+    askAddLog('bot', askSpendTable(items));
+    return { shown: true, note: 'Shown to the user with Add and Replace buttons; they decide.' };
+  }
+  if (name === 'recommend_cards') {
+    if (!R) return { error: 'still computing' };
+    return { best_set: R.best.cards.map(c => c.name), best_net_per_year: Math.round(R.best.net), current_net_per_year: R.current ? Math.round(R.current.net) : null,
+      worth_adding: (R.adds || []).slice(0, 5).map(a => ({ card: a.c.name, gain_per_year: Math.round(a.n), annual_fee: a.c.fee || 0, best_for: a.fills ? a.fills.cat.name : '', open_to_apply: a.c.status === 'open' })) };
+  }
+  if (name === 'best_for_merchant') {
+    const h = findMerchants(input.merchant || ''); const m = h[0]; const amt = Math.min(MAX_INPUT, Math.round(+input.amount || 5000));
+    if (!m) return { error: 'Merchant not in the list', try_category_ids: CATS.map(c => c.id) };
+    const held = S.held.map(id => CARD[id]).filter(c => c && !c.directoryOnly);
+    const L = routeOpts(m, m[3], amt, held.length ? held : CARDS.filter(c => c.status === 'open' && ENG.eligible(S, c))).slice(0, 4);
+    return { merchant: m[1], amount: amt, using: held.length ? 'your cards' : 'cards you could get', options: L.map(o => ({ route: optName(o, m), card: o.kind === 'icash' ? 'ICICI NetBanking' : o.c.name, value_rupees: Math.round(o.val), percent: +(o.val / amt * 100).toFixed(1), how: o.x.lines[0] ? viaOf(o, m) : '' })) };
+  }
+  if (name === 'card_info') {
+    const q = normQ(input.card || ''); const c = CARDS.find(x => normQ(x.name) === q || normQ(x.short) === q) || CARDS.find(x => normQ(x.name).includes(q) || normQ(x.short).includes(q));
+    if (!c) return { error: 'Card not found' };
+    return { name: c.name, annual_fee: c.fee || 0, fee_waived_at: c.waiver || null, status: c.status, perks: c.perks || '', notes: (c.notes || []).slice(0, 3) };
+  }
+  return { error: 'Unknown tool' };
+}
+async function askAI(text) {
+  const cfg = await askConfig(); if (!cfg) return false; const url = cfg.url;
+  ASK.msgs.push({ role: 'user', content: text });
+  ASK.msgs = ASK.msgs.slice(-16);
+  for (let step = 0; step < 5; step++) {
+    let res;
+    try {
+      const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: ASK.msgs, categories: CATS.map(c => [c.id, c.name]) }) });
+      if (r.status === 429) { askAddLog('bot', '<p>The AI assistant has hit today\'s limit. Quick answers still work:</p>' + askLocal(text)); return true; }
+      if (!r.ok) throw new Error('http ' + r.status);
+      res = await r.json();
+    } catch (e) { return false; }
+    const blocks = Array.isArray(res.content) ? res.content : [];
+    ASK.msgs.push({ role: 'assistant', content: blocks });
+    const txt = blocks.filter(b => b.type === 'text').map(b => b.text).join('\n').trim();
+    if (txt) askAddLog('bot', '<p>' + esc(txt).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n{2,}/g, '</p><p>').replace(/\n/g, '<br>') + '</p>');
+    const uses = blocks.filter(b => b.type === 'tool_use');
+    if (!uses.length || res.stop_reason !== 'tool_use') return true;
+    ASK.msgs.push({ role: 'user', content: uses.map(u => ({ type: 'tool_result', tool_use_id: u.id, content: JSON.stringify(askTool(u.name, u.input)) })) });
+  }
+  return true;
+}
+async function askSend(text) {
+  text = String(text || '').trim().slice(0, 600); if (!text || ASK.busy) return;
+  askAddLog('me', '<p>' + esc(text) + '</p>'); const qq = $('.ak-q'); if (qq) qq.hidden = true;
+  ASK.busy = true; const b = $('#askBusy'); if (b) b.hidden = false;
+  track('ask_msg');
+  try { const done = await askAI(text); if (!done) askAddLog('bot', askLocal(text)); }
+  catch (e) { askAddLog('bot', askLocal(text)); }
+  finally { ASK.busy = false; if (b) b.hidden = true; }
+}
+async function openAsk(prefill) {
+  const ai = await askConfig();
+  $('#askIn').innerHTML = dlgHead('askT', ai ? 'Ask the planner' : 'Tell me in words', ai ? esc(`AI assistant (${ai.provider}). It answers from this planner's own figures.`) : 'Type your spends or a question. Works on this device; nothing is sent anywhere.') +
+    `<div class="ak-log" id="askLog" aria-live="polite">${ASK.log.length ? ASK.log.map(x => `<div class="ak ak-${x.who}">${x.html}</div>`).join('') : `<div class="ak ak-bot">${ASK_HELP}</div>`}</div>
+     <p class="small" id="askBusy" hidden>Thinking…</p>
+     <div class="chips ak-q"${ASK.log.length > 1 ? ' hidden' : ''}>${['25k Swiggy, 60k rent, 15k petrol, 2 lakh flights a year', 'Best card for Croma 20000', 'Which card should I get?', "What's due?"].map(q => `<button class="chip" type="button" data-ask-q="${esc(q)}">${esc(q)}</button>`).join('')}</div>
+     <form class="ak-f" id="askF" autocomplete="off"><label class="vh" for="askTxt">Your message</label><textarea class="inp" id="askTxt" rows="2" maxlength="600" placeholder="e.g. 30k groceries, 10k Zomato, rent 45k">${esc(prefill || '')}</textarea><button class="btn" type="submit">Send</button></form>`;
+  openDlg('askDlg');
+  const L = $('#askLog'); if (L) L.scrollTop = L.scrollHeight;
+  setTimeout(() => { const t = $('#askTxt'); if (t) t.focus(); }, 50);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-ask],[data-ask-q],[data-ask-apply],[data-ask-pay]'); if (!b) return;
+  if (b.hasAttribute('data-ask')) { openAsk(); return; }
+  if (b.dataset.askQ) { askSend(b.dataset.askQ); return; }
+  if (b.dataset.askApply) { askApply(b.dataset.askApply); return; }
+  if (b.dataset.askPay) { const [k, a] = b.dataset.askPay.split('|'); const m = MER[k]; if (!m) return; S.pay.key = k; S.pay.q = m[1]; S.pay.amt = +a || S.pay.amt; S.pay.view = 'best'; dirty.merchant = true; saveSoon(); go('pay', 'merchant', { top: true }); return; }
+});
+document.addEventListener('submit', e => { if (e.target.id !== 'askF') return; e.preventDefault(); const t = $('#askTxt'); const v = t.value; t.value = ''; askSend(v); });
+document.addEventListener('keydown', e => { if (e.target.id === 'askTxt' && e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); const f = $('#askF'); if (f) f.requestSubmit ? f.requestSubmit() : f.dispatchEvent(new Event('submit')); } });
+const askCardHTML = () => `<button class="sheet askcard" type="button" data-ask><span class="ak-ic" aria-hidden="true">${icon('chat')}</span><span><b>Tell me in words</b><small>"25k Swiggy, 60k rent, 15k petrol" fills your spends. Or ask "best card for Croma 20000".</small></span></button>`;
 
 /* ================= Pay: merchant lookup ================= */
 const normQ = s => String(s || '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9|]+/g, ' ').replace(/\s+/g, ' ').trim();
@@ -7929,7 +8140,7 @@ function bindCompare() {
 /* ================= Footer pages: privacy, terms, method, contact ================= */
 const CONTACT_EMAIL = ''; // set to the published support address
 const INFO = {
-  privacy: ['Privacy', ['No sign-in and no bank login. We never ask for card numbers.', 'Your cards, spends and settings are saved only in this browser (local storage). Clear them any time in Settings.', 'Flight searches send the route, dates, cabin and number of travellers to our server, which asks Ignav and Travelpayouts for fares. They do not receive your cards or spends.', 'We count simple events (for example, "setup finished" or "apply clicked") without any amounts, cards or personal details, to see which features help.', 'Apply links go to the bank through partner links that may pay us a referral fee. The bank then handles your application under its own privacy policy.', 'Questions or a data request: use the Contact link.']],
+  privacy: ['Privacy', ['No sign-in and no bank login. We never ask for card numbers.', 'Your cards, spends and settings are saved only in this browser (local storage). Clear them any time in Settings.', 'Flight searches send the route, dates, cabin and number of travellers to our server, which asks Ignav and Travelpayouts for fares. They do not receive your cards or spends.', 'The "Tell me in words" box works on your device. If the AI assistant is switched on, your messages and a summary of your spends and cards (no card numbers, no tracker data) go through our server to the AI provider named in the chat window. Our server does not keep them. The bills and vouchers tracker never leaves your browser.', 'We count simple events (for example, "setup finished" or "apply clicked") without any amounts, cards or personal details, to see which features help.', 'Apply links go to the bank through partner links that may pay us a referral fee. The bank then handles your application under its own privacy policy.', 'Questions or a data request: use the Contact link.']],
   terms: ['Terms', ['A planning tool, not financial, legal or tax advice.', 'Rates, caps, fees and partner ratios are checked against bank pages but change often. Confirm on the bank\'s page before a large payment or transfer.', 'Live fares are a beta feature from third-party feeds and can be wrong or out of date. Always check the final price before you pay.', 'Pay your card bill in full. Interest and late fees cost far more than any reward.', 'Referral links never change the ranking; the planner ranks cards by value for your spend.']],
   method: ['How it works', ['You tell us the cards you hold and what you spend each month.', 'For every spend, the planner finds the card that pays most until its monthly cap, then the next best card, and so on.', 'It adds milestone bonuses you actually reach and subtracts annual fees (with GST) unless your spend clears the waiver.', 'It tries every mix of up to four cards and keeps the best after fees.', 'Points are valued at ₹1 by default; you can switch to transfer values in Settings.', 'Method designed by a Chartered Accountant. Tested with fixed answers worked out by hand from bank rules and thousands of random profiles.']],
   contact: ['Contact', ['Found a wrong rate or a missing card? Tell us and we fix it, usually within a week.', 'Grievances and data requests are handled by the VybeMoney team.']]
