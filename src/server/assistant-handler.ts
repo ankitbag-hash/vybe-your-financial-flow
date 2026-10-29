@@ -57,7 +57,7 @@ function clean(messages: unknown) {
     const blocks = [];
     for (const b of m.content) {
       if (b?.type === "text") blocks.push({ type: "text", text: String(b.text || "").slice(0, 4000) });
-      else if (b?.type === "tool_use" && m.role === "assistant") blocks.push({ type: "tool_use", id: String(b.id), name: String(b.name), input: b.input ?? {} });
+      else if (b?.type === "tool_use" && m.role === "assistant") { const sig = b.sig && typeof b.sig === "object" && JSON.stringify(b.sig).length < 16000 ? b.sig : undefined; blocks.push({ type: "tool_use", id: String(b.id), name: String(b.name), input: b.input ?? {}, ...(sig ? { sig } : {}) }); }
       else if (b?.type === "tool_result" && m.role === "user") blocks.push({ type: "tool_result", tool_use_id: String(b.tool_use_id), content: String(b.content || "").slice(0, 6000) });
     }
     if (!blocks.length) return null;
@@ -108,7 +108,7 @@ async function askClaude(p: { url: string; key: string; model: string }, system:
     method: "POST",
     headers: { "Authorization": "Bearer " + env(p.key), "anthropic-version": "2023-06-01", "content-type": "application/json",
       ...(env("ANTHROPIC_WORKSPACE_ID") ? { "anthropic-workspace-id": env("ANTHROPIC_WORKSPACE_ID") } : {}) },
-    body: JSON.stringify({ model: p.model, max_tokens: 700, tools: TOOLS, messages, system: [{ type: "text", text: system, cache_control: { type: "ephemeral" } }] }),
+    body: JSON.stringify({ model: p.model, max_tokens: 700, tools: TOOLS, messages: messages.map((m: any) => typeof m.content === "string" ? m : { role: m.role, content: m.content.map(({ sig, ...b }: any) => b) }), system: [{ type: "text", text: system, cache_control: { type: "ephemeral" } }] }),
   });
   if (r.status === 429) return 429;
   if (!r.ok) return null;
@@ -118,12 +118,16 @@ async function askClaude(p: { url: string; key: string; model: string }, system:
 
 // Gemini and Groq use the OpenAI chat format: translate there and back
 async function askOpenAI(p: { url: string; key: string; model: string }, system: string, messages: any[]) {
+  const gem = p.url.includes("generativelanguage");
   const msgs: any[] = [{ role: "system", content: system }];
   for (const m of messages) {
     if (typeof m.content === "string") { msgs.push({ role: m.role, content: m.content }); continue; }
     if (m.role === "assistant") {
       const text = m.content.filter((b: any) => b.type === "text").map((b: any) => b.text).join("\n");
-      const calls = m.content.filter((b: any) => b.type === "tool_use").map((b: any) => ({ id: b.id, type: "function", function: { name: b.name, arguments: JSON.stringify(b.input ?? {}) } }));
+      const calls = m.content.filter((b: any) => b.type === "tool_use").map((b: any) => ({ id: b.id, type: "function", function: { name: b.name, arguments: JSON.stringify(b.input ?? {}) },
+        // Gemini 3 models need their "thought signature" sent back with each earlier tool call, or the next turn is refused.
+        // A call made by another provider has none, so it carries Google's documented skip value instead.
+        ...(gem ? { extra_content: b.sig || { google: { thought_signature: "skip_thought_signature_validator" } } } : {}) }));
       msgs.push({ role: "assistant", content: text || null, ...(calls.length ? { tool_calls: calls } : {}) });
     } else {
       for (const b of m.content) {
@@ -148,7 +152,7 @@ async function askOpenAI(p: { url: string; key: string; model: string }, system:
   if (msg.content) content.push({ type: "text", text: String(msg.content) });
   for (const c of msg.tool_calls || []) {
     let input = {}; try { input = JSON.parse(c.function?.arguments || "{}"); } catch { /* bad arguments: send none */ }
-    content.push({ type: "tool_use", id: c.id || "call_" + crypto.randomUUID().slice(0, 8), name: c.function?.name, input });
+    content.push({ type: "tool_use", id: c.id || "call_" + crypto.randomUUID().slice(0, 8), name: c.function?.name, input, ...(gem && c.extra_content ? { sig: c.extra_content } : {}) });
   }
   return { content, stop_reason: (msg.tool_calls || []).length ? "tool_use" : "end_turn" };
 }
