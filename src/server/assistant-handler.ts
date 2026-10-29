@@ -16,8 +16,8 @@ function providers(): Record<string, { url: string; key: string; model: string }
   "groq":        { url: "https://api.groq.com/openai/v1/chat/completions", key: "GROQ_API_KEY", model: env("GROQ_MODEL") || "openai/gpt-oss-120b" },
   "claude":      { url: "https://api.anthropic.com/v1/messages", key: "ANTHROPIC_API_KEY", model: env("CLAUDE_MODEL") || "claude-haiku-5-5" },
 }; }
-const DAILY_PER_VISITOR = 40;     // messages per visitor per day (each tool round counts once)
-const DAILY_TOTAL = 3000;         // all visitors together; protects your monthly bill
+const DAILY_PER_VISITOR = 600;    // messages per visitor per day (each tool round counts once)
+const DAILY_TOTAL = 5000;         // all visitors together; protects your monthly bill
 const ALLOWED = ["https://vybemoney.co.in", "https://www.vybemoney.co.in"];
 
 const SYSTEM = `You are the assistant inside VybeMoney's Credit Card Planner for India.
