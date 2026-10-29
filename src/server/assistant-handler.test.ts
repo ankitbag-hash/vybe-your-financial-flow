@@ -40,7 +40,7 @@ describe("planner assistant provider settings", () => {
     expect(out.model).toBe("gemini-3.8-flash");
   });
 
-  it("sets a 10-second limit on every model while retaining configured order", async () => {
+  it("sets a 6-second limit on every model while retaining configured order", async () => {
     vi.stubEnv("PROVIDERS", "gemini,groq");
     vi.stubEnv("GEMINI_API_KEY", "test-key"); vi.stubEnv("GROQ_API_KEY", "test-key");
     const timeout = vi.spyOn(AbortSignal, "timeout");
