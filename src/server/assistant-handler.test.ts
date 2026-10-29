@@ -51,7 +51,7 @@ describe("planner assistant provider settings", () => {
       return Response.json({ choices: [{ message: { content: "Test reply" } }] });
     }));
     const out = await (await handleAssistant(request())).json();
-    expect(timeout.mock.calls).toEqual([[10000], [10000]]);
+    expect(timeout.mock.calls).toEqual([[6000], [6000]]);
     expect(out.provider).toBe("groq");
     expect(bodies[1]).not.toHaveProperty("reasoning_effort");
   });
