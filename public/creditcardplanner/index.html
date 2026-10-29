@@ -3020,6 +3020,101 @@ const VOUCHER_AT = {
  puma:{sb:'check'}, nike:{sb:'check'}, adidas:{sb:'check'}, starbucks:{sb:'check'}, dominos:{sb:'check'}, kfc:{sb:'check'}, pizzahut:{sb:'check'}, burgerking:{sb:'check'}, lenskart:{sb:'check'}, taj:{sb:'check'}, apollopharmacy:{sb:'check'}
 };
 
+/* ---------- v53: brands from the SmartBuy (GyFTR) and iShop voucher stores, checked 29 Oct 2026 ---------- */
+MERCHANTS.push(
+ // fashion, footwear, bags and watches (in-store unless noted)
+ ['allensolly','Allen Solly',[],'offline'], ['vanheusen','Van Heusen',[],'offline'], ['louisphilippe','Louis Philippe',[],'offline'], ['peterengland','Peter England',[],'offline'],
+ ['parkavenue','Park Avenue',[],'offline'], ['raymond','The Raymond Shop',['raymond'],'offline'], ['colorplus','ColorPlus',['color plus'],'offline'], ['fabindia','Fabindia',['fab india'],'offline'],
+ ['manyavar','Manyavar',[],'offline'], ['wforwoman','W for Woman',['w woman'],'offline'], ['libas','Libas',[],'offline'], ['jockey','Jockey',[],'offline'], ['americaneagle','American Eagle',[],'offline'],
+ ['mango','Mango',[],'offline'], ['superdry','Superdry',[],'offline'], ['skechers','Skechers',[],'offline'], ['woodland','Woodland',[],'offline'], ['wildcraft','Wildcraft',[],'offline'],
+ ['campus','Campus shoes',['campus'],'offline'], ['relaxo','Relaxo',[],'offline'], ['liberty','Liberty shoes',['liberty'],'offline'], ['hushpuppies','Hush Puppies',[],'offline'], ['snitch','Snitch',[],'online'],
+ ['rarerabbit','Rare Rabbit',[],'offline'], ['beyoung','Beyoung',[],'online'], ['vmart','V-Mart',['v mart'],'offline'], ['stylebaazar','Style Baazar',[],'offline'], ['fastrack','Fastrack',[],'offline'],
+ ['titan','Titan watches',['titan'],'offline'], ['helios','Helios watch store',['helios'],'offline'], ['rayban','Ray-Ban',['ray ban'],'offline'], ['titaneyeplus','Titan Eye+',['titan eye plus'],'offline'],
+ ['samsonite','Samsonite',[],'offline'], ['americantourister','American Tourister',[],'offline'], ['hidesign','Hidesign',[],'offline'], ['charleskeith','Charles & Keith',['charles and keith'],'offline'],
+ ['aldo','Aldo',[],'offline'], ['stevemadden','Steve Madden',[],'offline'], ['coach','Coach',[],'offline'], ['michaelkors','Michael Kors',[],'offline'], ['hugoboss','Hugo Boss',[],'offline'], ['tumi','Tumi',[],'offline'],
+ ['victoriassecret',"Victoria's Secret",['victorias secret'],'offline'], ['birkenstock','Birkenstock',[],'offline'], ['kalki','Kalki Fashion',['kalki'],'offline'],
+ // beauty and personal care
+ ['bathbody','Bath & Body Works',['bath and body works'],'offline'], ['mac','M·A·C cosmetics',['mac cosmetics','mac'],'offline'], ['bobbibrown','Bobbi Brown',[],'offline'], ['inglot','Inglot',[],'offline'],
+ ['kama','Kama Ayurveda',[],'offline'], ['healthglow','Health & Glow',['health and glow'],'offline'], ['foxtale','Foxtale',[],'online'], ['himalaya','Himalaya Wellness',['himalaya'],'offline'],
+ ['organicindia','Organic India',[],'online'], ['bodyshop','The Body Shop',['body shop'],'offline'], ['lakmesalon','Lakmé Salon',['lakme salon','lakme'],'offline'],
+ // home, kitchen and gifts
+ ['homecentre','Home Centre',['home center'],'offline'], ['wakefit','Wakefit',[],'online'], ['duroflex','Duroflex',[],'offline'], ['prestige','Prestige kitchen',['prestige'],'offline'], ['wonderchef','Wonderchef',[],'online'],
+ ['cello','Cello',[],'online'], ['philips','Philips',[],'online'], ['nestasia','Nestasia',[],'online'], ['chumbak','Chumbak',[],'offline'], ['dailyobjects','DailyObjects',['daily objects'],'online'],
+ ['fnp','Ferns N Petals',['fnp','ferns and petals'],'online'], ['archies','Archies',[],'offline'], ['floweraura','Flower Aura',[],'online'], ['hamleys','Hamleys',[],'offline'], ['mothercare','Mothercare',[],'offline'],
+ ['crossword','Crossword bookstore',['crossword'],'offline'], ['lego','LEGO store',['lego'],'offline'],
+ // electronics
+ ['boat','boAt',['boat audio'],'online'], ['noise','Noise',[],'online'], ['skullcandy','Skullcandy',[],'online'],
+ // food
+ ['absolutebbq','Absolute Barbecues',['abs','absolute barbeque'],'dining'], ['mainlandchina','Mainland China',[],'dining'], ['ohcalcutta','Oh! Calcutta',['oh calcutta'],'dining'], ['baskin','Baskin Robbins',[],'dining'],
+ ['ccd','Café Coffee Day',['ccd','cafe coffee day'],'dining'], ['timhortons','Tim Hortons',[],'dining'], ['wowmomo','Wow! Momo',['wow momo'],'dining'], ['behrouz','Behrouz Biryani',[],'online'], ['faasos','Faasos',[],'online'],
+ ['tgif','TGI Fridays',['tgif'],'dining'], ['bikanervala','Bikanervala',[],'dining'], ['farzi','Farzi Café',['farzi cafe'],'dining'],
+ // groceries
+ ['milkbasket','Milkbasket',[],'grocery'], ['ratnadeep','Ratnadeep supermarket',['ratnadeep'],'grocery'],
+ // travel and stays
+ ['zoomcar','Zoomcar',[],'transport'], ['cordelia','Cordelia Cruises',['cordelia'],'online'], ['sterling','Sterling Holidays',[],'hotels'], ['lohono','Lohono Stays',[],'hotels'],
+ // entertainment and subscriptions
+ ['timezone','Timezone (gaming)',['timezone'],'offline'], ['gaana','Gaana',[],'subscriptions'], ['hoichoi','Hoichoi',[],'subscriptions'], ['lionsgate','Lionsgate Play',[],'subscriptions'],
+ ['shemaroo','ShemarooMe',['shemaroo'],'subscriptions'], ['amazonprime','Amazon Prime membership',['prime membership'],'subscriptions'],
+ // health
+ ['apollodiag','Apollo Diagnostics',[],'medical'], ['healthians','Healthians',[],'medical'], ['mediwheel','Mediwheel health checks',['mediwheel'],'medical'], ['fitpass','FITPASS',['fit pass'],'online']
+);
+MER_GROUPS.splice(5, 0, ['beauty', 'Beauty'], ['home', 'Home and gifts']);
+['allensolly','vanheusen','louisphilippe','peterengland','parkavenue','raymond','colorplus','fabindia','manyavar','wforwoman','libas','jockey','americaneagle','mango','superdry','skechers','woodland','wildcraft','campus','relaxo','liberty','hushpuppies','snitch','rarerabbit','beyoung','vmart','stylebaazar','fastrack','titan','helios','rayban','titaneyeplus','samsonite','americantourister','hidesign','charleskeith','aldo','stevemadden','coach','michaelkors','hugoboss','tumi','victoriassecret','birkenstock','kalki','decathlon'].forEach(k => { MER_GROUP[k] = 'fash'; });
+['bathbody','mac','bobbibrown','inglot','kama','healthglow','foxtale','himalaya','organicindia','bodyshop','lakmesalon','nykaa'].forEach(k => { MER_GROUP[k] = 'beauty'; });
+['homecentre','wakefit','duroflex','prestige','wonderchef','cello','philips','nestasia','chumbak','dailyobjects','fnp','archies','floweraura','hamleys','mothercare','crossword','lego','ikea','pepperfry','urbanladder','igp','firstcry'].forEach(k => { MER_GROUP[k] = 'home'; });
+['absolutebbq','mainlandchina','ohcalcutta','baskin','ccd','timhortons','wowmomo','behrouz','faasos','tgif','bikanervala','farzi'].forEach(k => { MER_GROUP[k] = 'food'; });
+['milkbasket','ratnadeep'].forEach(k => { MER_GROUP[k] = 'groc'; });
+['boat','noise','skullcandy'].forEach(k => { MER_GROUP[k] = 'shop'; });
+['zoomcar','cordelia'].forEach(k => { MER_GROUP[k] = 'travel'; });
+['sterling','lohono'].forEach(k => { MER_GROUP[k] = 'stay'; });
+['timezone','gaana','hoichoi','lionsgate','shemaroo','amazonprime'].forEach(k => { MER_GROUP[k] = 'fun'; });
+['apollodiag','healthians','mediwheel','fitpass'].forEach(k => { MER_GROUP[k] = 'health'; });
+MER_POPULAR.beauty = ['nykaa','healthglow','bathbody','mac','bodyshop','lakmesalon','kama','foxtale'];
+MER_POPULAR.home = ['ikea','homecentre','pepperfry','wakefit','urbanladder','fnp','igp','hamleys'];
+MER_POPULAR.fash = ['myntra','ajio','westside','pantaloons','shoppersstop','lifestyle','levis','puma'];
+MER_POPULAR.food = ['swiggy','zomato','dominos','mcdonalds','kfc','starbucks','pizzahut','barbequenation'];
+/* Voucher stores, as listed on 29 Oct 2026.
+   sb: HDFC SmartBuy brand vouchers (GyFTR/Woohoo): 5X points or 5% cashback on HDFC cards, within the monthly voucher cap; or an Insta Deal = d% off the voucher plus 1X points. lim = the brand's monthly voucher limit.
+   is: ICICI iShop: x=6 means 6X points when paid with an ICICI card; ic = iCash % when paid by ICICI NetBanking instead (iCash is spent on iShop). x=0: no accelerated points.
+   sw: Amex ShopWise 5X (existing Amex cardholders). wh: Woohoo's own store discount %, any card. */
+VPLAT.sb = {name:'HDFC SmartBuy vouchers', short:'SmartBuy', url:'https://www.gyftr.com/instantvouchers', re:/SmartBuy/, how:'Buy the brand voucher in SmartBuy\'s voucher store with your HDFC card, then pay the merchant with the voucher.', cap:'Accelerated voucher points stop at 3,000 a month on Infinia, Diners Black and Regalia Gold and 1,000 on most other HDFC cards; after that vouchers earn base points.'};
+VPLAT.is = {name:'ICICI iShop', short:'iShop', url:'https://www.ishoprewards.com/', re:/iShop/, how:'Buy the voucher on iShop. Paying with an ICICI card earns up to 6X points; paying by ICICI NetBanking earns iCash instead.', cap:'Monthly limits include Amazon ₹12,000, Flipkart ₹12,000, Tata CLiQ ₹30,000, Croma ₹1 lakh, BigBasket and Blinkit ₹2,000. Amazon, Flipkart and Swiggy vouchers paid by card carry a 2.5% fee.'};
+VPLAT.sw = {name:'Amex ShopWise', short:'ShopWise', url:'https://www.americanexpress.com/in/', re:/ShopWise/, how:'Buy the voucher on ShopWise from the Amex app, then pay the merchant with it.', cap:'5X Membership Rewards on 200+ brands; a 1.5% + GST fee on some vouchers. Amex has paused new card applications.'};
+VPLAT.wh = {name:'Woohoo', short:'Woohoo', url:'https://instantvouchers.woohoo.in/en-in/', re:null, how:'Buy the voucher at a discount on Woohoo (Pine Labs) with any card, then pay the merchant with it.', cap:'Discounts change; check the price at checkout.'};
+delete VPLAT.gy;
+(function () {
+  const SB = { amazon:[5,10000], amazonfresh:[1.5,2000], flipkart:[5,10000], myntra:[4,10000], swiggy:[2.5,10000], instamart:[2.5,10000], zepto:[2.5,10000], zomato:[1,2000], blinkit:[1,2000], bigbasket:[1.5,2000],
+    milkbasket:[2.5,2000], croma:[2,75000], vijaysales:[1,75000], reliancedigital:[0], jiomart:[0], reliancesmart:[0], tatacliq:[6.5], nykaa:[4.5], ajio:[4.5], westside:[7.5], pantaloons:[6], shoppersstop:[9],
+    lifestyle:[7.5], maxfashion:[7.5], levis:[9], puma:[10], skechers:[8], woodland:[10], wildcraft:[7.5], bata:[7.5], relaxo:[9], liberty:[7.5], hushpuppies:[7.5], campus:[12.5], allensolly:[6], vanheusen:[6],
+    louisphilippe:[6], peterengland:[6], parkavenue:[10], colorplus:[10], raymond:[10], fabindia:[5], manyavar:[6], biba:[7.5], wforwoman:[10], libas:[7.5], jockey:[12.5], americaneagle:[6], mango:[5], mands:[10],
+    snitch:[7.5], rarerabbit:[10], beyoung:[22.5], vmart:[10], stylebaazar:[5], fastrack:[7.5], titan:[7.5], helios:[5], titaneyeplus:[5], samsonite:[6], americantourister:[5], hidesign:[17.5], charleskeith:[15],
+    aldo:[15], victoriassecret:[15], bathbody:[15], mac:[9], bobbibrown:[9], inglot:[15], kama:[12.5], healthglow:[9], foxtale:[22.5], himalaya:[12.5], organicindia:[10], homecentre:[7.5], ikea:[5], duroflex:[10],
+    prestige:[10], wonderchef:[12.5], cello:[12.5], philips:[9], nestasia:[12.5], chumbak:[12.5], dailyobjects:[15], noise:[6], skullcandy:[12.5], dominos:[17.5], pizzahut:[9], kfc:[5], subway:[10], starbucks:[7.5],
+    costa:[7.5], barbequenation:[5], absolutebbq:[9], mainlandchina:[12.5], ohcalcutta:[12.5], baskin:[17.5], timhortons:[7.5], wowmomo:[9], behrouz:[9], faasos:[9], eatsure:[9], tgif:[7.5], farzi:[15], eazydiner:[17.5],
+    mmt:[5], cleartrip:[5], easemytrip:[7.5], yatra:[7.5], ixigo:[7.5], klook:[7.5], zoomcar:[10], ola:[7.5], uber:[1.5], cordelia:[12.5], fabhotels:[12.5], itc:[7.5], taj:[12.5], lohono:[12.5], airindia:[5],
+    pvr:[15], cinepolis:[12.5], timezone:[12.5], hotstar:[7.5], sonyliv:[20], zee5:[22.5], gaana:[15], hoichoi:[17.5], lionsgate:[22.5], shemaroo:[32.5], amazonprime:[10], apollopharmacy:[9], netmeds:[15],
+    apollodiag:[12.5], healthians:[17.5], mediwheel:[22.5], fitpass:[22.5], lenskart:[9], fnp:[17.5], igp:[17.5], archies:[15], floweraura:[15], spencers:[3.5], crossword:[7.5], kalki:[12.5], lego:[4], decathlon:[3.5], apple:[2.5] };
+  const IS = { absolutebbq:[6,4.5], airindia:[6,1.5], ajio:[6,1.75], aldo:[6,9.75], allensolly:[6,1], amazonfresh:[6,1.5], amazonprime:[6,19], amazon:[6,0], americaneagle:[6,1], americantourister:[6,2], apple:[0,1],
+    archies:[6,9], barbequenation:[6,3.25], baskin:[6,8], bata:[6,6.75], bathbody:[6,9.75], beyoung:[6,13.75], bhima:[0,0.5], biba:[6,4.5], bigbasket:[6,0.25], bikanervala:[6,8], blinkit:[6,0.25], bobbibrown:[6,5.75],
+    bookmyshow:[6,3], ccd:[6,7.5], campus:[6,8], cello:[6,6.75], charleskeith:[6,9.75], chumbak:[6,8], cleartrip:[6,3], coach:[6,8], colorplus:[6,6.5], costa:[6,5], croma:[6,0], cultfit:[6,4.5], dailyobjects:[6,8],
+    decathlon:[6,2.25], district:[6,1.5], dominos:[6,4.5], easemytrip:[6,3.75], fabhotels:[6,8], fabindia:[6,4.5], fastrack:[6,5], fnp:[6,8], fitpass:[6,13.75], flipkart:[6,0.25], floweraura:[6,9], gaana:[6,8.5],
+    hamleys:[6,8], healthglow:[6,4.5], helios:[6,5], hidesign:[6,12], himalaya:[6,3.25], hoichoi:[6,10.25], hugoboss:[6,8], hushpuppies:[6,6.75], igp:[6,10], ikea:[6,1.5], inglot:[6,9.75], itc:[6,5.25], ixigo:[6,4.5],
+    jockey:[6,8], joyalukkas:[0,1], kalyan:[0,1.25], kama:[6,8], kfc:[6,2.25], lakmesalon:[6,1.75], lenskart:[6,5], levis:[6,6], louisphilippe:[6,1.25], mac:[6,5.75], mainlandchina:[6,8], mmt:[6,3.75], mands:[6,8],
+    marriott:[6,4], mia:[0,1], michaelkors:[6,8], mothercare:[6,8], myntra:[6,2.75], nykaa:[6,4], organicindia:[6,6.5], ohcalcutta:[6,8], pantaloons:[6,8], parkavenue:[6,6.5], pepperfry:[6,5.25], peterengland:[6,1.25],
+    pizzahut:[6,4.75], prestige:[6,6], samsonite:[6,2], skechers:[6,6], skullcandy:[6,8], starbucks:[6,2], subway:[6,5.75], swiggy:[0,3], taj:[6,2.75], tanishq:[0,1], tatacliq:[6,3.25], tgif:[6,5], bodyshop:[6,1.75],
+    raymond:[6,6.5], timezone:[6,8], titan:[6,5], trends:[6,8], uber:[6,1], urbanladder:[6,5.25], vanheusen:[6,1.25], victoriassecret:[6,9.75], vijaysales:[6,0], wakefit:[6,1], wildcraft:[6,4.5], wonderchef:[6,8],
+    woodland:[6,6.5], wowmomo:[6,5.75], yatra:[6,1.75], zee5:[6,13.75], wforwoman:[6,6.25], vmart:[6,1.5], superdry:[6,8], stevemadden:[6,8], tumi:[6,8], birkenstock:[6,5.75], bodycraft:[6,3.25], firstcry:null };
+  const WH = { marriott:2, cinepolis:22, firstcry:1, lakmesalon:3, healthglow:5, rayban:3, birkenstock:5, ccd:7, pepperfry:4, boat:1, goibibo:5, snitch:1 };
+  const SW = ['amazon','flipkart','swiggy','zomato','blinkit'];
+  for (const k in VOUCHER_AT) delete VOUCHER_AT[k];
+  const MER = Object.fromEntries(MERCHANTS.map(m => [m[0], 1]));
+  const at = k => (VOUCHER_AT[k] = VOUCHER_AT[k] || {});
+  for (const k in SB) if (MER[k]) at(k).sb = { d: SB[k][0], lim: SB[k][1] || 0 };
+  for (const k in IS) if (MER[k] && IS[k]) at(k).is = { x: IS[k][0], ic: IS[k][1] };
+  for (const k in WH) if (MER[k]) at(k).wh = WH[k];
+  SW.forEach(k => { if (MER[k]) at(k).sw = 1; });
+})();
+
 /* Brand-only and portal tags on existing card rules. [card, category, rule index, merchants] */
 (function () {
   const C = id => CARDS.find(c => c.id === id);
@@ -6951,25 +7046,32 @@ const platOf = via => /SmartBuy|BizDeals/.test(via) ? 'SmartBuy' : /iShop/.test(
 function routeOpts(m, cat, amt, cards) {
   const key = m ? m[0] : '', ext = m ? m[4] : null, va = (m && VOUCHER_AT[key]) || {}, out = [];
   const travel = cat === 'flights' || cat === 'hotels';
+  // a discounted voucher (Insta Deal or Woohoo): d% off up to the monthly limit, card points on what you pay, the rest paid direct
+  const disc = (c, d, lim, direct, kind, plat) => {
+    const vAmt = lim ? Math.min(amt, lim) : amt, pay = Math.round(vAmt * (1 - d / 100)), r = merchantCalc('', 'online', pay, null, false, [c])[0];
+    const rest = amt > vAmt ? direct.val * (amt - vAmt) / amt : 0;
+    return { kind, plat, c, val: vAmt - pay + r.val + rest, pts: r.pts, x: r, disc: vAmt - pay, pay, vAmt, d };
+  };
   cards.forEach(c => {
     const d = merchantCalc(key, cat, amt, ext, false, [c])[0];
     out.push({ kind: 'direct', c, val: d.val, pts: d.pts, x: d });
-    const seen = new Set();
     for (const p of ['sb', 'is', 'sw']) {
-      if (!va[p]) continue;
+      if (!va[p] || (p === 'is' && !va.is.x)) continue;
+      // the merchant's own category first (it carries brand limits and fees); the general brand-voucher rate only when that has none
+      const own = (c.r[cat] || []).some(t => VPLAT[p].re.test(t.via || ''));
       let best = null;
-      [...new Set([cat, 'online'])].forEach(ct => { const x = merchantCalc(key, ct, amt, ext, true, [c])[0]; const L = x.lines[0]; if (L && L.t.pt && VPLAT[p].re.test(L.t.via) && (!best || x.val > best.val)) best = x; });
-      if (best && best.val > d.val + 0.5) { out.push({ kind: 'voucher', plat: p, c, val: best.val, pts: best.pts, x: best, check: va[p] === 'check' }); seen.add(p); }
+      (own ? [cat] : [cat, 'online']).forEach(ct => { const x = merchantCalc(key, ct, amt, ext, true, [c])[0]; const L = x.lines[0]; if (L && L.t.pt && VPLAT[p].re.test(L.t.via) && (!best || x.val > best.val)) best = x; });
+      if (best && best.val > d.val + 0.5) out.push({ kind: 'voucher', plat: p, c, val: best.val, pts: best.pts, x: best });
     }
+    if (va.sb && va.sb.d > 0 && c.bank === 'HDFC') out.push(disc(c, va.sb.d, va.sb.lim, d, 'insta', 'sb'));
     if (travel) {
       const x = merchantCalc(key, cat, amt, ext, true, [c])[0], L = x.lines[0];
       if (L && L.t.pt && x.val > d.val + 0.5 && !/voucher/i.test(L.t.via)) out.push({ kind: 'portal', c, val: x.val, pts: x.pts, x, pname: platOf(L.t.via) });
     }
-    if (va.gy && !GIFT_EXCL.has(c.id)) {
-      const pay = Math.round(amt * (1 - va.gy / 100)), r = merchantCalc('', 'online', pay, null, false, [c])[0];
-      out.push({ kind: 'gy', plat: 'gy', c, val: amt - pay + r.val, pts: r.pts, x: r, disc: amt - pay, pay });
-    }
+    if (va.wh && !GIFT_EXCL.has(c.id)) out.push(disc(c, va.wh, 0, d, 'wh', 'wh'));
   });
+  const ic = cards.find(c => c.bank === 'ICICI');
+  if (ic && va.is && va.is.ic > 0) out.push({ kind: 'icash', plat: 'is', c: ic, val: amt * va.is.ic / 100, pts: 0, x: { lines: [] }, d: va.is.ic });
   return out.filter(o => o.val > 0.5 || o.kind === 'direct').sort((a, b) => b.val - a.val);
 }
 const MBEST = new Map();
@@ -6980,7 +7082,7 @@ function merBest(key) {
   const sig = key + '|' + amt + '|' + held.map(c => c.id).join(',') + '|' + S.val + '|' + JSON.stringify(S.pv);
   if (MBEST.has(sig)) return MBEST.get(sig);
   const cards = held.length ? held : CARDS.filter(c => c.status === 'open' && ENG.eligible(S, c));
-  const o = routeOpts(m, m[3], amt, cards).filter(x => !x.check)[0];
+  const o = routeOpts(m, m[3], amt, cards)[0];
   const r = o && o.val > 0.5 ? { pct: o.val / amt, mine: !!held.length } : null;
   if (MBEST.size > 400) MBEST.clear();
   MBEST.set(sig, r); return r;
@@ -7021,15 +7123,20 @@ function renderMerchant() {
   <div id="merRes" aria-live="polite">${merResHTML(m, cat)}</div>
   <div id="merBrowse">${merBrowseHTML()}</div>`;
 }
+const viaOf = (o, m) => { const L = o.x.lines[0]; if (!L) return ''; const v = L.t.via || ''; if (o.kind !== 'voucher' || !m) return v; const nm = merShort(m), mx = (v.match(/(\d+X)/) || [])[1] || '';
+  return new RegExp(nm.split(' ')[0], 'i').test(v) || /Brand vouchers|other no-fee/i.test(v) ? v : `${nm} voucher on ${VPLAT[o.plat].short}${mx ? ', ' + mx : ''}`; };
 function stepHTML(o, m, amt) {
-  const c = o.c, nm = m ? m[1].replace(/\s*\(.*\)$/, '') : 'the merchant', L = o.x.lines[0], unit = o.val > 0.5 ? payUnit(c, o.pts) : '';
-  const cardStep = `<li><span class="st-k">Pay with</span><b>${esc(c.name)}</b><small>${o.kind === 'gy' ? `Pay ${inr(o.pay)} on GyFTR. ${L ? esc(L.t.via) + '. ' : ''}${o.pts ? 'You get ' + esc(payUnit(c, o.pts)) + ' worth ' + inr(o.val - o.disc) + '.' : 'No points on this card for gift vouchers.'}` : `${L ? esc(L.t.via) + '. ' : ''}${unit ? 'You get ' + esc(unit) + '.' : ''}`}</small></li>`;
+  const c = o.c, nm = m ? merShort(m) : 'the merchant', L = o.x.lines[0], unit = o.val > 0.5 && o.pts ? payUnit(c, o.pts) : '';
+  const lim = o.vAmt && o.vAmt < amt ? ` The voucher limit is ${inr(o.vAmt)} a month; the rest is paid directly.` : '';
+  if (o.kind === 'icash') return `<ol class="chain"><li><span class="st-k">Buy a voucher on</span><b>ICICI iShop</b> <a class="linkbtn" href="${esc(VPLAT.is.url)}" target="_blank" rel="noopener noreferrer">Open</a><small>Pay by ICICI NetBanking instead of a card.</small></li><li><span class="st-k">You get</span><b>${o.d}% back as iCash, ${inr(o.val)}</b><small>iCash is spent on later iShop bookings or vouchers. No card points on this route.</small></li><li><span class="st-k">Then</span><b>Pay ${esc(nm)} with the voucher</b></li></ol>`;
+  const cardStep = `<li><span class="st-k">Pay with</span><b>${esc(c.name)}</b><small>${o.disc ? `Pay ${inr(o.pay)} for ${inr(o.vAmt)} of voucher. ${o.pts ? 'You also get ' + esc(payUnit(c, o.pts)) + ' (base rate).' : 'No card points on gift vouchers with this card.'}${lim}` : `${L ? esc(viaOf(o, m)) + '. ' : ''}${unit ? 'You get ' + esc(unit) + '.' : ''}`}</small></li>`;
   if (o.kind === 'direct') return `<ol class="chain">${cardStep.replace('Pay with', 'Pay ' + esc(nm) + ' directly with')}</ol>`;
   if (o.kind === 'portal') return `<ol class="chain"><li><span class="st-k">Book on</span><b>${esc(o.pname)}</b><small>Book the same ${m && m[3] === 'hotels' ? 'stay' : 'ticket'} on the bank's travel portal instead of ${esc(nm)}. Compare the price with ${esc(nm)} first; a higher fare can cancel the extra points.</small></li>${cardStep}</ol>`;
   const p = VPLAT[o.plat];
-  return `<ol class="chain"><li><span class="st-k">Buy a voucher on</span><b>${esc(p.name)}</b> <a class="linkbtn" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Open</a><small>${o.kind === 'gy' ? `${esc(nm)} voucher at about ${VOUCHER_AT[m[0]].gy}% off: ${inr(amt)} of voucher for ${inr(o.pay)}.` : esc(p.how)}${o.check ? ' Check the brand is listed and shows the bonus before you buy.' : o.kind === 'gy' ? ' The discount changes daily; check it at checkout.' : ''}</small></li>${cardStep}<li><span class="st-k">Then</span><b>Pay ${esc(nm)} with the voucher</b><small>${esc(p.cap)}</small></li></ol>`;
+  const what = o.kind === 'insta' ? `Choose the Insta Deal: ${o.d}% off the ${esc(nm)} voucher instead of 5X points.` : o.kind === 'wh' ? `${esc(nm)} voucher at ${o.d}% off.` : esc(p.how);
+  return `<ol class="chain"><li><span class="st-k">Buy a voucher on</span><b>${esc(p.name)}</b> <a class="linkbtn" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Open</a><small>${what}</small></li>${cardStep}<li><span class="st-k">Then</span><b>Pay ${esc(nm)} with the voucher</b><small>${esc(o.kind === 'voucher' ? p.cap : o.kind === 'wh' ? p.cap : 'Insta Deal discounts change; check the price at checkout.')}</small></li></ol>`;
 }
-const optName = (o, m) => o.kind === 'direct' ? 'Pay direct' : o.kind === 'portal' ? 'Book on ' + o.pname : o.kind === 'gy' ? 'GyFTR voucher at ' + VOUCHER_AT[m[0]].gy + '% off' : VPLAT[o.plat].short + ' voucher';
+const optName = (o, m) => o.kind === 'direct' ? 'Pay direct' : o.kind === 'portal' ? 'Book on ' + o.pname : o.kind === 'insta' ? 'SmartBuy Insta Deal, ' + o.d + '% off' : o.kind === 'wh' ? 'Woohoo voucher, ' + o.d + '% off' : o.kind === 'icash' ? 'iShop by NetBanking, ' + o.d + '% iCash' : VPLAT[o.plat].short + ' voucher';
 function bestValueHTML(m, cat, amt) {
   const held = S.held.map(id => CARD[id]).filter(c => c && !c.directoryOnly);
   const mine = held.length ? routeOpts(m, cat, amt, held) : [];
@@ -7043,10 +7150,10 @@ function bestValueHTML(m, cat, amt) {
       ${top.kind !== 'direct' && direct ? `<p class="small" style="margin:6px 0 0">Paying ${esc(m ? m[1].replace(/\s*\(.*\)$/, '') : 'direct')} directly, your best is ${inr(direct.val)} on ${esc(direct.c.short)}, so this route adds <b class="pos">${sinr(top.val - Math.max(0, mine.filter(o => o.kind === 'direct')[0].val))}</b>.</p>` : ''}
       ${top.x.lines.length > 1 ? '<p class="small" style="margin:6px 0 0">⚠ Part of this goes past a monthly limit and earns less; the figure allows for that.</p>' : ''}</div>`
     : held.length ? `<div class="sheet"><p class="sub" style="margin:0">None of your cards earns here, directly or through a voucher.</p></div>` : `<div class="sheet"><p class="sub" style="margin:0">Add the cards you hold on the Cards page to see your best route here.</p></div>`;
-  const oth = others.length ? `<div class="sheet"><h2 class="h3">Other options with your cards</h2><div class="opts" style="margin-top:8px">${others.map(o => `<button class="opt" type="button" data-card="${o.c.id}"><span>${artHTML(o.c)}</span><span class="ot"><b>${o.kind === 'direct' ? 'Pay ' + esc(m ? merShort(m) : 'direct') + ' directly with ' + esc(o.c.short) : esc(optName(o, m)) + ' with ' + esc(o.c.short)}</b><small>${esc(o.kind === 'gy' ? 'Discount ' + inr(o.disc) + ' plus card points' : (o.x.lines[0] ? o.x.lines[0].t.via : ''))}${o.check && o.kind !== 'gy' ? '. Check the brand is listed' : ''}</small></span><span class="ov"><b class="num">${inr(o.val)}</b><small>${esc(pct(o.val / amt))}</small></span></button>`).join('')}</div></div>` : '';
+  const oth = others.length ? `<div class="sheet"><h2 class="h3">Other options with your cards</h2><div class="opts" style="margin-top:8px">${others.map(o => `<button class="opt" type="button" data-card="${o.c.id}"><span>${artHTML(o.c)}</span><span class="ot"><b>${o.kind === 'direct' ? 'Pay ' + esc(m ? merShort(m) : 'direct') + ' directly with ' + esc(o.c.short) : o.kind === 'icash' ? esc(optName(o, m)) : esc(optName(o, m)) + ' with ' + esc(o.c.short)}</b><small>${esc(o.disc ? 'Discount ' + inr(o.disc) + ' plus card points' : o.kind === 'icash' ? 'Pay by ICICI NetBanking; iCash is spent on iShop' : viaOf(o, m))}</small></span><span class="ov"><b class="num">${inr(o.val)}</b><small>${esc(pct(o.val / amt))}</small></span></button>`).join('')}</div></div>` : '';
   const mk = mkt.length ? `<div class="sheet"><div class="between"><h2 class="h3">Better with a card you don't hold</h2><span class="small">This purchase only</span></div><div class="opts" style="margin-top:8px">${mkt.map(o => `<button class="opt" type="button" data-card="${o.c.id}"><span>${artHTML(o.c)}</span><span class="ot"><b>${esc(o.c.name)}</b><small>${esc(optName(o, m))}. ${esc(tileFee(o.c))}.</small>${statusTag(o.c)}</span><span class="ov"><b class="num">${inr(o.val)}</b><small>${esc(pct(o.val / amt))}</small></span></button>`).join('')}</div><p class="small" style="margin:8px 2px 0">Judge a new card on your whole spend; the Optimize tab weighs that after fees.</p></div>` : '';
   const va = m ? VOUCHER_AT[m[0]] : null;
-  const where = va ? `<p class="small" style="margin:0 2px">Vouchers for ${esc(m[1].replace(/\s*\(.*\)$/, ''))}: ${Object.keys(va).map(p => esc(VPLAT[p].name) + (p === 'gy' ? ' (about ' + va.gy + '% off)' : va[p] === 'check' ? ' (usually listed)' : '')).join(', ')}.</p>` : '';
+  const where = va ? `<p class="small" style="margin:0 2px">Vouchers for ${esc(merShort(m))}: ${[va.sb ? 'SmartBuy (5X points or 5% cashback' + (va.sb.d ? ', or ' + va.sb.d + '% off' : '') + (va.sb.lim ? '; ' + inr(va.sb.lim) + ' a month' : '') + ')' : '', va.is ? 'iShop (' + (va.is.x ? '6X points by card' : 'no bonus points') + (va.is.ic ? ', or ' + va.is.ic + '% iCash by NetBanking' : '') + ')' : '', va.sw ? 'Amex ShopWise (5X)' : '', va.wh ? 'Woohoo (' + va.wh + '% off)' : ''].filter(Boolean).map(esc).join('; ')}. Checked 29 Oct 2026.</p>` : '';
   return head + oth + mk + where;
 }
 function upiHTML(m, cat, amt) {
