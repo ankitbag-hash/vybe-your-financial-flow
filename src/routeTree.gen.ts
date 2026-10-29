@@ -48,6 +48,7 @@ import { Route as ApiCoachRouteImport } from './routes/api/coach'
 import { Route as SCodeRouteImport } from './routes/s.$code'
 import { Route as AuthenticatedAskIndexRouteImport } from './routes/_authenticated/ask.index'
 import { Route as AuthenticatedAskThreadIdRouteImport } from './routes/_authenticated/ask.$threadId'
+import { Route as ApiPublicAssistantRouteImport } from './routes/api/public/assistant'
 import { Route as ApiPublicDigestUnsubscribeRouteImport } from './routes/api/public/digest-unsubscribe'
 import { Route as ApiPublicFlightFaresRouteImport } from './routes/api/public/flight-fares'
 import { Route as ApiPublicHooksMonthlyDigestRouteImport } from './routes/api/public/hooks/monthly-digest'
@@ -248,6 +249,11 @@ const AuthenticatedAskThreadIdRoute =
     path: '/ask/$threadId',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const ApiPublicAssistantRoute = ApiPublicAssistantRouteImport.update({
+  id: '/api/public/assistant',
+  path: '/api/public/assistant',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicDigestUnsubscribeRoute =
   ApiPublicDigestUnsubscribeRouteImport.update({
     id: '/api/public/digest-unsubscribe',
@@ -309,6 +315,7 @@ export interface FileRoutesByFullPath {
   '/api/coach': typeof ApiCoachRoute
   '/s/$code': typeof SCodeRoute
   '/ask/$threadId': typeof AuthenticatedAskThreadIdRoute
+  '/api/public/assistant': typeof ApiPublicAssistantRoute
   '/api/public/digest-unsubscribe': typeof ApiPublicDigestUnsubscribeRoute
   '/api/public/flight-fares': typeof ApiPublicFlightFaresRoute
   '/ask/': typeof AuthenticatedAskIndexRoute
@@ -353,6 +360,7 @@ export interface FileRoutesByTo {
   '/api/coach': typeof ApiCoachRoute
   '/s/$code': typeof SCodeRoute
   '/ask/$threadId': typeof AuthenticatedAskThreadIdRoute
+  '/api/public/assistant': typeof ApiPublicAssistantRoute
   '/api/public/digest-unsubscribe': typeof ApiPublicDigestUnsubscribeRoute
   '/api/public/flight-fares': typeof ApiPublicFlightFaresRoute
   '/ask': typeof AuthenticatedAskIndexRoute
@@ -399,6 +407,7 @@ export interface FileRoutesById {
   '/api/coach': typeof ApiCoachRoute
   '/s/$code': typeof SCodeRoute
   '/_authenticated/ask/$threadId': typeof AuthenticatedAskThreadIdRoute
+  '/api/public/assistant': typeof ApiPublicAssistantRoute
   '/api/public/digest-unsubscribe': typeof ApiPublicDigestUnsubscribeRoute
   '/api/public/flight-fares': typeof ApiPublicFlightFaresRoute
   '/_authenticated/ask/': typeof AuthenticatedAskIndexRoute
@@ -445,6 +454,7 @@ export interface FileRouteTypes {
     | '/api/coach'
     | '/s/$code'
     | '/ask/$threadId'
+    | '/api/public/assistant'
     | '/api/public/digest-unsubscribe'
     | '/api/public/flight-fares'
     | '/ask/'
@@ -489,6 +499,7 @@ export interface FileRouteTypes {
     | '/api/coach'
     | '/s/$code'
     | '/ask/$threadId'
+    | '/api/public/assistant'
     | '/api/public/digest-unsubscribe'
     | '/api/public/flight-fares'
     | '/ask'
@@ -534,6 +545,7 @@ export interface FileRouteTypes {
     | '/api/coach'
     | '/s/$code'
     | '/_authenticated/ask/$threadId'
+    | '/api/public/assistant'
     | '/api/public/digest-unsubscribe'
     | '/api/public/flight-fares'
     | '/_authenticated/ask/'
@@ -578,6 +590,7 @@ export interface RootRouteChildren {
   ApiAskRoute: typeof ApiAskRoute
   ApiCoachRoute: typeof ApiCoachRoute
   SCodeRoute: typeof SCodeRoute
+  ApiPublicAssistantRoute: typeof ApiPublicAssistantRoute
   ApiPublicDigestUnsubscribeRoute: typeof ApiPublicDigestUnsubscribeRoute
   ApiPublicFlightFaresRoute: typeof ApiPublicFlightFaresRoute
   ApiPublicHooksMonthlyDigestRoute: typeof ApiPublicHooksMonthlyDigestRoute
@@ -859,6 +872,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAskThreadIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/api/public/assistant': {
+      id: '/api/public/assistant'
+      path: '/api/public/assistant'
+      fullPath: '/api/public/assistant'
+      preLoaderRoute: typeof ApiPublicAssistantRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/digest-unsubscribe': {
       id: '/api/public/digest-unsubscribe'
       path: '/api/public/digest-unsubscribe'
@@ -942,6 +962,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiAskRoute: ApiAskRoute,
   ApiCoachRoute: ApiCoachRoute,
   SCodeRoute: SCodeRoute,
+  ApiPublicAssistantRoute: ApiPublicAssistantRoute,
   ApiPublicDigestUnsubscribeRoute: ApiPublicDigestUnsubscribeRoute,
   ApiPublicFlightFaresRoute: ApiPublicFlightFaresRoute,
   ApiPublicHooksMonthlyDigestRoute: ApiPublicHooksMonthlyDigestRoute,
