@@ -7,14 +7,15 @@ const env = (k: string): string | undefined => process.env[k];
 // Tools run in the visitor's browser on the planner's own engine, so all figures come from the planner.
 // Providers are tried in the order of the PROVIDERS secret (default "gemini,gemini-3.6,gemini-lite,gemini-3.1-lite,groq"); a provider whose key is missing is skipped.
 
-const PROVIDERS: Record<string, { url: string; key: string; model: string }> = {
+const MODEL_TIMEOUT_MS = 10_000;
+function providers(): Record<string, { url: string; key: string; model: string }> { return {
   "gemini":      { url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", key: "GEMINI_API_KEY", model: env("GEMINI_MODEL") || "gemini-3.8-flash" },
   "gemini-lite": { url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", key: "GEMINI_API_KEY", model: env("GEMINI_LITE_MODEL") || "gemini-3.5-flash-lite" },
   "gemini-3.6":  { url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", key: "GEMINI_API_KEY", model: "gemini-3.6-flash" },
   "gemini-3.1-lite": { url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", key: "GEMINI_API_KEY", model: "gemini-3.1-flash-lite" },
   "groq":        { url: "https://api.groq.com/openai/v1/chat/completions", key: "GROQ_API_KEY", model: env("GROQ_MODEL") || "openai/gpt-oss-120b" },
   "claude":      { url: "https://api.anthropic.com/v1/messages", key: "ANTHROPIC_API_KEY", model: env("CLAUDE_MODEL") || "claude-haiku-5-5" },
-};
+}; }
 const DAILY_PER_VISITOR = 20;     // messages per visitor per day (each tool round counts once)
 const DAILY_TOTAL = 3000;         // all visitors together; protects your monthly bill
 const ALLOWED = ["https://vybemoney.co.in", "https://www.vybemoney.co.in"];
@@ -88,13 +89,14 @@ export async function handleAssistant(req: Request): Promise<Response> {
   if (hit?.[0]?.mine > DAILY_PER_VISITOR || hit?.[0]?.total > DAILY_TOTAL) return json({ error: "daily limit" }, 429, cors);
 
   const system = SYSTEM + "\n\nCategory ids:\n" + cats;
+  const PROVIDERS = providers();
   const order = (env("PROVIDERS") || "gemini,gemini-3.6,gemini-lite,gemini-3.1-lite,groq").split(",").map((x) => x.trim()).filter((x) => PROVIDERS[x] && env(PROVIDERS[x].key));
   let limited = false;
   for (const name of order) {
     try {
       const out = name === "claude" ? await askClaude(PROVIDERS[name], system, messages) : await askOpenAI(PROVIDERS[name], system, messages);
       if (out === 429) { limited = true; continue; }
-      if (out) return json({ ...out, provider: name }, 200, cors);
+      if (out) return json({ ...out, provider: name, model: PROVIDERS[name].model }, 200, cors);
     } catch (_) { /* try the next provider */ }
   }
   return json({ error: limited ? "daily limit" : "model error" }, limited ? 429 : 502, cors);
@@ -102,10 +104,10 @@ export async function handleAssistant(req: Request): Promise<Response> {
 
 // Claude speaks the same block format the planner uses
 async function askClaude(p: { url: string; key: string; model: string }, system: string, messages: any[]) {
-  const r = await fetch(p.url, { signal: AbortSignal.timeout(20000),
+  const r = await fetch(p.url, { signal: AbortSignal.timeout(MODEL_TIMEOUT_MS),
     method: "POST",
-    headers: { "Authorization": "Bearer " + env(p.key)!, "anthropic-version": "2023-06-01", "content-type": "application/json",
-      ...(env("ANTHROPIC_WORKSPACE_ID") ? { "anthropic-workspace-id": env("ANTHROPIC_WORKSPACE_ID")! } : {}) },
+    headers: { "Authorization": "Bearer " + env(p.key), "anthropic-version": "2023-06-01", "content-type": "application/json",
+      ...(env("ANTHROPIC_WORKSPACE_ID") ? { "anthropic-workspace-id": env("ANTHROPIC_WORKSPACE_ID") } : {}) },
     body: JSON.stringify({ model: p.model, max_tokens: 700, tools: TOOLS, messages, system: [{ type: "text", text: system, cache_control: { type: "ephemeral" } }] }),
   });
   if (r.status === 429) return 429;
@@ -131,10 +133,12 @@ async function askOpenAI(p: { url: string; key: string; model: string }, system:
     }
   }
   const tools = TOOLS.map((t: any) => ({ type: "function", function: { name: t.name, description: t.description, ...(Object.keys(t.input_schema.properties || {}).length ? { parameters: t.input_schema } : {}) } }));
-  const r = await fetch(p.url, { signal: AbortSignal.timeout(20000),
+  const r = await fetch(p.url, { signal: AbortSignal.timeout(MODEL_TIMEOUT_MS),
     method: "POST",
-    headers: { "Authorization": "Bearer " + env(p.key)!, "content-type": "application/json" },
-    body: JSON.stringify({ model: p.model, messages: msgs, tools, tool_choice: "auto", max_tokens: 1500, temperature: 0.2 }),
+    headers: { "Authorization": "Bearer " + env(p.key), "content-type": "application/json" },
+    body: JSON.stringify({ model: p.model, messages: msgs, tools, tool_choice: "auto", max_tokens: 1500, temperature: 0.2,
+      // The planner does its own maths; keep Gemini thinking light.
+      ...(p.url.includes("generativelanguage") ? { reasoning_effort: env("GEMINI_EFFORT") || "low" } : {}) }),
   });
   if (r.status === 429) return 429;
   if (!r.ok) return null;

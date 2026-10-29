@@ -16,3 +16,4 @@
 
 - Dashboard explainer: streaming route /api/ask (bearer auth, RLS client) + threads in ask_threads/ask_messages; client sends the computed dashboard summary (src/lib/dashboard-summary.ts), which the PDF report also uses — one source for both.
 - Keep the standalone card planner outside the React route tree and use full-document anchors plus static-host mappings; this preserves the owner-managed HTML and isolated browser data.
+- Resolve assistant provider configuration inside the request handler and return the answering model ID, so Worker secrets load correctly and response timing can be attributed without logging chats.
