@@ -102,7 +102,7 @@ export async function handleAssistant(req: Request): Promise<Response> {
 
 // Claude speaks the same block format the planner uses
 async function askClaude(p: { url: string; key: string; model: string }, system: string, messages: any[]) {
-  const r = await fetch(p.url, {
+  const r = await fetch(p.url, { signal: AbortSignal.timeout(20000),
     method: "POST",
     headers: { "Authorization": "Bearer " + env(p.key)!, "anthropic-version": "2023-06-01", "content-type": "application/json",
       ...(env("ANTHROPIC_WORKSPACE_ID") ? { "anthropic-workspace-id": env("ANTHROPIC_WORKSPACE_ID")! } : {}) },
@@ -131,7 +131,7 @@ async function askOpenAI(p: { url: string; key: string; model: string }, system:
     }
   }
   const tools = TOOLS.map((t: any) => ({ type: "function", function: { name: t.name, description: t.description, ...(Object.keys(t.input_schema.properties || {}).length ? { parameters: t.input_schema } : {}) } }));
-  const r = await fetch(p.url, {
+  const r = await fetch(p.url, { signal: AbortSignal.timeout(20000),
     method: "POST",
     headers: { "Authorization": "Bearer " + env(p.key)!, "content-type": "application/json" },
     body: JSON.stringify({ model: p.model, messages: msgs, tools, tool_choice: "auto", max_tokens: 1500, temperature: 0.2 }),
