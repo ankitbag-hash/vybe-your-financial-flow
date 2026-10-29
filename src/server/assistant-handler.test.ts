@@ -1,9 +1,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { handleAssistant } from "./assistant-handler";
 
-vi.mock("@/integrations/supabase/client.server", () => ({
-  supabaseAdmin: { rpc: async () => ({ data: [{ mine: 1, total: 1 }], error: null }) },
-}));
+const { rpc } = vi.hoisted(() => ({ rpc: vi.fn(async () => ({ data: [{ mine: 1, total: 1 }], error: null })) }));
+vi.mock("@/integrations/supabase/client.server", () => ({ supabaseAdmin: { rpc } }));
 
 afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 
@@ -13,6 +12,20 @@ const request = () => new Request("https://vybemoney.co.in/api/public/assistant"
 });
 
 describe("planner assistant provider settings", () => {
+  it("assigns different IDs to different network addresses and respects header priority", async () => {
+    vi.stubEnv("PROVIDERS", "none"); vi.stubEnv("ASSIST_SALT", "test-only-salt");
+    const send = async (headers: Record<string, string>) => {
+      const req = request(); Object.entries(headers).forEach(([k, v]) => req.headers.set(k, v));
+      await handleAssistant(req);
+      return rpc.mock.calls.at(-1)?.[1]?.p_visitor;
+    };
+    const first = await send({ "x-forwarded-for": "192.0.2.1, 192.0.2.99", "cf-connecting-ip": "198.51.100.1" });
+    const second = await send({ "cf-connecting-ip": "198.51.100.1" });
+    expect(typeof first).toBe("string"); expect(typeof second).toBe("string");
+    expect(first === second).toBe(false);
+    expect(first === await send({ "x-real-ip": "192.0.2.1" })).toBe(true);
+    expect(second === await send({ "cf-connecting-ip": "198.51.100.1", "x-real-ip": "192.0.2.1" })).toBe(true);
+  });
   it("keeps gemini-3.8-flash first and sends low reasoning effort", async () => {
     vi.stubEnv("GEMINI_API_KEY", "test-key"); vi.stubEnv("GEMINI_MODEL", "");
     vi.stubEnv("GEMINI_EFFORT", ""); vi.stubEnv("PROVIDERS", "");

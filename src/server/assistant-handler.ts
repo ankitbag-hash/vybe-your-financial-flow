@@ -82,7 +82,7 @@ export async function handleAssistant(req: Request): Promise<Response> {
 
   // daily limits, counted without storing the visitor's IP
   const { supabaseAdmin: db } = await import("@/integrations/supabase/client.server");
-  const ip = (req.headers.get("cf-connecting-ip") || req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "unknown";
+  const ip = (req.headers.get("x-forwarded-for") || req.headers.get("cf-connecting-ip") || req.headers.get("x-real-ip") || "").split(",")[0].trim() || "unknown";
   const visitor = await sha(ip + (env("ASSIST_SALT") || ""));
   const { data: hit, error: hitErr } = await (db as any).rpc("assist_hit", { p_visitor: visitor });
   if (hitErr) return json({ error: "limit check failed" }, 500, cors);
