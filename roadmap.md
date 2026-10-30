@@ -59,3 +59,7 @@ Rules: no contact page; modelled benchmark labelled; QA at 390/768/1024/1440 eac
 - [x] Serve the owner's updated planner upload (creditcardplanner-index-4.html) verbatim; verify tabs, live fares and nav link in preview
 - [x] Serve the owner's latest planner upload (creditcardplanner-index-5.html) verbatim; verify tabs, live fares and beta labels in preview
 - [x] Live site serves the planner — owner added the fare key on Netlify and confirmed live fares work there
+
+## Current planner instructions update
+- [x] Replace owner planner exactly and only replace assistant SYSTEM/TOOLS from index-4.ts.
+- [x] Verify planner and assistant, request publishing, then clear today's assist_usage.

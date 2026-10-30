@@ -7160,7 +7160,7 @@ function askSpends(text) {
     const words = seg.replace(/[\d,.₹]+\s*(k|l|lac|lakh|lakhs|cr|crore|thousand)?\b/g, ' ').replace(/\b(on|at|for|in|a|per|every|each|month|monthly|year|yearly|annual|quarter|spend|spent|i|my|about|around|roughly|approx|rs|inr)\b/g, ' ').replace(/\s+/g, ' ').trim();
     let cat = '', key = '';
     const toks = words.split(' ').filter(Boolean);
-    for (let n = Math.min(4, toks.length); n >= 1 && !cat; n--) for (let i = 0; i + n <= toks.length && !cat; i++) { const h = findMerchants(toks.slice(i, i + n).join(' ')); if (h.length === 1) { cat = h[0][3]; key = h[0][0]; } }
+    for (let n = Math.min(4, toks.length); n >= 1 && !cat; n--) for (let i = 0; i + n <= toks.length && !cat; i++) { const w = toks.slice(i, i + n).join(' '); if (MER_STOP.test(w) || w.length < 3) continue; const q = normQ(w); const hit = M_INDEX.find(x => x.names.some(nm => nm === q)); if (hit) { cat = hit.m[3]; key = hit.m[0]; } }
     if (!cat) for (const [re, c] of ASK_WORDS) if (re.test(seg)) { cat = c; break; }
     if (!cat || !CATN[cat]) return;
     if (cat === 'samsungStore' || cat === 'ppInsurance' || cat === 'ppUtilities') cat = CATN.online ? 'online' : cat;
@@ -7210,36 +7210,178 @@ function askMerchantHTML(m, amt) {
   const held = S.held.map(id => CARD[id]).filter(c => c && !c.directoryOnly);
   const cards = held.length ? held : CARDS.filter(c => c.status === 'open' && ENG.eligible(S, c));
   const L = routeOpts(m, m[3], amt, cards).slice(0, 3);
-  if (!L.length || L[0].val <= 0.5) return `<p>None of ${held.length ? 'your cards' : 'the cards I know'} earns at ${esc(merShort(m))}.</p>`;
+  if (!L.length || L[0].val <= 0.5) {
+    const mk = held.length ? routeOpts(m, m[3], amt, CARDS.filter(c => !S.held.includes(c.id) && c.status === 'open' && ENG.eligible(S, c))).filter(x => x.val > 0.5).slice(0, 3) : [];
+    return `<p>None of ${held.length ? 'your cards' : 'the cards I know'} earns at ${esc(merShort(m))} on <b>${inr(amt)}</b>.</p>${mk.length ? `<p style="margin:6px 0 0">Cards you could get that do:</p><ul class="ak-l">${mk.map(x => `<li><span>${esc(optName(x, m))}, ${esc(x.c.short)}</span><b class="num">${inr(x.val)}</b></li>`).join('')}</ul>` : ''}`;
+  }
   const o = L[0];
   return `<p>Best way to pay <b>${inr(amt)}</b> at <b>${esc(merShort(m))}</b>${held.length ? ' with your cards' : ''}: <b>${esc(optName(o, m))}</b>${o.kind === 'icash' ? '' : ' with <b>' + esc(o.c.short) + '</b>'}, about <b>${inr(o.val)}</b> (${esc(pct(o.val / amt))}).</p>
     ${L.length > 1 ? `<ul class="ak-l">${L.slice(1).map(x => `<li><span>${esc(optName(x, m))}${x.kind === 'icash' ? '' : ', ' + esc(x.c.short)}</span><b class="num">${inr(x.val)}</b></li>`).join('')}</ul>` : ''}
+    ${held.length ? (() => { const mk = routeOpts(m, m[3], amt, CARDS.filter(c => !S.held.includes(c.id) && c.status === 'open' && ENG.eligible(S, c)))[0]; return mk && mk.val > o.val + 50 ? `<p class="small" style="margin:6px 0 0">A card you don't hold would do better: ${esc(optName(mk, m))} with ${esc(mk.c.short)}, about ${inr(mk.val)}.</p>` : ''; })() : ''}
     <div class="chips" style="margin-top:8px"><button class="chip" type="button" data-ask-pay="${m[0]}|${amt}" data-close>See the steps</button></div>`;
 }
 const ASK_HELP = `<p>I can help with:</p><ul class="ak-b"><li><b>Your spends in words</b>: "25k Swiggy, 60k rent, 15k petrol, 2 lakh flights a year"</li><li><b>Best card at a shop</b>: "best card for Croma 20000"</li><li><b>Which card to get</b>: "which card should I get?"</li><li><b>Dates</b>: "what's due?"</li></ul>`;
-const askMer = t => { const toks = t.replace(/[^a-z0-9& ]/g, ' ').split(/\s+/).filter(Boolean); for (let n = Math.min(4, toks.length); n >= 1; n--) for (let i = 0; i + n <= toks.length; i++) { const w = toks.slice(i, i + n).join(' '); if (/^(best|card|cards|pay|use|for|the|at|on|my|which|get|good|are|is|me|i|to|a|an|in|of|and|what|how|should|do|can|with|it|this|top)$/.test(w)) continue; const h = findMerchants(w); if (h.length === 1) { const q = normQ(w); if (M_INDEX.find(x => x.m === h[0]).names.some(x => x === q || (q.length >= 4 && x.startsWith(q)) || (x.length >= 4 && (' ' + q + ' ').includes(' ' + x + ' ')))) return h[0]; } } return null; };
 // instant answers on this device. Returns HTML when sure, '' when the AI should take it.
+/* ---- Rupi's knowledge helpers: everything below reads the planner's own data ---- */
+const askPlain = html => { const d = document.createElement('div'); d.innerHTML = html; d.querySelectorAll('button,.chips,a').forEach(x => x.remove()); return d.textContent.replace(/\s+/g, ' ').trim(); };
+// card numbers, OTPs and CVVs never leave the device
+const askRedact = t => String(t).replace(/\b(?:\d[ -]?){12,18}\d\b/g, '[card number removed]').replace(/\b(otp|cvv|cvc|pin|password|passcode)\b([^\d\n]{0,15})\d{3,8}/gi, '$1$2[removed]');
+const askSensitive = t => /\b(?:\d[ -]?){12,18}\d\b/.test(t) || /\b(otp|cvv|cvc|pin)\b[^\d\n]{0,15}\d{3,8}/i.test(t);
+const askLev = (a, b) => { if (Math.abs(a.length - b.length) > 2) return 9; const d = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { let p = d[0]; d[0] = i; for (let j = 1; j <= b.length; j++) { const t = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, p + (a[i - 1] === b[j - 1] ? 0 : 1)); p = t; } } return d[b.length]; };
+const CARD_ALIAS = { 'magnus burgundy': 'm4b', 'magnus for burgundy': 'm4b', 'burgundy': 'm4b', 'diners black': 'dcb', 'diners club black': 'dcb', 'epm': 'epm', 'emeralde private': 'epm', 'apay': 'amazonpay', 'amazon pay icici': 'amazonpay', 'swiggy hdfc': 'swiggy', 'hsbc live': 'liveplus', 'live plus': 'liveplus', 'travel one': 'travelone' };
+const CARD_STOP = new Set(['card', 'cards', 'credit', 'bank', 'the', 'and', 'vs', 'versus', 'or', 'with', 'for', 'is', 'my', 'better', 'than', 'compare', 'which', 'what', 'about', 'how', 'worth', 'it', 'get', 'should', 'good', 'fee', 'fees', 'benefits', 'perks', 'review', 'details', 'tell', 'lounge', 'milestone', 'waiver', 'lifetime', 'free', 'best', 'new', 'old', 'normal', 'not', 'from', 'to', 'getting', 'upgraded', 'upgrade', 'joining', 'renewal', 'skip', 'already', 'have', 'hold', 'which', 'one', 'does', 'can', 'are', 'any', 'this', 'that', 'its', 'their', 'there', 'apply', 'close', 'cancel']);
+function findCard(q) {
+  const n = normQ(q); if (n.length < 2) return null;
+  for (const a in CARD_ALIAS) if ((' ' + n + ' ').includes(' ' + a + ' ') && CARD[CARD_ALIAS[a]]) return CARD[CARD_ALIAS[a]];
+  const qt = n.split(' ').filter(w => w.length >= 3 && !CARD_STOP.has(w));
+  if (!qt.length) return null;
+  let best = null, bs = 0;
+  for (const c of CATALOG) {
+    const name = normQ(c.name), short = normQ(c.short || ''), id = c.id;
+    if (n === name || n === short || n === id) return c;
+    const ct = [...new Set((name + ' ' + short).split(' ').filter(w => w.length >= 3 && !['bank', 'card', 'credit', 'metal'].includes(w)))];
+    let s = 0, hit = 0;
+    qt.forEach(w => { if (ct.includes(w)) { s += 10; hit++; } else if (w.length >= 5 && ct.some(x => x.length >= 5 && askLev(w, x) <= (w.length >= 8 ? 2 : 1))) { s += 7; hit++; } });
+    if (!s || (qt.length >= 2 && hit / qt.length < 0.6)) continue;
+    s -= ct.length * 0.4; if (c.directoryOnly) s -= 1;
+    if (s > bs) { bs = s; best = c; }
+  }
+  return bs >= 6 ? best : null;
+}
+// every card named in a sentence ("infinia vs magnus burgundy")
+function findCards(q) {
+  const parts = String(q).toLowerCase().split(/\bvs\.?\b|\bversus\b|\bor\b|\band\b|,|\bwith\b|\bthan\b/).map(s => s.trim()).filter(Boolean);
+  const out = []; parts.forEach(p => { const c = findCard(p); if (c && !out.includes(c)) out.push(c); });
+  return out;
+}
+const askSc = () => ENG.scorer(S, R && R.M);
+const heldIds = () => S.held.filter(id => CARD[id] && !CARD[id].directoryOnly);
+function cardTop(c, n) {
+  if (c.directoryOnly) return [];
+  return CATS.map(k => { let v = null, via = ''; (ENG.rulesFor(c, k.id) || []).forEach(t => { if (!ENG.ruleEligible(S, t, k.id)) return; const x = ENG.trancheVal(S, c, t); if (v === null || x > v) { v = x; via = t.via; } }); return { category: k.name, return_percent: v === null ? 0 : +(v * 100).toFixed(1), how: via }; })
+    .filter(x => x.return_percent > 0).sort((a, b) => b.return_percent - a.return_percent).slice(0, n || 6);
+}
+function cardFacts(c, lite) {
+  const L = LOUNGE_BY[c.id], held = heldIds(), sc = R ? askSc() : null;
+  const f = { name: c.name, bank: c.bank, annual_fee: c.fee ? `₹${num(c.fee)} + GST` : 'No annual fee (lifetime free)', fee_waived_at_yearly_spend: c.waiver ? `₹${num(c.waiver)}` : null,
+    forex_markup: c.fx != null ? `${c.fx}% (incl. GST)` : 'not listed', how_to_get: c.status === 'open' ? 'Open to apply' : c.status === 'gated' ? `Invite or criteria: ${(GATES[c.gate] || {}).d || 'bank criteria'}` : c.status === 'paused' ? 'Not open to new applicants now' : String(c.status || 'unknown'),
+    lounge: L ? { domestic: L.dom, international: L.intl, guests: L.guest, condition: L.rule } : 'No lounge access listed', perks: c.perks || '', points: CUR[c.cur] ? `${CUR[c.cur].label}: ${CUR[c.cur].how}` : (c.cur === 'cash' ? 'Cashback' : '') };
+  if (c.directoryOnly) { f.note = 'Listed in our directory only; the planner does not model its rewards.'; return f; }
+  f.best_returns = cardTop(c, lite ? 4 : 6);
+  if (!lite) { f.milestones = (c.ms || []).map(m => m.label); f.important_notes = (c.notes || []).slice(0, 3); }
+  if (sc && totSpend() > 0) {
+    f.yearly_value_on_your_spends_alone_after_fee = Math.round(sc([c.id]));
+    if (held.includes(c.id)) f.what_it_adds_to_your_wallet_per_year = Math.round(sc(held) - sc(held.filter(x => x !== c.id)));
+    else if (held.length) f.gain_if_added_to_your_wallet_per_year = Math.round(sc(held.concat(c.id)) - sc(held));
+  } else f.yearly_value = 'Needs the visitor\'s spends; ask them to share monthly spends first.';
+  f.you_hold_it = held.includes(c.id);
+  return f;
+}
+const NEEDS = { lifetime_free: 'ltf', low_forex: 'fx0', lounge: 'lounge', airline_miles: 'miles', cashback: 'cash', fuel: 'fuel', upi_rupay: 'upi', business: 'biz', first_card: 'first', low_fee: 'low' };
+function findCardsFor(need, maxFee, bank, n) {
+  const f = (USE_F.find(x => x[0] === NEEDS[need]) || [])[2];
+  let L = CARDS.filter(c => c.status !== 'paused' && c.status !== 'closed' && (!f || f(c)) && (maxFee == null || (c.fee || 0) <= maxFee) && (!bank || normQ(c.bank).includes(normQ(bank))));
+  const cfg = totSpend() > 0 ? S : Object.assign({}, S, { spend: Object.assign({}, PRESETS.young.s) });
+  const sc = ENG.scorer(cfg, totSpend() > 0 && R ? R.M : undefined);
+  L = L.map(c => ({ c, v: sc([c.id]) })).sort((a, b) => b.v - a.v).slice(0, n || 6);
+  return { ranked_on: totSpend() > 0 ? 'your spends' : 'a typical ₹85k-a-month spender (the visitor has not entered spends)', cards: L.map(({ c, v }) => ({ name: c.name, annual_fee: c.fee ? `₹${num(c.fee)}` : 'Lifetime free', yearly_value_after_fee: Math.round(v), forex_markup: c.fx != null ? c.fx + '%' : '', lounge: LOUNGE_BY[c.id] ? LOUNGE_BY[c.id].dom + ' domestic, ' + LOUNGE_BY[c.id].intl + ' international' : 'none', open_to_apply: c.status === 'open', best_for: cardTop(c, 2).map(x => `${x.category} ${x.return_percent}%`).join('; ') })) };
+}
+function askCat(t) { const n = normQ(t); if (CATN[n]) return n; const k = CATS.find(c => normQ(c.name) === n || c.id.toLowerCase() === n); if (k) return k.id; for (const [re, c] of ASK_WORDS) if (re.test(String(t).toLowerCase())) return CATN[c] ? c : null; return null; }
+function catOptions(cat, amt) {
+  const cfg = Object.assign({}, S, { spend: Object.assign({}, S.spend, { [cat]: amt }) });
+  const row = c => { const b = ENG.catValue(cfg, cat, c.id); const L = (b.lines || [])[0]; return { c, v: b.val, via: L && L.t ? L.t.via : '' }; };
+  const mine = heldIds().map(id => row(CARD[id])).filter(x => x.v > 0.5).sort((a, b) => b.v - a.v);
+  const mkt = CARDS.filter(c => !S.held.includes(c.id) && c.status === 'open' && ENG.eligible(S, c)).map(row).filter(x => x.v > 0.5).sort((a, b) => b.v - a.v).slice(0, 3);
+  return { mine, mkt };
+}
+function askCatHTML(cat, amt) {
+  const { mine, mkt } = catOptions(cat, amt), nm = CATN[cat].name;
+  const li = x => `<li><span><button class="linkbtn" type="button" data-card="${x.c.id}" data-close>${esc(x.c.short)}</button>${x.via ? `<small>${esc(x.via)}</small>` : ''}</span><b class="num">${inr(x.v)}/mo · ${esc(pct(x.v / amt))}</b></li>`;
+  const top = mine[0], beat = mkt.filter(x => !top || x.v > top.v + 50);
+  return `<p>For <b>${inr(amt)} a month</b> on ${esc(nm.toLowerCase())}:</p>${mine.length ? `<p style="margin:6px 0 0">With your cards</p><ul class="ak-l">${mine.slice(0, 3).map(li).join('')}</ul>` : S.held.length ? '<p>None of your cards earns on this.</p>' : ''}${beat.length ? `<p style="margin:6px 0 0">${S.held.length ? 'Cards that would earn more' : 'Best cards you can apply for'}</p><ul class="ak-l">${beat.map(li).join('')}</ul>` : ''}${!mine.length && !beat.length ? '<p>No card I know earns much here. Many banks give no points on this spend, and some add a fee.</p>' : ''}<p class="small">Values are what that card earns on this spend after any platform fee, at your point values.</p>`;
+}
+function askEachHTML() {
+  if (totSpend() <= 0) return ASK_NEED;
+  if (!R) return '<p>Still working it out; try again in a moment.</p>';
+  const useHeld = S.held.length && SP && SP.ids && SP.ids.length;
+  const plan = useHeld ? SP.plan : null, sel = useHeld ? SP.sel : {};
+  if (!useHeld) R.best.cats.forEach(x => { if (x.list && x.list[0]) sel[x.id] = x.list[0].c.id; });
+  const rows = CATS.filter(k => spendOf(k.id) > 0).sort((a, b) => spendOf(b.id) - spendOf(a.id)).slice(0, 8).map(k => { const id = sel[k.id]; const v = plan && plan.by[k.id] ? plan.by[k.id].val : (R.best.cats.find(x => x.id === k.id) || {}).rate * spendOf(k.id) || 0; return `<li><span>${esc(k.name)}<small>${inr(spendOf(k.id))} a month</small></span><b>${id && CARD[id] ? esc(CARD[id].short) : '—'}${v > 0.5 ? ` <span class="pos">${inr(v * 12)}/yr</span>` : ''}</b></li>`; });
+  return `<p>${useHeld ? 'Which of your cards to use for each spend' : 'Which card to use for each spend, with the best set you could get'}:</p><ul class="ak-l">${rows.join('')}</ul><div class="chips" style="margin-top:8px"><button class="chip" type="button" data-go="spends" data-close>Open card for each spend</button></div>`;
+}
+function askWalletHTML() {
+  const W = walletScore();
+  if (!S.held.length) return `<p>Add the cards you hold first, then I can score your wallet.</p><div class="chips" style="margin-top:8px"><button class="chip" type="button" data-go="cards" data-close>Add my cards</button></div>`;
+  if (!W) return ASK_NEED;
+  const held = heldIds(), sc = askSc(), base = sc(held);
+  const contrib = held.map(id => ({ c: CARD[id], g: base - sc(held.filter(x => x !== id)) })).sort((a, b) => a.g - b.g);
+  const weak = contrib.filter(x => x.g < 500);
+  const mv = R.opts && R.opts.moves && R.opts.moves[0];
+  return `<p>Your wallet is <b>${W.pct}% optimised</b>: <b>${inr(W.cur)}</b> a year after fees, against <b>${inr(W.best)}</b> with the best set (${esc(W.cards.map(c => c.short).join(' + '))}). You are leaving about <b>${inr(W.gap)}</b> a year on the table.</p>
+    <p style="margin:6px 0 0">What each card adds a year, after its fee:</p><ul class="ak-l">${contrib.slice().reverse().map(x => `<li><span>${esc(x.c.short)}</span><b class="num ${x.g > 0 ? 'pos' : ''}">${sinr(x.g)}</b></li>`).join('')}</ul>
+    ${weak.length ? `<p class="small">${esc(weak.map(x => x.c.short).join(', '))} add${weak.length === 1 ? 's' : ''} little for your spends. Before closing, check fee waivers, lounge use and the age of the account.</p>` : ''}${mv && mv.g > 1000 ? `<p>Biggest single change: <b>${mv.kind === 'swap' ? 'swap ' + esc(mv.h.short) + ' for ' + esc(mv.c.short) : 'add ' + esc(mv.c.short)}</b>, ${sinr(mv.g)} a year.</p>` : ''}<div class="chips" style="margin-top:8px"><button class="chip" type="button" data-go="plan" data-gosub="build" data-close>See full plan</button></div>`;
+}
+function askCardHTMLfor(c) {
+  const f = cardFacts(c);
+  return `<p><b>${esc(c.name)}</b>: ${esc(f.annual_fee)}${f.fee_waived_at_yearly_spend ? `, waived at ${esc(f.fee_waived_at_yearly_spend)} a year` : ''}. ${esc(f.how_to_get)}.</p>
+    ${f.best_returns && f.best_returns.length ? `<ul class="ak-l">${f.best_returns.slice(0, 4).map(x => `<li><span>${esc(x.category)}<small>${esc(x.how)}</small></span><b class="num">${x.return_percent}%</b></li>`).join('')}</ul>` : ''}
+    <p>${typeof f.lounge === 'object' ? `Lounges: ${esc(f.lounge.domestic)} domestic, ${esc(f.lounge.international)} international. ` : ''}Forex markup ${esc(f.forex_markup)}.</p>
+    ${f.yearly_value_on_your_spends_alone_after_fee != null ? `<p>On your spends it is worth about <b>${inr(f.yearly_value_on_your_spends_alone_after_fee)}</b> a year on its own, after the fee${f.gain_if_added_to_your_wallet_per_year != null ? `, and would add <b>${sinr(f.gain_if_added_to_your_wallet_per_year)}</b> a year to your wallet` : f.what_it_adds_to_your_wallet_per_year != null ? `; in your wallet it adds <b>${sinr(f.what_it_adds_to_your_wallet_per_year)}</b> a year` : ''}.</p>` : '<p class="small">Tell me your monthly spends to see what it is worth for you.</p>'}
+    <div class="chips" style="margin-top:8px"><button class="chip" type="button" data-card="${c.id}" data-close>Full card details</button></div>`;
+}
+const MER_STOP = /^(best|card|cards|pay|paying|use|using|for|the|at|on|my|which|get|good|are|is|me|i|to|a|an|in|of|and|what|how|should|do|can|with|it|this|top|first|one|apply|buy|offer|offers|deal|deals|online|shop|shopping|store|bill|bills|fees?|rent|fuel|petrol|gold|travel|hotel|hotels|flight|flights|food|insurance|education|school|tax|upi|lounge|card\s+for|voucher|vouchers|points?|miles|limit|monthly|emi|step|steps)$/;
+// a shop or app named in the text: exact names or whole names inside the text only (no guessing from fragments)
+const askMer = t => { const toks = String(t).toLowerCase().replace(/[^a-z0-9& ]/g, ' ').split(/\s+/).filter(Boolean); for (let n = Math.min(4, toks.length); n >= 1; n--) for (let i = 0; i + n <= toks.length; i++) { const w = toks.slice(i, i + n).join(' '); if (MER_STOP.test(w) || w.length < 3) continue; const q = normQ(w); const hit = M_INDEX.find(x => x.names.some(nm => nm === q)); if (hit) return hit.m; } return null; };
+const askIsCatQ = t => /\b(best|which|what|good|recommend|suggest)\b.*\b(card|cards)\b.*\b(for|on)\b|\bcard\s+(for|on)\b|\bbest\s+(for|on)\b|\bkaunsa card\b|\bke liye\b/.test(t);
+const askDueHTML = () => { const A = buildAlerts().slice(0, 4); return A.length ? `<p>Coming up:</p><ul class="ak-l">${A.map(a => `<li><span>${esc(a.title)}</span><b>${a.days <= 0 ? 'Today' : a.days + 'd'}</b></li>`).join('')}</ul><div class="chips" style="margin-top:8px"><button class="chip" type="button" data-go="travel" data-gosub="track" data-close>Open the tracker</button></div>` : `<p>Nothing due that I know of. Add bill dates, fee dates and vouchers in the tracker and I'll remind you.</p><div class="chips" style="margin-top:8px"><button class="chip" type="button" data-go="travel" data-gosub="track" data-close>Open the tracker</button></div>`; };
+// words that mean the visitor wants an explanation or a judgement: the AI answers those, using the planner's tools
+const ASK_EXPLAIN = /\b(is|are|was|does|do|did|can|could|how|why|should|would|worth|better|than|vs|versus|compare|fees?|charges?|surcharge|limits?|milestones?|lifetime|ltf|emi|offers?|membership|gift|redeem|redemption|transfer|ratio|lounges?|forex|markup|score|cancel|close|upgrade|combo|then|it|this|that|these|those|both|either|them|suggested|mean|explain|difference|without|invite|qualify|eligib\w*)\b|\?.*\?/;
+const ASK_QUAL = /\b(lounge|lifetime|ltf|free|student|first|forex|abroad|international|europe|travel(l?ing)?|trip|business|gst|miles|transfer|rupay|upi|movie|cancel|close|combo|emi|gold|jewel\w*|premium|metal|invite)\b/;
+// a card named clearly enough to act on (a lone shop word like "swiggy" is not a card)
+function strongCard(t) {
+  const c = findCard(t); if (!c) return null;
+  const n = normQ(t), toks = normQ(c.name + ' ' + (c.short || '')).split(' ').filter(w => w.length >= 3 && !['bank', 'card', 'credit', 'metal'].includes(w));
+  const hit = n.split(' ').filter(w => w.length >= 3 && !CARD_STOP.has(w) && (toks.includes(w) || toks.some(x => x.length >= 5 && w.length >= 5 && askLev(w, x) <= (w.length >= 8 ? 2 : 1))));
+  for (const a in CARD_ALIAS) if ((' ' + n + ' ').includes(' ' + a + ' ')) return c;
+  if (hit.length >= 2) return c;
+  if (hit.length === 1 && !M_INDEX.some(x => x.names.includes(hit[0])) && !CATN[hit[0]]) return c;
+  return /\b(card|hdfc|icici|axis|sbi|hsbc|amex|idfc|kotak|indusind|yes|rbl|au|bob)\b/.test(n) && hit.length && !M_INDEX.some(x => x.names.includes(hit[0])) ? c : null;
+}
 function askRoute(text) {
-  const t = String(text).toLowerCase().trim();
+  const raw = String(text), t = raw.toLowerCase().trim().replace(/\bis (the )?best\b/g, 'best'), C = ASK.ctx || (ASK.ctx = {});
+  if (askSensitive(raw)) return `<p>Please don't share card numbers, OTPs, CVVs or PINs, here or with anyone who asks. I never need them, and I have not kept or sent what you typed.</p><p>If someone has your OTP or card details, call the number on the back of your card to block it, and report fraud at <b>cybercrime.gov.in</b> or the helpline <b>1930</b>.</p>`;
   if (/^(hi+|hey+|hello+|namaste|yo|hola|good (morning|evening|afternoon))\b[\s!.?]*$/.test(t)) return `<p>Hi! I'm ${BOT}. I work out answers from this planner's own card data.</p>` + ASK_HELP;
-  if (/\b(due|bill date|expir|voucher|reminder|alert)/.test(t) && !/\bbest\b|\bwhich card\b/.test(t)) return askLocal(text);
-  const sp = askSpends(text), isAsk = /\b(best|which|what|where|should|use|pay|swipe)\b/.test(t);
-  if (isAsk && sp.length <= 1) { const m = askMer(t); if (m) return askMerchantHTML(m, askAmount(t) || +S.pay.amt || 5000); }
-  if (isAsk && sp.length > 1 && askMer(t)) return ''; // a shop question mixed with spends: let the AI handle both
-  if (/\b(best|which|recommend|suggest|good|right|better|top)\b.*\bcards?\b|\bcards?\b.*\b(should i|to get|to apply|for me)\b|\bwhat cards?\b|\bupgrade\b/.test(t) && sp.length <= 1) return askRecoHTML(false);
-  const amounts = String(text).toLowerCase().split(/[\n;,]+|\band\b|\bplus\b/).filter(seg => askAmount(seg)).length;
-  if (sp.length && sp.length >= amounts) return askSpendTable(sp);
+  if (/^(what'?s|what is|anything|whats) (due|coming up)|\b(bills?|fees?|payments?) due\b|\bexpir(ing|y|es)\b|^remind/.test(t)) return askDueHTML();
+  const expl = ASK_EXPLAIN.test(t), sp = askSpends(text).filter(x => x.m >= 300), amt = askAmount(t), words = t.split(/\s+/).length;
+  // plain statements of spends: "25k Swiggy, 60k rent, 15k petrol"
+  const amounts = t.split(/[\n;,]+|\band\b|\bplus\b|\baur\b/).filter(seg => askAmount(seg)).length;
+  if (sp.length && sp.length >= amounts && !/\?/.test(t) && !/\b(which|what|best|how|kaunsa|konsa|should)\b/.test(t)) { C.kind = 'spends'; return askSpendTable(sp); }
+  if (expl) return '';
+  const m = askMer(t), card = strongCard(t);
+  // follow-up with only a new amount: "what if it's 80000?", "and 50k?"
+  if (!m && amt >= 500 && words <= 7 && !sp.length && !card) { if (C.kind === 'mer' && MER[C.mer]) { C.amt = amt; return askMerchantHTML(MER[C.mer], amt); } if (C.kind === 'cat' && CATN[C.cat]) return askCatHTML(C.cat, amt); }
+  const isAsk = /\b(best|which|what|where|use|pay|swipe|kaunsa|konsa|card for|card on)\b/.test(t);
+  if (m && !card && sp.length <= 1 && (isAsk || /^(and|what about|how about|for)\b/.test(t) || (amt && words <= 4))) { C.kind = 'mer'; C.mer = m[0]; C.amt = amt || C.amt || +S.pay.amt || 5000; return askMerchantHTML(m, C.amt); }
+  if (card && /\b(tell me about|details|benefits|perks|review)\b/.test(t)) { C.kind = 'card'; C.card = card.id; return askCardHTMLfor(card); }
+  if (/\b(each|every)\b.*\b(spend|category|categories)\b|\bcard for each\b/.test(t)) return askEachHTML();
+  if (/\bhow good is my wallet\b|\bwallet score\b|\bhow (much )?am i (losing|missing)\b/.test(t)) return askWalletHTML();
+  if (/\b(best|which|good|kaunsa|konsa)\b.*\bcards?\b.*\b(for|on)\b|\bcards? (for|on)\b|\bke liye\b|\bbest (for|on)\b/.test(t) && !card && sp.length <= 1) {
+    const cat = sp.length === 1 ? sp[0].cat : askCat(t.replace(/\b(card|cards|best|which|good)\b/g, ' '));
+    if (cat && CATN[cat]) { const a = (sp[0] && sp[0].m) || amt || Math.round(spendOf(cat)) || ({ rent: 30000, fuel: 5000, utilities: 3000, education: 15000, insurance: 5000, flights: 10000, hotels: 10000, grocery: 10000, dining: 5000 }[cat] || 5000); C.kind = 'cat'; C.cat = cat; return askCatHTML(cat, a); }
+  }
+  if (/^(which|what|best|recommend|suggest|good)\b.*\bcards?\b.*\b(for me|should i (get|apply)|to get|to apply|apply for)\b|^(which|what) cards? (best|good|right) for me|^recommend (me )?(a |some )?cards?|^best cards? for me\b|^which card should i get/.test(t) && !ASK_QUAL.test(t) && sp.length <= 1) return askRecoHTML(false);
   return '';
 }
 // the free path: no AI, everything on this device
 function askLocal(text) {
   const t = String(text).toLowerCase();
-  if (/\b(due|bill|expir|voucher|reminder|alert)/.test(t) && !/\bbest\b|\bwhich card\b/.test(t)) {
-    const A = buildAlerts().slice(0, 4);
-    return A.length ? `<p>Coming up:</p><ul class="ak-l">${A.map(a => `<li><span>${esc(a.title)}</span><b>${a.days <= 0 ? 'Today' : a.days + 'd'}</b></li>`).join('')}</ul><div class="chips" style="margin-top:8px"><button class="chip" type="button" data-go="travel" data-gosub="track" data-close>Open the tracker</button></div>` : `<p>Nothing due that I know of. Add bill dates and vouchers in the tracker and I'll remind you.</p><div class="chips" style="margin-top:8px"><button class="chip" type="button" data-go="travel" data-gosub="track" data-close>Open the tracker</button></div>`;
-  }
+  if (/\b(due|expir|reminder|remind|alert)/.test(t) && !/\bbest\b|\bwhich card\b/.test(t)) return askDueHTML();
+
   const r = askRoute(text); if (r) return r;
-  const sp = askSpends(text);
+  const sp = askSpends(text).filter(x => x.m >= 300);
+  const m = askMer(t); if (m) return askMerchantHTML(m, askAmount(t) || 5000);
+  const cd = findCard(t); if (cd) return askCardHTMLfor(cd);
+  const ct = askCat(t); if (ct && /\b(best|which|card)\b/.test(t)) return askCatHTML(ct, askAmount(t) || Math.round(spendOf(ct)) || 5000);
   if (sp.length) return askSpendTable(sp);
   if (/\b(get|add|apply|new card|better card|recommend|upgrade|swap|good|earn)\b/.test(t)) return askRecoHTML(false);
   if (/\b(point|redeem|transfer|miles|lounge)/.test(t)) return `<p>Your points and how to use them are under Rewards.</p><div class="chips" style="margin-top:8px"><button class="chip" type="button" data-go="travel" data-gosub="points" data-close>My points</button><button class="chip" type="button" data-go="travel" data-gosub="guide" data-close>Use and transfer</button></div>`;
@@ -7256,7 +7398,7 @@ function askTool(name, input) {
   input = input || {};
   if (name === 'get_profile') {
     const sp = {}; CATS.forEach(c => { if (spendOf(c.id) > 0) sp[c.id] = Math.round(spendOf(c.id)); });
-    return { monthly_spends: sp, cards_held: S.held.map(id => CARD[id] && CARD[id].name).filter(Boolean), point_values: S.val, current_net_per_year: R && R.current ? Math.round(R.current.net) : null };
+    return { monthly_spends: sp, total_per_month: Math.round(totSpend()), cards_held: S.held.map(id => CARD[id] && CARD[id].name).filter(Boolean), point_values: S.val, current_net_per_year: R && R.current ? Math.round(R.current.net) : null };
   }
   if (name === 'propose_spends') {
     const items = (input.items || []).filter(x => CATN[x.category] && +x.monthly_amount > 0).map(x => ({ cat: x.category, m: Math.min(MAX_INPUT, Math.round(+x.monthly_amount)) }));
@@ -7265,27 +7407,65 @@ function askTool(name, input) {
     return { shown: true, note: 'Shown to the user with Add and Replace buttons; they decide.' };
   }
   if (name === 'recommend_cards') {
+    if (totSpend() <= 0) return { error: 'The visitor has not entered any spends. Ask for rough monthly spends first (for example "25k groceries, 10k Swiggy, 5k fuel").' };
     if (!R) return { error: 'still computing' };
     return { best_set: R.best.cards.map(c => c.name), best_net_per_year: Math.round(R.best.net), current_net_per_year: R.current ? Math.round(R.current.net) : null,
       worth_adding: (R.adds || []).slice(0, 5).map(a => ({ card: a.c.name, gain_per_year: Math.round(a.n), annual_fee: a.c.fee || 0, best_for: a.fills ? a.fills.cat.name : '', open_to_apply: a.c.status === 'open' })) };
   }
   if (name === 'best_for_merchant') {
-    const h = findMerchants(input.merchant || ''); const m = h[0]; const amt = Math.min(MAX_INPUT, Math.round(+input.amount || 5000));
-    if (!m) return { error: 'Merchant not in the list', try_category_ids: CATS.map(c => c.id) };
-    const held = S.held.map(id => CARD[id]).filter(c => c && !c.directoryOnly);
+    const m = askMer(input.merchant || '') || findMerchants(input.merchant || '')[0]; const amt = Math.min(MAX_INPUT, Math.round(+input.amount || 5000));
+    if (!m) { const cat = askCat(input.merchant || ''); if (cat) return askTool('best_for_category', { category: cat, monthly_amount: amt }); return { error: 'Merchant not in the list', try_category_ids: CATS.map(c => c.id) }; }
+    ASK.ctx = { kind: 'mer', mer: m[0], amt };
+    const held = heldIds().map(id => CARD[id]);
     const L = routeOpts(m, m[3], amt, held.length ? held : CARDS.filter(c => c.status === 'open' && ENG.eligible(S, c))).slice(0, 4);
-    return { merchant: m[1], amount: amt, using: held.length ? 'your cards' : 'cards you could get', options: L.map(o => ({ route: optName(o, m), card: o.kind === 'icash' ? 'ICICI NetBanking' : o.c.name, value_rupees: Math.round(o.val), percent: +(o.val / amt * 100).toFixed(1), how: o.x.lines[0] ? viaOf(o, m) : '' })) };
+    const mk = held.length ? routeOpts(m, m[3], amt, CARDS.filter(c => !S.held.includes(c.id) && c.status === 'open' && ENG.eligible(S, c)))[0] : null;
+    const vl = VOUCHER_AT[m[0]] || {};
+    return { merchant: m[1], amount: amt, using: held.length ? 'your cards' : 'cards you could get', options: L.map(o => ({ route: optName(o, m), card: o.kind === 'icash' ? 'ICICI NetBanking' : o.c.name, value_rupees: Math.round(o.val), percent: +(o.val / amt * 100).toFixed(1), how: o.x.lines[0] ? viaOf(o, m) : '' })),
+      steps_for_best: L[0] ? askPlain(stepHTML(L[0], m, amt)) : '', voucher_monthly_limits: { smartbuy: vl.sb && vl.sb.lim ? '₹' + num(vl.sb.lim) : null, ishop: vl.is ? 'available' : null, amex_shopwise: vl.sw ? 'available' : null, woohoo_discount: vl.wh ? vl.wh + '%' : null },
+      better_card_you_dont_hold: mk && L[0] && mk.val > L[0].val + 50 ? { card: mk.c.name, value_rupees: Math.round(mk.val), route: optName(mk, m) } : null };
+  }
+  if (name === 'best_for_category') {
+    const cat = CATN[input.category] ? input.category : askCat(input.category || ''); if (!cat) return { error: 'Unknown category', category_ids: CATS.map(c => c.id) };
+    const amt = Math.min(MAX_INPUT, Math.round(+input.monthly_amount || spendOf(cat) || 10000));
+    const { mine, mkt } = catOptions(cat, amt); ASK.ctx = { kind: 'cat', cat };
+    const row = x => ({ card: x.c.name, value_per_month: Math.round(x.v), percent: +(x.v / amt * 100).toFixed(1), how: x.via, annual_fee: x.c.fee || 0 });
+    return { category: CATN[cat].name, monthly_amount: amt, with_your_cards: mine.slice(0, 3).map(row), best_cards_to_get: mkt.map(row), note: 'Values are after any platform or surcharge fee the planner knows of.' };
   }
   if (name === 'card_info') {
-    const q = normQ(input.card || ''); const c = CARDS.find(x => normQ(x.name) === q || normQ(x.short) === q) || CARDS.find(x => normQ(x.name).includes(q) || normQ(x.short).includes(q));
-    if (!c) return { error: 'Card not found' };
-    return { name: c.name, annual_fee: c.fee || 0, fee_waived_at: c.waiver || null, status: c.status, perks: c.perks || '', notes: (c.notes || []).slice(0, 3) };
+    const c = findCard(input.card || ''); if (!c) return { error: 'Card not found. Ask the visitor for the exact card name.' };
+    ASK.ctx = { kind: 'card', card: c.id }; return cardFacts(c);
+  }
+  if (name === 'compare_cards') {
+    const L = (Array.isArray(input.cards) ? input.cards : String(input.cards || '').split(/,|vs/)).map(x => findCard(String(x))).filter(Boolean).filter((c, i, a) => a.indexOf(c) === i).slice(0, 3);
+    if (L.length < 2) return { error: 'Need two or three card names I can recognise.', found: L.map(c => c.name) };
+    const out = L.map(c => cardFacts(c, true));
+    const v = out.map(x => x.yearly_value_on_your_spends_alone_after_fee);
+    return { cards: out, winner_on_your_spends: v.every(x => typeof x === 'number') ? L[v.indexOf(Math.max(...v))].name : 'Needs the visitor\'s spends to decide' };
+  }
+  if (name === 'find_cards') return findCardsFor(input.need, input.max_annual_fee == null ? null : +input.max_annual_fee, input.bank, Math.min(8, +input.limit || 6));
+  if (name === 'wallet_report') {
+    if (!S.held.length) return { error: 'The visitor has not added the cards they hold.' };
+    const W = walletScore(); if (!W) return { error: 'Needs the visitor\'s spends first.' };
+    const held = heldIds(), sc = askSc(), base = sc(held);
+    return { score_percent: W.pct, current_net_per_year: Math.round(W.cur), best_possible_net_per_year: Math.round(W.best), best_set: W.cards.map(c => c.name), gap_per_year: Math.round(W.gap),
+      each_card_adds_per_year_after_fee: held.map(id => ({ card: CARD[id].name, adds: Math.round(base - sc(held.filter(x => x !== id))), annual_fee: CARD[id].fee || 0 })),
+      top_move: R.opts && R.opts.moves && R.opts.moves[0] ? { action: R.opts.moves[0].kind === 'swap' ? `swap ${R.opts.moves[0].h.name} for ${R.opts.moves[0].c.name}` : `add ${R.opts.moves[0].c.name}`, gain_per_year: Math.round(R.opts.moves[0].g) } : null,
+      fee_waivers: (R.current ? R.current.per : []).filter(p => p.c.fee && p.c.waiver).map(p => ({ card: p.c.name, annual_fee: p.c.fee, waived_at_yearly_spend: p.c.waiver, planned_yearly_spend_on_card: Math.round(p.cnt || 0), short_by: Math.max(0, Math.round(p.c.waiver - (p.cnt || 0))) })),
+      milestones: (R.current ? R.current.per : []).flatMap(p => (p.c.ms || []).map(m => ({ card: p.c.name, milestone: m.label, yearly_spend_needed: m.at, your_yearly_spend_on_card: Math.round(p.cnt || 0) }))).slice(0, 8) };
+  }
+  if (name === 'points_guide') {
+    const q = normQ(input.program || input.card || ''); const c = findCard(q);
+    const key = c && XFER[c.cur] ? c.cur : Object.keys(XFER).find(k => normQ(k) === q || normQ(XFER[k].label).includes(q));
+    const X = key ? XFER[key] : null, cu = CUR[key || (c && c.cur)];
+    if (!X && !cu) return { error: 'No transfer data for that card or points programme.' };
+    return { programme: cu ? cu.label : key, value_per_point: cu ? { plain: cu.simple, savvy: cu.savvy, best: cu.max, how: cu.how } : null,
+      transfers: X ? { cards: X.label, how_to: X.how, time: X.time, limit: X.cap || '', partners: (X.partners || []).map(p => ({ partner: p.p, alliance: p.al, ratio: `${p.a} point${p.a > 1 ? 's' : ''} : ${p.b}`, rating: p.v, note: p.note || '' })) } : 'No airline or hotel transfers for this card.' };
   }
   return { error: 'Unknown tool' };
 }
 // planner facts sent with each AI question, so the model needs no extra round trip to read them
 function askContext() { const p = askTool('get_profile'); return `\n\n[Planner data, for your answer only: ${JSON.stringify({ monthly_spends: p.monthly_spends, cards_held: p.cards_held, point_values: S.val })}]`; }
-const SHOW_TOOLS = ['best_for_merchant', 'recommend_cards', 'propose_spends'];
+const SHOW_TOOLS = ['best_for_merchant', 'recommend_cards', 'propose_spends', 'best_for_category'];
 async function askAI(text) {
   const cfg = await askConfig(); if (!cfg) return false; const url = cfg.url;
   ASK.msgs.push({ role: 'user', content: text + askContext() });
@@ -7306,13 +7486,15 @@ async function askAI(text) {
     const txt = blocks.filter(b => b.type === 'text').map(b => b.text).join('\n').trim();
     if (txt) askAddLog('bot', '<p>' + esc(txt).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n{2,}/g, '</p><p>').replace(/\n/g, '<br>') + '</p>');
     const uses = blocks.filter(b => b.type === 'tool_use');
-    if (!uses.length || res.stop_reason !== 'tool_use') return true;
+    if (!txt && !uses.length) { askAddLog('bot', askLocal(text)); return true; }
+    if (!uses.length || res.stop_reason !== 'tool_use') { (ASK.ctx || (ASK.ctx = {})).kind = 'ai'; return true; }
     ASK.msgs.push({ role: 'user', content: uses.map(u => ({ type: 'tool_result', tool_use_id: u.id, content: JSON.stringify(askTool(u.name, u.input)) })) });
     // answers the planner can show itself are drawn at once, with no second AI round
     if (uses.every(u => SHOW_TOOLS.includes(u.name))) {
       uses.forEach(u => {
-        if (u.name === 'best_for_merchant') { const m = findMerchants((u.input || {}).merchant || '')[0]; if (m) askAddLog('bot', askMerchantHTML(m, Math.min(MAX_INPUT, Math.round(+(u.input || {}).amount || 5000)))); }
+        if (u.name === 'best_for_merchant') { const m = askMer((u.input || {}).merchant || '') || findMerchants((u.input || {}).merchant || '')[0]; if (m) askAddLog('bot', askMerchantHTML(m, Math.min(MAX_INPUT, Math.round(+(u.input || {}).amount || 5000)))); }
         if (u.name === 'recommend_cards') askAddLog('bot', askRecoHTML(false));
+        if (u.name === 'best_for_category') { const cat = CATN[(u.input || {}).category] ? u.input.category : askCat((u.input || {}).category || ''); if (cat) askAddLog('bot', askCatHTML(cat, Math.min(MAX_INPUT, Math.round(+(u.input || {}).monthly_amount || spendOf(cat) || 10000)))); }
       });
       ASK.msgs.push({ role: 'assistant', content: [{ type: 'text', text: 'Shown the planner result above.' }] });
       return true;
@@ -7333,7 +7515,8 @@ async function askSend(text) {
   askAddLog('me', '<p>' + esc(text) + '</p>');
   track('ask_msg');
   const quick = askRoute(text);
-  if (quick) { askTyping(true); setTimeout(() => { askTyping(false); askAddLog('bot', quick); }, reduced() ? 0 : 450); return; }
+  if (quick) { ASK.msgs.push({ role: 'user', content: askRedact(text) }, { role: 'assistant', content: [{ type: 'text', text: '[Shown by the planner] ' + askPlain(quick).slice(0, 700) }] }); askTyping(true); setTimeout(() => { askTyping(false); askAddLog('bot', quick); }, reduced() ? 0 : 450); return; }
+  text = askRedact(text);
   ASK.busy = true; const sb = $('.aw-send'); if (sb) sb.disabled = true; askTyping(true);
   try { const done = await askAI(text); if (!done) askAddLog('bot', askLocal(text)); }
   catch (e) { askAddLog('bot', askLocal(text)); }

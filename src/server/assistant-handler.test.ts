@@ -12,6 +12,44 @@ const request = () => new Request("https://vybemoney.co.in/api/public/assistant"
 });
 
 describe("planner assistant provider settings", () => {
+  it("offers all five new tools with their required input parameters", async () => {
+    vi.stubEnv("PROVIDERS", "gemini-lite");
+    vi.stubEnv("GEMINI_API_KEY", "test-key");
+    let tools: any[] = [];
+    vi.stubGlobal("fetch", vi.fn(async (_url, init) => {
+      tools = JSON.parse(init.body).tools;
+      return Response.json({ choices: [{ message: { content: "Test reply" } }] });
+    }));
+    expect((await handleAssistant(request())).status).toBe(200);
+    for (const [name, required] of [
+      ["best_for_category", ["category"]],
+      ["compare_cards", ["cards"]],
+      ["find_cards", ["need"]],
+      ["wallet_report", undefined],
+      ["points_guide", ["program"]],
+    ]) {
+      const tool = tools.find(t => t.function.name === name);
+      expect(tool).toBeDefined();
+      expect(tool.function.parameters?.required).toEqual(required);
+    }
+  });
+
+  it("allows the temporary visitor limit of 600 and blocks 601", async () => {
+    vi.stubEnv("PROVIDERS", "none");
+    rpc.mockResolvedValueOnce({ data: [{ mine: 600, total: 5000 }], error: null });
+    expect((await handleAssistant(request())).status).toBe(502);
+    rpc.mockResolvedValueOnce({ data: [{ mine: 601, total: 5000 }], error: null });
+    expect((await handleAssistant(request())).status).toBe(429);
+  });
+
+  it("allows the temporary total limit of 5000 and blocks 5001", async () => {
+    vi.stubEnv("PROVIDERS", "none");
+    rpc.mockResolvedValueOnce({ data: [{ mine: 1, total: 5000 }], error: null });
+    expect((await handleAssistant(request())).status).toBe(502);
+    rpc.mockResolvedValueOnce({ data: [{ mine: 1, total: 5001 }], error: null });
+    expect((await handleAssistant(request())).status).toBe(429);
+  });
+
   it("assigns different IDs to different network addresses and respects header priority", async () => {
     vi.stubEnv("PROVIDERS", "none"); vi.stubEnv("ASSIST_SALT", "test-only-salt");
     const send = async (headers: Record<string, string>) => {
