@@ -62,4 +62,4 @@ Rules: no contact page; modelled benchmark labelled; QA at 390/768/1024/1440 eac
 
 ## Current planner instructions update
 - [x] Replace owner planner exactly and only replace assistant SYSTEM/TOOLS from index-4.ts.
-- [ ] Verify planner and assistant, publish, then clear today's assist_usage.
+- [x] Verify planner and assistant, request publishing, then clear today's assist_usage.
