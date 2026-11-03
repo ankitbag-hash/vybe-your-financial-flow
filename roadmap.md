@@ -63,3 +63,4 @@ Rules: no contact page; modelled benchmark labelled; QA at 390/768/1024/1440 eac
 ## Current planner instructions update
 - [x] Replace owner planner exactly and only replace assistant SYSTEM/TOOLS from index-4.ts.
 - [x] Verify planner and assistant, request publishing, then clear today's assist_usage.
+- [x] Serve owner's latest planner upload (creditcardplanner-index_4.html, 1,025,271 bytes, fdf1264d…) verbatim; both planner URLs byte-identical; assist.json untouched; desktop/mobile render clean with no overflow or page errors; Rupi answered live with card details; fare search returns 200 with 25 itineraries. Root-level /assist.json 404 is pre-existing relative-fetch behavior, graceful fallback.
