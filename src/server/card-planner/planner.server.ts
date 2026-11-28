@@ -35,6 +35,7 @@ export const json = (body: unknown, status = 200, extra: Record<string, string> 
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": "no-store", ...extra } });
 
 // ---------- visitor pass (HMAC, 30 minutes, tied to the browser's user agent) ----------
+// CARD_PLANNER_PASS_SECRET is set in the host's environment settings (Netlify), never in code.
 function passKey(): Buffer {
   const own = process.env.CARD_PLANNER_PASS_SECRET;
   if (own) return Buffer.from(own);
