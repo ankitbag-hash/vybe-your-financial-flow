@@ -8,9 +8,9 @@ export const Route = createFileRoute("/api/public/card-planner/session")({
       POST: async ({ request }) => {
         const P = await import("@/server/card-planner/planner.server");
         if (!P.originOk(request)) return P.json({ error: "Not allowed" }, 403);
-        const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-        if (!(await P.rateOk(supabaseAdmin as any, "cp:s:" + P.ipKey(request), 3600, 60))) return P.json({ error: "Too many requests. Please try again later." }, 429);
         try {
+          const db = await P.serverDb();
+          if (!(await P.rateOk(db, "cp:s:" + P.ipKey(request), 3600, 60))) return P.json({ error: "Too many requests. Please try again later." }, 429);
           return P.json({ ...P.issuePass(request), sb: P.sbPublic() });
         } catch (e) {
           console.error("card-planner session", e);

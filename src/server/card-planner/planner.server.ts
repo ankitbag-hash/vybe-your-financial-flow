@@ -39,7 +39,7 @@ function passKey(): Buffer {
   const own = process.env.CARD_PLANNER_PASS_SECRET;
   if (own) return Buffer.from(own);
   const base = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!base) throw new Error("No secret available for card planner passes");
+  if (!base) throw new Error("card-planner: set CARD_PLANNER_PASS_SECRET");
   return createHmac("sha256", base).update("vybemoney/card-planner/pass/v1").digest();
 }
 const PASS_TTL = 30 * 60;
@@ -58,6 +58,22 @@ export function checkPass(req: Request): string | null {
   const want = createHmac("sha256", passKey()).update(`v1.${m[1]}.${m[2]}.` + h(req.headers.get("user-agent") || "")).digest("base64url").slice(0, 32);
   const a = Buffer.from(want), b = Buffer.from(m[3]);
   return a.length === b.length && timingSafeEqual(a, b) ? m[2] : null;
+}
+
+// ---------- server database (optional: null when the host has no Supabase variables) ----------
+let warned = false;
+export async function serverDb(): Promise<Db | null> {
+  try {
+    if (process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY) {
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      return supabaseAdmin as unknown as Db;
+    }
+  } catch (e) {
+    console.error("card-planner serverDb", e instanceof Error ? e.message : e);
+    return null;
+  }
+  if (!warned) { warned = true; console.warn("card-planner: server database not configured; using bundled data and per-instance rate limits"); }
+  return null;
 }
 
 // ---------- rate limits: shared across server instances through the database, with a local fallback ----------
@@ -82,27 +98,37 @@ export async function rateOk(db: Db | null, key: string, windowS: number, max: n
 type Dataset = { names: string[]; data: Record<string, unknown> };
 let ds: { version: string; set: Dataset; text: string; at: number } | null = null;
 const DS_TTL = 10 * 60 * 1000;
+const DS_FALLBACK_TTL = 60 * 1000;
 export async function getDataset(db: Db | null): Promise<{ version: string; set: Dataset; text: string }> {
   if (ds && Date.now() - ds.at < DS_TTL) return ds;
   let row: { version: string; dataset: Dataset } | null = null;
+  let fallback = false;
   if (db) {
-    const { data, error } = await db.from("card_planner_data").select("version,dataset").eq("active", true).maybeSingle();
-    if (error) throw new Error("card data: " + error.message);
-    row = data;
-    // First run, or this build carries a newer data set: store it in the database and make it the active version.
-    if (!row || row.version < DATASET_VERSION) {
-      const seed = JSON.parse(DATASET_SEED) as Dataset;
-      const sha = createHash("sha256").update(DATASET_SEED).digest("hex");
-      const { error: e1 } = await db.from("card_planner_data").upsert({ version: DATASET_VERSION, dataset: seed, sha256: sha, active: false, note: "build " + BUILD_ID }, { onConflict: "version" });
-      if (e1) throw new Error("card data seed: " + e1.message);
-      const { error: e2 } = await db.rpc("card_planner_data_activate", { p_version: DATASET_VERSION });
-      if (e2) throw new Error("card data activate: " + e2.message);
-      row = { version: DATASET_VERSION, dataset: seed };
+    try {
+      const { data, error } = await db.from("card_planner_data").select("version,dataset").eq("active", true).maybeSingle();
+      if (error) throw new Error("card data: " + error.message);
+      row = data;
+      // First run, or this build carries a newer data set: store it in the database and make it the active version.
+      if (!row || row.version < DATASET_VERSION) {
+        const seed = JSON.parse(DATASET_SEED) as Dataset;
+        const sha = createHash("sha256").update(DATASET_SEED).digest("hex");
+        const { error: e1 } = await db.from("card_planner_data").upsert({ version: DATASET_VERSION, dataset: seed, sha256: sha, active: false, note: "build " + BUILD_ID }, { onConflict: "version" });
+        if (e1) throw new Error("card data seed: " + e1.message);
+        const { error: e2 } = await db.rpc("card_planner_data_activate", { p_version: DATASET_VERSION });
+        if (e2) throw new Error("card data activate: " + e2.message);
+        row = { version: DATASET_VERSION, dataset: seed };
+      }
+    } catch (e) {
+      console.error("card-planner dataset", e instanceof Error ? e.message : e);
+      row = { version: DATASET_VERSION, dataset: JSON.parse(DATASET_SEED) };
+      fallback = true;
     }
   } else {
     row = { version: DATASET_VERSION, dataset: JSON.parse(DATASET_SEED) };
   }
-  ds = { version: row!.version, set: row!.dataset, text: JSON.stringify(row!.dataset.data), at: Date.now() };
+  // a fallback copy is kept for 60 seconds only, so the database is retried soon
+  const at = fallback ? Date.now() - DS_TTL + DS_FALLBACK_TTL : Date.now();
+  ds = { version: row!.version, set: row!.dataset, text: JSON.stringify(row!.dataset.data), at };
   eng = null; rt = null;
   return ds;
 }
@@ -179,10 +205,14 @@ export async function search(db: Db | null, cfg: Record<string, unknown>) {
 }
 // Public Supabase settings for the optional sign-in (the publishable key is meant for browsers).
 export function sbPublic(): { url: string; key: string } | null {
+  try {
   // the browser must talk to the same Supabase address as the main site's sign-in, so prefer the browser-facing values
   const env = (import.meta as any).env || {};
   const url = env.VITE_SUPABASE_URL || process.env.VITE_SUPABASE_URL || process.env.SUPABASE_URL;
   const key = env.VITE_SUPABASE_PUBLISHABLE_KEY || process.env.VITE_SUPABASE_PUBLISHABLE_KEY || process.env.SUPABASE_PUBLISHABLE_KEY;
   return url && key ? { url, key } : null;
+  } catch {
+    return null;
+  }
 }
 export const refFor = (nonce: string, ip: string) => h(nonce + "|" + ip, 10);
