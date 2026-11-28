@@ -103,7 +103,7 @@ function clean(messages: unknown) {
 
 export async function handleAssistant(req: Request): Promise<Response> {
   const origin = req.headers.get("origin") || "";
-  const ok = ALLOWED.includes(origin) || /^https:\/\/[a-z0-9-]+\.lovable\.app$/.test(origin);
+  const ok = ALLOWED.includes(origin) || /^https:\/\/[a-z0-9-]*d37612c4-226d-45e4-913b-12f76c89a83d[a-z0-9_-]*\.(lovable\.app|lovableproject\.com)$/.test(origin);
   const cors = { "Access-Control-Allow-Origin": ok ? origin : ALLOWED[0], "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "content-type", Vary: "Origin" };
   if (req.method === "OPTIONS") return new Response(null, { headers: cors });
   if (req.method !== "POST" || !ok) return json({ error: "not allowed" }, 403, cors);

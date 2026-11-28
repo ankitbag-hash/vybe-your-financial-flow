@@ -8,7 +8,7 @@ import { createFileRoute } from "@tanstack/react-router";
  * Ignav bills only successful (HTTP 200) calls, including cache hits on their side.
  */
 const IGNAV = "https://ignav.com/api";
-const ALLOWED_HOSTS = [/(^|\.)vybemoney\.co\.in$/, /\.lovable\.app$/, /^localhost$/, /^127\.0\.0\.1$/];
+const ALLOWED_HOSTS = [/(^|\.)vybemoney\.co\.in$/, /^[a-z0-9-]*d37612c4-226d-45e4-913b-12f76c89a83d[a-z0-9_-]*\.(lovable\.app|lovableproject\.com)$/, /^localhost$/, /^127\.0\.0\.1$/];
 const SEARCH_TTL_MS = 10 * 60 * 1000; // identical fare searches reuse results for 10 minutes
 const AIRPORT_TTL_MS = 24 * 60 * 60 * 1000;
 const LINKS_TTL_MS = 10 * 60 * 1000;
@@ -61,6 +61,39 @@ function allowVisitor(ip: string) {
   list.push(now); hits.set(ip, list);
   return "";
 }
+async function visitorKey(ip: string) {
+  const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(ip + (process.env.ASSIST_SALT || "")));
+  return Array.from(new Uint8Array(d)).map((x) => x.toString(16).padStart(2, "0")).join("");
+}
+// Shared limit across server instances; returns null when the database is unreachable.
+async function rateHit(p_key: string, p_window_s: number, p_max: number): Promise<boolean | null> {
+  try {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data, error } = await (supabaseAdmin as any).rpc("api_rate_hit", { p_key, p_window_s, p_max });
+    if (error || typeof data !== "boolean") return null;
+    return data;
+  } catch {
+    return null;
+  }
+}
+const TOO_MANY = "Too many searches in the last hour. Please wait a little and try again.";
+async function sharedPaid(ip: string, calls: number) {
+  const v = "ff:v:" + (await visitorKey(ip));
+  for (let i = 0; i < calls; i++) {
+    const day = await rateHit("ff:day", 86400, DAILY_CAP);
+    if (day === null) return allowPaid(ip) || (i + 1 < calls ? allowPaid(ip) : "");
+    if (!day) return "Live fares have reached today's limit. Please try again tomorrow.";
+    const per = await rateHit(v, 3600, PER_IP_PER_HOUR);
+    if (per === null) return allowPaid(ip) || (i + 1 < calls ? allowPaid(ip) : "");
+    if (!per) return TOO_MANY;
+  }
+  return "";
+}
+async function sharedVisitor(ip: string) {
+  const per = await rateHit("ff:v:" + (await visitorKey(ip)), 3600, PER_IP_PER_HOUR);
+  if (per === null) return allowVisitor(ip);
+  return per ? "" : TOO_MANY;
+}
 const TP_TTL_MS = 60 * 60 * 1000;
 const isIata = (v: unknown) => typeof v === "string" && /^[A-Z]{3}$/.test(v);
 function isDate(v: unknown) {
@@ -98,13 +131,26 @@ export const Route = createFileRoute("/api/public/flight-fares")({
         try { b = await request.json(); } catch { return json({ error: "Bad request" }, 400); }
         const action = b && b.action;
 
+        if (action === "event") {
+          const name = String(b.name || "").slice(0, 32);
+          if (!/^[a-z0-9_-]{1,32}$/.test(name)) return json({ error: "Bad request" }, 400);
+          try {
+            const ok = await rateHit("ev:" + (await visitorKey(clientIp(request))), 86400, 200);
+            if (ok) {
+              const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+              await (supabaseAdmin as any).rpc("card_planner_event_hit", { p_name: name });
+            }
+          } catch { /* never break the page */ }
+          return new Response(null, { status: 204 });
+        }
+
         if (action === "tpprices") {
           const { origin, destination, month } = b;
           if (!isIata(origin) || !isIata(destination) || typeof month !== "string" || !/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) return json({ error: "Bad request" }, 400);
           const ck = `tp:${origin}:${destination}:${month}`;
           const c = cache.get(ck);
           if (c && Date.now() - c.at < c.ttl) return json(c.body);
-          const block = allowVisitor(clientIp(request));
+          const block = await sharedVisitor(clientIp(request));
           if (block) return json({ error: block }, 429);
           const token = process.env.TRAVELPAYOUTS_TOKEN;
           if (!token) return json({ prices: [] });
@@ -151,7 +197,7 @@ export const Route = createFileRoute("/api/public/flight-fares")({
             const c = cache.get(ck);
             if (c && Date.now() - c.at < c.ttl) return json(c.body);
             const ip = clientIp(request);
-            const block = allowPaid(ip) || allowPaid(ip); // two paid calls per search
+            const block = await sharedPaid(ip, 2); // two paid calls per search
             if (block) return json({ error: block }, 429);
             const path = return_date ? "/fares/round-trip" : "/fares/one-way";
             const run = async (p: Record<string, unknown>) => {
@@ -189,7 +235,7 @@ export const Route = createFileRoute("/api/public/flight-fares")({
             const ck = "l:" + id;
             const c = cache.get(ck);
             if (c && Date.now() - c.at < c.ttl) return json(c.body);
-            const block = allowPaid(clientIp(request));
+            const block = await sharedPaid(clientIp(request), 1);
             if (block) return json({ error: block }, 429);
             const r = await ignav("/fares/booking-links", { method: "POST", body: JSON.stringify({ ignav_id: id }) }, key);
             if (r.status !== 200) return json({ error: friendly(r.status) }, 502);

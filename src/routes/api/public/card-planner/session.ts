@@ -1,0 +1,22 @@
+import { createFileRoute } from "@tanstack/react-router";
+
+// Issues a short-lived visitor pass for the credit card planner. The pass unlocks the planner runtime and the
+// optimiser search for 30 minutes in this browser. No sign-in; nothing about the visitor is stored.
+export const Route = createFileRoute("/api/public/card-planner/session")({
+  server: {
+    handlers: {
+      POST: async ({ request }) => {
+        const P = await import("@/server/card-planner/planner.server");
+        if (!P.originOk(request)) return P.json({ error: "Not allowed" }, 403);
+        const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+        if (!(await P.rateOk(supabaseAdmin as any, "cp:s:" + P.ipKey(request), 3600, 60))) return P.json({ error: "Too many requests. Please try again later." }, 429);
+        try {
+          return P.json(P.issuePass(request));
+        } catch (e) {
+          console.error("card-planner session", e);
+          return P.json({ error: "Unavailable" }, 503);
+        }
+      },
+    },
+  },
+});

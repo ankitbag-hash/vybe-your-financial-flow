@@ -1,0 +1,178 @@
+// Card planner server: serves the card data (from Supabase) and the engine, and runs the optimiser search.
+// Nothing here is sent to the browser except through the routes below, which need a short-lived visitor pass.
+// Server-only module: import it with `await import()` inside route handlers.
+import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
+import { ENGINE_FULL, ENGINE_CLIENT, UI_CLIENT, BUILD_ID } from "./bundle.server";
+import { DATASET_SEED, DATASET_VERSION } from "./dataset-seed.server";
+
+type Db = { from: (t: string) => any; rpc: (f: string, a: Record<string, unknown>) => any };
+
+// ---------- request checks ----------
+const PROJECT = "d37612c4-226d-45e4-913b-12f76c89a83d";
+const ORIGIN_RE = new RegExp(
+  "^https://((www\\.)?vybemoney\\.co\\.in|[a-z0-9-]*" + PROJECT + "[a-z0-9_-]*\\.(lovable\\.app|lovableproject\\.com))$|^http://(localhost|127\\.0\\.0\\.1)(:\\d+)?$",
+);
+export function originOk(req: Request): boolean {
+  const o = req.headers.get("origin");
+  if (o) return ORIGIN_RE.test(o);
+  const site = req.headers.get("sec-fetch-site");
+  if (site && site !== "same-origin") return false;
+  const ref = req.headers.get("referer") || "";
+  try { return ORIGIN_RE.test(new URL(ref).origin); } catch { return false; }
+}
+export function clientIp(req: Request): string {
+  return (
+    req.headers.get("x-nf-client-connection-ip") ||
+    req.headers.get("cf-connecting-ip") ||
+    (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() ||
+    "unknown"
+  );
+}
+const h = (s: string, n = 16) => createHash("sha256").update(s).digest("hex").slice(0, n);
+// rate-limit and reference keys use a salted hash of the address, never the address itself
+export const ipKey = (req: Request) => h(clientIp(req) + "|" + (process.env.ASSIST_SALT || "vybemoney-card-planner"), 16);
+export const json = (body: unknown, status = 200, extra: Record<string, string> = {}) =>
+  new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": "no-store", ...extra } });
+
+// ---------- visitor pass (HMAC, 30 minutes, tied to the browser's user agent) ----------
+function passKey(): Buffer {
+  const own = process.env.CARD_PLANNER_PASS_SECRET;
+  if (own) return Buffer.from(own);
+  const base = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!base) throw new Error("No secret available for card planner passes");
+  return createHmac("sha256", base).update("vybemoney/card-planner/pass/v1").digest();
+}
+const PASS_TTL = 30 * 60;
+export function issuePass(req: Request): { pass: string; exp: number } {
+  const exp = Math.floor(Date.now() / 1000) + PASS_TTL;
+  const nonce = randomBytes(9).toString("base64url");
+  const body = `v1.${exp}.${nonce}`;
+  const sig = createHmac("sha256", passKey()).update(body + "." + h(req.headers.get("user-agent") || "")).digest("base64url").slice(0, 32);
+  return { pass: `${body}.${sig}`, exp };
+}
+export function checkPass(req: Request): string | null {
+  const p = req.headers.get("x-vm-pass") || "";
+  const m = /^v1\.(\d{10})\.([A-Za-z0-9_-]{12})\.([A-Za-z0-9_-]{32})$/.exec(p);
+  if (!m) return null;
+  if (+m[1] < Date.now() / 1000) return null;
+  const want = createHmac("sha256", passKey()).update(`v1.${m[1]}.${m[2]}.` + h(req.headers.get("user-agent") || "")).digest("base64url").slice(0, 32);
+  const a = Buffer.from(want), b = Buffer.from(m[3]);
+  return a.length === b.length && timingSafeEqual(a, b) ? m[2] : null;
+}
+
+// ---------- rate limits: shared across server instances through the database, with a local fallback ----------
+const local = new Map<string, number[]>();
+function localHit(key: string, windowS: number, max: number) {
+  const now = Date.now(), list = (local.get(key) || []).filter((t) => now - t < windowS * 1000);
+  list.push(now); local.set(key, list);
+  if (local.size > 5000) local.clear();
+  return list.length <= max;
+}
+export async function rateOk(db: Db | null, key: string, windowS: number, max: number): Promise<boolean> {
+  if (db) {
+    try {
+      const { data, error } = await db.rpc("api_rate_hit", { p_key: key, p_window_s: windowS, p_max: max });
+      if (!error && typeof data === "boolean") return data;
+    } catch { /* fall back to this instance's own count */ }
+  }
+  return localHit(key, windowS, max);
+}
+
+// ---------- the card data set, kept in Supabase (table card_planner_data) ----------
+type Dataset = { names: string[]; data: Record<string, unknown> };
+let ds: { version: string; set: Dataset; text: string; at: number } | null = null;
+const DS_TTL = 10 * 60 * 1000;
+export async function getDataset(db: Db | null): Promise<{ version: string; set: Dataset; text: string }> {
+  if (ds && Date.now() - ds.at < DS_TTL) return ds;
+  let row: { version: string; dataset: Dataset } | null = null;
+  if (db) {
+    const { data, error } = await db.from("card_planner_data").select("version,dataset").eq("active", true).maybeSingle();
+    if (error) throw new Error("card data: " + error.message);
+    row = data;
+    // First run, or this build carries a newer data set: store it in the database and make it the active version.
+    if (!row || row.version < DATASET_VERSION) {
+      const seed = JSON.parse(DATASET_SEED) as Dataset;
+      const sha = createHash("sha256").update(DATASET_SEED).digest("hex");
+      const { error: e1 } = await db.from("card_planner_data").upsert({ version: DATASET_VERSION, dataset: seed, sha256: sha, active: false, note: "build " + BUILD_ID }, { onConflict: "version" });
+      if (e1) throw new Error("card data seed: " + e1.message);
+      const { error: e2 } = await db.rpc("card_planner_data_activate", { p_version: DATASET_VERSION });
+      if (e2) throw new Error("card data activate: " + e2.message);
+      row = { version: DATASET_VERSION, dataset: seed };
+    }
+  } else {
+    row = { version: DATASET_VERSION, dataset: JSON.parse(DATASET_SEED) };
+  }
+  ds = { version: row!.version, set: row!.dataset, text: JSON.stringify(row!.dataset.data), at: Date.now() };
+  eng = null; rt = null;
+  return ds;
+}
+function hydrate(v: any): any {
+  if (Array.isArray(v)) return v.map((x) => (x && x.$u === 1 && Object.keys(x).length === 1 ? undefined : hydrate(x)));
+  if (v && typeof v === "object") {
+    if (Array.isArray(v.$re) && Object.keys(v).length === 1) return new RegExp(v.$re[0], v.$re[1]);
+    if ((v.$inf === 1 || v.$inf === -1) && Object.keys(v).length === 1) return v.$inf * Infinity;
+    const o: Record<string, unknown> = {};
+    for (const k of Object.keys(v)) o[k] = hydrate(v[k]);
+    return o;
+  }
+  return v;
+}
+// The same function as text, sent to the browser (kept literal so bundling cannot change it).
+const HYDRATE_SRC = "function(v){if(Array.isArray(v))return v.map(function(x){return x&&x.$u===1&&Object.keys(x).length===1?undefined:__VMH(x)});if(v&&typeof v===\"object\"){if(Array.isArray(v.$re)&&Object.keys(v).length===1)return new RegExp(v.$re[0],v.$re[1]);if((v.$inf===1||v.$inf===-1)&&Object.keys(v).length===1)return v.$inf*Infinity;var o={};for(var k of Object.keys(v))o[k]=__VMH(v[k]);return o}return v}";
+
+// ---------- the engine on the server ----------
+let eng: { version: string; ENG: any } | null = null;
+async function getEngine(db: Db | null) {
+  const d = await getDataset(db);
+  if (eng && eng.version === d.version) return eng.ENG;
+  const data = hydrate(JSON.parse(d.text));
+  const names = d.set.names;
+  // eslint-disable-next-line @typescript-eslint/no-implied-eval
+  const ENG = new Function(...names, ENGINE_FULL + "\nreturn ENG;")(...names.map((n) => data[n]));
+  eng = { version: d.version, ENG };
+  return ENG;
+}
+
+// ---------- the runtime sent to a browser with a valid pass ----------
+let rt: { version: string; head: string; tail: string } | null = null;
+export async function runtimeFor(db: Db | null, ref: string): Promise<string> {
+  const d = await getDataset(db);
+  if (!rt || rt.version !== d.version) {
+    const names = d.set.names;
+    const head = "/*! VybeMoney Credit Card Planner. (c) VybeMoney. Card data and engine licensed for use on vybemoney.co.in only; copying is not permitted. build " + BUILD_ID + " data " + d.version + " ref ";
+    const tail =
+      " */\nconst __VMH=" + HYDRATE_SRC + ";\n" +
+      "const __VMD=__VMH(" + d.text + ");\n" +
+      "const " + names.map((n) => `${n}=__VMD[${JSON.stringify(n)}]`).join(",") + ";\n" +
+      ENGINE_CLIENT + "\n" + UI_CLIENT + "\n";
+    rt = { version: d.version, head, tail };
+  }
+  return rt.head + ref + rt.tail.replace("const __VMD=", `const __VM_REF=${JSON.stringify(ref)};const __VMD=`);
+}
+
+// ---------- optimiser search ----------
+const KEYS = ["elig", "feeCap", "gates", "held", "inc", "jewelBrand", "ltf", "max", "merchant", "opts", "prime", "pump", "pv", "spend", "stays", "mode", "val", "hdfcRel"];
+// Wider than the browser search: a bigger first pass plus a swap-and-add refinement with the full yearly scorer.
+const WIDE = { keep: 60, beam: 120, push: 12, refine: 3, iters: 3, ms: 2500, top: 60 };
+const cache = new Map<string, unknown>();
+export function cleanCfg(raw: any): Record<string, unknown> | null {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  const o: Record<string, any> = {};
+  for (const k of KEYS) if (raw[k] !== undefined) o[k] = raw[k];
+  if (!Array.isArray(o.held) || o.held.length > 40 || !o.held.every((x: unknown) => typeof x === "string" && x.length < 40)) return null;
+  if (!o.spend || typeof o.spend !== "object") return null;
+  for (const k of Object.keys(o.spend)) { const v = +o.spend[k]; o.spend[k] = isFinite(v) ? Math.max(0, Math.min(5e6, v)) : 0; }
+  o.max = Math.max(1, Math.min(6, Math.round(+o.max || 5)));
+  return o;
+}
+export async function search(db: Db | null, cfg: Record<string, unknown>) {
+  const ENG = await getEngine(db);
+  const key = h(ds!.version + JSON.stringify(cfg), 32);
+  if (cache.has(key)) { const v = cache.get(key); cache.delete(key); cache.set(key, v); return v; }
+  const f = ENG.search(Object.assign(JSON.parse(JSON.stringify(cfg)), { __w: WIDE }));
+  const out = { sList: f.sList, aList: f.aList };
+  cache.set(key, out);
+  if (cache.size > 400) cache.delete(cache.keys().next().value as string);
+  return out;
+}
+export const refFor = (nonce: string, ip: string) => h(nonce + "|" + ip, 10);

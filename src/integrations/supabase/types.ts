@@ -7,13 +7,26 @@ export type Json =
   | Json[]
 
 export type Database = {
-  // Allows to automatically instantiate createClient with right options
-  // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
-  __InternalSupabase: {
-    PostgrestVersion: "14.5"
-  }
   public: {
     Tables: {
+      api_rate: {
+        Row: {
+          bucket: string
+          key: string
+          n: number
+        }
+        Insert: {
+          bucket: string
+          key: string
+          n?: number
+        }
+        Update: {
+          bucket?: string
+          key?: string
+          n?: number
+        }
+        Relationships: []
+      }
       ask_messages: {
         Row: {
           created_at: string
@@ -91,6 +104,51 @@ export type Database = {
           day?: string
           n?: number
           visitor?: string
+        }
+        Relationships: []
+      }
+      card_planner_data: {
+        Row: {
+          active: boolean
+          created_at: string
+          dataset: Json
+          note: string | null
+          sha256: string
+          version: string
+        }
+        Insert: {
+          active?: boolean
+          created_at?: string
+          dataset: Json
+          note?: string | null
+          sha256: string
+          version: string
+        }
+        Update: {
+          active?: boolean
+          created_at?: string
+          dataset?: Json
+          note?: string | null
+          sha256?: string
+          version?: string
+        }
+        Relationships: []
+      }
+      card_planner_events: {
+        Row: {
+          day: string
+          n: number
+          name: string
+        }
+        Insert: {
+          day: string
+          n?: number
+          name: string
+        }
+        Update: {
+          day?: string
+          n?: number
+          name?: string
         }
         Relationships: []
       }
@@ -264,6 +322,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      api_rate_hit: {
+        Args: { p_key: string; p_max: number; p_window_s: number }
+        Returns: boolean
+      }
       assist_hit: {
         Args: { p_visitor: string }
         Returns: {
@@ -271,6 +333,11 @@ export type Database = {
           total: number
         }[]
       }
+      card_planner_data_activate: {
+        Args: { p_version: string }
+        Returns: undefined
+      }
+      card_planner_event_hit: { Args: { p_name: string }; Returns: undefined }
       digest_unsubscribe: { Args: { _token: string }; Returns: boolean }
       score_checks_this_week: { Args: never; Returns: number }
       score_percentile: {
@@ -412,3 +479,4 @@ export const Constants = {
     Enums: {},
   },
 } as const
+

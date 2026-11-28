@@ -55,6 +55,10 @@ export const Route = createFileRoute("/sitemap.xml")({
           changefreq: "weekly",
           priority: path === "/" ? "1.0" : "0.7",
         }));
+        // Standalone card planner is served with a trailing slash; list that canonical form once.
+        const cardPlannerIdx = entries.findIndex((e) => e.path === "/creditcardplanner");
+        if (cardPlannerIdx >= 0) entries.splice(cardPlannerIdx, 1);
+        entries.push({ path: "/creditcardplanner/", changefreq: "weekly", priority: "0.7" });
 
         const urls = entries.map((e) =>
           [

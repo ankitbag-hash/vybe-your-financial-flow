@@ -51,6 +51,9 @@ import { Route as AuthenticatedAskThreadIdRouteImport } from './routes/_authenti
 import { Route as ApiPublicAssistantRouteImport } from './routes/api/public/assistant'
 import { Route as ApiPublicDigestUnsubscribeRouteImport } from './routes/api/public/digest-unsubscribe'
 import { Route as ApiPublicFlightFaresRouteImport } from './routes/api/public/flight-fares'
+import { Route as ApiPublicCardPlannerRuntimeRouteImport } from './routes/api/public/card-planner/runtime'
+import { Route as ApiPublicCardPlannerSearchRouteImport } from './routes/api/public/card-planner/search'
+import { Route as ApiPublicCardPlannerSessionRouteImport } from './routes/api/public/card-planner/session'
 import { Route as ApiPublicHooksMonthlyDigestRouteImport } from './routes/api/public/hooks/monthly-digest'
 import { Route as ApiPublicOgCodeRouteImport } from './routes/api/public/og.$code'
 
@@ -265,6 +268,24 @@ const ApiPublicFlightFaresRoute = ApiPublicFlightFaresRouteImport.update({
   path: '/api/public/flight-fares',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicCardPlannerRuntimeRoute =
+  ApiPublicCardPlannerRuntimeRouteImport.update({
+    id: '/api/public/card-planner/runtime',
+    path: '/api/public/card-planner/runtime',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicCardPlannerSearchRoute =
+  ApiPublicCardPlannerSearchRouteImport.update({
+    id: '/api/public/card-planner/search',
+    path: '/api/public/card-planner/search',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicCardPlannerSessionRoute =
+  ApiPublicCardPlannerSessionRouteImport.update({
+    id: '/api/public/card-planner/session',
+    path: '/api/public/card-planner/session',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicHooksMonthlyDigestRoute =
   ApiPublicHooksMonthlyDigestRouteImport.update({
     id: '/api/public/hooks/monthly-digest',
@@ -319,6 +340,9 @@ export interface FileRoutesByFullPath {
   '/api/public/digest-unsubscribe': typeof ApiPublicDigestUnsubscribeRoute
   '/api/public/flight-fares': typeof ApiPublicFlightFaresRoute
   '/ask/': typeof AuthenticatedAskIndexRoute
+  '/api/public/card-planner/runtime': typeof ApiPublicCardPlannerRuntimeRoute
+  '/api/public/card-planner/search': typeof ApiPublicCardPlannerSearchRoute
+  '/api/public/card-planner/session': typeof ApiPublicCardPlannerSessionRoute
   '/api/public/hooks/monthly-digest': typeof ApiPublicHooksMonthlyDigestRoute
   '/api/public/og/$code': typeof ApiPublicOgCodeRoute
 }
@@ -364,6 +388,9 @@ export interface FileRoutesByTo {
   '/api/public/digest-unsubscribe': typeof ApiPublicDigestUnsubscribeRoute
   '/api/public/flight-fares': typeof ApiPublicFlightFaresRoute
   '/ask': typeof AuthenticatedAskIndexRoute
+  '/api/public/card-planner/runtime': typeof ApiPublicCardPlannerRuntimeRoute
+  '/api/public/card-planner/search': typeof ApiPublicCardPlannerSearchRoute
+  '/api/public/card-planner/session': typeof ApiPublicCardPlannerSessionRoute
   '/api/public/hooks/monthly-digest': typeof ApiPublicHooksMonthlyDigestRoute
   '/api/public/og/$code': typeof ApiPublicOgCodeRoute
 }
@@ -411,6 +438,9 @@ export interface FileRoutesById {
   '/api/public/digest-unsubscribe': typeof ApiPublicDigestUnsubscribeRoute
   '/api/public/flight-fares': typeof ApiPublicFlightFaresRoute
   '/_authenticated/ask/': typeof AuthenticatedAskIndexRoute
+  '/api/public/card-planner/runtime': typeof ApiPublicCardPlannerRuntimeRoute
+  '/api/public/card-planner/search': typeof ApiPublicCardPlannerSearchRoute
+  '/api/public/card-planner/session': typeof ApiPublicCardPlannerSessionRoute
   '/api/public/hooks/monthly-digest': typeof ApiPublicHooksMonthlyDigestRoute
   '/api/public/og/$code': typeof ApiPublicOgCodeRoute
 }
@@ -458,6 +488,9 @@ export interface FileRouteTypes {
     | '/api/public/digest-unsubscribe'
     | '/api/public/flight-fares'
     | '/ask/'
+    | '/api/public/card-planner/runtime'
+    | '/api/public/card-planner/search'
+    | '/api/public/card-planner/session'
     | '/api/public/hooks/monthly-digest'
     | '/api/public/og/$code'
   fileRoutesByTo: FileRoutesByTo
@@ -503,6 +536,9 @@ export interface FileRouteTypes {
     | '/api/public/digest-unsubscribe'
     | '/api/public/flight-fares'
     | '/ask'
+    | '/api/public/card-planner/runtime'
+    | '/api/public/card-planner/search'
+    | '/api/public/card-planner/session'
     | '/api/public/hooks/monthly-digest'
     | '/api/public/og/$code'
   id:
@@ -549,6 +585,9 @@ export interface FileRouteTypes {
     | '/api/public/digest-unsubscribe'
     | '/api/public/flight-fares'
     | '/_authenticated/ask/'
+    | '/api/public/card-planner/runtime'
+    | '/api/public/card-planner/search'
+    | '/api/public/card-planner/session'
     | '/api/public/hooks/monthly-digest'
     | '/api/public/og/$code'
   fileRoutesById: FileRoutesById
@@ -593,6 +632,9 @@ export interface RootRouteChildren {
   ApiPublicAssistantRoute: typeof ApiPublicAssistantRoute
   ApiPublicDigestUnsubscribeRoute: typeof ApiPublicDigestUnsubscribeRoute
   ApiPublicFlightFaresRoute: typeof ApiPublicFlightFaresRoute
+  ApiPublicCardPlannerRuntimeRoute: typeof ApiPublicCardPlannerRuntimeRoute
+  ApiPublicCardPlannerSearchRoute: typeof ApiPublicCardPlannerSearchRoute
+  ApiPublicCardPlannerSessionRoute: typeof ApiPublicCardPlannerSessionRoute
   ApiPublicHooksMonthlyDigestRoute: typeof ApiPublicHooksMonthlyDigestRoute
   ApiPublicOgCodeRoute: typeof ApiPublicOgCodeRoute
 }
@@ -893,6 +935,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicFlightFaresRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/card-planner/runtime': {
+      id: '/api/public/card-planner/runtime'
+      path: '/api/public/card-planner/runtime'
+      fullPath: '/api/public/card-planner/runtime'
+      preLoaderRoute: typeof ApiPublicCardPlannerRuntimeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/card-planner/search': {
+      id: '/api/public/card-planner/search'
+      path: '/api/public/card-planner/search'
+      fullPath: '/api/public/card-planner/search'
+      preLoaderRoute: typeof ApiPublicCardPlannerSearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/card-planner/session': {
+      id: '/api/public/card-planner/session'
+      path: '/api/public/card-planner/session'
+      fullPath: '/api/public/card-planner/session'
+      preLoaderRoute: typeof ApiPublicCardPlannerSessionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/hooks/monthly-digest': {
       id: '/api/public/hooks/monthly-digest'
       path: '/api/public/hooks/monthly-digest'
@@ -965,6 +1028,9 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicAssistantRoute: ApiPublicAssistantRoute,
   ApiPublicDigestUnsubscribeRoute: ApiPublicDigestUnsubscribeRoute,
   ApiPublicFlightFaresRoute: ApiPublicFlightFaresRoute,
+  ApiPublicCardPlannerRuntimeRoute: ApiPublicCardPlannerRuntimeRoute,
+  ApiPublicCardPlannerSearchRoute: ApiPublicCardPlannerSearchRoute,
+  ApiPublicCardPlannerSessionRoute: ApiPublicCardPlannerSessionRoute,
   ApiPublicHooksMonthlyDigestRoute: ApiPublicHooksMonthlyDigestRoute,
   ApiPublicOgCodeRoute: ApiPublicOgCodeRoute,
 }
