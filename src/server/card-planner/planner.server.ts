@@ -163,6 +163,8 @@ export function cleanCfg(raw: any): Record<string, unknown> | null {
   if (!o.spend || typeof o.spend !== "object") return null;
   for (const k of Object.keys(o.spend)) { const v = +o.spend[k]; o.spend[k] = isFinite(v) ? Math.max(0, Math.min(5e6, v)) : 0; }
   o.max = Math.max(1, Math.min(6, Math.round(+o.max || 5)));
+  // objects the engine reads without checking; a request that leaves them out gets the planner's defaults
+  for (const k of ["pv", "gates", "ltf", "opts", "stays", "elig"]) if (!o[k] || typeof o[k] !== "object" || Array.isArray(o[k])) o[k] = {};
   return o;
 }
 export async function search(db: Db | null, cfg: Record<string, unknown>) {
