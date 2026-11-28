@@ -65,9 +65,11 @@ function AccountPage() {
 
   async function wipeCloudData() {
     if (!userId) return;
-    if (!confirm("Delete all your cloud-synced planner data? This can't be undone.")) return;
+    if (!confirm("Delete all your cloud-synced planner data, including your card planner? This can't be undone.")) return;
     const { error } = await supabase.from("planner_state").delete().eq("user_id", userId);
     if (error) return toast.error(error.message);
+    const { error: cardError } = await supabase.from("card_planner_state").delete().eq("user_id", userId);
+    if (cardError) return toast.error(cardError.message);
     resetAll();
     toast.success("Cloud data cleared");
   }
@@ -133,7 +135,7 @@ function AccountPage() {
               onClick={wipeCloudData}
               className="rounded-lg border border-terracotta/40 text-terracotta px-4 py-2 text-sm hover:bg-terracotta/10 transition"
             >
-              Delete my planner data
+              Delete my planner data, including my card planner
             </button>
           </div>
         </div>

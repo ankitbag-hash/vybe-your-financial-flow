@@ -152,6 +152,27 @@ export type Database = {
         }
         Relationships: []
       }
+      card_planner_state: {
+        Row: {
+          data: Json
+          schema_version: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          data: Json
+          schema_version?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          data?: Json
+          schema_version?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       digest_optins: {
         Row: {
           active: boolean

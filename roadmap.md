@@ -1,4 +1,8 @@
 # Roadmap — Premium redesign (4 passes, stop for review after each)
+## Draft optional card planner account saving
+- [x] Copy six owner files verbatim, add private account storage, CSP, sign-in return and deletion support.
+- [x] Verify guest use, RLS, build and remove synthetic accounts; do not deploy.
+- [ ] Signed-in planner recognition and saving: supplied session returns a different Supabase URL from shared auth, leaving the planner signed out; exact supplied files require owner approval before correction.
 ## Standalone Card Planner and beta labels
 - [x] Add static planner mappings without touching owner-managed HTML or planner data (HTML supplied separately by owner)
 - [x] Add nav/footer beta copy and scoped homepage highlight; verify desktop/mobile

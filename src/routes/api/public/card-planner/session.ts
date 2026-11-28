@@ -11,7 +11,7 @@ export const Route = createFileRoute("/api/public/card-planner/session")({
         const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
         if (!(await P.rateOk(supabaseAdmin as any, "cp:s:" + P.ipKey(request), 3600, 60))) return P.json({ error: "Too many requests. Please try again later." }, 429);
         try {
-          return P.json(P.issuePass(request));
+          return P.json({ ...P.issuePass(request), sb: P.sbPublic() });
         } catch (e) {
           console.error("card-planner session", e);
           return P.json({ error: "Unavailable" }, 503);

@@ -29,6 +29,13 @@
       "when": 1795886819881,
       "tag": "0003_card_planner_data_rate_events",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1795887785636,
+      "tag": "0004_card_planner_account_state",
+      "breakpoints": true
     }
   ]
 }

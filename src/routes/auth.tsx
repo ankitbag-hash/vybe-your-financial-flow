@@ -41,11 +41,17 @@ function AuthPage() {
   // Redirect if already signed in
   useEffect(() => {
     supabase.auth.getUser().then(({ data }) => {
-      if (data.user) navigate({ to: safeRedirect(search.redirect) as string, replace: true });
+      if (data.user) {
+        const destination = safeRedirect(search.redirect);
+        if (destination.startsWith('/creditcardplanner')) window.location.assign(destination);
+        else navigate({ to: destination as string, replace: true });
+      }
     });
   }, [navigate, search.redirect]);
 
   const dest = safeRedirect(search.redirect);
+  const isCardPlanner = dest.startsWith('/creditcardplanner');
+  const emailRedirectTo = dest === '/' ? windowOrigin() : `${windowOrigin()}/auth?redirect=${encodeURIComponent(dest)}`;
 
   async function handleGoogle() {
     setLoading(true);
@@ -75,19 +81,20 @@ function AuthPage() {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) return toast.error(error.message);
         toast.success("Welcome back");
-        navigate({ to: dest as string, replace: true });
+        if (isCardPlanner) window.location.assign(dest);
+        else navigate({ to: dest as string, replace: true });
       } else if (tab === "signup") {
         const { error } = await supabase.auth.signUp({
           email,
           password,
-          options: { emailRedirectTo: window.location.origin },
+          options: { emailRedirectTo },
         });
         if (error) return toast.error(error.message);
         toast.success("Check your email to confirm your account.");
       } else if (tab === "magic") {
         const { error } = await supabase.auth.signInWithOtp({
           email,
-          options: { emailRedirectTo: window.location.origin },
+          options: { emailRedirectTo },
         });
         if (error) return toast.error(error.message);
         toast.success("Magic link sent — check your email.");
@@ -118,10 +125,10 @@ function AuthPage() {
             vybe<span className="text-terracotta">.</span>
           </Link>
           <p className="mt-3 text-sm text-ink">
-            Sign in with Google to keep your plan on all your devices.
+            {isCardPlanner ? 'Sign in to save your card planner to your VybeMoney account and use it on any device.' : 'Sign in with Google to keep your plan on all your devices.'}
           </p>
           <p className="mt-2 text-xs text-ink-soft leading-relaxed max-w-sm mx-auto">
-            🔒 Your financial details are encrypted on this device before they're stored. We hold your email — never your numbers.
+            {isCardPlanner ? 'Your cards, spends, reminders, vouchers and settings are saved to your account, where only you can read them. We never ask for card numbers.' : "🔒 Your financial details are encrypted on this device before they're stored. We hold your email — never your numbers."}
           </p>
         </div>
 
@@ -195,6 +202,7 @@ function AuthPage() {
                       : "Send reset email"}
             </button>
           </form>
+          {isCardPlanner && <p className="mt-4 text-center text-xs text-ink-soft"><a href="/creditcardplanner/" className="hover:text-ink">Continue as a guest</a></p>}
 
           <p className="mt-4 text-center text-xs text-ink-soft">
             <Link to="/" className="hover:text-ink">
@@ -210,6 +218,10 @@ function AuthPage() {
 function safeRedirect(value: string | undefined): string {
   if (!value || !value.startsWith("/") || value.startsWith("//")) return "/";
   return value;
+}
+
+function windowOrigin(): string {
+  return typeof window === 'undefined' ? '' : window.location.origin;
 }
 
 function GoogleIcon() {
