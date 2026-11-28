@@ -179,7 +179,10 @@ export async function search(db: Db | null, cfg: Record<string, unknown>) {
 }
 // Public Supabase settings for the optional sign-in (the publishable key is meant for browsers).
 export function sbPublic(): { url: string; key: string } | null {
-  const url = process.env.SUPABASE_URL, key = process.env.SUPABASE_PUBLISHABLE_KEY;
+  // the browser must talk to the same Supabase address as the main site's sign-in, so prefer the browser-facing values
+  const env = (import.meta as any).env || {};
+  const url = env.VITE_SUPABASE_URL || process.env.VITE_SUPABASE_URL || process.env.SUPABASE_URL;
+  const key = env.VITE_SUPABASE_PUBLISHABLE_KEY || process.env.VITE_SUPABASE_PUBLISHABLE_KEY || process.env.SUPABASE_PUBLISHABLE_KEY;
   return url && key ? { url, key } : null;
 }
 export const refFor = (nonce: string, ip: string) => h(nonce + "|" + ip, 10);

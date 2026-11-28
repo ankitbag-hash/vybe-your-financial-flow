@@ -2,7 +2,7 @@
 ## Draft optional card planner account saving
 - [x] Copy six owner files verbatim, add private account storage, CSP, sign-in return and deletion support.
 - [x] Verify guest use, RLS, build and remove synthetic accounts; do not deploy.
-- [ ] Signed-in planner recognition and saving: supplied session returns a different Supabase URL from shared auth, leaving the planner signed out; exact supplied files require owner approval before correction.
+- [x] Apply owner-provided browser-facing account fixes; verify saving (1.56 seconds), same-browser sign-out, six RLS tests and synthetic-account cleanup without deploying.
 ## Standalone Card Planner and beta labels
 - [x] Add static planner mappings without touching owner-managed HTML or planner data (HTML supplied separately by owner)
 - [x] Add nav/footer beta copy and scoped homepage highlight; verify desktop/mobile

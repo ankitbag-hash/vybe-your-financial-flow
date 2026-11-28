@@ -16,4 +16,5 @@
 
 - Dashboard explainer: streaming route /api/ask (bearer auth, RLS client) + threads in ask_threads/ask_messages; client sends the computed dashboard summary (src/lib/dashboard-summary.ts), which the PDF report also uses — one source for both.
 - Keep the standalone card planner outside React rendering with full-document navigation; optional account sync uses owner-scoped card_planner_state RLS so guests remain local and account data stays private.
+- Resolve the planner CSP connection origin through the same sbPublic helper as its session endpoint; underscore-bearing isolated draft hosts need a preview-zone wildcard because CSP rejects their literal hostname.
 - Resolve assistant provider configuration inside the request handler and return the answering model ID, so Worker secrets load correctly and response timing can be attributed without logging chats.

@@ -5,9 +5,17 @@ import plannerHtml from "../../public/creditcardplanner/index.html?raw";
 export const Route = createFileRoute("/creditcardplanner")({
   server: {
     handlers: {
-      GET: () => {
-        const supabaseUrl = process.env['SUPABASE_URL'];
-        const supabaseOrigin = supabaseUrl ? ` ${new URL(supabaseUrl).origin}` : '';
+      GET: async () => {
+        const { sbPublic } = await import('@/server/card-planner/planner.server');
+        const supabaseUrl = sbPublic()?.url || process.env['SUPABASE_URL'];
+        const supabaseAddress = supabaseUrl ? new URL(supabaseUrl) : null;
+        // CSP host-source grammar rejects underscores in isolated draft hostnames.
+        // Only that known preview zone needs a wildcard; normal hosts stay exact.
+        const supabaseOrigin = supabaseAddress
+          ? ` ${supabaseAddress.hostname.includes('_') && supabaseAddress.hostname.endsWith('.lovableproject.com')
+              ? `${supabaseAddress.protocol}//*.lovableproject.com`
+              : supabaseAddress.origin}`
+          : '';
         return new Response(plannerHtml, {
           headers: {
             "content-type": "text/html; charset=utf-8",

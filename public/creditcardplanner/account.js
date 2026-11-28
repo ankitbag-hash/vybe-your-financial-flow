@@ -29,7 +29,12 @@
       hd.set("apikey", key);
       return fetch(input, Object.assign({}, init, { headers: hd }));
     };
-    sb = window.supabase.createClient(c.url, key, { global: { fetch: f }, auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false } });
+    // use the main site's saved session: same key as its client; if a single VybeMoney session key exists under another name, use that
+    var auth = { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }, keys = [];
+    try { for (var i = 0; i < localStorage.length; i++) if (/^sb-.+-auth-token$/.test(localStorage.key(i))) keys.push(localStorage.key(i)); } catch (e) {}
+    var def = "sb-" + new URL(c.url).hostname.split(".")[0] + "-auth-token";
+    if (keys.length === 1 && keys[0] !== def) auth.storageKey = keys[0];
+    sb = window.supabase.createClient(c.url, key, { global: { fetch: f }, auth: auth });
     sb.auth.onAuthStateChange(function (ev, session) {
       var u = session && session.user;
       if (ev === "SIGNED_OUT" || (!u && user)) { user = null; st.signedIn = false; st.email = ""; stopSync(); pub(); }
