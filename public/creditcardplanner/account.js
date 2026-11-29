@@ -103,7 +103,7 @@
     if (!user) {
       el.innerHTML = '<p style="margin:0 0 6px"><b>You are using the planner as a guest.</b></p>' +
         '<p class="small" style="margin:0 0 12px">Your plan is saved in this browser only. Sign in to save it to your VybeMoney account and use it on your phone and laptop. It is the same account as the rest of VybeMoney, with Google, email and password, or an email link.</p>' +
-        '<div class="row" style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn sm" href="' + AUTH + '">Sign in</a><a class="btn sm ghost" href="' + AUTH + '&tab=signup">Create an account</a><button type="button" class="btn sm ghost" data-close>Continue as guest</button></div>' +
+        '<div class="row" style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn sm" href="' + AUTH + '">Sign in</a><a class="btn sm ghost" href="' + AUTH + '&tab=signup">Create an account</a>' + (el.id === "vmAcctSet" ? "" : '<button type="button" class="btn sm ghost" data-close>Continue as guest</button>') + '</div>' +
         '<p class="small" style="margin:12px 0 0">When you sign in, the plan in this browser is saved to your account. Never your card numbers: the planner does not ask for them.</p>';
       return;
     }

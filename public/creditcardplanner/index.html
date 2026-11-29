@@ -266,6 +266,45 @@ a.applink{min-height:28px;display:inline-flex;align-items:center}
 .pf-cnt b{display:block;font-family:var(--fig);font-weight:var(--fig-w);font-size:24px;line-height:1.1}
 .pf-cnt span{font-size:12px;color:var(--ink-3)}
 @media (max-width:360px){.pf-g{grid-template-columns:1fr}}
+/* 29 Nov: mobile navigation patterns and one-main-action clean-up */
+/* Tab bar: only the current tab stands out (More was always gold and bold) */
+.tabbar a[data-tab=pro]:not([aria-current=page]){color:var(--ink-3)}
+.tabbar a[data-tab=pro]:not([aria-current=page]) span{font-weight:500}
+.tabbar a[aria-current=page]{color:var(--gold-2)}
+.tabbar a[aria-current=page] span{font-weight:700}
+@media (max-width:959px){
+ .tabbar a[aria-current=page]{background:0 0}
+ .tabbar a svg{box-sizing:content-box;padding:3px 16px;border-radius:999px;transition:background .2s var(--ease)}
+ .tabbar a:not([aria-current=page]),.tabbar a:not([aria-current=page]):hover,.tabbar a:not([aria-current=page]):focus{background:0 0}
+ .tabbar a:not([aria-current=page]) svg{background:0 0}
+ .tabbar a[aria-current=page] svg{background:var(--gold-soft)}
+ .tabbar a .tb-dot{display:none}
+ html.kb-open .tabbar{display:none}
+ html.kb-open .app{padding-bottom:24px}
+}
+/* Header: guests see a menu button; the sign-in lives inside the menu. Signed-in people keep their initial. */
+.modeslot .acct-chip:not(.in){display:none}
+.bell.gear{color:var(--ink-2)}
+/* Rupi: on phones a header button instead of a floating orb that covered content */
+@media (max-width:959px){
+ #rupiFab{display:none!important}
+ .bell.ask-b{display:grid!important;color:#7C5CE0;border-color:rgba(124,92,224,.35)}
+}
+/* Menu sheet: quick links at the top */
+.mn-go{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mn-go button{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--panel-2);color:var(--ink);font-size:14px;font-weight:600;text-align:left}
+.mn-go button svg{width:20px;height:20px;flex:none;color:var(--gold-2)}
+/* Top tabs: one look everywhere, the same as the Cards | Spending switch */
+.subnav:has(>button[data-sub]){gap:4px;padding:4px;margin-inline:0;border-radius:16px;background:var(--panel-2);border:1px solid var(--line);top:max(4px,env(safe-area-inset-top,0px))}
+.subnav:has(>button[data-sub]) button{flex:1 0 auto;min-height:38px;padding:0 14px;border:0;border-radius:12px;background:0 0;color:var(--ink-3);font-size:14px;font-weight:600}
+.subnav:has(>button[data-sub]) button[aria-pressed=true]{background:var(--panel);color:var(--ink);border:0;box-shadow:var(--sh)}
+/* Bottom sheets: drag down to close */
+.dlg.dragging{transition:none!important;animation:none!important}
+.dlg.snap{transition:transform .2s var(--ease)}
+@media (max-width:959px){.dlg .grab{touch-action:none;cursor:grab;height:5px;position:relative}.dlg .grab::after{content:"";position:absolute;inset:-14px -40px}}
+/* One main action: setup links under the main button */
+.setup-alt{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:12px;font-size:14px}
+/* end 29 Nov */
 </style>
 
 
@@ -314,7 +353,7 @@ a.applink{min-height:28px;display:inline-flex;align-items:center}
           <p class="kick">Card to use</p>
           <h1 class="title" id="t-pay">Which card should I pay with?</h1>
         </div>
-        <div class="vhd-r"><span class="modeslot"></span><button class="avatar" type="button" data-settings aria-label="Settings and point values"></button></div>
+        <div class="vhd-r"><span class="modeslot"></span><button class="avatar" type="button" data-settings aria-label="Menu: account, settings and shortcuts"></button></div>
       </div>
       <div class="subnav" role="group" aria-label="Pay tools">
         <button type="button" data-sub="merchant">Shop or app</button>
@@ -337,7 +376,7 @@ a.applink{min-height:28px;display:inline-flex;align-items:center}
           <p class="kick">Rewards</p>
           <h1 class="title" id="t-travel">Use your points well</h1>
         </div>
-        <div class="vhd-r"><span class="modeslot"></span><button class="avatar" type="button" data-settings aria-label="Settings and point values"></button></div>
+        <div class="vhd-r"><span class="modeslot"></span><button class="avatar" type="button" data-settings aria-label="Menu: account, settings and shortcuts"></button></div>
       </div>
       <div class="subnav" role="group" aria-label="Travel tools">
         <button type="button" data-sub="points">My points</button>
@@ -369,7 +408,7 @@ a.applink{min-height:28px;display:inline-flex;align-items:center}
           <p class="kick">Optimize</p>
           <h1 class="title" id="t-plan">Best fit for your spending</h1>
         </div>
-        <div class="vhd-r"><span class="modeslot"></span><button class="avatar" type="button" data-settings aria-label="Settings and point values"></button></div>
+        <div class="vhd-r"><span class="modeslot"></span><button class="avatar" type="button" data-settings aria-label="Menu: account, settings and shortcuts"></button></div>
       </div>
       <div class="subnav" role="group" aria-label="Plan views">
         <button type="button" data-sub="build">Best combination</button>
