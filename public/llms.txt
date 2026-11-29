@@ -14,6 +14,8 @@ Vybe Money is aimed at Gen Z, millennials and salaried professionals in India wh
 - [Tax Planner](https://vybemoney.co.in/tax-planner): Compare the new vs old tax regime (FY 2025-26) with 80C, 80D, HRA and capital gains.
 - [Investment / Portfolio Tracker](https://vybemoney.co.in/investment-tracker): Track equity, debt, gold, real estate and cash across a single dashboard with XIRR.
 - [Vybe Score](https://vybemoney.co.in/vybe-score): Financial health score from 0–100 combining savings rate, SIP rate, emergency fund, debt load, retirement readiness, equity mix and life cover.
+- [Credit Card Planner](https://vybemoney.co.in/creditcardplanner/): Enter the cards you hold and your monthly spends to see the best card for each spend after reward caps, annual fees and milestones, across 100+ Indian cards with each card's bank source.
+- [Credit cards by how you spend](https://vybemoney.co.in/credit-cards): A shortlist of Indian credit cards grouped by spend type, with fee, waiver, forex markup and the main catch for each, from the bank's own terms.
 
 ## Principles
 

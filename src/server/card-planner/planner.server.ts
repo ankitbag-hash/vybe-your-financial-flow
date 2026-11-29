@@ -180,7 +180,7 @@ export async function runtimeFor(db: Db | null, ref: string): Promise<string> {
 // ---------- optimiser search ----------
 const KEYS = ["elig", "feeCap", "gates", "held", "inc", "jewelBrand", "ltf", "max", "merchant", "opts", "prime", "pump", "pv", "spend", "stays", "mode", "val", "hdfcRel"];
 // Wider than the browser search: a bigger first pass plus a swap-and-add refinement with the full yearly scorer.
-const WIDE = { keep: 60, beam: 120, push: 12, refine: 3, iters: 3, ms: 2500, top: 60 };
+const WIDE = { keep: 60, beam: 120, push: 12, refine: 2, iters: 2, ms: 900, top: 60 }; // one clock for the whole search; on 40 sampled profiles this matched the old 2.5s setting exactly at half the time
 const cache = new Map<string, unknown>();
 // Every value is rebuilt from known shapes: primitives, or flat maps of primitives with plain keys.
 // Unknown keys, prototype keys, long strings and nested objects are dropped.

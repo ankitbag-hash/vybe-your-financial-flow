@@ -25,6 +25,38 @@ const NOINDEX_PATHS = new Set([
   "/unsubscribe",
 ]);
 
+/**
+ * Explicit fallback: every public, indexable static page route in src/routes.
+ * Always merged with discovery because routeTree.fileRoutesByTo can be empty
+ * in the production server bundle.
+ */
+const STATIC_PUBLIC_PATHS = [
+  "/",
+  "/about",
+  "/budget-planner",
+  "/calculators",
+  "/coach",
+  "/consultation",
+  "/credit-cards",
+  "/decide",
+  "/fire-calculator",
+  "/household",
+  "/how-your-data-is-stored",
+  "/investment-tracker",
+  "/learn",
+  "/life-os",
+  "/methodology",
+  "/net-worth-calculator",
+  "/plan",
+  "/playbooks",
+  "/retirement-calculator",
+  "/sip-calculator",
+  "/tax-planner",
+  "/vybe-score",
+  "/what-if",
+  "/why-we-wont-call",
+];
+
 function discoverRoutes(): string[] {
   // routeTree.fileRoutesByTo is a map of "/path" -> route
   const byTo = (routeTree as unknown as { fileRoutesByTo?: Record<string, unknown> })
@@ -42,7 +74,9 @@ function discoverRoutes(): string[] {
     if (NOINDEX_PATHS.has(clean)) continue;
     paths.add(clean);
   }
-  if (!paths.has("/")) paths.add("/");
+  for (const p of STATIC_PUBLIC_PATHS) {
+    if (!NOINDEX_PATHS.has(p)) paths.add(p);
+  }
   return Array.from(paths).sort();
 }
 
