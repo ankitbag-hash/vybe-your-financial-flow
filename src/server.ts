@@ -18,6 +18,29 @@ async function getServerEntry(): Promise<ServerEntry> {
   return serverEntryPromise;
 }
 
+// Routes whose server-rendered HTML is identical for every visitor (no loaders that
+// read cookies, sessions or per-user data; sign-in state is applied in the browser).
+const EDGE_CACHEABLE_PATHS = new Set([
+  "/", "/about", "/methodology", "/vybe-score", "/calculators", "/sip-calculator",
+  "/fire-calculator", "/retirement-calculator", "/net-worth-calculator", "/budget-planner",
+  "/credit-cards", "/learn", "/playbooks", "/how-your-data-is-stored", "/why-we-wont-call",
+  "/consultation", "/tax-planner", "/decide", "/what-if", "/investment-tracker",
+]);
+
+function withEdgeCache(request: Request, response: Response): Response {
+  if (request.method !== "GET" && request.method !== "HEAD") return response;
+  if (response.status !== 200 || response.headers.has("set-cookie")) return response;
+  if (request.headers.has("authorization")) return response;
+  if (!(response.headers.get("content-type") ?? "").includes("text/html")) return response;
+  const url = new URL(request.url);
+  const path = url.pathname.length > 1 ? url.pathname.replace(/\/+$/, "") : url.pathname;
+  if (!EDGE_CACHEABLE_PATHS.has(path)) return response;
+  const headers = new Headers(response.headers);
+  headers.set("Cache-Control", "public, max-age=0, must-revalidate");
+  headers.set("Netlify-CDN-Cache-Control", "public, durable, s-maxage=600, stale-while-revalidate=604800");
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+}
+
 // h3 swallows in-handler throws into a normal 500 Response with body
 // {"unhandled":true,"message":"HTTPError"} — try/catch alone never fires for those.
 async function normalizeCatastrophicSsrResponse(response: Response): Promise<Response> {
@@ -49,7 +72,7 @@ export default {
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      return await normalizeCatastrophicSsrResponse(response);
+      return withEdgeCache(request, await normalizeCatastrophicSsrResponse(response));
     } catch (error) {
       console.error(error);
       return new Response(renderErrorPage(), {
