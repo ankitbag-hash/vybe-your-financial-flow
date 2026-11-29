@@ -182,16 +182,41 @@ const KEYS = ["elig", "feeCap", "gates", "held", "inc", "jewelBrand", "ltf", "ma
 // Wider than the browser search: a bigger first pass plus a swap-and-add refinement with the full yearly scorer.
 const WIDE = { keep: 60, beam: 120, push: 12, refine: 3, iters: 3, ms: 2500, top: 60 };
 const cache = new Map<string, unknown>();
+// Every value is rebuilt from known shapes: primitives, or flat maps of primitives with plain keys.
+// Unknown keys, prototype keys, long strings and nested objects are dropped.
+const KEY_RE = /^[A-Za-z0-9_]{1,40}$/;
+function cleanPrim(v: unknown): string | number | boolean | null | undefined {
+  if (v === null) return null;
+  if (typeof v === "boolean") return v;
+  if (typeof v === "number") return Number.isFinite(v) ? Math.max(-1e9, Math.min(1e9, v)) : undefined;
+  if (typeof v === "string") return v.length <= 60 ? v : undefined;
+  return undefined;
+}
+function cleanVal(v: unknown): unknown {
+  if (Array.isArray(v)) return v.slice(0, 40).map(cleanPrim).filter((x) => x !== undefined);
+  if (v && typeof v === "object") {
+    const out: Record<string, unknown> = Object.create(null);
+    let n = 0;
+    for (const k of Object.keys(v)) {
+      if (!KEY_RE.test(k) || k === "__proto__" || k === "constructor" || k === "prototype" || ++n > 200) continue;
+      const x = cleanPrim((v as Record<string, unknown>)[k]);
+      if (x !== undefined) out[k] = x;
+    }
+    return Object.assign({}, out);
+  }
+  return cleanPrim(v);
+}
 export function cleanCfg(raw: any): Record<string, unknown> | null {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
   const o: Record<string, any> = {};
-  for (const k of KEYS) if (raw[k] !== undefined) o[k] = raw[k];
+  for (const k of KEYS) if (raw[k] !== undefined) { const v = cleanVal(raw[k]); if (v !== undefined) o[k] = v; }
   if (!Array.isArray(o.held) || o.held.length > 40 || !o.held.every((x: unknown) => typeof x === "string" && x.length < 40)) return null;
   if (!o.spend || typeof o.spend !== "object") return null;
   for (const k of Object.keys(o.spend)) { const v = +o.spend[k]; o.spend[k] = isFinite(v) ? Math.max(0, Math.min(5e6, v)) : 0; }
   o.max = Math.max(1, Math.min(6, Math.round(+o.max || 5)));
   // objects the engine reads without checking; a request that leaves them out gets the planner's defaults
   for (const k of ["pv", "gates", "ltf", "opts", "stays", "elig"]) if (!o[k] || typeof o[k] !== "object" || Array.isArray(o[k])) o[k] = {};
+  for (const k of Object.keys(o.pv)) { const v = +o.pv[k]; if (Number.isFinite(v)) o.pv[k] = Math.max(0, Math.min(20, v)); else delete o.pv[k]; }
   return o;
 }
 export async function search(db: Db | null, cfg: Record<string, unknown>) {

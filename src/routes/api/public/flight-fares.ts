@@ -14,6 +14,8 @@ const AIRPORT_TTL_MS = 24 * 60 * 60 * 1000;
 const LINKS_TTL_MS = 10 * 60 * 1000;
 const PER_IP_PER_HOUR = 20; // paid calls (search + links) per visitor per hour
 const DAILY_CAP = 800; // paid calls per day across all visitors, to protect the bill
+const FALLBACK_PER_IP_PER_HOUR = 6;
+const FALLBACK_DAILY_CAP = 60;
 const CABINS = new Set(["economy", "premium_economy", "business", "first"]);
 
 const cache = new Map<string, { at: number; ttl: number; body: unknown }>();
@@ -47,17 +49,17 @@ function clientIp(request: Request) {
 function allowPaid(ip: string) {
   const d = new Date().toISOString().slice(0, 10);
   if (d !== day) { day = d; dayCount = 0; }
-  if (dayCount >= DAILY_CAP) return "Live fares have reached today's limit. Please try again tomorrow.";
+  if (dayCount >= FALLBACK_DAILY_CAP) return "Live fares have reached today's limit. Please try again tomorrow.";
   const now = Date.now();
   const list = (hits.get(ip) || []).filter((t) => now - t < 3600_000);
-  if (list.length >= PER_IP_PER_HOUR) return "Too many searches in the last hour. Please wait a little and try again.";
+  if (list.length >= FALLBACK_PER_IP_PER_HOUR) return "Too many searches in the last hour. Please wait a little and try again.";
   list.push(now); hits.set(ip, list); dayCount++;
   return "";
 }
 function allowVisitor(ip: string) {
   const now = Date.now();
   const list = (hits.get(ip) || []).filter((t) => now - t < 3600_000);
-  if (list.length >= PER_IP_PER_HOUR) return "Too many searches in the last hour. Please wait a little and try again.";
+  if (list.length >= FALLBACK_PER_IP_PER_HOUR) return "Too many searches in the last hour. Please wait a little and try again.";
   list.push(now); hits.set(ip, list);
   return "";
 }

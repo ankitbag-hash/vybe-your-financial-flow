@@ -5,3 +5,18 @@
 /creditcardplanner/sw.js
   Cache-Control: no-cache
   Content-Type: text/javascript
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+
+/creditcardplanner
+  Content-Security-Policy: default-src 'self'; script-src 'self' blob: 'sha256-OmEcrgCunNcISzDDi99zh75V57kiyGdxIhwuaFnlLD0='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://vybe-your-financial-flow.lovable.app; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self' https://lovable.dev https://*.lovable.dev; upgrade-insecure-requests
+
+/creditcardplanner/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' blob: 'sha256-OmEcrgCunNcISzDDi99zh75V57kiyGdxIhwuaFnlLD0='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://vybe-your-financial-flow.lovable.app; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self' https://lovable.dev https://*.lovable.dev; upgrade-insecure-requests
+  X-Frame-Options: SAMEORIGIN
+
+/creditcardplanner/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
