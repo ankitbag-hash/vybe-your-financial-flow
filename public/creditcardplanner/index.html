@@ -285,9 +285,9 @@ a.applink{min-height:28px;display:inline-flex;align-items:center}
 /* Header: guests see a menu button; the sign-in lives inside the menu. Signed-in people keep their initial. */
 .modeslot .acct-chip:not(.in){display:none}
 .bell.gear{color:var(--ink-2)}
-/* Rupi: on phones a header button instead of a floating orb that covered content */
+/* Rupi: a header button on phones and the sidebar entry on desktop, instead of a floating orb that covered buttons */
+#rupiFab{display:none!important}
 @media (max-width:959px){
- #rupiFab{display:none!important}
  .bell.ask-b{display:grid!important;color:#7C5CE0;border-color:rgba(124,92,224,.35)}
 }
 /* Menu sheet: quick links at the top */
