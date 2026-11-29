@@ -36,6 +36,13 @@
       "when": 1795887785636,
       "tag": "0004_card_planner_account_state",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1795958664159,
+      "tag": "0005_harden_public_grants",
+      "breakpoints": true
     }
   ]
 }
