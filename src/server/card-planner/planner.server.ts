@@ -4,6 +4,7 @@
 import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { ENGINE_FULL, ENGINE_CLIENT, UI_CLIENT, BUILD_ID } from "./bundle.server";
 import { DATASET_SEED, DATASET_VERSION } from "./dataset-seed.server";
+import { SEARCH_SEED } from "./search-seed.server";
 
 type Db = { from: (t: string) => any; rpc: (f: string, a: Record<string, unknown>) => any };
 
@@ -221,6 +222,9 @@ export function cleanCfg(raw: any): Record<string, unknown> | null {
 }
 export async function search(db: Db | null, cfg: Record<string, unknown>) {
   const ENG = await getEngine(db);
+  // results for fixed set-ups every new visitor sends (first load, the example), worked out at build time
+  const seeded = (SEARCH_SEED as Record<string, unknown>)[ds!.version + "|" + JSON.stringify(cfg)];
+  if (seeded) return seeded;
   const key = h(ds!.version + JSON.stringify(cfg), 32);
   if (cache.has(key)) { const v = cache.get(key); cache.delete(key); cache.set(key, v); return v; }
   const f = ENG.search(Object.assign(JSON.parse(JSON.stringify(cfg)), { __w: WIDE }));
