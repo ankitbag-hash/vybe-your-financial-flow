@@ -50,15 +50,32 @@ export const Route = createFileRoute("/credit-cards")({
   component: CreditCardsPage,
 });
 
+// Card faces from each bank's own site, stored under /creditcardplanner/cards/.
+const CARD_IMG = new Set<string>(["ace", "airtelaxis", "amazonpay", "amexgold", "amexmrcc", "amexplat", "amexpr", "amexpt", "atlas", "aviosind", "axiscash", "axisiocl", "axisioilprem", "axisneo", "bizblack", "bizgrow", "bizpower", "bpclsbi", "dcb", "eazydiner", "emeralde", "eternalsbi", "flipkartaxis", "flipkartsbi", "hdfcfreedom", "horizon", "hsbcplat", "icicicoral", "icicihpcl", "icicimmt", "icicirubyx", "icicisapphiro", "idfcselect", "idfcwow", "infinia", "iochdfc", "krisflyersbi", "magnus", "marriott", "mayura", "millennia", "myzone", "octane", "paytmselect", "phonepeblack", "phonepepurple", "pioneerheritage", "powerplus", "premier", "regalia", "relianceprime", "reserve", "rupaycb", "samsungaxissig", "sbicb", "sbielite", "sbimiles", "sbimileselite", "sbimilesprime", "sbiprime", "scultimate", "simplyclick", "simplysave", "smartsc", "swiggy", "swiggyblck", "swiggyornge", "tataneusbi", "timesblack", "titansbi", "travelone", "zenithplus"]);
+
 function CardFace({ c }: { c: ShortlistCard }) {
+  if (CARD_IMG.has(c.id)) {
+    return (
+      <img
+        src={`/creditcardplanner/cards/${c.id}.webp`}
+        alt=""
+        aria-hidden="true"
+        width={96}
+        height={60}
+        loading="lazy"
+        decoding="async"
+        className="h-[60px] w-24 shrink-0 rounded-md object-cover shadow-sm ring-1 ring-black/10"
+      />
+    );
+  }
   return (
     <div
       aria-hidden="true"
-      className="relative h-10 w-16 shrink-0 rounded-md shadow-sm ring-1 ring-black/10"
+      className="relative h-[60px] w-24 shrink-0 rounded-md shadow-sm ring-1 ring-black/10"
       style={{ background: `linear-gradient(135deg, ${c.colors[0]}, ${c.colors[1]})` }}
     >
-      <span className="absolute left-2 top-3 h-2.5 w-3.5 rounded-[2px] bg-[#d9c48f]/90" />
-      <span className="absolute bottom-1 right-1.5 text-[7px] font-semibold tracking-wide text-white/85">{c.bank}</span>
+      <span className="absolute left-2.5 top-4 h-3 w-4 rounded-[2px] bg-[#d9c48f]/90" />
+      <span className="absolute bottom-1.5 right-2 text-[8px] font-semibold tracking-wide text-white/85">{c.bank}</span>
     </div>
   );
 }

@@ -4,8 +4,8 @@
  "start_url": "/creditcardplanner/",
  "scope": "/creditcardplanner/",
  "display": "standalone",
- "background_color": "#0B0A0F",
- "theme_color": "#0B0A0F",
+ "background_color": "#F7F4F5",
+ "theme_color": "#1F0E1A",
  "icons": [
   {
    "src": "/icon-192.png",
