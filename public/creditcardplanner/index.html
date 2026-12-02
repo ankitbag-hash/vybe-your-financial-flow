@@ -314,6 +314,33 @@ input::placeholder,textarea::placeholder,.inp::placeholder{color:var(--ink-3);op
 .apl-d>summary{font-weight:600}
 .sp-pts{margin-top:6px}
 .sp-out.idle:empty{display:none!important}
+.opt .ov small{white-space:normal}
+.opt .ov{max-width:9.5rem}
+.opt .alt-v{display:block}
+.cx-c{min-width:0}
+.cx-c .tag{white-space:normal;max-width:100%;text-align:left}
+.cg-track{align-items:flex-start;transition:height .2s var(--ease)}
+details.ben-card>summary{list-style:none;cursor:pointer;position:relative;padding-right:28px}
+details.ben-card>summary::-webkit-details-marker{display:none}
+details.ben-card>summary::after{content:"";position:absolute;right:4px;top:50%;width:9px;height:9px;border-right:2px solid var(--ink-3);border-bottom:2px solid var(--ink-3);transform:translateY(-70%) rotate(45deg);transition:transform .2s var(--ease)}
+details.ben-card[open]>summary::after{transform:translateY(-30%) rotate(-135deg)}
+.bill-d{margin-top:8px}
+.bill-d>summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--gold-2);list-style:none}
+.bill-d>summary::-webkit-details-marker{display:none}
+.bill-d>summary::after{content:" ▾"}
+.bill-d[open]>summary::after{content:" ▴"}
+.bill-d .bill-in{margin-top:8px}
+details.cy-new>summary{display:flex;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;padding:8px 0}
+details.cy-new>summary::-webkit-details-marker{display:none}
+details.cy-new>summary .small{color:var(--gold-2);font-weight:600;white-space:nowrap}
+.dl.past{opacity:.6}
+.tmore{grid-column:1/-1;justify-self:start;align-self:flex-start}
+.between{flex-wrap:wrap}
+.between>.small{text-align:left}
+.between>.small.num{white-space:nowrap}
+.cmp-c>.tag{align-self:flex-start;justify-self:start;width:max-content;max-width:100%}
+#catOut .between .small{max-width:none!important;text-align:left!important}
+input[type=checkbox],input[type=radio]{accent-color:var(--gold)}
 @media (prefers-reduced-motion:reduce){.vtoast{transition:opacity .01s}dialog.dlg[open],.vpop{animation:none!important}}  .pts-acc{display:flex;align-items:flex-start;gap:10px;margin:-2px 0 2px;padding:10px 14px;border-radius:14px;background:var(--gold-soft);color:var(--ink);cursor:pointer;font-size:15px;font-weight:600;line-height:1.3} .pts-acc input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:var(--gold)} .pts-acc small{display:block;font-size:13px;font-weight:400;color:var(--ink-3);margin-top:2px} .pts-acc.off{opacity:.5;cursor:default;background:transparent;box-shadow:inset 0 0 0 1px var(--line)} .pvrow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 12px;padding:12px 0;border-top:1px solid var(--line)} #pvBox>.pvrow:first-child{border-top:0} .pvrow-t b{display:block;font-size:15px;font-weight:600} .pvrow-t small{display:block;font-size:13px;color:var(--ink-3)} .pvstep{display:flex;align-items:center;gap:4px} .pvstep .v{min-width:64px;text-align:center;font-family:var(--fig);font-weight:var(--fig-w);font-size:17px;color:var(--gold-2)} .pvb{width:40px;height:40px;border-radius:12px;border:1px solid var(--line-2);background:var(--panel-2);color:var(--ink);font-size:20px;line-height:1;font-weight:600;cursor:pointer;touch-action:manipulation} .pvb:active{background:var(--gold-soft)} .pvdef{grid-column:1/-1;font-size:13px;color:var(--ink-3)} .pv-chg{color:var(--gold-2);font-weight:700}</style>
 
 
@@ -379,6 +406,7 @@ input::placeholder,textarea::placeholder,.inp::placeholder{color:var(--ink-3);op
       <div class="stack" data-mod="tricks" id="trkOut" hidden></div>
       <div class="stack" data-mod="cats" id="catOut" hidden></div>
       <div class="stack" data-mod="deals" id="dealOut" hidden></div>
+      <div class="stack" data-mod="offers" id="offOut" hidden></div>
     </section>
 
     <section class="view" id="v-travel" data-view="travel" aria-labelledby="t-travel" hidden>
@@ -437,7 +465,6 @@ input::placeholder,textarea::placeholder,.inp::placeholder{color:var(--ink-3);op
       <div class="stack" data-mod="compare" id="cmpOut" hidden></div>
       <div class="stack" data-mod="cguide" id="cgOut" hidden></div>
       <div class="stack" data-mod="accelerate" id="accOut" hidden></div>
-      <div class="stack" data-mod="offers" id="offOut" hidden></div>
       <div class="stack" data-mod="implement" id="impOut" hidden></div>
     </section>
     <p class="foot" style="text-align:center;margin-top:22px">Rates, caps and transfer ratios checked Oct–Nov 2026 and change often; confirm on the bank's page before a large spend. A planning tool, not financial advice.<br><button class="linkbtn" type="button" data-info="privacy">Privacy</button> · <button class="linkbtn" type="button" data-info="terms">Terms</button> · <button class="linkbtn" type="button" data-info="method">How it works</button> · <button class="linkbtn" type="button" data-info="contact">Contact</button><span class="ib-sep"> · </span><button class="linkbtn" type="button" id="installBtn" hidden>Install as an app</button> · <a href="/">Part of VybeMoney</a></p>
