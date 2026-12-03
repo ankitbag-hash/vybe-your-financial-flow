@@ -16,7 +16,7 @@ export function CreditCardPlannerHighlight() {
         <li><ShieldCheck aria-hidden="true" /><span>Private by design: everything stays in your browser, no sign-in</span></li>
       </ul>
       <Button asChild className="planner-open">
-        <a href="/creditcardplanner">Open the planner <ArrowRight aria-hidden="true" /></a>
+        <a href="/creditcardplanner/">Open the planner <ArrowRight aria-hidden="true" /></a>
       </Button>
     </section>
   );
