@@ -2,7 +2,7 @@
 <html lang="en-IN">
 <head>
 <meta charset="utf-8">
-<meta name="vm-build" content="f64cce706f75-2026-12-02.1">
+<meta name="vm-build" content="c39d2b166ad6-2026-12-02.1">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>:root{padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
 .ally-l{list-style:none;margin:0;padding:0;display:grid;gap:12px}
@@ -354,6 +354,39 @@ input[type=checkbox],input[type=radio]{accent-color:var(--gold)}
 .hx-lnk{display:inline;padding:0;border:0;background:none;font:inherit;font-weight:600;color:#F4D9A3;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;cursor:pointer;min-height:24px}
 .hx-lnk:focus-visible{outline:2px solid #F4D9A3;outline-offset:3px;border-radius:4px}
 .sheet.quick>.btn.ghost{padding-block:9px;min-height:40px}
+/* desktop home 04dec: one width, hero with card fan, two columns below */
+@media (min-width:900px){
+ #v-home{max-width:1080px;margin-inline:auto}
+ #v-home .hx{display:grid!important;grid-template-columns:minmax(0,1fr) 440px;align-items:center;margin:12px 0 0!important;padding:0!important;min-height:300px}
+ #v-home .hx::before{bottom:0!important;border-radius:28px!important}
+ #v-home .hx-in{padding:40px 0 40px 44px!important}
+ #v-home .hx-big{font-size:68px!important}
+ #v-home .hx-plain{max-width:560px}
+ #v-home .hx-strip{position:relative;display:block!important;height:250px;overflow:visible!important;padding:0!important;margin:0 36px 0 0}
+ #v-home .hx-strip .art{position:absolute!important;left:20px;top:36px;width:280px!important;transition:transform .25s var(--ease)}
+ #v-home .hx-strip .art:nth-child(1){transform:translate(116px,42px) rotate(5deg);z-index:3}
+ #v-home .hx-strip .art:nth-child(2){transform:translate(42px,8px) rotate(-5deg);z-index:2}
+ #v-home .hx-strip .art:nth-child(3){transform:translate(-30px,-20px) rotate(-15deg);z-index:1}
+ #v-home .hx-strip .art:nth-child(n+4){display:none}
+ #v-home .hx-strip:hover .art:nth-child(2){transform:translate(34px,0) rotate(-7deg)}
+ #v-home .hx-strip:hover .art:nth-child(3){transform:translate(-46px,-32px) rotate(-18deg)}
+ #v-home .hm{max-width:none!important;width:100%;margin-top:20px!important}
+ #v-home .hm-m{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+ #v-home .hm-m>.hx-next{grid-column:1;grid-row:1}
+ #v-home .hm-m>.hm-pay{grid-column:1;grid-row:2}
+ #v-home .hm-m>.hm-use{grid-column:2;grid-row:1/span 2}
+ #v-home .hm-m>.hx-all{grid-column:1/-1}
+ #v-home .hm-m>*:not(.hx-next):not(.hm-pay):not(.hm-use):not(.hx-all){grid-column:1/-1}
+}
+@media (min-width:900px) and (prefers-reduced-motion:reduce){#v-home .hx-strip .art{transition:none}}
+@media (min-width:900px) and (max-width:1199px){#v-home .hx{grid-template-columns:minmax(0,1fr) 360px}#v-home .hx-strip .art{width:230px!important;left:30px}#v-home .hx-strip{height:220px;margin-right:24px}}
+@media (min-width:900px){main>.view:not(#v-home){max-width:1080px;margin-inline:auto}.vhd-r .avatar{display:none}}
+/* motion and feedback 04dec */
+.vm-confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:2147483000}
+@media (hover:none) and (prefers-reduced-motion:no-preference){
+.btn,.chip,.hm-tile,.opt,.hx-next,.hx-all,.modc-h,.tabbar a,.vtoast-u{transition:transform .12s var(--ease)}
+.btn:active,.chip:active,.hm-tile:active,.opt:active,.hx-next:active,.hx-all:active,.modc-h:active,.vtoast-u:active{transform:scale(.97)}
+}
 /* start-up screen 02dec */
 .seo-static{margin:calc(-1 * env(safe-area-inset-top,0px)) -16px 0;padding:calc(28px + env(safe-area-inset-top,0px)) 20px 30px;border-radius:0 0 28px 28px;background:radial-gradient(120% 90% at 100% 0,#5a2348 0,transparent 60%),linear-gradient(160deg,#3a1530,#1d0b19 70%);color:#F4EEE3}
 .seo-static .boot-brand{display:flex;align-items:center;gap:10px;margin:0 0 22px;font-family:var(--display,Georgia,serif);font-size:24px;color:#F4EEE3}
