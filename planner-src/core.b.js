@@ -15072,3 +15072,36 @@ const TG_NET = [ [ "vinf", "Visa Infinite" ], [ "vsig", "Visa Signature" ], [ "v
  const c = CARDS.find((c => "idfcselect" === c.id));
  c && (c.notes = c.notes || []).push("IDFC's 9 Sep 2026 letter said international spends would stop earning points from 26 Oct 2026; its 13 Sep letter reversed that, so points abroad continue with 0% markup. Some review sites still report the cut.");
 })();
+
+/* Release F, 5 Dec 2026: card data sweep. Each change below was checked against the issuer's own page or terms on
+   5 Dec 2026, with an independent source where they disagreed. */
+(() => {
+ const C = id => CARDS.find((c => c.id === id));
+ const ck = (id, src) => { const c = C(id); c && (c.checked = "2026-12-05", src && (c.source = src)); return c; };
+ const swapNote = (c, re, txt) => { if (!c) return; c.notes = (c.notes || []).filter((n => !re.test(n))); txt && c.notes.push(txt); };
+ // IndianOil Axis Premium: Axis's current product page says ₹30,000; the older terms PDF said ₹1 lakh
+ swapNote(ck("axisioilprem", "https://www.axis.bank.in/cards/credit-card/indianoil-premium-credit-card"), /fee waiver, but the current product page/, "Axis's current product page (checked 5 Dec 2026) waives the fee at ₹30,000 a year; an older terms PDF said ₹1 lakh, and some review sites still quote it.");
+ // Emeralde Private Metal: government payments earn nothing (ICICI's Nov 2024 revision for this card); the 1,000-point cap is per category
+ const epm = ck("epm");
+ if (epm) {
+  epm.r.govt = [ { r: 0, via: "No points on government payments (ICICI's revision for this card, Nov 2024)" } ];
+  epm.r.utilities = [ { r: 3, via: "Direct; 1,000 points a cycle cap", p: { UG: 3 } } ];
+  epm.pools && epm.pools.UG && (epm.pools.UG.label = "Utilities, 1,000 points a cycle");
+  swapNote(epm, /government payments as utilities/, "Earns nothing on fuel, rent, tax and government payments. Grocery, utilities and education each earn up to 1,000 points a cycle; insurance up to 5,000.");
+ }
+ // Jupiter Edge+: the key fact statement gives 3.5% markup on the RuPay card
+ const ju = ck("jupiteredge", "https://jupiter.money/edge-csb-card-kfs");
+ if (ju) {
+  delete ju.fxGuess;
+  swapNote(ju, /Forex markup not found/, "Markup abroad is 3.5% + GST on the RuPay card (Jupiter's key fact statement). Jupiter's terms of 30 Oct 2026 add an Edge+ Mastercard for a one-time ₹999; reviews report 0% markup on it, not modelled here.");
+ }
+ // Pioneer Heritage: IndusInd's own update page confirms 0% markup from 5 Oct 2024
+ swapNote(ck("pioneerheritage", "https://www.indusind.bank.in/in/en/personal/cards/credit-card/pioneer-heritage-credit-card.html"), /Sources disagree on the fee and forex markup/, "IndusInd cut the markup to 0% on 5 Oct 2024 (its own updates page). The annual fee is ₹25,000 + GST, reversed at ₹10 lakh a year; the joining fee is ₹90,000 + GST (IndusInd's MITC). Reviews say new and renewed cards are plastic from April 2026.");
+ // checked with no change
+ ck("sbielite"), ck("icicimmt"), ck("solitaire"), ck("airtelaxis", "https://www.axis.bank.in/retail/cards/credit-card/airtel-axis-bank-credit-card");
+ // spends abroad: written sources now confirm the base rate
+ const up = (id, txt) => { const c = C(id); if (!c || "assumed" !== c.intlSrc) return; c.intlSrc = "terms", swapNote(c, /^Spends abroad: assumed/, txt), c.checked = "2026-12-05"; };
+ up("tataneu", "Spends abroad earn 1.5% NeuCoins: Tata's launch release says non-Tata purchases, in India or abroad, earn the card's base rate. Markup: 2% + GST.");
+ up("simplyclick", "Spends abroad earn 1 point per ₹100: SBI Card's reward FAQ excludes no foreign spends. Markup: 3.5% + GST.");
+ up("simplysave", "Spends abroad earn 1 point per ₹150: SBI Card's reward FAQ excludes no foreign spends. Markup: 3.5% + GST.");
+})();

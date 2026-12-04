@@ -169,7 +169,7 @@ export const SHORTLIST: ShortlistGroup[] = [
     "pick": "1.5% on UPI through the Tata Neu UPI ID, and 5% on Tata brands in the Tata Neu app.",
     "catch": "UPI coins share a 500-a-month cap, and from 25 Nov 2026 you claim NeuCoins in the app after each statement.",
     "source": "https://www.hdfc.bank.in/credit-cards/tata-neu-infinity-hdfc-bank-credit-card/value-chart",
-    "checked": null,
+    "checked": "2026-12-05",
     "colors": [
      "#3d2659",
      "#140b22"
@@ -401,7 +401,7 @@ export const SHORTLIST: ShortlistGroup[] = [
     "pick": "Up to 12X on hotels through ICICI iShop and unlimited lounges.",
     "catch": "Several iShop vouchers dropped to 1X, and some card-paid vouchers carry a 2.5% fee.",
     "source": "https://www.icici.bank.in/personal-banking/cards/credit-card/emeralde-private-metal-credit-card",
-    "checked": "2026-11-22",
+    "checked": "2026-12-05",
     "colors": [
      "#1e3c35",
      "#08130f"
