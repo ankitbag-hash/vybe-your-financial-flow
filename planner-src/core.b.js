@@ -8386,6 +8386,84 @@ CARDS.push({
  }));
 })();
 
+/* Release E, 5 Dec 2026: new cards, from the issuers' own pages (checked 5 Dec 2026). Images are not added yet, so
+   these show the drawn card. */
+(() => {
+ const half = { r: .5, via: "0.5% on other eligible spends" };
+ const kc = (r, via) => [ { r: r, p: { KC: r }, via: via } ];
+ CARDS.push({
+  id: "kotakcbplus",
+  name: "Kotak Cashback+",
+  short: "Cashback+",
+  bank: "Kotak",
+  cur: "cash",
+  fee: 750,
+  waiver: 2e5,
+  status: "open",
+  a: "#c4161c",
+  b: "#3d0709",
+  fx: 4.13,
+  pools: { KC: { cap: 750, label: "5% and 3% together, 750 points (₹750) a cycle" } },
+  r: {
+   swiggy: kc(5, "5% on online food delivery and groceries"),
+   zomato: kc(5, "5% on online food delivery and groceries"),
+   subscriptions: kc(5, "5% on OTT subscriptions and online movie tickets"),
+   fuel: kc(3, "3% on fuel"),
+   amazon: [ half ], flipkart: [ half ], online: [ half ], electronics: [ half ], dining: [ half ], grocery: [ half ],
+   offline: [ half ], medical: [ half ], transport: [ half ], flights: [ half ], hotels: [ half ], rail: [ half ], jewel: [ half ],
+   intl: [ { r: .5, fx: 1, wv: 1, via: "0.5% abroad; 3.5% + GST markup" } ]
+  },
+  intlSrc: "terms",
+  perks: "1% fuel surcharge waiver on ₹500–₹4,000 (up to ₹3,500 a year); first year free for a limited time",
+  notes: [ "The 5% and 3% share one cap of 750 points (₹750) a statement cycle; once it is used, those spend types earn nothing more that cycle (Kotak FAQ).", "The 5% is for online merchants only: groceries, dining and cinema paid in a shop earn 0.5%.", "Rent, utilities, insurance, education, government payments, wallet loads, online gaming and EMI earn nothing. Telecom bills are not counted, as Kotak may treat them as utilities.", "1 point = ₹1, redeemed only against the statement; from 1 Dec 2026 the minimum is 500 points, and points expire after a year.", "Spends abroad earn the 0.5% base rate (Kotak excludes no foreign spends). Markup: 3.5% + GST.", "Fee ₹750 + GST, waived on ₹2L of retail spend in the year." ],
+  source: "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-cashback-plus-credit-card.html",
+  checked: "2026-12-05"
+ });
+ const bo = { r: 5, p: { BO: 5 }, via: "5% on domestic online spends", minTxn: 100 }, one = { r: 1, via: "1% on other spends", minTxn: 100 };
+ CARDS.push({
+  id: "bobcashback",
+  name: "BOBCARD Cashback",
+  short: "BOB Cashback",
+  bank: "BOBCARD",
+  cur: "cash",
+  fee: 499,
+  status: "open",
+  a: "#f26522",
+  b: "#4a1700",
+  pools: { BO: { cap: 1500, label: "5% online, ₹1,500 a month" } },
+  r: {
+   amazon: [ bo ], flipkart: [ bo ], online: [ bo ], electronics: [ bo ], swiggy: [ bo ], zomato: [ bo ], flights: [ bo ], hotels: [ bo ], subscriptions: [ bo ],
+   dining: [ one ], grocery: [ one ], offline: [ one ], utilities: [ one ], telecom: [ one ], insurance: [ one ], medical: [ one ], transport: [ one ], education: [ one ], rail: [ one ], jewel: [ one ],
+   intl: [ { r: 1, fx: 1, wv: 1, via: "1% abroad; markup assumed 3.5% + GST", minTxn: 100 } ]
+  },
+  intlSrc: "terms",
+  perks: "1% fuel surcharge waiver on ₹400–₹5,000 (up to ₹250 a cycle)",
+  notes: [ "The 5% needs at least 4 card transactions in the statement cycle; the planner assumes you make them.", "Online spend past the ₹1,500 monthly cap is counted at nothing, because BOBCARD does not say it drops to 1%.", "Fuel, cash and quasi-cash earn nothing, and nor do transactions under ₹100. BOBCARD also excludes unnamed 'select MCCs', so rent and government payments are not counted.", "Fee ₹499 + GST a year, or ₹49 + GST a month on the monthly plan (₹588 + GST a year); no spend waiver. The fee plan can be changed once.", "Spends abroad earn the 1% (BOBCARD excludes no foreign spends)." ],
+  source: "https://www.bobcard.co.in/view-cards/bobcard-cashback",
+  checked: "2026-12-05"
+ });
+ const sel = CARDS.find((c => "idfcselect" === c.id));
+ sel && CARDS.push({
+  id: "idfcwealth",
+  name: "IDFC FIRST Wealth",
+  short: "FIRST Wealth",
+  bank: "IDFC FIRST",
+  cur: "idfcStd",
+  fee: 0,
+  status: "open",
+  a: "#5b4a2e",
+  b: "#17120a",
+  fx: 0,
+  r: JSON.parse(JSON.stringify(sel.r)),
+  intlSrc: "issuer",
+  perks: "Lifetime free; 0% forex; 1 domestic and 1 international lounge visit a quarter and 4 railway lounge visits a year after ₹20,000 spend the month before; 1 golf round a quarter; needs ₹36L income",
+  notes: [ "10X on dining, travel and international spends from the first rupee; 3X on other spends; 1X on insurance, utilities, railways and FASTag (IDFC page, Dec 2026).", "Rent, education, government and wallet loads are excluded from 10X; IDFC implies 3X but does not say so, so they are not scored. Fuel, EMI and cash earn nothing.", "A point is worth ₹0.25 against the statement; ₹99 + GST per redemption; points earned from the July 2026 cycle expire after 24 months. Points count only up to your credit limit each cycle.", "IDFC's page says 0% forex in one place and 1.5% + GST in an older FAQ; IDFC moved all its cards to 0% from 9 Sep 2026, so 0% is used.", "Points abroad: IDFC's 9 Sep 2026 letter said international spends would stop earning from 26 Oct 2026; its 13 Sep letter reversed that (points continue as per each card's terms), and the card page still lists 10X on international spends. Some review sites still report the cut." ],
+  source: "https://www.idfcfirst.bank.in/credit-card/wealth",
+  checked: "2026-12-05"
+ });
+ ELIG.idfcwealth = "Annual income of ₹36 lakh or more (IDFC page).";
+ ELIG.bobcashback = "Age 25–55 (BOBCARD page); income figure not shown on the page.";
+})();
 const DIRECTORY = [];
 
 (() => {
@@ -12867,7 +12945,7 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
   return r.net - r.unc;
  };
  const INC_MAX = { stu: 0, lt50: 1, ret: 1, mid: 2, hi: 3 };
- const ELIG = {"infinia": {"s": 60, "g": 42, "e": 60, "n": "invite only; reported in 2026 as take-home over ₹5 lakh a month (₹3.5 lakh in government jobs) or ₹60 lakh in tax returns", "u": "https://www.hdfc.bank.in/credit-cards/infinia-credit-card"}, "dcb": {"s": 30, "g": 21, "e": 30, "n": "take-home over ₹2.5 lakh a month, or tax-return income over ₹30 lakh a year", "u": "https://www.hdfcbank.com/personal/pay/cards/credit-cards/diners-club-black-metal-edition/eligibility"}, "bizblack": {"e": 45, "n": "business income over ₹45 lakh a year in tax returns, plus a deposit or account relationship with HDFC", "u": "https://www.hdfc.bank.in/business-credit-cards/biz-black-credit-card/eligibility"}, "regalia": {"s": 18, "g": 12, "e": 18, "n": "over ₹1.5 lakh a month (₹1 lakh in government jobs), or tax-return income over ₹18 lakh a year", "u": "https://www.hdfcbank.com/personal/pay/cards/credit-cards/regalia-gold-credit-card/eligibility"}, "swiggyblck": {"s": 1.8, "e": 6, "n": "over ₹15,000 a month, or tax-return income over ₹6 lakh a year", "u": "https://www.hdfcbank.com/personal/pay/cards/credit-cards/swiggy-hdfc-bank-credit-card/eligibility"}, "swiggyornge": {"s": 1.8, "e": 6, "n": "over ₹15,000 a month, or tax-return income over ₹6 lakh a year", "u": "https://www.hdfcbank.com/personal/pay/cards/credit-cards/swiggy-hdfc-bank-credit-card/eligibility"}, "tataneu": {"s": 12, "e": 12, "n": "₹1 lakh a month, or ₹12 lakh a year if self-employed", "u": "https://www.hdfcbank.com/personal/pay/cards/credit-cards/tata-neu-infinity-hdfc-bank-credit-card/eligibility"}, "marriott": {"s": 12, "e": 15, "n": "take-home over ₹1 lakh a month, or tax-return income over ₹15 lakh a year", "u": "https://www.hdfcbank.com/personal/pay/cards/credit-cards/marriott-bonvoy-credit-card/eligibility"}, "iochdfc": {"s": 1.44, "e": 6, "n": "take-home over ₹12,000 a month, or tax-return income over ₹6 lakh a year", "u": "https://www.hdfcbank.com/personal/pay/cards/credit-cards/indianoil-hdfc-bank-credit-card"}, "millennia": {"s": 4.2, "e": 6, "n": "take-home over ₹35,000 a month, or tax-return income over ₹6 lakh a year", "u": "https://www.hdfcbank.com/personal/pay/cards/millennia-cards/millennia-cc-new/eligibility"}, "pixelplay": {"s": 3, "e": 6, "n": "₹25,000 a month, or tax-return income over ₹6 lakh a year", "u": "https://www.hdfc.bank.in/credit-cards/pixel-play-credit-card"}, "pixelgo": {"s": 1.44, "e": 6, "n": "₹12,000 a month, or tax-return income over ₹6 lakh a year", "u": "https://www.hdfcbank.com/personal/pay/cards/credit-cards/pixel-go-credit-card"}, "phonepeuno": {"s": 3, "n": "over ₹25,000 a month before tax", "u": "https://www.hdfc.bank.in/credit-cards/phonepe-hdfc-bank-uno-credit-card"}, "phonepeultimo": {"s": 3, "n": "over ₹25,000 a month before tax", "u": "https://www.hdfc.bank.in/credit-cards/phonepe-hdfc-bank-ultimo-credit-card"}, "paytmselect": {"s": 3.6, "n": "over ₹30,000 a month", "u": "https://www.hdfc.bank.in/credit-cards/paytm-select-credit-card"}, "hdfcfreedom": {"s": 1.44, "e": 2, "n": "over ₹12,000 a month before tax, or tax-return income over ₹2 lakh a year", "u": "https://www.hdfcbank.com/personal/pay/cards/credit-cards/freedom-card-new/eligibility"}, "bizpower": {"e": 12, "n": "self-employed with tax-return income over ₹12 lakh a year", "u": "https://www.hdfc.bank.in/business-credit-cards/biz-power/eligibility"}, "bizgrow": {"e": 6, "n": "self-employed with tax-return income over ₹6 lakh a year", "u": "https://www.hdfc.bank.in/business-credit-cards/biz-grow/eligibility"}, "travelone": {"s": 6, "e": 12, "n": "₹6 lakh a year if salaried, ₹12 lakh if self-employed", "u": "https://www.hsbc.co.in/credit-cards/products/travelone/"}, "liveplus": {"s": 6, "e": 12, "n": "₹6 lakh a year if salaried, ₹12 lakh if self-employed", "u": "https://www.hsbc.co.in/credit-cards/products/live-plus/"}, "hsbcplat": {"s": 4, "n": "₹4 lakh a year, for existing HSBC customers", "u": "https://www.hsbc.co.in/credit-cards/products/visa-platinum/eligibility-and-required-documents/"}, "powerplus": {"s": 3, "e": 3, "n": "₹3 lakh a year", "u": "https://www.idfcfirstbank.com/credit-card/hpcl-power-fuel-credit-card"}, "idfcselect": {"s": 12, "n": "₹12 lakh a year", "u": "https://www.idfcfirstbank.com/credit-card/select"}, "eazydiner": {"s": 2.4, "e": 2.4, "n": "IndusInd's general rule: take-home of ₹20,000 a month or more", "u": "https://www.indusind.com/in/en/personal/cards/all-you-need-to-know-about-credit-cards.html"}, "zenithplus": {"s": 30, "n": "take-home of ₹2.5 lakh a month", "u": "https://www.au.bank.in/premium-banking/credit-cards/zenith-plus-credit-card"}, "eterna": {"s": 12, "e": 12, "n": "over ₹12 lakh a year after tax", "u": "https://www.bobcard.co.in/credit-card-types/eterna"}, "powermiles": {"s": 18, "e": 18, "n": "₹18 lakh a year", "u": "https://www.equitasbank.com/personal-banking/pay/credit-cards/"}, "amazonpay": {"s": 3.6, "e": 3.6, "n": "₹30,000 a month; offered through the Amazon app, often by invitation", "u": "https://www.icicibank.com/personal-banking/cards/credit-card/amazon-pay-credit-card"}, "icicihpcl": {"s": 2.4, "e": 2.4, "n": "₹20,000 a month, or ₹2.4 lakh a year if self-employed", "u": "https://www.icicibank.com/personal-banking/cards/credit-card/hpcl-super-saver"}, "icicicoral": {"s": 2.4, "e": 2.4, "n": "₹20,000 a month, or ₹2.4 lakh a year if self-employed", "u": "https://www.icicibank.com/personal-banking/cards/credit-card/coral-credit-card/key-privileges"}, "icicirubyx": {"s": 9, "e": 9, "n": "₹75,000 a month, or ₹9 lakh a year if self-employed", "u": "https://www.icicibank.com/personal-banking/cards/credit-card/rubyx-credit-card/key-privileges"}, "icicisapphiro": {"s": 9, "e": 9, "n": "₹75,000 a month, or ₹9 lakh a year if self-employed", "u": "https://www.icicibank.com/personal-banking/cards/credit-card/sapphiro-credit-card/key-privileges"}, "timesblack": {"s": 24, "e": 24, "n": "₹2 lakh a month, or ₹24 lakh a year if self-employed", "u": "https://www.icicibank.com/personal-banking/cards/credit-card/times-black-icici-credit-card"}, "magnus": {"s": 24, "e": 24, "n": "₹24 lakh a year after tax, salaried or in tax returns", "u": "https://www.axisbank.com/retail/cards/credit-card/axis-bank-magnus-card/feature-benefits"}};
+ const ELIG = {"infinia": {"s": 60, "g": 42, "e": 60, "n": "invite only; reported in 2026 as take-home over ₹5 lakh a month (₹3.5 lakh in government jobs) or ₹60 lakh in tax returns", "u": "https://www.hdfc.bank.in/credit-cards/infinia-credit-card"}, "dcb": {"s": 30, "g": 21, "e": 30, "n": "take-home over ₹2.5 lakh a month, or tax-return income over ₹30 lakh a year", "u": "https://www.hdfcbank.com/personal/pay/cards/credit-cards/diners-club-black-metal-edition/eligibility"}, "bizblack": {"e": 45, "n": "business income over ₹45 lakh a year in tax returns, plus a deposit or account relationship with HDFC", "u": "https://www.hdfc.bank.in/business-credit-cards/biz-black-credit-card/eligibility"}, "regalia": {"s": 18, "g": 12, "e": 18, "n": "over ₹1.5 lakh a month (₹1 lakh in government jobs), or tax-return income over ₹18 lakh a year", "u": "https://www.hdfcbank.com/personal/pay/cards/credit-cards/regalia-gold-credit-card/eligibility"}, "swiggyblck": {"s": 1.8, "e": 6, "n": "over ₹15,000 a month, or tax-return income over ₹6 lakh a year", "u": "https://www.hdfcbank.com/personal/pay/cards/credit-cards/swiggy-hdfc-bank-credit-card/eligibility"}, "swiggyornge": {"s": 1.8, "e": 6, "n": "over ₹15,000 a month, or tax-return income over ₹6 lakh a year", "u": "https://www.hdfcbank.com/personal/pay/cards/credit-cards/swiggy-hdfc-bank-credit-card/eligibility"}, "tataneu": {"s": 12, "e": 12, "n": "₹1 lakh a month, or ₹12 lakh a year if self-employed", "u": "https://www.hdfcbank.com/personal/pay/cards/credit-cards/tata-neu-infinity-hdfc-bank-credit-card/eligibility"}, "marriott": {"s": 12, "e": 15, "n": "take-home over ₹1 lakh a month, or tax-return income over ₹15 lakh a year", "u": "https://www.hdfcbank.com/personal/pay/cards/credit-cards/marriott-bonvoy-credit-card/eligibility"}, "iochdfc": {"s": 1.44, "e": 6, "n": "take-home over ₹12,000 a month, or tax-return income over ₹6 lakh a year", "u": "https://www.hdfcbank.com/personal/pay/cards/credit-cards/indianoil-hdfc-bank-credit-card"}, "millennia": {"s": 4.2, "e": 6, "n": "take-home over ₹35,000 a month, or tax-return income over ₹6 lakh a year", "u": "https://www.hdfcbank.com/personal/pay/cards/millennia-cards/millennia-cc-new/eligibility"}, "pixelplay": {"s": 3, "e": 6, "n": "₹25,000 a month, or tax-return income over ₹6 lakh a year", "u": "https://www.hdfc.bank.in/credit-cards/pixel-play-credit-card"}, "pixelgo": {"s": 1.44, "e": 6, "n": "₹12,000 a month, or tax-return income over ₹6 lakh a year", "u": "https://www.hdfcbank.com/personal/pay/cards/credit-cards/pixel-go-credit-card"}, "phonepeuno": {"s": 3, "n": "over ₹25,000 a month before tax", "u": "https://www.hdfc.bank.in/credit-cards/phonepe-hdfc-bank-uno-credit-card"}, "phonepeultimo": {"s": 3, "n": "over ₹25,000 a month before tax", "u": "https://www.hdfc.bank.in/credit-cards/phonepe-hdfc-bank-ultimo-credit-card"}, "paytmselect": {"s": 3.6, "n": "over ₹30,000 a month", "u": "https://www.hdfc.bank.in/credit-cards/paytm-select-credit-card"}, "hdfcfreedom": {"s": 1.44, "e": 2, "n": "over ₹12,000 a month before tax, or tax-return income over ₹2 lakh a year", "u": "https://www.hdfcbank.com/personal/pay/cards/credit-cards/freedom-card-new/eligibility"}, "bizpower": {"e": 12, "n": "self-employed with tax-return income over ₹12 lakh a year", "u": "https://www.hdfc.bank.in/business-credit-cards/biz-power/eligibility"}, "bizgrow": {"e": 6, "n": "self-employed with tax-return income over ₹6 lakh a year", "u": "https://www.hdfc.bank.in/business-credit-cards/biz-grow/eligibility"}, "travelone": {"s": 6, "e": 12, "n": "₹6 lakh a year if salaried, ₹12 lakh if self-employed", "u": "https://www.hsbc.co.in/credit-cards/products/travelone/"}, "liveplus": {"s": 6, "e": 12, "n": "₹6 lakh a year if salaried, ₹12 lakh if self-employed", "u": "https://www.hsbc.co.in/credit-cards/products/live-plus/"}, "hsbcplat": {"s": 4, "n": "₹4 lakh a year, for existing HSBC customers", "u": "https://www.hsbc.co.in/credit-cards/products/visa-platinum/eligibility-and-required-documents/"}, "powerplus": {"s": 3, "e": 3, "n": "₹3 lakh a year", "u": "https://www.idfcfirstbank.com/credit-card/hpcl-power-fuel-credit-card"}, "idfcselect": {"s": 12, "n": "₹12 lakh a year", "u": "https://www.idfcfirstbank.com/credit-card/select"}, "idfcwealth": {"s": 36, "e": 36, "n": "₹36 lakh a year", "u": "https://www.idfcfirst.bank.in/credit-card/wealth"}, "eazydiner": {"s": 2.4, "e": 2.4, "n": "IndusInd's general rule: take-home of ₹20,000 a month or more", "u": "https://www.indusind.com/in/en/personal/cards/all-you-need-to-know-about-credit-cards.html"}, "zenithplus": {"s": 30, "n": "take-home of ₹2.5 lakh a month", "u": "https://www.au.bank.in/premium-banking/credit-cards/zenith-plus-credit-card"}, "eterna": {"s": 12, "e": 12, "n": "over ₹12 lakh a year after tax", "u": "https://www.bobcard.co.in/credit-card-types/eterna"}, "powermiles": {"s": 18, "e": 18, "n": "₹18 lakh a year", "u": "https://www.equitasbank.com/personal-banking/pay/credit-cards/"}, "amazonpay": {"s": 3.6, "e": 3.6, "n": "₹30,000 a month; offered through the Amazon app, often by invitation", "u": "https://www.icicibank.com/personal-banking/cards/credit-card/amazon-pay-credit-card"}, "icicihpcl": {"s": 2.4, "e": 2.4, "n": "₹20,000 a month, or ₹2.4 lakh a year if self-employed", "u": "https://www.icicibank.com/personal-banking/cards/credit-card/hpcl-super-saver"}, "icicicoral": {"s": 2.4, "e": 2.4, "n": "₹20,000 a month, or ₹2.4 lakh a year if self-employed", "u": "https://www.icicibank.com/personal-banking/cards/credit-card/coral-credit-card/key-privileges"}, "icicirubyx": {"s": 9, "e": 9, "n": "₹75,000 a month, or ₹9 lakh a year if self-employed", "u": "https://www.icicibank.com/personal-banking/cards/credit-card/rubyx-credit-card/key-privileges"}, "icicisapphiro": {"s": 9, "e": 9, "n": "₹75,000 a month, or ₹9 lakh a year if self-employed", "u": "https://www.icicibank.com/personal-banking/cards/credit-card/sapphiro-credit-card/key-privileges"}, "timesblack": {"s": 24, "e": 24, "n": "₹2 lakh a month, or ₹24 lakh a year if self-employed", "u": "https://www.icicibank.com/personal-banking/cards/credit-card/times-black-icici-credit-card"}, "magnus": {"s": 24, "e": 24, "n": "₹24 lakh a year after tax, salaried or in tax returns", "u": "https://www.axisbank.com/retail/cards/credit-card/axis-bank-magnus-card/feature-benefits"}};
  const CITY_OPTS = ["Agra", "Ahmedabad", "Amritsar", "Bengaluru", "Bhopal", "Bhubaneswar", "Chandigarh", "Chennai", "Coimbatore", "Cuttack", "Dehradun", "Delhi NCR", "Goa", "Guwahati", "Hyderabad", "Indore", "Jaipur", "Jalandhar", "Jalgaon", "Jodhpur", "Kanpur", "Kochi", "Kolkata", "Lucknow", "Ludhiana", "Madurai", "Mangaluru", "Mathura", "Mumbai", "Mysuru", "Nagpur", "Nashik", "Patna", "Prayagraj", "Proddatur", "Pune", "Raipur", "Rajkot", "Ranchi", "Saharanpur", "Siliguri", "Surat", "Thane or Navi Mumbai", "Thiruvananthapuram", "Udaipur", "Vadodara", "Varanasi", "Vijayawada", "Visakhapatnam"];
  const CITY_BANKS = {"HSBC": {"hard": 1, "c": ["Ahmedabad", "Amritsar", "Bengaluru", "Chandigarh", "Chennai", "Coimbatore", "Delhi NCR", "Hyderabad", "Indore", "Jaipur", "Kochi", "Kolkata", "Lucknow", "Mumbai", "Nagpur", "Pune", "Surat", "Thiruvananthapuram", "Vadodara"]}, "Standard Chartered": {"c": ["Ahmedabad", "Bengaluru", "Chennai", "Delhi NCR", "Hyderabad", "Kolkata", "Mumbai", "Pune", "Prayagraj", "Amritsar", "Bhopal", "Bhubaneswar", "Chandigarh", "Kochi", "Coimbatore", "Indore", "Jaipur", "Jalandhar", "Kanpur", "Lucknow", "Ludhiana", "Nagpur", "Patna", "Rajkot", "Surat", "Vadodara", "Jalgaon", "Guwahati", "Cuttack", "Mysuru", "Thiruvananthapuram", "Visakhapatnam", "Mathura", "Proddatur", "Dehradun", "Saharanpur", "Siliguri"]}};
  const BAND_UP = { 0: 3, 3: 6, 6: 12, 12: 18, 18: 24, 24: 36, 36: 60, 60: 1e9 };
@@ -14982,4 +15060,15 @@ const TG_NET = [ [ "vinf", "Visa Infinite" ], [ "vsig", "Visa Signature" ], [ "v
    d: "1% back on spends abroad, up to ₹1,000 a cycle, for ₹199 + GST a year. Off unless you tick it."
   });
  }));
+})();
+
+/* Release E: lounge and eligibility entries for the new cards (these tables are defined after the card list) */
+(() => {
+ CARDS.some((c => "idfcwealth" === c.id)) && LOUNGES.push({ card: "idfcwealth", dom: "1 a quarter", intl: "1 a quarter (DreamFolks)", guest: "None", rule: "₹20,000 spend in the previous calendar month; unused visits do not carry over" });
+})();
+
+/* Release E: the same IDFC note on Select (13 Sep 2026 letter keeps points abroad with 0% markup) */
+(() => {
+ const c = CARDS.find((c => "idfcselect" === c.id));
+ c && (c.notes = c.notes || []).push("IDFC's 9 Sep 2026 letter said international spends would stop earning points from 26 Oct 2026; its 13 Sep letter reversed that, so points abroad continue with 0% markup. Some review sites still report the cut.");
 })();
