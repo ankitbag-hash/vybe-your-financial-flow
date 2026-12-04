@@ -12288,6 +12288,7 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
   if (a.mo && !(e.merchant && a.m && a.m.includes(e.merchant))) return !1;
   if (a.pt && e.opts && e.opts.direct) return !1;
   if (a.opt && (!e.opts || !e.opts[a.opt]) && !(e.merchant && a.m && a.m.includes(e.merchant))) return !1;
+  if (e.oneOff && a.minTxn && (+(e.spend || {})[n] || 0) < a.minTxn) return !1;
   if (e.merchant) {
    if (a.m && !a.m.includes(e.merchant)) return !1;
    if (a.mnot && a.mnot.includes(e.merchant)) return !1;
@@ -12658,11 +12659,14 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
    note: o
   };
  }
- function b(e, a, n) {
-  let t = 0;
+ function b(e, a, n, er) {
+  let t = 0, tp = 0;
   const r = [], o = [];
   return (a.ms || []).forEach((s => {
-   const l = s.stay && !h(e, a) ? 0 : s.pts ? s.pts * i(e, a) : s.cash;
+   // top-up milestones (Kiwi Neon): the tier rate on all eligible spend up to the milestone, less the cashback
+   // already earned on it (er = the card's actual earn per rupee) and less earlier top-ups
+   let l = s.stay && !h(e, a) ? 0 : s.pts ? s.pts * i(e, a) : s.cash;
+   s.topup && null != er && (l = Math.max(0, s.topup / 100 * s.at - er * s.at - tp)), s.topup && (tp += l);
    n >= s.at ? (t += l, r.push(Object.assign({
     v: l,
     edge: n - s.at < .03 * s.at
@@ -12692,7 +12696,7 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
     const ex = a.tierV[o] * (1 - p), bp = Math.max(0, a.tierS[o] - n.tier.at) * (n.tier.hi - n.tier.lo) / 100, cf = n.tier.cap && bp > n.tier.cap ? n.tier.cap / bp : 1;
     s += 1 === t ? ex * cf : -a.tierV[o] * p - ex * (1 - cf);
    }
-   const d = 12 * a.cs[o], h = 12 * a.cm[o], u = 12 * s, A = g(e, n, h), m = b(e, n, h);
+   const d = 12 * a.cs[o], h = 12 * a.cm[o], u = 12 * s, A = g(e, n, h), m = b(e, n, h, h > 0 ? Math.max(0, u) / h : void 0);
    let S = u + m.value + A.renew - A.fee;
    d < 6e3 && S > 0 && !(e.held || []).includes(n.id) && (S = 0), i += S, r.push({
     ci: o,
@@ -12831,6 +12835,31 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
    const s = N(e, a, a.T2, n, t, i, 2, r, o, z);
    s.net > l.net && (l = s);
   }
+  // Release D: a card whose rate rises with the spend it gets (Axis Cashback slabs) or that needs a minimum spend to
+  // unlock its bonus (Biz cards) can lose out when the router splits a spend type by average rates. Also try giving
+  // that card every spend type where it earns, and keep whichever yearly result is higher.
+  // (skipped in the coarse search passes, mode 0/1, to keep the search fast; every shown result is scored in mode 4)
+  if (n.length > 1 && r !== 0 && r !== 1) for (const p of n) {
+   const c = CARDS[p];
+   if (!c.progressiveCashback && !c.poolMin) continue;
+   const own = new Set;
+   a.T1.forEach((x => x.ci === p && x.val > 0 && !x.spendOnly && own.add(x.cat)));
+   if (!own.size) continue;
+   // only when another card took some of the spend types where this card earns
+   let tot = 0;
+   own.forEach((k => tot += t[k]));
+   if (!(l.A.cs[p] < tot - 1)) continue;
+   // all of its spend types to it; or, for slab cashback, none of the slab spend (the average rate can mislead both ways)
+   for (const keep of [ x => x.ci === p || !own.has(x.cat), c.progressiveCashback ? x => !(x.ci === p && x.t.prog) : null ]) {
+    if (!keep) continue;
+    const q = N(e, a, a.T1.filter(keep), n, t, i, 1, r, o, z);
+    q.net > l.net + .5 && (l = q);
+    if (s) {
+     const q2 = N(e, a, a.T2.filter(keep), n, t, i, 2, r, o, z);
+     q2.net > l.net + .5 && (l = q2);
+    }
+   }
+  }
   return l.unc = IK < 0 ? 0 : 12 * Math.max(0, l.A.rem[IK]) * DEF, l;
  }
  const BN = (...x) => {
@@ -12944,7 +12973,7 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
  }
  function T(a, i) {
   i = i || m(a);
-  const r = e.map((e => Math.max(0, +a.spend[e] || 0))), o = [ ...new Set(a.held.map((e => t[e])).filter((e => void 0 !== e))) ], l = Math.max(1, Math.min(6, a.max || 5));
+  const r = e.map((e => Math.max(0, +a.spend[e] || 0))), o = [ ...new Set(a.held.map((e => t[e])).filter((e => void 0 !== e))) ], l = Math.max(1, Math.min(10, a.max || 5)), lS = Math.min(6, l);
   let s = CARDS.map(((e, a) => a)).filter((e => E(a, CARDS[e])));
   const KI = IK < 0 ? 0 : 12 * r[IK] * DEF, W = a.__w || null, T0 = Date.now(), c = (e, n) => BN(a, i, e, r, !1, n ?? 1) + KI, p = e => (e.forEach((e => {
    e.net = BN(a, i, e.ids, r, !1, 4, !0);
@@ -12964,7 +12993,7 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
   }, h = d(I(W ? W.keep : 60)), u = new Float64Array(n);
   if (s.forEach((e => {
    u[e] = Math.max(0, c([ e ]));
-  })), s = W && W.noPrune ? s : T_prune(a, s, u, o, r), l <= 3 || s.length <= 14) R(s, u, l, [ h ], (e => h.add(e, c(e)))); else {
+  })), s = W && W.noPrune ? s : T_prune(a, s, u, o, r), lS <= 3 || s.length <= 14) R(s, u, lS, [ h ], (e => h.add(e, c(e)))); else {
    const e = I(W ? W.beam : 120);
    R(s, u, 3, [ h, e ], (a => {
     const n = c(a, 0);
@@ -12972,8 +13001,8 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
    }));
    const a = new Set;
    let n = e;
-   for (let e = 4; e <= l; e++) {
-    const t = I(e < l ? W ? W.beam : 120 : 1);
+   for (let e = 4; e <= lS; e++) {
+    const t = I(e < lS ? W ? W.beam : 120 : 1);
     n.list().forEach((({ids: n, net: i}) => s.forEach((r => {
      if (n.includes(r)) return;
      if (1.05 * (Math.max(0, i) + u[r]) + 1e3 < h.thr) return;
@@ -12981,7 +13010,7 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
      if (a.has(s)) return;
      a.add(s);
      const p = c(o);
-     h.add(o, p), e < l && t.add(o, p);
+     h.add(o, p), e < lS && t.add(o, p);
     })))), n = t;
    }
   }
@@ -13019,7 +13048,7 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
    net: e.net,
    n: e.n
   })));
-  const S2 = W && W.refine ? (o.length ? T_refine(a, i, r, s, [], l, S, W, !1, T0) : f) : S;
+  const S2 = W && W.refine ? (o.length ? T_refine(a, i, r, s, [], lS, S, W, !1, T0) : f) : S;
   return {
    sList: g(S2),
    aList: g(f)
@@ -14911,5 +14940,46 @@ const TG_NET = [ [ "vinf", "Visa Infinite" ], [ "vsig", "Visa Signature" ], [ "v
  [ "kiwi", "kiwineon" ].forEach((id => {
   const c = C(id);
   c && !c.r.intl && (c.noIntl = 1, (c.notes = c.notes || []).push("A UPI-first RuPay card: not counted for spends abroad."));
+ }));
+})();
+
+/* Release D, 5 Dec 2026: Kiwi Neon milestones are worked out the way Kiwi's terms describe them (gokiwi.in/neon):
+   "3% of eligible spends, minus the cashback already earned under your Kiwi Neon subscription for the year" (4% at
+   ₹1L, 5% at ₹1.5L). Eligible spends are all Kiwi spends less exclusions, so online spend at 0.5% gets a bigger top-up
+   than Scan & Pay at 2%. The fixed rupee amounts stay as the estimate the search uses before routing is known. */
+(() => {
+ const k = CARDS.find((c => "kiwineon" === c.id));
+ if (!k) return;
+ (k.ms || []).forEach((m => {
+  m.topup = 5e4 === m.at ? 3 : 1e5 === m.at ? 4 : 15e4 === m.at ? 5 : void 0;
+ }));
+ k.notes = (k.notes || []).map((n => /Milestone cashback is the tier rate/.test(n) ? "Milestone cashback is the tier rate (3%, 4%, 5%) on all eligible spend up to ₹50,000, ₹1L and ₹1.5L in the membership year, less the cashback already earned, and is not limited by the 1%-of-limit cap. Spend beyond ₹1.5L is counted at the base rate only." : n));
+})();
+
+/* Release D, 5 Dec 2026: one-off purchases and the Pay answer earn per full block and respect minimum transactions.
+   Points rules described "per ₹N" round down to whole blocks (₹199 on a 5-per-₹200 card earns nothing); Swiggy's 10%/5%
+   needs a ₹249 order (otherwise the 1% rule applies); super.money and PIXEL earn nothing under ₹100 (bank pages).
+   HDFC's Global Value Programme (1% back abroad, ₹199 + GST a year) needs enrolment, so it is off unless ticked. */
+(() => {
+ const C = id => CARDS.find((c => c.id === id));
+ CARDS.forEach((c => Object.values(c.r || {}).forEach((L => (L || []).forEach((r => {
+  if (!r || r.round) return;
+  const m = /per (?:full )?₹([\d,]+)/.exec(r.via || "");
+  m && (r.round = +m[1].replace(/,/g, ""));
+  /₹249 minimum order/.test(r.via || "") && (r.minTxn = 249);
+ }))))));
+ [ "supermoney", "pixelplay", "pixelgo" ].forEach((id => {
+  const c = C(id);
+  c && Object.values(c.r).forEach((L => (L || []).forEach((r => r && !r.minTxn && (r.minTxn = 100)))));
+ }));
+ [ "infinia", "dcb", "bizblack", "regalia", "marriott" ].forEach((id => {
+  const c = C(id);
+  if (!c) return;
+  (c.r.intl || []).forEach((r => /Global Value Programme/.test(r.via || "") && (r.opt = "gvp")));
+  c.optSwitch || (c.optSwitch = {
+   k: "gvp",
+   t: "I'm enrolled in HDFC's Global Value Programme",
+   d: "1% back on spends abroad, up to ₹1,000 a cycle, for ₹199 + GST a year. Off unless you tick it."
+  });
  }));
 })();

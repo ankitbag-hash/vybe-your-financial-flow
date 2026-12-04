@@ -229,7 +229,8 @@ export function cleanCfg(raw: any): Record<string, unknown> | null {
   if (!Array.isArray(o.held) || o.held.length > 40 || !o.held.every((x: unknown) => typeof x === "string" && x.length < 40)) return null;
   if (!o.spend || typeof o.spend !== "object") return null;
   for (const k of Object.keys(o.spend)) { const v = +o.spend[k]; o.spend[k] = isFinite(v) ? Math.max(0, Math.min(5e6, v)) : 0; }
-  o.max = Math.max(1, Math.min(6, Math.round(+o.max || 5)));
+  // up to 10 so someone holding 7–10 cards can keep them all and still see what to add (the open search stays at 6)
+  o.max = Math.max(1, Math.min(10, Math.round(+o.max || 5)));
   // objects the engine reads without checking; a request that leaves them out gets the planner's defaults
   for (const k of ["pv", "gates", "ltf", "opts", "stays", "elig"]) if (!o[k] || typeof o[k] !== "object" || Array.isArray(o[k])) o[k] = {};
   for (const k of Object.keys(o.pv)) { const v = +o.pv[k]; if (Number.isFinite(v)) o.pv[k] = Math.max(0, Math.min(20, v)); else delete o.pv[k]; }

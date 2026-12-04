@@ -23,7 +23,7 @@ Edit the files here, rebuild, then copy the built files into the app. Do not edi
 | `split/planner_headers.txt` | Security headers, including the CSP hash of the boot script |
 | `server/planner.server.ts` | Server routes for the planner |
 | `devsrv/` | Local dev server used by the tests |
-| `tests/` | UI (42), split (21), account (14), engine (19), data (21) and golden (Release A, 13; Release B, 12; Release C, 12) tests, plus `diff_profiles.js` for before/after checks |
+| `tests/` | UI (42), split (21), account (14), engine (19), data (21) and golden (Release A, 13; Release B, 12; Release C, 12; Release D, 13) tests, plus `diff_profiles.js` for before/after checks |
 | `tools/` | Tap-through crawl, onboarding walk-through, screenshot and card-image scripts |
 | `PRODUCT.md` | Product notes |
 
@@ -34,7 +34,7 @@ The scripts assume the working copy is at `/home/claude/b`, with `acorn`, `js-be
 1. `bash split/build_all.sh`
 2. `bash tools/restart.sh` (local server on port 8790)
 3. `PORT=8790 SRCFILE=ui.b.js node tests/run_ui_tests.js creditcardplanner/ /tmp/x.json`
-4. `node tests/split_tests.js`, `node tests/account_tests.js`, `node tests/engine_fixed.js`, `node tests/golden_releaseA.js`, `node tests/golden_releaseB.js`, `node tests/golden_releaseC.js`
+4. `node tests/split_tests.js`, `node tests/account_tests.js`, `node tests/engine_fixed.js`, `node tests/golden_releaseA.js`, `node tests/golden_releaseB.js`, `node tests/golden_releaseC.js`, `node tests/golden_releaseD.js`
    Before/after: `node tests/diff_profiles.js <old core.b.js> core.b.js 400` (every move over ₹100 a year must trace to an intended change)
 5. Data: export `out/dataset.json` `data` to a file, then `python3 tests/test_data.py <file>`
 6. `WS=390 node tools/crawl.js` should report no PAGE errors
@@ -57,3 +57,10 @@ A card can carry `dated: [{ from: "YYYY-MM-DD", set: { field: value }, why }]`. 
 ## Spend abroad
 Every card has an `intl` rule (`r` earn, `fx: 1` charges the card's markup incl. GST, `wv: 1` counts the spend toward waivers and milestones). `intlSrc` on the card says where it came from: `terms` (bank's terms exclude no foreign spends), `issuer` (bank says nothing is earned), `assumed` (base rate assumed, not confirmed in writing), `unclear` (counted as earning nothing). UPI-only cards carry `noIntl`.
 Spend abroad has to be paid with some card, so after the paying rules the engine routes what is left to the least-bad card in the set (`FP` in core.b.js), even at a cost. Search scores charge spend abroad that no card in the set can take at 3.5% + GST (`B().unc`), so a set cannot look better by being unable to pay abroad.
+
+## Engine detail (Release D)
+- Kiwi Neon milestones are top-ups (`ms[].topup`): the tier % of eligible spend up to the milestone, less the cashback the card actually earned on it (gokiwi.in/neon).
+- Cards whose rate rises with spend (Axis Cashback slabs) or that need a minimum spend to unlock a bonus (`poolMin`, Biz cards) are also scored with all their spend types routed to them, and for slab cards with none of the slab spend; the higher yearly result is kept (`B()`, scoring modes other than the coarse search passes).
+- One-off purchases and Pay: rules described "per ₹N" earn per full block (`round`); `minTxn` drops a rule below a minimum transaction (Swiggy 10%/5% under ₹249, super.money and PIXEL under ₹100).
+- HDFC's Global Value Programme rules carry `opt: "gvp"` and a card switch, off by default.
+- Search accepts up to 10 cards so someone holding 7–10 can keep them all; the open (from scratch) search stays at 6.
