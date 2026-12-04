@@ -19,7 +19,7 @@ T = [
  ('N-14 HDFC 5 per ₹150 stored as 10/3', abs(c['infinia']['r']['offline'][0]['r'] - 10 / 3) < 1e-9),
  ('N-16 Axis EDGE simple values ₹1 and ₹0.20', (d['CUR']['axisEM']['simple'], d['CUR']['axisM']['simple']) == (1, 0.2)),
  ('N-01 Amex Platinum Reserve paused (Amex India paused all applications)', c['amexpr']['status'] == 'paused'),
- ('N-08 every corrected card carries a check date', all((c[k].get('checked') or '') >= '2026-11-22' for k in ('amazonpay', 'sbicb', 'liveplus', 'zenithplus', 'phonepepurple', 'phonepeblack', 'airtelaxis', 'dcb', 'flipkartaxis', 'powerplus', 'epm', 'amexpr')) and c['ace'].get('checked') == '2026-11-28'),
+ ('N-08 every corrected card carries a check date', all((c[k].get('checked') or '') >= '2026-11-22' for k in ('amazonpay', 'sbicb', 'liveplus', 'zenithplus', 'phonepepurple', 'phonepeblack', 'airtelaxis', 'dcb', 'flipkartaxis', 'powerplus', 'epm', 'amexpr')) and (c['ace'].get('checked') or '') >= '2026-11-28'),
  ('ACE reopened: open, Axis page as source, checked 28 Nov 2026', c['ace']['status'] == 'open' and 'axis-bank-ace-credit-card' in c['ace'].get('statusSrc', '')),
  ('F-21 every card has a source link', all(x.get('source') for x in d['CARDS'])),
  ('F-20 notes: HSBC RuPay POS offer, SC Ultimate Priority Pass, Mayura milestone reading', any('POS' in n for n in c['rupaycb']['notes']) and any('Priority Pass' in n for n in c['scultimate']['notes']) and any('15,000 points' in n for n in c['mayura']['notes'])),

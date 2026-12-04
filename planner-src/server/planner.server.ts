@@ -25,7 +25,8 @@ export function clientIp(req: Request): string {
   return (
     req.headers.get("x-nf-client-connection-ip") ||
     req.headers.get("cf-connecting-ip") ||
-    (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() ||
+    // last resort: the entry added by the nearest proxy (the last one); the first entry is whatever the caller sent
+    (req.headers.get("x-forwarded-for") || "").split(",").map((x) => x.trim()).filter(Boolean).pop() ||
     "unknown"
   );
 }
@@ -169,6 +170,8 @@ async function getEngine(db: Db | null) {
   eng = { version: d.version, ENG };
   return ENG;
 }
+// build-time use only (split/gen_seed.mjs): the engine as loaded from the bundled data set
+export function getEngineForSeed() { return getEngine(null); }
 
 // ---------- the runtime sent to a browser with a valid pass ----------
 let rt: { version: string; head: string; tail: string } | null = null;
@@ -190,7 +193,9 @@ export async function runtimeFor(db: Db | null, ref: string): Promise<string> {
 // ---------- optimiser search ----------
 const KEYS = ["elig", "feeCap", "gates", "held", "inc", "jewelBrand", "ltf", "max", "merchant", "opts", "prime", "pump", "pv", "spend", "stays", "mode", "val", "hdfcRel"];
 // Wider than the browser search: a bigger first pass plus a swap-and-add refinement with the full yearly scorer.
-const WIDE = { keep: 60, beam: 120, push: 12, refine: 2, iters: 2, ms: 900, top: 60 }; // one clock for the whole search; on 40 sampled profiles this matched the old 2.5s setting exactly at half the time
+// The refinement is bounded by a count of full yearly scorings (evals), so the same inputs always give the same answer.
+// On 60 sampled profiles 300 scorings already matched an unlimited search; 400 leaves headroom. "hard" is only a safety net.
+const WIDE = { keep: 60, beam: 120, push: 12, refine: 2, iters: 2, evals: 400, hard: 6000, top: 60 };
 const cache = new Map<string, unknown>();
 // Every value is rebuilt from known shapes: primitives, or flat maps of primitives with plain keys.
 // Unknown keys, prototype keys, long strings and nested objects are dropped.
@@ -229,15 +234,24 @@ export function cleanCfg(raw: any): Record<string, unknown> | null {
   for (const k of Object.keys(o.pv)) { const v = +o.pv[k]; if (Number.isFinite(v)) o.pv[k] = Math.max(0, Math.min(20, v)); else delete o.pv[k]; }
   return o;
 }
+// Seed and cache key: data version, plus any dated card terms in force today (see vmDated in the engine),
+// so results worked out before a dated change are not reused after it.
+export function seedKey(ENG: any, cfg: Record<string, unknown>): string {
+  const dk = ENG && typeof ENG.datedKey === "function" ? ENG.datedKey() : "";
+  return ds!.version + (dk ? "#" + dk : "") + "|" + JSON.stringify(cfg);
+}
 export async function search(db: Db | null, cfg: Record<string, unknown>) {
   const ENG = await getEngine(db);
   // results for fixed set-ups every new visitor sends (first load, the example), worked out at build time
-  const seeded = (SEARCH_SEED as Record<string, unknown>)[ds!.version + "|" + JSON.stringify(cfg)];
+  const sk = seedKey(ENG, cfg);
+  const seeded = (SEARCH_SEED as Record<string, unknown>)[sk];
   if (seeded) return seeded;
-  const key = h(ds!.version + JSON.stringify(cfg), 32);
+  const key = h(sk, 32);
   if (cache.has(key)) { const v = cache.get(key); cache.delete(key); cache.set(key, v); return v; }
-  const f = ENG.search(Object.assign(JSON.parse(JSON.stringify(cfg)), { __w: WIDE }));
-  const out = { sList: f.sList, aList: f.aList };
+  const w = Object.assign({}, WIDE);
+  const f = ENG.search(Object.assign(JSON.parse(JSON.stringify(cfg)), { __w: w }));
+  const out: Record<string, unknown> = { sList: f.sList, aList: f.aList };
+  if ((w as any).partial) { out.partial = true; return out; } // a safety-net stop is not cached, so a later request can finish the search
   cache.set(key, out);
   if (cache.size > 400) cache.delete(cache.keys().next().value as string);
   return out;

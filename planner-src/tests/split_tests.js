@@ -47,7 +47,7 @@ const R = []; const ok = (id, c, d = '') => { R.push({ id, pass: !!c, detail: St
   ok('SPLIT-5 runtime unreachable: clear message with retry', await q.evaluate(() => /Could not reach VybeMoney/.test(document.getElementById('bootMsg').textContent) && !!document.querySelector('#bootMsg button')), errs.join(' | ')); await ctx.close(); }
  // ACE reopened
  p = await page(base, { hash: 'cards' });
- ok('ACE open to apply', await p.evaluate(() => { const c = CARDS.find(c => c.id === 'ace'); return c.status === 'open' && c.checked === '2026-11-28'; }));
+ ok('ACE open to apply', await p.evaluate(() => { const c = CARDS.find(c => c.id === 'ace'); return c.status === 'open' && c.checked >= '2026-11-28'; }));
  ok('F-21 every card has a source', await p.evaluate(() => CARDS.every(c => !!c.source)));
  ok('F-09/F-22 method states the after-first-year basis and full blocks', await p.evaluate(() => document.documentElement.innerHTML.length > 0) && /typical year after the first/.test(fs.readFileSync('ui.b.js', 'utf8')) && /full blocks in each payment/.test(fs.readFileSync('ui.b.js', 'utf8')));
  // F-24: a bad spend in storage is clamped when the planner saves

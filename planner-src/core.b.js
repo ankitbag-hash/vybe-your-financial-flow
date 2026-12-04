@@ -2997,11 +2997,20 @@ const CARDS = [ {
  cur: "cash",
  fee: 499,
  waiver: 2e5,
+ waiverGt: 1,
+ checked: "2026-12-04",
  status: "open",
  upi: 1,
  a: "#4d2c6d",
  b: "#1a0f2a",
  fx: 0,
+ dated: [ {
+  from: "2027-02-01",
+  set: {
+   fx: 4.13
+  },
+  why: "HSBC's 0% forex markup offer ends on 31 Jan 2027 (HSBC page, checked 4 Dec 2026); the usual 3.5% + GST is assumed after that."
+ } ],
  pools: {
   RC: {
    cap: 400,
@@ -4362,7 +4371,8 @@ const CARDS = [ {
  cur: "cash",
  fee: 499,
  waiver: 2e5,
- checked: "2026-11-28",
+ waiverGt: 1,
+ checked: "2026-12-04",
  status: "open",
  statusSrc: "https://www.axis.bank.in/cards/credit-card/axis-bank-ace-credit-card",
  statusNote: "Axis's ACE page is live with no closure notice (read 28 Nov 2026).",
@@ -11768,6 +11778,20 @@ BUCKETS.forEach((e => Object.keys(e.cats).forEach((a => {
  }));
 })();
 
+
+// Dated card terms: a card can carry dated: [{ from: "YYYY-MM-DD", set: { field: value } }]. Each change switches on by
+// itself from that date (India time), on the server and in the browser alike, without a new release. Returns a key of the
+// changes in force, which the search caches include so results worked out before a change are not reused after it.
+function vmDated() {
+ const d = "undefined" != typeof VM_TODAY && VM_TODAY ? VM_TODAY : new Date(Date.now() + 198e5).toISOString().slice(0, 10);
+ if (vmDated.day === d) return vmDated.key;
+ const on = [];
+ CARDS.forEach((c => (c.dated || []).forEach((x => {
+  x.from <= d && (x.done || (Object.assign(c, x.set), x.done = 1), on.push(c.id + "@" + x.from));
+ }))));
+ return vmDated.day = d, vmDated.key = on.join(",");
+}
+
 const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the points. Free for Platinum 2h+, Gold 7d+, Silver 30d+ before departure", "25%, paid in cash. Same free windows by tier" ], [ "Singapore Airlines", "KrisFlyer", /KrisFlyer/, "Saver USD 75; Advantage / Access USD 50", "Date: Saver USD 25, Advantage / Access free. Route or cabin USD 25 (partner flights USD 50)" ], [ "Air Canada", "Aeroplan", /Aeroplan/, "Standard CAD 150 online / 175 by phone; Economy Flex 75 / 125; Latitude free. Cancel 2h+ before departure", "Standard CAD 75 online / 100 by phone; Flex and Latitude free" ], [ "Air France-KLM", "Flying Blue", /Flying Blue/, "EUR 70 (Light: not allowed); Platinum / Ultimate free", "EUR 70 + fare difference; Platinum / Ultimate free (Light: not allowed)" ], [ "British Airways", "Club (Avios)", /British Airways/, "INR 3,220 (India departures) + INR 1,090 through the Service Centre (free for Gold). Cancel 24h+ before", "INR 3,220 (India departures) + INR 1,090 through the Service Centre (free for Gold)" ], [ "Qatar Airways", "Privilege Club", /Qatar/, "USD 25 (more than 24h) / USD 100 (3–24h); within 3h the Avios are lost. Gold / Platinum main member free", "USD 25 (more than 24h) / USD 100 (3–24h). Gold / Platinum main member free" ], [ "Etihad", "Etihad Guest (Saver, tickets from 19 Jun 2025)", /Etihad/, "Value / Comfort: 25% (more than 21d), 50% (8–21d), 75% (1–7d) of the fare; nothing back inside 24h. Deluxe: free more than 21d, else 25–75%. New 72h policy unclear", "AED 100 (more than 21d) / AED 200 (8–21d); not allowed inside 7d. Deluxe: free / AED 100 / AED 400; not inside 24h" ], [ "Cathay Pacific", "Asia Miles", /Asia Miles|Cathay/, "USD 120 or 17,000 miles; unused tickets only", "USD 50 or 7,500 miles (online)" ], [ "Emirates", "Skywards", /Emirates|Skywards/, "Saver USD 75; Flex Plus free", "Saver: first date change free, then USD 25; other changes USD 25; Flex Plus free" ], [ "Turkish Airlines", "Miles&Smiles", /Turkish/, "USD 70 international / TRY 150 domestic", "USD 70 international / TRY 150 domestic" ], [ "JAL", "Mileage Bank", /JAL/, "JPY 3,100", "Not allowed" ], [ "Qantas", "Frequent Flyer", /Qantas/, "6,000 points, 24h+ before departure", "5,000 points, 24h+ before departure" ], [ "Thai Airways", "Royal Orchid Plus", /Thai|Royal Orchid/, "Domestic USD 60; regional USD 125 / 10,000 miles; intercontinental USD 190 / 15,000 miles", "Domestic USD 16; international economy USD 85, business / first USD 120; Star Alliance USD 125" ], [ "Vietnam Airlines", "Lotusmiles", /Lotusmiles|Vietnam/, "Miles forfeited, taxes refunded; ask 3h+ before departure", "Fee not confirmed; ask 3h+ before departure" ], [ "Finnair", "Finnair Plus (Avios)", /Finnair/, "EUR 50, Avios redeposited; cancel 3h+ before departure", "EUR 50 + any new taxes and fees" ], [ "Lufthansa", "Miles & More", /Miles ?& ?More|Lufthansa/, "EUR 50 a ticket", "EUR 50 a person; date and time changes only" ], [ "Ethiopian", "ShebaMiles", /Ethiopian|Sheba/, "Domestic USD 25 / international USD 100; Platinum free; unused tickets only", "Date only: USD 20 domestic / USD 50 international. Free: Silver once, Gold twice, Platinum any" ], [ "EVA Air", "Infinity MileageLands", /EVA/, "Free online; USD 50 offline (Green); elite members waived", "Date or flight number free; route or class USD 50 (Silver and above free)" ], [ "Virgin Atlantic", "Flying Club", /Virgin/, "GBP 70 (UK departures) / USD 100 elsewhere; cancel 24h+ before departure. Inside 24h: no points or surcharges back", "GBP 70 (UK departures) / USD 100 elsewhere" ], [ "Avianca", "LifeMiles", /LifeMiles|Avianca/, "USD 50 single region / USD 200 multi-region; some awards non-refundable", "USD 210 (date changes only)" ], [ "Air Arabia", "Air Rewards (UAE)", /Air Arabia/, "Basic: no refund (credit, minimum AED 200); Value: AED 100 as credit / 300 as cash; Ultimate: free as credit / AED 200 as cash", "Basic: minimum AED 200; Value: one free (24h+); Ultimate: two free (8h+)" ], [ "Philippine Airlines", "Mabuhay Miles", /Mabuhay|Philippine/, "USD 30 a transaction", "Domestic USD 30 + PHP 1,000; international USD 40 / 50 + USD 30 reissue" ], [ "American Airlines", "AAdvantage", /AAdvantage|American/, "Free for an unused ticket; cancel before the first flight", "Free for eligible changes, plus any miles or tax difference" ], [ "Delta", "SkyMiles (US and Canada departures)", /Delta|SkyMiles/, "Non-Basic free; Basic 9,900–19,900 miles; cancel before departure", "Non-Basic free + fare difference; Basic: fee in miles by fare rules" ], [ "United", "MileagePlus", /United|MileagePlus/, "Free, miles redeposited", "Free, plus any fare or miles difference" ], [ "ANA", "Mileage Club (international and partner)", /\bANA\b/, "3,000 miles (India-issued); unused tickets; cancel before departure", "Date or flight change free; new flight: ANA 24h+ / partner 96h+, before the original departure" ] ], AWARD_CHANGE_SRC = "Programme fee terms as of November 2026; confirm with the airline before you change a ticket", AI_AWARD = {
  CCUIMF: [ 2500, 8e3, 9e3, 18e3, null ],
  CCUDAC: [ 4e3, 6e3, 7e3, 1e4, null ],
@@ -12239,6 +12263,7 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
  SYD: "Sydney",
  PVG: "Shanghai"
 }, ENG = (() => {
+ vmDated();
  const e = CATS.map((e => e.id)), a = Object.fromEntries(e.map(((e, a) => [ e, a ]))), n = CARDS.length, t = Object.fromEntries(CARDS.map(((e, a) => [ e.id, a ]))), i = (e, a) => "cash" === a.cur ? 1 : e.pv[a.cur] ?? CUR[a.cur]?.simple ?? 1, r = e => CUR[e.cur] && CUR[e.cur].xa || null, o = (e, a) => a.prime && !e.prime ? 3 : a.r, s = (e, n) => e.r[n] || ("samsung" === n ? e.r.electronics ? e.r.electronics.slice(-1) : null : "samsungStore" === n ? e.r.offline : "ppUtilities" === n ? e.r.utilities : "ppInsurance" === n ? e.r.insurance : CATS[a[n]]?.fallback ? e.r[CATS[a[n]].fallback] : null) || [];
  function l(e, a) {
   const n = e.progressiveCashback;
@@ -12328,6 +12353,7 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
   return s;
  }
  function m(n) {
+  vmDated();
   const t = [], l = new Map, c = [], h = [], u = [], m = new Set(n.held), S = (e, a, n) => (l.has(e) || (l.set(e, c.length), 
   c.push(a), h.push(n)), l.get(e)), ST0 = n, PCAP = (cd, k) => null == cd.pools[k].baseX ? cd.pools[k].cap : 0;
   CARDS.forEach(((l, c) => {
@@ -12610,7 +12636,8 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
   return (a.ms || []).forEach((s => {
    const l = s.stay && !h(e, a) ? 0 : s.pts ? s.pts * i(e, a) : s.cash;
    n >= s.at ? (t += l, r.push(Object.assign({
-    v: l
+    v: l,
+    edge: n - s.at < .03 * s.at
    }, s))) : o.push(Object.assign({
     v: l,
     short: s.at - n
@@ -12969,7 +12996,8 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
  function T_refine(a, i, r, cand, held, l, list, W, keepHeld, T0) {
   // server-only: hill-climb from the best few sets with the full yearly scorer (milestone push included),
   // trying every single add, drop and swap; keeps any set whose true yearly result is higher.
-  const full = ids => B(a, i, ids, r, !1, 4, !0, !0).net, key = ids => U(ids).join(","), seen = new Map, out = list.slice();
+  let ev = 0;
+  const full = ids => (ev++, B(a, i, ids, r, !1, 4, !0, !0).net), key = ids => U(ids).join(","), seen = new Map, out = list.slice();
   out.forEach((e => seen.set(key(e.ids), e)));
   const score = ids => {
    const k = key(ids);
@@ -12985,7 +13013,12 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
   const t0 = T0 || Date.now();
   list.slice(0, W.refine).forEach((st => {
    let cur = U(st.ids), cv = score(cur);
-   for (let it = 0; it < (W.iters || 3) && Date.now() - t0 < (W.ms || 2500); it++) {
+   // deterministic: bounded by a count of full scorings, not by the clock; the clock is only a safety net that marks the result partial
+   for (let it = 0; it < (W.iters || 3) && ev < (W.evals || 1 / 0); it++) {
+    if (Date.now() - t0 > (W.hard || W.ms || 2500)) {
+     W.partial = 1;
+     break;
+    }
     let best = null, bv = cv;
     const tryIt = ids => {
      if (!ids.length || ids.length > l) return;
@@ -13002,7 +13035,7 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
     if (!best) break;
     cur = U(best), cv = bv;
    }
-  }));
+  })), W.evalsUsed = ev;
   return out.map((e => (delete e.__f, e))).sort(((e, a) => a.net - e.net || e.n - a.n)).slice(0, W.top || 60);
  }
  function M(a, n, i) {
@@ -13131,7 +13164,16 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
   }, c;
  }
  function L(a, n, c) {
-  const h = [], u = new Map, A = {};
+  const h = [], u = new Map, A = {}, BX = {};
+  // pools tied to the base rate (Airtel Axis: 25% Airtel bills up to twice the 1% base cashback that month) get the same
+  // dynamic cap the yearly total uses: base-rate spend routed to the card this month times baseX
+  for (const i of e) {
+   const v = Math.max(0, +a.spend[i] || 0), r = n[i];
+   if (!v || !r || void 0 === t[r]) continue;
+   const l = CARDS[t[r]];
+   if (!l.pools || !Object.values(l.pools).some((x => null != x.baseX))) continue;
+   s(l, i).some((x => p(a, x, i) && 1 === x.r && !x.p)) && (BX[l.id] = (BX[l.id] || 0) + v);
+  }
   for (const i of e) {
    const e = Math.max(0, +a.spend[i] || 0), r = n[i];
    if (!e || !r || void 0 === t[r]) continue;
@@ -13143,7 +13185,7 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
     const s = [];
     if (n.p) for (const e in n.p) {
      const t = l.pools[e].shared || l.id + ":" + e;
-     u.has(t) || u.set(t, c && c.has(t) ? 0 : a.oneOff && null != l.pools[e].oneOffCap ? l.pools[e].oneOffCap : l.pools[e].cap), 
+     u.has(t) || u.set(t, c && c.has(t) ? 0 : null != l.pools[e].baseX ? (BX[l.id] || 0) * l.pools[e].baseX / 100 : a.oneOff && null != l.pools[e].oneOffCap ? l.pools[e].oneOffCap : l.pools[e].cap), 
      s.push([ t, n.p[e] / 100 ]);
     }
     if (n.cap) {
@@ -13275,6 +13317,7 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
   }).by[a];
  }
  return {
+  datedKey: vmDated,
   optimise: function(e) {
    const a = m(e);
    return M(e, T(e, a), a);
@@ -13389,6 +13432,18 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
   ruleEligible: p,
   rulesFor: s,
   feeCalc: g,
+  msCalc: b,
+  // value of moving a card's yearly spend from y to y + amt: fee waiver (net of renewal points given up, "more than"
+  // waivers respected) plus milestones crossed; the one rule the Pay and card-year tools use, same as the yearly totals
+  crossing: function(e, a, yr, amt) {
+   const f0 = g(e, a, yr), f1 = g(e, a, yr + amt), m0 = b(e, a, yr), m1 = b(e, a, yr + amt), t = [];
+   m1.hit.forEach((x => m0.hit.some((z => z.at === x.at && z.label === x.label)) || t.push("the " + y(x.at) + " milestone"))), 
+   !f0.waived && f1.waived && t.push("the " + y(a.waiver) + " fee waiver");
+   return {
+    v: f0.fee - f0.renew - (f1.fee - f1.renew) + m1.value - m0.value,
+    t: t
+   };
+  },
   msHull: A,
   CAT_IDS: e,
   IDX: t,

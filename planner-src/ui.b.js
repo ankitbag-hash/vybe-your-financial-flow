@@ -645,7 +645,16 @@
    is = !1, document.body.classList.add("vm-offline");
    const n = document.getElementById("vmNet");
    n && (n.hidden = !1);
-   if (!V) return;
+   if (!V) {
+    // a first visit with no cards or spending needs no plan: show the start page rather than the bare shell
+    if (!k.held.length && ls() <= 0) {
+     K.home = !0;
+     try {
+      pt();
+     } catch (x) {}
+    }
+    return;
+   }
   }
   is = !1, V = ce ? ENG.assemble(k, ce) : lastF ? ENG.assemble(k, lastF) : V, ce = null;
   document.body.classList.remove("vm-offline");
@@ -754,7 +763,7 @@
  let lastF = null;
  const fKey = a => {
   try {
-   return "f9|" + CARDS.length + "|" + JSON.stringify([ a.held, a.spend, a.max, a.gates, a.val, a.use, a.pv, a.ltf, a.opts, a.feeCap, a.pump, a.stays, a.jb, a.mode2, a.ts, a.inc, a.elig ]);
+   return "f10|" + CARDS.length + "|" + ((document.querySelector('meta[name="vm-build"]') || {}).content || "") + "|" + (ENG.datedKey ? ENG.datedKey() : "") + "|" + JSON.stringify([ a.held, a.spend, a.max, a.gates, a.val, a.use, a.pv, a.ltf, a.opts, a.feeCap, a.pump, a.stays, a.jb, a.mode2, a.ts, a.inc, a.elig ]);
   } catch (e) {
    return "";
   }
@@ -1557,6 +1566,9 @@
   }
   const i = t.target.closest("[data-feecap]");
   i && (k.feeCap = +i.dataset.feecap, S(), Ae.clear(), Me = "", Ee(), ue());
+  // leave the example: its sample spending is not the visitor's, so clear it and go back to the empty start
+  t.target.closest("[data-sample-exit]") && (k.sample = 0, k.preset = "", k.spend = Object.fromEntries(CATS.map((e => [ e.id, 0 ]))), 
+  K.home = K.spends = !0, S(), Ae.clear(), Me = "", Ee(), ue());
  }));
  const qt = (e, t) => e > 0 ? `<p class="xmore">${e} more ${l(t)} in Expert mode. <button class="linkbtn" type="button" data-mode2="expert">Show them</button></p>` : "", Vt = [ [ "My wallet and spending", [ [ "cards", "", "Add or remove my cards", "Search 100+ Indian cards; no card numbers" ], [ "spends", "", "My monthly spending", "Six quick boxes, or 30+ detailed categories" ] ] ], [ "Which card", [ [ "pay", "merchant", "Which card at a shop or app", "Type where you are paying and how much" ], [ "pay", "oneoff", "A big purchase", "Phone, car, jewellery, insurance or school fees" ], [ "pay", "trip", "Travel or abroad", "Flights, hotels, forex and carrying cash" ] ] ], [ "Best card combination", [ [ "plan", "build", "Best card combination for me", "What your cards earn, and what would earn more" ], [ "plan", "route", "Card for each spend", "Which card to use for what, and why" ] ] ], [ "Use my points", [ [ "travel", "points", "My points and what they are worth", "Type your balances; see the best way to use each" ], [ "travel", "guide", "Ways to use points", "Every way to use points, best value first, with steps" ] ] ], [ "Vybe Pro", [] ] ];
  function Ut() {
@@ -3402,8 +3414,8 @@
    })).join("")}<li class="brk-t"><span>Total after fees</span><b class="num">${s(o)}</b></li></ul>
     <p class="small brk-note">Bonuses are spend milestones and renewal benefits. Points counted ${l(se())}. Spend past a card's monthly cap moves to your next best card. <button class="linkbtn" type="button" data-info="method">How it's worked out</button></p>`;
    const cta = k.sample || !e.length ? `<button class="btn hx-cta" type="button" data-wizard>Set up my cards</button>` : "", nb = n && n.gap > 500 ? `<button class="sheet hx-next" type="button" data-go="plan" data-gosub="build" data-hmbest><span class="hx-next-t"><span class="hx-next-k">Your next step</span><b>Earn ${s(n.gap)} more a year</b><span class="hx-next-s">with a better set of cards. See which ones</span></span><span class="hx-go" aria-hidden="true">›</span></button>` : "";
-   return `<section class="hx" aria-labelledby="hmValT">${ta()}<div class="hx-in"><h2 class="hx-k" id="hmValT">${t ? "Your cards earn you" : k.sample ? "Your cards could earn you" : "The right cards could earn you"}</h2>\n    <p class="hx-big num"><span class="hm-num" data-to="${Math.round(o)}">${s(o)}</span><small>a year</small></p>\n    <p class="hx-plain">${k.sample ? "" : "After annual fees" + (e.length ? ", from " + e.length + (1 === e.length ? " card" : " cards") : "") + (a > 0 ? " and " + s(a) + " spent a month" : "") + (d > 0 ? " (about " + Math.max(1, Math.round(100 * d)) + "% back). " : ". ")}<button class="hx-lnk" type="button" data-hxbrk aria-expanded="false" aria-controls="hxBrk">See how it adds up</button></p>\n    ${k.sample ? '<p class="hx-ex">Example: a young professional spending ₹85,000 a month</p>' : ""}
-    <p class="hx-pv">Points counted ${{ portal: "as vouchers or cashback", accor: "for flights and hotels", both: "for business-class flights", custom: "at your own values" }[Fe()] || "as vouchers or cashback"}. <button class="hx-lnk" type="button" data-ptsopen>Change</button></p></div>\n    ${i.cards.length ? `<div class="hx-strip" aria-hidden="true">${i.cards.slice(0, 6).map((e => D(e))).join("")}</div>` : ""}</section>\n  ${cta}\n  <div class="hm"><div class="hm-m">${nb}<section class="sheet hx-brk" id="hxBrk" hidden><h2 class="h3">What each card gives you</h2>${p}</section>`;
+   return `<section class="hx" aria-labelledby="hmValT">${ta()}<div class="hx-in"><h2 class="hx-k" id="hmValT">${t ? "Your cards earn you" : k.sample ? "Example: the right cards could earn" : "The right cards could earn you"}</h2>\n    <p class="hx-big num"><span class="hm-num" data-to="${Math.round(o)}">${s(o)}</span><small>a year</small></p>\n    <p class="hx-plain">${k.sample ? "These are sample numbers, not yours. <button class=\"hx-lnk\" type=\"button\" data-sample-exit>Clear the example</button> · " : "After annual fees" + (e.length ? ", from " + e.length + (1 === e.length ? " card" : " cards") : "") + (a > 0 ? " and " + s(a) + " spent a month" : "") + (d > 0 ? " (about " + Math.max(1, Math.round(100 * d)) + "% back). " : ". ")}<button class="hx-lnk" type="button" data-hxbrk aria-expanded="false" aria-controls="hxBrk">See how it adds up</button></p>\n    ${k.sample ? '<p class="hx-ex">Example: a young professional spending ₹85,000 a month</p>' : ""}
+    <p class="hx-pv">Points counted ${{ portal: "as vouchers or cashback", accor: "for flights and hotels", both: "for business-class flights", custom: "at your own values" }[Fe()] || "as vouchers or cashback"}. <button class="hx-lnk" type="button" data-ptsopen>Change</button>${vmCashAlt(i)}</p></div>\n    ${i.cards.length ? `<div class="hx-strip" aria-hidden="true">${i.cards.slice(0, 6).map((e => D(e))).join("")}</div>` : ""}</section>\n  ${cta}\n  <div class="hm"><div class="hm-m">${nb}<section class="sheet hx-brk" id="hxBrk" hidden><h2 class="h3">What each card gives you</h2>${p}</section>`;
   }()}\n    ${ma("Which card should I use?")}\n    ${function(e) {
    const t = Di();
    if (!t) return "";
@@ -4124,13 +4136,9 @@
   if (!earns || !(amt > 0)) return r;
   const p = typeof V !== "undefined" && V && V.current && V.current.per ? V.current.per.find((x => x.c.id === c.id)) : null, y = p ? +p.yrSpend || 0 : 0, pv = "cash" === c.cur ? 1 : +(k.pv && k.pv[c.cur]) || (CUR[c.cur] && CUR[c.cur].simple) || 0;
   r.held = !!p;
-  (c.ms || []).forEach((m => {
-   if (!(y < m.at && y + amt >= m.at)) return;
-   if (m.stay && !(k.stays && k.stays[c.stayChain])) return;
-   r.v += m.pts ? m.pts * pv : +m.cash || 0, r.t.push("the " + i(m.at) + " milestone");
-  }));
-  !c.fee || !c.waiver || c.relWaived || k.ltf && k.ltf[c.id] || y < c.waiver && y + amt >= c.waiver && (r.v += 1.18 * c.fee, r.t.push("the " + i(c.waiver) + " fee waiver"));
-  return r.v = Math.round(r.v), r;
+  // same rules as the yearly totals: renewal points given up, "more than" waivers, chain-stay milestones
+  const x = ENG.crossing(k, c, y, amt);
+  return r.v = Math.round(x.v), r.t = x.t, r;
  }
  function hs() {
   if (us.invalid) return '<p class="sp-tip lose" role="alert">That amount or fee was rejected. Enter zero or a positive number within the allowed range.</p>';
@@ -4436,7 +4444,7 @@
     via: l
    });
   })), p.sort(((e, t) => t.val - t.wasV - (e.val - e.wasV)));
-  const m = d.ms.value + d.renew, b = d.c.fee ? d.waived ? `Annual fee waived: ${l(d.feeNote)}.` : `Annual fee ${s(d.fee)} with GST (${l(d.feeNote)}).` : "No annual fee.", f = d.ms.hit.length ? `Bonuses you reach: ${l(d.ms.hit.map((e => e.label)).join("; "))} (about ${s(d.ms.value)} a year).` : "";
+  const m = d.ms.value + d.renew, b = d.c.fee ? d.waived ? `Annual fee waived: ${l(d.feeNote)}.` : `Annual fee ${s(d.fee)} with GST (${l(d.feeNote)}).` : "No annual fee.", f = d.ms.hit.length ? `Bonuses you reach: ${l(d.ms.hit.map(vmMsLbl).join("; "))} (about ${s(d.ms.value)} a year).` : "";
   return `<div class="why-b"><p class="why-h">Move these spends to ${l(d.c.short)}</p>\n    <ul class="why-l">${p.slice(0, 6).map((e => `<li><span><b>${l(h[e.cat].name.split(",")[0])}</b><small>${s(e.amt)} a month · ${l(e.via)}${e.was ? " · before: " + l(e.was) : ""}</small></span><span class="num">${s(e.val)}<small>${l(r(e.rate))} a year</small></span></li>`)).join("")}</ul>\n    <ul class="pts-b">${m > 1 ? `<li>${f || "Renewal benefit counted: " + s(d.renew) + "."}</li>` : ""}<li>${b}</li>${n && u[n] ? (() => {
    const e = c && c.per.find((e => e.c.id === n));
    return `<li>${l(u[n].short)} drops out${e && e.fee ? ", saving its " + s(e.fee) + " fee" : ""}${e && e.yrSpend > 0 ? "; its " + i(e.yrSpend) + " of spend moves to your other cards" : ""}.</li>`;
@@ -4712,7 +4720,7 @@
    const t = e.c;
    let a, r, o = "";
    "add" === e.kind ? (a = "Add " + t.name, r = j(t), o = be(t)) : "swap" === e.kind ? (a = "Swap " + e.h.short + " for " + t.name, 
-   r = j(t), o = be(t)) : "drop" === e.kind ? (a = "Drop " + t.name, r = (t.fee && !t.relWaived ? "Saves its " + s(1.18 * t.fee) + " fee; " : "") + "its spend moves to your other cards. Move its points out first.") : (a = "Push " + t.short + " to " + i(e.at), 
+   r = j(t), o = be(t)) : "drop" === e.kind ? (a = "Drop " + t.name, r = vmDropFee(t) + "its spend moves to your other cards. Move its points out first.") : (a = "Push " + t.short + " to " + i(e.at), 
    r = e.label + ". Move " + ee(e.moves.map(((e, t) => X(e.cat) + " (" + s(e.amt) + (t ? "" : " a month") + ")"))) + " to it."), 
    "drop" !== e.kind && "top" !== e.kind && !ENG.eligible(k, t) && t.gate && (o = `<span class="tag warn">Needs ${l(GATES[t.gate].need || GATES[t.gate].label)}</span>`);
    "add" !== e.kind && "swap" !== e.kind || !ENG.eligible(k, t) || As(t);
@@ -4743,7 +4751,7 @@
      id: t.id,
      amt: t.list.filter((t => t.c.id === e.c.id)).reduce(((e, t) => e + t.amt), 0)
     }))).filter((e => e.amt >= 1)).sort(((e, t) => t.amt - e.amt)).slice(0, 4);
-    r = `${e.role.role}. Carries ${a.map((e => X(e.id) + " " + s(e.amt))).join(", ")}${a.length ? " a month" : ""}. Earns ${s(e.earn)}${e.ms.value > 1 ? " plus " + s(e.ms.value) + " in bonuses (" + e.ms.hit.map((e => e.label)).join("; ") + ")" : ""} on ${i(e.yrSpend)}${e.fee ? ", fee " + s(e.fee) : ""}.`;
+    r = `${e.role.role}. Carries ${a.map((e => X(e.id) + " " + s(e.amt))).join(", ")}${a.length ? " a month" : ""}. Earns ${s(e.earn)}${e.ms.value > 1 ? " plus " + s(e.ms.value) + " in bonuses (" + e.ms.hit.map(vmMsLbl).join("; ") + ")" : ""} on ${i(e.yrSpend)}${e.fee ? ", fee " + s(e.fee) : ""}.`;
    }
    return `<li><span class="dot s${e.slot}" aria-hidden="true"></span><div><b>${l(e.c.name)}</b> ${a ? '<span class="tag good">You hold it</span>' : '<span class="tag ink">New</span>' + As(e.c)}<div class="what">${l(r)}</div></div><div class="num ${e.marg >= 0 ? "pos" : "neg"}" title="Net value with the card minus without it">${n(e.marg)}</div></li>`;
   })).join(""), _ = Object.fromEntries(t.per.map((e => [ e.c.id, e.slot ]))), P = t.cats.filter((e => e.spend > 0)).sort(((e, t) => t.value - e.value)).map((e => {
@@ -4754,7 +4762,7 @@
    const a = Object.entries(t).sort(((e, t) => t[1] - e[1])).map((([e]) => `<span class="row" style="gap:8px;display:inline-flex"><span class="dot s${_[e]}" aria-hidden="true" style="margin:0"></span>${l(u[e].short)}</span>`)).join(" ");
    return `<tr class="click" data-goto="${e.id}"><td><button class="linkbtn rowbtn" type="button" data-goto="${e.id}">${l(h[e.id].name)}</button><div class="small num">${s(e.spend)} a month</div></td><td>${a || '<span class="small">Nothing earns here</span>'}${e.rem > 1 && e.list.length ? `<div class="small">${s(e.rem)} a month earns nothing</div>` : ""}</td><td class="r num"><span class="rate">${r(e.rate)}</span><div class="small">${s(e.value)}</div></td></tr>`;
   })).join(""), N = t.per.map((e => {
-   const t = e.ms.hit.map((e => e.label)).join("; ");
+   const t = e.ms.hit.map(vmMsLbl).join("; ");
    return `<tr><td><span class="dot s${e.slot}" aria-hidden="true" style="margin:0 8px 0 0"></span>${l(e.c.short)}<div class="small">${l(e.feeNote)}${t ? ". Milestones: " + l(t) : ""}</div></td><td class="r num">${e.fee ? s(e.fee) : "₹0"}</td><td class="r num">${e.renew + e.ms.value ? s(e.renew + e.ms.value) : "₹0"}</td></tr>`;
   })).join(""), D = t.per.reduce(((e, t) => e + t.fee - t.renew - t.ms.value), 0), H = V.alts.map((e => `<li><div><b>${l(e.cards.map((e => e.short)).join(" + "))}</b>${t.net - e.net < 1e3 ? ' <span class="tag">About the same</span>' : ""}</div><div class="num" style="text-align:right">${s(e.net)}<div class="small neg">${n(e.net - t.net)}</div></div></li>`)).join(""), z = V.adds.slice(0, 4).map((e => `<li><div><b>${l(e.c.name)}</b> ${be(e.c)}${As(e.c)}<div class="what">${e.fills ? "Best on " + l(e.fills.cat.name) + " at " + r(e.fills.v) : ""}${e.c.fee ? "; fee " + s(1.18 * e.c.fee) : "; no fee"}</div></div><div class="num pos">${n(e.n)}</div></li>`)).join("");
   a.innerHTML = `\n  ${k.held.length ? `<div class="gc-pick" role="radiogroup" aria-label="How to build your plan"><button type="button" class="gc-o" role="radio" data-mode="around" aria-pressed="${"around" === k.mode}" aria-checked="${"around" === k.mode}"><b>Add to my cards</b><small>Keep the ${k.held.length} you hold and see what to add</small></button><button type="button" class="gc-o" role="radio" data-mode="scratch" aria-pressed="${"scratch" === k.mode}" aria-checked="${"scratch" === k.mode}"><b>Start from scratch</b><small>The best set from any cards, as if you had none</small></button></div>` : ""}${profLine()}\n  <div class="hero">\n    <div class="guil-slot"></div>\n    <div class="hero-ctrl top">\n      <span class="small" style="align-self:center">Up to</span><div class="seg" role="group" aria-label="Maximum cards in the set">${[ 2, 3, 4, 5, 6 ].map((e => `<button type="button" data-max="${e}" aria-pressed="${k.max === e}">${e}</button>`)).join("")}</div><span class="small" style="align-self:center">cards</span>\n    </div>\n    <div class="total">\n      <div class="big num" id="bigNum" aria-live="polite">${s(t.net)}</div>\n      <div class="cap">${"scratch" === k.mode || !k.held.length ? "Best possible from any cards" : "Best set built around your cards"}, up to ${k.max} cards: a typical year after the first, after fees${V.current && k.held.length ? `<br>Your cards today: <b class="num">${s(V.current.net)}</b> a year` : ""}</div>\n      ${Hs()}\n      ${c}\n    </div>\n    <div class="wallet" id="fan" role="list" aria-label="Recommended cards, anchor card in front">${o}</div><p class="small fan-note" style="text-align:center;margin:6px 0 0">Each card shows what it adds on top of the others, so these do not add up to the total.</p>\n    <div class="hero-ctrl">${k.held.length ? '<a class="btn ghost sm" href="#cards">Edit cards</a>' : '<a class="btn sm" href="#cards">Add the cards I have</a>'}<a class="btn ghost sm" href="#spends">Edit spends</a></div>\n  </div>\n  ${k.feeCap ? `<p class="note">Showing cards with an annual fee up to ${s(k.feeCap)} a year with GST, so suggestions stay realistic. <button class="linkbtn" type="button" data-feecap="0">Show all cards</button></p>` : ""}\n  ${M}\n  ${R}\n  ${m}\n  ${S}\n  ${O}\n  <details class="acc more-d" id="fullBreak"><summary>See the full breakdown: charts, caps, fees and alternatives</summary><div class="body stack">\n  ${function(e) {
@@ -5103,15 +5111,16 @@
     const r = hn(a.m), c = Math.round((r - pn()) / 864e5), d = Math.max(0, c / 30.4), p = t[e.id] || 0, u = a.spent + p * d, h = [];
     e.fee && e.waiver && !e.relWaived && !k.ltf[e.id] && h.push({
      at: e.waiver,
+     gt: !!e.waiverGt,
      what: "fee waiver",
-     worth: 1.18 * e.fee
+     worth: Math.max(0, 1.18 * e.fee - (ENG.feeCalc(k, e, 0).renew || 0))
     }), mn(e).forEach((t => h.push({
      at: t.at,
      what: t.label,
      worth: t.pts ? t.pts * ENG.pvOf(k, e) : t.cash || 0
     })));
     const m = h.sort(((e, t) => e.at - t.at)).map((t => {
-     const n = Math.min(1, a.spent / t.at), o = a.spent >= t.at, c = t.at - a.spent, d = o ? '<span class="tag good">Done</span>' : u >= t.at ? '<span class="tag good">On track</span>' : `<span class="tag warn">${s(t.at - u)} short at your usual spend</span>`, p = new Date(r);
+     const n = Math.min(1, a.spent / t.at), o = t.gt ? a.spent > t.at : a.spent >= t.at, c = t.at - a.spent, d = o ? '<span class="tag good">Done</span>' : (t.gt ? u > t.at : u >= t.at) ? '<span class="tag good">On track</span>' : `<span class="tag warn">${s(t.at - u)} short at your usual spend</span>`, p = new Date(r);
      return p.setDate(p.getDate() - 30), `<div class="prog"><span>${l("fee waiver" === t.what ? "Fee waiver at " + i(t.at) : t.what)}</span><span class="num small">${i(a.spent)} of ${i(t.at)}</span><span class="track"><i class="${o ? "" : n < .6 ? "warn" : ""}" style="width:${(100 * n).toFixed(1)}%"></i></span>\n        <span class="d">${o ? "Reached for this card year." : `<b>${s(c)} more by ${l(dn(r))}</b> ${t.worth ? "fee waiver" === t.what ? "saves the " + s(t.worth) + " fee" : "earns about " + s(t.worth) : ""}. `}${d}${!o && p > pn() ? " " + un(`${e.short}: ${s(c)} more spend by ${dn(r)}`, p, `${e.name}: spend ${s(c)} more by ${dn(r)} for the ${t.what}. Check your statement for the exact figure. Reminder from VybeMoney.`) : ""}</span></div>`;
     })).join("");
     return `<div class="cy">${n}<p class="small" style="margin:8px 0 4px">Card year ends ${l(dn(r))}, ${c} days away${p ? `; at your usual ${s(p)} a month on this card you reach ${i(u)}` : ""}. Annual fee is charged in ${ln[a.m - 1]}.</p>${m}</div>`;
@@ -8791,6 +8800,34 @@
   }
   const a = 0 === xl ? k.held.length ? "Next: your spending" : "Next" : 1 === xl ? "Next: your points" : 1.5 === xl ? "Show my plan" : "Done", n = `<div class="wz-nav">${xl ? '<button class="btn ghost" type="button" data-wz-back>Back</button>' : ""}<button class="btn" style="flex:1" type="button" data-wz-next>${a}</button>${xl < 2 ? '<button class="linkbtn wz-skip" type="button" data-wz-skip>Skip for now</button>' : ""}</div>`;
   return gt("wizT", "Find my best cards", xl < 2 ? "Three quick questions. Rough numbers are fine." : "") + e + t + n;
+ }
+ function vmCashAlt(i) {
+  // the headline counts points the way the visitor chose (travel by default); show the plain vouchers-or-cashback figure
+  // for the same cards next to it, so the travel value is never mistaken for cash
+  try {
+   if ("portal" === Fe() || !i || !i.cards || !i.cards.length) return "";
+   const c = JSON.parse(JSON.stringify(k));
+   c.use = "portal", c.val = "easy", c.pv = $("easy"), c.stays = Object.assign({}, c.stays, {
+    accor: !1
+   });
+   const r = ENG.stack(c, i.cards.map((x => x.id)));
+   return r && i.net - r.net > 500 ? ` <span class="hx-cash">As vouchers or cash back only: ${s(r.net)} a year.</span>` : "";
+  } catch (z) {
+   return "";
+  }
+ }
+ function vmMsLbl(m) {
+  // a milestone the plan only just reaches (under 3% headroom) is fragile: say what it needs
+  return m.label + (m.edge ? " (only just reached: it needs about " + s(Math.ceil(m.at / 12)) + " a month on this card all year, so a small shortfall loses it)" : "");
+ }
+ function vmDropFee(t) {
+  // what dropping a card saves: its fee with GST, less renewal points it would have given, and nothing if spend waives it
+  try {
+   const p = V && V.current && (V.current.per || []).find((p => p.c.id === t.id)), x = ENG.feeCalc(k, t, p ? +p.yrSpend || 0 : 0);
+   return x && !x.waived && x.fee - x.renew > .5 ? "Saves its " + s(x.fee - x.renew) + " fee" + (x.renew ? " after renewal points" : "") + "; " : "";
+  } catch (z) {
+   return "";
+  }
  }
  let wzFail = 0;
  function El(t) {

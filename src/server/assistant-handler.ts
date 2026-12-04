@@ -16,7 +16,7 @@ function providers(): Record<string, { url: string; key: string; model: string }
   "groq":        { url: "https://api.groq.com/openai/v1/chat/completions", key: "GROQ_API_KEY", model: env("GROQ_MODEL") || "openai/gpt-oss-120b" },
   "claude":      { url: "https://api.anthropic.com/v1/messages", key: "ANTHROPIC_API_KEY", model: env("CLAUDE_MODEL") || "claude-haiku-5-5" },
 }; }
-const DAILY_PER_VISITOR = 600;    // messages per visitor per day (each tool round counts once)
+const DAILY_PER_VISITOR = 100;    // messages per visitor per day (each tool round counts once); about 15 conversations
 const DAILY_TOTAL = 5000;         // all visitors together; protects your monthly bill
 const ALLOWED = ["https://vybemoney.co.in", "https://www.vybemoney.co.in"];
 
@@ -115,13 +115,14 @@ export async function handleAssistant(req: Request): Promise<Response> {
   if (!messages) return json({ error: "bad messages" }, 400, cors);
   const cats = Array.isArray(body.categories) ? body.categories.slice(0, 50).filter((c: any) => Array.isArray(c) && /^[a-zA-Z]{1,20}$/.test(c[0])).map((c: any) => `${c[0]}: ${String(c[1]).slice(0, 60)}`).join("\n") : "";
 
-  // daily limits, counted without storing the visitor's IP
-  const { supabaseAdmin: db } = await import("@/integrations/supabase/client.server");
-  const ip = (req.headers.get("x-forwarded-for") || req.headers.get("cf-connecting-ip") || req.headers.get("x-real-ip") || "").split(",")[0].trim() || "unknown";
-  const visitor = await sha(ip + (env("ASSIST_SALT") || ""));
-  const { data: hit, error: hitErr } = await (db as any).rpc("assist_hit", { p_visitor: visitor });
-  if (hitErr) return json({ error: "limit check failed" }, 500, cors);
-  if (hit?.[0]?.mine > DAILY_PER_VISITOR || hit?.[0]?.total > DAILY_TOTAL) return json({ error: "daily limit" }, 429, cors);
+  // The visitor is identified by the address the hosting platform reports (never a header the caller can set),
+  // salted and hashed, with the same helpers as the planner's own search; limits are checked before any model is
+  // called. Works without the service database too (per-instance counts), so a missing server key is no longer an HTTP 500.
+  const P = await import("@/server/card-planner/planner.server");
+  const db = await P.serverDb();
+  const visitor = P.ipKey(req);
+  if (!(await P.rateOk(db, "as:v:" + visitor, 86400, DAILY_PER_VISITOR))) return json({ error: "daily limit" }, 429, cors);
+  if (!(await P.rateOk(db, "as:all", 86400, DAILY_TOTAL))) return json({ error: "daily limit" }, 429, cors);
 
   const system = SYSTEM + "\n\nCategory ids:\n" + cats;
   const PROVIDERS = providers();
