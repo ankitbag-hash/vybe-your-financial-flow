@@ -32,6 +32,6 @@ for (const [sp, want] of [[{ telecom: 1000, utilities: 1000 }, 0], [{ telecom: 1
   const n = ENG.msCalc(cfg(), C('millennia'), 450000); t('Millennia ₹4.5L: not flagged', n.hit.length && n.hit[0].edge === false, n.hit); }
 // B6 search is bounded by evaluations, so the same inputs give the same answer
 { const st = cfg({ amazon: 30000, swiggy: 6000, dining: 8000, grocery: 10000, utilities: 5000, fuel: 4000, offline: 20000, flights: 10000, hotels: 8000, intl: 15000 }, { held: [], mode: 'scratch', max: 4 });
-  const run = () => { const w = { keep: 60, beam: 120, push: 12, refine: 2, iters: 2, evals: 400, hard: 6000, top: 60 }; const f = ENG.search(Object.assign(JSON.parse(JSON.stringify(st)), { __w: w })); return f.sList.slice(0, 3).map(e => e.ids.join('+') + '=' + Math.round(e.net)).join(' | '); };
+  const run = () => { const w = { keep: 60, beam: 120, push: 12, refine: 2, iters: 2, evals: 60, hard: 4000, top: 60 }; const f = ENG.search(Object.assign(JSON.parse(JSON.stringify(st)), { __w: w })); return f.sList.slice(0, 3).map(e => e.ids.join('+') + '=' + Math.round(e.net)).join(' | '); };
   const a = run(), b = run(); t('same search twice gives the same top three', a === b, [a, b]); }
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

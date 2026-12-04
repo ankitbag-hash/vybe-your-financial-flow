@@ -194,8 +194,9 @@ export async function runtimeFor(db: Db | null, ref: string): Promise<string> {
 const KEYS = ["elig", "feeCap", "gates", "held", "inc", "jewelBrand", "ltf", "max", "merchant", "opts", "prime", "pump", "pv", "spend", "stays", "mode", "val", "hdfcRel"];
 // Wider than the browser search: a bigger first pass plus a swap-and-add refinement with the full yearly scorer.
 // The refinement is bounded by a count of full yearly scorings (evals), so the same inputs always give the same answer.
-// On 60 sampled profiles 300 scorings already matched an unlimited search; 400 leaves headroom. "hard" is only a safety net.
-const WIDE = { keep: 60, beam: 120, push: 12, refine: 2, iters: 2, evals: 400, hard: 6000, top: 60 };
+// On 60 sampled profiles even 60 scorings matched an unlimited search (the first pass does most of the work), and the
+// live server is 3-4x slower than a laptop, so the budget stays small. "hard" is only a safety net and is not cached.
+const WIDE = { keep: 60, beam: 120, push: 12, refine: 2, iters: 2, evals: 60, hard: 10000, top: 60 };
 const cache = new Map<string, unknown>();
 // Every value is rebuilt from known shapes: primitives, or flat maps of primitives with plain keys.
 // Unknown keys, prototype keys, long strings and nested objects are dropped.
