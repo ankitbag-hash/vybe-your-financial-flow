@@ -23,7 +23,7 @@ Edit the files here, rebuild, then copy the built files into the app. Do not edi
 | `split/planner_headers.txt` | Security headers, including the CSP hash of the boot script |
 | `server/planner.server.ts` | Server routes for the planner |
 | `devsrv/` | Local dev server used by the tests |
-| `tests/` | UI (42), split (21), account (14), engine (19), data (21) and golden (Release A, 13; Release B, 12; Release C, 12; Release D, 13; Release E, 13; Release F, 9) tests, `link_check.mjs` (every card's source link; needs open internet), plus `diff_profiles.js` for before/after checks |
+| `tests/` | UI (42), split (21), account (14), engine (19), data (21) and golden (Release A, 13; Release B, 12; Release C, 12; Release D, 13; Release E, 13; Release F, 9) tests, `link_check.mjs` (every card's source link; needs open internet), `math_drawer_test.js` (Show the math drawer, against the dev server), plus `diff_profiles.js` for before/after checks |
 | `tools/` | Tap-through crawl, onboarding walk-through, screenshot and card-image scripts |
 | `PRODUCT.md` | Product notes |
 

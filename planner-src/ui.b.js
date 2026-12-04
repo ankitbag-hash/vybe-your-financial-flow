@@ -4400,12 +4400,12 @@
    });
   })), d.sort(((e, t) => t.v - e.v));
   const p = a.fee ? a.relWaived ? "Waived" : "₹" + o(a.fee) + " + GST" : "None", h = a.relWaived ? "For the relationship" : a.waiver ? i(a.waiver) + " a year" : a.fee ? "No spend waiver" : "Not needed", b = "cash" === a.cur ? "Cashback" : "₹" + c.toFixed(2) + " a point", f = null != a.fx ? a.fx ? a.fx.toFixed(2).replace(/\.?0+$/, "") + "%" : "None" : "Not stated";
-  e("#cardIn").innerHTML = gt("cardT", a.name, l(a.bank) + " " + be(a)) + `<div class="cd-art">${D(a)}</div>${CG_IDS.includes(t) ? `<p style="margin:8px 0 0"><button class="btn ghost" type="button" data-cgopen="${t}">Read the full guide</button></p>` : ""}\n    <div class="switch" style="border-top:0"><div class="t">In my wallet<small>${"paused" === a.status ? "Closed to new applicants; counts only if you already hold it." : "Counts it in every answer."}</small></div><button class="tog" type="button" role="switch" data-holdtog="${t}" aria-checked="${k.held.includes(t)}" aria-label="In my wallet"></button></div>\n    <div class="facts"><div><small>Annual fee</small><b>${l(p)}</b></div><div><small>Fee waiver</small><b>${l(h)}</b></div><div><small>Value</small><b>${l(b)}</b></div><div><small>Extra charge abroad</small><b>${l(f)}</b></div></div>\n    ${k.held.includes(t) && a.fee && !a.relWaived ? `<div class="switch"><div class="t">I pay no annual fee on this card<small>Tick if your bank made it lifetime free, so its fee is not counted.</small></div><button class="tog" type="button" role="switch" aria-checked="${!!k.ltf[t]}" data-ltf-card="${t}" aria-label="Lifetime free for me"></button></div>` : ""}\n    ${a.optSwitch ? `<div class="switch"><div class="t">${l(a.optSwitch.t)}<small>${l(a.optSwitch.d)}</small></div><button class="tog" type="button" role="switch" aria-checked="${!(!k.opts || !k.opts[a.optSwitch.k])}" data-optcard="${a.optSwitch.k}" aria-label="${l(a.optSwitch.t)}"></button></div>` : ""}\n    <p class="opts-h">Where it pays most</p>\n    <ul class="bests">${d.slice(0, 6).map((e => `<li><span class="ic">${M(e.cat.id)}</span><span style="min-width:0"><b style="font-weight:600;font-size:14px">${l(e.cat.name)}</b><small>${l(e.t.via)}</small></span><span class="v">${r(e.v)}</span></li>`)).join("") || '<li><span></span><span class="small">No category stands out at your point values.</span><span></span></li>'}</ul>\n    ${a.perks ? `<p class="opts-h">Good to know</p><p class="p" style="margin-top:0">${l(a.perks)}</p>` : ""}\n     ${(a.notes || []).length ? `<ul class="srcs">${a.notes.map((e => `<li>${l(e)}</li>`)).join("")}</ul>` : ""}\n     ${Ls(a)}\n     <p style="margin:12px 0 0"><button class="btn ghost sm" type="button" data-cmpdlg="${t}">${(k.cmp || []).includes(t) ? "In comparison: open it" : "Compare with other cards"}</button></p>\n     ${k.held.includes(t) || Ls(a).includes("applyBtn") ? "" : Ss(a)}\n     ${s ? `<p class="small" style="margin-top:16px"><a href="${l(s)}" target="_blank" rel="noopener noreferrer">${l(n)}</a></p>` : ""}`, 
+  e("#cardIn").innerHTML = gt("cardT", a.name, l(a.bank) + " " + be(a)) + `<div class="cd-art">${D(a)}</div>${CG_IDS.includes(t) ? `<p style="margin:8px 0 0"><button class="btn ghost" type="button" data-cgopen="${t}">Read the full guide</button></p>` : ""}\n    <div class="switch" style="border-top:0"><div class="t">In my wallet<small>${"paused" === a.status ? "Closed to new applicants; counts only if you already hold it." : "Counts it in every answer."}</small></div><button class="tog" type="button" role="switch" data-holdtog="${t}" aria-checked="${k.held.includes(t)}" aria-label="In my wallet"></button></div>\n    <div class="facts"><div><small>Annual fee</small><b>${l(p)}</b></div><div><small>Fee waiver</small><b>${l(h)}</b></div><div><small>Value</small><b>${l(b)}</b></div><div><small>Extra charge abroad</small><b>${l(f)}</b></div></div>\n    ${k.held.includes(t) && a.fee && !a.relWaived ? `<div class="switch"><div class="t">I pay no annual fee on this card<small>Tick if your bank made it lifetime free, so its fee is not counted.</small></div><button class="tog" type="button" role="switch" aria-checked="${!!k.ltf[t]}" data-ltf-card="${t}" aria-label="Lifetime free for me"></button></div>` : ""}\n    ${a.optSwitch ? `<div class="switch"><div class="t">${l(a.optSwitch.t)}<small>${l(a.optSwitch.d)}</small></div><button class="tog" type="button" role="switch" aria-checked="${!(!k.opts || !k.opts[a.optSwitch.k])}" data-optcard="${a.optSwitch.k}" aria-label="${l(a.optSwitch.t)}"></button></div>` : ""}\n    <p class="opts-h">Where it pays most</p>\n    <ul class="bests">${d.slice(0, 6).map((e => `<li><span class="ic">${M(e.cat.id)}</span><span style="min-width:0"><b style="font-weight:600;font-size:14px">${l(e.cat.name)}</b><small>${l(e.t.via)}</small></span><span class="v">${r(e.v)}</span></li>`)).join("") || '<li><span></span><span class="small">No category stands out at your point values.</span><span></span></li>'}</ul>\n    ${a.perks ? `<p class="opts-h">Good to know</p><p class="p" style="margin-top:0">${l(a.perks)}</p>` : ""}\n     ${(a.notes || []).length ? `<ul class="srcs">${a.notes.map((e => `<li>${l(e)}</li>`)).join("")}</ul>` : ""}\n     ${Ls(a)}${V && k.held.includes(t) && !a.directoryOnly ? js(k.held.filter((e => e !== t)), k.held, t, null, "Show the math", 1) : ""}\n     <p style="margin:12px 0 0"><button class="btn ghost sm" type="button" data-cmpdlg="${t}">${(k.cmp || []).includes(t) ? "In comparison: open it" : "Compare with other cards"}</button></p>\n     ${k.held.includes(t) || Ls(a).includes("applyBtn") ? "" : Ss(a)}\n     ${s ? `<p class="small" style="margin-top:16px"><a href="${l(s)}" target="_blank" rel="noopener noreferrer">${l(n)}</a></p>` : ""}`, 
   vt("cardDlg");
  }
  const Cs = new Map;
  let Ts = 0;
- function Is(e, t, a, n) {
+ function Is(e, t, a, n, hd) {
   if (!V) return "";
   let o, c;
   try {
@@ -4432,7 +4432,7 @@
       e[t.c.short] = (e[t.c.short] || 0) + t.amt;
      }));
      const a = Object.keys(e).sort(((t, a) => e[a] - e[t]))[0];
-     i = a ? `${a} paid ${r(t.rate)}` : "earned nothing";
+     i = a ? `${hd ? "without it, " : ""}${a} ${hd ? "would pay" : "paid"} ${r(t.rate)}` : hd ? "without it, nothing" : "earned nothing";
     }
    }
    const l = (t[0].t.via || "").replace(/;.*$/, "");
@@ -4447,7 +4447,7 @@
    });
   })), p.sort(((e, t) => t.val - t.wasV - (e.val - e.wasV)));
   const m = d.ms.value + d.renew, b = d.c.fee ? d.waived ? `Annual fee waived: ${l(d.feeNote)}.` : `Annual fee ${s(d.fee)} with GST (${l(d.feeNote)}).` : "No annual fee.", f = d.ms.hit.length ? `Bonuses you reach: ${l(d.ms.hit.map(vmMsLbl).join("; "))} (about ${s(d.ms.value)} a year).` : "";
-  return `<div class="why-b"><p class="why-h">Move these spends to ${l(d.c.short)}</p>\n    <ul class="why-l">${p.slice(0, 6).map((e => `<li><span><b>${l(h[e.cat].name.split(",")[0])}</b><small>${s(e.amt)} a month · ${l(e.via)}${e.was ? " · before: " + l(e.was) : ""}</small></span><span class="num">${s(e.val)}<small>${l(r(e.rate))} a year</small></span></li>`)).join("")}</ul>\n    <ul class="pts-b">${m > 1 ? `<li>${f || "Renewal benefit counted: " + s(d.renew) + "."}</li>` : ""}<li>${b}</li>${n && u[n] ? (() => {
+  return `<div class="why-b"><p class="why-h">${hd ? "What " + l(d.c.short) + " earns for you" : "Move these spends to " + l(d.c.short)}</p>\n    <ul class="why-l">${p.slice(0, hd ? 12 : 6).map((e => `<li><span><b>${l(h[e.cat].name.split(",")[0])}</b><small>${s(e.amt)} a month · ${l(e.via)}${e.was ? (hd ? " · " : " · before: ") + l(e.was) : ""}</small></span><span class="num">${s(e.val)}<small>${l(r(e.rate))} a year</small></span></li>`)).join("")}</ul>\n    <ul class="pts-b">${m > 1 ? `<li>${f || "Renewal benefit counted: " + s(d.renew) + "."}</li>` : ""}<li>${b}</li>${n && u[n] ? (() => {
    const e = c && c.per.find((e => e.c.id === n));
    return `<li>${l(u[n].short)} drops out${e && e.fee ? ", saving its " + s(e.fee) + " fee" : ""}${e && e.yrSpend > 0 ? "; its " + i(e.yrSpend) + " of spend moves to your other cards" : ""}.</li>`;
   })() : ""}<li>Total on ${l(d.c.short)}: ${s(d.earn + m - d.fee)} a year on ${i(d.yrSpend)} of spend.</li></ul></div>`;
@@ -4458,16 +4458,17 @@
   const a = t.querySelector(".why-in");
   if (!a || a.dataset.done) return;
   const s = Cs.get(t.dataset.why);
-  s && (a.innerHTML = Is(s.base, s.next, s.id, s.drop) || '<p class="small">Could not work this out.</p>', 
+  s && (a.innerHTML = Is(s.base, s.next, s.id, s.drop, s.held) || '<p class="small">Could not work this out.</p>', 
   a.dataset.done = "1");
  }), !0);
- const js = (e, t, a, s, n) => {
+ const js = (e, t, a, s, n, hd) => {
   const i = "w" + ++Ts;
   return Cs.set(i, {
    base: e,
    next: t,
    id: a,
-   drop: s
+   drop: s,
+   held: hd
   }), `<details class="why" data-why="${i}"><summary>${l(n || "Why, and which spends to move")}</summary><div class="why-in"><p class="small">Working it out…</p></div></details>`;
  };
  function Ls(e) {
