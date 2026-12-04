@@ -67,3 +67,8 @@ Spend abroad has to be paid with some card, so after the paying rules the engine
 
 ## New cards (Release E)
 Kotak Cashback+ (`kotakcbplus`), BOBCARD Cashback (`bobcashback`) and IDFC FIRST Wealth (`idfcwealth`) are added in a block just before `DIRECTORY` in core.b.js, so the engine's card index includes them; their lounge and eligibility rows are added at the end of the file. They have no card images yet, so the planner draws them.
+
+## Speed (Release G)
+- `split/seed_cfgs.json` holds the searches a new visitor sends (first load and the setup flow's sample, with the "Easy" points setting); `split/gen_seed.mjs` answers them at build time. `tests/seed_tests.js` (against the dev server) fails if the interface starts sending a set-up that is not seeded.
+- The server reads only the active data version on a cold start and uses the bundled data set when the versions match (`tests/dataset_tests.mjs`).
+- Server search beam 120 → 60 (about 15% faster; same answers on 180 sampled profiles). Cache and seed keys use key-sorted JSON.

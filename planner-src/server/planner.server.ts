@@ -117,9 +117,16 @@ async function getDataset(db: Db | null): Promise<{ version: string; set: Datase
   let fallback = false;
   if (db) {
     try {
-      const { data, error } = await db.from("card_planner_data").select("version,dataset").eq("active", true).maybeSingle();
-      if (error) throw new Error("card data: " + error.message);
-      row = data;
+      // Release G: ask for the active version first (a few bytes). When it is the version bundled in this build, use the
+      // bundled copy instead of downloading the whole data set (about 750 KB) on every cold start.
+      const { data: v, error: ev } = await db.from("card_planner_data").select("version").eq("active", true).maybeSingle();
+      if (ev) throw new Error("card data: " + ev.message);
+      if (v && v.version === DATASET_VERSION) row = { version: DATASET_VERSION, dataset: JSON.parse(DATASET_SEED) as Dataset };
+      else if (v && !newerVersion(DATASET_VERSION, v.version)) {
+        const { data, error } = await db.from("card_planner_data").select("version,dataset").eq("active", true).maybeSingle();
+        if (error) throw new Error("card data: " + error.message);
+        row = data;
+      }
       // First run, or this build carries a newer data set: store it in the database and make it the active version.
       if (!row || newerVersion(DATASET_VERSION, row.version)) {
         const seed = JSON.parse(DATASET_SEED) as Dataset;
@@ -196,7 +203,8 @@ const KEYS = ["elig", "feeCap", "gates", "held", "inc", "jewelBrand", "ltf", "ma
 // The refinement is bounded by a count of full yearly scorings (evals), so the same inputs always give the same answer.
 // On 60 sampled profiles even 60 scorings matched an unlimited search (the first pass does most of the work), and the
 // live server is 3-4x slower than a laptop, so the budget stays small. "hard" is only a safety net and is not cached.
-const WIDE = { keep: 60, beam: 120, push: 12, refine: 2, iters: 2, evals: 60, hard: 10000, top: 60 };
+// Release G: beam 120 → 60 is about 15% faster and matched beam 120 on 180 sampled profiles (beam 40 did not).
+const WIDE = { keep: 60, beam: 60, push: 12, refine: 2, iters: 2, evals: 60, hard: 10000, top: 60 };
 const cache = new Map<string, unknown>();
 // Every value is rebuilt from known shapes: primitives, or flat maps of primitives with plain keys.
 // Unknown keys, prototype keys, long strings and nested objects are dropped.
@@ -238,9 +246,15 @@ export function cleanCfg(raw: any): Record<string, unknown> | null {
 }
 // Seed and cache key: data version, plus any dated card terms in force today (see vmDated in the engine),
 // so results worked out before a dated change are not reused after it.
+// Same settings in any key order give the same cache and seed key.
+function stableJson(v: unknown): string {
+  if (Array.isArray(v)) return "[" + v.map(stableJson).join(",") + "]";
+  if (v && typeof v === "object") return "{" + Object.keys(v as object).sort().map((k) => JSON.stringify(k) + ":" + stableJson((v as any)[k])).join(",") + "}";
+  return JSON.stringify(v === undefined ? null : v);
+}
 export function seedKey(ENG: any, cfg: Record<string, unknown>): string {
   const dk = ENG && typeof ENG.datedKey === "function" ? ENG.datedKey() : "";
-  return ds!.version + (dk ? "#" + dk : "") + "|" + JSON.stringify(cfg);
+  return ds!.version + (dk ? "#" + dk : "") + "|" + stableJson(cfg);
 }
 export async function search(db: Db | null, cfg: Record<string, unknown>) {
   const ENG = await getEngine(db);
