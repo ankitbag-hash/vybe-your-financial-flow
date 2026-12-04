@@ -12473,6 +12473,32 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
    segsByCard: u
   };
  }
+ // Release C: spend abroad has to be paid with some card, so whatever the paying rules leave over goes to the
+ // least-bad card in the set (highest value, usually a cost: markup minus earn) and counts toward its waiver.
+ const IK = a.intl ?? -1, DEF = .0413;
+ function FP(a, t, s, l, cs, cm, ce, cb, cx, ts, tv, ps, f) {
+  if (IK < 0 || !(s[IK] >= 1)) return;
+  for (let e = 0; e < a.length && s[IK] >= 1; e++) {
+   const n = a[e];
+   if (n.cat !== IK || !t[n.ci] || n.val > 0 || n.bonus) continue;
+   let i = s[IK];
+   const o = n.pools;
+   for (let e = 0; e < o.length; e++) {
+    if (!(o[e][1] > 0)) continue;
+    const a = l[o[e][0]] / o[e][1];
+    a < i && (i = a);
+   }
+   if (!(i >= 1)) continue;
+   s[IK] -= i;
+   for (let e = 0; e < o.length; e++) l[o[e][0]] -= i * o[e][1];
+   cs[n.ci] += i, n.nm || (cm[n.ci] += i), n.t.noMin || (cx[n.ci] += i), ce[n.ci] += i * n.val, cb[n.ci] += i * n.bonus,
+   n.tier && (ts[n.ci] += i, tv[n.ci] += i * n.tierD), n.t.prog && n.c.progressiveCashback && (ps[n.ci] += i), f && f.push({
+    tr: n,
+    amt: i,
+    forced: 1
+   });
+  }
+ }
  function S(e, a, t, i, r, o) {
   const s = i.slice(), l = (o || e.poolCap).slice(), c = new Float64Array(n), p = new Float64Array(n), d = new Float64Array(n), h = new Float64Array(n), u = new Float64Array(n), A = new Float64Array(n), m = new Float64Array(n), S = new Float64Array(n), f = r ? [] : null;
   for (let e = 0; e < a.length; e++) {
@@ -12498,6 +12524,7 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
     });
    }
   }
+  FP(a, t, s, l, c, p, d, h, u, A, m, S, f);
   return {
    cs: c,
    cm: p,
@@ -12587,6 +12614,7 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
     amt: n
    });
   }
+  FP(a, t, v, C, w, N, B, E, U, k, P, I, R);
   return {
    cs: w,
    cm: N,
@@ -12803,8 +12831,12 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
    const s = N(e, a, a.T2, n, t, i, 2, r, o, z);
    s.net > l.net && (l = s);
   }
-  return l;
+  return l.unc = IK < 0 ? 0 : 12 * Math.max(0, l.A.rem[IK]) * DEF, l;
  }
+ const BN = (...x) => {
+  const r = B(...x);
+  return r.net - r.unc;
+ };
  const INC_MAX = { stu: 0, lt50: 1, ret: 1, mid: 2, hi: 3 };
  const ELIG = {"infinia": {"s": 60, "g": 42, "e": 60, "n": "invite only; reported in 2026 as take-home over ₹5 lakh a month (₹3.5 lakh in government jobs) or ₹60 lakh in tax returns", "u": "https://www.hdfc.bank.in/credit-cards/infinia-credit-card"}, "dcb": {"s": 30, "g": 21, "e": 30, "n": "take-home over ₹2.5 lakh a month, or tax-return income over ₹30 lakh a year", "u": "https://www.hdfcbank.com/personal/pay/cards/credit-cards/diners-club-black-metal-edition/eligibility"}, "bizblack": {"e": 45, "n": "business income over ₹45 lakh a year in tax returns, plus a deposit or account relationship with HDFC", "u": "https://www.hdfc.bank.in/business-credit-cards/biz-black-credit-card/eligibility"}, "regalia": {"s": 18, "g": 12, "e": 18, "n": "over ₹1.5 lakh a month (₹1 lakh in government jobs), or tax-return income over ₹18 lakh a year", "u": "https://www.hdfcbank.com/personal/pay/cards/credit-cards/regalia-gold-credit-card/eligibility"}, "swiggyblck": {"s": 1.8, "e": 6, "n": "over ₹15,000 a month, or tax-return income over ₹6 lakh a year", "u": "https://www.hdfcbank.com/personal/pay/cards/credit-cards/swiggy-hdfc-bank-credit-card/eligibility"}, "swiggyornge": {"s": 1.8, "e": 6, "n": "over ₹15,000 a month, or tax-return income over ₹6 lakh a year", "u": "https://www.hdfcbank.com/personal/pay/cards/credit-cards/swiggy-hdfc-bank-credit-card/eligibility"}, "tataneu": {"s": 12, "e": 12, "n": "₹1 lakh a month, or ₹12 lakh a year if self-employed", "u": "https://www.hdfcbank.com/personal/pay/cards/credit-cards/tata-neu-infinity-hdfc-bank-credit-card/eligibility"}, "marriott": {"s": 12, "e": 15, "n": "take-home over ₹1 lakh a month, or tax-return income over ₹15 lakh a year", "u": "https://www.hdfcbank.com/personal/pay/cards/credit-cards/marriott-bonvoy-credit-card/eligibility"}, "iochdfc": {"s": 1.44, "e": 6, "n": "take-home over ₹12,000 a month, or tax-return income over ₹6 lakh a year", "u": "https://www.hdfcbank.com/personal/pay/cards/credit-cards/indianoil-hdfc-bank-credit-card"}, "millennia": {"s": 4.2, "e": 6, "n": "take-home over ₹35,000 a month, or tax-return income over ₹6 lakh a year", "u": "https://www.hdfcbank.com/personal/pay/cards/millennia-cards/millennia-cc-new/eligibility"}, "pixelplay": {"s": 3, "e": 6, "n": "₹25,000 a month, or tax-return income over ₹6 lakh a year", "u": "https://www.hdfc.bank.in/credit-cards/pixel-play-credit-card"}, "pixelgo": {"s": 1.44, "e": 6, "n": "₹12,000 a month, or tax-return income over ₹6 lakh a year", "u": "https://www.hdfcbank.com/personal/pay/cards/credit-cards/pixel-go-credit-card"}, "phonepeuno": {"s": 3, "n": "over ₹25,000 a month before tax", "u": "https://www.hdfc.bank.in/credit-cards/phonepe-hdfc-bank-uno-credit-card"}, "phonepeultimo": {"s": 3, "n": "over ₹25,000 a month before tax", "u": "https://www.hdfc.bank.in/credit-cards/phonepe-hdfc-bank-ultimo-credit-card"}, "paytmselect": {"s": 3.6, "n": "over ₹30,000 a month", "u": "https://www.hdfc.bank.in/credit-cards/paytm-select-credit-card"}, "hdfcfreedom": {"s": 1.44, "e": 2, "n": "over ₹12,000 a month before tax, or tax-return income over ₹2 lakh a year", "u": "https://www.hdfcbank.com/personal/pay/cards/credit-cards/freedom-card-new/eligibility"}, "bizpower": {"e": 12, "n": "self-employed with tax-return income over ₹12 lakh a year", "u": "https://www.hdfc.bank.in/business-credit-cards/biz-power/eligibility"}, "bizgrow": {"e": 6, "n": "self-employed with tax-return income over ₹6 lakh a year", "u": "https://www.hdfc.bank.in/business-credit-cards/biz-grow/eligibility"}, "travelone": {"s": 6, "e": 12, "n": "₹6 lakh a year if salaried, ₹12 lakh if self-employed", "u": "https://www.hsbc.co.in/credit-cards/products/travelone/"}, "liveplus": {"s": 6, "e": 12, "n": "₹6 lakh a year if salaried, ₹12 lakh if self-employed", "u": "https://www.hsbc.co.in/credit-cards/products/live-plus/"}, "hsbcplat": {"s": 4, "n": "₹4 lakh a year, for existing HSBC customers", "u": "https://www.hsbc.co.in/credit-cards/products/visa-platinum/eligibility-and-required-documents/"}, "powerplus": {"s": 3, "e": 3, "n": "₹3 lakh a year", "u": "https://www.idfcfirstbank.com/credit-card/hpcl-power-fuel-credit-card"}, "idfcselect": {"s": 12, "n": "₹12 lakh a year", "u": "https://www.idfcfirstbank.com/credit-card/select"}, "eazydiner": {"s": 2.4, "e": 2.4, "n": "IndusInd's general rule: take-home of ₹20,000 a month or more", "u": "https://www.indusind.com/in/en/personal/cards/all-you-need-to-know-about-credit-cards.html"}, "zenithplus": {"s": 30, "n": "take-home of ₹2.5 lakh a month", "u": "https://www.au.bank.in/premium-banking/credit-cards/zenith-plus-credit-card"}, "eterna": {"s": 12, "e": 12, "n": "over ₹12 lakh a year after tax", "u": "https://www.bobcard.co.in/credit-card-types/eterna"}, "powermiles": {"s": 18, "e": 18, "n": "₹18 lakh a year", "u": "https://www.equitasbank.com/personal-banking/pay/credit-cards/"}, "amazonpay": {"s": 3.6, "e": 3.6, "n": "₹30,000 a month; offered through the Amazon app, often by invitation", "u": "https://www.icicibank.com/personal-banking/cards/credit-card/amazon-pay-credit-card"}, "icicihpcl": {"s": 2.4, "e": 2.4, "n": "₹20,000 a month, or ₹2.4 lakh a year if self-employed", "u": "https://www.icicibank.com/personal-banking/cards/credit-card/hpcl-super-saver"}, "icicicoral": {"s": 2.4, "e": 2.4, "n": "₹20,000 a month, or ₹2.4 lakh a year if self-employed", "u": "https://www.icicibank.com/personal-banking/cards/credit-card/coral-credit-card/key-privileges"}, "icicirubyx": {"s": 9, "e": 9, "n": "₹75,000 a month, or ₹9 lakh a year if self-employed", "u": "https://www.icicibank.com/personal-banking/cards/credit-card/rubyx-credit-card/key-privileges"}, "icicisapphiro": {"s": 9, "e": 9, "n": "₹75,000 a month, or ₹9 lakh a year if self-employed", "u": "https://www.icicibank.com/personal-banking/cards/credit-card/sapphiro-credit-card/key-privileges"}, "timesblack": {"s": 24, "e": 24, "n": "₹2 lakh a month, or ₹24 lakh a year if self-employed", "u": "https://www.icicibank.com/personal-banking/cards/credit-card/times-black-icici-credit-card"}, "magnus": {"s": 24, "e": 24, "n": "₹24 lakh a year after tax, salaried or in tax returns", "u": "https://www.axisbank.com/retail/cards/credit-card/axis-bank-magnus-card/feature-benefits"}};
  const CITY_OPTS = ["Agra", "Ahmedabad", "Amritsar", "Bengaluru", "Bhopal", "Bhubaneswar", "Chandigarh", "Chennai", "Coimbatore", "Cuttack", "Dehradun", "Delhi NCR", "Goa", "Guwahati", "Hyderabad", "Indore", "Jaipur", "Jalandhar", "Jalgaon", "Jodhpur", "Kanpur", "Kochi", "Kolkata", "Lucknow", "Ludhiana", "Madurai", "Mangaluru", "Mathura", "Mumbai", "Mysuru", "Nagpur", "Nashik", "Patna", "Prayagraj", "Proddatur", "Pune", "Raipur", "Rajkot", "Ranchi", "Saharanpur", "Siliguri", "Surat", "Thane or Navi Mumbai", "Thiruvananthapuram", "Udaipur", "Vadodara", "Varanasi", "Vijayawada", "Visakhapatnam"];
@@ -12903,7 +12935,7 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
     let b = 0;
     T_rules(CARDS[x], cat).forEach((r => {
      if (!T_ok(a, r, cat)) return;
-     const v = T_val(a, CARDS[x], r);
+     const v = T_val(a, CARDS[x], r) + (cat === "intl" ? DEF : 0);
      v > b && (b = v);
     })), b > 0 && sc.push([ x, b ]);
    })), sc.sort(((x, y) => y[1] - x[1])).slice(0, 6).forEach((x => keep.add(x[0])));
@@ -12914,10 +12946,10 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
   i = i || m(a);
   const r = e.map((e => Math.max(0, +a.spend[e] || 0))), o = [ ...new Set(a.held.map((e => t[e])).filter((e => void 0 !== e))) ], l = Math.max(1, Math.min(6, a.max || 5));
   let s = CARDS.map(((e, a) => a)).filter((e => E(a, CARDS[e])));
-  const W = a.__w || null, T0 = Date.now(), c = (e, n) => B(a, i, e, r, !1, n ?? 1).net, p = e => (e.forEach((e => {
-   e.net = B(a, i, e.ids, r, !1, 4, !0).net;
+  const KI = IK < 0 ? 0 : 12 * r[IK] * DEF, W = a.__w || null, T0 = Date.now(), c = (e, n) => BN(a, i, e, r, !1, n ?? 1) + KI, p = e => (e.forEach((e => {
+   e.net = BN(a, i, e.ids, r, !1, 4, !0);
   })), e.sort(((e, a) => a.net - e.net || e.n - a.n)), e.slice(0, W ? W.push : 12).forEach((e => {
-   e.net = Math.max(e.net, B(a, i, e.ids, r, !1, 4, !0, !0).net);
+   e.net = Math.max(e.net, BN(a, i, e.ids, r, !1, 4, !0, !0));
   })), e.sort(((e, a) => a.net - e.net || e.n - a.n)), e), d = e => {
    const a = {}, n = e.add.bind(e), t = e.list.bind(e);
    return e.add = (e, t) => {
@@ -12931,7 +12963,7 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
    }, e;
   }, h = d(I(W ? W.keep : 60)), u = new Float64Array(n);
   if (s.forEach((e => {
-   u[e] = Math.max(0, B(a, i, [ e ], r, !1, 1).net);
+   u[e] = Math.max(0, c([ e ]));
   })), s = W && W.noPrune ? s : T_prune(a, s, u, o, r), l <= 3 || s.length <= 14) R(s, u, l, [ h ], (e => h.add(e, c(e)))); else {
    const e = I(W ? W.beam : 120);
    R(s, u, 3, [ h, e ], (a => {
@@ -12997,7 +13029,7 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
   // server-only: hill-climb from the best few sets with the full yearly scorer (milestone push included),
   // trying every single add, drop and swap; keeps any set whose true yearly result is higher.
   let ev = 0;
-  const full = ids => (ev++, B(a, i, ids, r, !1, 4, !0, !0).net), key = ids => U(ids).join(","), seen = new Map, out = list.slice();
+  const full = ids => (ev++, BN(a, i, ids, r, !1, 4, !0, !0)), key = ids => U(ids).join(","), seen = new Map, out = list.slice();
   out.forEach((e => seen.set(key(e.ids), e)));
   const score = ids => {
    const k = key(ids);
@@ -13181,7 +13213,7 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
    s(l, i).forEach(((n, t) => {
     if (!p(a, n, i)) return;
     const r = d(a, l, n);
-    if (!(r > 0 || n.tier && l.tier)) return void (A[i] = Math.max(A[i] ?? -Infinity, r));
+    if (!(r > 0 || n.tier && l.tier || "intl" === i)) return void (A[i] = Math.max(A[i] ?? -Infinity, r));
     const s = [];
     if (n.p) for (const e in n.p) {
      const t = l.pools[e].shared || l.id + ":" + e;
@@ -13303,7 +13335,7 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
    const e = S[a];
    e.lines.forEach((a => {
     e.pts += a.pts, e.val += a.val;
-   })), e.rem = m[a], e.rate = e.amt > 0 ? e.val / e.amt : 0, void 0 === A[a] || e.lines.length || (e.loss = A[a]), 
+   })), e.rem = m[a], e.rate = e.amt > 0 ? e.val / e.amt : 0, void 0 === A[a] || e.lines.length || (e.loss = A[a]), "intl" === a && e.val < 0 && e.amt > 0 && (e.loss = e.val / e.amt), 
    g += e.val;
   }
   return {
@@ -13459,8 +13491,9 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
   bestSel: function(a, n, t) {
    const i = Object.assign({}, t || {}), r = e.filter((e => (+a.spend[e] || 0) > 0 && !(t && t[e])));
    r.forEach((e => {
-    let t = null, r = -1;
+    let t = null, r = "intl" === e ? -Infinity : -1;
     n.forEach((n => {
+     if ("intl" === e && !(CARDS.find((c => c.id === n)) || {}).r?.intl) return;
      const i = G(a, e, n).val;
      i > r + 1e-9 && (r = i, t = n);
     })), i[e] = t;
@@ -14831,4 +14864,52 @@ const TG_NET = [ [ "vinf", "Visa Infinite" ], [ "vsig", "Visa Signature" ], [ "v
  } ]), et.notes = (et.notes || []).filter((n => !/does not publish the conditions/.test(n))).concat([ "Bonus miles counted: 500 a month on ₹50,000 in four or more transactions, 4,000 a quarter on ₹4L (Etihad's partner page; some trackers say ₹3L), and 24,000 a year on ₹12L. Each counts only if your spend is spread evenly." ]));
  const ap = C("amazonpay");
  ap && (ap.notes = (ap.notes || []).concat([ "Still open and lifetime free; ICICI and Amazon renewed the card for seven years in Sep 2025, with forex cut to 1.99% + GST.", "2026 fees: 1% on Amazon Pay wallet loads of ₹5,000 or more, 2% on online gaming, and 1% on transport spends above ₹50,000 a month." ]));
+})();
+
+/* Release C, 4 Dec 2026: every card's spend abroad is explicit. Spend abroad must be paid with some card, so the
+   engine routes it to the least-bad card in the set even when that is a cost (markup minus earn), and it counts
+   toward fee waivers and milestones. Sources: Axis ACE and Flipkart Axis terms (all spends except listed categories
+   earn the base cashback), SBI Cashback FAQ (online and card-machine spends earn; no foreign exclusion; Paisabazaar
+   and TechnoFino report foreign spends earning), HSBC's Live+ notice (no 1.5% abroad since the 1.99% markup),
+   AU and RBL pages (no points abroad). Where the bank's terms exclude no foreign spends, the base rate is assumed;
+   where they are silent on a card with no base earn, nothing is counted. */
+(() => {
+ const C = id => CARDS.find((c => c.id === id));
+ const mk = fx => fx ? ({ 4.13: "3.5% + GST", 2.36: "2% + GST", 2.35: "1.99% + GST", 2.34: "1.99% + GST" })[fx] || fx + "% incl. GST" : "no";
+ const base = c => (c.r.offline || [])[0] || null;
+ const MK = c => c.fx ? "Markup: " + mk(c.fx) + "." : "No markup.";
+ const NOTE = {
+  terms: (c, r) => "Spends abroad earn the base rate (" + r + "); the bank's terms exclude no foreign spends. " + MK(c),
+  assumed: (c, r) => "Spends abroad: assumed to earn the base rate (" + r + "), as the bank's terms exclude no foreign spends; not confirmed in writing. " + MK(c),
+  issuer: c => "Spends abroad earn nothing (bank's own page). " + MK(c),
+  unclear: c => "Spends abroad are counted as earning nothing because the bank's terms don't say. " + MK(c)
+ };
+ const set = (id, how, opt) => {
+  const c = C(id);
+  if (!c || c.r.intl) return;
+  const b = base(c), useBase = "terms" === how || "assumed" === how, r = useBase && b ? b.r : 0, rate = (opt && opt.rateTxt) || (b && b.via ? b.via.replace(/;.*$/, "").replace(/^Base /, "").replace(/ (on|outside|elsewhere|eligible)\b.*$/, "").replace(/ \(.*\)$/, "") : r + "%");
+  const rule = { r: r, fx: 1, wv: 1, via: (opt && opt.via) || (r > 0 ? rate + " abroad; " + (c.fx ? mk(c.fx) + " markup" : "no markup") : "Earns nothing abroad; " + (c.fx ? mk(c.fx) + " markup" : "no markup")) };
+  useBase && b && b.p && (rule.p = Object.assign({}, b.p));
+  c.r.intl = [ rule ], c.intlSrc = how;
+  const said = (c.notes || []).some((n => /international spends|spends abroad|foreign-currency spends|foreign spends/i.test(n)));
+  said && !(opt && opt.note) || (c.notes = c.notes || []).push((opt && opt.note) || NOTE[how](c, rate));
+ };
+ // the bank's terms decide
+ set("ace", "terms", { rateTxt: "1.5% cashback" });
+ set("flipkartaxis", "terms", { rateTxt: "1% cashback" });
+ set("sbicb", "terms", { via: "1% offline rate on card-machine spends abroad, inside the ₹2,000 offline cap; 3.5% + GST markup", note: "Spends abroad: card-machine payments earn the 1% offline rate and online foreign merchants the 5% online rate (SBI excludes no foreign spends; Paisabazaar and TechnoFino report the same). Markup: 3.5% + GST." });
+ set("liveplus", "issuer", { note: "Spends abroad earn nothing: HSBC stopped the 1.5% on foreign spends when it cut the markup to 1.99% + GST." });
+ // these three earn nothing abroad and only have spend milestones; whether spend abroad counts toward them is not
+ // stated, so it is not counted (wv off)
+ [ "auixigo", "rblsafari", "rblsafarilite" ].forEach((id => (set(id, "issuer"), C(id) && C(id).r.intl && delete C(id).r.intl[0].wv)));
+ set("phonepeuno", "issuer"), set("phonepeultimo", "issuer");
+ // nothing to go on: count no earn
+ [ "swiggy", "swiggyblck", "swiggyornge", "jupiteredge", "eazydiner" ].forEach((id => set(id, "unclear")));
+ // the terms describe a base rate on all spends with category exclusions only
+ [ "tataneu", "tataneusbi", "rupaycb", "axiscash", "titansbi", "sbiprime", "simplyclick", "simplysave", "irctcsbi", "bpclsbi", "octane", "phonepepurple", "eternalsbi", "flipkartsbi", "pixelplay", "pixelgo", "paytmselect", "hdfcfreedom", "bizgrow", "bizpower", "iochdfc", "smartsc", "rblxtra", "energie" ].forEach((id => set(id, "assumed")));
+ // UPI-only RuPay cards are not used abroad
+ [ "kiwi", "kiwineon" ].forEach((id => {
+  const c = C(id);
+  c && !c.r.intl && (c.noIntl = 1, (c.notes = c.notes || []).push("A UPI-first RuPay card: not counted for spends abroad."));
+ }));
 })();

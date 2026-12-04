@@ -512,6 +512,7 @@
  }, O = {
   fuel: "#C98A0B"
  }, F = {
+  abroad: "#2F7BD6",
   shop: "#D9468B",
   food: "#E8731C",
   bills: "#2F7BD6",
@@ -3421,13 +3422,13 @@
    if (!t) return "";
    const a = {};
    t.rows.forEach((e => {
-    const t = BUCKET_OF[e.k.id] || "other", s = a[t] || (a[t] = {
-     b: BUCKETS.find((e => e.id === t)),
+    const t = "intl" === e.k.id ? "abroad" : BUCKET_OF[e.k.id] || "other", s = a[t] || (a[t] = {
+     b: "abroad" === t ? { id: "abroad", name: "Spends abroad" } : BUCKETS.find((e => e.id === t)),
      amt: 0,
      v: 0,
      by: {}
     });
-    s.amt += fe(e.k.id), s.v += e.v, e.id && e.v > 0 && (s.by[e.id] = (s.by[e.id] || 0) + e.v);
+    s.amt += fe(e.k.id), s.v += e.v, e.id && (e.v > 0 || "abroad" === t) && (s.by[e.id] = (s.by[e.id] || 0) + Math.abs(e.v));
    }));
    const n = Object.values(a).filter((e => e.b && e.amt > 0)).sort(((e, t) => t.amt - e.amt));
    if (!n.length) return "";
@@ -3437,10 +3438,11 @@
     bills: "utilities",
     travel: "flights",
     fuel: "fuel",
-    other: "offline"
+    other: "offline",
+    abroad: "intl"
    }, o = n.slice(0, e).map((e => {
     const t = Object.entries(e.by).sort(((e, t) => t[1] - e[1])).map((e => e[0]))[0], a = e.v / e.amt;
-    return `<li><span class="ul-c">${N(i[e.b.id] || "offline", F[e.b.id])}<span><b>${l(e.b.name)}</b><small>${t && u[t] ? "Use " + l(u[t].short) : "No card earns much here"}</small></span></span>\n      <span class="hm-rate"><b class="num">${e.v > 0 ? (a < .01 ? (100 * a < .01 ? "<0.01%" : (100 * a).toFixed(2).replace(/0$/, "") + "%") : r(a)) : "—"}</b><small>${e.v > 0 ? s(12 * e.v) + " a year" : "often excluded"}</small></span></li>`;
+    return `<li><span class="ul-c">${N(i[e.b.id] || "offline", F[e.b.id])}<span><b>${l(e.b.name)}</b><small>${t && u[t] ? "Use " + l(u[t].short) : "No card earns much here"}</small></span></span>\n      <span class="hm-rate"><b class="num">${e.v < -.04 ? r(a) : e.v > 0 ? (a < .01 ? (100 * a < .01 ? "<0.01%" : (100 * a).toFixed(2).replace(/0$/, "") + "%") : r(a)) : "—"}</b><small>${e.v < -.04 ? s(12 * e.v) + " a year, after the markup" : e.v > 0 ? s(12 * e.v) + " a year" : "often excluded"}</small></span></li>`;
    })).join("");
    return `<section class="sheet hm-use" aria-labelledby="hmUseT"><div class="between">${ha("chart", "#0E7490", "Which card for what", "hmUseT")}<button class="more linkbtn" type="button" data-go="plan" data-gosub="route">See all</button></div>\n    <ul class="hm-ul">${o}</ul>${n.length > e ? `<p class="small" style="margin:8px 2px 0"><button class="linkbtn" type="button" data-go="plan" data-gosub="route">See all ${n.length} spend types</button></p>` : ""}</section>`;
   }(3)}\n    <a class="sheet hx-all" href="#pro"><span><b>All tools and guides</b><small>Calculators, offers, lounges and more</small></span><span class="hx-go" aria-hidden="true">›</span></a>\n  </div></div>\n  `, 
@@ -4215,13 +4217,13 @@
     e >= Math.max(1200, .25 * m) && (f = `<p class="sp-tip up"><b>${l(t.c.short)}</b> would earn ${s(e)} more a year on this spend. <button class="linkbtn" type="button" data-card="${t.id}">See the card</button></p>`);
    }
   }
-  const v = n.val <= .01, y = v ? void 0 !== n.loss ? `Every card here costs more than it earns; ${l(o.short)} loses ${r(-n.loss)}. Pay another way.` : (k.held.length ? "None of your cards" : "No card in the stack") + " earns on this spend." : `${l(Le(o, n))}, ${r(n.rate)} back`;
+  const v = n.val <= .01, y = v ? void 0 !== n.loss ? "intl" === e ? `Abroad, ${l(o.short)} costs ${r(-n.loss)} after its markup. A card with no markup avoids that.` : `Every card here costs more than it earns; ${l(o.short)} loses ${r(-n.loss)}. Pay another way.` : (k.held.length ? "None of your cards" : "No card in the stack") + " earns on this spend." : `${l(Le(o, n))}, ${r(n.rate)} back`;
   let g = "";
   return "fuel" === e && (g = `<div class="sp-ctl"><div class="seg" role="group" aria-label="Fuel pump you use most">${Object.entries(PUMPS).map((([e, t]) => `<button type="button" data-pump="${e}" aria-pressed="${k.pump === e}">${t}</button>`)).join("")}</div></div>`), 
   "jewel" === e && (g = a), "amazon" === e && (g = `<div class="sp-ctl"><span class="mini"><button class="tog" type="button" role="switch" data-prime aria-checked="${!!k.prime}" aria-label="Amazon Prime member"></button>Amazon Prime member</span></div>`), 
   {
    idle: !1,
-   html: `\n    <button class="pick" type="button" data-pick="${e}" aria-haspopup="dialog" aria-label="${l(h[e].name)}: paid with ${l(o.name)}. Compare cards">${H(o)}<span class="pk-t"><b>${l(o.short)}</b><small>${l(Be(n))}</small></span>${M("chev")}</button>\n    <div class="sp-val"><b class="num">${v ? "₹0" : s(m)}</b><small>a year</small></div>\n    <p class="sp-pts">${y} ${b}</p>\n    ${f}${g}`
+   html: `\n    <button class="pick" type="button" data-pick="${e}" aria-haspopup="dialog" aria-label="${l(h[e].name)}: paid with ${l(o.name)}. Compare cards">${H(o)}<span class="pk-t"><b>${l(o.short)}</b><small>${l(Be(n))}</small></span>${M("chev")}</button>\n    <div class="sp-val"><b class="num">${n.val < -.01 ? "−" + s(-m) : v ? "₹0" : s(m)}</b><small>a year</small></div>\n    <p class="sp-pts">${y} ${b}</p>\n    ${f}${g}`
   };
  }
  function vs() {
@@ -4965,7 +4967,7 @@
     d = `<div class="cat-body" id="cb-${e.id}">\n        <div class="h4" style="margin-top:2px">Your fill order</div>\n        <ol class="ladder">${c}</ol>${t.length > 4 ? `<p class="small" style="margin:4px 0 0">${t.length - 4} lower-paying option${t.length - 4 > 1 ? "s" : ""} not shown.</p>` : ""}\n        <div class="h4" style="margin-top:16px">Best in the scored market (${CARDS.length} cards)</div>\n        <div class="mkt">${p || '<div class="small">No card earns here.</div>'}</div>\n        ${Te(e.id).length ? `<div class="h4" style="margin-top:16px">More cards to compare</div><div class="mkt">${Te(e.id).map((e => `<div><span><b>${l(e.name)}</b> ${be(e)}</span><span class="num">—</span><span class="why">${l(e.focus)} <button class="linkbtn" type="button" data-card="${e.id}">Issuer details</button></span></div>`)).join("")}</div><p class="small">These are catalogue leads, not recommendations. Their reward rates are not included in this ranking.</p>` : ""}\n        <p class="note">${l(TIPS[e.id] || "")}</p>\n      </div>`;
    }
    const p = o[0] && o[0][0], m = p && u[p];
-   return `<div class="ctl${t ? " open" : ""}" style="--ci:${P(e.id)}"><button class="ctl-b" type="button" data-cat="${e.id}" aria-expanded="${t}" aria-controls="cb-${e.id}"><span class="ctl-h">${N(e.id, P(e.id))}<span><b>${l(h[e.id].name)}</b><small>${e.spend > 0 ? s(e.spend) + " a month" : "No spend entered"}</small></span></span><span class="ctl-k">${m ? `${H(m)}<span><small>Use</small><b>${l(m.short)}</b>${o.length > 1 ? `<small>then ${l(o.slice(1, 3).map((e => u[e[0]].short)).join(", "))}</small>` : ""}</span>` : `<span><small>Use</small><b>${e.spend > 0 ? "No card earns much" : "–"}</b>${e.spend > 0 ? vmLoss(e.id, e.spend, n) : ""}</span>`}</span><span class="ctl-v"><b class="num">${e.spend > 0 ? r(e.rate) : "–"}</b><small>${e.spend > 0 ? s(e.value) + " a year" : ""}</small></span><span class="sbar" aria-hidden="true">${c}</span></button>${d}</div>`;
+   return `<div class="ctl${t ? " open" : ""}" style="--ci:${P(e.id)}"><button class="ctl-b" type="button" data-cat="${e.id}" aria-expanded="${t}" aria-controls="cb-${e.id}"><span class="ctl-h">${N(e.id, P(e.id))}<span><b>${l(h[e.id].name)}</b><small>${e.spend > 0 ? s(e.spend) + " a month" : "No spend entered"}</small></span></span><span class="ctl-k">${m ? `${H(m)}<span><small>Use</small><b>${l(m.short)}</b>${o.length > 1 ? `<small>then ${l(o.slice(1, 3).map((e => u[e[0]].short)).join(", "))}</small>` : ""}${e.value < -.5 ? `<small class="warn-t">Costs ${r(-e.rate)}, about ${s(-e.value)} a year after the markup. A card with no markup avoids that.</small>` : ""}</span>` : `<span><small>Use</small><b>${e.spend > 0 ? "No card earns much" : "–"}</b>${e.spend > 0 ? vmLoss(e.id, e.spend, n) : ""}</span>`}</span><span class="ctl-v"><b class="num">${e.spend > 0 ? r(e.rate) : "–"}</b><small>${e.spend > 0 ? s(e.value) + " a year" : ""}</small></span><span class="sbar" aria-hidden="true">${c}</span></button>${d}</div>`;
   })).join("");
   a.innerHTML = `\n  <div class="sheet">\n    <div class="between" style="flex-wrap:wrap"><h2 class="h3">Which card for each spend</h2><span class="small num">${l(t.cards.map((e => e.short)).join(" + "))}</span></div>\n    <p class="sub">Tap a spend to see the next card to use once a monthly limit is reached, and the best cards on the market for it.</p>\n    <div class="legend">${c}</div>\n    <div class="chips" style="margin-top:16px" role="group" aria-label="Filter categories">${[ "All" ].concat(GROUPS).map((e => `<button class="chip" type="button" data-g="${e}" aria-pressed="${o === e}">${e}</button>`)).join("")}</div>\n    <div class="ctls">${p}</div>\n  </div>\n  ${function(e) {
    const t = sn(e);
@@ -8730,13 +8732,13 @@
     if (!V || ls() <= 0) return null;
     const t = !(!k.held.filter((e => u[e] && !u[e].directoryOnly)).length || !V.current), a = Di(), n = {};
     (a ? a.rows : []).forEach((e => {
-     const t = BUCKET_OF[e.k.id] || "other", a = n[t] || (n[t] = {
-      b: BUCKETS.find((e => e.id === t)),
+     const t = "intl" === e.k.id ? "abroad" : BUCKET_OF[e.k.id] || "other", a = n[t] || (n[t] = {
+      b: "abroad" === t ? { id: "abroad", name: "Spends abroad" } : BUCKETS.find((e => e.id === t)),
       amt: 0,
       v: 0,
       by: {}
      });
-     a.amt += fe(e.k.id), a.v += e.v, e.id && e.v > 0 && (a.by[e.id] = (a.by[e.id] || 0) + e.v);
+     a.amt += fe(e.k.id), a.v += e.v, e.id && (e.v > 0 || "abroad" === t) && (a.by[e.id] = (a.by[e.id] || 0) + Math.abs(e.v));
     }));
     const o = Object.values(n).filter((e => e.b)).sort(((e, t) => t.amt - e.amt)).slice(0, e || 6).map((e => {
      const t = Object.entries(e.by).sort(((e, t) => t[1] - e[1])).map((e => e[0]));
@@ -8751,7 +8753,8 @@
      bills: "utilities",
      travel: "flights",
      fuel: "fuel",
-     other: "offline"
+     other: "offline",
+     abroad: "intl"
     }, m = o.length ? `<div class="use-h" aria-hidden="true"><span>What you spend on</span><span>Use this card</span></div><ul class="use-l">${o.map((({g: e, id: t, more: a}) => `<li><span class="ul-c">${N(h[e.b.id] || "offline", F[e.b.id])}<span><b>${l(e.b.name)}</b><small>${s(e.amt)} a month</small></span></span>${t && u[t] ? `<button type="button" class="ul-k" data-card="${t}"><b>${l(u[t].short)}</b><small>${s(12 * e.v)} a year${a.length ? " · with " + l(a.slice(0, 2).join(", ")) : ""}</small></button>` : '<span class="ul-k"><b>No card earns much</b><small>Rent, fuel and wallets are often excluded</small></span>'}</li>`)).join("")}</ul>` : "";
     let b = "";
     const f = t && V.opts;

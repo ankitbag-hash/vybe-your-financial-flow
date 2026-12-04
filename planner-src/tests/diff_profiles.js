@@ -18,4 +18,4 @@ for (let i = 0; i < N; i++) {
     if (Math.abs(d) > 100) { moves.push({ i, card: p.c.id, from: Math.round(q ? q.net : 0), to: Math.round(p.net), spend: Object.fromEntries(Object.entries(st.spend).filter(e => e[1])) }); why[p.c.id] = (why[p.c.id] || 0) + 1; } }
 }
 console.log('profiles', N, 'card-level moves > ₹100:', moves.length); console.log('by card', JSON.stringify(why));
-console.log(moves.slice(0, 12).map(m => JSON.stringify(m)).join('\n'));
+console.log(moves.slice(0, +process.env.SHOW || 12).map(m => JSON.stringify(m)).join('\n'));

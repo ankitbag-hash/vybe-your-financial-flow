@@ -34,7 +34,7 @@ const R = []; const ok = (id, c, d = '') => { R.push({ id, pass: !!c, detail: St
  await p.context().close();
  { const s2 = JSON.parse(JSON.stringify(st)); s2.max = 2; s2.sub = Object.assign({}, s2.sub, { plan: 'route' }); p = await page(s2, { hash: 'plan' }); }
  const route = await p.evaluate(() => { const r = [...document.querySelectorAll('.ctl')].find(x => /abroad/i.test(x.innerText)); return r ? r.innerText : ''; });
- ok('N-10 a losing spend shows its cost', /costs [\d.]+%, about ₹[\d,]+ a year/.test(route), (route.match(/.{60}costs [\d.]+%.{40}/) || [''])[0]);
+ ok('N-10 a losing spend shows its cost', /[Cc]osts [\d.]+%, about ₹[\d,]+ a year/.test(route), (route.match(/.{60}costs [\d.]+%.{40}/) || [''])[0]);
  // F-25 footer separator
  ok('F-25 no double separator in footer', await p.evaluate(() => { const f = document.querySelector('.foot'); return f && !/·\s*·/.test(f.innerText); }));
  await p.context().close();
