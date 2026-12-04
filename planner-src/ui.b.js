@@ -620,7 +620,7 @@
  const oe = new Map;
  function le(e) {
   // the optimiser search runs on VybeMoney's server; the page sends the plan inputs and gets ranked card sets back
-  return "function" == typeof window.VM_SEARCH ? window.VM_SEARCH(e).catch((() => null)) : Promise.resolve(null);
+  return "function" == typeof window.VM_SEARCH ? Promise.race([ window.VM_SEARCH(e).catch((() => null)), new Promise((r => setTimeout((() => r(null)), 15e3))) ]) : Promise.resolve(null);
  }
  function vmLoss(cat, spend, ids) {
   // N-10: when every held card loses money on a spend (forex markup or a fee), say what paying with the least-bad card costs
@@ -788,15 +788,18 @@
    de(), clearTimeout(ueFee.t), ueFee.t = setTimeout((() => ue(null, !0)), 1200);
   }));
  }
+ let lastOk = 1;
  function ue(e, quiet) {
   quiet || document.body.classList.add("busy");
   const t = ++pe, a = JSON.parse(JSON.stringify(k)), fk = fKey(a), hit = fk && fGet(fk);
   (hit ? Promise.resolve(hit) : le(a)).then((s => {
-   s && (lastF = s, !hit && fk && fPut(fk, s));
+   lastOk = !!s, s && (lastF = s, !hit && fk && fPut(fk, s));
    t === pe && (ce = s && JSON.stringify(a.spend) === JSON.stringify(k.spend) && a.held.join() === k.held.join() ? s : null, 
    requestAnimationFrame((() => setTimeout((() => {
     try {
      de();
+    } catch (x) {
+     console.error("plan", x);
     } finally {
      t === pe && document.body.classList.remove("busy");
     }
@@ -1515,7 +1518,7 @@
    if (!n && !i) return;
    const r = "1" === e("#uxIn").dataset.first, o = i ? "everyday" : e("#uxIn").dataset.pick || "everyday", l = e("#uxBiz") && e("#uxBiz").checked;
    l !== !!k.gates.business && (k.gates.business = l), yt(e("#uxDlg")), function(e, t) {
-    t = t || {}, k.ux = e, t.fresh && (k.mode2 = "pro" === e ? "expert" : "easy", k.feeCap = "quick" === e ? 1500 : 0, 
+    t = t || {}, k.ux = e, t.fresh && (k.mode2 = "pro" === e ? "expert" : "easy", k.feeCap = "quick" === e ? 1770 : 0, 
     "easy" === e && (k.ts = Math.max(k.ts || 0, 1))), "quick" !== e && "easy" !== e || (k.mode2 = "easy"), 
     document.documentElement.setAttribute("data-ux", e), Ps(), Ot(), Nt(), zt(), Ae.clear(), 
     Me = "", Ee();
@@ -4610,7 +4613,7 @@
   }).slice(-6), S(), K.build = !0, mt("build");
  }));
  function Vs(e) {
-  return "function" == typeof window.VM_SEARCH ? window.VM_SEARCH(e).catch((() => null)) : Promise.resolve(null);
+  return "function" == typeof window.VM_SEARCH ? Promise.race([ window.VM_SEARCH(e).catch((() => null)), new Promise((r => setTimeout((() => r(null)), 15e3))) ]) : Promise.resolve(null);
  }
  function Us(e) {
   const t = JSON.parse(JSON.stringify(k));
@@ -4754,7 +4757,7 @@
    const t = e.ms.hit.map((e => e.label)).join("; ");
    return `<tr><td><span class="dot s${e.slot}" aria-hidden="true" style="margin:0 8px 0 0"></span>${l(e.c.short)}<div class="small">${l(e.feeNote)}${t ? ". Milestones: " + l(t) : ""}</div></td><td class="r num">${e.fee ? s(e.fee) : "₹0"}</td><td class="r num">${e.renew + e.ms.value ? s(e.renew + e.ms.value) : "₹0"}</td></tr>`;
   })).join(""), D = t.per.reduce(((e, t) => e + t.fee - t.renew - t.ms.value), 0), H = V.alts.map((e => `<li><div><b>${l(e.cards.map((e => e.short)).join(" + "))}</b>${t.net - e.net < 1e3 ? ' <span class="tag">About the same</span>' : ""}</div><div class="num" style="text-align:right">${s(e.net)}<div class="small neg">${n(e.net - t.net)}</div></div></li>`)).join(""), z = V.adds.slice(0, 4).map((e => `<li><div><b>${l(e.c.name)}</b> ${be(e.c)}${As(e.c)}<div class="what">${e.fills ? "Best on " + l(e.fills.cat.name) + " at " + r(e.fills.v) : ""}${e.c.fee ? "; fee " + s(1.18 * e.c.fee) : "; no fee"}</div></div><div class="num pos">${n(e.n)}</div></li>`)).join("");
-  a.innerHTML = `\n  ${k.held.length ? `<div class="gc-pick" role="radiogroup" aria-label="How to build your plan"><button type="button" class="gc-o" role="radio" data-mode="around" aria-pressed="${"around" === k.mode}" aria-checked="${"around" === k.mode}"><b>Add to my cards</b><small>Keep the ${k.held.length} you hold and see what to add</small></button><button type="button" class="gc-o" role="radio" data-mode="scratch" aria-pressed="${"scratch" === k.mode}" aria-checked="${"scratch" === k.mode}"><b>Start from scratch</b><small>The best set from any cards, as if you had none</small></button></div>` : ""}${profLine()}\n  <div class="hero">\n    <div class="guil-slot"></div>\n    <div class="hero-ctrl top">\n      <span class="small" style="align-self:center">Up to</span><div class="seg" role="group" aria-label="Maximum cards in the set">${[ 2, 3, 4, 5, 6 ].map((e => `<button type="button" data-max="${e}" aria-pressed="${k.max === e}">${e}</button>`)).join("")}</div><span class="small" style="align-self:center">cards</span>\n    </div>\n    <div class="total">\n      <div class="big num" id="bigNum" aria-live="polite">${s(t.net)}</div>\n      <div class="cap">${"scratch" === k.mode || !k.held.length ? "Best possible from any cards" : "Best set built around your cards"}, up to ${k.max} cards: a typical year after the first, after fees${V.current && k.held.length ? `<br>Your cards today: <b class="num">${s(V.current.net)}</b> a year` : ""}</div>\n      ${Hs()}\n      ${c}\n    </div>\n    <div class="wallet" id="fan" role="list" aria-label="Recommended cards, anchor card in front">${o}</div><p class="small fan-note" style="text-align:center;margin:6px 0 0">Each card shows what it adds on top of the others, so these do not add up to the total.</p>\n    <div class="hero-ctrl">${k.held.length ? '<a class="btn ghost sm" href="#cards">Edit cards</a>' : '<a class="btn sm" href="#cards">Add the cards I have</a>'}<a class="btn ghost sm" href="#spends">Edit spends</a></div>\n  </div>\n  ${k.feeCap ? `<p class="note">Showing cards with an annual fee up to ${s(k.feeCap)}, so suggestions stay realistic. <button class="linkbtn" type="button" data-feecap="0">Show all cards</button></p>` : ""}\n  ${M}\n  ${R}\n  ${m}\n  ${S}\n  ${O}\n  <details class="acc more-d" id="fullBreak"><summary>See the full breakdown: charts, caps, fees and alternatives</summary><div class="body stack">\n  ${function(e) {
+  a.innerHTML = `\n  ${k.held.length ? `<div class="gc-pick" role="radiogroup" aria-label="How to build your plan"><button type="button" class="gc-o" role="radio" data-mode="around" aria-pressed="${"around" === k.mode}" aria-checked="${"around" === k.mode}"><b>Add to my cards</b><small>Keep the ${k.held.length} you hold and see what to add</small></button><button type="button" class="gc-o" role="radio" data-mode="scratch" aria-pressed="${"scratch" === k.mode}" aria-checked="${"scratch" === k.mode}"><b>Start from scratch</b><small>The best set from any cards, as if you had none</small></button></div>` : ""}${profLine()}\n  <div class="hero">\n    <div class="guil-slot"></div>\n    <div class="hero-ctrl top">\n      <span class="small" style="align-self:center">Up to</span><div class="seg" role="group" aria-label="Maximum cards in the set">${[ 2, 3, 4, 5, 6 ].map((e => `<button type="button" data-max="${e}" aria-pressed="${k.max === e}">${e}</button>`)).join("")}</div><span class="small" style="align-self:center">cards</span>\n    </div>\n    <div class="total">\n      <div class="big num" id="bigNum" aria-live="polite">${s(t.net)}</div>\n      <div class="cap">${"scratch" === k.mode || !k.held.length ? "Best possible from any cards" : "Best set built around your cards"}, up to ${k.max} cards: a typical year after the first, after fees${V.current && k.held.length ? `<br>Your cards today: <b class="num">${s(V.current.net)}</b> a year` : ""}</div>\n      ${Hs()}\n      ${c}\n    </div>\n    <div class="wallet" id="fan" role="list" aria-label="Recommended cards, anchor card in front">${o}</div><p class="small fan-note" style="text-align:center;margin:6px 0 0">Each card shows what it adds on top of the others, so these do not add up to the total.</p>\n    <div class="hero-ctrl">${k.held.length ? '<a class="btn ghost sm" href="#cards">Edit cards</a>' : '<a class="btn sm" href="#cards">Add the cards I have</a>'}<a class="btn ghost sm" href="#spends">Edit spends</a></div>\n  </div>\n  ${k.feeCap ? `<p class="note">Showing cards with an annual fee up to ${s(k.feeCap)} a year with GST, so suggestions stay realistic. <button class="linkbtn" type="button" data-feecap="0">Show all cards</button></p>` : ""}\n  ${M}\n  ${R}\n  ${m}\n  ${S}\n  ${O}\n  <details class="acc more-d" id="fullBreak"><summary>See the full breakdown: charts, caps, fees and alternatives</summary><div class="body stack">\n  ${function(e) {
    const t = e.per.filter((e => e.yrSpend > 0 || e.fee > 0));
    if (!t.length) return "";
    const a = Math.max(1, ...t.map((e => e.earn + e.ms.value + e.renew)), ...t.map((e => e.fee))), i = e => (Math.max(0, e) / a * 100).toFixed(1);
@@ -8784,11 +8787,12 @@
     };
    }(3), a = !!(k.held.length && V && V.current), n = V && V.opts && V.opts.moves && V.opts.moves[0], o = V && V.best ? `<ul class="wz-snap">${a ? `<li><span>Your cards give you</span><b class="num">${s(V.current.net)} a year</b></li>` : ""}<li><span>The best set of cards could give you</span><b class="num pos">${s(V.best.net)} a year</b></li>${n && n.g > 500 ? `<li><span>Biggest single change: ${l("swap" === n.kind ? "replace " + n.h.short + " with " + n.c.short : "get " + n.c.short)}</span><b class="num pos">+${s(n.g)} a year</b></li>` : ""}</ul>` : "";
    const gC = a ? V.current.net : V && V.best ? V.best.net : 0, gB = V && V.best ? V.best.net : 0, gF = a && gB > 0 ? Math.max(4, Math.min(100, Math.round(100 * Math.max(0, gC) / gB))) : 100, gauge = V && V.best ? `<div class="wz-gauge"><svg viewBox="0 0 200 112" aria-hidden="true"><defs><linearGradient id="wzgG" x1="0" x2="1"><stop offset="0" stop-color="#F6A890"/><stop offset="1" stop-color="#F3C969"/></linearGradient></defs><path class="g-bg" d="M16 100 A84 84 0 0 1 184 100" pathLength="100"/><path class="g-fg" d="M16 100 A84 84 0 0 1 184 100" pathLength="100" style="--f:${gF}"/></svg><div class="g-v"><small>${a ? "Your cards give you" : "The right cards could give you"}</small><b class="num" data-count="${Math.round(gC)}">${s(gC)}</b><small>a year, after fees</small></div>${a && gB > gC + 500 ? `<p class="g-more">The best set could give ${s(gB)}: <b>${s(gB - gC)} more</b></p>` : ""}</div>` : "", nx = `<h3 class="wz-q2">What happens next</h3><ol class="wz-tl"><li><b>Today</b><span>Open Pay before you pay. It tells you which card to use at each shop.</span></li>${n && n.g > 500 ? `<li><b>This month</b><span>${l("swap" === n.kind ? "Replace " + n.h.short + " with " + n.c.short : "Get the " + n.c.short + " card")}: about +${s(n.g)} a year.</span></li>` : ""}<li><b>Any time</b><span>Change your cards or spending in My cards. Your plan updates straight away.</span></li></ol>`;
-   t = `<div role="status" aria-live="polite">${e ? `${gauge || o}${e.list ? `<p class="lbl" style="margin:16px 0 8px">Use these cards</p>${e.list}` : ""}${V && V.best && (V.best.per || []).some((e => e.c.secured && !k.held.includes(e.c.id))) ? `<p class="small note" style="margin-top:12px">${l((V.best.per || []).filter((e => e.c.secured)).map((e => e.c.short)).join(", "))} is a secured card: the bank issues it against a fixed deposit, so you can get it without income proof or a credit history. It is a good first card to build a credit score.</p>` : ""}${nx}\n        <div class="wz-go"><button class="linkbtn" type="button" data-wz-full>See the full plan</button></div>` : ls() <= 0 ? '<p class="sub">Add your spending in the previous step to see your results.</p>' : '<p class="sub">Working out your results…</p>'}</div>\n      <p class="small" style="margin:12px 0 0">Points counted ${l(se())}. Change it any time from the Points chip on Home.</p>`;
+   t = `<div role="status" aria-live="polite">${e && !wzFail ? `${gauge || o}${e.list ? `<p class="lbl" style="margin:16px 0 8px">Use these cards</p>${e.list}` : ""}${V && V.best && (V.best.per || []).some((e => e.c.secured && !k.held.includes(e.c.id))) ? `<p class="small note" style="margin-top:12px">${l((V.best.per || []).filter((e => e.c.secured)).map((e => e.c.short)).join(", "))} is a secured card: the bank issues it against a fixed deposit, so you can get it without income proof or a credit history. It is a good first card to build a credit score.</p>` : ""}${nx}\n        <div class="wz-go"><button class="linkbtn" type="button" data-wz-full>See the full plan</button></div>` : ls() <= 0 ? '<p class="sub">Add your spending in the previous step to see your results.</p>' : wzFail ? '<p class="sub">We could not reach VybeMoney\'s server to work this out. Check your connection and try again.</p><div class="wz-go"><button class="btn sm" type="button" data-wz-retry>Try again</button></div>' : '<p class="sub">Working out your results…</p>'}</div>\n      <p class="small" style="margin:12px 0 0">Points counted ${l(se())}. Change it any time from the Points chip on Home.</p>`;
   }
   const a = 0 === xl ? k.held.length ? "Next: your spending" : "Next" : 1 === xl ? "Next: your points" : 1.5 === xl ? "Show my plan" : "Done", n = `<div class="wz-nav">${xl ? '<button class="btn ghost" type="button" data-wz-back>Back</button>' : ""}<button class="btn" style="flex:1" type="button" data-wz-next>${a}</button>${xl < 2 ? '<button class="linkbtn wz-skip" type="button" data-wz-skip>Skip for now</button>' : ""}</div>`;
   return gt("wizT", "Find my best cards", xl < 2 ? "Three quick questions. Rough numbers are fine." : "") + e + t + n;
  }
+ let wzFail = 0;
  function El(t) {
   xl = t || 0, 0 === xl && !k.onb && !k.held.length && (xl = -1), track("setup_start"), e("#wizIn").innerHTML = Ml(), e("#wizIn").classList.toggle("wz-p", -1 === xl), vt("wizDlg");
  }
@@ -8798,10 +8802,11 @@
   const cu = t.querySelector("[data-count]");
   cu && t.querySelector(".wz-gauge") && !Cl.party && (Cl.party = 1, setTimeout(vmConfetti, 1150));
   if (cu && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-   const to = +cu.dataset.count, t0 = performance.now(), st = n => {
+   const to = +cu.dataset.count, fin = cu.textContent, t0 = performance.now(), st = n => {
     const p = Math.min(1, (n - t0) / 1100), q = 1 - Math.pow(1 - p, 3);
-    cu.textContent = s(Math.round(to * q)), p < 1 && requestAnimationFrame(st);
+    p < 1 ? (cu.textContent = s(Math.round(to * q)), requestAnimationFrame(st)) : (cu.textContent = fin, delete cu.dataset.cing, cu.dataset.cnt = fin);
    };
+   cu.dataset.cing = 1, cu.dataset.cnt = fin;
    requestAnimationFrame(st);
   }
   const a = t.closest("dialog");
@@ -8933,6 +8938,9 @@
        k.preset = e, k.spend = Object.assign({}, PRESETS[e].s), k.acc.v = null, Cl();
       }));
      } else {
+      if (n.hasAttribute("data-wz-retry")) return wzFail = 0, Cl(), void ue((() => {
+       wzFail = !V || !lastOk, Cl();
+      }));
       if (n.hasAttribute("data-wz-full")) return yt(e("#wizDlg")), void nt("plan", "build", {
        top: !0
       });
@@ -8955,8 +8963,8 @@
         const wi = e("#wizIn"), hv = U && k.held.length ? 12 * U.plan.total : 0;
         wi && (wi.innerHTML = `<div class="wz-top"><ol class="wz-seg" aria-label="Step 4 of 4"><li class="done"></li><li class="done"></li><li class="done"></li><li class="on" aria-current="step"></li></ol></div><div class="wz-load" role="status" aria-live="polite"><div class="wz-orb sm" aria-hidden="true"></div><h3 class="wz-q">Building your plan…</h3><ul class="wl-steps"><li>Checking ${CARDS.filter((e => !e.directoryOnly)).length} cards against your spending</li><li>Applying monthly caps and fee waivers</li><li>Counting points ${l(se()).replace(/^at /, "at ")}</li></ul>${hv > 0 ? `<p class="sub">Your cards earn about ₹${Math.round(hv).toLocaleString("en-IN")} a year before fees. Now looking for a better set…</p>` : ""}</div>`);
        }
-       ue((() => {
-        Cl(), track("results_seen");
+       wzFail = 0, ue((() => {
+        wzFail = !V || !lastOk, Cl(), wzFail || track("results_seen");
        }));
       } else Tl(), setTimeout((() => vbToast("You're all set. Your plan is on Home.")), 500);
      }

@@ -2930,7 +2930,7 @@ const CARDS = [ {
  fee: 999,
  waiver: 2e5,
  waiverGt: 1,
- checked: "2026-11-22",
+ checked: "2026-12-04",
  status: "open",
  a: "#17594f",
  b: "#062521",
@@ -2948,9 +2948,6 @@ const CARDS = [ {
    p: {
     LV: 10
    }
-  }, {
-   r: 1.5,
-   via: "1.5% after the cap"
   } ],
   zomato: [ {
    r: 10,
@@ -2958,9 +2955,6 @@ const CARDS = [ {
    p: {
     LV: 10
    }
-  }, {
-   r: 1.5,
-   via: "1.5% after the cap"
   } ],
   dining: [ {
    r: 10,
@@ -2968,9 +2962,6 @@ const CARDS = [ {
    p: {
     LV: 10
    }
-  }, {
-   r: 1.5,
-   via: "1.5% after the cap"
   } ],
   grocery: [ {
    r: 10,
@@ -2978,9 +2969,6 @@ const CARDS = [ {
    p: {
     LV: 10
    }
-  }, {
-   r: 1.5,
-   via: "1.5% after the cap"
   } ],
   utilities: [ {
    r: 10,
@@ -2988,9 +2976,6 @@ const CARDS = [ {
    p: {
     LV: 10
    }
-  }, {
-   r: 1.5,
-   via: "1.5% after the cap"
   } ],
   online: [ {
    r: 10,
@@ -2998,14 +2983,11 @@ const CARDS = [ {
    p: {
     LV: 10
    }
-  }, {
-   r: 1.5,
-   via: "1.5% after the cap"
   } ],
   jewel: []
  }),
  perks: "Live+ dining programme adds up to 15% off at partner restaurants",
- notes: [ "Fuel earns ₹250 once a quarter after ₹10,000 of contactless fuel spend (not modelled). Hospitals and local transit earn nothing from 26 Jul 2026.", "One ₹1,200 monthly cap covers every 10% category, about ₹12,000 of spend.", "Since 26 Jul 2026: no cashback on hospitals or local transit, and no 1.5% on spends abroad.", "Fuel earns ₹250 once a quarter after ₹10,000 of contactless fuel spend in that quarter. The planner cannot model a quarterly rule, so fuel shows nothing." ],
+ notes: [ "Fuel earns ₹250 once a quarter after ₹10,000 of contactless fuel spend (not modelled). Hospitals and local transit earn nothing from 26 Jul 2026.", "One ₹1,200 monthly cap covers every 10% category, about ₹12,000 of spend. Spend in those categories beyond the cap earns nothing more; the 1.5% is only for other categories (HSBC's own worked example, checked 4 Dec 2026).", "Since 26 Jul 2026: no cashback on hospitals or local transit, and no 1.5% on spends abroad.", "Fuel earns ₹250 once a quarter after ₹10,000 of contactless fuel spend in that quarter. The planner cannot model a quarterly rule, so fuel shows nothing." ],
  source: "https://www.hsbc.bank.in/credit-cards/products/live-plus/"
 }, {
  id: "rupaycb",
@@ -3075,7 +3057,7 @@ const CARDS = [ {
   } ]
  }),
  perks: "8 domestic and 2 international lounge visits a year on a ₹499 card",
- notes: [ "All cashback shares one ₹400 monthly cap.", "0% forex markup. Limited offer from 1 Nov 2026 to 31 Jan 2027: 5% cashback on international card-machine (POS) spends, up to ₹15,000 cashback a month, outside the ₹400 cap (Card Insider report of the RuPay JCB offer, read 28 Nov 2026; check HSBC's offer terms). The planner does not add this 5%, because it covers shop payments only and ends in January.", "Fuel, wallet loads, rent, insurance, education, government, jewellery and EMI earn nothing." ],
+ notes: [ "All cashback shares one ₹400 monthly cap.", "0% forex markup is itself an offer that runs until 31 January 2027 (HSBC page, checked 4 Dec 2026); expect the usual 3.5% + GST markup after that unless HSBC extends it. The same offer adds 5% cashback (up to ₹15,000 a calendar month) on international card-machine (POS) spends, outside the ₹400 cap; not modelled, because it covers shop payments abroad only and ends with the offer.", "Fuel, wallet loads, rent, insurance, education, government, jewellery and EMI earn nothing." ],
  source: "https://www.hsbc.bank.in/credit-cards/products/rupay-cashback-credit-card/"
 }, {
  id: "flipkartaxis",
@@ -3312,7 +3294,7 @@ const CARDS = [ {
 }, {
  source: "https://www.federal.bank.in/credit-cards",
  id: "scapia",
- name: "Scapia Federal",
+ name: "Scapia",
  short: "Scapia",
  bank: "Federal",
  cur: "scapia",
@@ -3336,13 +3318,13 @@ const CARDS = [ {
    via: "5% in coins on UPI of ₹500 or more"
   } ],
   intl: [ {
-   r: 10,
+   r: 0,
    fx: 1,
-   via: "10 coins per ₹100 abroad (2%), with no forex markup"
+   via: "No forex markup, but forex transactions earn no Scapia Coins"
   } ]
  }),
  perks: "No forex markup; unlimited domestic lounges once you spend about ₹20,000 in the previous billing cycle (cardholder only, no international lounges)",
- notes: [ '"Up to 20%" is in coins worth ₹0.20: 4% on Scapia travel, 2% everyday, 1% on UPI.', "Utilities and insurance stopped earning in February 2026; fuel, rent, wallet loads, education, government payments, EMIs and gift cards earn nothing either.", "Coins pay only for flights, hotels and buses booked in the Scapia app, and expire after 36 months.", "Issued by Federal Bank, BOBCARD and, since September 2026, Axis Bank; the Federal card's terms are used here." ]
+ notes: [ '"Up to 20%" is in coins worth ₹0.20: 4% on Scapia travel, 2% everyday, 1% on UPI.', "Utilities and insurance stopped earning in February 2026; fuel, rent, wallet loads, education, government payments, EMIs and gift cards earn nothing either.", "Coins pay only for flights, hotels and buses booked in the Scapia app, and expire after 36 months.", "Issued by Federal Bank, BOBCARD and, since September 2026, Axis Bank. Apply opens Scapia's own application, where you pick the issuer. Scapia describes the same coin rules for all three; spends abroad earn no coins on any of them (Scapia's coin rules, checked 4 Dec 2026)." ]
 }, {
  id: "rblxtra",
  name: "RBL IndianOil XTRA",
@@ -3738,6 +3720,7 @@ const CARDS = [ {
  fee: 1e3,
  waiver: 1e5,
  status: "open",
+ checked: "2026-12-04",
  fx: 4.13,
  a: "#2d426c",
  b: "#10192c",
@@ -3819,7 +3802,7 @@ const CARDS = [ {
   cash: 4e3,
   label: "₹1,000 gift voucher, or a domestic lounge visit instead, for each quarter with ₹1L spend (all four quarters)"
  } ],
- notes: [ "The model covers the named 5% merchants Amazon, Flipkart/Myntra, Swiggy and Zomato. BookMyShow, Cult.fit, Sony LIV, Tata CLiQ and Uber do not have their own planner inputs; merchant-ID eligibility matters.", "Fuel, EMI, wallet, rent and government transactions do not earn. Other spends are modeled at 1%, capped separately at ₹1,000 per calendar month.", "Pay the 5% brands directly. Paying them through SmartBuy or PayZapp drops them to 1%." ],
+ notes: [ "5% on 10 brands: Amazon, Flipkart, Myntra, Swiggy, Zomato, BookMyShow, Cult.fit, Sony LIV, Tata CLiQ and Uber, sharing one cap of 1,000 CashPoints a month (about ₹20,000 of spend). Spend on these brands beyond the cap earns nothing more: HDFC says no points are given beyond the monthly cap (Millennia FAQ, checked 4 Dec 2026). The planner has inputs for the first five; merchant-ID eligibility matters.", "Fuel, EMI, wallet, rent and government transactions do not earn. Other spends are modeled at 1%, capped separately at ₹1,000 per calendar month.", "Pay the 5% brands directly. Paying them through SmartBuy or PayZapp drops them to 1%." ],
  source: "https://www.hdfcbank.com/content/bbp/repositories/723fb80a-2dde-42a3-9793-7ae1be57c87f/?path=%2FPersonal%2FPay%2FCards%2FMillennia+Cards%2FCashBack+Credit+Card%2FTerms-and-Conditions-Millennia-Credit-Card.pdf"
 }, {
  id: "axiscash",
@@ -7438,6 +7421,8 @@ CARDS.push({
  bank: "Standard Chartered",
  cur: "scRP",
  fee: 5e3,
+ renewPts: 5e3,
+ checked: "2026-12-04",
  status: "open",
  a: "#1b3b5a",
  b: "#08131f",
@@ -7475,7 +7460,7 @@ CARDS.push({
   } ]
  }),
  perks: "6,000 points (₹6,000) on paying the joining fee; 5% cashback on duty-free; 4 domestic lounge visits a quarter",
- notes: [ "Standard Chartered states no fee-waiver spend; the ₹5,000 fee is offset only by the 6,000 joining points in year one.", "One Priority Pass visit a month after ₹20,000 spend in the previous month (Standard Chartered page, 22 Nov 2026); not counted in the yearly value.", "Fuel earns nothing (1% surcharge waiver up to ₹1,000 a month). No monthly points cap." ],
+ notes: [ "No spend-based fee waiver. Each renewal: 5,000 points (worth ₹5,000) on paying the ₹5,000 + GST fee, so renewal costs about ₹900 net; not given if the fee is converted to EMI. Year one: 6,000 points on the joining fee (not counted here).", "One Priority Pass visit a month after ₹20,000 spend in the previous month (Standard Chartered page, 22 Nov 2026); not counted in the yearly value.", "Fuel earns nothing (1% surcharge waiver up to ₹1,000 a month). No monthly points cap." ],
  source: "https://www.sc.bank.in/credit-cards/ultimate-card/"
 }, {
  id: "solitaire",
@@ -9917,9 +9902,9 @@ const XFER = {
  d: "World Elite Mastercard gets Titanium, World gets Platinum, Platinum or Titanium Mastercard gets Gold, valid to the end of 2027. Claim through Mastercard Priceless Specials, then use it at GHA hotels such as The Leela, Kempinski and Anantara.",
  tag: "Status"
 }, {
- when: "To 31 Dec 2026",
+ when: "To 31 Jan 2027",
  t: "HSBC RuPay Cashback: no forex markup",
- d: "0% markup on the JCB network abroad until 31 Dec, then 3.5% + GST again. Reports of an extra 5% on in-store spends abroad to 31 Jan 2027 are not on HSBC's page yet; check the HSBC app before relying on it.",
+ d: "HSBC's page: 0% forex markup until 31 January 2027, plus 5% cashback (up to ₹15,000 a calendar month) on international card-machine spends to the same date. After that, expect the usual 3.5% + GST markup unless HSBC extends it.",
  tag: "HSBC"
 }, {
  when: "Since 1 Oct 2026",
@@ -11186,12 +11171,6 @@ VPLAT.sb = {
  }), [ "flights", "hotels" ].forEach((a => e("scapia").r[a].push({
   r: 10,
   via: "10% in coins (₹0.20 each) when paid direct"
- }))), [ "amazon", "flipkart", "swiggy", "zomato" ].forEach((a => e("millennia").r[a].push({
-  r: 1,
-  via: "1% other eligible spend; ₹1,000 monthly cap",
-  p: {
-   M1: 1
-  }
  })));
  const a = (a, n, t, i, r) => {
   const o = e(a), s = o && o.r[n] && o.r[n][t];
@@ -12616,7 +12595,7 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
    note: "Waived: spend clears " + y(a.waiver)
   };
   const t = 1.18 * a.fee, r = u(e, a) * i(e, a);
-  let o = a.waiver ? y(a.waiver - n) + " short of the " + y(a.waiver) + " waiver" : "No spend-based waiver";
+  let o = a.waiver ? ((d => d >= 1e5 ? "₹" + (Math.floor(d / (d >= 1e6 ? 1e4 : 1e3)) / (d >= 1e6 ? 10 : 100)).toFixed(d >= 1e6 ? 1 : 2).replace(/\.?0+$/, "") + "L" : y(d))(a.waiver - n)) + " short of the " + y(a.waiver) + " waiver" : "No spend-based waiver";
   return r ? o += "; " + u(e, a).toLocaleString("en-IN") + " points back on renewal" : a.renewPts && !h(e, a) && (o += "; renewal free night not counted (tick that you stay at this chain)"), 
   {
    fee: t,
@@ -12660,7 +12639,7 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
    }
    const d = 12 * a.cs[o], h = 12 * a.cm[o], u = 12 * s, A = g(e, n, h), m = b(e, n, h);
    let S = u + m.value + A.renew - A.fee;
-   d < 6e3 && S > 0 && (S = 0), i += S, r.push({
+   d < 6e3 && S > 0 && !(e.held || []).includes(n.id) && (S = 0), i += S, r.push({
     ci: o,
     c: n,
     yrSpend: d,
@@ -12836,7 +12815,7 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
   return "stu" === e.inc ? !!a.secured : tier <= INC_MAX[e.inc];
  }
  function E(e, a) {
-  return !!e.held.includes(a.id) || "paused" !== a.status && incOk(e, a) && ("gated" === a.status ? !!e.gates[a.gate] : !(e.feeCap && (a.fee || 0) > e.feeCap));
+  return !!e.held.includes(a.id) || "paused" !== a.status && incOk(e, a) && ("gated" === a.status ? !!e.gates[a.gate] : !(e.feeCap && 1.18 * (a.fee || 0) > e.feeCap + .5));
  }
  const U = e => e.slice().sort(((e, a) => e - a)), k = e => U(e).map((e => CARDS[e]));
  function P(e, a, n, t) {

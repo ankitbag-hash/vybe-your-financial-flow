@@ -101,7 +101,16 @@ type Dataset = { names: string[]; data: Record<string, unknown> };
 let ds: { version: string; set: Dataset; text: string; at: number } | null = null;
 const DS_TTL = 10 * 60 * 1000;
 const DS_FALLBACK_TTL = 60 * 1000;
-export async function getDataset(db: Db | null): Promise<{ version: string; set: Dataset; text: string }> {
+export // Versions look like 2026-12-04.10: compare each number, so ".10" is newer than ".9".
+function newerVersion(a: string, b: string): boolean {
+  const pa = String(a).split(/[^0-9]+/).filter(Boolean).map(Number), pb = String(b).split(/[^0-9]+/).filter(Boolean).map(Number);
+  for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+    const x = pa[i] ?? -1, y = pb[i] ?? -1;
+    if (x !== y) return x > y;
+  }
+  return false;
+}
+async function getDataset(db: Db | null): Promise<{ version: string; set: Dataset; text: string }> {
   if (ds && Date.now() - ds.at < DS_TTL) return ds;
   let row: { version: string; dataset: Dataset } | null = null;
   let fallback = false;
@@ -111,7 +120,7 @@ export async function getDataset(db: Db | null): Promise<{ version: string; set:
       if (error) throw new Error("card data: " + error.message);
       row = data;
       // First run, or this build carries a newer data set: store it in the database and make it the active version.
-      if (!row || row.version < DATASET_VERSION) {
+      if (!row || newerVersion(DATASET_VERSION, row.version)) {
         const seed = JSON.parse(DATASET_SEED) as Dataset;
         const sha = createHash("sha256").update(DATASET_SEED).digest("hex");
         const { error: e1 } = await db.from("card_planner_data").upsert({ version: DATASET_VERSION, dataset: seed, sha256: sha, active: false, note: "build " + BUILD_ID }, { onConflict: "version" });

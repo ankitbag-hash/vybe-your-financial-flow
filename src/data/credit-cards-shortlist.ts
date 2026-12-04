@@ -77,7 +77,7 @@ export const SHORTLIST: ShortlistGroup[] = [
     "pick": "10% back on food delivery, dining and groceries on one card.",
     "catch": "One ₹1,200 monthly cap covers every 10% category, about ₹12,000 of spend. Hospitals and local transit earn nothing.",
     "source": "https://www.hsbc.bank.in/credit-cards/products/live-plus/",
-    "checked": "2026-11-22",
+    "checked": "2026-12-04",
     "colors": [
      "#17594f",
      "#062521"
@@ -300,7 +300,7 @@ export const SHORTLIST: ShortlistGroup[] = [
   "cards": [
    {
     "id": "scapia",
-    "name": "Scapia Federal",
+    "name": "Scapia",
     "bank": "Federal",
     "fee": "Lifetime free",
     "waiver": null,

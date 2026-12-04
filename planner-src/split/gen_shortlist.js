@@ -20,7 +20,7 @@ const groups = list.groups.map(g => ({
       id: c.id, name: c.name, bank: c.bank,
       fee: c.fee > 0 ? `₹${c.fee.toLocaleString('en-IN')} + GST a year` : 'Lifetime free',
       waiver: c.fee > 0 && c.waiver ? `${c.waiverGt ? 'Above ' : ''}${lakh(c.waiver)} a year` : null,
-      forex: fx(c.fx),
+      forex: c.fxGuess ? null : fx(c.fx),
       status: STATUS[c.status] ?? null,
       pick: p.pick, catch: p.catch,
       source: c.source,
