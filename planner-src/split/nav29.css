@@ -1,0 +1,38 @@
+/* 29 Nov: mobile navigation patterns and one-main-action clean-up */
+/* Tab bar: only the current tab stands out (More was always gold and bold) */
+.tabbar a[data-tab=pro]:not([aria-current=page]){color:var(--ink-3)}
+.tabbar a[data-tab=pro]:not([aria-current=page]) span{font-weight:500}
+.tabbar a[aria-current=page]{color:var(--gold-2)}
+.tabbar a[aria-current=page] span{font-weight:700}
+@media (max-width:959px){
+ .tabbar a[aria-current=page]{background:0 0}
+ .tabbar a svg{box-sizing:content-box;padding:3px 16px;border-radius:999px;transition:background .2s var(--ease)}
+ .tabbar a:not([aria-current=page]),.tabbar a:not([aria-current=page]):hover,.tabbar a:not([aria-current=page]):focus{background:0 0}
+ .tabbar a:not([aria-current=page]) svg{background:0 0}
+ .tabbar a[aria-current=page] svg{background:var(--gold-soft)}
+ .tabbar a .tb-dot{display:none}
+ html.kb-open .tabbar{display:none}
+ html.kb-open .app{padding-bottom:24px}
+}
+/* Header: guests see a menu button; the sign-in lives inside the menu. Signed-in people keep their initial. */
+.modeslot .acct-chip:not(.in){display:none}
+.bell.gear{color:var(--ink-2)}
+/* Rupi: a header button on phones and the sidebar entry on desktop, instead of a floating orb that covered buttons */
+#rupiFab{display:none!important}
+@media (max-width:959px){
+ .bell.ask-b{display:grid!important;color:#7C5CE0;border-color:rgba(124,92,224,.35)}
+}
+/* Menu sheet: quick links at the top */
+.mn-go{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mn-go button{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--panel-2);color:var(--ink);font-size:14px;font-weight:600;text-align:left}
+.mn-go button svg{width:20px;height:20px;flex:none;color:var(--gold-2)}
+/* Top tabs: one look everywhere, the same as the Cards | Spending switch */
+.subnav:has(>button[data-sub]){gap:4px;padding:4px;margin-inline:0;border-radius:16px;background:var(--panel-2);border:1px solid var(--line);top:max(4px,env(safe-area-inset-top,0px))}
+.subnav:has(>button[data-sub]) button{flex:1 0 auto;min-height:38px;padding:0 14px;border:0;border-radius:12px;background:0 0;color:var(--ink-3);font-size:14px;font-weight:600}
+.subnav:has(>button[data-sub]) button[aria-pressed=true]{background:var(--panel);color:var(--ink);border:0;box-shadow:var(--sh)}
+/* Bottom sheets: drag down to close */
+.dlg.dragging{transition:none!important;animation:none!important}
+.dlg.snap{transition:transform .2s var(--ease)}
+@media (max-width:959px){.dlg .grab{touch-action:none;cursor:grab;height:5px;position:relative}.dlg .grab::after{content:"";position:absolute;inset:-14px -40px}}
+/* One main action: setup links under the main button */
+.setup-alt{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:12px;font-size:14px}

@@ -1,0 +1,51 @@
+# VybeMoney Credit Card Planner: source
+
+This folder is the readable source of the planner at vybemoney.co.in/creditcardplanner/.
+The website does not serve anything from this folder. The site runs from the built files that the build writes into the app:
+
+- `public/creditcardplanner/index.html`: page shell and boot loader
+- `src/server/card-planner/bundle.server.ts`: the planner code, served by the server after a visit check
+- `src/server/card-planner/dataset-seed.server.ts`: card data, copied into the Supabase table `card_planner_data` whenever `DATASET_VERSION` changes
+- `src/server/card-planner/search-seed.server.ts`: precomputed searches
+- `public/creditcardplanner/cards/*.webp`: card images
+
+Edit the files here, rebuild, then copy the built files into the app. Do not edit the built files by hand.
+
+## What is where
+
+| File | Contents |
+|---|---|
+| `core.b.js` | Card data (`CARDS`, categories, point values, transfer partners, referral links `REF`, and more) and the calculation engine |
+| `ui.b.js` | Every screen and interaction. Card image list is the `CI` set |
+| `shell.html` | Page frame, all CSS (`<style id="aub">`), static tab bar, loading screen |
+| `split/build_all.sh` | Builds everything. Data version is `V=` on line 13; bump it when card data changes |
+| `split/boot.js` | Boot loader (caches the runtime in Cache Storage `vm-rt`) |
+| `split/planner_headers.txt` | Security headers, including the CSP hash of the boot script |
+| `server/planner.server.ts` | Server routes for the planner |
+| `devsrv/` | Local dev server used by the tests |
+| `tests/` | UI (42), split (21), account (14), engine (19) and data (21) tests |
+| `tools/` | Tap-through crawl, onboarding walk-through, screenshot and card-image scripts |
+| `PRODUCT.md` | Product notes |
+
+## Build and test (as used so far)
+
+The scripts assume the working copy is at `/home/claude/b`, with `acorn`, `js-beautify` and `playwright` installed in `node_modules`.
+
+1. `bash split/build_all.sh`
+2. `bash tools/restart.sh` (local server on port 8790)
+3. `PORT=8790 SRCFILE=ui.b.js node tests/run_ui_tests.js creditcardplanner/ /tmp/x.json`
+4. `node tests/split_tests.js`, `node tests/account_tests.js`, `node tests/engine_fixed.js`
+5. Data: export `out/dataset.json` `data` to a file, then `python3 tests/test_data.py <file>`
+6. `WS=390 node tools/crawl.js` should report no PAGE errors
+
+## Release flow
+
+Build, then copy the built files listed above into the app (Lovable commits them to this repo), and Netlify publishes the new commit to vybemoney.co.in.
+If the boot script changes, update its CSP hash in `public/_headers` and `src/routes/creditcardplanner.ts`.
+
+## Rules kept so far
+
+- Card images only from each bank's or issuer's own website.
+- Referral links are the owner's EarnKaro bitli.in links only. No other creators' affiliate links.
+- Recommendations stay unbiased; referral payout never changes the ranking.
+- No secrets in this folder. Server keys live in the hosting environment only.

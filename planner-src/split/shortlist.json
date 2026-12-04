@@ -1,0 +1,158 @@
+{
+  "groups": [
+    {
+      "id": "online",
+      "name": "Online shopping",
+      "intro": "One card for most online spending, with no portal or app to remember.",
+      "cards": [
+        {
+          "id": "sbicb",
+          "pick": "5% back on most online shopping, paid as statement cashback.",
+          "catch": "The 5% stops at ₹2,000 a cycle, about ₹40,000 of online spend. Rent, utilities, insurance, fuel and wallet loads earn nothing."
+        },
+        {
+          "id": "axiscash",
+          "pick": "Online cashback that steps up from 2% to 7% as your spend in a cycle grows.",
+          "catch": "The 7% tier needs more than ₹40,000 of online spend in a cycle, and all cashback stops at ₹4,000 a statement."
+        },
+        {
+          "id": "amazonpay",
+          "pick": "Lifetime free. 5% on Amazon for Prime members, 3% without.",
+          "catch": "Outside Amazon it pays little, so it works best as a second card."
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "name": "Food delivery and dining",
+      "intro": "If Swiggy, Zomato and eating out are a big share of your month.",
+      "cards": [
+        {
+          "id": "liveplus",
+          "pick": "10% back on food delivery, dining and groceries on one card.",
+          "catch": "One ₹1,200 monthly cap covers every 10% category, about ₹12,000 of spend. Hospitals and local transit earn nothing."
+        },
+        {
+          "id": "swiggyblck",
+          "pick": "10% on Swiggy food, Instamart and Dineout, and 5% on other online spends.",
+          "catch": "Orders under ₹249 earn 1%, and the 10% stops at ₹1,500 a month."
+        },
+        {
+          "id": "eternalsbi",
+          "pick": "10% off Zomato and District dine-out bills, taken off at checkout.",
+          "catch": "Zomato, District, Blinkit and Bistro share one ₹2,000 monthly limit."
+        }
+      ]
+    },
+    {
+      "id": "upi",
+      "name": "UPI on a credit card",
+      "intro": "RuPay cards that earn when you scan a shop's QR code.",
+      "cards": [
+        {
+          "id": "supermoney",
+          "pick": "Lifetime free. 3% on QR payments in the super.money app and 1% on other spends.",
+          "catch": "The 3% is limited to what you earn on other spends that cycle, with ₹100 guaranteed."
+        },
+        {
+          "id": "kiwineon",
+          "pick": "2% back on Scan & Pay with the Neon plan, rising with yearly spend.",
+          "catch": "Regular cashback is capped at 1% of your credit limit, and the plan costs ₹999 + GST a year."
+        },
+        {
+          "id": "tataneu",
+          "pick": "1.5% on UPI through the Tata Neu UPI ID, and 5% on Tata brands in the Tata Neu app.",
+          "catch": "UPI coins share a 500-a-month cap, and from 25 Nov 2026 you claim NeuCoins in the app after each statement."
+        }
+      ]
+    },
+    {
+      "id": "fuel",
+      "name": "Fuel",
+      "intro": "Worth it once you fill up more than a few thousand rupees a month at one oil company.",
+      "cards": [
+        {
+          "id": "powerplus",
+          "pick": "About 5% back in points at HPCL, plus 30X points on groceries and bills.",
+          "catch": "Fuel points stop at 2,400 a month, about ₹12,000 of fuel."
+        },
+        {
+          "id": "octane",
+          "pick": "25 points per ₹100 at BPCL, about 6.25% back in fuel value.",
+          "catch": "Points are worth ₹0.25 each as fuel, and the surcharge waiver stops at ₹100 a cycle."
+        },
+        {
+          "id": "rblxtra",
+          "pick": "15 fuel points per ₹100 at IndianOil, about 7.5% back.",
+          "catch": "Other spends earn 2 points per ₹100, so it is a fuel-only card."
+        }
+      ]
+    },
+    {
+      "id": "travel",
+      "name": "Travel and lounges",
+      "intro": "For a few trips a year, with lounge access that does not need a premium fee.",
+      "cards": [
+        {
+          "id": "regalia",
+          "pick": "SmartBuy bookings earn up to 10X points, with lounge visits and flight vouchers at spend milestones.",
+          "catch": "Base earn fell to 5 points per ₹200 in May 2026, and domestic lounges need ₹60,000 of spend the quarter before."
+        },
+        {
+          "id": "travelone",
+          "pick": "4 points per ₹100 on airline and travel sites and abroad, and points move 1:1 to airline miles.",
+          "catch": "Everything else earns 2 points per ₹100, and the forex markup is 3.5% + GST."
+        },
+        {
+          "id": "horizon",
+          "pick": "10 EDGE Miles per ₹200 on Travel EDGE and airline sites, with 8 domestic lounge visits a quarter on Visa.",
+          "catch": "Miles move 1:1 to most airlines but 2:1 to Avios, Qatar and Accor, and transfers are capped each year."
+        }
+      ]
+    },
+    {
+      "id": "abroad",
+      "name": "Spending abroad",
+      "intro": "No forex markup, which saves about 3.5% + GST on every foreign payment.",
+      "cards": [
+        {
+          "id": "scapia",
+          "pick": "Lifetime free with no forex markup. Earns about 2% in coins, 4% on bookings in the Scapia app.",
+          "catch": "Coins pay only for flights, hotels and buses booked in the Scapia app, and expire after 36 months."
+        },
+        {
+          "id": "idfcselect",
+          "pick": "Lifetime free with no forex markup, and 10X points on dining, travel and international spends.",
+          "catch": "Points are worth about ₹0.25 each, so 10X is roughly 1.25% back."
+        },
+        {
+          "id": "mayura",
+          "pick": "No forex markup, and points double above ₹20,000 of spend a cycle.",
+          "catch": "The ₹5,999 + GST fee needs steady spend to pay back."
+        }
+      ]
+    },
+    {
+      "id": "premium",
+      "name": "Premium, for high spenders",
+      "intro": "These pay back only above roughly ₹1 lakh of spend a month.",
+      "cards": [
+        {
+          "id": "magnus",
+          "pick": "35 EDGE points per ₹200 above ₹1.5 lakh of spend a month, with strong airline and hotel transfers.",
+          "catch": "Below ₹1.5 lakh a month it earns 12 points per ₹200, and transfers to Group A partners are capped at 1 lakh points a year."
+        },
+        {
+          "id": "infinia",
+          "pick": "Up to 10X points on SmartBuy and unlimited lounges for primary and add-on cards.",
+          "catch": "Offered by invitation or HDFC relationship, and the best value needs SmartBuy."
+        },
+        {
+          "id": "epm",
+          "pick": "Up to 12X on hotels through ICICI iShop and unlimited lounges.",
+          "catch": "Several iShop vouchers dropped to 1X, and some card-paid vouchers carry a 2.5% fee."
+        }
+      ]
+    }
+  ]
+}
