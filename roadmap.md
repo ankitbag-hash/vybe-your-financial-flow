@@ -1,4 +1,8 @@
 # Roadmap — Premium redesign (4 passes, stop for review after each)
+## Planner Google tracking and search
+- [x] Enable and verify Google Analytics on the standalone planner without changing its calculations (Google collection returned 204; three tests passed).
+- [x] Check existing search metadata and sitemap coverage (already enabled).
+- [ ] Inspect Google indexing — waiting for the owner to select one of the two verified Search Console properties.
 ## Draft optional card planner account saving
 - [x] Copy six owner files verbatim, add private account storage, CSP, sign-in return and deletion support.
 - [x] Verify guest use, RLS, build and remove synthetic accounts; do not deploy.

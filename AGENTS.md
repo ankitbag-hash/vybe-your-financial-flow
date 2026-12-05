@@ -19,3 +19,4 @@
 - Resolve the planner CSP connection origin through the same sbPublic helper as its session endpoint; underscore-bearing isolated draft hosts need a preview-zone wildcard because CSP rejects their literal hostname.
 - Resolve assistant provider configuration inside the request handler and return the answering model ID, so Worker secrets load correctly and response timing can be attributed without logging chats.
 - Every new public table or function must state its grants explicitly; anon and authenticated never get TRUNCATE, TRIGGER or REFERENCES.
+- Standalone planner tracking uses its own external analytics script and public Measurement ID tag; preserve this tag across owner releases and allow Google hosts in both planner CSP definitions because React-root tracking never runs on this document.
