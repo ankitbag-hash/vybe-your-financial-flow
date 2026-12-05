@@ -23,7 +23,7 @@ Edit the files here, rebuild, then copy the built files into the app. Do not edi
 | `split/planner_headers.txt` | Security headers, including the CSP hash of the boot script |
 | `server/planner.server.ts` | Server routes for the planner |
 | `devsrv/` | Local dev server used by the tests |
-| `tests/` | UI (42), split (21), account (14), engine (19), data (21) and golden (Release A, 13; Release B, 12; Release C, 12; Release D, 13; Release E, 13; Release F, 9) tests, `link_check.mjs` (every card's source link; needs open internet), `math_drawer_test.js` (Show the math drawer, against the dev server), plus `diff_profiles.js` for before/after checks |
+| `tests/` | UI (42), split (21), account (14), engine (19), data (21) and golden (Release A, 13; Release B, 12; Release C, 12; Release D, 13; Release E, 13; Release F, 9; Release F2/F3, 13) tests, `link_check.mjs` (every card's source link; needs open internet), `math_drawer_test.js` (Show the math drawer, against the dev server), plus `diff_profiles.js` for before/after checks |
 | `tools/` | Tap-through crawl, onboarding walk-through, screenshot and card-image scripts |
 | `PRODUCT.md` | Product notes |
 
@@ -34,7 +34,7 @@ The scripts assume the working copy is at `/home/claude/b`, with `acorn`, `js-be
 1. `bash split/build_all.sh`
 2. `bash tools/restart.sh` (local server on port 8790)
 3. `PORT=8790 SRCFILE=ui.b.js node tests/run_ui_tests.js creditcardplanner/ /tmp/x.json`
-4. `node tests/split_tests.js`, `node tests/account_tests.js`, `node tests/engine_fixed.js`, `node tests/golden_releaseA.js`, `node tests/golden_releaseB.js`, `node tests/golden_releaseC.js`, `node tests/golden_releaseD.js`, `node tests/golden_releaseE.js`, `node tests/golden_releaseF.js`
+4. `node tests/split_tests.js`, `node tests/account_tests.js`, `node tests/engine_fixed.js`, `node tests/golden_releaseA.js`, `node tests/golden_releaseB.js`, `node tests/golden_releaseC.js`, `node tests/golden_releaseD.js`, `node tests/golden_releaseE.js`, `node tests/golden_releaseF.js`, `node tests/golden_releaseF2.js`
    Before/after: `node tests/diff_profiles.js <old core.b.js> core.b.js 400` (every move over ₹100 a year must trace to an intended change)
 5. Data: export `out/dataset.json` `data` to a file, then `python3 tests/test_data.py <file>`
 6. `WS=390 node tools/crawl.js` should report no PAGE errors

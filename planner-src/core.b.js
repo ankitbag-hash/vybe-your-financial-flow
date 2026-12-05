@@ -15105,3 +15105,108 @@ const TG_NET = [ [ "vinf", "Visa Infinite" ], [ "vsig", "Visa Signature" ], [ "v
  up("simplyclick", "Spends abroad earn 1 point per ₹100: SBI Card's reward FAQ excludes no foreign spends. Markup: 3.5% + GST.");
  up("simplysave", "Spends abroad earn 1 point per ₹150: SBI Card's reward FAQ excludes no foreign spends. Markup: 3.5% + GST.");
 })();
+
+/* Release F2, 5 Dec 2026: markups that were guesses and earn-abroad rules that were assumed, checked against
+   each issuer's schedule of charges, MITC or reward terms. */
+(() => {
+ const C = id => CARDS.find((c => c.id === id));
+ const D = "2026-12-05";
+ const ck = (id, src) => { const c = C(id); c && (c.checked = D, src && !c.source && (c.source = src)); return c; };
+ const swap = (c, re, txt) => { if (!c) return; c.notes = (c.notes || []).filter((n => !re.test(n))); txt && c.notes.push(txt); };
+ const fxOk = (id, src) => { const c = ck(id, src); c && delete c.fxGuess; return c; };
+ const SBI = "https://www.sbicard.com/en/most-important-terms-and-conditions.page";
+ const HDFC = "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf";
+ const BOB = "https://media.bobcard.co.in//media/gaudahay/bob_mitc_a4-booklet_ver-19jan26_15jan2026.pdf";
+ // markups confirmed at 3.5% + GST
+ ["octane", "titansbi", "phonepepurple"].forEach((id => fxOk(id, SBI)));
+ fxOk("iochdfc", HDFC);
+ fxOk("axiscash", "https://www.axis.bank.in/cards/credit-card/cashback-credit-card");
+ fxOk("smartsc", "https://www.sc.com/in/credit-cards/smart-credit-card");
+ fxOk("energie", BOB), fxOk("bobcashback", BOB);
+ fxOk("rblxtra", "https://www.rbl.bank.in/personal-banking/cards/credit-cards/indianoil-rbl-bank-xtra-credit-card");
+ const bc = C("bobcashback"); bc && bc.r.intl && bc.r.intl.forEach((t => t.via = t.via.replace("markup assumed 3.5% + GST", "3.5% + GST markup")));
+ swap(bc, /forex not published|markup is not published|3\.5% \+ GST assumed/i, "Markup abroad: 3.5% + GST (BOBCARD's MITC: every card not listed with a lower rate).");
+ // BizPower: HDFC's fees page says 2%
+ const bp = fxOk("bizpower", "https://www.hdfc.bank.in/business-credit-cards/biz-power-credit-card/fees-and-charges");
+ if (bp) { bp.fx = 2.36; bp.r.intl && bp.r.intl.forEach((t => t.via = t.via.replace("3.5% + GST markup", "2% + GST markup"))); swap(bp, /markup/i, "Markup abroad is 2% + GST (HDFC's BizPower fees page), not the usual 3.5%."); }
+ // Kiwi (YES Bank Klick RuPay): 2.75%
+ for (const id of ["kiwi", "kiwineon"]) { const k = fxOk(id, "https://gokiwi.in/blog/yes-bank-credit-card-charges"); if (k) { k.fx = 3.25; swap(k, /markup/i, "Markup abroad: 2.75% + GST on the YES Bank card (Kiwi's own fee guide); AU and PNB issues may differ. RuPay is rarely accepted abroad, so the planner never uses Kiwi for spend abroad."); } }
+ // earn abroad confirmed from issuer reward terms
+ const toTerms = (id, txt, fix) => { const c = C(id); if (!c) return; fix && fix(c); c.intlSrc = "terms", c.checked = D, swap(c, /^Spends abroad:|^Spends abroad are counted as earning nothing/, txt); };
+ for (const id of ["octane", "titansbi", "phonepepurple", "eternalsbi", "flipkartsbi", "sbiprime", "irctcsbi", "bpclsbi", "tataneusbi"]) {
+  const c = C(id); if (!c || !c.r.intl) continue;
+  toTerms(id, `Spends abroad earn the card's base rate: SBI Card's reward terms exclude no foreign spends. Markup: ${c.fx > 3 ? "3.5%" : "1.99%"} + GST (SBI Card MITC).`);
+ }
+ toTerms("axiscash", "Spends abroad earn 0.75%, the base rate for offline and travel: Axis's exclusion list (transport, insurance, education, government, jewellery, wallet, rent, fuel) has no foreign spends. Online spends abroad may count toward the online tiers; not counted here. Markup: 3.5% + GST.");
+ toTerms("smartsc", "Spends abroad earn 1% as other spends (SC's terms exclude only fuel; online spends abroad may earn 2%, not counted here). Markup: 3.5% + GST.");
+ toTerms("pixelplay", "Spends abroad earn 1%: HDFC's PIXEL terms exclude only fuel, wallet, rent, government and EMI. Markup: 3.5% + GST.");
+ toTerms("pixelgo", "Spends abroad earn 1%: HDFC's PIXEL terms exclude only fuel, wallet, rent, government and EMI. Markup: 3.5% + GST.");
+ // Swiggy cards: 1% on other categories; HDFC's exclusions (wallet, rent, government, fuel, jewellery, EMI) don't include foreign spends
+ for (const id of ["swiggy", "swiggyblck", "swiggyornge"]) toTerms(id, "Spends abroad earn 1% within the 1% cap (HDFC's exclusions: wallet, rent, government, fuel, jewellery, EMI). Markup: 3.5% + GST.", (c => { c.r.intl = [ { r: 1, fx: 1, wv: 1, via: "1% abroad, within the 1% cap; 3.5% + GST markup", p: { OT: 1 }, minTxn: 100 } ]; }));
+ // EazyDiner Signature: 4 points per ₹100 on all other spends except fuel and dining (₹0.10 a point since 15 Jul 2025); travel 10 points
+ const ez = C("eazydiner");
+ if (ez) {
+  const base = { r: .4, via: "4 points per ₹100 at ₹0.10 a point", round: 100 };
+  for (const k of ["rail"]) ez.r[k] = [ { r: 1, via: "10 points per ₹100 on travel at ₹0.10 a point", round: 100 } ];
+  for (const k of ["amazon", "flipkart", "online", "electronics", "samsung", "samsungStore", "grocery", "utilities", "telecom", "insurance", "education", "offline", "medical", "transport", "subscriptions", "jewel", "govt", "rent", "business", "car", "otherbig", "ppInsurance", "ppUtilities"]) ez.r[k] || (ez.r[k] = [ Object.assign({}, base) ]);
+  ez.r.intl = [ { r: .4, fx: 1, wv: 1, via: "4 points per ₹100 abroad at ₹0.10 a point; 3.5% + GST markup", round: 100 } ];
+  ez.intlSrc = "terms", ez.checked = D;
+  swap(ez, /^Spends abroad are counted as earning nothing/, "Earns 4 points per ₹100 (0.4%) on everything except fuel and dining, including abroad; 10 points on hotels and travel, and on shopping and entertainment where IndusInd codes the shop that way (not counted). Markup: 3.5% + GST.");
+  swap(ez, /elsewhere dining earns nothing/, "The 25% discount works only when you pay through PayEazy at participating restaurants; dining earns no points either way.");
+ }
+})();
+(() => {
+ const C = id => CARDS.find((c => c.id === id));
+ const swap = (c, re, txt) => { if (!c) return; c.notes = (c.notes || []).filter((n => !re.test(n))); txt && c.notes.push(txt); };
+ const toTerms = (id, txt) => { const c = C(id); if (!c || "assumed" !== c.intlSrc) return; c.intlSrc = "terms", c.checked = "2026-12-05", swap(c, /^Spends abroad:/, txt); };
+ const hd = "HDFC's reward terms for this card family exclude fuel, rent, government, wallet loads and EMI, not foreign spends";
+ toTerms("hdfcfreedom", `Spends abroad earn the base 1 CashPoint per ₹200: ${hd}. Markup: 3.5% + GST.`);
+ toTerms("paytmselect", `Spends abroad earn 1%: ${hd}. Markup: 3.5% + GST.`);
+ toTerms("bizgrow", `Spends abroad earn the base 2 CashPoints per ₹200: ${hd}. Markup: 3.5% + GST.`);
+ toTerms("iochdfc", `Spends abroad earn 1 Fuel Point per ₹150: ${hd}. Markup: 3.5% + GST (HDFC MITC).`);
+ toTerms("bizpower", `Spends abroad earn the base 5 points per ₹200: ${hd}. Markup: 2% + GST.`);
+ toTerms("rblxtra", "Spends abroad earn 2 Fuel Points per ₹100: RBL's terms give them on all purchases outside the excluded list (cash, quasi-cash, rent, fees). Markup: 3.5% + GST.");
+ const io = C("iochdfc"); swap(io, /Forex markup not found/, null);
+ const rx = C("rblxtra"); swap(rx, /Forex markup not found/, null);
+ const ju = C("jupiteredge"); swap(ju, /^Spends abroad are counted as earning nothing/, "Spends abroad are counted as earning nothing: Jupiter pays Jewels mainly on payments made through its app, and review sites list international spends as excluded. Markup: 3.5% + GST.");
+ const rc = C("rupaycb"); swap(rc, /^Spends abroad:/, "Spends abroad: counted at 1% within the 1% cap. HSBC's page says 1% on all other eligible spends, but one review of the launch terms says international spends earn nothing; treat this as uncertain.");
+})();
+(() => { const c = CARDS.find((x => x.id === "bizpower")); if (!c) return; c.notes = c.notes.map((n => /CashOverflow playbook/.test(n) ? n.replace(/Fee and ₹4L waiver are from the CashOverflow playbook; HDFC's page did not load\./, "Fee ₹2,500 + GST, waived after ₹4 lakh in the previous year (HDFC's fees page, checked 5 Dec 2026).") : n)); })();
+
+/* Release F3, 5 Dec 2026: fees, waivers and markups of the remaining cards checked against issuer pages,
+   MITCs and schedules of charges. Two errors fixed; joining fees recorded where they differ from the annual fee. */
+(() => {
+ const C = id => CARDS.find((c => c.id === id));
+ const D = "2026-12-05";
+ const swap = (c, re, txt) => { if (!c) return; c.notes = (c.notes || []).filter((n => !re.test(n))); txt && c.notes.push(txt); };
+ const ck = (ids, src) => ids.forEach((id => { const c = C(id); c && (c.checked = D, src && !c.source && (c.source = src)); }));
+ // Swiggy ORNGE: HDFC's product page, card terms (4 Mar 2026) and MITC all waive the renewal fee at ₹1.5 lakh
+ const so = C("swiggyornge");
+ if (so) { so.waiver = 15e4; swap(so, /No fee waiver is stated/, "Renewal fee waived after ₹1.5 lakh of spend in the year before renewal (HDFC's card terms, 4 Mar 2026)."); }
+ // IDFC FIRST WOW!: lifetime free (IDFC's May 2026 cardholder letter: zero joining and annual fee, no spend condition)
+ const ww = C("idfcwow");
+ if (ww) { ww.fee = 0; swap(ww, /^Lifetime free/, "Lifetime free: no joining or annual fee and no spend condition (IDFC's cardholder letter, May 2026). It is issued against a fixed deposit."); }
+ // Avios Visa Infinite: 1.5% markup in the nominated region, 3.5% elsewhere (IndusInd MITC); the planner uses 3.5%
+ swap(C("aviosind"), /^Forex is 3\.5%/, "Markup is 1.5% + GST in your nominated region and 3.5% + GST elsewhere (IndusInd MITC); the planner uses 3.5%.");
+ // joining fees that differ from the annual fee (for the first-year view)
+ const J = { rubyx: 3e3, icicirubyx: 3e3, icicisapphiro: 6500, primus: 5e5, marquee: 9999, aviosind: 1e4, premier: 12e3, pioneerheritage: 9e4, jupiteredge: 999 };
+ for (const id in J) { const c = C(id); c && (c.join = J[id]); }
+ ck([ "aurum", "sbimileselite", "sbimilesprime", "sbimiles", "krisflyersbi", "relianceprime" ], "https://www.sbicard.com/en/most-important-terms-and-conditions.page");
+ const HM = "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf";
+ ck([ "infinia", "regalia", "marriott", "phonepeuno", "phonepeultimo", "swiggyornge" ], HM);
+ ck([ "atlas" ], "https://www.axis.bank.in/cards/credit-card/axis-bank-atlas-credit-card");
+ ck([ "magnus", "m4b" ], "https://www.axis.bank.in/cards/credit-card/axis-bank-magnus-credit-card");
+ ck([ "reserve", "olympus", "horizon", "myzone", "axisneo", "axisiocl", "supermoney" ], "https://www.axis.bank.in/docs/default-source/default-document-library/credit-card/sosc-credit-cards.pdf");
+ ck([ "primus" ], "https://www.axis.bank.in/docs/default-source/default-document-library/credit-cards/terms-and-conditions-for-axis-bank-primus-credit-card.pdf");
+ ck([ "timesblack" ], "https://www.icici.bank.in/personal-banking/cards/credit-card/times-black-icici-credit-card");
+ ck([ "icicicoral", "icicirubyx", "icicisapphiro", "icicihpcl", "emeralde" ], "https://www.icici.bank.in/personal-banking/cards/credit-card/travel-easy/international-transactions");
+ ck([ "travelone", "premier", "hsbcplat" ], "https://www.hsbc.co.in/credit-cards/compare/premier-mastercard-credit-card");
+ ck([ "idfcselect", "idfcwow", "mayura" ], "https://www.idfcfirst.bank.in/MITC.pdf");
+ ck([ "marquee" ], "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/marquee-credit-card");
+ ck([ "aviosind" ], "https://www.qatarairways.com/en-in/Privilege-Club/our-partners/indusind-bank-credit-cards.html");
+ ck([ "kotakairplus" ], "https://www.kotak.com/en/personal-banking/cards/credit-cards/kotak-air-plus-credit-card/fees-and-charges.html");
+ ck([ "rblsafari", "rblsafarilite" ], "https://webassets.rbl.bank.in/document/Credit%20Cards/CardsScheduleCharges.pdf");
+ ck([ "bobetihad" ], "https://bobcard.co.in/credit-card-types/bobcard-etihad-guest-premium");
+ ck([ "eterna" ], "https://media.bobcard.co.in//media/gaudahay/bob_mitc_a4-booklet_ver-19jan26_15jan2026.pdf");
+ ck([ "amexplat" ], "https://www.americanexpress.com/content/dam/amex/in/legal-disclosures/Schedule-of-Fee-and-Charges.pdf");
+})();

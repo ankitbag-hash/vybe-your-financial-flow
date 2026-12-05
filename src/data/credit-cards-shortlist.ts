@@ -31,12 +31,12 @@ export const SHORTLIST: ShortlistGroup[] = [
     "bank": "Axis",
     "fee": "₹1,000 + GST a year",
     "waiver": "₹4 lakh a year",
-    "forex": null,
+    "forex": "3.5% + GST",
     "status": null,
     "pick": "Online cashback that steps up from 2% to 7% as your spend in a cycle grows.",
     "catch": "The 7% tier needs more than ₹40,000 of online spend in a cycle, and all cashback stops at ₹4,000 a statement.",
     "source": "https://www.axis.bank.in/cards/credit-card/cashback-credit-card",
-    "checked": null,
+    "checked": "2026-12-05",
     "colors": [
      "#4b1a36",
      "#170714"
@@ -94,7 +94,7 @@ export const SHORTLIST: ShortlistGroup[] = [
     "pick": "10% on Swiggy food, Instamart and Dineout, and 5% on other online spends.",
     "catch": "Orders under ₹249 earn 1%, and the 10% stops at ₹1,500 a month.",
     "source": "https://www.swiggy.com/swiggy-hdfc-bank-credit-card",
-    "checked": null,
+    "checked": "2026-12-05",
     "colors": [
      "#1a1a1a",
      "#050505"
@@ -111,7 +111,7 @@ export const SHORTLIST: ShortlistGroup[] = [
     "pick": "10% off Zomato and District dine-out bills, taken off at checkout.",
     "catch": "Zomato, District, Blinkit and Bistro share one ₹2,000 monthly limit.",
     "source": "https://nsearchives.nseindia.com/corporate/SBICARDS_15102026150353_SEfilingpressreleaseoct2026.pdf",
-    "checked": null,
+    "checked": "2026-12-05",
     "colors": [
      "#cb202d",
      "#3d070b"
@@ -135,7 +135,7 @@ export const SHORTLIST: ShortlistGroup[] = [
     "pick": "Lifetime free. 3% on QR payments in the super.money app and 1% on other spends.",
     "catch": "The 3% is limited to what you earn on other spends that cycle, with ₹100 guaranteed.",
     "source": "https://www.axis.bank.in/docs/default-source/default-document-library/credit-cards/axis-bank-supermoney-rupay-credit-card.pdf",
-    "checked": null,
+    "checked": "2026-12-05",
     "colors": [
      "#3e3e70",
      "#14142a"
@@ -147,12 +147,12 @@ export const SHORTLIST: ShortlistGroup[] = [
     "bank": "Kiwi",
     "fee": "₹999 + GST a year",
     "waiver": null,
-    "forex": null,
+    "forex": "2.75% + GST",
     "status": null,
     "pick": "2% back on Scan & Pay with the Neon plan, rising with yearly spend.",
     "catch": "Regular cashback is capped at 1% of your credit limit, and the plan costs ₹999 + GST a year.",
     "source": "https://gokiwi.in/neon/neon2/",
-    "checked": null,
+    "checked": "2026-12-05",
     "colors": [
      "#1f6b3a",
      "#0a2414"
@@ -205,12 +205,12 @@ export const SHORTLIST: ShortlistGroup[] = [
     "bank": "SBI",
     "fee": "₹1,499 + GST a year",
     "waiver": "₹2 lakh a year",
-    "forex": null,
+    "forex": "3.5% + GST",
     "status": null,
     "pick": "25 points per ₹100 at BPCL, about 6.25% back in fuel value.",
     "catch": "Points are worth ₹0.25 each as fuel, and the surcharge waiver stops at ₹100 a cycle.",
     "source": "https://www.sbicard.com/en/personal/credit-cards/bpcl-sbi-card-octane.html",
-    "checked": null,
+    "checked": "2026-12-05",
     "colors": [
      "#25445f",
      "#0b1722"
@@ -222,12 +222,12 @@ export const SHORTLIST: ShortlistGroup[] = [
     "bank": "RBL",
     "fee": "₹1,500 + GST a year",
     "waiver": "₹2.75 lakh a year",
-    "forex": null,
+    "forex": "3.5% + GST",
     "status": null,
     "pick": "15 fuel points per ₹100 at IndianOil, about 7.5% back.",
     "catch": "Other spends earn 2 points per ₹100, so it is a fuel-only card.",
     "source": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/indianoil-rbl-bank-xtra-credit-card",
-    "checked": null,
+    "checked": "2026-12-05",
     "colors": [
      "#6b4b14",
      "#241805"
@@ -251,7 +251,7 @@ export const SHORTLIST: ShortlistGroup[] = [
     "pick": "SmartBuy bookings earn up to 10X points, with lounge visits and flight vouchers at spend milestones.",
     "catch": "Base earn fell to 5 points per ₹200 in May 2026, and domestic lounges need ₹60,000 of spend the quarter before.",
     "source": "https://www.hdfc.bank.in/credit-cards/regalia-gold-credit-card",
-    "checked": null,
+    "checked": "2026-12-05",
     "colors": [
      "#4a3b1f",
      "#16110a"
@@ -268,7 +268,7 @@ export const SHORTLIST: ShortlistGroup[] = [
     "pick": "4 points per ₹100 on airline and travel sites and abroad, and points move 1:1 to airline miles.",
     "catch": "Everything else earns 2 points per ₹100, and the forex markup is 3.5% + GST.",
     "source": "https://www.hsbc.bank.in/credit-cards/rewards/travel-rewards/",
-    "checked": null,
+    "checked": "2026-12-05",
     "colors": [
      "#34343a",
      "#101012"
@@ -285,7 +285,7 @@ export const SHORTLIST: ShortlistGroup[] = [
     "pick": "10 EDGE Miles per ₹200 on Travel EDGE and airline sites, with 8 domestic lounge visits a quarter on Visa.",
     "catch": "Miles move 1:1 to most airlines but 2:1 to Avios, Qatar and Accor, and transfers are capped each year.",
     "source": "https://www.axis.bank.in/docs/default-source/ld/terms-and-conditions-for-horizon-credit-card.pdf",
-    "checked": null,
+    "checked": "2026-12-05",
     "colors": [
      "#1f4f5c",
      "#0a1d22"
@@ -326,7 +326,7 @@ export const SHORTLIST: ShortlistGroup[] = [
     "pick": "Lifetime free with no forex markup, and 10X points on dining, travel and international spends.",
     "catch": "Points are worth about ₹0.25 each, so 10X is roughly 1.25% back.",
     "source": "https://www.idfcfirst.bank.in/credit-card/select",
-    "checked": null,
+    "checked": "2026-12-05",
     "colors": [
      "#8b3041",
      "#241017"
@@ -343,7 +343,7 @@ export const SHORTLIST: ShortlistGroup[] = [
     "pick": "No forex markup, and points double above ₹20,000 of spend a cycle.",
     "catch": "The ₹5,999 + GST fee needs steady spend to pay back.",
     "source": "https://idfcfirst.bank.in/credit-card/metal-credit-card/mayura",
-    "checked": null,
+    "checked": "2026-12-05",
     "colors": [
      "#5a1f2f",
      "#1d0a10"
@@ -367,7 +367,7 @@ export const SHORTLIST: ShortlistGroup[] = [
     "pick": "35 EDGE points per ₹200 above ₹1.5 lakh of spend a month, with strong airline and hotel transfers.",
     "catch": "Below ₹1.5 lakh a month it earns 12 points per ₹200, and transfers to Group A partners are capped at 1 lakh points a year.",
     "source": "https://www.axis.bank.in/docs/default-source/default-document-library/credit-card-tnc/terms-and-conditions-for-magnus-credit-card.pdf",
-    "checked": null,
+    "checked": "2026-12-05",
     "colors": [
      "#3a3f4a",
      "#121419"
@@ -384,7 +384,7 @@ export const SHORTLIST: ShortlistGroup[] = [
     "pick": "Up to 10X points on SmartBuy and unlimited lounges for primary and add-on cards.",
     "catch": "Offered by invitation or HDFC relationship, and the best value needs SmartBuy.",
     "source": "https://www.hdfc.bank.in/credit-cards/infinia-credit-card",
-    "checked": null,
+    "checked": "2026-12-05",
     "colors": [
      "#26324f",
      "#0a0f1d"
