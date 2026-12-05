@@ -34,7 +34,7 @@ The scripts assume the working copy is at `/home/claude/b`, with `acorn`, `js-be
 1. `bash split/build_all.sh`
 2. `bash tools/restart.sh` (local server on port 8790)
 3. `PORT=8790 SRCFILE=ui.b.js node tests/run_ui_tests.js creditcardplanner/ /tmp/x.json`
-4. `node tests/split_tests.js`, `node tests/account_tests.js`, `node tests/engine_fixed.js`, `node tests/golden_releaseA.js`, `node tests/golden_releaseB.js`, `node tests/golden_releaseC.js`, `node tests/golden_releaseD.js`, `node tests/golden_releaseE.js`, `node tests/golden_releaseF.js`, `node tests/golden_releaseF2.js`
+4. `node tests/split_tests.js`, `node tests/account_tests.js`, `node tests/engine_fixed.js`, `node tests/golden_releaseA.js`, `node tests/golden_releaseB.js`, `node tests/golden_releaseC.js`, `node tests/golden_releaseD.js`, `node tests/golden_releaseE.js`, `node tests/golden_releaseF.js`, `node tests/golden_releaseF2.js`, `node tests/golden_releaseH2.js` (first-year view: joining fee and welcome benefit)
    Before/after: `node tests/diff_profiles.js <old core.b.js> core.b.js 400` (every move over ₹100 a year must trace to an intended change)
 5. Data: export `out/dataset.json` `data` to a file, then `python3 tests/test_data.py <file>`
 6. `WS=390 node tools/crawl.js` should report no PAGE errors

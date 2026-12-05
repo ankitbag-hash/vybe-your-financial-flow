@@ -13583,6 +13583,29 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
     t: t
    };
   },
+  // first card year: joining fee (with GST) instead of the renewal fee, welcome benefit instead of renewal points;
+  // a welcome benefit counts only when its condition is met by the spend routed to the card (or has no condition)
+  firstYear: function(e, a, p) {
+   const jf = e.ltf && e.ltf[a.id] || a.relWaived ? 0 : null != a.join ? +a.join : +a.fee || 0, w = a.wel || null, mo = p ? (+p.yrSpend || 0) / 12 : 0;
+   let wv = 0, ok = !1, why = "";
+   if (w) {
+    wv = (+w.v || 0) + (w.pts ? w.pts * i(e, {
+     cur: w.cur || a.cur
+    }) : 0);
+    const win = mo * (+w.days || 90) / 30;
+    w.uc ? why = "condition not published" : w.stay && !h(e, a) ? why = "tick that you stay at this chain" : w.spend && win < w.spend ? why = y(w.spend) + " in " + (w.days || 90) + " days needed" : w.first && !(mo > 0) ? why = "needs a first transaction" : ok = wv > 0;
+   }
+   const base = p ? p.earn + p.ms.value : 0;
+   return {
+    jf: jf,
+    join: 1.18 * jf,
+    wv: wv,
+    ok: ok,
+    why: why,
+    fy: base - 1.18 * jf + (ok ? wv : 0),
+    yr: p ? p.net : null
+   };
+  },
   msHull: A,
   CAT_IDS: e,
   IDX: t,
@@ -15209,4 +15232,50 @@ const TG_NET = [ [ "vinf", "Visa Infinite" ], [ "vsig", "Visa Signature" ], [ "v
  ck([ "bobetihad" ], "https://bobcard.co.in/credit-card-types/bobcard-etihad-guest-premium");
  ck([ "eterna" ], "https://media.bobcard.co.in//media/gaudahay/bob_mitc_a4-booklet_ver-19jan26_15jan2026.pdf");
  ck([ "amexplat" ], "https://www.americanexpress.com/content/dam/amex/in/legal-disclosures/Schedule-of-Fee-and-Charges.pdf");
+})();
+
+// Release H2 (5 Dec 2026): welcome benefits from issuer pages. v = rupee voucher value at face; pts = points in the
+// card's own currency (cur overrides); spend/days = spend condition; first = needs a first transaction; stay = counts
+// only if you stay at the chain; uc = condition not published, shown but not counted. Membership-only benefits have no
+// rupee value (v 0) and are described only.
+(function() {
+ const W = (id, w) => {
+  const c = CARDS.find((x => x.id === id));
+  c && (c.wel = w);
+ };
+ W("infinia", { pts: 12500, d: "12,500 reward points when the joining fee is paid and the card is activated", src: "https://www.hdfc.bank.in/credit-cards/infinia-credit-card" });
+ W("tataneu", { pts: 1499, first: 1, days: 30, d: "1,499 NeuCoins on the first transaction within 30 days (given back for the first-year fee)", src: "https://www.hdfcbank.com/content/bbp/repositories/723fb80a-2dde-42a3-9793-7ae1be57c87f/?path=/Personal/Pay/Cards/Credit+Card/Credit+Card+Landing+Page/Credit+Cards/TATA+Neu+Infinity+HDFC+Bank+Credit+Card/TATA_Neu_Infinity_Card_FAQ.pdf" });
+ W("marriott", { pts: 15000, stay: 1, d: "1 Free Night Award (a night costing up to 15,000 Bonvoy points) and 10 Elite Night Credits once the joining fee is paid", src: "https://hdfcbank.com/personal/pay/cards/credit-cards/marriott-bonvoy-credit-card" });
+ W("dcb", { v: 0, spend: 150000, days: 90, d: "A year of Club Marriott, Amazon Prime and Swiggy One on ₹1.5 lakh spend in the first 90 days (memberships are not given a rupee value)", src: "https://hdfcbank.com/personal/pay/cards/credit-cards/diners-club-black-metal-edition" });
+ W("regalia", { v: 0, spend: 100000, days: 90, d: "Swiggy One and MMT Black Gold memberships on ₹1 lakh spend in the first 90 days (not given a rupee value)", src: "https://www.hdfcbank.com/personal/pay/cards/credit-cards/regalia-gold-credit-card" });
+ W("simplyclick", { v: 500, d: "₹500 Amazon gift voucher when the joining fee is paid", src: "https://www.sbicard.com/en/personal/credit-cards/shopping/simplyclick-sbi-card.page" });
+ W("sbiprime", { v: 3000, d: "₹3,000 e-gift voucher (Bata/Hush Puppies, Pantaloons, Aditya Birla Fashion, Shoppers Stop or Yatra) when the fee is paid", src: "https://www.sbicard.com/en/personal/credit-cards/rewards/sbi-card-prime.page" });
+ W("sbielite", { v: 5000, d: "₹5,000 e-gift voucher on joining", src: "https://www.sbicard.com/cards_for_you/index.html" });
+ W("aurum", { pts: 40000, d: "40,000 AURUM reward points when the first annual fee is paid", src: "https://www.sbicard.com/aurum/" });
+ W("sbimileselite", { pts: 5000, d: "5,000 Travel Credits as a welcome gift", src: "https://www.sbicard.com/en/personal/sbi-credit-card.page" });
+ W("sbimilesprime", { pts: 3000, spend: 60000, days: 60, d: "3,000 Travel Credits; SBI's page ties them to the joining fee and ₹60,000 spend within 60 days, so they count only if you'd reach that", src: "https://www.sbicard.com/en/personal/credit-cards/travel/sbi-card-miles-prime.page" });
+ W("krisflyersbi", { pts: 3000, first: 1, days: 60, d: "3,000 KrisFlyer miles on the first spend within 60 days", src: "https://singaporeair.com/en_UK/in/plan-travel/local-promotions/india-co-brand-cards" });
+ W("titansbi", { pts: 12000, cur: "sbiRP", d: "12,000 reward points as a welcome gift", src: "https://www.sbicard.com/cards_for_you/index.html" });
+ W("phonepeblack", { v: 1500, d: "₹1,500 PhonePe e-gift voucher when the joining fee is paid", src: "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/tnc/phone-pe-tncs/PhonePe-SBI-Card-SELECT-BLACK-Welcome-benefit.pdf" });
+ W("tataneusbi", { pts: 1499, d: "1,499 NeuCoins when the joining fee is paid", src: "https://www.sbicard.com/en/personal/sbi-credit-card.page" });
+ W("amexpt", { pts: 10000, spend: 15000, days: 90, d: "10,000 Membership Rewards points on paying the fee and spending ₹15,000 in 90 days", src: "https://www.americanexpress.com/in/credit-cards/platinum-travel-credit-card/" });
+ W("amexmrcc", { pts: 4000, spend: 15000, days: 90, d: "4,000 bonus points on paying the first-year fee and spending ₹15,000 in 90 days", src: "https://www.americanexpress.com/in/credit-cards/card-types/rewards-cards/" });
+ W("amexpr", { pts: 11000, spend: 25000, days: 90, d: "11,000 bonus Membership Rewards points on paying the fee and spending ₹25,000 in 90 days", src: "https://www.americanexpress.com/en-in/credit-cards/platinum-card-range/" });
+ W("amexplat", { v: 35000, uc: 1, d: "Welcome gift worth up to ₹60,000 (Taj, Luxe gift card or Postcard Hotels); not counted because the spend condition is in Amex's offer terms, not on the product page", src: "https://www.americanexpress.com/en-in/credit-cards/platinum-card-range/" });
+ W("atlas", { pts: 2500, first: 1, days: 37, d: "2,500 EDGE Miles on the first transaction within 37 days (paid cards only)", src: "https://www.axis.bank.in/cards/credit-card/axis-bank-atlas-credit-card" });
+ W("horizon", { pts: 5000, spend: 1000, days: 30, d: "5,000 EDGE Miles on ₹1,000 spend within 30 days (paid cards only)", src: "https://www.axisbank.com/docs/default-source/ld/terms-and-conditions-for-horizon-credit-card.pdf" });
+ W("magnus", { v: 12500, d: "₹12,500 voucher of your choice (Luxe, Postcard Hotels or Yatra) on joining", src: "https://Www.Axisbank.Com/docs/default-source/default-document-library/credit-cards/mgtc.pdf" });
+ W("m4b", { v: 5000, d: "₹5,000 welcome voucher" });
+ W("reserve", { pts: 15000, d: "15,000 welcome points" });
+ W("premier", { pts: 20000, d: "20,000 welcome reward points" });
+ W("rblxtra", { pts: 3000, d: "3,000 welcome points" });
+ W("zenithplus", { v: 5000, d: "₹5,000 brand voucher or 5,000 reward points, chosen within two months of activation (paid cards only)", src: "https://www.au.bank.in/pdf/zenith-plus-credit-card/au-zenith-plus-credit-card-welcome-benefit-terms-and-conditions.pdf" });
+ W("energie", { pts: 500, spend: 5000, days: 60, d: "500 points on ₹5,000 spend in 60 days" });
+ W("eterna", { pts: 10000, spend: 50000, days: 60, d: "10,000 points on ₹50,000 spend in 60 days" });
+ W("mayura", { pts: 4000, d: "4,000 reward points when the joining fee is paid; another 4,000 on ₹20,000 spend in the second statement cycle is not counted", src: "https://www.idfcfirst.bank.in/finfirst-blogs/credit-card/mayura-credit-card-travel-benefits" });
+ W("icicisapphiro", { v: 9500, d: "Vouchers worth ₹9,500 (Tata CLiQ ₹3,000, EaseMyTrip ₹4,000, Croma ₹1,500, Uber ₹1,000) within 45 days of paying the joining fee; counted at face value", src: "https://www.icicibank.com/personal-banking/cards/credit-card/sapphiro-card/key-privileges" });
+ W("icicirubyx", { v: 5250, d: "Vouchers worth ₹5,250 (Tata CLiQ ₹2,000, EaseMyTrip ₹2,000, Croma ₹1,000, Uber ₹250) within 45 days of paying the joining fee; counted at face value", src: "https://icicibank.com/personal-banking/cards/credit-card/rubyx-credit-card/key-privileges" });
+ // Amex MRCC first-year fee is ₹1,000 (₹4,500 from the second year)
+ const m = CARDS.find((x => "amexmrcc" === x.id));
+ m && (m.join = 1000);
 })();
