@@ -130,3 +130,6 @@ Kotak Cashback+ (`kotakcbplus`), BOBCARD Cashback (`bobcashback`) and IDFC FIRST
 - Privacy text and Settings > Your data now say that Google Analytics counts page visits (page address, referring site, device type) and never receives cards, spends or amounts. Event counting (`track()`) is unchanged: names only, once per visit.
 - Lounge programmes box: wider label column so "DreamFolks (abroad)" does not spill.
 - Data version 2026-12-06.4 (text in core.b.js changed). Boot unchanged, so the CSP hash is unchanged.
+
+
+P1.1 (7 Dec 2026, build 2026-12-07.1): on screens narrower than 375px the "Up to [2-6] cards" row on Get a card kept "cards" on one line by narrowing the number buttons to 34px and their gap to 2px. No other change.
