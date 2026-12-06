@@ -10,7 +10,7 @@ npx terser ui.b.js -c -m -o out/ui.min.js
 npx terser split/boot.js -c -m -o out/boot.min.js
 python3 - <<'PY'
 import json,hashlib,os,datetime
-V='2026-12-05.5'
+V='2026-12-05.6'
 s=open('shell.html',encoding='utf8').read()
 boot=open('out/boot.min.js',encoding='utf8').read().strip()
 tags='<script id="core">/*CORE*/</script>\n<script>/*UI*/</script>'
@@ -43,4 +43,5 @@ cp split/static/account.js lovable/public/creditcardplanner/account.js
 cp split/static/supabase.js lovable/public/creditcardplanner/vendor/supabase.js
 mkdir -p lovable/public/creditcardplanner/fonts && cp split/static/fonts/*.woff2 lovable/public/creditcardplanner/fonts/
 mkdir -p lovable/src/data && node split/gen_shortlist.js core.b.js split/shortlist.json lovable/src/data/credit-cards-shortlist.ts
+node split/gen_cardpages.js core.b.js lovable/public/creditcardplanner/card lovable/src/data/card-pages.ts
 bash devsrv/sync.sh && node --experimental-strip-types split/gen_seed.mjs 2>&1 | grep -v Warning

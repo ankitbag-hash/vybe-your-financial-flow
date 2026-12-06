@@ -42,7 +42,7 @@
     return sb;
   }
   function when(t) { try { return new Date(t).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }); } catch (e) { return ""; } }
-  function choose(cloudAt) {
+  function choose(cloudAt, mid) {
     // shown before the planner starts: the account copy and this browser's copy differ
     return new Promise(function (done) {
       var d = document.createElement("div");
@@ -50,7 +50,7 @@
       d.style.cssText = "position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:rgba(0,0,0,.55);padding:16px";
       d.innerHTML = '<div style="max-width:420px;width:100%;background:var(--panel,#fff);color:var(--ink,#111);border:1px solid var(--line-2,#ddd);border-radius:16px;padding:20px">' +
         '<h2 id="vmChT" style="margin:0 0 8px;font-size:18px">Which plan do you want to use?</h2>' +
-        '<p style="margin:0 0 16px;font-size:14px;line-height:1.5">Your VybeMoney account has a saved plan' + (cloudAt ? " (saved " + esc(when(cloudAt)) + ")" : "") + ", and this browser has a different one. The one you don't pick is replaced.</p>" +
+        '<p style="margin:0 0 16px;font-size:14px;line-height:1.5">' + (mid ? "Your plan was changed on another device" + (cloudAt ? " (saved " + esc(when(cloudAt)) + ")" : "") + " after this browser last saved, and this browser has changes too." : "Your VybeMoney account has a saved plan" + (cloudAt ? " (saved " + esc(when(cloudAt)) + ")" : "") + ", and this browser has a different one.") + " The one you don't pick is replaced.</p>" +
         '<div style="display:grid;gap:8px"><button type="button" class="btn" data-pick="cloud">Use my saved plan</button><button type="button" class="btn ghost" data-pick="local">Keep this browser\'s plan</button></div></div>';
       d.addEventListener("click", function (e) { var b = e.target.closest("[data-pick]"); if (b) { d.remove(); done(b.getAttribute("data-pick")); } });
       document.body.appendChild(d);
@@ -75,7 +75,7 @@
     else if (mark && mark.uid === user.id && mark.at === r.data.updated_at) useCloud = false;  // account unchanged since last save: browser is newer
     else useCloud = (await choose(r.data.updated_at)) === "cloud";
     if (useCloud) { put(KEY, cloud); lastUp = cloud; put(MARK, JSON.stringify({ uid: user.id, h: h(cloud), at: r.data.updated_at })); st.savedAt = r.data.updated_at; }
-    else lastUp = null;
+    else { lastUp = null; put(MARK, JSON.stringify({ uid: user.id, h: h(local), at: r.data.updated_at })); } // keep this browser: its next save replaces the account copy without asking again
   }
   async function upload(str) {
     if (!user || busy) return;
@@ -83,17 +83,42 @@
     if (str.length > 400000) { st.error = "Your plan is too large to save to your account."; return; }
     busy = true;
     try {
+      // two devices: if another device saved since this browser last synced, ask before replacing its copy
+      var m = mark();
+      if (m && m.uid === user.id && m.at) {
+        var c = await sb.from(TABLE).select("data,updated_at").eq("user_id", user.id).maybeSingle();
+        if (!c.error && c.data && c.data.updated_at !== m.at) {
+          var cs = JSON.stringify(c.data.data);
+          if (cs === str) { lastUp = str; st.savedAt = c.data.updated_at; put(MARK, JSON.stringify({ uid: user.id, h: h(str), at: c.data.updated_at })); return; }
+          stopSync();
+          var pick = await choose(c.data.updated_at, 1);
+          if (pick === "cloud") { put(KEY, cs); lastUp = cs; put(MARK, JSON.stringify({ uid: user.id, h: h(cs), at: c.data.updated_at })); location.reload(); return; }
+          startSync();
+        }
+      }
       var r = await sb.from(TABLE).upsert({ user_id: user.id, data: obj, schema_version: +obj.v || 8 }, { onConflict: "user_id" }).select("updated_at").single();
       if (r.error) { st.error = "Could not save to your account just now. Changes are kept in this browser."; return; }
       lastUp = str; st.error = ""; st.savedAt = r.data.updated_at;
       put(MARK, JSON.stringify({ uid: user.id, h: h(str), at: r.data.updated_at }));
     } finally { busy = false; }
   }
+  function mark() { try { return JSON.parse(get(MARK) || "null"); } catch (e) { return null; } }
+  // back on this tab: if this browser has no unsaved changes and another device saved since, load that copy
+  async function freshen() {
+    if (!user || busy) return;
+    var m = mark(), cur = get(KEY);
+    if (!m || m.uid !== user.id || !m.at || !cur || h(cur) !== m.h) return;
+    var c = await sb.from(TABLE).select("data,updated_at").eq("user_id", user.id).maybeSingle();
+    if (c.error || !c.data || c.data.updated_at === m.at) return;
+    var cs = JSON.stringify(c.data.data);
+    if (cs === cur || h(get(KEY) || "") !== m.h) return;
+    put(KEY, cs); lastUp = cs; put(MARK, JSON.stringify({ uid: user.id, h: h(cs), at: c.data.updated_at })); location.reload();
+  }
   function tick() { var cur = get(KEY); if (user && cur && cur !== lastUp) upload(cur); }
   function startSync() {
     if (!user || timer) return;
     timer = setInterval(tick, 4000);
-    document.addEventListener("visibilitychange", function () { document.visibilityState === "hidden" && tick(); });
+    if (!startSync.on) { startSync.on = 1; document.addEventListener("visibilitychange", function () { if (!timer) return; document.visibilityState === "hidden" ? tick() : freshen(); }); }
     setTimeout(tick, 1500);
   }
   function stopSync() { clearInterval(timer); timer = 0; }

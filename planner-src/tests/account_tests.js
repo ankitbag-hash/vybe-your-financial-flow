@@ -64,6 +64,17 @@ const session = { access_token: jwt, token_type: 'bearer', expires_in: 3600, exp
  await p.click('#vmAcct [data-acct-del-yes]'); await p.waitForTimeout(800);
  ok('ACC-8 delete saved copy asks first, then deletes', confirmShown && p.deleted === true);
  ok('ACC-8b no errors', !p.errs.length, p.errs.join(' | ')); await p.context().close();
+ // 5 two devices: signed in with the same copy, another device saves, then this browser changes something
+ p = await page({ session: true, state: mine }, { data: mine, updated_at: '2026-11-28T10:00:00Z' });
+ await p.waitForTimeout(2000);
+ const nUp = p.ups.length;
+ const other = JSON.parse(JSON.stringify(mine)); other.held = ['infinia']; p.cloud = { data: other, updated_at: '2026-12-06T09:00:00Z' };
+ await p.evaluate(() => { const k = JSON.parse(localStorage.getItem('four-card-ledger.v1')); k.spend.dining = 4321; localStorage.setItem('four-card-ledger.v1', JSON.stringify(k)); }); await p.waitForTimeout(5500);
+ const asked2 = await p.evaluate(() => !!document.querySelector('[data-pick="cloud"]') && /another device/.test(document.querySelector('[role=dialog]').innerText));
+ ok('ACC-9 another device saved meanwhile: asks before replacing it', asked2 && p.ups.length === nUp, 'uploads ' + (p.ups.length - nUp));
+ if (asked2) { await p.click('[data-pick="local"]'); await p.waitForTimeout(5500); }
+ ok('ACC-9b keeping this browser saves it once the user picks', p.ups.length > nUp && p.ups[p.ups.length - 1].data.spend.dining === 4321, 'uploads ' + (p.ups.length - nUp));
+ ok('ACC-9c no errors', !p.errs.length, p.errs.join(' | ')); await p.context().close();
  await b.close(); fs.writeFileSync(process.argv[2] || '/tmp/account_tests.json', JSON.stringify(R, null, 1));
  console.log('\n' + R.filter(r => r.pass).length + ' / ' + R.length + ' passed');
 })();

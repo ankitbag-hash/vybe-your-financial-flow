@@ -34,7 +34,7 @@ The scripts assume the working copy is at `/home/claude/b`, with `acorn`, `js-be
 1. `bash split/build_all.sh`
 2. `bash tools/restart.sh` (local server on port 8790)
 3. `PORT=8790 SRCFILE=ui.b.js node tests/run_ui_tests.js creditcardplanner/ /tmp/x.json`
-4. `node tests/split_tests.js`, `node tests/account_tests.js`, `node tests/engine_fixed.js`, `node tests/golden_releaseA.js`, `node tests/golden_releaseB.js`, `node tests/golden_releaseC.js`, `node tests/golden_releaseD.js`, `node tests/golden_releaseE.js`, `node tests/golden_releaseF.js`, `node tests/golden_releaseF2.js`, `node tests/golden_releaseH2.js` (first-year view: joining fee and welcome benefit)
+4. `node tests/split_tests.js`, `node tests/account_tests.js`, `node tests/engine_fixed.js`, `node tests/golden_releaseA.js`, `node tests/golden_releaseB.js`, `node tests/golden_releaseC.js`, `node tests/golden_releaseD.js`, `node tests/golden_releaseE.js`, `node tests/golden_releaseF.js`, `node tests/golden_releaseF2.js`, `node tests/golden_releaseH2.js` (first-year view: joining fee and welcome benefit), `node tests/golden_releaseH3.js` (usual payment size, quarterly milestones)
    Before/after: `node tests/diff_profiles.js <old core.b.js> core.b.js 400` (every move over ₹100 a year must trace to an intended change)
 5. Data: export `out/dataset.json` `data` to a file, then `python3 tests/test_data.py <file>`
 6. `WS=390 node tools/crawl.js` should report no PAGE errors
@@ -74,3 +74,10 @@ Kotak Cashback+ (`kotakcbplus`), BOBCARD Cashback (`bobcashback`) and IDFC FIRST
 - Server search beam 120 → 60 (about 15% faster; same answers on 180 sampled profiles). Cache and seed keys use key-sorted JSON.
 
 - Card data checks: a card's `checked` date (YYYY-MM-DD) and `source` link show in the card sheet and the card guide. Set `checked` only after reading the issuer's current page or terms. `node tests/link_check.mjs` lists source links that no longer open.
+
+## Release H2–H3 (5–6 Dec 2026)
+- First-year view: `join` (joining fee when it differs from the annual fee) and `wel` (welcome benefit: `v` rupees at face, `pts` in the card's currency or `cur`, `spend`/`days` condition, `first`, `stay`, `uc` = condition not published, shown but not counted). `ENG.firstYear(state, card, perEntry)` returns the first-year figure; the card sheet and "Why" show it.
+- Usual payment size: `opts.ticket` (₹200–₹1,000). "Per ₹N" rules on everyday spends (food, groceries, shopping, fuel, UPI) earn on whole blocks of each payment; minimum-order rules above that size drop out. Kept in `opts` so the server search accepts it unchanged.
+- Quarterly milestones: milestones written "each quarter … (all four quarters)" carry `q` (the per-quarter bar). Once-a-year spends (big buys, yearly bills) are tracked per card (`cl` in the allocation) and can lift one quarter over the bar on their own.
+- Two devices: before saving, the account copy's time is compared with this browser's last sync; if another device saved in between, the planner asks which plan to keep. Coming back to a tab with no unsaved changes loads a newer copy from another device.
+- Card pages: `split/gen_cardpages.js` writes one static page per card to `public/creditcardplanner/card/` (no scripts) and `src/data/card-pages.ts`, which the site's `/sitemap.xml` lists.

@@ -1543,7 +1543,23 @@
    }));
   }));
  }
+ // typical payment size for everyday spends (Release H3); kept in opts so it reaches the server search unchanged
+ function tkSet() {
+  const v = +(k.opts && k.opts.ticket) || 0;
+  return `<details class="sheet more-set"${v ? " open" : ""}><summary><b>Small payments</b><small>${v ? "Usual payment about ₹" + v.toLocaleString("en-IN") : "Usual payment size for everyday spends"}</small></summary><p class="small" style="margin:8px 0">Cards that pay "per ₹150" or "per ₹200" pay only on full blocks of each payment, so ₹299 on a per-₹200 card earns on ₹200. Pick your usual payment for food, groceries, shopping, fuel and UPI; offers with a minimum order (like Swiggy's ₹249) drop out below it.</p><div class="seg" role="group" aria-label="Usual payment size">${[ [ 0, "Don't adjust" ], [ 200, "₹200" ], [ 300, "₹300" ], [ 500, "₹500" ], [ 1e3, "₹1,000" ] ].map((([e, t]) => `<button type="button" data-ticket="${e}" aria-pressed="${v === e}">${t}</button>`)).join("")}</div></details>`;
+ }
  document.addEventListener("click", (t => {
+  const tkb = t.target.closest("[data-ticket]");
+  if (tkb) {
+   k.opts = Object.assign({}, k.opts || {});
+   const v = +tkb.dataset.ticket || 0;
+   v ? k.opts.ticket = v : delete k.opts.ticket, Ae.clear(), Me = "", Ee();
+   const g = tkb.closest("details");
+   g && (g.querySelectorAll("[data-ticket]").forEach((b => b.setAttribute("aria-pressed", String(+b.dataset.ticket === v)))), 
+   g.querySelector("summary small") && (g.querySelector("summary small").textContent = v ? "Usual payment about ₹" + v.toLocaleString("en-IN") : "Usual payment size for everyday spends"));
+   for (const e in K) K[e] = !0;
+   return S(), void ue();
+  }
   const a = t.target.closest("[data-optcard]");
   if (a) {
    k.opts = k.opts || {};
@@ -4243,7 +4259,7 @@
   }() : SPG.map((([g, L]) => `<p class="sgrp-k">${g === "m" ? "Every month" : "Once or a few times a year"}${g === "m" ? "" : "<small>Amounts a year</small>"}</p>` + L.filter((([, e]) => (x => x[0].length + x[1].length)(n(e, "y" === g)))).map((([h, e]) => {
     const tot = e.reduce(((e, t) => e + fe(t)), 0), rows = spRows(n(e, "y" === g), h), head = `<h2>${h}</h2><span class="num" data-gtot="${h}">${i(tot * ("y" === g ? 12 : ke()))} ${"y" === g ? "a year" : xe()}</span>`;
     return "y" === g && "Travel" !== h && tot <= 0 ? `<details class="sgrp sg-more sg-${g}"><summary class="sgrp-h">${head}</summary>${rows}</details>` : `<div class="sgrp sg-${g}"><div class="sgrp-h">${head}</div>${rows}</div>`;
-   })).join(""))).join("")}\n  <div class="sum" id="spSum" aria-live="polite">${bs()}</div>\n  <div class="sheet tone-sand"><h2 class="h3">A big one-time payment?</h2><p class="sub">Check it on its own, so it doesn't change your monthly numbers.</p><div class="chips" style="margin-top:12px">${[ [ "car", "Car" ], [ "electronics", "Phone or laptop" ], [ "jewel", "Jewellery" ], [ "insurance", "Insurance premium" ], [ "education", "School fees" ], [ "otherbig", "Furniture or other" ] ].map((([e, t]) => `<button class="chip" type="button" data-bigcat="${e}">${l(t)}</button>`)).join("")}</div></div>\n  <details class="sheet more-set"><summary><b>Hotel and restaurant options</b><small>Marriott stays, restaurant apps</small></summary>${qe()}</details>\n  <p class="small" style="margin:0 2px">A typical month, repeated for the year. Fuel surcharge waivers and booking fees are not counted.</p>\n  <p class="small" style="margin:0 2px">Points are valued ${l(se())}. <button class="linkbtn" type="button" data-settings-open>Change point values</button></p>\n  <a class="btn block" href="#plan">See the best cards for you</a>`, 
+   })).join(""))).join("")}\n  <div class="sum" id="spSum" aria-live="polite">${bs()}</div>\n  <div class="sheet tone-sand"><h2 class="h3">A big one-time payment?</h2><p class="sub">Check it on its own, so it doesn't change your monthly numbers.</p><div class="chips" style="margin-top:12px">${[ [ "car", "Car" ], [ "electronics", "Phone or laptop" ], [ "jewel", "Jewellery" ], [ "insurance", "Insurance premium" ], [ "education", "School fees" ], [ "otherbig", "Furniture or other" ] ].map((([e, t]) => `<button class="chip" type="button" data-bigcat="${e}">${l(t)}</button>`)).join("")}</div></div>\n  <details class="sheet more-set"><summary><b>Hotel and restaurant options</b><small>Marriott stays, restaurant apps</small></summary>${qe()}</details>\n  ${tkSet()}\n  <p class="small" style="margin:0 2px">A typical month, repeated for the year. Fuel surcharge waivers and booking fees are not counted.</p>\n  <p class="small" style="margin:0 2px">Points are valued ${l(se())}. <button class="linkbtn" type="button" data-settings-open>Change point values</button></p>\n  <a class="btn block" href="#plan">See the best cards for you</a>`, 
   Fa(t);
  }
  function gs(t) {

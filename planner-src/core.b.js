@@ -12361,8 +12361,16 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
   }(e, a);
   return n > 0 ? l(a, n) / n * 100 : 0;
  }
+ // typical payment size for everyday spends (opts.ticket, Release H3): "per ₹N" rules earn on whole blocks of each payment,
+ // so ₹300 payments on a per-₹200 rule earn on ₹200 of every ₹300; minimum-order rules above that size don't apply
+ const LUMP = new Set([ "electronics", "samsung", "samsungStore", "jewel", "car", "otherbig", "insurance", "ppInsurance", "education", "govt" ]);
+ const TKC = new Set([ "amazon", "flipkart", "online", "swiggy", "zomato", "dining", "grocery", "upi", "phonepe", "offline", "medical", "transport", "subscriptions", "fuel" ]), tkT = e => e && !e.oneOff && e.opts && +e.opts.ticket > 0 ? +e.opts.ticket : 0, tkF = (e, n, a) => {
+  const T = tkT(e);
+  return T && a && a.round && TKC.has(n) ? Math.floor((T + 1e-9) / a.round) * a.round / T : 1;
+ };
  const p = (e, a, n) => {
   if ("jewel" === n && "scheme" === e.jewelBrand) return !1;
+  if (a.minTxn && TKC.has(n) && tkT(e) && tkT(e) < a.minTxn) return !1;
   if (a.mo && !(e.merchant && a.m && a.m.includes(e.merchant))) return !1;
   if (a.pt && e.opts && e.opts.direct) return !1;
   if (a.opt && (!e.opts || !e.opts[a.opt]) && !(e.merchant && a.m && a.m.includes(e.merchant))) return !1;
@@ -12469,7 +12477,7 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
     if (e.forEach(((e, s) => {
      if (!p(n, e, i)) return;
      r = !0;
-     const h = o(n, e), u = !(!e.tier || !l.tier), A = [];
+     const TF = tkF(n, i, e), h = o(n, e) * TF, u = !(!e.tier || !l.tier), A = [];
      if (e.p) for (const a in e.p) A.push([ S(l.pools[a].shared || l.id + ":" + a, PCAP(l, a), {
       card: l.id,
       k: a,
@@ -12493,10 +12501,11 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
       k: "cyc",
       label: "Points cap per statement cycle"
      }), h / 100 ]), y.forEach((r => {
-      const o = d(n, l, e, r.pv), s = u ? (l.tier.hi - l.tier.lo) * r.pv / 100 : 0, p = r.a ? A.concat([ [ b, h / 100 ] ]) : A, S = r.a ? A.concat([ [ b, (u ? h * v : h) / 100 ] ]) : A, f = (n, r) => t.push({
+      const o = d(n, l, e, r.pv) * TF, s = u ? (l.tier.hi - l.tier.lo) * r.pv / 100 * TF : 0, p = r.a ? A.concat([ [ b, h / 100 ] ]) : A, S = r.a ? A.concat([ [ b, (u ? h * v : h) / 100 ] ]) : A, f = (n, r) => t.push({
        ci: c,
        cat: a[i],
        catId: i,
+       lu: LUMP.has(i) && l.ms && l.ms.some((x => x.q)) ? 1 : 0,
        t: e,
        c: l,
        r: h,
@@ -12522,6 +12531,7 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
       ci: c,
       cat: a[i],
       catId: i,
+      lu: LUMP.has(i) && l.ms && l.ms.some((x => x.q)) ? 1 : 0,
       t: n,
       c: l,
       r: 0,
@@ -12580,6 +12590,7 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
  }
  function S(e, a, t, i, r, o) {
   const s = i.slice(), l = (o || e.poolCap).slice(), c = new Float64Array(n), p = new Float64Array(n), d = new Float64Array(n), h = new Float64Array(n), u = new Float64Array(n), A = new Float64Array(n), m = new Float64Array(n), S = new Float64Array(n), f = r ? [] : null;
+  let LU = null;
   for (let e = 0; e < a.length; e++) {
    const n = a[e];
    if ((n.sk ?? n.val) <= 0) break;
@@ -12595,7 +12606,7 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
    if (i >= 1) {
     s[n.cat] -= i;
     for (let e = 0; e < o.length; e++) l[o[e][0]] -= i * o[e][1];
-    c[n.ci] += i, n.nm || (p[n.ci] += i), n.t.noMin || (u[n.ci] += i), d[n.ci] += i * n.val, 
+    c[n.ci] += i, n.nm || (p[n.ci] += i), n.lu && !n.nm && ((LU || (LU = new Float64Array(CARDS.length)))[n.ci] += i), n.t.noMin || (u[n.ci] += i), d[n.ci] += i * n.val, 
     h[n.ci] += i * n.bonus, n.tier && (A[n.ci] += i, m[n.ci] += i * n.tierD), n.t.prog && n.c.progressiveCashback && (S[n.ci] += i), 
     r && f.push({
      tr: n,
@@ -12607,6 +12618,7 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
   return {
    cs: c,
    cm: p,
+   cl: LU,
    ce: d,
    cb: h,
    cx: u,
@@ -12677,6 +12689,7 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
    b[n] = e;
   }
   if (!y) return S(e, a, t, i, r, o);
+  let LU = null;
   const v = i.slice(), C = l.slice(), w = new Float64Array(n), N = new Float64Array(n), B = new Float64Array(n), E = new Float64Array(n), U = new Float64Array(n), k = new Float64Array(n), P = new Float64Array(n), I = new Float64Array(n), R = r ? [] : null;
   for (let e = 0; e < u; e++) {
    const a = b[e];
@@ -12686,7 +12699,7 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
    const t = c[a][0];
    v[t.cat] -= n;
    for (const [e, a] of t.pools) C[e] -= n * a;
-   w[t.ci] += n, t.nm || (N[t.ci] += n), t.t.noMin || (U[t.ci] += n), B[t.ci] += n * t.val, 
+   w[t.ci] += n, t.nm || (N[t.ci] += n), t.lu && !t.nm && ((LU || (LU = new Float64Array(CARDS.length)))[t.ci] += n), t.t.noMin || (U[t.ci] += n), B[t.ci] += n * t.val, 
    E[t.ci] += n * t.bonus, t.tier && (k[t.ci] += n, P[t.ci] += n * t.tierD), t.t.prog && t.c.progressiveCashback && (I[t.ci] += n), 
    r && R.push({
     tr: t,
@@ -12697,6 +12710,7 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
   return {
    cs: w,
    cm: N,
+   cl: LU,
    ce: B,
    cb: E,
    cx: U,
@@ -12737,10 +12751,23 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
    note: o
   };
  }
- function b(e, a, n, er) {
+ function b(e, a, n, er, ly) {
   let t = 0, tp = 0;
   const r = [], o = [];
   return (a.ms || []).forEach((s => {
+   // quarterly milestones (Release H3): regular spend is spread evenly over the year; once-a-year payments (big buys,
+   // yearly bills) land in one quarter, so that quarter can clear the bar even when the others don't
+   if (s.q && !(n >= s.at - .5)) {
+    const L = Math.max(0, Math.min(+ly || 0, n)), R = n - L, full = s.stay && !h(e, a) ? 0 : s.pts ? s.pts * i(e, a) : s.cash;
+    if (L > 0 && R / 4 + L >= s.q - .5) {
+     const qv = full / 4;
+     return t += qv, void r.push(Object.assign({}, s, {
+      v: qv,
+      edge: R / 4 + L - s.q < .03 * s.q,
+      label: s.label.replace(/\s*\(all four quarters[^)]*\)/, "") + " (one quarter: the one with your once-a-year payments)"
+     }));
+    }
+   }
    // top-up milestones (Kiwi Neon): the tier rate on all eligible spend up to the milestone, less the cashback
    // already earned on it (er = the card's actual earn per rupee) and less earlier top-ups
    let l = s.stay && !h(e, a) ? 0 : s.pts ? s.pts * i(e, a) : s.cash;
@@ -12774,7 +12801,7 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
     const ex = a.tierV[o] * (1 - p), bp = Math.max(0, a.tierS[o] - n.tier.at) * (n.tier.hi - n.tier.lo) / 100, cf = n.tier.cap && bp > n.tier.cap ? n.tier.cap / bp : 1;
     s += 1 === t ? ex * cf : -a.tierV[o] * p - ex * (1 - cf);
    }
-   const d = 12 * a.cs[o], h = 12 * a.cm[o], u = 12 * s, A = g(e, n, h), m = b(e, n, h, h > 0 ? Math.max(0, u) / h : void 0);
+   const d = 12 * a.cs[o], h = 12 * a.cm[o], u = 12 * s, A = g(e, n, h), m = b(e, n, h, h > 0 ? Math.max(0, u) / h : void 0, a.cl ? 12 * a.cl[o] : 0);
    let S = u + m.value + A.renew - A.fee;
    d < 6e3 && S > 0 && !(e.held || []).includes(n.id) && (S = 0), i += S, r.push({
     ci: o,
@@ -13319,7 +13346,7 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
    const l = CARDS[t[r]];
    s(l, i).forEach(((n, t) => {
     if (!p(a, n, i)) return;
-    const r = d(a, l, n);
+    const TF = tkF(a, i, n), r = d(a, l, n) * TF;
     if (!(r > 0 || n.tier && l.tier || "intl" === i)) return void (A[i] = Math.max(A[i] ?? -Infinity, r));
     const s = [];
     if (n.p) for (const e in n.p) {
@@ -13337,7 +13364,7 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
     }
     if (l.cycleCap && o(a, n) > 0) {
      const e = l.id + ":CYC";
-     u.has(e) || u.set(e, l.cycleCap), s.push([ e, o(a, n) / 100 ]);
+     u.has(e) || u.set(e, l.cycleCap), s.push([ e, o(a, n) * TF / 100 ]);
     }
     h.push({
      cat: i,
@@ -13345,7 +13372,7 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
      t: n,
      v: r,
      P: s,
-     r: o(a, n)
+     r: o(a, n) * TF
     });
    }));
   }
@@ -15278,4 +15305,12 @@ const TG_NET = [ [ "vinf", "Visa Infinite" ], [ "vsig", "Visa Signature" ], [ "v
  // Amex MRCC first-year fee is ₹1,000 (₹4,500 from the second year)
  const m = CARDS.find((x => "amexmrcc" === x.id));
  m && (m.join = 1000);
+})();
+
+// Release H3 (5 Dec 2026): quarterly milestones carry their per-quarter bar (q) so a quarter holding once-a-year
+// payments can clear it on its own (see b() in the engine). Applies to milestones written as "each quarter … (all four quarters …)".
+(function() {
+ CARDS.forEach((c => (c.ms || []).forEach((m => {
+  /each (?:calendar )?quarter with/.test(m.label || "") && /all four quarters/.test(m.label || "") && !m.q && (m.q = m.at / 4);
+ }))));
 })();
