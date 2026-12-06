@@ -101,3 +101,13 @@ Kotak Cashback+ (`kotakcbplus`), BOBCARD Cashback (`bobcashback`) and IDFC FIRST
 - Numbers no longer count up from zero on first show; a change still rolls from the old number to the new one.
 - Measured locally (14 cards, CPU slowed 4×): first visit to the number 15.9 s → 6.0 s; Get a card first open 1.7 s → 0.5 s.
 - Boot changed, so its CSP hash is now `sha256-uCJEoK9BSDfHfg+dxO+vZdhvYlJKn9b3EXMabqQCiOY=` in `public/_headers`, `src/routes/creditcardplanner.ts` and `split/planner_headers.txt`. `public/_headers` also caches `/creditcardplanner/vendor/*` for 7 days and `account.js` for a day.
+
+## Release T1 (6 Dec 2026): trip guide for families, Tanzania, Indian travellers, lounges
+- Trip guide travellers are Adults (1–6), Children 2–11 (0–4) and Infants under 2 (0–2) (`k.ctry.pax`, `kids`, `inf`). Budget: up to 2 children share the adults' room (family room or extra bed, +10%); a child's flight about 85% of an adult fare and an infant's about 12%; food and sights 60% for a child, 20% for an infant; Schengen visas half for children, nothing for infants; insurance 60%. Points flights count children as seats.
+- Tanzania (`tz`) added with e-visa, the mandatory inbound travel insurance from 1 Oct 2026 (`mi`, `mn`: USD 44 an adult, half for children), a safari extra (`xt`), costs, cities and food. Data version 2026-12-06.2.
+- Country fields (merged into `TG` in an expression block after `TGY`, so they travel with the lazy Travel data): `ind` (Indian restaurants [name, where]), `mand` (India connections), `apt` (main-airport lounge, sleep and spa notes), `isrc` (sources). Filled for UAE, Thailand, Singapore, Malaysia, Bali, Vietnam, Japan, UK, US and Tanzania; other countries show a generic airport how-to.
+- `C.ref = { visa, sim, taxi, hotel, act }`, each `[label, https url]`, shows a "Book for this trip" block marked as referral links. None are set yet.
+- "Download as PDF" prints only the guide (all sections opened, light colours) through the browser's Save as PDF. A small disclaimer closes every guide.
+- Home has a "Planning a trip abroad?" card with country shortcuts; `#country.tz` opens one country's guide directly.
+- Lounges page: "How lounge programmes work" (Priority Pass, LoungeKey, DragonPass, Diners, bank-direct after DreamFolks left in September 2025) and which programme each held card uses abroad.
+- When the Travel data arrives while Travel is open, the page re-renders instead of running a new plan search.
