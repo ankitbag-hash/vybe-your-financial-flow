@@ -133,3 +133,24 @@ Kotak Cashback+ (`kotakcbplus`), BOBCARD Cashback (`bobcashback`) and IDFC FIRST
 
 
 P1.1 (7 Dec 2026, build 2026-12-07.1): on screens narrower than 375px the "Up to [2-6] cards" row on Get a card kept "cards" on one line by narrowing the number buttons to 34px and their gap to 2px. No other change.
+
+## Release T3 (7 Dec 2026): trip guide audit fixes and a new look (build 2026-12-07.2)
+
+Fixes, for all 52 countries:
+- Sources no longer say "Tanzania" for every country; each country shows its own check date, duplicate links are merged and each link shows the page it points to.
+- Network perks are filtered by country: the ITC hotel offer (India only) no longer shows abroad, and Visa's IHG 20% offer shows only in the countries Visa lists (until 31 Dec 2026, book 7 days ahead).
+- "Before you go" shows the infant tips only with an infant, and separate tips for children.
+- Trip budget and Flights now show the same points saving: both price a child at about 85% of an adult cash fare (tpVal takes k.tp.cw); infants are left out of the points maths.
+- Money rule 3 names the IDFC FIRST exception (interest-free ATM cash up to 48 days).
+- The visa step is worded by type (visa-free, on arrival, through an agent, online, visa centre) instead of always "Apply on the official site only".
+- One room rate everywhere: budget, Hotels and Accor nights use the same rate, including about 30% in peak months and about 10% for a family room.
+- Lounges are listed once (At the airport), negative amounts read −₹, the Flights table merges identical Dubai/Abu Dhabi rows and marks 1-stop options, UAE mentions Emirates and Etihad (not estimated: dynamic pricing).
+- The card table shows "Rewards ₹X − forex ₹Y" for each card and explains that point values come from Settings.
+- Hotel points cover only the trip's nights ("your 5 nights: move N points, keep the rest").
+- Short routes (under about 3,500 km) use a narrower tax band and no long-haul example; multi-step transfers get a heads-up.
+
+Look and feel:
+- A "trip at a glance" panel under the trip line: visa, budget, card to swipe, cash, flights on points and lounges, with Save as PDF, Share and Open all.
+- The trip form folds into one line once a country is picked; popular destinations as flag chips.
+- Emoji headings and an emoji checklist; section headers are at least 44px tall.
+- Print/PDF (button or the browser's own Print): white page in dark mode too, no dropdowns, inputs, chips or chevrons, page 1 is a cheat sheet, tables and short sections don't split.
