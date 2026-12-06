@@ -154,3 +154,28 @@ Look and feel:
 - The trip form folds into one line once a country is picked; popular destinations as flag chips.
 - Emoji headings and an emoji checklist; section headers are at least 44px tall.
 - Print/PDF (button or the browser's own Print): white page in dark mode too, no dropdowns, inputs, chips or chevrons, page 1 is a cheat sheet, tables and short sections don't split.
+
+## Release P2 (7 Dec 2026): Phase 2 items that need no design decision (build 2026-12-07.3)
+
+Setup:
+- Step 1: each card pill has a bank-colour dot; Popular lists entry-level cards first, and a card you pick moves up to Your cards (F-14).
+- Step 2: the seven sample profiles sit at the top ("Young professional · ₹85k" first, the seeded profile); the + and − buttons move ₹1,000 below ₹10,000 and ₹5,000 above (F-11).
+- Home keeps "Your next 3 moves" after setup: open Pay, the biggest card change, and where to edit (F-17/F-80).
+
+Cold screens:
+- Home: the card fan shows cards a beginner can get (Amazon Pay ICICI, Millennia, SBI Cashback); "Paying somewhere right now?" and "Planning a trip abroad?" now show before setup (F-09, F-92, F-93).
+- Get a card: one primary button, "Find my best cards (about a minute)", with the monthly-spend pills folded under "Or just pick a monthly spend" (F-40). "Hide cards you can't get" is a full-width button (F-65).
+- My cards: "New here?" is a one-line banner, eight popular card tiles sit under search, and the "No cards yet / Next: spending" bar appears only after the first pick (F-20). "Card network and points" moved below the card list (F-25).
+- Spending: profiles first, one line about cards, no "Not sure what you spend?" box, the points line only at the foot (F-22), and a "₹X a month · See my best cards" bar (F-24).
+- Pay: merchant and amount on one row; on a phone the answer scrolls into view once a shop is picked (F-30).
+
+Structure and chrome:
+- Tab strips fade at the cut edge and keep the open tab in view (F-21).
+- Card guides: Back, dots and Next stay visible above the bottom bar while a slide is on screen (F-44 part 2); swiping already worked.
+- Phone header: Ask Rupi icon beside Alerts and Menu (F-60). Desktop top bar: Ask Rupi · Alerts · Settings, and the in-page bell is hidden on desktop (F-67).
+- Menu: "Use on another device" explains signing in or copy-and-paste and shows Your data (F-66).
+- Bottom bar: a plane for Travel and a card-with-plus for Get a card.
+- A one-time strip for people who arrive through a shared link: what the site is, Set up my cards, See an example (F-91); once a session, never again after Close.
+- Leftover "Idle" wording in the Get a card list now reads "Not needed for your spending".
+
+Not done here: F-10, F-15, the section 8 tab labels and F-64 wait for decisions 1, 8, 7/10/11 and 3; F-13 (a separate sample wallet) and F-42's visual part need a design choice; Tell Rupi inside setup step 2 is held back because Rupi opens as a second sheet over setup.
