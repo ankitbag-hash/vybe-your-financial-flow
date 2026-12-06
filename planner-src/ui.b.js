@@ -640,6 +640,30 @@
   return w ? `<small class="warn-t">${l(w.c.short)} costs ${r(-w.loss)}, about ${s(-w.loss * spend * 12)} a year. Pay another way if you can.</small>` : "";
  }
  let ce = null;
+ function vmLazyOpts(VV, sc, fn) {
+  // speed (6 Dec): the add, swap and drop suggestions are the slowest part of a plan (over a second with 14 cards on a phone),
+  // and most pages never show them, so they are worked out the first time a page asks for them
+  let oc;
+  Object.defineProperty(VV, "opts", {
+   configurable: !0,
+   enumerable: !0,
+   get() {
+    if (void 0 === oc) {
+     const Vg = V;
+     V = VV;
+     try {
+      oc = fn(sc);
+     } finally {
+      V = Vg;
+     }
+    }
+    return oc;
+   },
+   set(x) {
+    oc = x;
+   }
+  });
+ }
  function de() {
   if (!ce && !lastF) {
    // first load and the server could not be reached: show the offline note, keep the page usable
@@ -684,14 +708,14 @@
     } : null;
    })).filter(Boolean).sort(((e, t) => t.pnet - e.pnet));
    t.length && t[0].pnet > e.net + 500 && (V.ret.win = t[0]);
-  }(), V.opts = function(e) {
-   const t = k.held.filter((e => u[e])), a = V.best.cards.map((e => e.id)), s = [], n = [], r = [], o = [], l = (e, t, a, s) => {
+  }(), vmLazyOpts(V, e, function(e) {
+   const t = k.held.filter((e => u[e])), a = V.best.cards.map((e => e.id)), s = [], n = [], r = [], o = [], l = (e, t, a, s, D) => {
     let n = null;
     return t.length < k.max && (n = {
      kind: "add",
      c: e,
      g: s(t.concat(e.id)) - a
-    }), t.forEach((i => {
+    }), (D || t).forEach((i => {
      const r = s(t.filter((e => e !== i)).concat(e.id)) - a;
      (!n || r > n.g + 1) && (n = {
       kind: "swap",
@@ -700,11 +724,13 @@
       g: r
      });
     })), n;
-   }, c = t.length ? e(t) : 0, d = t.length ? e.fast(t) : 0, p = e.fast(a), h = [], m = [];
+   }, c = t.length ? e(t) : 0, d = t.length ? e.fast(t) : 0, p = e.fast(a), h = [], m = [], 
+   // speed (6 Dec): with many cards held, a swap only ever drops one of the cards adding least today, so try the 4 (quick check) or 6 (exact check) weakest instead of every card held
+   wo = t.length > 1 ? new Map(t.map((i => [ i, e(t.filter((x => x !== i))) ]))) : new Map, Df = t.length > 6 ? t.slice().sort(((x, y) => wo.get(y) - wo.get(x))).slice(0, 6) : null, Dq = t.length > 4 ? t.map((i => [ i, e.fast(t.filter((x => x !== i))) ])).sort(((x, y) => y[1] - x[1])).slice(0, 4).map((x => x[0])) : null;
    CARDS.forEach((s => {
     if ("paused" !== s.status) if (ENG.eligible(k, s)) {
      if (!t.length || t.includes(s.id)) return;
-     const a = l(s, t, d, e.fast);
+     const a = l(s, t, d, e.fast, Dq);
      a && h.push(a);
     } else if (!a.includes(s.id)) {
      const t = l(s, a, p, e.fast);
@@ -713,7 +739,7 @@
    }));
    const b = (e, t) => t.g - e.g;
    return h.sort(b).slice(0, 8).forEach((a => {
-    const n = l(a.c, t, c, e);
+    const n = l(a.c, t, c, e, Df);
     n && n.g >= 500 && s.push(n);
    })), m.sort(b).slice(0, 6).forEach((t => {
     const s = l(t.c, a, V.best.net, e);
@@ -721,7 +747,7 @@
      ref: "best"
     }));
    })), t.length > 1 && t.forEach((a => {
-    const s = e(t.filter((e => e !== a))) - c;
+    const s = wo.get(a) - c;
     s > 300 && r.push({
      kind: "drop",
      c: u[a],
@@ -756,18 +782,61 @@
     drops: r.sort(b),
     tops: o.sort(b).slice(0, 3)
    };
-  }(e), J.concat([ "home" ]).forEach((e => {
+  }), J.concat([ "home" ]).forEach((e => {
    K[e] = !0;
-  })), k.held.length || Ee(), K.spends = !0, pt(), S();
+  })), k.held.length || Ee(), K.spends = !0, pt(), S(), vmWarm();
+ }
+ function vmWarm() {
+  // work out the suggestions in a quiet moment after the page shows, so Get a card opens without a wait
+  const VV = V;
+  clearTimeout(vmWarm.t), vmWarm.t = setTimeout((() => {
+   const go = () => {
+    if (V === VV && VV) try {
+     VV.opts;
+    } catch (e) {}
+   };
+   window.requestIdleCallback ? requestIdleCallback(go, {
+    timeout: 4e3
+   }) : go();
+  }), 1500);
  }
  let pe = 0;
- let lastF = null;
+ let lastF = null, lastFIn = "";
+ // the plan inputs other than monthly spends; when only spends change, the last ranking can be re-scored at once
+ const fIn = a => {
+  try {
+   return JSON.stringify([ a.held, a.max, a.gates, a.val, a.use, a.pv, a.ltf, a.opts, a.feeCap, a.pump, a.stays, a.jb, a.mode2, a.ts, a.inc, a.elig ]);
+  } catch (e) {
+   return "x";
+  }
+ };
  const fKey = a => {
   try {
    return "f10|" + CARDS.length + "|" + ((document.querySelector('meta[name="vm-build"]') || {}).content || "") + "|" + (ENG.datedKey ? ENG.datedKey() : "") + "|" + JSON.stringify([ a.held, a.spend, a.max, a.gates, a.val, a.use, a.pv, a.ltf, a.opts, a.feeCap, a.pump, a.stays, a.jb, a.mode2, a.ts, a.inc, a.elig ]);
   } catch (e) {
    return "";
   }
+ }, fSig = a => {
+  // speed (6 Dec): the same inputs and the same card list in the same order give a result the new build can show at once, refreshed in the background
+  try {
+   let h = 0;
+   const ids = CARDS.map((c => c.id)).join(",");
+   for (let i = 0; i < ids.length; i++) h = 31 * h + ids.charCodeAt(i) | 0;
+   return "s10|" + CARDS.length + "|" + h + "|" + (ENG.datedKey ? ENG.datedKey() : "") + "|" + JSON.stringify([ a.held, a.spend, a.max, a.gates, a.val, a.use, a.pv, a.ltf, a.opts, a.feeCap, a.pump, a.stays, a.jb, a.mode2, a.ts, a.inc, a.elig ]);
+  } catch (e) {
+   return "";
+  }
+ }, sGet = e => {
+  try {
+   const t = JSON.parse(localStorage.getItem("four-card-ledger.fs") || "[]").find((t => t[0] === e));
+   return t ? t[1] : null;
+  } catch (e) {
+   return null;
+  }
+ }, sPut = (e, t) => {
+  try {
+   e && t && localStorage.setItem("four-card-ledger.fs", JSON.stringify([ [ e, t ] ]));
+  } catch (e) {}
  }, fGet = e => {
   try {
    const t = JSON.parse(localStorage.getItem("four-card-ledger.fc") || "[]").find((t => t[0] === e));
@@ -790,7 +859,7 @@
    n: e.n,
    net: e.net + (e.ids.includes(ix) ? d : 0)
   }))).sort(((e, t) => t.net - e.net || e.n - t.n));
-  lastF = ce = {
+  lastFIn = fIn(k), lastF = ce = {
    sList: adj(lastF.sList),
    aList: adj(lastF.aList)
   };
@@ -800,10 +869,21 @@
  }
  let lastOk = 1;
  function ue(e, quiet) {
-  quiet || document.body.classList.add("busy");
-  const t = ++pe, a = JSON.parse(JSON.stringify(k)), fk = fKey(a), hit = fk && fGet(fk);
+  const t = ++pe, a = JSON.parse(JSON.stringify(k)), fk = fKey(a), hit = fk && fGet(fk), 
+  // speed (6 Dec): a spend change re-scores the last ranking straight away; the server's fresh search then refines it in place
+  prov = !hit && !quiet && !!lastF && !!V && lastFIn === fIn(a);
+  quiet || document.body.classList.add(prov ? "refining" : "busy");
+  prov && requestAnimationFrame((() => {
+   if (t === pe) try {
+    de();
+   } catch (x) {}
+  }));
   (hit ? Promise.resolve(hit) : le(a)).then((s => {
-   lastOk = !!s, s && (lastF = s, !hit && fk && fPut(fk, s));
+   if (quiet && s && lastF && t === pe && JSON.stringify(s) === JSON.stringify(lastF)) {
+    // a quiet refresh that changed nothing: keep the page as it is
+    return !hit && fk && (fPut(fk, s), sPut(fSig(a), s)), document.body.classList.remove("busy", "refining"), void (e && e());
+   }
+   lastOk = !!s, s && (lastF = s, lastFIn = fIn(a), !hit && fk && (fPut(fk, s), sPut(fSig(a), s)));
    t === pe && (ce = s && JSON.stringify(a.spend) === JSON.stringify(k.spend) && a.held.join() === k.held.join() ? s : null, 
    requestAnimationFrame((() => setTimeout((() => {
     try {
@@ -811,7 +891,7 @@
     } catch (x) {
      console.error("plan", x);
     } finally {
-     t === pe && document.body.classList.remove("busy");
+     t === pe && document.body.classList.remove("busy", "refining");
     }
     e && e();
    }), 0))));
@@ -2198,7 +2278,6 @@
    const to = +m[2].replace(/,/g, ""), key = vmKey(el), prev = key ? vmPrev.get(key) : void 0;
    if (el.dataset.cnt = txt, key && vmPrev.set(key, to), rm) return;
    if (null != prev && prev !== to && Math.abs(prev - to) < 1e9) return void vmRoll(el, prev, to, m, 260);
-   null == prev && to > 99 && el.matches(".hm-num, [data-count]") && vmRoll(el, 0, to, m, 650);
   }));
  }
  let vmIO = null;
@@ -3480,11 +3559,7 @@
   Fa(t), zt(), void function(t) {
    if (xa || d()) return;
    xa = !0, t.classList.add("stagger"), setTimeout((() => t.classList.remove("stagger")), 1400);
-   const a = e(".hm-num", t);
-   if (a) {
-    const e = +a.dataset.to;
-    e > 0 && _a(a, 0, e);
-   }
+   // speed (6 Dec): the yearly number shows straight away, without counting up from zero
   }(t));
  }
  let xa = !1;
@@ -4624,9 +4699,21 @@
   a && (a.innerHTML = Za() ? Xa() : '<p class="small">Answer how you earn, your income and the money you keep with one bank to see the premium cards. Every answer also narrows your suggestions.</p>' + fitAll()), 
   profChanged();
  }));
- function Ds() {
+ function Ds(force) {
   const t = e("#applyOut");
   if (!t || !V) return;
+  if (!force && !/apply/.test(location.hash)) {
+   // speed (6 Dec): the full list is inside a closed panel, so it is scored only when someone opens it
+   const o = k.held.filter((e => u[e] && !u[e].directoryOnly)), b = o.length ? o : V.best.cards.map((e => e.id)), n = CARDS.filter((e => "open" === e.status && !e.directoryOnly && !b.includes(e.id) && !k.held.includes(e.id) && ENG.eligible(k, e))).length;
+   t.innerHTML = `<details class="acc apl-d"><summary>Every card you can apply for (${n})</summary><div class="body"><p class="small">Loading…</p></div></details>`;
+   const d = t.querySelector("details");
+   d.addEventListener("toggle", (() => {
+    d.open && requestAnimationFrame((() => Ds(!0)));
+   }), {
+    once: !0
+   });
+   return;
+  }
   const a = ENG.scorer(k, V.M), i = k.held.filter((e => u[e] && !u[e].directoryOnly)), o = i.length ? i : V.best.cards.map((e => e.id)), c = a(o), d = CARDS.filter((e => "open" === e.status && !e.directoryOnly && !o.includes(e.id) && !k.held.includes(e.id) && ENG.eligible(k, e))).map((e => {
    const t = me(e);
    return {
@@ -4638,7 +4725,7 @@
   const nf = ENG.hasProf(k.elig) ? CARDS.filter((e => "open" === e.status && !e.directoryOnly && !o.includes(e.id) && !k.held.includes(e.id) && !ENG.eligible(k, e) && ENG.eligible(Object.assign({}, k, {
    elig: {}
   }), e))) : [];
-  t.innerHTML = `<details class="acc apl-d"${/apply/.test(location.hash) ? " open" : ""}><summary>Every card you can apply for (${p.length + h.length})</summary><div class="body"><div class="sheet">\n    <h2 class="h3">Apply for a card</h2>\n    <p class="sub">Every open card you can get, ranked by what it would add a year to ${i.length ? "the cards you hold" : "the best stack for your spend"}, after its fee, ${l(se())}. Cards with an Apply button open the bank through a partner link that may pay us a fee; the others link to the bank's own page. The ranking is the same either way.</p>\n    ${m.length ? `<p class="note" style="margin-top:12px">In your best stack: ${l(m.map((e => e.short)).join(", "))}.</p>` : ""}\n    ${p.length ? `<ul class="roles aplist" style="margin-top:8px">${p.map((e => Ns({
+  t.innerHTML = `<details class="acc apl-d"${force || /apply/.test(location.hash) ? " open" : ""}><summary>Every card you can apply for (${p.length + h.length})</summary><div class="body"><div class="sheet">\n    <h2 class="h3">Apply for a card</h2>\n    <p class="sub">Every open card you can get, ranked by what it would add a year to ${i.length ? "the cards you hold" : "the best stack for your spend"}, after its fee, ${l(se())}. Cards with an Apply button open the bank through a partner link that may pay us a fee; the others link to the bank's own page. The ranking is the same either way.</p>\n    ${m.length ? `<p class="note" style="margin-top:12px">In your best stack: ${l(m.map((e => e.short)).join(", "))}.</p>` : ""}\n    ${p.length ? `<ul class="roles aplist" style="margin-top:8px">${p.map((e => Ns({
    c: e.c,
    g: e.g,
    why: e.why,
@@ -9745,41 +9832,28 @@
    k.wzAuto || k.onb || k.held.length || !(ls() <= 0) || k.sample || "home" !== tt || e("dialog[open]") ? k.wzAuto || (k.wzAuto = 1, 
    S()) : (k.wzAuto = 1, S());
   };
-  !function(e) {
-   let t = !1;
-   try {
-    t = "1" === sessionStorage.getItem("ccp-welcome"), sessionStorage.setItem("ccp-welcome", "1");
-   } catch (e) {
-    t = !1;
-   }
-   if (t || d()) return void e();
-   const a = document.createElement("div");
-   a.className = "welcome", a.setAttribute("role", "presentation"), a.innerHTML = `<svg class="rose" viewBox="0 0 200 200" aria-hidden="true">${Array.from({
-    length: 36
-   }, ((e, t) => `<ellipse cx="100" cy="100" rx="92" ry="34" transform="rotate(${5 * t} 100 100)" fill="none" stroke="#D8B676" stroke-opacity=".22" stroke-width=".35"/>`)).join("")}<circle cx="100" cy="100" r="6" fill="none" stroke="#D8B676" stroke-opacity=".5" stroke-width=".5"/></svg>\n    <div class="deck">${[ [ "#2d426c", "#10192c" ], [ "#34343a", "#101012" ], [ "#5c1324", "#1a050b" ], [ "#6d727c", "#2a2d33" ] ].map((([e, t]) => `<b style="--a:${e};--b:${t}"></b>`)).join("")}</div>\n    <div class="wt"><h2>Credit Card Planner</h2><p>Every rupee on its best card</p></div>\n    <span class="skip">Tap anywhere to skip</span>`, 
-   document.body.appendChild(a);
-   let s = !1;
-   const n = () => {
-    s || (s = !0, a.classList.add("out"), setTimeout((() => {
-     a.remove(), e();
-    }), 380), document.removeEventListener("keydown", i));
-   }, i = e => {
-    "Escape" !== e.key && "Enter" !== e.key && " " !== e.key || n();
-   };
-   a.addEventListener("click", n), document.addEventListener("keydown", i), setTimeout(n, 1e3);
-  }((() => {
-   i = !0, n && r();
-  })), requestAnimationFrame((() => setTimeout((async () => {
+  // speed (6 Dec): no welcome splash; the planner shows as soon as it is ready
+  i = !0, requestAnimationFrame((() => setTimeout((async () => {
    Ee();
    const t = JSON.parse(JSON.stringify(k));
+   let stale = !1;
    {
-    const fk = fKey(t), hit = fk && fGet(fk);
-    ce = hit || await le(t), ce && (lastF = ce, !hit && fk && fPut(fk, ce));
+    const fk = fKey(t), hit = fk && fGet(fk), sk = !hit && fSig(t), old = sk && sGet(sk);
+    if (hit) ce = hit, sPut(fSig(t), hit); else if (old) ce = old, stale = !0; else ce = await le(t), ce && fk && (fPut(fk, ce), sPut(sk, ce));
+    ce && (lastF = ce, lastFIn = fIn(t));
    }
-   de(), rt(tt, {
+   try {
+    de();
+   } catch (x) {
+    if (!stale) throw x;
+    // a result kept from an older build that this build cannot read: ask the server as usual
+    stale = !1, lastF = null, ce = await le(t), ce && (lastF = ce, lastFIn = fIn(t)), de();
+   }
+   rt(tt, {
     top: !0,
     boot: !0
    }), document.body.classList.remove("booting");
+   stale && setTimeout((() => ue(null, !0)), 60);
    const a = e("#bootMsg");
    a && a.remove(), n = !0, i && r(), Wn(), setTimeout(Zn, 1500);
   }), 0)));

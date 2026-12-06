@@ -89,3 +89,15 @@ Kotak Cashback+ (`kotakcbplus`), BOBCARD Cashback (`bobcashback`) and IDFC FIRST
 - `split/perf_budget.js` runs at the end of every build and fails it when the page, boot loader, runtime, Travel data or a card page passes its gzip budget.
 - Boot changed, so its CSP hash changed: `sha256-IFErKuRLzoeJtGAlbDXv4LlwpbyAiKVCTAr8ulDUINk=` in `public/_headers` and `src/routes/creditcardplanner.ts` (and `split/planner_headers.txt`).
 - The planner page loads `/creditcardplanner/analytics.js` (Google Analytics, added on 5 Dec) from `shell.html`, so every build keeps it. Release H3 (aud38) dropped it for a day because the shell did not have it yet.
+
+## Release S1 (6 Dec 2026): speed and loading states
+- No welcome splash: the planner shows as soon as the plan is ready.
+- Someone with a saved plan sees an outline of the home page (`.boot-skel` in shell.html, shown by the `vm-ret` class that boot sets) and "Loading your plan…" instead of the intro text while the planner loads.
+- A new build no longer waits for the server on the first visit: the last result for the same inputs and the same card list (in the same order) is kept under `four-card-ledger.fs` and shown at once, then the server's fresh search replaces it quietly (`fSig`, `sGet`, `sPut`). A kept result this build cannot read falls back to a normal search.
+- On a new build, boot fetches the planner and lines up the account at the same time, and starts the first search as soon as the pass arrives; the planner's first identical search reuses it (`VM_SEARCH(cfg, 1)`).
+- A spend change re-scores the last ranking at once (`fIn`, `lastFIn`) and shows "Checking for better cards…" while the server's search refines it. Other changes show "Updating your plan…" after 0.45 s, with the page only slightly dimmed.
+- The add, swap and drop suggestions (`V.opts`) are worked out the first time a page asks for them (`vmLazyOpts`), or in a quiet moment 1.5 s after the page shows (`vmWarm`). With many cards held, swaps are tried only against the 4 (quick check) or 6 (exact check) held cards that add least: same suggestions on the 14-card test profile, about 45% less work.
+- "Every card you can apply for" is scored only when the panel is opened.
+- Numbers no longer count up from zero on first show; a change still rolls from the old number to the new one.
+- Measured locally (14 cards, CPU slowed 4×): first visit to the number 15.9 s → 6.0 s; Get a card first open 1.7 s → 0.5 s.
+- Boot changed, so its CSP hash is now `sha256-uCJEoK9BSDfHfg+dxO+vZdhvYlJKn9b3EXMabqQCiOY=` in `public/_headers`, `src/routes/creditcardplanner.ts` and `split/planner_headers.txt`. `public/_headers` also caches `/creditcardplanner/vendor/*` for 7 days and `account.js` for a day.

@@ -6,6 +6,15 @@
   var API = "/api/public/card-planner/";
   var KEYS = ["elig", "feeCap", "gates", "held", "inc", "jewelBrand", "ltf", "max", "merchant", "opts", "prime", "pump", "pv", "spend", "stays", "mode", "val", "hdfcRel"];
   var pass = null, passAt = 0;
+  // speed (6 Dec): someone with a saved plan sees an outline of their home page while the planner loads, not the intro text
+  var saved = null;
+  try { saved = JSON.parse(localStorage.getItem("four-card-ledger.v1") || "null"); } catch (e) {}
+  if (saved && ((saved.held && saved.held.length) || saved.onb)) {
+    document.documentElement.classList.add("vm-ret");
+    var bm = document.getElementById("bootMsg");
+    if (bm) bm.textContent = "Loading your plan…";
+  }
+  var passOk, passReady = new Promise(function (ok) { passOk = ok; });
   function msg(t, retry) {
     var m = document.getElementById("bootMsg");
     if (!m) return;
@@ -21,15 +30,19 @@
     if (pass && !force && Date.now() - passAt < 20 * 60 * 1000) return Promise.resolve(pass);
     return fetch(API + "session", { method: "POST", headers: { "content-type": "application/json" }, body: "{}", credentials: "same-origin", cache: "no-store" })
       .then(function (r) { if (!r.ok) throw new Error("session " + r.status); return r.json(); })
-      .then(function (j) { pass = j.pass; passAt = Date.now(); if (j.sb) window.VM_SB_CFG = j.sb; return pass; });
+      .then(function (j) { pass = j.pass; passAt = Date.now(); if (j.sb) window.VM_SB_CFG = j.sb; passOk(); return pass; });
   }
   function pick(cfg) {
     var o = {};
     KEYS.forEach(function (k) { if (cfg && cfg[k] !== undefined) o[k] = cfg[k]; });
     return o;
   }
-  window.VM_SEARCH = function (cfg) {
+  // a search asked for early (while the planner itself downloads), kept for the planner's first identical request
+  var early = {};
+  window.VM_SEARCH = function (cfg, pre) {
     var body = JSON.stringify({ cfg: pick(cfg) });
+    if (!pre && early[body]) { var q = early[body]; delete early[body]; return q; }
+    if (pre) return (early[body] = window.VM_SEARCH(cfg));
     function go(force) {
       return getPass(force).then(function (p) {
         var ctl = typeof AbortController === "function" ? new AbortController() : null;
@@ -65,7 +78,7 @@
     // signed in on VybeMoney: line up this browser and the account copy before the planner reads its data
     if (!hasSession()) return Promise.resolve();
     var t = new Promise(function (ok) { setTimeout(ok, 6000); });
-    return Promise.race([t, getPass(false).then(loadAccount).then(function () { return window.VM_ACCOUNT.prepare(window.VM_SB_CFG); })]).catch(function () {});
+    return Promise.race([t, Promise.all([getPass(false), loadAccount()]).then(function () { return window.VM_ACCOUNT.prepare(window.VM_SB_CFG); })]).catch(function () {});
   }
   document.addEventListener("click", function (e) { var t = e.target; if (t && t.closest && t.closest("[data-vm-retry]")) location.reload(); });
   function load(force) {
@@ -95,7 +108,7 @@
       .then(function (r) {
         var p = r.ok && r.headers.get("x-vm-pass");
         if (!p) return load(false);
-        pass = p; passAt = Date.now();
+        pass = p; passAt = Date.now(); passOk();
         try { var sb = r.headers.get("x-vm-sb"); if (sb) window.VM_SB_CFG = JSON.parse(decodeURIComponent(sb)); } catch (e) {}
         return r;
       }, function () { return load(false); });
@@ -127,9 +140,19 @@
       setTimeout(function () { fetchCode().then(cachePut).catch(function () {}); }, 4000);
       return;
     }
-    return fetchCode().then(function (code) {
-      cachePut(code);
-      return prepareAccount().then(function () { run(code); });
+    // a new build: fetch the planner and line up the account at the same time, and start the first search as soon as
+    // a pass arrives so it runs while the planner downloads (results kept from the old build are no longer valid)
+    var codeP = fetchCode();
+    var accP = passReady.then(prepareAccount);
+    accP.then(function () {
+      try {
+        var s = JSON.parse(localStorage.getItem("four-card-ledger.v1") || "null");
+        if (s && s.held && s.spend) window.VM_SEARCH(s, 1);
+      } catch (e) {}
+    });
+    return Promise.all([codeP, accP]).then(function (r) {
+      cachePut(r[0]);
+      run(r[0]);
     });
   }).catch(function () {
     msg("Could not reach VybeMoney's server, so the planner can't load. Check your connection and try again.", true);
