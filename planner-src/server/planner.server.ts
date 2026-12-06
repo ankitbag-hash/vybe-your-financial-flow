@@ -181,20 +181,33 @@ async function getEngine(db: Db | null) {
 export function getEngineForSeed() { return getEngine(null); }
 
 // ---------- the runtime sent to a browser with a valid pass ----------
-let rt: { version: string; head: string; tail: string } | null = null;
+let rt: { version: string; head: string; tail: string; travel: string } | null = null;
+// Release G2: the country guides (TG) and the airport table (AIRPORTS) are used only on the Travel tab, so the runtime
+// starts them empty and the browser fetches them from the travel route when Travel needs them (about 70 KB gzipped
+// off the first load). TGX and TGY are already merged into TG when the data is built, so they are not sent at all.
+const LAZY = ["TG", "AIRPORTS"], MERGED = ["TGX", "TGY"];
 export async function runtimeFor(db: Db | null, ref: string): Promise<string> {
   const d = await getDataset(db);
   if (!rt || rt.version !== d.version) {
     const names = d.set.names;
+    const all = JSON.parse(d.text) as Record<string, unknown>, lazy: Record<string, unknown> = {};
+    for (const n of LAZY) if (n in all) { lazy[n] = all[n]; delete all[n]; }
+    for (const n of MERGED) delete all[n];
     const head = "/*! VybeMoney Credit Card Planner. (c) VybeMoney. Card data and engine licensed for use on vybemoney.co.in only; copying is not permitted. build " + BUILD_ID + " data " + d.version + " ref ";
     const tail =
       " */\nconst __VMH=" + HYDRATE_SRC + ";\n" +
-      "const __VMD=__VMH(" + d.text + ");\n" +
-      "const " + names.map((n) => `${n}=__VMD[${JSON.stringify(n)}]`).join(",") + ";\n" +
+      "const __VMD=__VMH(" + JSON.stringify(all) + ");\n" +
+      "const " + names.map((n) => LAZY.includes(n) ? `${n}=${Array.isArray(lazy[n]) ? "[]" : "{}"}` : MERGED.includes(n) ? `${n}={}` : `${n}=__VMD[${JSON.stringify(n)}]`).join(",") + ";\n" +
+      "const VM_DATA_V=" + JSON.stringify(d.version) + ";\n" +
       ENGINE_CLIENT + "\n" + UI_CLIENT + "\n";
-    rt = { version: d.version, head, tail };
+    rt = { version: d.version, head, tail, travel: JSON.stringify(Object.assign({ v: d.version }, lazy)) };
   }
   return rt.head + ref + rt.tail.replace("const __VMD=", `const __VM_REF=${JSON.stringify(ref)};const __VMD=`);
+}
+// the Travel data held back from the runtime (see runtimeFor), as JSON
+export async function travelFor(db: Db | null): Promise<string> {
+  await runtimeFor(db, "-");
+  return rt!.travel;
 }
 
 // ---------- optimiser search ----------

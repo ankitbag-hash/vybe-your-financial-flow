@@ -1153,7 +1153,7 @@
    const t = e("#v-" + a);
    t && (t.classList.remove("enter"), t.offsetWidth, t.classList.add("enter"));
   }
-  if (Ft(), e("#app").classList.toggle("wide", "travel" === a || "plan" === a || "pay" === a), 
+  if ("travel" === a && ensureTravel(), Ft(), e("#app").classList.toggle("wide", "travel" === a || "plan" === a || "pay" === a), 
   Xe[a] && lt(a, k.sub[a], !0), pt(), Pt(), zt(), n !== a && !s.boot) {
    const t = e("#v-" + a + " h1");
    t && (t.setAttribute("tabindex", "-1"), setTimeout((() => t.focus({
@@ -2939,9 +2939,24 @@
    x(), K.points = !0, K.country = !0;
   }), 300));
  }));
+ // Release G2: the country guides (TG) and airports arrive after the first load (window.VM_TRAVEL); until then they are empty
+ let trP = null;
+ function ensureTravel() {
+  if (TG.length || "function" != typeof window.VM_TRAVEL) return Promise.resolve(!1);
+  return trP || (trP = window.VM_TRAVEL().then((d => {
+   if (!d || !Array.isArray(d.TG)) return trP = null, !1;
+   TG.length || TG.push(...d.TG), d.AIRPORTS && Object.assign(AIRPORTS, d.AIRPORTS);
+   return K.travel = !0, "travel" === tt && ue(), !0;
+  }), (() => (trP = null, !1)))), trP;
+ }
+ setTimeout((() => {
+  "function" == typeof requestIdleCallback ? requestIdleCallback((() => ensureTravel()), {
+   timeout: 4e3
+  }) : ensureTravel();
+ }), 5e3);
  function ctyState() {
   const d = new Date;
-  return k.ctry && "object" == typeof k.ctry || (k.ctry = {}), TG.some((c => c.id === k.ctry.c)) || (k.ctry.c = ""), (+k.ctry.m >= 1 && +k.ctry.m <= 12) || (k.ctry.m = (d.getMonth() + 2) % 12 || 12),
+  return k.ctry && "object" == typeof k.ctry || (k.ctry = {}), !TG.length || TG.some((c => c.id === k.ctry.c)) || (k.ctry.c = ""), (+k.ctry.m >= 1 && +k.ctry.m <= 12) || (k.ctry.m = (d.getMonth() + 2) % 12 || 12),
   AW_FROM.some((f => f[0] === k.ctry.from)) || (k.ctry.from = "DEL"), [ 1, 2, 3, 4 ].includes(+k.ctry.pax) || (k.ctry.pax = 2), +k.ctry.spend > 0 || (k.ctry.spend = 1e5), +k.ctry.nts >= 1 && +k.ctry.nts <= 30 || (k.ctry.nts = 0), CTY_STY[k.ctry.sty] || (k.ctry.sty = "mid"), k.ctry;
  }
  function ctyVerdict(C, m) {
@@ -3991,21 +4006,32 @@
   }
  }));
  let as = null;
+ let cgAll = !1;
+ document.addEventListener("click", (e => {
+  e.target.closest && e.target.closest("[data-cgall]") && (cgAll = !0, ss());
+ }));
  function ss() {
   const a = (k.find || "").trim().toLowerCase(), s = k.bank || "All", n = e("#catAll");
   n && a && (n.open = !0);
   const i = a ? Ti(a) : null;
   as = i ? new Set(i.map((e => (e.name + " " + e.short + " " + e.bank).toLowerCase()))) : null;
   let r = !1;
+  // Release G2: without a search, a long list shows its first 24 cards and a button for the rest
+  const PG = a || cgAll ? 1 / 0 : 24;
+  let T = 0, ov = 0;
   t("#cardGroups .cgroup").forEach((e => {
    const n = e.dataset.bank, i = "*" === n || "All" === s || ("Others" === s ? !za.includes(n) : n === s);
    let o = 0;
    t(".ctile", e).forEach((e => {
     "*" === n && e.dataset.find.split(" ").pop();
     const t = ("*" !== n || "All" === s || ("Others" === s ? !za.some((t => e.dataset.find.endsWith(t.toLowerCase()))) : e.dataset.find.endsWith(s.toLowerCase()))) && i && (!a || (as ? as.has(e.dataset.find) : e.dataset.find.includes(a))) && (!k.useF || (" " + e.dataset.tags + " ").includes(" " + k.useF + " "));
-    e.hidden = !t, t && o++;
+    t && T >= PG ? (e.hidden = !0, ov++) : (e.hidden = !t, t && (o++, T++));
    })), e.hidden = !o, o && (r = !0);
   }));
+  const cg = e("#cardGroups");
+  let mb = cg && cg.parentNode.querySelector(".cg-more");
+  cg && (ov ? (mb || (cg.insertAdjacentHTML("afterend", '<button type="button" class="btn ghost sm cg-more" data-cgall style="margin-top:10px"></button>'), mb = cg.parentNode.querySelector(".cg-more")), 
+  mb.textContent = "Show all " + (T + ov) + " cards", mb.hidden = !1) : mb && (mb.hidden = !0));
   const o = e("#cardNone");
   o && (o.hidden = r);
  }

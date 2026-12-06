@@ -32,6 +32,19 @@ async function handle(req, body) {
     const js = await P.runtimeFor(mock, P.refFor(nonce, P.ipKey(R)));
     return new Response(js, { headers: { "content-type": "text/javascript; charset=utf-8", "cache-control": "private, no-store", "x-content-type-options": "nosniff", "x-robots-tag": "noindex" } });
   }
+  if (u.pathname === "/api/public/card-planner/runtime" && req.method === "POST") {
+    if (!P.originOk(R)) return P.json({ error: "Not allowed" }, 403);
+    if (!(await P.rateOk(mock, "cp:s:" + P.ipKey(R), 3600, 60))) return P.json({ error: "Too many requests" }, 429);
+    if (!(await P.rateOk(mock, "cp:r:" + P.ipKey(R), 3600, 40))) return P.json({ error: "Too many requests" }, 429);
+    const { pass, exp } = P.issuePass(R), sb = P.sbPublic();
+    const js = await P.runtimeFor(mock, P.refFor(pass.split(".")[2], P.ipKey(R)));
+    return new Response(js, { headers: { "content-type": "text/javascript; charset=utf-8", "cache-control": "private, no-store", "x-vm-pass": pass, "x-vm-pass-exp": String(exp), ...(sb ? { "x-vm-sb": encodeURIComponent(JSON.stringify(sb)) } : {}) } });
+  }
+  if (u.pathname === "/api/public/card-planner/travel" && req.method === "GET") {
+    if (!P.originOk(R)) return P.json({ error: "Not allowed" }, 403);
+    if (!P.checkPass(R)) return P.json({ error: "Pass expired" }, 401);
+    return new Response(await P.travelFor(mock), { headers: { "content-type": "application/json", "cache-control": "private, max-age=3600" } });
+  }
   if (u.pathname === "/api/public/card-planner/search" && req.method === "POST") {
     if (!P.originOk(R)) return P.json({ error: "Not allowed" }, 403);
     if (!P.checkPass(R)) return P.json({ error: "Pass expired" }, 401);

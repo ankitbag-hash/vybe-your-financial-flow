@@ -1,0 +1,19 @@
+// Release G2: performance budget, checked at the end of every build (bash split/build_all.sh fails if a limit is passed).
+// Sizes are gzip -9, the way the browser receives them. Raise a limit only on purpose, with a note in the release.
+const fs = require('fs'), zlib = require('zlib');
+const gz = b => zlib.gzipSync(b, { level: 9 }).length;
+const LAZY = ['TG', 'AIRPORTS', 'TGX', 'TGY'];
+const d = JSON.parse(fs.readFileSync('out/dataset.json', 'utf8')).data;
+const lean = JSON.stringify(Object.fromEntries(Object.entries(d).filter(([k]) => !LAZY.includes(k))));
+const runtime = Buffer.concat([Buffer.from(lean), fs.readFileSync('out/engine.client.js'), fs.readFileSync('out/ui.min.js')]);
+const travel = Buffer.from(JSON.stringify({ TG: d.TG, AIRPORTS: d.AIRPORTS }));
+const rows = [
+  ['page (index.html)', gz(fs.readFileSync('lovable/public/creditcardplanner/index.html')), 60e3],
+  ['boot loader', gz(fs.readFileSync('out/boot.min.js')), 2.5e3],
+  ['runtime (data + engine + interface)', gz(runtime), 380e3],
+  ['Travel data (loaded later)', gz(travel), 90e3],
+  ['largest card page', Math.max(...fs.readdirSync('lovable/public/creditcardplanner/card').map(f => gz(fs.readFileSync('lovable/public/creditcardplanner/card/' + f)))), 8e3],
+];
+let bad = 0;
+for (const [n, v, max] of rows) { const ok = v <= max; bad += !ok; console.log(`${ok ? 'ok  ' : 'OVER'} ${n}: ${(v / 1024).toFixed(1)} KB gz (budget ${(max / 1024).toFixed(1)} KB)`); }
+if (bad) { console.error('performance budget exceeded'); process.exit(1); }

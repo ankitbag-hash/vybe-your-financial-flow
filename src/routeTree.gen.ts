@@ -54,6 +54,7 @@ import { Route as ApiPublicFlightFaresRouteImport } from './routes/api/public/fl
 import { Route as ApiPublicCardPlannerRuntimeRouteImport } from './routes/api/public/card-planner/runtime'
 import { Route as ApiPublicCardPlannerSearchRouteImport } from './routes/api/public/card-planner/search'
 import { Route as ApiPublicCardPlannerSessionRouteImport } from './routes/api/public/card-planner/session'
+import { Route as ApiPublicCardPlannerTravelRouteImport } from './routes/api/public/card-planner/travel'
 import { Route as ApiPublicHooksMonthlyDigestRouteImport } from './routes/api/public/hooks/monthly-digest'
 import { Route as ApiPublicOgCodeRouteImport } from './routes/api/public/og.$code'
 
@@ -286,6 +287,12 @@ const ApiPublicCardPlannerSessionRoute =
     path: '/api/public/card-planner/session',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicCardPlannerTravelRoute =
+  ApiPublicCardPlannerTravelRouteImport.update({
+    id: '/api/public/card-planner/travel',
+    path: '/api/public/card-planner/travel',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicHooksMonthlyDigestRoute =
   ApiPublicHooksMonthlyDigestRouteImport.update({
     id: '/api/public/hooks/monthly-digest',
@@ -343,6 +350,7 @@ export interface FileRoutesByFullPath {
   '/api/public/card-planner/runtime': typeof ApiPublicCardPlannerRuntimeRoute
   '/api/public/card-planner/search': typeof ApiPublicCardPlannerSearchRoute
   '/api/public/card-planner/session': typeof ApiPublicCardPlannerSessionRoute
+  '/api/public/card-planner/travel': typeof ApiPublicCardPlannerTravelRoute
   '/api/public/hooks/monthly-digest': typeof ApiPublicHooksMonthlyDigestRoute
   '/api/public/og/$code': typeof ApiPublicOgCodeRoute
 }
@@ -391,6 +399,7 @@ export interface FileRoutesByTo {
   '/api/public/card-planner/runtime': typeof ApiPublicCardPlannerRuntimeRoute
   '/api/public/card-planner/search': typeof ApiPublicCardPlannerSearchRoute
   '/api/public/card-planner/session': typeof ApiPublicCardPlannerSessionRoute
+  '/api/public/card-planner/travel': typeof ApiPublicCardPlannerTravelRoute
   '/api/public/hooks/monthly-digest': typeof ApiPublicHooksMonthlyDigestRoute
   '/api/public/og/$code': typeof ApiPublicOgCodeRoute
 }
@@ -441,6 +450,7 @@ export interface FileRoutesById {
   '/api/public/card-planner/runtime': typeof ApiPublicCardPlannerRuntimeRoute
   '/api/public/card-planner/search': typeof ApiPublicCardPlannerSearchRoute
   '/api/public/card-planner/session': typeof ApiPublicCardPlannerSessionRoute
+  '/api/public/card-planner/travel': typeof ApiPublicCardPlannerTravelRoute
   '/api/public/hooks/monthly-digest': typeof ApiPublicHooksMonthlyDigestRoute
   '/api/public/og/$code': typeof ApiPublicOgCodeRoute
 }
@@ -491,6 +501,7 @@ export interface FileRouteTypes {
     | '/api/public/card-planner/runtime'
     | '/api/public/card-planner/search'
     | '/api/public/card-planner/session'
+    | '/api/public/card-planner/travel'
     | '/api/public/hooks/monthly-digest'
     | '/api/public/og/$code'
   fileRoutesByTo: FileRoutesByTo
@@ -539,6 +550,7 @@ export interface FileRouteTypes {
     | '/api/public/card-planner/runtime'
     | '/api/public/card-planner/search'
     | '/api/public/card-planner/session'
+    | '/api/public/card-planner/travel'
     | '/api/public/hooks/monthly-digest'
     | '/api/public/og/$code'
   id:
@@ -588,6 +600,7 @@ export interface FileRouteTypes {
     | '/api/public/card-planner/runtime'
     | '/api/public/card-planner/search'
     | '/api/public/card-planner/session'
+    | '/api/public/card-planner/travel'
     | '/api/public/hooks/monthly-digest'
     | '/api/public/og/$code'
   fileRoutesById: FileRoutesById
@@ -635,6 +648,7 @@ export interface RootRouteChildren {
   ApiPublicCardPlannerRuntimeRoute: typeof ApiPublicCardPlannerRuntimeRoute
   ApiPublicCardPlannerSearchRoute: typeof ApiPublicCardPlannerSearchRoute
   ApiPublicCardPlannerSessionRoute: typeof ApiPublicCardPlannerSessionRoute
+  ApiPublicCardPlannerTravelRoute: typeof ApiPublicCardPlannerTravelRoute
   ApiPublicHooksMonthlyDigestRoute: typeof ApiPublicHooksMonthlyDigestRoute
   ApiPublicOgCodeRoute: typeof ApiPublicOgCodeRoute
 }
@@ -956,6 +970,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicCardPlannerSessionRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/card-planner/travel': {
+      id: '/api/public/card-planner/travel'
+      path: '/api/public/card-planner/travel'
+      fullPath: '/api/public/card-planner/travel'
+      preLoaderRoute: typeof ApiPublicCardPlannerTravelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/hooks/monthly-digest': {
       id: '/api/public/hooks/monthly-digest'
       path: '/api/public/hooks/monthly-digest'
@@ -1031,6 +1052,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicCardPlannerRuntimeRoute: ApiPublicCardPlannerRuntimeRoute,
   ApiPublicCardPlannerSearchRoute: ApiPublicCardPlannerSearchRoute,
   ApiPublicCardPlannerSessionRoute: ApiPublicCardPlannerSessionRoute,
+  ApiPublicCardPlannerTravelRoute: ApiPublicCardPlannerTravelRoute,
   ApiPublicHooksMonthlyDigestRoute: ApiPublicHooksMonthlyDigestRoute,
   ApiPublicOgCodeRoute: ApiPublicOgCodeRoute,
 }

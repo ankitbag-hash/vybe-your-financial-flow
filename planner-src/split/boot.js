@@ -50,7 +50,7 @@
   }
   var accP = null;
   function loadAccount() {
-    if (!accP) accP = (window.supabase ? Promise.resolve() : addScript("/creditcardplanner/vendor/supabase.js")).then(function () { return addScript("/creditcardplanner/account.js?v=1"); });
+    if (!accP) accP = (window.supabase ? Promise.resolve() : addScript("/creditcardplanner/vendor/supabase.js")).then(function () { return addScript("/creditcardplanner/account.js?v=2"); });
     return accP;
   }
   window.VM_ACCOUNT_RENDER = function (el) {
@@ -89,8 +89,24 @@
       }).then(function () { return c.put(CK, new Response(code, { headers: { "content-type": "text/javascript" } })); });
     }).catch(function () {});
   }
+  // Release G2: without a pass yet, ask for the pass and the runtime in one request (POST); older servers fall back to two
+  function loadOne() {
+    return fetch(API + "runtime", { method: "POST", headers: { "content-type": "application/json" }, body: "{}", credentials: "same-origin", cache: "no-store" })
+      .then(function (r) {
+        var p = r.ok && r.headers.get("x-vm-pass");
+        if (!p) return load(false);
+        pass = p; passAt = Date.now();
+        try { var sb = r.headers.get("x-vm-sb"); if (sb) window.VM_SB_CFG = JSON.parse(decodeURIComponent(sb)); } catch (e) {}
+        return r;
+      }, function () { return load(false); });
+  }
+  // the Travel tab's country guides and airports, fetched when Travel needs them
+  window.VM_TRAVEL = function () {
+    function go(force) { return getPass(force).then(function (p) { return fetch(API + "travel", { headers: { "x-vm-pass": p }, credentials: "same-origin" }); }); }
+    return go(false).then(function (r) { return r.status === 401 ? go(true) : r; }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+  };
   function fetchCode() {
-    return load(false)
+    return (pass ? load(false) : loadOne())
       .then(function (r) { return r.status === 401 ? load(true) : r; })
       .then(function (r) {
         if (!r.ok) throw new Error("runtime " + r.status);

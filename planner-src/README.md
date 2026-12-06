@@ -81,3 +81,11 @@ Kotak Cashback+ (`kotakcbplus`), BOBCARD Cashback (`bobcashback`) and IDFC FIRST
 - Quarterly milestones: milestones written "each quarter … (all four quarters)" carry `q` (the per-quarter bar). Once-a-year spends (big buys, yearly bills) are tracked per card (`cl` in the allocation) and can lift one quarter over the bar on their own.
 - Two devices: before saving, the account copy's time is compared with this browser's last sync; if another device saved in between, the planner asks which plan to keep. Coming back to a tab with no unsaved changes loads a newer copy from another device.
 - Card pages: `split/gen_cardpages.js` writes one static page per card to `public/creditcardplanner/card/` (no scripts) and `src/data/card-pages.ts`, which the site's `/sitemap.xml` lists.
+
+## Release G2 (6 Dec 2026): speed
+- First visit makes one request instead of two: `POST /api/public/card-planner/runtime` returns the runtime with the visitor pass in `x-vm-pass` (and the public sign-in settings in `x-vm-sb`). `GET` with a pass still works; boot falls back to session + GET if the POST fails.
+- The Travel tab's country guides (`TG`) and airport table (`AIRPORTS`) are no longer in the runtime: they start empty and `ensureTravel()` fetches them from `GET /api/public/card-planner/travel` when Travel opens, or a few seconds after load. `TGX`/`TGY` are merged into `TG` at build time and not sent. Runtime: about 437 KB → 355 KB gzipped.
+- The card list on My cards shows 24 cards and a "Show all" button unless you search.
+- `split/perf_budget.js` runs at the end of every build and fails it when the page, boot loader, runtime, Travel data or a card page passes its gzip budget.
+- Boot changed, so its CSP hash changed: `sha256-IFErKuRLzoeJtGAlbDXv4LlwpbyAiKVCTAr8ulDUINk=` in `public/_headers` and `src/routes/creditcardplanner.ts` (and `split/planner_headers.txt`).
+- The planner page loads `/creditcardplanner/analytics.js` (Google Analytics, added on 5 Dec) from `shell.html`, so every build keeps it. Release H3 (aud38) dropped it for a day because the shell did not have it yet.

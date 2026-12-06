@@ -20,7 +20,7 @@ export const Route = createFileRoute("/creditcardplanner")({
           headers: {
             "content-type": "text/html; charset=utf-8",
             "content-security-policy":
-              `default-src 'self'; script-src 'self' blob: https://www.googletagmanager.com 'sha256-OmEcrgCunNcISzDDi99zh75V57kiyGdxIhwuaFnlLD0=' 'sha256-OpSywt0Dr2zEnAqxpyZJgHvAQIeM6Hn9Ck8dyzwTrNw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://*.supabase.co${supabaseOrigin}; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self' https://lovable.dev https://*.lovable.dev`,
+              `default-src 'self'; script-src 'self' blob: https://www.googletagmanager.com 'sha256-OmEcrgCunNcISzDDi99zh75V57kiyGdxIhwuaFnlLD0=' 'sha256-IFErKuRLzoeJtGAlbDXv4LlwpbyAiKVCTAr8ulDUINk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://*.supabase.co${supabaseOrigin}; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self' https://lovable.dev https://*.lovable.dev`,
             "referrer-policy": "strict-origin-when-cross-origin",
             "x-content-type-options": "nosniff",
             "cache-control": "public, max-age=300, must-revalidate",
