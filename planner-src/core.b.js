@@ -11384,7 +11384,7 @@ const ABROAD_CASH = [ {
 }, {
  g: "Earn more",
  t: "Use the bank's own portal for travel and vouchers",
- d: "SmartBuy (HDFC), iShop (ICICI), Travel EDGE (Axis), Travel with Points (HSBC) and ShopWise (Amex) multiply points, usually 3X to 12X, inside monthly caps. My wallet, then Spending bonuses, shows each cap and how much of it your spend uses."
+ d: "SmartBuy (HDFC), iShop (ICICI), Travel EDGE (Axis), Travel with Points (HSBC) and ShopWise (Amex) multiply points, usually 3X to 12X, inside monthly caps. My cards, then Spending bonuses, shows each cap and how much of it your spend uses."
 }, {
  g: "Earn more",
  t: "Pay bills through the app that pays you",

@@ -18,7 +18,7 @@ async function open(b, state, hash, vp) {
  // ---- static text checks (claims)
  ok('TXT-1 no "every mix of up to four"', !/every mix of up to four/.test(SRC));
  ok('TXT-2 no stale "checked October 2026"', !/checked October 2026/.test(SRC));
- ok('TXT-3 settings names Rupi and the server search before "Nothing else leaves"', /Ask Rupi sends your question[^<]*<\/li><li>Working out your best cards sends your spends[^<]*<\/li><li>We count which features get used[^<]*<\/li><li>Nothing else from your plan is sent anywhere/.test(SRC));
+ ok('TXT-3 settings names Rupi and the server search before "Nothing else leaves"', /Ask Rupi sends your question[^<]*<\/li><li>Working out your best cards sends your spends[^<]*<\/li><li>We count which features get used[^<]*<\/li><li>Google Analytics counts visits to this page[^<]*<\/li><li>Nothing else from your plan is sent anywhere/.test(SRC));
  ok('TXT-4 no "the last 4 digits never are"', !/last 4 digits never are/.test(SRC));
  ok('TXT-5 hero no longer says data stays in browser', !/your data stays in your browser/.test(SRC));
  // ---- redaction regex (S7-1), run in Node on the shipped function text

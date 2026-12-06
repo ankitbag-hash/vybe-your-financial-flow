@@ -116,3 +116,17 @@ Kotak Cashback+ (`kotakcbplus`), BOBCARD Cashback (`bobcashback`) and IDFC FIRST
 - `ind`, `mand` and, for the main hubs, `apt` added for the other 42 countries in a second expression block after T1's (data 2026-12-06.3). Airport notes checked for Colombo, Seoul, Hong Kong, Doha, Istanbul, London and Amsterdam; elsewhere the guide shows how to look the airport up in the programme's app.
 - `noPP: 1` on a country shows a warning when your card's lounge visits come through Priority Pass (Doha: Priority Pass left Hamad on 15 May 2026).
 - IDFC FIRST Wealth lounge note: domestic visits by showing the card (EliteAssist), international visits with the DreamFolks card. Lounge programmes list adds DreamFolks for international visits.
+
+## Release P1 (6 Dec 2026): wording, tap sizes, spacing, trust line (design plan Phase 1)
+- "My wallet" replaced by "My cards" everywhere. Sentences that told you to add cards somewhere now carry an "Add my cards" button (Pay, Trip costs, spending abroad, card year, My points, Spending, "Should I get it?").
+- Card fan: "Anchor" shows as "Main card", "Idle" as "Not needed", and the figure under each card is the monthly spend that goes on it ("₹51k a month goes on this card"). Plan headline: "…: up to N cards, after fees and GST, in a typical year from year 2". Spending and Plan say "Points counted as vouchers or cashback" (same words as Home). Eligibility note: "Hide cards you can't get."
+- Alerts empty state has an "Open the tracker" button. Settings shows the points chooser once.
+- Desktop side menu cuts long labels at a word (up to about 60 characters) instead of mid-word.
+- First-visit Home: "Set up my cards" and "See an example first" sit directly under the headline, with "About a minute · No card numbers or bank logins · Saved on this device · Method designed by a Chartered Accountant" under them; the three task rows follow. Both buttons clear the bottom bar at 360×640.
+- Phones: a solid band (page colour) behind the floating tab bar; header icons 44px; under 900px wide, buttons 48px (small ones 44px), chips, tab strips, segmented controls and section headers at least 40px.
+- Light-mode "Card planner" subtitle on the dark bar: #A99AA2 (6.89:1); brand reads "Card planner · part of VybeMoney" on wider screens.
+- My points hides the ₹0 total until a balance is entered. Card guides open on Amazon Pay ICICI and Compare on Amazon Pay ICICI against SBI Cashback when no cards are held.
+- Rupi's input hint is "Your spends, or a question". "Delete my saved copy" and "Yes, delete it" use the danger style (account.js).
+- Privacy text and Settings > Your data now say that Google Analytics counts page visits (page address, referring site, device type) and never receives cards, spends or amounts. Event counting (`track()`) is unchanged: names only, once per visit.
+- Lounge programmes box: wider label column so "DreamFolks (abroad)" does not spill.
+- Data version 2026-12-06.4 (text in core.b.js changed). Boot unchanged, so the CSP hash is unchanged.

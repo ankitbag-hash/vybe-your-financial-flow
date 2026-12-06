@@ -122,7 +122,7 @@
     setTimeout(tick, 1500);
   }
   function stopSync() { clearInterval(timer); timer = 0; }
-  function btn(label, attrs, ghost) { return '<button type="button" class="btn sm' + (ghost ? " ghost" : "") + '" ' + attrs + ">" + label + "</button>"; }
+  function btn(label, attrs, ghost, danger) { return '<button type="button" class="btn sm' + (ghost ? " ghost" : "") + (danger ? " danger" : "") + '" ' + attrs + ">" + label + "</button>"; }
   function render(el) {
     if (!el) return;
     if (!user) {
@@ -136,13 +136,13 @@
       (st.note ? '<p class="small" style="margin:0 0 6px">' + esc(st.note) + "</p>" : "") +
       '<p class="small" style="margin:0 0 12px">Your cards, spends, reminders, vouchers and settings are saved to your account, where only you can read them' + (st.savedAt ? ". Last saved " + esc(when(st.savedAt)) : "") + ".</p>" +
       (st.error ? '<p class="small warn-t" style="margin:0 0 12px">' + esc(st.error) + "</p>" : "") +
-      '<div class="row" style="display:flex;gap:8px;flex-wrap:wrap" data-acct-row>' + btn("Sign out", "data-acct-out", true) + btn("Delete my saved copy", "data-acct-del", true) + "</div>" +
+      '<div class="row" style="display:flex;gap:8px;flex-wrap:wrap" data-acct-row>' + btn("Sign out", "data-acct-out", true) + '<span style="flex:1 1 12px"></span>' + btn("Delete my saved copy", "data-acct-del", true, true) + "</div>" +
       '<p class="small" style="margin:12px 0 0">Signing out here also signs you out of VybeMoney in this browser. Your plan stays in this browser.</p>';
     el.onclick = async function (e) {
       if (e.target.closest("[data-acct-out]")) { await sb.auth.signOut(); try { localStorage.removeItem(MARK); } catch (x) {} location.reload(); return; }
       if (e.target.closest("[data-acct-del]")) {
         var row = el.querySelector("[data-acct-row]");
-        row.innerHTML = '<span class="small" style="flex-basis:100%">Delete the copy saved in your account? The copy in this browser stays. This cannot be undone.</span>' + btn("Yes, delete it", "data-acct-del-yes") + btn("Cancel", "data-acct-cancel", true);
+        row.innerHTML = '<span class="small" style="flex-basis:100%">Delete the copy saved in your account? The copy in this browser stays. This cannot be undone.</span>' + btn("Yes, delete it", "data-acct-del-yes", false, true) + btn("Cancel", "data-acct-cancel", true);
         return;
       }
       if (e.target.closest("[data-acct-cancel]")) { render(el); return; }
