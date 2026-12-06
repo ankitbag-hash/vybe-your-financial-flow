@@ -111,3 +111,8 @@ Kotak Cashback+ (`kotakcbplus`), BOBCARD Cashback (`bobcashback`) and IDFC FIRST
 - Home has a "Planning a trip abroad?" card with country shortcuts; `#country.tz` opens one country's guide directly.
 - Lounges page: "How lounge programmes work" (Priority Pass, LoungeKey, DragonPass, Diners, bank-direct after DreamFolks left in September 2025) and which programme each held card uses abroad.
 - When the Travel data arrives while Travel is open, the page re-renders instead of running a new plan search.
+
+## Release T2 (6 Dec 2026): every country
+- `ind`, `mand` and, for the main hubs, `apt` added for the other 42 countries in a second expression block after T1's (data 2026-12-06.3). Airport notes checked for Colombo, Seoul, Hong Kong, Doha, Istanbul, London and Amsterdam; elsewhere the guide shows how to look the airport up in the programme's app.
+- `noPP: 1` on a country shows a warning when your card's lounge visits come through Priority Pass (Doha: Priority Pass left Hamad on 15 May 2026).
+- IDFC FIRST Wealth lounge note: domestic visits by showing the card (EliteAssist), international visits with the DreamFolks card. Lounge programmes list adds DreamFolks for international visits.
