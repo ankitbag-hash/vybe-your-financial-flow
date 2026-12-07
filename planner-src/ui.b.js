@@ -367,6 +367,9 @@
   e.preset = null), e.v = 8, e;
  }();
  const x = () => {
+  // Release S2: once the account copy has replaced this browser's plan and the page is reloading, the planner must not
+  // write its older copy back on the way out (it did when the planner had started before the account was checked)
+  if (window.VM_HOLD_SAVE) return;
   try {
    // F-24: keep every saved spend a number between ₹0 and ₹50 lakh a month
    k.spend && "object" == typeof k.spend && Object.keys(k.spend).forEach((e => {

@@ -23,8 +23,14 @@
     allow_ad_personalization_signals: false
   });
   // GA4 enhanced measurement handles history navigation; do not duplicate page views.
-  var googleScript = document.createElement('script');
-  googleScript.async = true;
-  googleScript.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(measurementId);
-  document.head.appendChild(googleScript);
+  // Speed: Google's 155 KB tag loads only after the page has loaded and the planner has had time to start, so it
+  // never competes with the planner on a slow connection. Events queued before then are sent when it arrives.
+  function load() {
+    var googleScript = document.createElement('script');
+    googleScript.async = true;
+    googleScript.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(measurementId);
+    document.head.appendChild(googleScript);
+  }
+  function later() { setTimeout(load, 2500); }
+  if (document.readyState === 'complete') later(); else window.addEventListener('load', later);
 })();

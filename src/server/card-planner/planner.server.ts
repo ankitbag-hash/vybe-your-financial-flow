@@ -102,6 +102,7 @@ type Dataset = { names: string[]; data: Record<string, unknown> };
 let ds: { version: string; set: Dataset; text: string; at: number } | null = null;
 const DS_TTL = 10 * 60 * 1000;
 const DS_FALLBACK_TTL = 60 * 1000;
+let seeding: Promise<void> | null = null;
 export // Versions look like 2026-12-04.10: compare each number, so ".10" is newer than ".9".
 function newerVersion(a: string, b: string): boolean {
   const pa = String(a).split(/[^0-9]+/).filter(Boolean).map(Number), pb = String(b).split(/[^0-9]+/).filter(Boolean).map(Number);
@@ -129,13 +130,19 @@ async function getDataset(db: Db | null): Promise<{ version: string; set: Datase
       }
       // First run, or this build carries a newer data set: store it in the database and make it the active version.
       if (!row || newerVersion(DATASET_VERSION, row.version)) {
+        // Release S2: the first visitor after a release no longer waits while the data set (about 750 KB) is written
+        // to the database. This build's bundled copy answers at once; the write and activation run in the background.
         const seed = JSON.parse(DATASET_SEED) as Dataset;
-        const sha = createHash("sha256").update(DATASET_SEED).digest("hex");
-        const { error: e1 } = await db.from("card_planner_data").upsert({ version: DATASET_VERSION, dataset: seed, sha256: sha, active: false, note: "build " + BUILD_ID }, { onConflict: "version" });
-        if (e1) throw new Error("card data seed: " + e1.message);
-        const { error: e2 } = await db.rpc("card_planner_data_activate", { p_version: DATASET_VERSION });
-        if (e2) throw new Error("card data activate: " + e2.message);
         row = { version: DATASET_VERSION, dataset: seed };
+        if (!seeding) {
+          const sha = createHash("sha256").update(DATASET_SEED).digest("hex");
+          seeding = (async () => {
+            const { error: e1 } = await db.from("card_planner_data").upsert({ version: DATASET_VERSION, dataset: seed, sha256: sha, active: false, note: "build " + BUILD_ID }, { onConflict: "version" });
+            if (e1) throw new Error("card data seed: " + e1.message);
+            const { error: e2 } = await db.rpc("card_planner_data_activate", { p_version: DATASET_VERSION });
+            if (e2) throw new Error("card data activate: " + e2.message);
+          })().catch((e) => { seeding = null; console.error("card-planner dataset seed", e instanceof Error ? e.message : e); });
+        }
       }
     } catch (e) {
       console.error("card-planner dataset", e instanceof Error ? e.message : e);

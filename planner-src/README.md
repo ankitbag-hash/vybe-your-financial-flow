@@ -212,3 +212,12 @@ Pay now matches the everypaisamatters chart (Magnus Burgundy, Infinia, Biz Black
 - Card pages regenerated (they still showed the 6 Dec voucher rows).
 - Boot changed, so its CSP hash is now `sha256-ZWFM+htcIButS65pS/d8ht1Q8whCZR9cC4BptodyOXE=` in `public/_headers`, `src/routes/creditcardplanner.ts` and `split/planner_headers.txt`.
 - Measured with a 2.5-second account server: time to Home went from 3.4–4.9 s to 0.8–1.2 s.
+
+## Release S2 (8 Dec 2026, build 2026-12-08.2): faster first visit after a release; account-copy fix
+The planner and its data stay behind the visitor pass (owner's decision, 8 Dec): no public runtime file, no change to watermarking or rate limits.
+- Returning browsers no longer wait for the new build after a release. If the browser holds a plan and a runtime from the previous build, that runtime starts the page at once and the new one is fetched in the background for the next visit (`staleGet` in boot.js). A kept runtime is used only when its `x-vm-shell` matches the page's `<meta name="vm-shell">`: raise that number in shell.html whenever the page markup changes in a way an older runtime cannot handle. Runtimes cached by S1 and earlier carry no shell number and are not used.
+- Server: the first request after a release no longer waits while the 750 KB data set is written to the database; the bundled copy answers and the write and activation run in the background (`seeding` in planner.server.ts). The runtime route runs its two rate checks and the runtime build at the same time instead of one after another. The search route still checks its rate limit before searching, on purpose.
+- Google's analytics tag (155 KB) loads 2.5 seconds after the page has loaded, so it does not compete with the planner on slow connections; events queued before then are still sent.
+- Fix (introduced by S1): a signed-in person whose browser plan differed from the account copy could have the account copy overwritten by this browser's plan before choosing which to keep, because saving to the account started when the planner started. Account saving now waits until the account check is done (`preparing` in account.js), and the planner no longer writes its older plan back while the page reloads to the account copy (`VM_HOLD_SAVE`). account.js is now loaded as `?v=3`.
+- New test: tests/stale_tests.js (6 checks).
+- Boot changed, so its CSP hash is now `sha256-LzRvz1AWN8rHJZTIJ87WsmSCJ+BB7UIiGauQy51B4Tc=` in `public/_headers`, `src/routes/creditcardplanner.ts` and `split/planner_headers.txt`.

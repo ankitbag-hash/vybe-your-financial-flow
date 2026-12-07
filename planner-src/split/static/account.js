@@ -57,7 +57,12 @@
       var first = d.querySelector("[data-pick]"); first && first.focus();
     });
   }
-  async function prepare(c) {
+  // Release S2: the planner can start before the account is checked (a plan already in this browser). Saving to the
+  // account must wait until that check is done, or this browser's copy would overwrite the account copy before the
+  // person chooses which to keep.
+  var preparing = 0;
+  async function prepare(c) { preparing = 1; try { return await prepare0(c); } finally { preparing = 0; } }
+  async function prepare0(c) {
     client(c);
     var s = (await sb.auth.getSession()).data.session;
     user = s && s.user;
@@ -92,7 +97,7 @@
           if (cs === str) { lastUp = str; st.savedAt = c.data.updated_at; put(MARK, JSON.stringify({ uid: user.id, h: h(str), at: c.data.updated_at })); return; }
           stopSync();
           var pick = await choose(c.data.updated_at, 1);
-          if (pick === "cloud") { put(KEY, cs); lastUp = cs; put(MARK, JSON.stringify({ uid: user.id, h: h(cs), at: c.data.updated_at })); location.reload(); return; }
+          if (pick === "cloud") { window.VM_HOLD_SAVE = 1; put(KEY, cs); lastUp = cs; put(MARK, JSON.stringify({ uid: user.id, h: h(cs), at: c.data.updated_at })); location.reload(); return; }
           startSync();
         }
       }
@@ -112,11 +117,11 @@
     if (c.error || !c.data || c.data.updated_at === m.at) return;
     var cs = JSON.stringify(c.data.data);
     if (cs === cur || h(get(KEY) || "") !== m.h) return;
-    put(KEY, cs); lastUp = cs; put(MARK, JSON.stringify({ uid: user.id, h: h(cs), at: c.data.updated_at })); location.reload();
+    window.VM_HOLD_SAVE = 1; put(KEY, cs); lastUp = cs; put(MARK, JSON.stringify({ uid: user.id, h: h(cs), at: c.data.updated_at })); location.reload();
   }
   function tick() { var cur = get(KEY); if (user && cur && cur !== lastUp) upload(cur); }
   function startSync() {
-    if (!user || timer) return;
+    if (!user || timer || preparing) return;
     timer = setInterval(tick, 4000);
     if (!startSync.on) { startSync.on = 1; document.addEventListener("visibilitychange", function () { if (!timer) return; document.visibilityState === "hidden" ? tick() : freshen(); }); }
     setTimeout(tick, 1500);

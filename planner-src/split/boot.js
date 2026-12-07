@@ -63,7 +63,7 @@
   }
   var accP = null;
   function loadAccount() {
-    if (!accP) accP = (window.supabase ? Promise.resolve() : addScript("/creditcardplanner/vendor/supabase.js")).then(function () { return addScript("/creditcardplanner/account.js?v=2"); });
+    if (!accP) accP = (window.supabase ? Promise.resolve() : addScript("/creditcardplanner/vendor/supabase.js")).then(function () { return addScript("/creditcardplanner/account.js?v=3"); });
     return accP;
   }
   window.VM_ACCOUNT_RENDER = function (el) {
@@ -90,6 +90,9 @@
   // A fresh copy is fetched in the background and used from the next visit.
   var meta = document.querySelector('meta[name="vm-build"]'), BUILD = meta ? meta.getAttribute("content") : "";
   var CK = "/creditcardplanner/__rt/" + BUILD;
+  // Release S2: the shell's compatibility number. A runtime kept from an earlier build may start this page only while it
+  // matches; raise vm-shell in shell.html whenever the page's markup changes in a way an older runtime cannot handle.
+  var sm = document.querySelector('meta[name="vm-shell"]'), SHELL = sm ? sm.getAttribute("content") : "0";
   function cacheGet() {
     if (!BUILD || !window.caches) return Promise.resolve(null);
     return caches.open("vm-rt").then(function (c) { return c.match(CK); }).then(function (r) { return r ? r.text() : null; }).catch(function () { return null; });
@@ -99,8 +102,18 @@
     caches.open("vm-rt").then(function (c) {
       return c.keys().then(function (ks) {
         return Promise.all(ks.filter(function (k) { return k.url.indexOf(BUILD) < 0; }).map(function (k) { return c.delete(k); }));
-      }).then(function () { return c.put(CK, new Response(code, { headers: { "content-type": "text/javascript" } })); });
+      }).then(function () { return c.put(CK, new Response(code, { headers: { "content-type": "text/javascript", "x-vm-shell": SHELL } })); });
     }).catch(function () {});
+  }
+  // Release S2: the runtime kept from the previous build, if it suits this page (same vm-shell number)
+  function staleGet() {
+    if (!BUILD || !window.caches) return Promise.resolve(null);
+    return caches.open("vm-rt").then(function (c) {
+      return c.keys().then(function (ks) {
+        var k = ks.filter(function (k) { return k.url.indexOf(BUILD) < 0; })[0];
+        return k ? c.match(k) : null;
+      });
+    }).then(function (r) { return r && (r.headers.get("x-vm-shell") || "") === SHELL ? r.text() : null; }).catch(function () { return null; });
   }
   // Release G2: without a pass yet, ask for the pass and the runtime in one request (POST); older servers fall back to two
   function loadOne() {
@@ -144,7 +157,7 @@
     Promise.all([getPass(false), loadAccount()]).then(function () { return window.VM_ACCOUNT.prepare(window.VM_SB_CFG); }).then(function () {
       var after = null;
       try { after = localStorage.getItem("four-card-ledger.v1"); } catch (e) {}
-      if (after !== before) { location.reload(); return; }
+      if (after !== before) { window.VM_HOLD_SAVE = 1; location.reload(); return; }
       window.VM_ACCOUNT && window.VM_ACCOUNT.startSync();
     }).catch(function () {});
   }
@@ -155,11 +168,26 @@
       setTimeout(function () { fetchCode().then(cachePut).catch(function () {}); }, 4000);
       return;
     }
+    if (!cached && local) {
+      // Release S2: a new release, and this browser has a plan: start with the previous build at once and fetch the new
+      // one in the background for the next visit (how most apps update). Without a usable previous build, load as before.
+      return staleGet().then(function (old) {
+        if (!old) return fresh();
+        run(old);
+        accountLater();
+        fetchCode().then(cachePut).catch(function () {});
+      });
+    }
     if (cached) {
       prepareAccount().then(function () { run(cached); });
       setTimeout(function () { fetchCode().then(cachePut).catch(function () {}); }, 4000);
       return;
     }
+    return fresh();
+  }).catch(function () {
+    msg("Could not reach VybeMoney's server, so the planner can't load. Check your connection and try again.", true);
+  });
+  function fresh() {
     // a new build: fetch the planner and line up the account at the same time, and start the first search as soon as
     // a pass arrives so it runs while the planner downloads (results kept from the old build are no longer valid)
     var codeP = fetchCode();
@@ -175,7 +203,5 @@
       cachePut(r[0]);
       run(r[0]);
     });
-  }).catch(function () {
-    msg("Could not reach VybeMoney's server, so the planner can't load. Check your connection and try again.", true);
-  });
+  }
 })();

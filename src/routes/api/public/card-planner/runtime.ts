@@ -20,9 +20,10 @@ export const Route = createFileRoute("/api/public/card-planner/runtime")({
           const nonce = P.checkPass(request);
           if (!nonce) return P.json({ error: "Pass expired" }, 401);
           const db = await P.serverDb();
-          if (!(await P.rateOk(db, "cp:r:" + P.ipKey(request), 3600, 40))) return P.json({ error: "Too many requests. Please try again later." }, 429);
+          // Release S2: the rate check and the runtime run side by side; the runtime is sent only if the check passes
           const ref = P.refFor(nonce, P.ipKey(request));
-          const js = await P.runtimeFor(db, ref);
+          const [ok, js] = await Promise.all([P.rateOk(db, "cp:r:" + P.ipKey(request), 3600, 40), P.runtimeFor(db, ref)]);
+          if (!ok) return P.json({ error: "Too many requests. Please try again later." }, 429);
           console.info("card-planner runtime", ref);
           return new Response(js, { headers: JS_HEADERS });
         } catch (e) {
@@ -35,13 +36,17 @@ export const Route = createFileRoute("/api/public/card-planner/runtime")({
         if (!P.originOk(request)) return P.json({ error: "Not allowed" }, 403);
         try {
           const db = await P.serverDb();
-          // the same two limits as the separate session and runtime requests
-          if (!(await P.rateOk(db, "cp:s:" + P.ipKey(request), 3600, 60))) return P.json({ error: "Too many requests. Please try again later." }, 429);
-          if (!(await P.rateOk(db, "cp:r:" + P.ipKey(request), 3600, 40))) return P.json({ error: "Too many requests. Please try again later." }, 429);
+          // the same two limits as the separate session and runtime requests. Release S2: both checks and the runtime
+          // run side by side (one database round trip instead of three in a row); nothing is sent unless both pass
           const { pass, exp } = P.issuePass(request);
           const nonce = pass.split(".")[2];
           const ref = P.refFor(nonce, P.ipKey(request));
-          const js = await P.runtimeFor(db, ref);
+          const [okS, okR, js] = await Promise.all([
+            P.rateOk(db, "cp:s:" + P.ipKey(request), 3600, 60),
+            P.rateOk(db, "cp:r:" + P.ipKey(request), 3600, 40),
+            P.runtimeFor(db, ref),
+          ]);
+          if (!okS || !okR) return P.json({ error: "Too many requests. Please try again later." }, 429);
           const sb = P.sbPublic();
           console.info("card-planner runtime", ref);
           return new Response(js, {
