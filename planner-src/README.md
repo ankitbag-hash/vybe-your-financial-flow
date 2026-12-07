@@ -187,3 +187,15 @@ Checked the planner's Pay results against an Instagram chart of Axis Magnus Burg
 - Pay search: new entries "Any petrol pump", "UPI payment at a shop" and "Traffic challan or government fee". FASTag, wallet and NPS searches now say the planner does not model them, instead of showing a default-category answer.
 - Data unchanged. Not changed without a bank source: EPM iShop Blinkit/BigBasket limit (₹2,000 kept), Infinia voucher convenience fee, HSBC Premier NPS.
 - Removed a local-only debug hook before build.
+
+## Release C2 (7 Dec 2026, build 2026-12-07.5): matched to the Dec-26 five-card chart
+Pay now matches the everypaisamatters chart (Magnus Burgundy, Infinia, Biz Black, HSBC Premier, EPM) except where noted. The data changes sit in one block in core.b.js ("7 Dec 2026: aligned with the Dec-26 five-card comparison").
+- Best value now puts the highest-value route first. Paying directly comes first only on a tie, and stays listed below as "Or pay directly".
+- Voucher routes: a voucher rule for one brand no longer hides the generic brand-voucher rule for another brand in the same category. JioMart, Amazon Fresh, Apollo 24|7, BookMyShow and Swiggy Dineout now get their SmartBuy/iShop voucher. A brand's own monthly voucher limit (for example Amazon Fresh ₹2,000) is applied, and the rest is paid directly.
+- PharmEasy on SmartBuy (10X, up to ₹11,225 a month) shows as "Order on SmartBuy".
+- HDFC Amazon and Flipkart vouchers: ~4.2% fee (also on Insta Deals); Flipkart voucher ₹10,000 a month on its own; Myntra uses Myntra on SmartBuy.
+- ICICI iShop: Amazon and Flipkart voucher fee 3.5% + GST; Blinkit and BigBasket vouchers 6X up to ₹12,000 a month.
+- New merchants: Amazon Pay balance or gift card (Infinia base only, Biz Black voucher 6.2%) and NPS (Biz Black ~2.5%, HSBC Premier 2 points per ₹100 inside ₹1L, others nil).
+- Biz Black: Airtel bills at base rate.
+- HSBC Premier offers: EazyDiner 30% (up to ₹1,500, bill ₹3,000+), District 12% (up to ₹500, bill ₹5,000+), BookMyShow buy one get one (up to ₹750). EPM BookMyShow buy one get one.
+- Kept on purpose: rent and tax fees are deducted (chart shows gross); Biz Black tax uses the 21 Dec 2026 rate; HDFC GVP counts only when switched on.

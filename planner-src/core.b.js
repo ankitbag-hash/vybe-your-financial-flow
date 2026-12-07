@@ -10634,7 +10634,7 @@ const XFER = {
  pump: "unknown"
 } ], [ "petrolpump", "Any petrol pump", [ "petrol", "diesel", "fuel", "petrol pump", "fuel station", "cng" ], "fuel", {
  pump: "unknown"
-} ], [ "upishop", "UPI payment at a shop", [ "upi", "scan and pay", "qr payment" ], "upi" ], [ "challan", "Traffic challan or government fee", [ "challan", "e challan", "echallan", "traffic fine", "government", "govt", "government fee" ], "govt" ], [ "uber", "Uber", [], "transport" ], [ "ola", "Ola", [], "transport" ], [ "rapido", "Rapido", [], "transport" ], [ "apollo247", "Apollo 24|7 app", [ "apollo 247", "apollo24x7" ], "medical" ], [ "apollopharmacy", "Apollo Pharmacy store", [ "apollo pharmacy" ], "medical" ], [ "netmeds", "Netmeds", [], "medical" ], [ "tata1mg", "Tata 1mg", [ "1mg" ], "medical" ], [ "pharmeasy", "PharmEasy", [], "medical" ], [ "hospital", "Hospital or clinic", [ "doctor", "clinic" ], "medical" ], [ "pharmacy", "Pharmacy or chemist", [ "chemist", "medical store", "medicines", "medicine" ], "medical" ], [ "netflix", "Netflix", [], "subscriptions" ], [ "spotify", "Spotify", [], "subscriptions" ], [ "youtube", "YouTube Premium", [ "youtube premium" ], "subscriptions" ], [ "hotstar", "JioHotstar", [ "hotstar", "disney hotstar" ], "subscriptions" ] ];
+} ], [ "amazonpay", "Amazon Pay balance or gift card", [ "amazon pay", "amazon pay balance", "amazon pay gift card", "amazon pay voucher" ], "amazon" ], [ "nps", "NPS contribution", [ "nps", "national pension", "national pension system" ], "govt" ], [ "upishop", "UPI payment at a shop", [ "upi", "scan and pay", "qr payment" ], "upi" ], [ "challan", "Traffic challan or government fee", [ "challan", "e challan", "echallan", "traffic fine", "government", "govt", "government fee" ], "govt" ], [ "uber", "Uber", [], "transport" ], [ "ola", "Ola", [], "transport" ], [ "rapido", "Rapido", [], "transport" ], [ "apollo247", "Apollo 24|7 app", [ "apollo 247", "apollo24x7" ], "medical" ], [ "apollopharmacy", "Apollo Pharmacy store", [ "apollo pharmacy" ], "medical" ], [ "netmeds", "Netmeds", [], "medical" ], [ "tata1mg", "Tata 1mg", [ "1mg" ], "medical" ], [ "pharmeasy", "PharmEasy", [], "medical" ], [ "hospital", "Hospital or clinic", [ "doctor", "clinic" ], "medical" ], [ "pharmacy", "Pharmacy or chemist", [ "chemist", "medical store", "medicines", "medicine" ], "medical" ], [ "netflix", "Netflix", [], "subscriptions" ], [ "spotify", "Spotify", [], "subscriptions" ], [ "youtube", "YouTube Premium", [ "youtube premium" ], "subscriptions" ], [ "hotstar", "JioHotstar", [ "hotstar", "disney hotstar" ], "subscriptions" ] ];
 
 MERCHANTS.push([ "hm", "H&M", [ "h and m", "handm" ], "offline" ], [ "zara", "Zara", [], "offline" ], [ "uniqlo", "Uniqlo", [], "offline" ], [ "nike", "Nike", [], "offline" ], [ "adidas", "Adidas", [], "offline" ], [ "puma", "Puma", [], "offline" ], [ "levis", "Levi's", [ "levis", "levi" ], "offline" ], [ "biba", "Biba", [], "offline" ], [ "trends", "Reliance Trends", [ "trends" ], "offline" ], [ "westside", "Westside", [], "offline" ], [ "pantaloons", "Pantaloons", [], "offline" ], [ "lifestyle", "Lifestyle stores", [ "lifestyle" ], "offline" ], [ "shoppersstop", "Shoppers Stop", [ "shoppers stop" ], "offline" ], [ "maxfashion", "Max Fashion", [ "max" ], "offline" ], [ "decathlon", "Decathlon", [], "offline" ], [ "bata", "Bata", [], "offline" ], [ "ikea", "IKEA", [], "offline" ], [ "pepperfry", "Pepperfry", [], "online" ], [ "urbanladder", "Urban Ladder", [ "urban ladder" ], "online" ], [ "amazonfresh", "Amazon Fresh", [ "amazon fresh" ], "amazon" ], [ "kfc", "KFC", [], "dining" ], [ "pizzahut", "Pizza Hut", [ "pizza hut" ], "dining" ], [ "burgerking", "Burger King", [ "burger king" ], "dining" ], [ "subway", "Subway", [], "dining" ], [ "costa", "Costa Coffee", [ "costa" ], "dining" ], [ "barbequenation", "Barbeque Nation", [ "bbq nation", "barbeque nation" ], "dining" ], [ "haldirams", "Haldiram's", [ "haldiram" ], "dining" ], [ "eatsure", "EatSure", [ "eat sure" ], "online" ], [ "pvr", "PVR INOX", [ "pvr", "inox", "pvr inox" ], "online" ], [ "cinepolis", "Cinépolis", [ "cinepolis" ], "online" ], [ "ticketnew", "TicketNew", [ "ticket new" ], "online" ], [ "sonyliv", "SonyLIV", [ "sony liv" ], "subscriptions" ], [ "zee5", "ZEE5", [ "zee 5" ], "subscriptions" ], [ "cultfit", "Cult.fit", [ "cult", "cultfit", "cure fit" ], "online" ], [ "redbus", "redBus", [ "red bus" ], "transport" ], [ "abhibus", "AbhiBus", [ "abhi bus" ], "transport" ], [ "klook", "Klook", [], "online" ], [ "mumbaimetro", "Mumbai Metro", [ "metro card", "mumbai one" ], "transport" ], [ "lufthansa", "Lufthansa", [], "flights" ], [ "etihad", "Etihad Airways", [ "etihad" ], "flights" ], [ "cathay", "Cathay Pacific", [ "cathay" ], "flights" ], [ "turkish", "Turkish Airlines", [ "turkish" ], "flights" ], [ "thai", "Thai Airways", [ "thai airways" ], "flights" ], [ "treebo", "Treebo", [], "hotels" ], [ "fabhotels", "FabHotels", [ "fab hotels" ], "hotels" ], [ "actfibernet", "ACT Fibernet", [ "act broadband" ], "telecom" ], [ "excitel", "Excitel", [], "telecom" ], [ "lpg", "LPG cylinder (Indane, Bharatgas, HP Gas)", [ "indane", "bharatgas", "hp gas", "gas cylinder" ], "utilities" ], [ "passport", "Passport Seva fees", [ "passport" ], "govt" ], [ "vfs", "VFS Global visa fees", [ "vfs", "visa fees" ], "govt" ], [ "stampduty", "Stamp duty and property registration", [ "stamp duty", "property registration" ], "govt" ], [ "apollohospital", "Apollo Hospitals", [ "apollo hospital" ], "medical" ], [ "fortis", "Fortis Hospital", [ "fortis" ], "medical" ], [ "manipal", "Manipal Hospitals", [ "manipal" ], "medical" ], [ "narayana", "Narayana Health", [ "narayana" ], "medical" ], [ "lalpath", "Dr Lal PathLabs", [ "lal path labs", "lal pathlabs" ], "medical" ], [ "metropolis", "Metropolis Labs", [ "metropolis" ], "medical" ], [ "practo", "Practo", [], "medical" ], [ "aakash", "Aakash Institute", [ "aakash" ], "education" ], [ "senco", "Senco Gold", [ "senco" ], "jewel", {
  jBrand: "other"
@@ -13673,6 +13673,110 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
    return i;
   }
  };
+})();
+
+/* 7 Dec 2026: aligned with the Dec-26 five-card comparison (Magnus Burgundy, Infinia, Biz Black,
+   HSBC Premier, EPM). Each change below matches a row of that chart; bank sources noted where found. */
+(() => {
+ const C = e => CARDS.find((a => a.id === e)), R = (e, a) => C(e) && C(e).r[a] || [], add = (e, a, n) => {
+  const t = C(e);
+  t && (t.r[a] = (t.r[a] || []).concat(n));
+ };
+ // HDFC Amazon and Flipkart vouchers on SmartBuy carry a ~4.2% fee (points earn on the fee too): Infinia about 13.1%, Biz Black about 6.2%.
+ [ "infinia", "dcb", "bizblack", "regalia" ].forEach((e => [ "amazon", "flipkart" ].forEach((a => R(e, a).forEach((n => {
+  n.pt && /^(Amazon Shopping voucher|Flipkart and Myntra vouchers)/.test(n.via || "") && ("flipkart" === a && (n.m = [ "flipkart" ], 
+  n.cap = 1e4, n.via = n.via.replace("Flipkart and Myntra vouchers", "Flipkart voucher").replace("(₹10,000 a month each)", "(₹10,000 a month)")), 
+  "amazon" === a && "bizblack" === e && (n.m = [ "amazon", "amazonpay" ]), n.fee = +(4.2 * (1 - n.r / 100)).toFixed(2), 
+  n.via += ", less the ~4.2% voucher fee");
+ }))))));
+ // Infinia: Amazon Pay gift cards earn no SmartBuy bonus.
+ R("infinia", "online").forEach((e => {
+  e.pt && !e.m && /^Brand vouchers on SmartBuy/.test(e.via) && (e.mnot = (e.mnot || []).concat("amazonpay"));
+ }));
+ // ICICI iShop: Amazon and Flipkart vouchers carry a 3.5% + GST card fee; Blinkit and BigBasket vouchers earn 6X up to ₹12,000 a month.
+ [ "epm", "timesblack" ].forEach((e => Object.values(C(e) ? C(e).r : {}).forEach((a => (a || []).forEach((a => {
+  /less the 2\.5% card processing fee/.test(a.via || "") && (a.fee = 4.13, a.via = a.via.replace("less the 2.5% card processing fee", "less the 3.5% + GST card fee")), 
+  /^(Blinkit|BigBasket) voucher on iShop/.test(a.via || "") && 2e3 === a.cap && (a.cap = 12e3);
+ }))))));
+ VPLAT.is && (VPLAT.is.cap = VPLAT.is.cap.replace("BigBasket and Blinkit ₹2,000", "BigBasket and Blinkit ₹12,000").replace("carry a 2.5% fee", "carry a 3.5% + GST fee"));
+ // Biz Black: Airtel bills earn the base rate, not the 5X bill-pay bonus.
+ R("bizblack", "telecom").forEach((e => {
+  /SmartPay or PayZapp, 5X/.test(e.via || "") && (e.mnot = (e.mnot || []).concat("airtel"));
+ }));
+ // NPS: Biz Black about 2.48% net; HSBC Premier 2 points per ₹100 inside its ₹1L special-category limit; the other three earn nothing.
+ R("bizblack", "govt").forEach((e => e.mnot = (e.mnot || []).concat("nps"))), R("premier", "govt").forEach((e => e.mnot = (e.mnot || []).concat("nps"))), 
+ add("bizblack", "govt", [ {
+  r: 2.48,
+  m: [ "nps" ],
+  mo: 1,
+  nm: 1,
+  via: "NPS contribution: base points less the card charge, about 2.5% net"
+ } ]), add("premier", "govt", [ {
+  r: 2,
+  m: [ "nps" ],
+  mo: 1,
+  p: {
+   SC: 2
+  },
+  via: "NPS: 2 points per ₹100 inside the shared ₹1L a month special-category limit"
+ } ]);
+ // HSBC Premier dining and movie offers; EPM movie offer. The discount is counted as value, plus points on what you pay.
+ add("premier", "dining", [ {
+  r: 2.1,
+  fee: -30,
+  cap: 5e3,
+  minTxn: 3e3,
+  m: [ "eazydiner" ],
+  mo: 1,
+  via: "EazyDiner PayEazy: 30% off, up to ₹1,500, on a bill of ₹3,000 or more, plus points on what you pay"
+ }, {
+  r: 2.64,
+  fee: -12,
+  cap: 4167,
+  minTxn: 5e3,
+  m: [ "district" ],
+  mo: 1,
+  via: "District dining: 12% off, up to ₹500, on a bill of ₹5,000 or more, plus points on what you pay"
+ } ]), [ "premier", "epm" ].forEach((e => add(e, "online", [ {
+  r: 1.5,
+  fee: -50,
+  cap: 1500,
+  m: [ "bookmyshow" ],
+  mo: 1,
+  via: "BookMyShow buy one, get one: up to ₹750 off a booking of two or more tickets, twice a month, plus points on what you pay"
+ } ])));
+ // HDFC PharmEasy on SmartBuy, 10X: bonus up to ₹11,225 of orders a month.
+ [ "infinia", "bizblack" ].forEach((e => R(e, "medical").forEach((e => {
+  /^PharmEasy on SmartBuy, 10X/.test(e.via || "") && (e.cap = 11225, e.via = "PharmEasy on SmartBuy, 10X (up to ₹11,225 a month)");
+ }))));
+ // The ~4.2% Amazon and Flipkart voucher fee applies to the Insta Deal too.
+ [ "amazon", "flipkart" ].forEach((e => VOUCHER_AT[e] && VOUCHER_AT[e].sb && (VOUCHER_AT[e].sb.fee = 4.2)));
+ // SmartBuy also sells these brands' vouchers.
+ Object.assign(VOUCHER_AT, {
+  dineout: {
+   sb: {
+    d: 0,
+    lim: 1e4
+   }
+  },
+  apollo247: {
+   sb: {
+    d: 0,
+    lim: 0
+   }
+  },
+  amazonpay: {
+   sb: {
+    d: 0,
+    lim: 1e4
+   }
+  }
+ }), VOUCHER_AT.bookmyshow = Object.assign({
+  sb: {
+   d: 0,
+   lim: 0
+  }
+ }, VOUCHER_AT.bookmyshow || {});
 })();
 
 /* Brand-only rates (one shop's bonus) count on part of a broad spend type, not all of it,

@@ -7856,11 +7856,11 @@
   return `<button class="opt" type="button" data-card="${n.id}"><span>${D(n)}</span><span class="ot"><b>${l(n.name)}</b><small>${l(o)}.${e.val > .5 ? " You get " + l(Pr(n, e.pts)) + "." : ""}${l(c)}${a && a.fee ? " " + l(Va(n)) + "." : ""}</small>${a && a.tag ? a.tag : ""}${"paused" !== n.status || k.held.includes(n.id) ? "" : '<span class="tag warn">Closed to new applicants</span>'}</span><span class="ov"><b class="num${e.val > .5 ? "" : " z"}">${e.val > .5 ? s(e.val) : "₹0"}</b><small>${e.val > .5 ? l(r(e.val / t)) : "no reward"}</small>${(alt => null == alt ? "" : `<small class="alt-v">${s(alt)} as vouchers or cashback</small>`)(vmAlt(e))}</span></button>`;
  }
  // Spends the planner does not model: say so instead of showing a default-category answer.
- const payNoMod = q => /\b(fastag|fas tag|wallet|wallets|nps|national pension|add money|amazon pay balance|paytm balance)\b/i.test(String(q || ""));
+ const payNoMod = q => /\b(fastag|fas tag|wallet|wallets|add money|paytm balance)\b/i.test(String(q || ""));
  function Dr(e, t) {
   const a = k.pay;
-  if (!t && !e.length && payNoMod(a.q)) return '<div class="note" style="margin:12px 0 0"><b>Not modelled here.</b> FASTag top-ups, wallet loads and NPS contributions are left out of the planner. Most cards give nothing on them, some charge a fee, and a few earn inside a small cap. Check your card’s terms before routing money this way.</div>';
-  if (t) return `<p class="small" style="margin:12px 0 0">Counted as <b>${l(h[t[3]].name)}</b>${t[4] && t[4].pump ? ", " + l(PUMPS[t[4].pump]) + " pump" : ""}.${"hotels" === t[3] || "flights" === t[3] ? " This assumes you book and pay online; paying at a hotel desk or airport counter usually earns the everyday rate instead." : ""} <button class="linkbtn" type="button" data-mer-clear>Not right? Choose the category</button></p>`;
+  if (!t && !e.length && payNoMod(a.q)) return /fas ?tag/i.test(a.q) ? '<div class="note" style="margin:12px 0 0"><b>FASTag top-ups earn nothing</b> on Magnus Burgundy, Infinia, Biz Black, HSBC Premier and EPM, and on most other cards. Pay from the bank account linked to the tag.</div>' : '<div class="note" style="margin:12px 0 0"><b>Wallet loads are not modelled here.</b> Most cards give nothing on them, including Magnus Burgundy, Infinia, Biz Black and EPM. HSBC Premier is the exception, with a small, capped reward. Check your card’s terms before loading a wallet by card.</div>';
+  if (t) return `<p class="small" style="margin:12px 0 0">Counted as <b>${l(h[t[3]].name)}</b>${t[4] && t[4].pump && "unknown" !== t[4].pump ? ", " + l(PUMPS[t[4].pump]) + " pump" : ""}.${"hotels" === t[3] || "flights" === t[3] ? " This assumes you book and pay online; paying at a hotel desk or airport counter usually earns the everyday rate instead." : ""} <button class="linkbtn" type="button" data-mer-clear>Not right? Choose the category</button></p>`;
   if (e.length > 1) return `<p class="small" style="margin:12px 0 8px">Which one do you mean?</p><div class="chips" role="group" aria-label="Matching merchants">${e.slice(0, 8).map((e => `<button class="chip" type="button" data-mer-key="${e[0]}">${l(e[1])}</button>`)).join("")}</div>`;
   return `${Br(a.q).length >= 2 ? '<p class="small" style="margin:12px 0 8px">This merchant is not in our list yet, so pick what it is. Brand-only offers are not applied.</p>' : ""}<label class="lbl" for="mer-cat" style="margin-top:12px">Category</label><select class="inp" id="mer-cat" data-mer="cat">${CATS.map((e => `<option value="${e.id}" ${a.cat === e.id ? "selected" : ""}>${l(e.name)}</option>`)).join("")}</select>`;
  }
@@ -7869,13 +7869,13 @@
   return (t.length > 1 && /^[A-Z0-9]/.test(t[1]) ? t[0][0] + t[1][0] : t[0].slice(0, 2)).toUpperCase();
  }, Vr = e => /SmartBuy|BizDeals/.test(e) ? "SmartBuy" : /iShop/.test(e) ? "iShop" : /ShopWise/.test(e) ? "ShopWise" : /Travel EDGE/.test(e) ? "Axis Travel EDGE" : /Travel with Points/.test(e) ? "HSBC Travel with Points" : /Unbox/.test(e) ? "Kotak Unbox" : "the bank's portal";
  function Ur(e, t, a, s) {
-  const n = e ? e[0] : "", i = e ? e[4] : null, r = e && VOUCHER_AT[n] || {}, o = [], l = "flights" === t || "hotels" === t, c = (e, t, s, n, i, r) => {
+  const n = e ? e[0] : "", i = e ? e[4] : null, r = e && VOUCHER_AT[n] || {}, o = [], l = "flights" === t || "hotels" === t, vfee = r.sb && r.sb.fee || 0, c = (e, t, s, n, i, r) => {
    const o = s ? Math.min(a, s) : a, l = Math.round(o * (1 - t / 100)), c = _r("", "online", l, null, !1, [ e ])[0], d = a > o ? n.val * (a - o) / a : 0;
    return {
     kind: i,
     plat: r,
     c: e,
-    val: o - l + c.val + d,
+    val: o - l + c.val + d - ("insta" === i ? vfee * o / 100 : 0),
     pts: c.pts,
     x: c,
     disc: o - l,
@@ -7895,22 +7895,38 @@
    });
    for (const l of [ "sb", "is", "sw" ]) {
     if (!r[l] || "is" === l && !r.is.x) continue;
-    const c = (e.r[t] || []).some((e => VPLAT[l].re.test(e.via || "")));
+    // a voucher rule for another brand in the same category must not block the generic brand-voucher rule
+    const c = (e.r[t] || []).some((e => VPLAT[l].re.test(e.via || "") && (!e.m || e.m.includes(n)) && !(e.mnot || []).includes(n))), vl = r[l].lim > 0 && a > r[l].lim ? r[l].lim : 0;
     let d = null;
     (c ? [ t ] : [ t, "online" ]).forEach((t => {
-     const s = _r(n, t, a, i, !0, [ e ])[0], r = s.lines[0];
-     r && r.t.pt && VPLAT[l].re.test(r.t.via) && (!d || s.val > d.val) && (d = s);
+     const cut = "online" === t && vl;
+     let x = _r(n, t, cut || a, i, !0, [ e ])[0];
+     const r = x.lines[0];
+     r && r.t.pt && VPLAT[l].re.test(r.t.via) && (cut && (x = Object.assign({}, x, {
+      val: x.val + s.val * (a - cut) / a,
+      pts: x.pts + s.pts * (a - cut) / a,
+      lines: x.lines.concat([ {
+       amt: a - cut,
+       t: {
+        via: "Rest paid directly"
+       },
+       val: s.val * (a - cut) / a
+      } ]),
+      vlim: cut
+     })), (!d || x.val > d.val) && (d = x));
     })), d && d.val > s.val + .5 && o.push({
      kind: "voucher",
      plat: l,
      c: e,
      val: d.val,
      pts: d.pts,
-     x: d
+     x: d,
+     vAmt: d.vlim || void 0
     });
    }
+   const shop = !l && (e.r[t] || []).some((x => x.pt && x.m && x.m.includes(n) && !/voucher/i.test(x.via || "")));
    if (r.sb && r.sb.d > 0 && "HDFC" === e.bank && o.push(c(e, r.sb.d, r.sb.lim, s, "insta", "sb")), 
-   l) {
+   l || shop) {
     const r = _r(n, t, a, i, !0, [ e ])[0], l = r.lines[0];
     l && l.t.pt && r.val > s.val + .5 && !/voucher/i.test(l.t.via) && o.push({
      kind: "portal",
@@ -7918,7 +7934,8 @@
      val: r.val,
      pts: r.pts,
      x: r,
-     pname: Vr(l.t.via)
+     pname: Vr(l.t.via),
+     shop: shop
     });
    }
    r.wh && !Hr.has(e.id) && o.push(c(e, r.wh, 0, s, "wh", "wh"));
@@ -7979,11 +7996,12 @@
   if ("icash" === e.kind) return `<ol class="chain"><li><span class="st-k">Buy a voucher on</span><b>ICICI iShop</b> <a class="linkbtn" href="${l(VPLAT.is.url)}" target="_blank" rel="noopener noreferrer">Open</a><small>Pay by ICICI NetBanking instead of a card.</small></li><li><span class="st-k">You get</span><b>${e.d}% back as iCash, ${s(e.val)}</b><small>iCash is spent on later iShop bookings or vouchers. No card points on this route.</small></li><li><span class="st-k">Then</span><b>Pay ${l(i)} with the voucher</b></li></ol>`;
   const d = `<li><span class="st-k">Pay with</span><b>${l(n.name)}</b><small>${e.disc ? `Pay ${s(e.pay)} for ${s(e.vAmt)} of voucher. ${e.pts ? "You also get " + l(Pr(n, e.pts)) + " (base rate)." : "No card points on gift vouchers with this card."}${c}` : `${r ? l(Qr(e, t)) + ". " : ""}${o ? "You get " + l(o) + "." : ""}`}</small></li>`;
   if ("direct" === e.kind) return `<ol class="chain">${d.replace("Pay with", "Pay " + l(i) + " directly with")}</ol>`;
+  if ("portal" === e.kind && e.shop) return `<ol class="chain"><li><span class="st-k">Order on</span><b>${l(e.pname)}</b><small>Place the same ${l(i)} order through the bank's ${l(e.pname)} page instead of the ${l(i)} app. Compare the price first; a higher price can cancel the extra points.</small></li>${d}</ol>`;
   if ("portal" === e.kind) return `<ol class="chain"><li><span class="st-k">Book on</span><b>${l(e.pname)}</b><small>Book the same ${t && "hotels" === t[3] ? "stay" : "ticket"} on the bank's travel portal instead of ${l(i)}. Compare the price with ${l(i)} first; a higher fare can cancel the extra points.</small></li>${d}</ol>`;
   const p = VPLAT[e.plat], u = "insta" === e.kind ? `Choose the Insta Deal: ${e.d}% off the ${l(i)} voucher instead of 5X points.` : "wh" === e.kind ? `${l(i)} voucher at ${e.d}% off.` : l(p.how);
   return `<ol class="chain"><li><span class="st-k">Buy a voucher on</span><b>${l(p.name)}</b> <a class="linkbtn" href="${l(p.url)}" target="_blank" rel="noopener noreferrer">Open</a><small>${u}</small></li>${d}<li><span class="st-k">Then</span><b>Pay ${l(i)} with the voucher</b><small>${l("voucher" === e.kind || "wh" === e.kind ? p.cap : "Insta Deal discounts change; check the price at checkout.")}</small></li></ol>`;
  }
- const Xr = (e, t) => "direct" === e.kind ? "Pay direct" : "portal" === e.kind ? "Book on " + e.pname : "insta" === e.kind ? "SmartBuy Insta Deal, " + e.d + "% off" : "wh" === e.kind ? "Woohoo voucher, " + e.d + "% off" : "icash" === e.kind ? "iShop by NetBanking, " + e.d + "% iCash" : VPLAT[e.plat].short + " voucher";
+ const Xr = (e, t) => "direct" === e.kind ? "Pay direct" : "portal" === e.kind ? (e.shop ? "Order on " : "Book on ") + e.pname : "insta" === e.kind ? "SmartBuy Insta Deal, " + e.d + "% off" : "wh" === e.kind ? "Woohoo voucher, " + e.d + "% off" : "icash" === e.kind ? "iShop by NetBanking, " + e.d + "% iCash" : e.x && e.x.lines[0] && /paid direct|not a voucher/i.test(e.x.lines[0].t.via || "") ? "Order on " + VPLAT[e.plat].short : VPLAT[e.plat].short + " voucher";
  function eo(e, t) {
   const a = k.pay, i = +a.amt || 0;
   if (!(i > 0)) return '<p class="empty">Enter an amount above ₹0.</p>';
@@ -8015,11 +8033,11 @@
    return `${g}${v}${y}${f}`;
   }(e, t) : function(e, t, a) {
    const i = k.held.map((e => u[e])).filter((e => e && !e.directoryOnly)), o = i.length ? Ur(e, t, a, i) : [], c = CARDS.filter((e => !k.held.includes(e.id) && "open" === e.status && ENG.eligible(k, e))), d = o[0], p = Ur(e, t, a, c).filter((e => e.val > (d ? d.val : 0) + 1)).slice(0, 2), hx = (() => {
-    const dir = o.filter((e => "direct" === e.kind))[0], hasDir = !(!dir || !(dir.val > .5)), gap = Math.max(50, .01 * a), head = hasDir && !(d && d !== dir && d.val > dir.val + gap) ? dir : d, trick = d && head === dir && d !== head && d.val > head.val + .5 ? d : null, alt = hasDir && head && head !== dir ? dir : null;
+    const dir = o.filter((e => "direct" === e.kind))[0], hasDir = !(!dir || !(dir.val > .5)), gap = Math.max(50, .01 * a), head = d && (!hasDir || d.val > dir.val + .5) ? d : dir, trick = null, alt = hasDir && head && head !== dir ? dir : null;
     return [ head, trick, alt ];
    })(), h = o.filter((e => e.val > .5 && !hx.includes(e))).slice(0, 5), m = o.find((e => "direct" === e.kind)), vk = c => "cash" === c.cur ? "cashback" : "points value, estimated", b = (() => {
-    // headline = the best route overall (F-PAY). Paying directly stays first when a voucher or portal adds less than max(₹50, 1%).
-    const dir = o.filter((e => "direct" === e.kind))[0], hasDir = !(!dir || !(dir.val > .5)), gap = Math.max(50, .01 * a), head = hasDir && !(d && d !== dir && d.val > dir.val + gap) ? dir : d, trick = d && head === dir && d !== head && d.val > head.val + .5 ? d : null, alt = hasDir && head && head !== dir ? dir : null, nm = e ? Gr(e) : "the merchant", catch_ = t => "portal" === t.kind ? "You book on the bank's travel site, not " + l(nm) + ". Worth it only if the same stay or fare costs about the same there; portal prices are often higher, bonus points have a monthly cap, and points are worth this much only if you redeem them well." : "Buy the voucher first, then pay " + l(nm) + " with it. Voucher sites have monthly limits, and check that " + l(nm) + " accepts the voucher before you buy.";
+    // headline = the best route overall, best first (7 Dec 2026). Paying directly wins only a tie.
+    const dir = o.filter((e => "direct" === e.kind))[0], hasDir = !(!dir || !(dir.val > .5)), gap = Math.max(50, .01 * a), head = d && (!hasDir || d.val > dir.val + .5) ? d : dir, trick = null, alt = hasDir && head && head !== dir ? dir : null, nm = e ? Gr(e) : "the merchant", catch_ = t => "portal" === t.kind && t.shop ? "You order through the bank's " + l(t.pname) + " page, not " + l(nm) + "'s own app. Worth it only if the price is the same there; the bonus has a monthly limit, and points are worth this much only if you redeem them well." : "portal" === t.kind ? "You book on the bank's travel site, not " + l(nm) + ". Worth it only if the same stay or fare costs about the same there; portal prices are often higher, bonus points have a monthly cap, and points are worth this much only if you redeem them well." : "Buy the voucher first, then pay " + l(nm) + " with it. Voucher sites have monthly limits, and check that " + l(nm) + " accepts the voucher before you buy.";
     if (!head || !(head.val > .5)) return i.length ? '<div class="sheet"><p class="sub" style="margin:0">None of your cards earns here, directly or through a voucher.</p></div>' : '<div class="sheet"><p class="sub" style="margin:0">Add the cards you hold to see your best route here. <button class="linkbtn" type="button" data-go="cards">Add my cards</button></p></div>';
     const hv = `<div class="sheet verdict"><div class="between" style="align-items:flex-start"><div><p class="kick" style="margin:0">${"direct" === head.kind ? "Pay " + l(nm) + " with" : l(Xr(head, e))}</p><p class="vd-card">${l(head.c.short)}</p><p class="vd-big num">${s(head.val)} <span class="tag good">${l(r(head.val / a))}</span></p><p class="small" style="margin:2px 0 0">${l(vk(head.c))}${"cash" !== head.c.cur ? " at " + l(_e[Fe()]) : ""}</p></div>${D(head.c)}</div>
       ${"direct" === head.kind ? `<p class="small" style="margin:8px 0 0">${l(Qr(head, e))}</p>` : Zr(head, e, a) + `<details class="tiny-more"><summary>The catch</summary><p class="small" style="margin:8px 0 0">${catch_(head)}</p></details>`}
