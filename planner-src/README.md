@@ -203,3 +203,12 @@ Pay now matches the everypaisamatters chart (Magnus Burgundy, Infinia, Biz Black
 ## Release C3 (7 Dec 2026, build 2026-12-07.6)
 - HDFC Global Value Programme assumed on (Infinia and Biz Black abroad 1.97% within ₹1 lakh). The opt-in switch is gone; card notes and the country guide say to activate it before travelling.
 - HSBC TravelOne: EazyDiner PayEazy 10% off, up to ₹1,000.
+
+## Release S1 (8 Dec 2026, build 2026-12-08.1): first screen speed, less text, smaller type
+- Signed-in visitors with a plan already in this browser no longer wait for the account check before the planner starts (it waited up to 6 seconds; about 3.5 seconds on Ankit's phone). The planner starts at once from this browser's plan; the account is lined up in the background and the page reloads once only if the account copy replaces this browser's plan. A new device with no plan still waits for the account copy.
+- Boot screen for returning visitors: the real logo and "Your cards earn you" instead of grey bars; the search-engine text block no longer shows under it (a CSS specificity bug: `body.booting .view .seo-static` beat `html.vm-ret .seo-static`); the static tab bar uses the current Get a card and Travel icons.
+- Home hero: one line ("6 cards · ₹1,70,000 a month · about 8% back, after fees. How it adds up") and "Points valued for flights and hotels (₹X as cash). Change". "Your next 3 moves" starts closed, so Pay shows in the first screen.
+- Phones (≤600px): type one step smaller (body 15px, hero figure clamp(36px,11vw,46px), titles clamp(26px,7.2vw,36px)).
+- Card pages regenerated (they still showed the 6 Dec voucher rows).
+- Boot changed, so its CSP hash is now `sha256-ZWFM+htcIButS65pS/d8ht1Q8whCZR9cC4BptodyOXE=` in `public/_headers`, `src/routes/creditcardplanner.ts` and `split/planner_headers.txt`.
+- Measured with a 2.5-second account server: time to Home went from 3.4–4.9 s to 0.8–1.2 s.

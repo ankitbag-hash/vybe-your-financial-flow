@@ -134,7 +134,27 @@
     s.onerror = function () { msg("The planner could not start. Please reload the page.", true); };
     document.body.appendChild(s);
   }
+  // speed (8 Dec): with a plan already in this browser, start the planner at once and line up the account in the
+  // background. If the account copy replaces this browser's plan, reload once so the planner shows the account copy.
+  var local = !!(saved && ((saved.held && saved.held.length) || saved.onb));
+  function accountLater() {
+    if (!hasSession()) return;
+    var before = null;
+    try { before = localStorage.getItem("four-card-ledger.v1"); } catch (e) {}
+    Promise.all([getPass(false), loadAccount()]).then(function () { return window.VM_ACCOUNT.prepare(window.VM_SB_CFG); }).then(function () {
+      var after = null;
+      try { after = localStorage.getItem("four-card-ledger.v1"); } catch (e) {}
+      if (after !== before) { location.reload(); return; }
+      window.VM_ACCOUNT && window.VM_ACCOUNT.startSync();
+    }).catch(function () {});
+  }
   cacheGet().then(function (cached) {
+    if (cached && local) {
+      run(cached);
+      accountLater();
+      setTimeout(function () { fetchCode().then(cachePut).catch(function () {}); }, 4000);
+      return;
+    }
     if (cached) {
       prepareAccount().then(function () { run(cached); });
       setTimeout(function () { fetchCode().then(cachePut).catch(function () {}); }, 4000);
@@ -143,7 +163,8 @@
     // a new build: fetch the planner and line up the account at the same time, and start the first search as soon as
     // a pass arrives so it runs while the planner downloads (results kept from the old build are no longer valid)
     var codeP = fetchCode();
-    var accP = passReady.then(prepareAccount);
+    var accP = local ? passReady : passReady.then(prepareAccount);
+    if (local) codeP.then(function () { accountLater(); }, function () {});
     accP.then(function () {
       try {
         var s = JSON.parse(localStorage.getItem("four-card-ledger.v1") || "null");

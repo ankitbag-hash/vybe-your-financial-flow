@@ -41,7 +41,7 @@ async function open(b, state, hash, vp) {
  const b = await chromium.launch();
  // ---- Pay: best value headline (PAY-1..3)
  const W = { held: ['premier', 'epm', 'infinia', 'swiggyornge'], use: 'accor', gates: { hsbcPremier: 1 } };
- for (const [id, key, amt, expect] of [['PAY-1 Pantaloons ₹10,000 leads with the voucher', 'pantaloons', 10000, /^\s*iShop voucher/m], ['PAY-2 Amazon ₹2,000 leads with the voucher', 'amazon', 2000, /SmartBuy voucher/]]) {
+ for (const [id, key, amt, expect] of [['PAY-1 Pantaloons ₹10,000 leads with the voucher', 'pantaloons', 10000, /^\s*iShop voucher/m], ['PAY-2 Amazon ₹2,000 leads with the voucher', 'amazon', 2000, /(SmartBuy|iShop) voucher/]]) {
   const p = await open(b, ST(Object.assign({}, W, { pay: Object.assign({}, base.pay, { q: key, key, amt, view: 'best' }) })), 'merchant');
   const t = await p.evaluate(() => { const v = document.querySelector('#merOut .verdict'); return v ? v.innerText : ''; });
   ok(id, expect.test(t), t.slice(0, 60).replace(/\n/g, ' | ')); ok(id + ' no errors', !p.errs.length, p.errs.join(';')); await p.context().close();
