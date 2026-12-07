@@ -7850,12 +7850,16 @@
   return Math.abs(e.val - alt) > .2 * e.val ? alt : null;
  }
  const vmPtsLine = () => Hs();
+ const payVia = (v, m) => m ? String(v || "").replace(/ \(counted on \d+% of this spend type\)/, "") : v || "";
  function Nr(e, t, a) {
-  const n = e.c, i = e.lines[0], o = i ? i.t.via : a && a.none || "Earns nothing here", c = e.covered > 0 && e.covered < t - 1 ? ` Only ${s(e.covered)} of it earns at this rate.` : "";
+  const n = e.c, i = e.lines[0], o = i ? payVia(i.t.via, a && a.m) : a && a.none || "Earns nothing here", c = e.covered > 0 && e.covered < t - 1 ? ` Only ${s(e.covered)} of it earns at this rate.` : "";
   return `<button class="opt" type="button" data-card="${n.id}"><span>${D(n)}</span><span class="ot"><b>${l(n.name)}</b><small>${l(o)}.${e.val > .5 ? " You get " + l(Pr(n, e.pts)) + "." : ""}${l(c)}${a && a.fee ? " " + l(Va(n)) + "." : ""}</small>${a && a.tag ? a.tag : ""}${"paused" !== n.status || k.held.includes(n.id) ? "" : '<span class="tag warn">Closed to new applicants</span>'}</span><span class="ov"><b class="num${e.val > .5 ? "" : " z"}">${e.val > .5 ? s(e.val) : "₹0"}</b><small>${e.val > .5 ? l(r(e.val / t)) : "no reward"}</small>${(alt => null == alt ? "" : `<small class="alt-v">${s(alt)} as vouchers or cashback</small>`)(vmAlt(e))}</span></button>`;
  }
+ // Spends the planner does not model: say so instead of showing a default-category answer.
+ const payNoMod = q => /\b(fastag|fas tag|wallet|wallets|nps|national pension|add money|amazon pay balance|paytm balance)\b/i.test(String(q || ""));
  function Dr(e, t) {
   const a = k.pay;
+  if (!t && !e.length && payNoMod(a.q)) return '<div class="note" style="margin:12px 0 0"><b>Not modelled here.</b> FASTag top-ups, wallet loads and NPS contributions are left out of the planner. Most cards give nothing on them, some charge a fee, and a few earn inside a small cap. Check your card’s terms before routing money this way.</div>';
   if (t) return `<p class="small" style="margin:12px 0 0">Counted as <b>${l(h[t[3]].name)}</b>${t[4] && t[4].pump ? ", " + l(PUMPS[t[4].pump]) + " pump" : ""}.${"hotels" === t[3] || "flights" === t[3] ? " This assumes you book and pay online; paying at a hotel desk or airport counter usually earns the everyday rate instead." : ""} <button class="linkbtn" type="button" data-mer-clear>Not right? Choose the category</button></p>`;
   if (e.length > 1) return `<p class="small" style="margin:12px 0 8px">Which one do you mean?</p><div class="chips" role="group" aria-label="Matching merchants">${e.slice(0, 8).map((e => `<button class="chip" type="button" data-mer-key="${e[0]}">${l(e[1])}</button>`)).join("")}</div>`;
   return `${Br(a.q).length >= 2 ? '<p class="small" style="margin:12px 0 8px">This merchant is not in our list yet, so pick what it is. Brand-only offers are not applied.</p>' : ""}<label class="lbl" for="mer-cat" style="margin-top:12px">Category</label><select class="inp" id="mer-cat" data-mer="cat">${CATS.map((e => `<option value="${e.id}" ${a.cat === e.id ? "selected" : ""}>${l(e.name)}</option>`)).join("")}</select>`;
@@ -7965,7 +7969,7 @@
  const Qr = (e, t) => {
   const a = e.x.lines[0];
   if (!a) return "";
-  const s = a.t.via || "";
+  const s = payVia(a.t.via, t);
   if ("voucher" !== e.kind || !t) return s;
   const n = Gr(t), i = (s.match(/(\d+X)/) || [])[1] || "";
   return new RegExp(n.split(" ")[0], "i").test(s) || /Brand vouchers|other no-fee/i.test(s) ? s : `${n} voucher on ${VPLAT[e.plat].short}${i ? ", " + i : ""}`;
@@ -7985,6 +7989,7 @@
   if (!(i > 0)) return '<p class="empty">Enter an amount above ₹0.</p>';
   if (!e && Br(a.q).length >= 2 && Fr(a.q).length > 1) return "";
   if (!e && Br(a.q).length < 2) return "";
+  if (!e && payNoMod(a.q)) return "";
   const o = [ "best", "direct", "upi" ].includes(a.view) ? a.view : "best", c = `<div class="seg mer-tabs" role="group" aria-label="How to pay">${[ [ "best", "Best value" ], [ "direct", "Card directly" ], [ "upi", "UPI" ] ].map((([e, t]) => `<button type="button" data-mer-view="${e}" aria-pressed="${e === o}">${t}</button>`)).join("")}</div>`, d = "upi" === o ? function(e, t, a) {
    const s = k.held.map((e => u[e])).filter((e => e && !e.directoryOnly && e.r.upi)), n = s.length ? _r("", "upi", a, null, !1, s).sort(((e, t) => t.val - e.val)) : [], i = CARDS.filter((e => !k.held.includes(e.id) && "open" === e.status && e.r.upi && ENG.eligible(k, e))), r = _r("", "upi", a, null, !1, i).filter((e => e.val > .5)).sort(((e, t) => t.val - e.val)).slice(0, 3);
    return `<div class="sheet"><h2 class="h3">Paying by UPI</h2><p class="sub">Only RuPay credit cards linked to a UPI app earn on UPI payments, and not on every merchant type. Paying a person (not a shop) never counts.</p>\n    ${n.length ? `<div class="opts" style="margin-top:12px">${n.map(((e, t) => Nr(e, a, {
@@ -7995,8 +8000,10 @@
    }))).join("")}</div>` : ""}</div>`;
   }(0, 0, i) : "direct" === o ? function(e, t) {
    const a = k.pay, i = +a.amt || 0, o = e ? e[0] : "", c = e ? e[4] : null, d = k.held.map((e => u[e])).filter((e => e && !e.directoryOnly)), p = _r(o, t, i, c, !1, d).sort(((e, t) => t.val - e.val)), h = CARDS.filter((e => !k.held.includes(e.id) && "open" === e.status && ENG.eligible(k, e))), m = _r(o, t, i, c, !1, h).filter((e => e.val > .5)).sort(((e, t) => t.val - e.val)).slice(0, 3), b = p[0] ? p[0].val : 0, f = TIPS[t] ? `<p class="note">${l(TIPS[t])}</p>` : "", v = d.length ? `<div class="sheet"><div class="between"><h2 class="h3">Your cards</h2><span class="small">Reward on ${s(i)}</span></div><div class="opts" style="margin-top:8px">${p.slice(0, 6).map(((e, t) => Nr(e, i, {
+    m: o,
     tag: 0 === t && e.val > .5 ? '<span class="tag ink">Use this</span>' : ""
    }))).join("")}</div>${b <= .5 ? '<p class="note">None of your cards earns here. Check whether the merchant is excluded on each card (fuel, wallets, rent and tax often are).</p>' : ""}</div>` : '<div class="sheet"><p class="sub" style="margin:0">Add the cards you hold to see which of yours wins here. <button class="linkbtn" type="button" data-go="cards">Add my cards</button></p></div>', y = m.length ? `<div class="sheet"><div class="between"><h2 class="h3">Best cards you could get</h2><span class="small">This purchase only</span></div><div class="opts" style="margin-top:8px">${m.map((e => Nr(e, i, {
+    m: o,
     fee: !0,
     tag: be(e.c)
    }))).join("")}</div></div>` : "";
@@ -8007,7 +8014,10 @@
    }
    return `${g}${v}${y}${f}`;
   }(e, t) : function(e, t, a) {
-   const i = k.held.map((e => u[e])).filter((e => e && !e.directoryOnly)), o = i.length ? Ur(e, t, a, i) : [], c = CARDS.filter((e => !k.held.includes(e.id) && "open" === e.status && ENG.eligible(k, e))), d = o[0], p = Ur(e, t, a, c).filter((e => e.val > (d ? d.val : 0) + 1)).slice(0, 2), h = o.filter((e => e.val > .5 && e !== o[0] && e !== o.find((e => "direct" === e.kind)))).slice(0, 5), m = o.find((e => "direct" === e.kind)), vk = c => "cash" === c.cur ? "cashback" : "points value, estimated", b = (() => {
+   const i = k.held.map((e => u[e])).filter((e => e && !e.directoryOnly)), o = i.length ? Ur(e, t, a, i) : [], c = CARDS.filter((e => !k.held.includes(e.id) && "open" === e.status && ENG.eligible(k, e))), d = o[0], p = Ur(e, t, a, c).filter((e => e.val > (d ? d.val : 0) + 1)).slice(0, 2), hx = (() => {
+    const dir = o.filter((e => "direct" === e.kind))[0], hasDir = !(!dir || !(dir.val > .5)), gap = Math.max(50, .01 * a), head = hasDir && !(d && d !== dir && d.val > dir.val + gap) ? dir : d, trick = d && head === dir && d !== head && d.val > head.val + .5 ? d : null, alt = hasDir && head && head !== dir ? dir : null;
+    return [ head, trick, alt ];
+   })(), h = o.filter((e => e.val > .5 && !hx.includes(e))).slice(0, 5), m = o.find((e => "direct" === e.kind)), vk = c => "cash" === c.cur ? "cashback" : "points value, estimated", b = (() => {
     // headline = the best route overall (F-PAY). Paying directly stays first when a voucher or portal adds less than max(₹50, 1%).
     const dir = o.filter((e => "direct" === e.kind))[0], hasDir = !(!dir || !(dir.val > .5)), gap = Math.max(50, .01 * a), head = hasDir && !(d && d !== dir && d.val > dir.val + gap) ? dir : d, trick = d && head === dir && d !== head && d.val > head.val + .5 ? d : null, alt = hasDir && head && head !== dir ? dir : null, nm = e ? Gr(e) : "the merchant", catch_ = t => "portal" === t.kind ? "You book on the bank's travel site, not " + l(nm) + ". Worth it only if the same stay or fare costs about the same there; portal prices are often higher, bonus points have a monthly cap, and points are worth this much only if you redeem them well." : "Buy the voucher first, then pay " + l(nm) + " with it. Voucher sites have monthly limits, and check that " + l(nm) + " accepts the voucher before you buy.";
     if (!head || !(head.val > .5)) return i.length ? '<div class="sheet"><p class="sub" style="margin:0">None of your cards earns here, directly or through a voucher.</p></div>' : '<div class="sheet"><p class="sub" style="margin:0">Add the cards you hold to see your best route here. <button class="linkbtn" type="button" data-go="cards">Add my cards</button></p></div>';

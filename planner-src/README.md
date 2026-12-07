@@ -179,3 +179,11 @@ Structure and chrome:
 - Leftover "Idle" wording in the Get a card list now reads "Not needed for your spending".
 
 Not done here: F-10, F-15, the section 8 tab labels and F-64 wait for decisions 1, 8, 7/10/11 and 3; F-13 (a separate sample wallet) and F-42's visual part need a design choice; Tell Rupi inside setup step 2 is held back because Rupi opens as a second sheet over setup.
+
+## Release C1 (7 Dec 2026, build 2026-12-07.4): five-card chart check
+Checked the planner's Pay results against an Instagram chart of Axis Magnus Burgundy, HDFC Infinia, HDFC Biz Black, HSBC Premier and ICICI EPM.
+- Pay, "Other options": when a voucher route tied with paying directly, it was shown nowhere. The list now leaves out only the routes already shown above it.
+- Pay, single shop: brand-voucher rules no longer show "(counted on 30% of this spend type)". That share applies only to monthly category planning, never to one purchase, and the value was already right.
+- Pay search: new entries "Any petrol pump", "UPI payment at a shop" and "Traffic challan or government fee". FASTag, wallet and NPS searches now say the planner does not model them, instead of showing a default-category answer.
+- Data unchanged. Not changed without a bank source: EPM iShop Blinkit/BigBasket limit (₹2,000 kept), Infinia voucher convenience fee, HSBC Premier NPS.
+- Removed a local-only debug hook before build.
