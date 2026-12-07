@@ -221,3 +221,16 @@ The planner and its data stay behind the visitor pass (owner's decision, 8 Dec):
 - Fix (introduced by S1): a signed-in person whose browser plan differed from the account copy could have the account copy overwritten by this browser's plan before choosing which to keep, because saving to the account started when the planner started. Account saving now waits until the account check is done (`preparing` in account.js), and the planner no longer writes its older plan back while the page reloads to the account copy (`VM_HOLD_SAVE`). account.js is now loaded as `?v=3`.
 - New test: tests/stale_tests.js (6 checks).
 - Boot changed, so its CSP hash is now `sha256-LzRvz1AWN8rHJZTIJ87WsmSCJ+BB7UIiGauQy51B4Tc=` in `public/_headers`, `src/routes/creditcardplanner.ts` and `split/planner_headers.txt`.
+
+## Release P3 (8 Dec 2026, build 2026-12-08.3): Phase 2 leftovers (owner decisions of 7 Dec)
+- D1: Home's "Set up my cards" button opens setup at question 1; the promise splash is kept only for other entry points (`El(0, noIntro)`).
+- D3: Rupi's robot face is replaced by the vybe V mark (the `#rbot` symbol in shell.html; same id, so every place that used the robot now shows the mark). Colours unchanged.
+- D7: the Get a card sub-tab "Best combination" is now "Best set"; All tools says "Best set of cards for me".
+- D8: setup step 3 asks "What do you want your rewards for?" (Cash back and vouchers / Cheaper flights and hotels / Business-class flights) and shows under each option what that choice is worth a year for the person's cards, or for the best cards when none are held (`WZ_USE`, `wzPv`, using `ENG.scorer` on a copy of the state; nothing is saved).
+- D9: sample cardholder names on 29 bank card images are blurred in the image files themselves (ace, airtelaxis, amexgold, amexmrcc, amexplat, amexpr, amexpt, atlas, axisiocl, axisioilprem, axisneo, bobcashback, bobetihad, burgprivate, eazydiner, eterna, flipkartaxis, horizon, magnus, myzone, paytmselect, pioneerheritage, rblsafari, rblsafarilite, reserve, samsungaxissig, scultimate, smartsc, swiggyornge). Image URLs now end in `?v=2` (planner, card pages and src/routes/credit-cards.tsx) so the 30-day cache refreshes.
+- P1: sub-tab rows no longer add a "More" link; the extra tools stay in Menu → All tools.
+- P2: "See an example" now fills every tab: three sample cards (Amazon Pay ICICI, Regalia Gold, Flipkart Axis) and a sample 8,500 HDFC points balance stand in while the example is on (`SAMPLE_HELD`, `SAMPLE_BAL`, `sampleOn`, `sampleOff`). A bar on every tab except Home says it is an example and offers "Clear the example". Clearing it, or adding a real card, removes the sample cards and balance.
+- P3: in Best set's card stack, a bank image keeps its logos clear: role, card name and monthly amount sit in a strip above the image (`.cc-i`, `.cc-strip`, `.cc-art`); stacked cards step 92px.
+- P4: setup step 2 has "Or tell Rupi in one line" ("25k Swiggy, 20k groceries, 15k petrol"); it uses Rupi's own spend reader (`li`) and fills the boxes (`wzOne`).
+- New test: tests/p3_tests.js (17 checks). The repo's analytics unit test now fires the page load event, because Google's tag loads after it (Release S2).
+- Boot unchanged, so the CSP hash stays `sha256-LzRvz1AWN8rHJZTIJ87WsmSCJ+BB7UIiGauQy51B4Tc=`.

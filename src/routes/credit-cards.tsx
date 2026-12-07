@@ -57,7 +57,7 @@ function CardFace({ c }: { c: ShortlistCard }) {
   if (CARD_IMG.has(c.id)) {
     return (
       <img
-        src={`/creditcardplanner/cards/${c.id}.webp`}
+        src={`/creditcardplanner/cards/${c.id}.webp?v=2`}
         alt=""
         aria-hidden="true"
         width={96}

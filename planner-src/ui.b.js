@@ -529,7 +529,7 @@
   travel: "flights",
   fuel: "fuel",
   other: "offline"
- }, P = e => O[e] || (h[e] ? R[h[e].g] : "") || "#7A6AD8", N = (e, t) => `<span class="ci" style="--ci:${t}" aria-hidden="true">${M(e)}</span>`, CI = new Set(["ace", "airtelaxis", "amazonpay", "bobcashback", "idfcwealth", "kotakcbplus", "amexgold", "amexmrcc", "amexplat", "amexpr", "amexpt", "atlas", "auixigo", "aurum", "aviosind", "axiscash", "axisiocl", "axisioilprem", "axisneo", "bizblack", "bizgrow", "bizpower", "bobetihad", "bpclsbi", "burgprivate", "dcb", "eazydiner", "emeralde", "epm", "eterna", "eternalsbi", "flipkartaxis", "flipkartsbi", "hdfcfreedom", "horizon", "hsbcplat", "icicicoral", "icicihpcl", "icicimmt", "icicirubyx", "icicisapphiro", "idfcselect", "idfcwow", "infinia", "iochdfc", "irctcsbi", "jupiteredge", "krisflyersbi", "liveplus", "magnus", "marquee", "marriott", "mayura", "millennia", "myzone", "octane", "paytmselect", "phonepeblack", "phonepepurple", "phonepeultimo", "phonepeuno", "pioneerheritage", "powermiles", "powerplus", "premier", "rblsafari", "rblsafarilite", "regalia", "relianceprime", "reserve", "rupaycb", "samsungaxissig", "sbicb", "sbielite", "sbimiles", "sbimileselite", "sbimilesprime", "sbiprime", "scultimate", "simplyclick", "simplysave", "smartsc", "solitaire", "swiggy", "swiggyblck", "swiggyornge", "tataneu", "tataneusbi", "timesblack", "titansbi", "travelone", "zenithplus"]), CIU = e => "/creditcardplanner/cards/" + e + ".webp", D = (e, t) => CI.has(e.id) ? `<span class="art img" style="--a:${e.a};--b:${e.b}"><img src="${CIU(e.id)}" alt="" aria-hidden="true" loading="lazy" decoding="async" width="640" height="404"><span class="vh">${l(e.short)}</span>${t ? `<span class="a-x">${l(t)}</span>` : ""}</span>` : `<span class="art${(e => /Metal|Infinia|Magnus|Reserve|Olympus|Emeralde|Times Black|Platinum Charge|Burgundy|Marquee|Mayura|Premier/.test(e.name))(e) ? " metal" : ""}" style="--a:${e.a};--b:${e.b}"><span class="a-bank">${B(e.bank)}</span>${j}<svg class="a-nfc" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8.5a5 5 0 0 1 0 7M11.5 6a8.5 8.5 0 0 1 0 12M15 3.5a12 12 0 0 1 0 17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="a-nm">${l(e.short)}</span>${t ? `<span class="a-x">${l(t)}</span>` : ""}</span>`, H = e => (CI.has(e.id) ? `<span class="sw img" style="--ci:url(${CIU(e.id)})" aria-hidden="true"></span>` : `<span class="sw" style="--a:${e.a};--b:${e.b}" aria-hidden="true"></span>`) + B(e.bank);
+ }, P = e => O[e] || (h[e] ? R[h[e].g] : "") || "#7A6AD8", N = (e, t) => `<span class="ci" style="--ci:${t}" aria-hidden="true">${M(e)}</span>`, CI = new Set(["ace", "airtelaxis", "amazonpay", "bobcashback", "idfcwealth", "kotakcbplus", "amexgold", "amexmrcc", "amexplat", "amexpr", "amexpt", "atlas", "auixigo", "aurum", "aviosind", "axiscash", "axisiocl", "axisioilprem", "axisneo", "bizblack", "bizgrow", "bizpower", "bobetihad", "bpclsbi", "burgprivate", "dcb", "eazydiner", "emeralde", "epm", "eterna", "eternalsbi", "flipkartaxis", "flipkartsbi", "hdfcfreedom", "horizon", "hsbcplat", "icicicoral", "icicihpcl", "icicimmt", "icicirubyx", "icicisapphiro", "idfcselect", "idfcwow", "infinia", "iochdfc", "irctcsbi", "jupiteredge", "krisflyersbi", "liveplus", "magnus", "marquee", "marriott", "mayura", "millennia", "myzone", "octane", "paytmselect", "phonepeblack", "phonepepurple", "phonepeultimo", "phonepeuno", "pioneerheritage", "powermiles", "powerplus", "premier", "rblsafari", "rblsafarilite", "regalia", "relianceprime", "reserve", "rupaycb", "samsungaxissig", "sbicb", "sbielite", "sbimiles", "sbimileselite", "sbimilesprime", "sbiprime", "scultimate", "simplyclick", "simplysave", "smartsc", "solitaire", "swiggy", "swiggyblck", "swiggyornge", "tataneu", "tataneusbi", "timesblack", "titansbi", "travelone", "zenithplus"]), CIU = e => "/creditcardplanner/cards/" + e + ".webp?v=2", D = (e, t) => CI.has(e.id) ? `<span class="art img" style="--a:${e.a};--b:${e.b}"><img src="${CIU(e.id)}" alt="" aria-hidden="true" loading="lazy" decoding="async" width="640" height="404"><span class="vh">${l(e.short)}</span>${t ? `<span class="a-x">${l(t)}</span>` : ""}</span>` : `<span class="art${(e => /Metal|Infinia|Magnus|Reserve|Olympus|Emeralde|Times Black|Platinum Charge|Burgundy|Marquee|Mayura|Premier/.test(e.name))(e) ? " metal" : ""}" style="--a:${e.a};--b:${e.b}"><span class="a-bank">${B(e.bank)}</span>${j}<svg class="a-nfc" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8.5a5 5 0 0 1 0 7M11.5 6a8.5 8.5 0 0 1 0 12M15 3.5a12 12 0 0 1 0 17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="a-nm">${l(e.short)}</span>${t ? `<span class="a-x">${l(t)}</span>` : ""}</span>`, H = e => (CI.has(e.id) ? `<span class="sw img" style="--ci:url(${CIU(e.id)})" aria-hidden="true"></span>` : `<span class="sw" style="--a:${e.a};--b:${e.b}" aria-hidden="true"></span>`) + B(e.bank);
  let z = 0;
  const G = {
   me: {
@@ -1216,6 +1216,23 @@
    sub: e
   } : null;
  }
+ // P2 (8 Dec): the example fills every tab. While it is on, three sample cards and a sample points balance stand in
+ // for the visitor's own; "Clear the example" (or adding a real card) removes them again.
+ const SAMPLE_HELD = [ "amazonpay", "regalia", "flipkartaxis" ], SAMPLE_BAL = { hdfcRG: 8500 };
+ function sampleOn() {
+  k.held = SAMPLE_HELD.filter((e => u[e])), k.bal = Object.assign({}, k.bal, SAMPLE_BAL);
+ }
+ function sampleOff() {
+  k.held = k.held.filter((e => !SAMPLE_HELD.includes(e)));
+  for (const c in SAMPLE_BAL) k.bal && +k.bal[c] === SAMPLE_BAL[c] && delete k.bal[c];
+  k.sample = 0;
+ }
+ function exSync() {
+  let b = document.getElementById("exBar");
+  const on = !!k.sample && "home" !== tt;
+  if (!on) return void (b && b.remove());
+  b || (document.body.insertAdjacentHTML("beforeend", '<div class="ex-bar" id="exBar" role="status"><span>Example: sample cards and spending, not yours.</span><button class="hx-lnk" type="button" data-sample-exit>Clear the example</button></div>'));
+ }
  function nt(e, t, a) {
   a = a || {}, t && Xe[e] && Xe[e].includes(t) ? k.sub[e] = t : !t && Xe[e] && We.has(k.sub[e]) && (k.sub[e] = Ye[e]);
   const s = t && We.has(t) ? t : e;
@@ -1236,7 +1253,7 @@
  function ot(a, s) {
   s = s || {}, Ve.includes(a) || (a = "home");
   const n = tt;
-  if (n !== a && (at[n] = window.scrollY), tt = a, is && "cards" === n && "cards" !== a && (is = !1, 
+  if (n !== a && (at[n] = window.scrollY), tt = a, setTimeout(exSync, 0), is && "cards" === n && "cards" !== a && (is = !1, 
   ue()), t(".view").forEach((e => {
    e.hidden = e.dataset.view !== a;
   })), n !== a && !s.boot && !s.vt && !d()) {
@@ -1675,10 +1692,10 @@
   const i = t.target.closest("[data-feecap]");
   i && (k.feeCap = +i.dataset.feecap, S(), Ae.clear(), Me = "", Ee(), ue());
   // leave the example: its sample spending is not the visitor's, so clear it and go back to the empty start
-  t.target.closest("[data-sample-exit]") && (k.sample = 0, k.preset = "", k.spend = Object.fromEntries(CATS.map((e => [ e.id, 0 ]))), 
-  K.home = K.spends = !0, S(), Ae.clear(), Me = "", Ee(), ue());
+  t.target.closest("[data-sample-exit]") && (sampleOff(), exSync(), k.preset = "", k.spend = Object.fromEntries(CATS.map((e => [ e.id, 0 ]))), 
+  Object.keys(K).forEach((e => K[e] = !0)), S(), Ae.clear(), Me = "", Ee(), ue());
  }));
- const qt = (e, t) => e > 0 ? `<p class="xmore">${e} more ${l(t)} in Expert mode. <button class="linkbtn" type="button" data-mode2="expert">Show them</button></p>` : "", Vt = [ [ "My cards and spending", [ [ "cards", "", "Add or remove my cards", "Search 100+ Indian cards; no card numbers" ], [ "spends", "", "My monthly spending", "Six quick boxes, or 30+ detailed categories" ] ] ], [ "Which card", [ [ "pay", "merchant", "Which card at a shop or app", "Type where you are paying and how much" ], [ "pay", "oneoff", "A big purchase", "Phone, car, jewellery, insurance or school fees" ], [ "pay", "trip", "Travel or abroad", "Flights, hotels, forex and carrying cash" ] ] ], [ "Best card combination", [ [ "plan", "build", "Best card combination for me", "What your cards earn, and what would earn more" ], [ "plan", "route", "Card for each spend", "Which card to use for what, and why" ] ] ], [ "Use my points", [ [ "travel", "points", "My points and what they are worth", "Type your balances; see the best way to use each" ], [ "travel", "guide", "Ways to use points", "Every way to use points, best value first, with steps" ] ] ], [ "Vybe Pro", [] ] ];
+ const qt = (e, t) => e > 0 ? `<p class="xmore">${e} more ${l(t)} in Expert mode. <button class="linkbtn" type="button" data-mode2="expert">Show them</button></p>` : "", Vt = [ [ "My cards and spending", [ [ "cards", "", "Add or remove my cards", "Search 100+ Indian cards; no card numbers" ], [ "spends", "", "My monthly spending", "Six quick boxes, or 30+ detailed categories" ] ] ], [ "Which card", [ [ "pay", "merchant", "Which card at a shop or app", "Type where you are paying and how much" ], [ "pay", "oneoff", "A big purchase", "Phone, car, jewellery, insurance or school fees" ], [ "pay", "trip", "Travel or abroad", "Flights, hotels, forex and carrying cash" ] ] ], [ "Best set of cards", [ [ "plan", "build", "Best set of cards for me", "What your cards earn, and what would earn more" ], [ "plan", "route", "Card for each spend", "Which card to use for what, and why" ] ] ], [ "Use my points", [ [ "travel", "points", "My points and what they are worth", "Type your balances; see the best way to use each" ], [ "travel", "guide", "Ways to use points", "Every way to use points, best value first, with steps" ] ] ], [ "Vybe Pro", [] ] ];
  function snSync(e) {
   const f = () => {
    const m = e.scrollWidth - e.clientWidth;
@@ -1698,7 +1715,7 @@
    const v = e.closest(".view");
    e.hidden = We.has(e.dataset.sub) && !(v && k.sub && k.sub[v.dataset.view] === e.dataset.sub);
   })), t(".subnav").forEach((e => {
-   t("button[data-sub]", e).some((e => We.has(e.dataset.sub))) && !e.querySelector("[data-snmore]") && e.insertAdjacentHTML("beforeend", '<a class="sn-more" href="#pro" data-snmore>More</a>');
+   // P1 (8 Dec): no "More" link on the sub-tab rows; the extra tools stay in Menu, All tools
    e.classList.toggle("solo", t("button[data-sub]", e).filter((e => !e.hidden)).length < 2), requestAnimationFrame((() => snSync(e)));
   })), t("[data-submore]").forEach((e => e.remove()));
  }
@@ -4454,6 +4471,7 @@
    const had = k.held.includes(a), pk = Object.assign({}, k.pick);
    setTimeout((() => vbToast((had ? "Removed " : "Added ") + (u[a].short || u[a].name), (() => { ns(a, 1), had && (k.pick = pk), K.home = K.spends = !0, S(), zt && zt(); }))), 0);
   }
+  k.sample && (sampleOff(), exSync());
   k.held = k.held.includes(a) ? k.held.filter((e => e !== a)) : k.held.concat(a), 
   k.sample = 0;
   for (const e in k.pick) k.pick[e] !== a || k.held.includes(a) || delete k.pick[e];
@@ -5098,6 +5116,8 @@
   }));
   const o = t.per.slice().reverse().map(((e, t) => {
    const a = e.c, s = e.yrSpend > 0 ? i(e.yrSpend / 12) + " a month goes on this card" : "Not needed for your spending";
+   // P3 (8 Dec): a bank's own card image keeps its logos clear: the card's role, name and monthly amount sit in a strip above it
+   if (CI.has(a.id)) return `<div class="cc-slot img" role="listitem" style="--z:${t + 1};--i:${t}"><button class="cc cc-i" type="button" data-front style="--ci:url(${CIU(a.id)});--slot:var(--s${e.slot})" aria-label="${l(a.name)}: ${l(e.label)}, ${l(s)}"><span class="cc-strip"><span class="sd" aria-hidden="true"></span><span class="cc-st-n">${l(e.label)} · ${l(a.short)}</span><span class="cc-st-v num">${e.yrSpend > 0 ? l(i(e.yrSpend / 12)) + " a month" : ""}</span></span><span class="cc-art" aria-hidden="true"></span></button></div>`;
    return `<div class="cc-slot" role="listitem" style="--z:${t + 1};--i:${t}"><button class="cc${CI.has(a.id) ? " has-img" : ""}" type="button" data-front style="--a:${a.a};--b:${a.b};${CI.has(a.id) ? "--ci:url(" + CIU(a.id) + ");" : ""}--slot:var(--s${e.slot})" aria-label="${l(a.name)}: ${l(e.label)}, ${l(s)}"><span class="cc-top"><span class="cc-bank">${l(a.bank)}</span><span class="cc-role"><span class="sd" aria-hidden="true"></span>${l(e.label)}</span></span><span class="cc-name">${l(a.short)}</span>${I}<span class="cc-val num">${l(s)}</span></button></div>`;
   })).join("");
   let c = "";
@@ -9184,13 +9204,14 @@
   k.held.length && xl > 0 && wch.push(k.held.length + (1 === k.held.length ? " card" : " cards")), ls() > 0 && xl > 1 && wch.push(i(ls()) + " a month"), xl > 1.5 && wch.push("Points: " + (Pe[Fe()] || "Easy"));
   const e = `<div class="wz-top"><ol class="wz-seg" aria-label="Step ${wsI + 1} of 4">${[ "Your cards", "Your spending", "Your points", "Your plan" ].map(((e, t) => `<li class="${t < wsI ? "done" : t === wsI ? "on" : ""}"${t === wsI ? ' aria-current="step"' : ""}><span class="vh">${l(e)}</span></li>`)).join("")}</ol>${wch.length ? `<div class="wz-chips" aria-label="Your answers so far"><span class="wz-ck">Your plan</span>${wch.map((e => `<span class="wz-c">${l(e)}</span>`)).join("")}</div>` : ""}</div>`;
   let t = "";
-  if (1.5 === xl) t = `<h3 class="wz-q">How do you use your points?</h3><p class="sub" style="margin:0 0 14px">This sets what your points are worth. You can change it any time.</p><div class="wz-opts" role="radiogroup" aria-label="How you use points">${Oe.map((([e, t, a]) => `<button class="wz-o" type="button" role="radio" data-wz-use="${e}" aria-checked="${Fe() === e}" aria-pressed="${Fe() === e}"><b>${l(t)}</b><small>${l(a)}</small></button>${"accor" === e && "accor" === Fe() ? `<label class="pts-acc"><input type="checkbox" data-accor ${k.accorOff ? "" : "checked"}><span>Include Accor hotel stays<small>Points moved to ALL Accor for hotel nights (HSBC, Axis and others)</small></span></label>` : ""}`)).join("")}</div>`; else if (0 === xl) {
+  if (1.5 === xl) t = `<h3 class="wz-q">What do you want your rewards for?</h3><p class="sub" style="margin:0 0 14px">This sets what your points are worth. You can change it any time.</p><div class="wz-opts" role="radiogroup" aria-label="What you want your rewards for">${Oe.map((([e, t, a]) => `<button class="wz-o" type="button" role="radio" data-wz-use="${e}" aria-checked="${Fe() === e}" aria-pressed="${Fe() === e}"><b>${l(WZ_USE[e] ? WZ_USE[e][0] : t)}</b><small>${l(WZ_USE[e] ? WZ_USE[e][1] : a)}</small>${wzPv(e)}</button>${"accor" === e && "accor" === Fe() ? `<label class="pts-acc"><input type="checkbox" data-accor ${k.accorOff ? "" : "checked"}><span>Include Accor hotel stays<small>Points moved to ALL Accor for hotel nights (HSBC, Axis and others)</small></span></label>` : ""}`)).join("")}</div>`; else if (0 === xl) {
    const e = [ ...new Set(CARDS.map((e => e.bank))) ], a = wzPop();
    t = `<h3 class="wz-q">Which credit cards do you have?</h3>\n      <label class="vh" for="wzFind">Search your card or bank</label><input class="inp" id="wzFind" type="search" placeholder="Search: Millennia, SBI, Amazon Pay…" autocomplete="off" spellcheck="false">\n      <div class="chips wz-hits" id="wzHits" role="status" aria-live="polite"></div>\n      <p class="lbl" style="margin:16px 0 8px">Your cards <span class="num" id="wzN">${k.held.length ? "(" + k.held.length + ")" : ""}</span></p><div class="chips" id="wzSel">${Al()}</div>\n      <p class="lbl" style="margin:16px 0 8px">Popular cards</p><div class="chips" id="wzPop">${a.map(Sl).join("")}</div>
       ${k.held.length ? "" : '<button class="linkbtn wz-none" type="button" data-wz-none>I don\'t have a credit card yet</button>'}
       <div class="wz-about"><p class="lbl" style="margin:0 0 4px">About you <span class="small">(optional)</span></p><p class="small" style="margin:0 0 10px">Your income and how you earn, so we only suggest cards you are likely to get. The bank still decides.</p>${profSelects()}</div>\n      <details class="wz-all"><summary>Browse all ${CARDS.length} cards by bank</summary>${e.map((e => `<p class="small" style="margin:12px 0 8px">${B(e)}<b>${l(e)}</b></p><div class="chips">${CARDS.filter((t => t.bank === e)).map(Sl).join("")}</div>`)).join("")}</details>\n      <p class="small" style="margin:16px 0 0">No card numbers, no bank login. Your choices are saved in this browser. No credit card yet? Just tap Next and we'll show the best ones to get.</p>`;
   } else if (1 === xl) {
    t = `<h3 class="wz-q">Roughly how much do you spend ${"y" === k.per ? "a year" : "a month"}?</h3><p class="sub" style="margin:0 0 12px">A guess is fine. Leave a box empty if it doesn't apply. You can fine-tune 30+ categories later.</p>\n      <p class="lbl" style="margin:0 0 8px">Quick start: pick the closest profile, then adjust</p><div class="chips wz-pre" role="group" aria-label="Sample profiles">${Object.entries(PRESETS).sort(((a, b) => ("young" === b[0]) - ("young" === a[0]))).map((([e, t]) => `<button class="chip" type="button" data-wz-preset="${e}" aria-pressed="${k.preset === e}">${l(t.label.split(",")[0])} · ${l((t.label.match(/₹[\d.]+[kL]/) || [ "" ])[0])}</button>`)).join("")}</div>
+      <div class="wz-one"><label class="lbl" for="wzOne">Or tell Rupi in one line</label><div class="wz-one-r"><input class="inp" id="wzOne" type="text" autocomplete="off" spellcheck="false" placeholder="25k Swiggy, 20k groceries, 15k petrol"><button class="btn sm" type="button" data-wz-one>Fill in</button></div><p class="small" id="wzOneMsg" role="status" aria-live="polite">${l(wzOneNote)}</p></div>
       <div class="qk" style="margin-top:14px">${BUCKETS.map((e => `<label class="qk-r" for="wzb-${e.id}"><span class="qk-n"><b>${l(e.name)}</b><small>${l(e.hint)}</small></span><span class="wz-amt"><button class="wz-nd" type="button" data-wz-nudge="${e.id}" data-d="-1" aria-label="Less on ${l(e.name)}">−</button><span class="money"><span aria-hidden="true">₹</span><input id="wzb-${e.id}" data-wz-bk="${e.id}" inputmode="numeric" autocomplete="off" placeholder="0" value="${ve(e) > 0 ? o(Math.round(ve(e) * ke())) : ""}"></span><button class="wz-nd" type="button" data-wz-nudge="${e.id}" data-d="1" aria-label="More on ${l(e.name)}">+</button></span></label>`)).join("")}</div>\n      <p class="small" style="margin:12px 0 0" id="wzTot" role="status" aria-live="polite">${ls() > 0 ? `Total: ${s(ls())} a month` : ""}</p>`;
   } else {
    const e = function(e) {
@@ -9297,9 +9318,46 @@
    return "";
   }
  }
- let wzFail = 0;
- function El(t) {
-  xl = t || 0, 0 === xl && !k.onb && !k.held.length && (xl = -1), track("setup_start"), e("#wizIn").innerHTML = Ml(), e("#wizIn").classList.toggle("wz-p", -1 === xl), vt("wizDlg");
+ let wzFail = 0, wzOneNote = "";
+ // D8 (8 Dec): setup step 3 as one plain question, with what each answer is worth a year for this person's cards and spending
+ const WZ_USE = {
+  portal: [ "Cash back and vouchers", "Simple: no travel planning." ],
+  accor: [ "Cheaper flights and hotels", "Book on the bank's travel site, or economy seats with airline miles." ],
+  both: [ "Business-class flights", "Move points to airlines for premium seats." ]
+ };
+ function wzPv(u) {
+  try {
+   if (ls() <= 0) return "";
+   const ids = k.held.filter((e => u_ok(e))), set = ids.length ? ids : V && V.best ? V.best.cards.map((e => e.id)) : [];
+   if (!set.length) return "";
+   const st = JSON.parse(JSON.stringify(k));
+   "accor" === u && (st.stays = Object.assign({}, st.stays, { accor: !st.accorOff }));
+   st.use = u, st.pvTouched = 0, st.val = "portal" === u ? "easy" : "both" === u ? "savvy" : "custom", st.pv = $("portal" === u ? "easy" : "both" === u ? "savvy" : "accor", st);
+   const v = ENG.scorer(st)(set);
+   return isFinite(v) && v > 0 ? `<span class="wz-pv num">About ${s(v)} a year ${ids.length ? "with your cards" : "with the best cards for you"}</span>` : "";
+  } catch (e) {
+   return "";
+  }
+ }
+ const u_ok = e => u[e] && !u[e].directoryOnly;
+ // P4 (8 Dec): "Tell Rupi in one line" in setup step 2 reads the line with Rupi's own spend reader (li) and fills the boxes
+ function wzOne() {
+  const f = e("#wzOne");
+  if (!f || !f.value.trim()) return;
+  const r = li(f.value).filter((e => e.m >= 100)), t = {};
+  if (!r.length) {
+   const m = e("#wzOneMsg");
+   m && (m.textContent = 'I could not read any amounts. Try it like this: "25k Swiggy, 20k groceries, 15k petrol".');
+   return;
+  }
+  r.forEach((e => { t[e.cat] = (t[e.cat] || 0) + e.m; }));
+  for (const a in t) k.spend[a] = t[a];
+  k.preset = null, k.acc.v = null, track("setup_one_line");
+  wzOneNote = "Filled from your line: " + Object.entries(t).map((([a, n]) => h[a].name + " " + s(n))).join(", ") + ". Check the boxes below.";
+  S(), Cl(), wzOneNote = "";
+ }
+ function El(t, noIntro) {
+  xl = t || 0, 0 === xl && !k.onb && !k.held.length && !noIntro && (xl = -1), track("setup_start"), e("#wizIn").innerHTML = Ml(), e("#wizIn").classList.toggle("wz-p", -1 === xl), vt("wizDlg");
  }
  function Cl() {
   const t = e("#wizIn");
@@ -9379,6 +9437,7 @@
     }
     return s.target.value = "", void (e("#wzHits").innerHTML = `<span class="small">Added ${l(t.short)}. Type the next card, or tap Next.</span>`);
    }
+   if ("Enter" === s.key && "wzOne" === s.target.id) return s.preventDefault(), void wzOne();
    if ("Enter" === s.key && s.target.dataset.wzBk) {
     s.preventDefault();
     const n = t("[data-wz-bk]", a), i = n.indexOf(s.target);
@@ -9432,11 +9491,12 @@
     if (n.dataset.wzGate) return k.gates[n.dataset.wzGate] = !k.gates[n.dataset.wzGate], 
     void n.setAttribute("aria-pressed", String(!!k.gates[n.dataset.wzGate]));
     if (n.hasAttribute("data-wz-sample")) ps("Sample", (() => {
-     k.held = [], k.preset = "young", k.spend = Object.assign({}, PRESETS.young.s), k.sample = 1, 
+     k.preset = "young", k.spend = Object.assign({}, PRESETS.young.s), k.sample = 1, sampleOn(), 
      Tl();
     })); else {
      if (n.dataset.wzUse) return Re(n.dataset.wzUse), k.mode2 = [ "air", "both" ].includes(n.dataset.wzUse) ? "expert" : "easy", 
      zt(), k.wzI = +n.dataset.wzI, track("setup_points_" + n.dataset.wzUse), void Cl();
+     if (n.hasAttribute("data-wz-one")) return void wzOne();
      if (n.dataset.wzPreset) {
       const e = n.dataset.wzPreset;
       ps(PRESETS[e].label.split(",")[0], (() => {
@@ -9460,7 +9520,7 @@
        const s = e("[data-wz-bk]", a);
        s && s.focus();
       } else if (1 === xl) xl = 1.5, track("setup_spends"), Cl(); else if (1.5 === xl) {
-       xl = 2, k.onb = !0, k.sample && k.held.length && (k.sample = 0), track("setup_spends"), 
+       xl = 2, k.onb = !0, k.sample && k.held.some((e => !SAMPLE_HELD.includes(e))) && (k.sample = 0), track("setup_spends"), 
        Ae.clear(), Me = "", Ee();
        for (const e in K) K[e] = !0;
        S(), n.disabled = !0, n.textContent = "Working it out…";
@@ -10061,7 +10121,9 @@
    const l = a.target.closest("[data-theme-set]");
    if (l) return k.theme = l.dataset.themeSet, jl(), t("[data-theme-set]").forEach((e => e.setAttribute("aria-pressed", String(e === l)))), 
    void S();
-   if (a.target.closest("[data-wizard]")) return void El(0);
+   const wzb = a.target.closest("[data-wizard]");
+   // D1 (8 Dec): from Home's main button, go straight to question 1; Home already made the promise
+   if (wzb) return void El(0, wzb.matches(".hm-cta,.hx-cta"));
    const tr = a.target.closest("[data-tier]");
    if (tr) return void tierRun(+tr.dataset.tier);
    const tu = a.target.closest("[data-tier-use]");
@@ -10078,7 +10140,7 @@
    const c = a.target.closest("[data-wizard-step]");
    if (c) return void El(+c.dataset.wizardStep);
    if (a.target.closest("[data-wz-demo]")) return void ps("Example", (() => {
-    k.held = [], k.preset = "young", k.spend = Object.assign({}, PRESETS.young.s), k.sample = 1, 
+    k.preset = "young", k.spend = Object.assign({}, PRESETS.young.s), k.sample = 1, sampleOn(), 
     k.onb = !0, track("example"), Ae.clear(), Me = "", Ee();
     for (const e in K) K[e] = !0;
     S(), ue((() => nt("home", null, {
