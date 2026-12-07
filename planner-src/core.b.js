@@ -13745,6 +13745,15 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
   mo: 1,
   via: "BookMyShow buy one, get one: up to ₹750 off a booking of two or more tickets, twice a month, plus points on what you pay"
  } ])));
+ // HSBC TravelOne: EazyDiner 10% off, up to ₹1,000, plus points on what you pay.
+ add("travelone", "dining", [ {
+  r: 1.8,
+  fee: -10,
+  cap: 1e4,
+  m: [ "eazydiner" ],
+  mo: 1,
+  via: "EazyDiner PayEazy: 10% off, up to ₹1,000, plus points on what you pay"
+ } ]);
  // HDFC PharmEasy on SmartBuy, 10X: bonus up to ₹11,225 of orders a month.
  [ "infinia", "bizblack" ].forEach((e => R(e, "medical").forEach((e => {
   /^PharmEasy on SmartBuy, 10X/.test(e.via || "") && (e.cap = 11225, e.via = "PharmEasy on SmartBuy, 10X (up to ₹11,225 a month)");
@@ -15301,12 +15310,8 @@ const TG_NET = [ [ "vinf", "Visa Infinite" ], [ "vsig", "Visa Signature" ], [ "v
  [ "infinia", "dcb", "bizblack", "regalia", "marriott" ].forEach((id => {
   const c = C(id);
   if (!c) return;
-  (c.r.intl || []).forEach((r => /Global Value Programme/.test(r.via || "") && (r.opt = "gvp")));
-  c.optSwitch || (c.optSwitch = {
-   k: "gvp",
-   t: "I'm enrolled in HDFC's Global Value Programme",
-   d: "1% back on spends abroad, up to ₹1,000 a cycle, for ₹199 + GST a year. Off unless you tick it."
-  });
+  // 7 Dec 2026: the Global Value Programme is assumed on; the card shows a note to activate it.
+  (c.r.intl || []).some((r => /Global Value Programme/.test(r.via || ""))) && (c.notes = (c.notes || []).concat("Abroad figures assume HDFC's Global Value Programme is active: activate it before you travel (₹199 + GST a year) for 1% back on spends abroad, up to ₹1,000 a cycle."));
  }));
 })();
 

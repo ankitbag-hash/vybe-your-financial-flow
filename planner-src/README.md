@@ -199,3 +199,7 @@ Pay now matches the everypaisamatters chart (Magnus Burgundy, Infinia, Biz Black
 - Biz Black: Airtel bills at base rate.
 - HSBC Premier offers: EazyDiner 30% (up to ₹1,500, bill ₹3,000+), District 12% (up to ₹500, bill ₹5,000+), BookMyShow buy one get one (up to ₹750). EPM BookMyShow buy one get one.
 - Kept on purpose: rent and tax fees are deducted (chart shows gross); Biz Black tax uses the 21 Dec 2026 rate; HDFC GVP counts only when switched on.
+
+## Release C3 (7 Dec 2026, build 2026-12-07.6)
+- HDFC Global Value Programme assumed on (Infinia and Biz Black abroad 1.97% within ₹1 lakh). The opt-in switch is gone; card notes and the country guide say to activate it before travelling.
+- HSBC TravelOne: EazyDiner PayEazy 10% off, up to ₹1,000.
