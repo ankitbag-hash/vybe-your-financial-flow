@@ -13196,7 +13196,7 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
   i = i || m(a);
   const r = e.map((e => Math.max(0, +a.spend[e] || 0))), o = [ ...new Set(a.held.map((e => t[e])).filter((e => void 0 !== e))) ], l = Math.max(1, Math.min(10, a.max || 5)), lS = Math.min(6, l);
   let s = CARDS.map(((e, a) => a)).filter((e => E(a, CARDS[e])));
-  const KI = IK < 0 ? 0 : 12 * r[IK] * DEF, W = a.__w || null, T0 = Date.now(), c = (e, n) => BN(a, i, e, r, !1, n ?? 1) + KI, p = e => (e.forEach((e => {
+  const KI = IK < 0 ? 0 : 12 * r[IK] * DEF, W = a.__w || null, T0 = Date.now(), c = (e, n) => W && W.ms && (W.stop || (63 & ++W._k) == 0 && Date.now() - T0 > W.ms && (W.stop = W.partial = 1)) ? -1e12 : BN(a, i, e, r, !1, n ?? 1) + KI, /* server time budget (W.ms): past it, remaining candidates score as -1e12 and the best found so far is returned */ p = e => (e.forEach((e => {
    e.net = BN(a, i, e.ids, r, !1, 4, !0);
   })), e.sort(((e, a) => a.net - e.net || e.n - a.n)), e.slice(0, W ? W.push : 12).forEach((e => {
    e.net = Math.max(e.net, BN(a, i, e.ids, r, !1, 4, !0, !0));

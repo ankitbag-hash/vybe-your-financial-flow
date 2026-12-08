@@ -624,7 +624,7 @@
  const oe = new Map;
  function le(e) {
   // the optimiser search runs on VybeMoney's server; the page sends the plan inputs and gets ranked card sets back
-  return "function" == typeof window.VM_SEARCH ? Promise.race([ window.VM_SEARCH(e).catch((() => null)), new Promise((r => setTimeout((() => r(null)), 15e3))) ]) : Promise.resolve(null);
+  return "function" == typeof window.VM_SEARCH ? Promise.race([ window.VM_SEARCH(e).catch((() => null)), new Promise((r => setTimeout((() => r(null)), 21e3))) ]) : Promise.resolve(null);
  }
  function vmLoss(cat, spend, ids) {
   // N-10: when every held card loses money on a spend (forex markup or a fee), say what paying with the least-bad card costs
@@ -643,6 +643,14 @@
   return w ? `<small class="warn-t">${l(w.c.short)} costs ${r(-w.loss)}, about ${s(-w.loss * spend * 12)} a year. Pay another way if you can.</small>` : "";
  }
  let ce = null;
+ // 8 Dec: a plan from the cards you hold, worked out here at once, so the planner never waits on the server's search
+ // for the best cards; the search runs in the background and replaces it when it arrives
+ const localF = t => {
+  const ids = [ ...new Set((t.held || []).map((e => CARDS.findIndex((a => a.id === e)))).filter((e => e >= 0))) ];
+  if (!ids.length || ls() <= 0) return null;
+  const x = [ { ids: ids, net: 0, n: ids.length } ];
+  return { sList: x, aList: x, local: 1 };
+ };
  function vmLazyOpts(VV, sc, fn) {
   // speed (6 Dec): the add, swap and drop suggestions are the slowest part of a plan (over a second with 14 cards on a phone),
   // and most pages never show them, so they are worked out the first time a page asks for them
@@ -684,8 +692,14 @@
     return;
    }
   }
+  const src = ce || lastF;
   is = !1, V = ce ? ENG.assemble(k, ce) : lastF ? ENG.assemble(k, lastF) : V, ce = null;
+  V && (V.local = !!(src && src.local));
   document.body.classList.remove("vm-offline");
+  {
+   const n = document.getElementById("vmNet");
+   n && (V && V.local && !lastOk ? (n.dataset.msg = "Your own cards are shown. Suggestions for better cards could not be worked out just now.", n.hidden = !1) : n.dataset.msg !== "Could not reach VybeMoney's server, so your best cards are not worked out yet." && (n.dataset.msg = "Could not reach VybeMoney's server, so your best cards are not worked out yet.", n.hidden = !0));
+  }
   const e = ENG.scorer(k, V.M), t = V.best.cards.map((e => e.id)), a = e.fast(t);
   V.adds = CARDS.filter((e => !t.includes(e.id) && ENG.eligible(k, e))).map((s => ({
    c: s,
@@ -5185,7 +5199,7 @@
   }).slice(-6), S(), K.build = !0, mt("build");
  }));
  function Vs(e) {
-  return "function" == typeof window.VM_SEARCH ? Promise.race([ window.VM_SEARCH(e).catch((() => null)), new Promise((r => setTimeout((() => r(null)), 15e3))) ]) : Promise.resolve(null);
+  return "function" == typeof window.VM_SEARCH ? Promise.race([ window.VM_SEARCH(e).catch((() => null)), new Promise((r => setTimeout((() => r(null)), 21e3))) ]) : Promise.resolve(null);
  }
  function Us(e) {
   const t = JSON.parse(JSON.stringify(k));
@@ -5239,6 +5253,7 @@
  }
  function Xs() {
   const t = V.best, a = e("#buildOut");
+  if (V.local) return void (a.innerHTML = lastOk ? '<div class="sheet gc-wait" role="status"><h2 class="h3">Working out the best cards for you…</h2><p class="sub">This takes a few seconds. Your own cards are already on Home, Pay and My cards.</p></div>' : '<div class="sheet gc-wait" role="status"><h2 class="h3">The best cards could not be worked out just now</h2><p class="sub">Your own cards still work everywhere else. <button class="linkbtn" type="button" data-vm-retry>Try again</button></p></div>');
   if (!CATS.some((e => fe(e.id) > 0))) return void (a.innerHTML = `<div class="sheet gc-cold"><h2 class="h3">See the best cards for your spending</h2><p class="sub">Three quick questions: your cards, rough spending and how you use points. Rough numbers are fine.</p><button class="btn gc-cta" type="button" data-wizard>Find my best cards (about a minute)</button><details class="gc-quick"><summary>Or just pick a monthly spend</summary><p class="small" style="margin:8px 0 0">See the best cards for a typical mix at that level. Open-to-apply cards only.</p>${tierChips()}</details></div>`);
   t.per.forEach((e => {
    e.label = e.yrSpend < 1 ? "Not needed" : "Anchor" === e.role.role ? "Main card" : e.role.role;
@@ -10424,10 +10439,10 @@
   i = !0, requestAnimationFrame((() => setTimeout((async () => {
    Ee();
    const t = JSON.parse(JSON.stringify(k));
-   let stale = !1;
+   let stale = !1, localBoot = null;
    {
     const fk = fKey(t), hit = fk && fGet(fk), sk = !hit && fSig(t), old = sk && sGet(sk);
-    if (hit) ce = hit, sPut(fSig(t), hit); else if (old) ce = old, stale = !0; else ce = await le(t), ce && fk && (fPut(fk, ce), sPut(sk, ce));
+    if (hit) ce = hit, sPut(fSig(t), hit); else if (old) ce = old, stale = !0; else if (localBoot = localF(t)) ce = localBoot; else ce = await le(t), ce && fk && (fPut(fk, ce), sPut(sk, ce));
     ce && (lastF = ce, lastFIn = fIn(t));
    }
    try {
@@ -10442,6 +10457,12 @@
     boot: !0
    }), document.body.classList.remove("booting");
    stale && setTimeout((() => ue(null, !0)), 60);
+   if (localBoot) {
+    const p = e(".busy-pill .bp-t");
+    p && (p.textContent = "Working out your best cards…"), document.body.classList.add("refining"), setTimeout((() => ue((() => {
+     p && (p.textContent = "Updating your plan…");
+    }), !0)), 30);
+   }
    const a = e("#bootMsg");
    a && a.remove(), n = !0, i && r(), Wn(), setTimeout(Zn, 1500);
   }), 0)));

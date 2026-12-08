@@ -224,7 +224,8 @@ const KEYS = ["elig", "feeCap", "gates", "held", "inc", "jewelBrand", "ltf", "ma
 // On 60 sampled profiles even 60 scorings matched an unlimited search (the first pass does most of the work), and the
 // live server is 3-4x slower than a laptop, so the budget stays small. "hard" is only a safety net and is not cached.
 // Release G: beam 120 → 60 is about 15% faster and matched beam 120 on 180 sampled profiles (beam 40 did not).
-const WIDE = { keep: 60, beam: 60, push: 12, refine: 2, iters: 2, evals: 60, hard: 10000, top: 60 };
+// ms: search time budget on the server (8 Dec): heavy set-ups (many cards held, up to 8 cards) took over 20 s and timed out in browsers
+const WIDE = { keep: 60, beam: 60, push: 12, refine: 2, iters: 2, evals: 60, hard: 7000, ms: 6000, top: 60 };
 const cache = new Map<string, unknown>();
 // Every value is rebuilt from known shapes: primitives, or flat maps of primitives with plain keys.
 // Unknown keys, prototype keys, long strings and nested objects are dropped.
