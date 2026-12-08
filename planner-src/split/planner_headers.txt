@@ -5,7 +5,7 @@
   X-Frame-Options: SAMEORIGIN
 
 /creditcardplanner/*
-  Content-Security-Policy: default-src 'self'; script-src 'self' blob: https://www.googletagmanager.com 'sha256-OmEcrgCunNcISzDDi99zh75V57kiyGdxIhwuaFnlLD0=' 'sha256-LzRvz1AWN8rHJZTIJ87WsmSCJ+BB7UIiGauQy51B4Tc='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; connect-src 'self' https://*.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://*.supabase.co wss://*.supabase.co https://vybe-your-financial-flow.lovable.app; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self' https://lovable.dev https://*.lovable.dev; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' blob: https://www.googletagmanager.com 'sha256-OmEcrgCunNcISzDDi99zh75V57kiyGdxIhwuaFnlLD0=' 'sha256-NQ1clK/XIg6AwD1rxSXeeOdqu8j1jRCwQJNi800/fck='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; connect-src 'self' https://*.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://*.supabase.co wss://*.supabase.co https://vybe-your-financial-flow.lovable.app; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self' https://lovable.dev https://*.lovable.dev; upgrade-insecure-requests
 
 /creditcardplanner/fonts/*
   Cache-Control: public, max-age=31536000, immutable

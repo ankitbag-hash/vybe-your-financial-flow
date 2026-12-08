@@ -9,6 +9,11 @@
   var sb = null, user = null, lastUp = null, timer = 0, busy = false;
   var st = { signedIn: false, email: "", savedAt: "", error: "", note: "" };
   function pub() { window.VM_ACCOUNT_STATE = { signedIn: st.signedIn, email: st.email }; try { window.VM_UI_REFRESH && window.VM_UI_REFRESH(); } catch (e) {} }
+  // Postgres stores the plan's keys in its own order, so compare plans by content, not by text (8 Dec: stops a reload
+  // and a re-upload on every signed-in visit)
+  function sortK(v) { if (Array.isArray(v)) return v.map(sortK); if (v && typeof v === "object") { var o = {}; Object.keys(v).sort().forEach(function (k) { o[k] = sortK(v[k]); }); return o; } return v; }
+  function canon(s) { try { return JSON.stringify(sortK(JSON.parse(s))); } catch (e) { return s; } }
+  function same(a, b) { return a === b || (!!a && !!b && canon(a) === canon(b)); }
   function h(s) { var x = 2166136261; for (var i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 16777619); } return (x >>> 0).toString(36) + "." + s.length; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -72,14 +77,15 @@
     if (r.error) { st.error = "Could not reach your account just now. Changes are kept in this browser and saved to your account when the connection is back."; return; }
     var local = get(KEY), mark = null;
     try { mark = JSON.parse(get(MARK) || "null"); } catch (e) {}
-    if (!r.data) { lastUp = null; if (local && !blank(local)) st.note = "Your plan from this browser is now saved to your account."; return; }
+    if (!r.data) { lastUp = null; if (local && !blank(local)) st.note = "Your plan from this browser is now saved to your account."; return false; }
     var cloud = JSON.stringify(r.data.data), useCloud = false;
+    if (local && !blank(local) && same(cloud, local)) { lastUp = local; put(MARK, JSON.stringify({ uid: user.id, h: h(local), at: r.data.updated_at })); st.savedAt = r.data.updated_at; return false; }
     if (!local || blank(local)) useCloud = true;
     else if (cloud === local) useCloud = true;
     else if (mark && mark.uid === user.id && mark.h === h(local)) useCloud = true;            // browser unchanged since last save: account copy is newer
     else if (mark && mark.uid === user.id && mark.at === r.data.updated_at) useCloud = false;  // account unchanged since last save: browser is newer
     else useCloud = (await choose(r.data.updated_at)) === "cloud";
-    if (useCloud) { put(KEY, cloud); lastUp = cloud; put(MARK, JSON.stringify({ uid: user.id, h: h(cloud), at: r.data.updated_at })); st.savedAt = r.data.updated_at; }
+    if (useCloud) { put(KEY, cloud); lastUp = cloud; put(MARK, JSON.stringify({ uid: user.id, h: h(cloud), at: r.data.updated_at })); st.savedAt = r.data.updated_at; return true; }
     else { lastUp = null; put(MARK, JSON.stringify({ uid: user.id, h: h(local), at: r.data.updated_at })); } // keep this browser: its next save replaces the account copy without asking again
   }
   async function upload(str) {
@@ -94,7 +100,7 @@
         var c = await sb.from(TABLE).select("data,updated_at").eq("user_id", user.id).maybeSingle();
         if (!c.error && c.data && c.data.updated_at !== m.at) {
           var cs = JSON.stringify(c.data.data);
-          if (cs === str) { lastUp = str; st.savedAt = c.data.updated_at; put(MARK, JSON.stringify({ uid: user.id, h: h(str), at: c.data.updated_at })); return; }
+          if (same(cs, str)) { lastUp = str; st.savedAt = c.data.updated_at; put(MARK, JSON.stringify({ uid: user.id, h: h(str), at: c.data.updated_at })); return; }
           stopSync();
           var pick = await choose(c.data.updated_at, 1);
           if (pick === "cloud") { window.VM_HOLD_SAVE = 1; put(KEY, cs); lastUp = cs; put(MARK, JSON.stringify({ uid: user.id, h: h(cs), at: c.data.updated_at })); location.reload(); return; }
@@ -119,7 +125,7 @@
     if (cs === cur || h(get(KEY) || "") !== m.h) return;
     window.VM_HOLD_SAVE = 1; put(KEY, cs); lastUp = cs; put(MARK, JSON.stringify({ uid: user.id, h: h(cs), at: c.data.updated_at })); location.reload();
   }
-  function tick() { var cur = get(KEY); if (user && cur && cur !== lastUp) upload(cur); }
+  function tick() { var cur = get(KEY); if (user && cur && cur !== lastUp && !same(cur, lastUp)) upload(cur); }
   function startSync() {
     if (!user || timer || preparing) return;
     timer = setInterval(tick, 4000);

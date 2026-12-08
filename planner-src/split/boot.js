@@ -63,7 +63,7 @@
   }
   var accP = null;
   function loadAccount() {
-    if (!accP) accP = (window.supabase ? Promise.resolve() : addScript("/creditcardplanner/vendor/supabase.js")).then(function () { return addScript("/creditcardplanner/account.js?v=3"); });
+    if (!accP) accP = (window.supabase ? Promise.resolve() : addScript("/creditcardplanner/vendor/supabase.js")).then(function () { return addScript("/creditcardplanner/account.js?v=4"); });
     return accP;
   }
   window.VM_ACCOUNT_RENDER = function (el) {
@@ -152,12 +152,10 @@
   var local = !!(saved && ((saved.held && saved.held.length) || saved.onb));
   function accountLater() {
     if (!hasSession()) return;
-    var before = null;
-    try { before = localStorage.getItem("four-card-ledger.v1"); } catch (e) {}
-    Promise.all([getPass(false), loadAccount()]).then(function () { return window.VM_ACCOUNT.prepare(window.VM_SB_CFG); }).then(function () {
-      var after = null;
-      try { after = localStorage.getItem("four-card-ledger.v1"); } catch (e) {}
-      if (after !== before) { window.VM_HOLD_SAVE = 1; location.reload(); return; }
+    // reload only when the account copy really replaced this browser's plan (account.js v4 reports it); comparing the
+    // stored text reloaded every signed-in visit, because Postgres and the planner order the plan's keys differently
+    Promise.all([getPass(false), loadAccount()]).then(function () { return window.VM_ACCOUNT.prepare(window.VM_SB_CFG); }).then(function (changed) {
+      if (changed === true) { window.VM_HOLD_SAVE = 1; location.reload(); return; }
       window.VM_ACCOUNT && window.VM_ACCOUNT.startSync();
     }).catch(function () {});
   }
