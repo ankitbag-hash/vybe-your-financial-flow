@@ -248,3 +248,12 @@ Not added: Bandhan Bank's four cards (Sparks, Ignite, Flare, Lumina). Bandhan's 
 Where an issuer lists no exclusions, each card's notes say what the planner assumes. Card images are not added yet; these cards show the drawn card.
 - Seeded set-ups (split/seed_cfgs.json) now carry the two new currencies, so first-load searches still come from the seed.
 - tests/golden_releaseF1.js (24 checks). tests/golden_releaseD.js: the Global Value Programme check now expects it counted without a tick, as decided in Release C3.
+
+## Release R1 (8 Dec 2026, build 2026-12-08.6): Phase 3a results layers (owner decisions R1, R3, R4, R5)
+- R1 verdict first: with cards held, Best set opens with "Your N cards today earn ₹X a year after fees. This set earns ₹Y more:" above the total.
+- R1 owner note: under the card stack, each suggested card has Apply (referral link, or the bank's page when there is none) and More details (the card sheet).
+- F-53 "Watch out" strip under the hero: spends nothing in the set earns on, and cards whose fee is more than their own rewards.
+- R3 Compare opens with an "At a glance" table (net a year, fee with GST, fee waived, extra charge abroad, airport lounges, the catch) that fits a phone without sideways scrolling.
+- R4 card names open their guide: the in-app guide (#cguide.id) where one exists, otherwise the card page (/creditcardplanner/card/id.html). Used in the suggestions, the plan's card list and Compare (`gHref`, `gLink`).
+- R5: the Home total is a polite live region (Pay's answer and Best set's total already were); sheets are native modal dialogs, and focus returns to the button that opened them (tested).
+- New test: tests/r1_tests.js (13 checks).
