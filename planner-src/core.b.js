@@ -11301,6 +11301,17 @@ const ABROAD_CASH = [ {
  note: "₹423 + GST a withdrawal at the Visa rate with no markup. Card payments abroad are free.",
  src: "https://sbmbank.co.in/pdf/notice-board/sbm-niyo-global-soc.pdf"
 }, {
+ id: "bankdebit",
+ name: "Your bank's regular debit card",
+ per: 125,
+ gst: 1,
+ pct: 0,
+ min: 0,
+ mark: 3.5,
+ int: 0,
+ note: "₹125 + GST a withdrawal plus a 3.5% currency markup at most big banks (ICICI, HDFC, Federal). A zero-markup debit card such as Niyo Global saves the 3.5%.",
+ src: "https://www.icicibank.com/service-charges/schedule-charges-icici-bank-debit-card"
+}, {
  id: "scapia",
  name: "Scapia Federal credit card at an ATM",
  per: 0,
@@ -13703,6 +13714,18 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
  R("bizblack", "telecom").forEach((e => {
   /SmartPay or PayZapp, 5X/.test(e.via || "") && (e.mnot = (e.mnot || []).concat("airtel"));
  }));
+ // E6 (Ankit, 7 Dec): Biz Black's 5X government rate covers income tax and GST only. Challans, passport and visa fees and
+ // stamp duty earn the base rate and do not use the 5X bucket.
+ R("bizblack", "govt").forEach((e => {
+  /GST and tax at 5X/.test(e.via || "") && (e.mnot = (e.mnot || []).concat("challan", "passport", "vfs", "stampduty"), e.via = e.via.replace("GST and tax at 5X", "Income tax and GST at 5X"));
+ })), add("bizblack", "govt", [ {
+  r: 2,
+  fee: 1,
+  nm: 1,
+  m: [ "challan", "passport", "vfs", "stampduty" ],
+  mo: 1,
+  via: "Other government payments: base 4 points per ₹200 (the 5X rate is for income tax and GST only)"
+ } ]);
  // NPS: Biz Black about 2.48% net; HSBC Premier 2 points per ₹100 inside its ₹1L special-category limit; the other three earn nothing.
  R("bizblack", "govt").forEach((e => e.mnot = (e.mnot || []).concat("nps"))), R("premier", "govt").forEach((e => e.mnot = (e.mnot || []).concat("nps"))), 
  add("bizblack", "govt", [ {
@@ -13743,7 +13766,8 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
   cap: 1500,
   m: [ "bookmyshow" ],
   mo: 1,
-  via: "BookMyShow buy one, get one: up to ₹750 off a booking of two or more tickets, twice a month, plus points on what you pay"
+  // E3 (Ankit, 7 Dec): on EPM the offer needs ₹25,000 spent on the card in the previous calendar quarter
+  via: "BookMyShow buy one, get one: up to ₹750 off a booking of two or more tickets, twice a month, plus points on what you pay" + ("epm" === e ? " (needs ₹25,000 spent on the card in the previous quarter)" : "")
  } ])));
  // HSBC TravelOne: EazyDiner 10% off, up to ₹1,000, plus points on what you pay.
  add("travelone", "dining", [ {

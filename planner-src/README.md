@@ -234,3 +234,9 @@ The planner and its data stay behind the visitor pass (owner's decision, 8 Dec):
 - P4: setup step 2 has "Or tell Rupi in one line" ("25k Swiggy, 20k groceries, 15k petrol"); it uses Rupi's own spend reader (`li`) and fills the boxes (`wzOne`).
 - New test: tests/p3_tests.js (17 checks). The repo's analytics unit test now fires the page load event, because Google's tag loads after it (Release S2).
 - Boot unchanged, so the CSP hash stays `sha256-LzRvz1AWN8rHJZTIJ87WsmSCJ+BB7UIiGauQy51B4Tc=`.
+
+## Release D1 (8 Dec 2026, build 2026-12-08.4): card data E3, E6, E8 (owner decisions of 7 Dec)
+- E3: ICICI Emeralde Private Metal's BookMyShow buy-one-get-one now says it needs ₹25,000 spent on the card in the previous quarter. HSBC Premier's offer is unchanged.
+- E6: HDFC Biz Black's 5X government rate covers income tax and GST only. Traffic challans and government fees, Passport Seva, VFS visa fees and stamp duty now earn the base 4 points per ₹200 and stay out of the 5X bucket.
+- E8: the cash-abroad comparison counts each option's currency markup, and lists "Your bank's regular debit card" (₹125 + GST a withdrawal plus 3.5% markup, per ICICI's debit card schedule of charges; HDFC and Federal charge the same) beside the zero-markup options (Niyo Global, IDFC FIRST, Scapia). ₹50,000 in two withdrawals: regular debit card ₹2,360, Niyo Global ₹998.
+- New test: tests/data_d_tests.js (8 checks).
