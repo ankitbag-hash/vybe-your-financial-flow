@@ -15,8 +15,19 @@
     var url = new URL(document.referrer);
     referrer = url.origin + url.pathname;
   } catch (_) { /* An empty referrer is normal for direct visits. */ }
+  // Campaign tags only (utm_source, utm_medium, utm_campaign, ref) are kept, so marketing links and the shared cheat
+  // sheet can be counted; every other query value (the planner never puts inputs there) is dropped.
+  var keep = '';
+  try {
+    var q = new URLSearchParams(window.location.search || ''), out = [];
+    ['utm_source', 'utm_medium', 'utm_campaign', 'ref'].forEach(function (k) {
+      var v = q.get(k);
+      if (v && /^[A-Za-z0-9_-]{1,40}$/.test(v)) out.push(k + '=' + v);
+    });
+    if (out.length) keep = '?' + out.join('&');
+  } catch (_) { /* no campaign tags */ }
   gtag('config', measurementId, {
-    page_location: window.location.origin + window.location.pathname,
+    page_location: window.location.origin + window.location.pathname + keep,
     page_referrer: referrer,
     page_title: 'Credit Card Planner · VybeMoney',
     allow_google_signals: false,

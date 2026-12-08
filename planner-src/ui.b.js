@@ -3811,7 +3811,7 @@
   return `<p class="cd-fee">${v.tag ? `<span class="tag ${v.k}">${v.tag}</span> ` : ""}<span class="num">${l(v.t)}</span><small>On your spending, counting what it earns in your set of cards.</small></p>`;
  };
  // S1 (8 Dec): card cheat sheet. Built on this device from the plan; it leaves only when the person sends, shares or saves it
- const CS_URL = "https://vybemoney.co.in/creditcardplanner/?ref=cheatsheet", csData = () => {
+ const CS_URL = "https://vybemoney.co.in/creditcardplanner/?utm_source=cheatsheet&utm_medium=share", csData = () => {
   const d = Di();
   if (!d || !d.useHeld || k.sample) return null;
   const g = {};
@@ -3864,7 +3864,8 @@
   }), "image/png");
  };
  document.addEventListener("click", (t => {
-  if (t.target.closest("[data-cheat]")) return void csOpen();
+  if (t.target.closest("[data-cheat]")) return window.track && track("cheat_open"), void csOpen();
+  t.target.closest("#csWa,#csShare,#csCopy,#csImg") && window.track && track("share_used");
   if (t.target.closest("#csImg")) return void csImg();
   if (t.target.closest("#csShare")) {
    const e = csNow();

@@ -34,7 +34,7 @@ const R = []; const ok = (id, c, d = '') => { R.push(!!c); console.log((c ? 'PAS
  ok('S13 one icon line width', sh.sw === '1.75px' || sh.sw === '1.75', sh.sw);
  await go('#home');
  await p.locator('.hx-share').click(); await p.waitForTimeout(300);
- ok('Cheat sheet link is tagged', /creditcardplanner\/\?ref=cheatsheet/.test(await p.locator('#csTxt').innerText()));
+ ok('Cheat sheet link is tagged', /creditcardplanner\/\?utm_source=cheatsheet&utm_medium=share/.test(await p.locator('#csTxt').innerText()));
  ok('No page errors', !errs.length, errs.join(' | '));
  const html = await (await p.request.get(BASE + '/creditcardplanner/')).text();
  ok('S5 planner preview has no "private" claim and has image alt', !/content="Free, private/.test(html) && /og:image:alt/.test(html));

@@ -4,13 +4,13 @@ import { describe, expect, it } from 'vitest';
 
 const source = readFileSync('public/creditcardplanner/analytics.js', 'utf8');
 
-function initialize(measurementId: string | null) {
+function initialize(measurementId: string | null, search = '?income=100000') {
   const appended: Record<string, unknown>[] = [];
   const listeners: Record<string, (() => void)[]> = {};
   const timers: (() => void)[] = [];
   const window = {
     addEventListener: (type: string, fn: () => void) => { (listeners[type] ||= []).push(fn); },
-    location: { origin: 'https://vybemoney.co.in', pathname: '/creditcardplanner/', search: '?income=100000', hash: '#private' },
+    location: { origin: 'https://vybemoney.co.in', pathname: '/creditcardplanner/', search, hash: '#private' },
     dataLayer: [] as unknown[],
   };
   const document = {
@@ -21,7 +21,7 @@ function initialize(measurementId: string | null) {
     head: { appendChild: (script: Record<string, unknown>) => appended.push(script) },
   };
   const setTimeout = (fn: () => void) => { timers.push(fn); return timers.length; };
-  const context = { window, document, URL, setTimeout };
+  const context = { window, document, URL, URLSearchParams, setTimeout };
   runInNewContext(source, context);
   // the page finishes loading, then the deferred tag loads
   const finishLoading = () => { (listeners['load'] || []).splice(0).forEach((fn) => fn()); timers.splice(0).forEach((fn) => fn()); };
@@ -50,6 +50,13 @@ describe('standalone planner Google Analytics', () => {
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
     });
+  });
+
+  it('keeps only campaign tags from the address', () => {
+    const { window } = initialize('G-544148577', '?utm_source=cheatsheet&utm_medium=share&income=100000&utm_campaign=<x>');
+    const commands = window.dataLayer.map((command) => Array.from(command as ArrayLike<unknown>));
+    const config = commands.find((command) => command[0] === 'config')?.[2] as Record<string, string>;
+    expect(config.page_location).toBe('https://vybemoney.co.in/creditcardplanner/?utm_source=cheatsheet&utm_medium=share');
   });
 
   it('does not start tracking without a valid Measurement ID', () => {
