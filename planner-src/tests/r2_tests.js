@@ -5,7 +5,7 @@ const BASE = 'http://127.0.0.1:' + (process.env.PORT || 8790);
 const st = JSON.parse(fs.readFileSync('audit/runtime.json')).state;
 Object.assign(st, { held: ['amazonpay', 'regalia'], onb: true, spend: Object.assign({}, st.spend, { amazon: 8000, dining: 6000, grocery: 10000, rent: 20000, utilities: 4000, offline: 15000, flights: 6000 }) });
 const R = []; const ok = (id, c, d = '') => { R.push(!!c); console.log((c ? 'PASS ' : 'FAIL ') + id + (d ? '  ' + String(d).slice(0, 200) : '')); };
-const order = () => [...document.querySelectorAll('#v-home .hm-m > *, #v-home > *')].filter(e => !e.hidden && e.offsetParent !== null).map(e => (e.className.match(/(?:^| )(hx-next|hx-nx|hx-all|hx|hm-pay|hm-use|hm-trip|hm-intro|hm-cold2|hm-howx|hm-trust)(?= |$)/) || [])[1]).filter(Boolean);
+const order = () => [...document.querySelectorAll('#v-home .hm-m > *, #v-home > *')].filter(e => !e.hidden && e.offsetParent !== null).map(e => e.classList.contains('hx-share') ? 'hx-share' : (e.className.match(/(?:^| )(hx-share|hx-next|hx-nx|hx-all|hx|hm-pay|hm-use|hm-trip|hm-intro|hm-cold2|hm-howx|hm-trust)(?= |$)/) || [])[1]).filter(Boolean);
 (async () => {
  const b = await chromium.launch();
  for (const w of [390, 1280]) {
@@ -14,7 +14,7 @@ const order = () => [...document.querySelectorAll('#v-home .hm-m > *, #v-home > 
   const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(String(e)));
   await p.goto(BASE + '/creditcardplanner/#home'); await p.waitForTimeout(6000);
   const o = (await p.evaluate(order)).join(' > ');
-  ok(w + ' returning Home: lookup right under the total, then which card for what, then next step', /^hx > hm-pay > hm-use > hx-next > hx-nx > hm-trip > hx-all$/.test(o), o);
+  ok(w + ' returning Home: lookup right under the total, then which card for what, then next step', /^hx > hm-pay > hm-use > hx-next > hx-nx > hm-trip > hx-all > hx-share$/.test(o), o);
   ok(w + ' returning Home: lookup heading', await p.evaluate(() => /Which card should I use\?/.test(document.querySelector('.hm-pay').innerText)));
   ok(w + ' returning: no page errors', !errs.length, errs.join(' | ')); await ctx.close();
   const c2 = await b.newContext({ viewport: { width: w, height: 844 } }); const q = await c2.newPage(); const e2 = []; q.on('pageerror', e => e2.push(String(e)));

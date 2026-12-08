@@ -3792,6 +3792,90 @@
  }
  const ga = () => `<section class="sheet hm-rupi d-only" aria-labelledby="hmRpT"><div class="between">${ha("chat", "#7C3AED", "Ask " + ci, "hmRpT")}<button class="more linkbtn" type="button" data-ask>Open chat</button></div><ul class="hm-rp">${ca.slice((ls(), 
  0), 4).map((e => `<li><button type="button" data-askp="${l(e)}">${l(e)}</button></li>`)).join("")}</ul></section>`, $a = () => `<section class="hm-pts" aria-labelledby="hmPtT"><div class="sec-h"><h2 id="hmPtT">Ways to use points</h2><button class="more" type="button" data-go="travel" data-gosub="guide">See all</button></div>\n  <div class="feat hm-feat">${[ [ "transfer", "Air India Maharaja Club", "Domestic flights", "Pool HSBC, ICICI and Axis points in one account", "One-step transfer", "guide" ], [ "stay", "ALL Accor", "Hotel nights", "HSBC points move 1:1; an Accor point is worth about ₹2", "About ₹2 a point", "stay" ] ].map((([e, t, a, s, n, i]) => `<button class="scene" type="button" data-go="travel" data-gosub="${i}">${q(e)}<span class="shade"></span><span class="badge dark">${l(t)}</span><span class="txt"><b>${l(a)}</b><small>${l(s)}</small><span class="pts">${l(n)}</span></span></button>`)).join("")}</div></section>`, wa = () => '<p class="hm-trust">No bank login · No card numbers · Saved on this device · Referral fees never change the ranking · <button class="linkbtn" type="button" data-info="method">How it works</button></p>';
+ const pvTxt = c => ({ portal: "as vouchers or cashback", accor: "for flights and hotels", both: "for business-class flights", custom: c || "your way" })[Fe()] || "as vouchers or cashback";
+ // S2 (8 Dec): "Worth its fee?" per held card, from the engine's own per-card numbers for the cards you hold (V.current)
+ const feeV = p => !(p.fee > 0) ? { k: "", tag: "", t: p.waived && /^Waived: spend/.test(p.feeNote || "") ? "Fee waived on your spend" : p.feeNote || "No annual fee" } : p.net >= 0 ? { k: "good", tag: "Worth its fee", t: `${n(p.net)} a year after the ${s(p.fee)} fee with GST` } : { k: "warn", tag: "Costs more than it gives", t: `${s(p.net)} a year after the ${s(p.fee)} fee with GST` }, feeCur = () => {
+  if (!V || !V.current || ls() <= 0 || k.sample) return null;
+  const h = k.held.filter((e => u[e] && !u[e].directoryOnly)), p = V.current.per || [];
+  return h.length && p.length === h.length && h.every((e => p.some((t => t.c.id === e)))) ? h.map((e => p.find((t => t.c.id === e)))) : null;
+ }, wFee = () => {
+  const p = feeCur();
+  return p ? `<section class="sheet wfee" id="wFee" aria-labelledby="wFeeT"><h2 class="h3" id="wFeeT">Is each card worth its fee?</h2><p class="small wfee-s">On your spending: what each card earns on the spends it wins in your set, plus milestones and renewal benefits, minus its fee with 18% GST. Points valued ${l(pvTxt())}; change that on Home to see hotel and airline points at their travel value.</p><ul class="wfee-l">${p.map((e => {
+   const v = feeV(e), sh = e.fee > 0 && / short of /.test(e.feeNote || "") ? " · " + l(e.feeNote) : "";
+   return `<li><span class="wfee-n"><button class="linkbtn" type="button" data-card="${e.c.id}">${l(e.c.short)}</button>${v.tag ? `<span class="tag ${v.k}">${v.tag}</span>` : '<span class="tag">No fee to cover</span>'}</span><small class="num">${l(v.t)}${sh}</small></li>`;
+  })).join("")}</ul>${p.some((e => e.fee > 0 && e.net < 0)) ? '<p class="small wfee-s">A card that costs more than it gives can still earn its place through lounges, insurance or a waiver you are close to. Open it to see the full sum.</p>' : ""}</section>` : '<section class="sheet wfee" id="wFee" hidden></section>';
+ }, cdFee = t => {
+  const p = feeCur(), e = p && p.find((e => e.c.id === t));
+  if (!e) return "";
+  const v = feeV(e);
+  return `<p class="cd-fee">${v.tag ? `<span class="tag ${v.k}">${v.tag}</span> ` : ""}<span class="num">${l(v.t)}</span><small>On your spending, counting what it earns in your set of cards.</small></p>`;
+ };
+ // S1 (8 Dec): card cheat sheet. Built on this device from the plan; it leaves only when the person sends, shares or saves it
+ const CS_URL = "https://vybemoney.co.in/creditcardplanner/", csData = () => {
+  const d = Di();
+  if (!d || !d.useHeld || k.sample) return null;
+  const g = {};
+  d.rows.forEach((e => {
+   const a = fe(e.k.id);
+   if (!e.id || !u[e.id] || !(e.v > 0) || !(a > 0)) return;
+   const vi = /SmartBuy|BizDeals|iShop|ShopWise|Travel EDGE|Travel with Points|Unbox/.test(e.via || "") ? "via " + Vr(e.via) : "";
+   (g[e.id] = g[e.id] || { c: u[e.id], amt: 0, cats: [] }).cats.push({ n: e.k.name, r: e.v / a, vi }), g[e.id].amt += a;
+  }));
+  const lines = Object.values(g).sort(((e, t) => t.amt - e.amt)).slice(0, 7);
+  return lines.length ? { lines, net: V.current ? V.current.net : null } : null;
+ }, csText = (d, amt) => {
+  const pv = pvTxt("my way");
+  return [ "My credit card cheat sheet" ].concat(d.lines.map((e => "• " + e.cats.slice().sort(((e, t) => t.r - e.r)).slice(0, 5).map((e => e.n + " " + r(e.r) + (e.vi ? " (" + e.vi + ")" : ""))).join(", ") + " → " + e.c.short)), amt && null != d.net ? [ "These cards earn me " + s(d.net) + " a year after fees." ] : [], [ "Rates are what each card gives back on my spending, after caps, with points valued " + pv + ".", "Make yours free: " + CS_URL ]).join("\n");
+ }, csOpen = () => {
+  const d = csData();
+  if (!d) return;
+  const t = csText(d, !1);
+  e("#infoIn").innerHTML = gt("infoT", "Your card cheat sheet", "Which card to use for what. Keep it, or send it to a friend.") + `<pre class="cs-pre" id="csTxt">${l(t)}</pre>${null != d.net ? '<label class="cs-amt"><input type="checkbox" id="csAmt"> Include what my cards earn a year</label>' : ""}<div class="cs-acts"><a class="btn" id="csWa" href="https://wa.me/?text=${encodeURIComponent(t)}" target="_blank" rel="noopener noreferrer">Send on WhatsApp</a>${navigator.share ? '<button class="btn ghost" type="button" id="csShare">Share</button>' : ""}<button class="btn ghost" type="button" id="csCopy" data-copy="${l(t)}">Copy</button><button class="btn ghost" type="button" id="csImg">Save as image</button></div><p class="small cs-priv">Made on this device from your plan. It leaves only when you send, share or save it, and it never includes card numbers, your name or what you spend.</p>`, 
+  vt("infoDlg");
+ }, csNow = () => {
+  const d = csData(), a = e("#csAmt");
+  return d ? csText(d, !!(a && a.checked)) : "";
+ }, csImg = () => {
+  const t = csNow();
+  if (!t) return;
+  const g = getComputedStyle(document.documentElement), C = e => (g.getPropertyValue(e) || "").trim(), F = (getComputedStyle(document.body).fontFamily || "sans-serif"), W = 1080, P = 72, cv = document.createElement("canvas"), x = cv.getContext("2d"), L = t.split("\n"), wrap = (e, a) => {
+   x.font = a;
+   const n = e.split(" "), i = [];
+   let s = "";
+   return n.forEach((e => {
+    const t = s ? s + " " + e : e;
+    x.measureText(t).width > W - 2 * P && s ? (i.push(s), s = e) : s = t;
+   })), s && i.push(s), i;
+  }, rows = [];
+  L.forEach(((e, t) => {
+   const a = 0 === t ? `700 56px ${F}` : t >= L.length - 2 ? `400 28px ${F}` : `500 36px ${F}`;
+   wrap(e, a).forEach(((n, i) => rows.push({ t: n, f: a, h: 0 === t ? 76 : t >= L.length - 2 ? 40 : 52, gap: 0 === i ? 0 === t ? 0 : t === L.length - 2 ? 28 : 14 : 0, k: 0 === t ? "h" : t >= L.length - 2 ? "s" : "b" })));
+  }));
+  const H = P + rows.reduce(((e, t) => e + t.h + t.gap), 0) + P;
+  cv.width = W, cv.height = H, x.fillStyle = C("--panel") || "#17151D", x.fillRect(0, 0, W, H), x.fillStyle = C("--gold") || "#D8B676", x.fillRect(0, 0, W, 12);
+  let y = P;
+  rows.forEach((e => {
+   y += e.gap, x.font = e.f, x.fillStyle = "h" === e.k ? C("--ink") || "#F4EEE3" : "s" === e.k ? C("--ink-3") || "#9A9184" : C("--ink") || "#F4EEE3", x.textBaseline = "top", x.fillText(e.t, P, y), y += e.h;
+  }));
+  cv.toBlob((e => {
+   if (!e) return;
+   const t = URL.createObjectURL(e), a = document.createElement("a");
+   a.href = t, a.download = "my-card-cheat-sheet.png", document.body.appendChild(a), a.click(), a.remove(), setTimeout((() => URL.revokeObjectURL(t)), 4e3);
+  }), "image/png");
+ };
+ document.addEventListener("click", (t => {
+  if (t.target.closest("[data-cheat]")) return void csOpen();
+  if (t.target.closest("#csImg")) return void csImg();
+  if (t.target.closest("#csShare")) {
+   const e = csNow();
+   e && navigator.share && navigator.share({ text: e }).catch((() => {}));
+  }
+ }));
+ document.addEventListener("change", (t => {
+  if ("csAmt" !== t.target.id) return;
+  const a = csNow(), n = e("#csTxt"), i = e("#csWa"), r = e("#csCopy");
+  n && (n.textContent = a), i && (i.href = "https://wa.me/?text=" + encodeURIComponent(a)), r && (r.dataset.copy = a);
+ }));
  let hmNx = "";
  function ka() {
   K.home = !1;
@@ -3811,7 +3895,7 @@
   Fa(t), void zt()) : (t.innerHTML = `<h1 class="vh">Your card planner</h1>\n  ${function() {
    const e = k.held.filter((e => u[e] && !u[e].directoryOnly)), t = !!(e.length && V && V.current), a = ls(), n = Kt(), i = t ? V.current : V.best, o = i.net, c = 12 * a, d = c > 0 ? o / c : 0, p = `<ul class="brk" aria-label="What each card gives you in a year">${i.per.filter((e => e.yrSpend > 0 || e.fee > 0)).sort(((e, t) => t.net - e.net)).map((e => {
     const t = e.net - e.earn + e.fee, fee = e.fee > 0 ? "fee −" + s(e.fee) : e.waived ? "fee waived" : "no fee";
-    return `<li><button class="brk-r" type="button" data-card="${e.c.id}"><span class="brk-n">${l(e.c.short)}</span><b class="brk-v num${e.net < 0 ? " neg" : ""}">${e.net < 0 ? "−" + s(-e.net) : s(e.net)}</b><span class="brk-d"><span>Earns ${s(e.earn)}</span>${Math.abs(t) < 1 ? "" : ` · <span>bonuses ${t < 0 ? "−" : "+"}${s(Math.abs(t))}</span>`} · <span>${fee}</span></span></button></li>`;
+    return `<li><button class="brk-r" type="button" data-card="${e.c.id}"><span class="brk-n">${l(e.c.short)}</span><b class="brk-v num${e.net < 0 ? " neg" : ""}">${e.net < 0 ? "−" + s(-e.net) : s(e.net)}</b><span class="brk-d"><span>Earns ${s(e.earn)}</span>${Math.abs(t) < 1 ? "" : ` · <span>bonuses ${t < 0 ? "−" : "+"}${s(Math.abs(t))}</span>`} · <span>${fee}</span>${e.fee > 0 ? ` <span class="tag ${e.net >= 0 ? "good" : "warn"}">${e.net >= 0 ? "Worth its fee" : "Costs more than it gives"}</span>` : ""}</span></button></li>`;
    })).join("")}<li class="brk-t"><span>Total after fees</span><b class="num">${s(o)}</b></li></ul>
     <p class="small brk-note">Bonuses are spend milestones and renewal benefits. Points counted ${l(se())}. Spend past a card's monthly cap moves to your next best card. <button class="linkbtn" type="button" data-info="method">How it's worked out</button></p>`;
    const cta = k.sample || !e.length ? `<button class="btn hx-cta" type="button" data-wizard>Set up my cards</button>` : "", nb = n && n.gap > 500 ? `<button class="sheet hx-next" type="button" data-go="plan" data-gosub="build" data-hmbest><span class="hx-next-t"><span class="hx-next-k">Your next step</span><b>Earn ${s(n.gap)} more a year</b><span class="hx-next-s">with a better set of cards. See which ones</span></span><span class="hx-go" aria-hidden="true">›</span></button>` : "";
@@ -3846,8 +3930,8 @@
     const t = Object.entries(e.by).sort(((e, t) => t[1] - e[1])).map((e => e[0]))[0], a = e.v / e.amt;
     return `<li><span class="ul-c">${N(i[e.b.id] || "offline", F[e.b.id])}<span><b>${l(e.b.name)}</b><small>${t && u[t] ? "Use " + l(u[t].short) : "No card earns much here"}</small></span></span>\n      <span class="hm-rate"><b class="num">${e.v < -.04 ? r(a) : e.v > 0 ? (a < .01 ? (100 * a < .01 ? "<0.01%" : (100 * a).toFixed(2).replace(/0$/, "") + "%") : r(a)) : "—"}</b><small>${e.v < -.04 ? s(12 * e.v) + " a year, after the markup" : e.v > 0 ? s(12 * e.v) + " a year" : "often excluded"}</small></span></li>`;
    })).join("");
-   return `<section class="sheet hm-use" aria-labelledby="hmUseT"><div class="between">${ha("chart", "#0E7490", "Which card for what", "hmUseT")}<button class="more linkbtn" type="button" data-go="plan" data-gosub="route">See all</button></div>\n    <ul class="hm-ul">${o}</ul>${n.length > e ? `<p class="small" style="margin:8px 2px 0"><button class="linkbtn" type="button" data-go="plan" data-gosub="route">See all ${n.length} spend types</button></p>` : ""}</section>`;
-  }(3)}\n    ${hmNx}\n    ${vmTrip()}\n    <a class="sheet hx-all" href="#pro"><span><b>All tools and guides</b><small>Calculators, offers, lounges and more</small></span><span class="hx-go" aria-hidden="true">›</span></a>\n  </div></div>\n  `, 
+   return `<section class="sheet hm-use" aria-labelledby="hmUseT"><div class="between">${ha("chart", "#0E7490", "Which card for what", "hmUseT")}<button class="more linkbtn" type="button" data-go="plan" data-gosub="route">See all</button></div>\n    <ul class="hm-ul">${o}</ul>${n.length > e || t.useHeld && !k.sample ? `<p class="small hm-use-f" style="margin:8px 2px 0">${n.length > e ? `<button class="linkbtn" type="button" data-go="plan" data-gosub="route">See all ${n.length} spend types</button>` : ""}${t.useHeld && !k.sample ? '<button class="linkbtn" type="button" data-cheat>Share as a cheat sheet</button>' : ""}</p>` : ""}</section>`;
+  }(3)}\n    ${hmNx}\n    ${vmTrip()}\n    <a class="sheet hx-all" href="#pro"><span><b>All tools and guides</b><small>Calculators, offers, lounges and more</small></span><span class="hx-go" aria-hidden="true">›</span></a>${k.sample || !csData() ? "" : '<button class="sheet hx-all hx-share" type="button" data-cheat><span><b>Share my card cheat sheet</b><small>Which card for what, as text or an image</small></span><span class="hx-go" aria-hidden="true">›</span></button>'}\n  </div></div>\n  `, 
   Fa(t), zt(), void function(t) {
    if (xa || d()) return;
    xa = !0, t.classList.add("stagger"), setTimeout((() => t.classList.remove("stagger")), 1400);
@@ -4345,7 +4429,7 @@
    }));
   }
   const c = "bank" === r ? null : p.filter((e => !e.directoryOnly)).slice().sort("value" === r ? (e, t) => (o[t.id] || 0) - (o[e.id] || 0) : (e, t) => (e.fee || 0) - (t.fee || 0) || e.name.localeCompare(t.name)), d = c ? `<div class="cgroup" data-bank="*"><h2 class="bank-h">${"value" === r ? "Best for your spend first (each card on its own, after fees)" : "Lowest annual fee first"}</h2><div class="ctiles">${c.map((e => `<div class="ctile${e.directoryOnly ? " catalogue-only" : ""}" data-tags="${cl(e)}" data-find="${l((e.name + " " + e.short + " " + e.bank).toLowerCase())}"><button class="tg" type="button" ${e.directoryOnly ? 'disabled aria-disabled="true"' : `data-held="${e.id}" aria-pressed="${k.held.includes(e.id)}"`} aria-label="${l(e.name)}${e.directoryOnly ? ", catalogue listing only, not scored" : ""}">${D(e, e.directoryOnly ? "Not scored" : "paused" === e.status ? "Closed" : "")}</button><span class="ck" aria-hidden="true">${M("check")}</span><div class="meta"><div><b>${l(e.short)}</b>${"paused" === e.status ? '<span class="tag warn">Closed to new applicants</span>' : ""}<small>${l(Va(e))}</small>${o ? `<small class="tv num">${n(o[e.id] || 0)} a year on your spend</small>` : ""}</div><button class="info" type="button" data-card="${e.id}" aria-label="About ${l(e.name)}">${M("info")}</button></div>${e.directoryOnly ? "" : `<button class="cmpk" type="button" data-cmpadd="${e.id}" aria-pressed="${(k.cmp || []).includes(e.id)}">Compare</button>`}</div>`)).join("")}</div></div>` : Da().map((e => `<div class="cgroup" data-bank="${l(e)}"><h2 class="bank-h">${l(e)}</h2><div class="ctiles">${Ha(e).map((e => `<div class="ctile${e.directoryOnly ? " catalogue-only" : ""}" data-tags="${cl(e)}" data-find="${l((e.name + " " + e.short + " " + e.bank).toLowerCase())}"><button class="tg" type="button" ${e.directoryOnly ? 'disabled aria-disabled="true"' : `data-held="${e.id}" aria-pressed="${k.held.includes(e.id)}"`} aria-label="${l(e.name)}${e.directoryOnly ? ", catalogue listing only, not scored" : ""}">${D(e, e.directoryOnly ? "Not scored" : "paused" === e.status ? "Closed" : "")}</button><span class="ck" aria-hidden="true">${M("check")}</span><div class="meta"><div><b>${l(e.short)}</b>${"paused" === e.status ? '<span class="tag warn">Closed to new applicants</span>' : ""}<small>${l(Va(e))}</small></div><button class="info" type="button" data-card="${e.id}" aria-label="About ${l(e.name)}">${M("info")}</button></div>${e.directoryOnly ? "" : `<button class="cmpk" type="button" data-cmpadd="${e.id}" aria-pressed="${(k.cmp || []).includes(e.id)}">Compare</button>`}</div>`)).join("")}</div></div>`)).join("");
-  t.innerHTML = `\n  <div class="vhd">\n    <div class="vhd-t"><h1 class="title" id="t-cards">Which cards do you have?</h1><p class="lede">${k.held.length ? k.held.length + (1 === k.held.length ? " card" : " cards") + " in your wallet. Add or remove below." : "Tap the cards you hold."}</p></div>\n    <div class="vhd-r"><span class="modeslot"></span><button class="avatar" type="button" data-settings aria-label="Menu: account, settings and shortcuts"></button></div>\n  </div>\n  <div class="wallet-strip${k.held.length ? "" : " empty"}" id="wStrip" aria-label="Your wallet">${qa()}</div>\n  ${function() {
+  t.innerHTML = `\n  <div class="vhd">\n    <div class="vhd-t"><h1 class="title" id="t-cards">Which cards do you have?</h1><p class="lede">${k.held.length ? k.held.length + (1 === k.held.length ? " card" : " cards") + " in your wallet. Add or remove below." : "Tap the cards you hold."}</p></div>\n    <div class="vhd-r"><span class="modeslot"></span><button class="avatar" type="button" data-settings aria-label="Menu: account, settings and shortcuts"></button></div>\n  </div>\n  <div class="wallet-strip${k.held.length ? "" : " empty"}" id="wStrip" aria-label="Your wallet">${qa()}</div>${wFee()}\n  ${function() {
    const e = k.held.map((e => u[e])).filter((e => e && !e.directoryOnly && e.fee && !e.relWaived));
    return e.length ? `<details class="sheet ltf-s"><summary class="ltf-sum">Any of these lifetime free?</summary><p class="sub" style="margin:8px 0">Tap a card to leave its fee out.</p>\n    <div class="chips">${e.map((e => `<button class="chip ltf-c" type="button" role="switch" data-ltf-card="${e.id}" aria-checked="${!!k.ltf[e.id]}">${M("check")}${l(e.short)}<small>${k.ltf[e.id] ? "free" : s(1.18 * e.fee)}</small></button>`)).join("")}</div></details>` : "";
   }()}\n  <h2 class="h3 add-h">${k.held.length ? "Add a card" : "Find your cards"}</h2>\n  <div class="search">${M("search", "s-ic")}<input id="cardFind" type="search" placeholder="Find a card or bank" aria-label="Find a card or bank" autocomplete="off" spellcheck="false" value="${l(k.find || "")}"></div>\n  ${k.held.length || (k.find || "").trim() ? "" : `<div class="cgroup cpop" data-bank="*pop"><h2 class="bank-h">Popular cards</h2><div class="ctiles">${wzPop().slice(0, 8).map(cTile).join("")}</div></div>`}\n  <details class="cat-all" id="catAll" ${k.held.length && !(k.find || "").trim() ? "" : "open"}><summary>Browse all ${CARDS.length} cards by bank</summary>\n  <div class="chips scroll" role="group" aria-label="Filter by bank">${i}</div>\n  <div class="chips scroll" role="group" aria-label="Filter by what you want">${ll.map((([e, t]) => `<button class="chip" type="button" data-usef="${e}" aria-pressed="${k.useF === e}">${l(t)}</button>`)).join("")}</div>\n  <div class="between" style="flex-wrap:wrap;gap:8px"><label class="small" for="cSort">Sort cards</label><select class="inp sm" id="cSort" data-csort style="max-width:260px"><option value="bank" ${"bank" === r ? "selected" : ""}>By bank</option><option value="value" ${"value" === r ? "selected" : ""}>Best for my spend</option><option value="fee" ${"fee" === r ? "selected" : ""}>Lowest fee</option></select></div>\n  <div id="cardGroups">${d}</div>\n  <p class="empty" id="cardNone" hidden>No card matches that search.</p></details>\n  ${cdBox()}\n  ${ls() > 0 && (k.cmp || []).length >= 2 ? `<p style="margin:0"><button class="btn ghost sm" type="button" data-go="plan" data-gosub="compare" id="cmpGo">Compare ${k.cmp.length} cards</button></p>` : ""}\n  ${ls() <= 0 ? `<div class="dock" id="cDock"${k.held.length ? "" : " hidden"}><div class="dk"><b id="dkN">${l(Ga())}</b>Next, enter what you spend</div>${(k.cmp || []).length >= 2 ? `<button class="btn ghost sm" type="button" data-go="plan" data-gosub="compare" id="cmpGo">Compare ${k.cmp.length}</button>` : ""}${ls() <= 0 ? '<a class="btn sm" href="#spends">Next: spending</a>' : ""}</div>` : ""}\n  ${rightsBox()}`, 
@@ -4483,6 +4567,8 @@
   t(`[data-held="${a}"].tg`).forEach((e => e.setAttribute("aria-pressed", String(k.held.includes(a)))));
   const s = e("#wStrip");
   s && (s.innerHTML = qa(), s.classList.toggle("empty", !k.held.length));
+  const wf = e("#wFee");
+  wf && (wf.outerHTML = wFee());
   const cb = e("#cdBox");
   cb && (cb.outerHTML = cdBox()), K.country = !0;
   const n = e("#dkN"), cd = e("#cDock");
@@ -4822,7 +4908,7 @@
    });
   })), d.sort(((e, t) => t.v - e.v));
   const p = a.fee ? a.relWaived ? "Waived" : "₹" + o(a.fee) + " + GST" : "None", h = a.relWaived ? "For the relationship" : a.waiver ? i(a.waiver) + " a year" : a.fee ? "No spend waiver" : "Not needed", b = "cash" === a.cur ? "Cashback" : "₹" + c.toFixed(2) + " a point", f = null != a.fx ? a.fx ? a.fx.toFixed(2).replace(/\.?0+$/, "") + "%" : "None" : "Not stated";
-  e("#cardIn").innerHTML = gt("cardT", a.name, l(a.bank) + " " + be(a)) + `<div class="cd-art">${D(a)}</div>${CG_IDS.includes(t) ? `<p style="margin:8px 0 0"><button class="btn ghost" type="button" data-cgopen="${t}">Read the full guide</button></p>` : ""}\n    <div class="switch" style="border-top:0"><div class="t">In my wallet<small>${"paused" === a.status ? "Closed to new applicants; counts only if you already hold it." : "Counts it in every answer."}</small></div><button class="tog" type="button" role="switch" data-holdtog="${t}" aria-checked="${k.held.includes(t)}" aria-label="In my wallet"></button></div>\n    <div class="facts"><div><small>Annual fee</small><b>${l(p)}</b></div><div><small>Fee waiver</small><b>${l(h)}</b></div><div><small>Value</small><b>${l(b)}</b></div><div><small>Extra charge abroad</small><b>${l(f)}</b></div></div>${fyFacts(a)}\n    ${k.held.includes(t) && a.fee && !a.relWaived ? `<div class="switch"><div class="t">I pay no annual fee on this card<small>Tick if your bank made it lifetime free, so its fee is not counted.</small></div><button class="tog" type="button" role="switch" aria-checked="${!!k.ltf[t]}" data-ltf-card="${t}" aria-label="Lifetime free for me"></button></div>` : ""}\n    ${a.optSwitch ? `<div class="switch"><div class="t">${l(a.optSwitch.t)}<small>${l(a.optSwitch.d)}</small></div><button class="tog" type="button" role="switch" aria-checked="${!(!k.opts || !k.opts[a.optSwitch.k])}" data-optcard="${a.optSwitch.k}" aria-label="${l(a.optSwitch.t)}"></button></div>` : ""}\n    <p class="opts-h">Where it pays most</p>\n    <ul class="bests">${d.slice(0, 6).map((e => `<li><span class="ic">${M(e.cat.id)}</span><span style="min-width:0"><b style="font-weight:600;font-size:14px">${l(e.cat.name)}</b><small>${l(e.t.via)}</small></span><span class="v">${r(e.v)}</span></li>`)).join("") || '<li><span></span><span class="small">No category stands out at your point values.</span><span></span></li>'}</ul>\n    ${a.perks ? `<p class="opts-h">Good to know</p><p class="p" style="margin-top:0">${l(a.perks)}</p>` : ""}\n     ${(a.notes || []).length ? `<ul class="srcs">${a.notes.map((e => `<li>${l(e)}</li>`)).join("")}</ul>` : ""}\n     ${Ls(a)}${V && k.held.includes(t) && !a.directoryOnly ? js(k.held.filter((e => e !== t)), k.held, t, null, "Show the math", 1) : ""}\n     <p style="margin:12px 0 0"><button class="btn ghost sm" type="button" data-cmpdlg="${t}">${(k.cmp || []).includes(t) ? "In comparison: open it" : "Compare with other cards"}</button></p>\n     ${k.held.includes(t) || Ls(a).includes("applyBtn") ? "" : Ss(a)}\n     ${s ? `<p class="small" style="margin-top:16px"><a href="${l(s)}" target="_blank" rel="noopener noreferrer">${l(n)}</a></p>` : ""}`, 
+  e("#cardIn").innerHTML = gt("cardT", a.name, l(a.bank) + " " + be(a)) + `<div class="cd-art">${D(a)}</div>${CG_IDS.includes(t) ? `<p style="margin:8px 0 0"><button class="btn ghost" type="button" data-cgopen="${t}">Read the full guide</button></p>` : ""}\n    <div class="switch" style="border-top:0"><div class="t">In my wallet<small>${"paused" === a.status ? "Closed to new applicants; counts only if you already hold it." : "Counts it in every answer."}</small></div><button class="tog" type="button" role="switch" data-holdtog="${t}" aria-checked="${k.held.includes(t)}" aria-label="In my wallet"></button></div>\n    <div class="facts"><div><small>Annual fee</small><b>${l(p)}</b></div><div><small>Fee waiver</small><b>${l(h)}</b></div><div><small>Value</small><b>${l(b)}</b></div><div><small>Extra charge abroad</small><b>${l(f)}</b></div></div>${cdFee(t)}${fyFacts(a)}\n    ${k.held.includes(t) && a.fee && !a.relWaived ? `<div class="switch"><div class="t">I pay no annual fee on this card<small>Tick if your bank made it lifetime free, so its fee is not counted.</small></div><button class="tog" type="button" role="switch" aria-checked="${!!k.ltf[t]}" data-ltf-card="${t}" aria-label="Lifetime free for me"></button></div>` : ""}\n    ${a.optSwitch ? `<div class="switch"><div class="t">${l(a.optSwitch.t)}<small>${l(a.optSwitch.d)}</small></div><button class="tog" type="button" role="switch" aria-checked="${!(!k.opts || !k.opts[a.optSwitch.k])}" data-optcard="${a.optSwitch.k}" aria-label="${l(a.optSwitch.t)}"></button></div>` : ""}\n    <p class="opts-h">Where it pays most</p>\n    <ul class="bests">${d.slice(0, 6).map((e => `<li><span class="ic">${M(e.cat.id)}</span><span style="min-width:0"><b style="font-weight:600;font-size:14px">${l(e.cat.name)}</b><small>${l(e.t.via)}</small></span><span class="v">${r(e.v)}</span></li>`)).join("") || '<li><span></span><span class="small">No category stands out at your point values.</span><span></span></li>'}</ul>\n    ${a.perks ? `<p class="opts-h">Good to know</p><p class="p" style="margin-top:0">${l(a.perks)}</p>` : ""}\n     ${(a.notes || []).length ? `<ul class="srcs">${a.notes.map((e => `<li>${l(e)}</li>`)).join("")}</ul>` : ""}\n     ${Ls(a)}${V && k.held.includes(t) && !a.directoryOnly ? js(k.held.filter((e => e !== t)), k.held, t, null, "Show the math", 1) : ""}\n     <p style="margin:12px 0 0"><button class="btn ghost sm" type="button" data-cmpdlg="${t}">${(k.cmp || []).includes(t) ? "In comparison: open it" : "Compare with other cards"}</button></p>\n     ${k.held.includes(t) || Ls(a).includes("applyBtn") ? "" : Ss(a)}\n     ${s ? `<p class="small" style="margin-top:16px"><a href="${l(s)}" target="_blank" rel="noopener noreferrer">${l(n)}</a></p>` : ""}`, 
   vt("cardDlg");
  }
  const Cs = new Map;
