@@ -10791,7 +10791,7 @@ const MER_GROUPS = [ [ "all", "All" ], [ "shop", "Shopping" ], [ "groc", "Grocer
   a[e] = "travel";
  })), a;
 })(), MER_POPULAR = {
- all: [ "amazon", "flipkart", "swiggy", "zomato", "mmt", "airindia", "taj", "myntra" ],
+ all: [ "amazon", "flipkart", "swiggy", "zomato", "blinkit", "bigbasket", "myntra", "uber", "bookmyshow", "airtel", "mmt", "airindia" ],
  shop: [ "amazon", "flipkart", "croma", "tatacliq", "nykaa", "reliancedigital", "apple", "ikea" ],
  groc: [ "bigbasket", "blinkit", "zepto", "instamart", "dmart", "jiomart", "amazonfresh", "reliancesmart" ],
  food: [ "swiggy", "zomato", "mcdonalds", "kfc", "dominos", "starbucks", "pizzahut", "barbequenation" ],
