@@ -27,9 +27,9 @@ t('Regalia Gold ₹199 one-off earns 0 points (5 per full ₹200)', one('regalia
 t('Regalia Gold ₹200 one-off earns 5 points', one('regalia', 'offline', 200).lines.reduce((a, l) => a + l.pts, 0) === 5, one('regalia', 'offline', 200).lines.map(l => l.pts));
 t('Swiggy BLCK ₹200 Swiggy order gets 1% (₹2), a ₹300 order 10% (₹30)', near(one('swiggyblck', 'swiggy', 200, { merchant: 'swiggy' }).val, 2, .01) && near(one('swiggyblck', 'swiggy', 300, { merchant: 'swiggy' }).val, 30, .01), [one('swiggyblck', 'swiggy', 200, { merchant: 'swiggy' }).val, one('swiggyblck', 'swiggy', 300, { merchant: 'swiggy' }).val]);
 t('PIXEL Play earns nothing under ₹100, ₹1.50 on ₹150', one('pixelplay', 'offline', 99).val === 0 && near(one('pixelplay', 'offline', 150).val, 1.5, .01), [one('pixelplay', 'offline', 99).val, one('pixelplay', 'offline', 150).val]);
-// HDFC Global Value Programme only when enrolled: 1% back on ₹6L abroad = ₹6,000
+// HDFC Global Value Programme: assumed on since Release C3 (7 Dec 2026, owner decision); the card notes say to activate it
 { const a = net(['infinia'], { intl: 50000 }), b = net(['infinia'], { intl: 50000 }, { opts: { gvp: true } });
-  t('Infinia ₹50k/mo abroad: Global Value Programme adds ₹6,000 only when ticked', near(b - a, 6000), { a, b }); }
+  t('Infinia ₹50k/mo abroad: Global Value Programme counted without a tick (C3)', near(b - a, 0), { a, b }); }
 // Someone holding 8 cards can keep all 8 and see what to add (max 9)
 { const held = ['infinia', 'millennia', 'amazonpay', 'ace', 'sbicb', 'swiggyblck', 'liveplus', 'kiwineon'];
   const st = cfg({ amazon: 12000, swiggy: 6000, dining: 8000, grocery: 10000, online: 15000, offline: 20000, upi: 10000, utilities: 5000 }, { held, mode: 'around', max: 9 });

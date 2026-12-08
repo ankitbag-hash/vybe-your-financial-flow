@@ -105,5 +105,12 @@ export const CARD_PAGE_PATHS: string[] = [
  "/creditcardplanner/card/jupiteredge.html",
  "/creditcardplanner/card/kotakcbplus.html",
  "/creditcardplanner/card/bobcashback.html",
- "/creditcardplanner/card/idfcwealth.html"
+ "/creditcardplanner/card/idfcwealth.html",
+ "/creditcardplanner/card/tiger.html",
+ "/creditcardplanner/card/ashva.html",
+ "/creditcardplanner/card/wowblack.html",
+ "/creditcardplanner/card/hellocb.html",
+ "/creditcardplanner/card/gpayflex.html",
+ "/creditcardplanner/card/kotakcbprime.html",
+ "/creditcardplanner/card/lumiere.html"
 ];

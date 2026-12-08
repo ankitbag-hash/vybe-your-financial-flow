@@ -240,3 +240,11 @@ The planner and its data stay behind the visitor pass (owner's decision, 8 Dec):
 - E6: HDFC Biz Black's 5X government rate covers income tax and GST only. Traffic challans and government fees, Passport Seva, VFS visa fees and stamp duty now earn the base 4 points per ₹200 and stay out of the 5X bucket.
 - E8: the cash-abroad comparison counts each option's currency markup, and lists "Your bank's regular debit card" (₹125 + GST a withdrawal plus 3.5% markup, per ICICI's debit card schedule of charges; HDFC and Federal charge the same) beside the zero-markup options (Niyo Global, IDFC FIRST, Scapia). ₹50,000 in two withdrawals: regular debit card ₹2,360, Niyo Global ₹998.
 - New test: tests/data_d_tests.js (8 checks).
+
+## Release F1 (8 Dec 2026, build 2026-12-08.5): new cards from the issuers' own pages
+Scored (7): IndusInd Tiger (lifetime free; yearly slabs 1/2/4/6 points per ₹100 at ₹0.40, spread evenly over the months), IDFC FIRST Ashva (5X to ₹20,000 a cycle, 10X above; 2X abroad from 26 Oct 2026; 0% markup; new currency `idfcAs`), IDFC FIRST WOW! Black (FD-backed; 4 points per ₹150; 0% markup), IDFC FIRST Hello Cashback (3% online to ₹10,000 a cycle, 5% above, ₹1,000 cap; 1% else within a ₹1,500 total cap), Google Pay Flex SBI Card (2/4/8 Stars per ₹500 at ₹1, 1,500 a cycle), Kotak Cashback+ Prime (5% online food, groceries, entertainment and auto dealers, 3% fuel, ₹750 a cycle; 0.5% else), RBL LUMIÈRE (4 points per ₹200 at ₹1 on travel or miles; 0% markup; ₹50,000 + GST; status gated; new currency `rblLum`).
+Catalogue only, not scored (2): Paytm AU SFB (AU and Paytm have not published the rate on other card spends or the caps) and Union Bank Nexteria (no fee or reward rates on Union Bank's page).
+Not added: Bandhan Bank's four cards (Sparks, Ignite, Flare, Lumina). Bandhan's site shows only an application form, with no fees or reward rates, so there is nothing from the issuer to build them on.
+Where an issuer lists no exclusions, each card's notes say what the planner assumes. Card images are not added yet; these cards show the drawn card.
+- Seeded set-ups (split/seed_cfgs.json) now carry the two new currencies, so first-load searches still come from the seed.
+- tests/golden_releaseF1.js (24 checks). tests/golden_releaseD.js: the Global Value Programme check now expects it counted without a tick, as decided in Release C3.

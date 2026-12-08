@@ -8464,6 +8464,109 @@ CARDS.push({
  ELIG.idfcwealth = "Annual income of ₹36 lakh or more (IDFC page).";
  ELIG.bobcashback = "Age 25–55 (BOBCARD page); income figure not shown on the page.";
 })();
+
+/* Release F1, 8 Dec 2026: new cards from the issuers' own pages (checked 7–8 Dec 2026). Where an issuer does not list an
+   exclusion, the planner assumes the usual ones (fuel, rent, government and education earn nothing) and says so in the
+   card's notes. Ranked cards carry full rules; cards whose issuers have not published reward rates go to the catalogue
+   below, not scored. */
+(() => {
+ CUR.idfcAs = { label: "IDFC FIRST Ashva points", who: "Ashva", simple: .25, savvy: .4, max: .4, how: "₹0.40 a point on flights and hotels in the IDFC app; ₹0.25 on vouchers, products and pay with points" };
+ CUR.rblLum = { label: "LUMIÈRE points", who: "RBL LUMIÈRE", simple: 1, savvy: 1, max: 1, how: "₹1 a point on flights, hotels and 1:1 miles transfers; points cannot be taken as cash" };
+ const ALL = [ "amazon", "flipkart", "online", "electronics", "swiggy", "zomato", "dining", "grocery", "offline", "medical", "transport", "subscriptions", "flights", "hotels", "jewel", "utilities", "telecom", "insurance", "rail" ];
+ const put = (cats, rule) => Object.fromEntries(cats.map((c => [ c, [ Object.assign({}, rule) ] ])));
+ // IndusInd Tiger: annual slabs 1, 2, 4 and 6 points per ₹100 (at ₹1L, ₹2.5L and ₹5L a year), 1 point = ₹0.40 as cash.
+ // The planner spreads the yearly slabs evenly over the months (₹8,333, ₹20,833 and ₹41,667 a month).
+ const tg = { r: 2.4, prog: "all", via: "Annual slabs: 1 point per ₹100 to ₹1L a year, 2 to ₹2.5L, 4 to ₹5L, then 6 (₹0.40 a point as cash)" };
+ CARDS.push({
+  id: "tiger", name: "IndusInd Tiger", short: "Tiger", bank: "IndusInd", cur: "cash", fee: 0, status: "open", a: "#e87722", b: "#2a1203", fx: 1.77,
+  progressiveCashback: { cats: ALL.concat("intl"), tiers: [ { upto: 8333, rate: .004 }, { upto: 20833, rate: .008 }, { upto: 41667, rate: .016 }, { upto: Infinity, rate: .024 } ] },
+  r: Object.assign(put(ALL, tg), { intl: [ Object.assign({}, tg, { fx: 1, wv: 1, via: tg.via + "; 1.5% + GST markup abroad" }) ] }),
+  intlSrc: "issuer",
+  perks: "Lifetime free; 2 domestic lounge visits a quarter and 2 international (Priority Pass) a year; 1 golf round a quarter; a BookMyShow ticket up to ₹500 every six months; 1% fuel surcharge waiver on ₹400–₹4,000",
+  notes: [ "Co-branded with Tiger Fintech (Bajaj Capital group). Slabs are on yearly spend; the planner spreads them evenly over the months, so a lumpy year can earn a little more or less.", "Points are counted at ₹0.40 each as cash credit, up to 5,000 points a month; airline transfers can be worth more.", "IndusInd's page does not list exclusions; the planner assumes fuel, rent, government and education earn nothing." ],
+  source: "https://www.indusind.bank.in/in/en/personal/cards/credit-card/tiger-credit-card.html", checked: "2026-12-08"
+ });
+ // IDFC FIRST Ashva: 1 point per ₹150 base; 5X to ₹20,000 a cycle, 10X above; 3X rent, education, government; 1X insurance,
+ // utilities, railways; fuel nothing; 2X abroad from 26 Oct 2026; 0% markup.
+ const as10 = { r: 20 / 3, prog: "all", via: "5X to ₹20,000 a cycle, 10X above (1 point per ₹150 base)" };
+ const AS = [ "amazon", "flipkart", "online", "electronics", "swiggy", "zomato", "dining", "grocery", "offline", "medical", "transport", "subscriptions", "flights", "hotels", "jewel", "telecom" ];
+ CARDS.push({
+  id: "ashva", name: "IDFC FIRST Ashva", short: "Ashva", bank: "IDFC FIRST", cur: "idfcAs", fee: 2999, status: "open", a: "#6b4f2a", b: "#1c140b", fx: 0,
+  progressiveCashback: { cats: AS, tiers: [ { upto: 2e4, rate: 10 / 3 / 100 }, { upto: Infinity, rate: 20 / 3 / 100 } ] },
+  r: Object.assign(put(AS, as10), put([ "rent", "education", "govt" ], { r: 2, via: "3X on rent, education and government" }), put([ "insurance", "utilities", "rail" ], { r: 2 / 3, via: "1X on insurance, utilities and railways" }), {
+   intl: [ { r: 4 / 3, fx: 1, via: "2X abroad from 26 Oct 2026 (was 5X); 0% markup" } ]
+  }),
+  intlSrc: "issuer",
+  ms: [ { at: 8e5, cash: 1875, label: "7,500 points on ₹8L spend in the card year (₹3,000 on IDFC travel, ₹1,875 on vouchers)" } ],
+  perks: "Metal; 0% forex (1% + GST on cash withdrawn abroad); 4 domestic and 2 international lounge visits a quarter and 4 railway lounge visits a quarter, each after ₹20,000 spend the month before; up to 2 golf rounds a month; District movie buy-one-get-one up to ₹400 twice a month",
+  notes: [ "Fee ₹2,999 + GST a year with no waiver; IDFC gives up to 7,500 points for the joining fee and 7,500 points for ₹8L spend in a year.", "Points count only on spends up to your credit limit each cycle (from 18 Jun 2026). Fuel, EMI and cash earn nothing.", "Hotel and flight bookings in the IDFC app earn extra bonus points (30X hotels, 15X flights), not counted here." ],
+  source: "https://www.idfcfirst.bank.in/credit-card/metal-credit-card/ashva", checked: "2026-12-08"
+ });
+ // IDFC FIRST WOW! Black: FD-backed; up to 4 points per ₹150; 1X on insurance, utilities, railways; 0% markup.
+ CARDS.push({
+  id: "wowblack", name: "IDFC FIRST WOW! Black", short: "WOW! Black", bank: "IDFC FIRST", cur: "idfcStd", fee: 750, waiver: 15e4, status: "open", a: "#1c1c1c", b: "#000000", fx: 0,
+  r: Object.assign(put([ "amazon", "flipkart", "online", "electronics", "swiggy", "zomato", "dining", "grocery", "offline", "medical", "transport", "subscriptions", "flights", "hotels", "jewel", "telecom" ], { r: 8 / 3, via: "4 points per ₹150" }), put([ "insurance", "utilities", "rail" ], { r: 2 / 3, via: "1X on insurance, utilities and railways" }), {
+   intl: [ { r: 8 / 3, fx: 1, via: "4 points per ₹150 abroad; 0% markup" } ]
+  }),
+  intlSrc: "issuer",
+  perks: "Backed by a fixed deposit (no income proof); 1 domestic lounge visit a quarter after ₹20,000 monthly spend; 0% forex",
+  notes: [ "A secured card: the limit is set by your IDFC fixed deposit.", "IDFC's page shows travel bonuses for flights and hotels booked in its app, but its layout is unclear about the rate, so they are not counted.", "Fuel, EMI and cash withdrawals earn nothing." ],
+  source: "https://www.idfcfirst.bank.in/credit-card/wow", checked: "2026-12-08"
+ });
+ // IDFC FIRST Hello Cashback: online 3% to ₹10,000 a cycle, 5% above (₹1,000 cap); 1% offline and essentials; ₹1,500 total cap.
+ const hcOn = { r: 5, prog: "online", via: "3% on online spends to ₹10,000 a cycle, 5% above; ₹1,000 cap" }, hc1 = { r: 1, p: { HC: 1 }, via: "1% (₹1,500 total cap a cycle)" };
+ const HO = [ "amazon", "flipkart", "online", "electronics", "swiggy", "zomato", "flights", "hotels", "subscriptions" ];
+ CARDS.push({
+  id: "hellocb", name: "IDFC FIRST Hello Cashback", short: "Hello Cashback", bank: "IDFC FIRST", cur: "cash", fee: 1e3, waiver: 2e5, status: "open", a: "#ff6b35", b: "#3a1405", fx: 0,
+  progressiveCashback: { cats: HO, tiers: [ { upto: 1e4, rate: .03 }, { upto: Infinity, rate: .05 } ], cap: 1e3 },
+  pools: { HC: { cap: 500, label: "1% spends: what is left of the ₹1,500 total cap after the ₹1,000 online cap" } },
+  r: Object.assign(put(HO, hcOn), put([ "dining", "grocery", "offline", "medical", "transport", "jewel", "utilities", "telecom", "insurance", "education", "rent", "govt", "rail" ], hc1), {
+   intl: [ { r: 1, fx: 1, p: { HC: 1 }, via: "1% abroad; 0% markup (IDFC's September 2026 letter: zero markup on all its credit cards)" } ]
+  }),
+  intlSrc: "issuer",
+  perks: "1% fuel surcharge reversal up to ₹100 a cycle; roadside assistance; interest-free cash withdrawal for up to 45 days at ₹199 + GST",
+  notes: [ "Annual fee ₹1,000 + GST (₹0 joining for now); ₹1,000 reversed on ₹2L spend in the year, ₹500 on ₹1–2L.", "The ₹1,000 online cap and the ₹1,500 total cap share one cycle; the planner gives the 1% spends what is left after a full online cap, so it can undercount when online spend is low.", "Fuel, EMI, cash and UPI through other apps earn nothing; UPI in the IDFC app earns 1%. Travel booked in the IDFC app earns 1% extra (not counted)." ],
+  source: "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/pdf/Hello-Cashback-Terms-and-Conditions.pdf", checked: "2026-12-08"
+ });
+ // Google Pay Flex SBI Card: 2 Stars per ₹500 (₹1 each) after ₹100 spend the cycle before; 4 above ₹15,000 a cycle, 8 above ₹30,000.
+ const FX = ALL.filter((c => ![ "jewel", "insurance" ].includes(c))).concat("fuel");
+ const fxr = { r: 1.6, prog: "all", via: "2 Stars per ₹500 (₹1 each), 4 above ₹15,000 a cycle, 8 above ₹30,000; 1,500 Stars a cycle" };
+ CARDS.push({
+  id: "gpayflex", name: "Google Pay Flex SBI Card", short: "GPay Flex", bank: "SBI", cur: "cash", fee: 499, waiver: 1e5, status: "open", a: "#1a73e8", b: "#0b2a5c", fx: 4.13,
+  progressiveCashback: { cats: FX, tiers: [ { upto: 15e3, rate: .004 }, { upto: 3e4, rate: .008 }, { upto: Infinity, rate: .016 } ], cap: 1500 },
+  r: Object.assign(put(FX, fxr), { intl: [ { r: .4, fx: 1, via: "Stars abroad at the base rate; 3.5% + GST markup (SBI Card's standard charge)" } ] }),
+  intlSrc: "terms",
+  perks: "Welcome Stars worth ₹1,000; RuPay variant works on UPI; Stars redeem instantly in Google Pay",
+  notes: [ "SBI Card's launch note says spends above ₹15,000 and ₹30,000 a cycle earn 'up to' 4 and 8 Stars per ₹500; the planner counts the higher rates only on the spend above each level.", "Fuel earns Stars on this card. SBI Card's page does not list other exclusions; review sites list rent, government, education, jewellery, insurance, wallets, EMI and UPI as earning nothing, and the planner follows them." ],
+  source: "https://www.sbicard.com/en/personal/credit-cards/google-pay-flex-sbicard.html", checked: "2026-12-08"
+ });
+ // Kotak Cashback+ Prime: 5% online grocery, food delivery, entertainment and auto dealers; 3% fuel; 750 a cycle; 0.5% others.
+ const kp = (r, via) => [ { r: r, p: { KP: r }, via: via } ], half = { r: .5, via: "0.5% on other eligible spends" };
+ CARDS.push({
+  id: "kotakcbprime", name: "Kotak Cashback+ Prime", short: "Cashback+ Prime", bank: "Kotak", cur: "cash", fee: 750, waiver: 2e5, status: "open", a: "#8a0f14", b: "#2a0406", fx: 4.13,
+  pools: { KP: { cap: 750, label: "5% and 3% together, 750 points (₹750) a cycle" } },
+  r: {
+   swiggy: kp(5, "5% on online food delivery and groceries"), zomato: kp(5, "5% on online food delivery and groceries"),
+   subscriptions: kp(5, "5% on online entertainment"), car: kp(5, "5% at auto dealers"), fuel: kp(3, "3% on fuel"),
+   amazon: [ half ], flipkart: [ half ], online: [ half ], electronics: [ half ], dining: [ half ], grocery: [ half ], offline: [ half ], medical: [ half ],
+   transport: [ half ], flights: [ half ], hotels: [ half ], rail: [ half ], jewel: [ half ], insurance: [ { r: .5, cap: 25e3, via: "0.5% on insurance, up to ₹25,000 a cycle" } ],
+   intl: [ { r: .5, fx: 1, wv: 1, via: "0.5% abroad; 3.5% + GST markup (Kotak's standard charge)" } ]
+  },
+  intlSrc: "terms",
+  perks: "1% fuel surcharge waiver on ₹500–₹4,000 (up to ₹3,500 a year)",
+  notes: [ "The 5% and 3% share one cap of 750 points (₹750) a cycle. Rent, utilities, education, government, wallets and EMI earn nothing (Kotak page).", "Auto dealer spends count at 5% within the same cap, so a car down payment uses up the cap quickly." ],
+  source: "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-cashback-plus-prime-credit-card.html", checked: "2026-12-08"
+ });
+ // RBL LUMIÈRE: 4 points per ₹200 (₹1 each on travel or miles), 0% markup, unlimited lounges; ₹50,000 + GST a year.
+ CARDS.push({
+  id: "lumiere", name: "RBL LUMIÈRE", short: "LUMIÈRE", bank: "RBL", cur: "rblLum", fee: 5e4, status: "gated", a: "#3b3b3b", b: "#0c0c0c", fx: 0,
+  r: Object.assign(put(ALL.concat("rent", "education", "govt"), { r: 2, via: "4 points per ₹200 (₹1 each on flights, hotels or miles)" }), { intl: [ { r: 2, fx: 1, via: "4 points per ₹200 abroad; 0% markup" } ] }),
+  intlSrc: "issuer",
+  perks: "Metal, by application; unlimited domestic and international lounges with 10 guest visits each a year; Club Marriott or ITC Culinaire; welcome e-gift card worth ₹30,000; three free add-on cards",
+  notes: [ "RBL's terms list no exclusions; the planner counts every spend at 4 points per ₹200.", "Purchases on the LUMIÈRE portal earn 20 points per ₹200 (not counted).", "₹50,000 + GST a year; RBL mentions a relationship-based waiver without publishing its terms." ],
+  source: "https://webassets.rbl.bank.in/document/credit-cards/tnc-lumiere-credit-card.pdf", checked: "2026-12-08"
+ });
+})();
 const DIRECTORY = [];
 
 (() => {
@@ -15337,6 +15440,32 @@ const TG_NET = [ [ "vinf", "Visa Infinite" ], [ "vsig", "Visa Signature" ], [ "v
   // 7 Dec 2026: the Global Value Programme is assumed on; the card shows a note to activate it.
   (c.r.intl || []).some((r => /Global Value Programme/.test(r.via || ""))) && (c.notes = (c.notes || []).concat("Abroad figures assume HDFC's Global Value Programme is active: activate it before you travel (₹199 + GST a year) for 1% back on spends abroad, up to ₹1,000 a cycle."));
  }));
+})();
+
+/* Release F1: catalogue entries (issuers have not published reward rates) and table entries for the new cards */
+(() => {
+ DIRECTORY.push({
+  id: "paytmau", name: "Paytm AU SFB Credit Card", short: "Paytm AU", bank: "AU", cur: "cash", fee: 0, status: "open", a: "#00baf2", b: "#002e6e", fx: 4.13, directoryOnly: !0, r: {},
+  perks: "Lifetime free RuPay card; up to 2% on Paytm UPI, 5% on Paytm Travel and Paytm Gold, 1% on recharges and bills; up to 12 family lounge visits a year (up to 4 people a visit) on round trips of ₹5,000+ booked on Paytm",
+  notes: [ "Not scored: AU and Paytm have not published the rate on other card spends or the monthly caps. 1 point = ₹1 in Paytm Gold, ₹0.50 otherwise.", "Forex markup up to 3.5% + GST." ],
+  source: "https://paytm.com/loans-credit-cards/credit-cards/ausfb/", checked: "2026-12-08"
+ }, {
+  id: "nexteria", name: "Union Bank Nexteria", short: "Nexteria", bank: "Union Bank", cur: "cash", fee: 0, status: "open", a: "#1d3c78", b: "#08142c", directoryOnly: !0, r: {},
+  perks: "Union Bank's first metal card, on RuPay Ekaa: unlimited domestic and international lounge visits for the cardholder and 2 family visits a quarter (cardholder plus 3); 4 golf rounds a year",
+  notes: [ "Not scored: Union Bank's page does not show the fee or the reward rates." ],
+  source: "https://www.unionbankofindia.bank.in/en/details/nexteria-credit-card", checked: "2026-12-08"
+ });
+ const has = id => CARDS.some((c => c.id === id));
+ has("tiger") && LOUNGES.push({ card: "tiger", dom: "2 a quarter", intl: "2 a year (Priority Pass)", guest: "None", rule: "No spend condition published" });
+ has("ashva") && LOUNGES.push({ card: "ashva", dom: "4 a quarter", intl: "2 a quarter (DreamFolks)", guest: "None", rule: "₹20,000 spend in a calendar month opens the next month's visits; 4 railway lounge visits a quarter on the same condition" });
+ has("wowblack") && LOUNGES.push({ card: "wowblack", dom: "1 a quarter", intl: "None", guest: "None", rule: "₹20,000 spend in the month" });
+ has("lumiere") && LOUNGES.push({ card: "lumiere", dom: "Unlimited", intl: "Unlimited", guest: "10 a year in India and 10 abroad", rule: "No spend condition; turn on international use before visiting lounges abroad" });
+ ELIG.tiger = "IndusInd and Tiger Fintech decide eligibility; no income figure published.";
+ ELIG.hellocb = "IDFC FIRST page: interest-free cash withdrawals; check IDFC for income or fixed-deposit terms.";
+ ELIG.wowblack = "Backed by an IDFC FIRST fixed deposit; no income proof needed.";
+ ELIG.lumiere = "By application on RBL's site; no income figure published.";
+ REDEEM.idfcAs = [ [ "Flights and hotels in the IDFC app", "", "0.40", "" ], [ "Vouchers, products, pay with points", "", "0.25", "" ] ];
+ REDEEM.rblLum = [ [ "Flights, hotels or 1:1 miles", "", "1.00", "Not convertible to cash" ] ];
 })();
 
 /* Release E: lounge and eligibility entries for the new cards (these tables are defined after the card list) */
