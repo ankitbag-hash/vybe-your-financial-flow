@@ -140,6 +140,10 @@
    indusPioneer: !1,
    business: !1
   },
+  // 9 Dec: gates switched on from the eligibility answers (gateAuto) and switches the person set by hand (gateUser)
+  gateAuto: {},
+  gateUser: {},
+  gateSig: "",
   mode: "around",
   max: 5,
   maxSet: 0,
@@ -885,7 +889,43 @@
   }));
  }
  let lastOk = 1;
+ // 9 Dec (owner): invite and banking-relationship cards are switched on from the eligibility answers instead of
+ // asking people to mark themselves eligible. Income-tested cards (Diners Black, Infinia by invite) go in when the
+ // income meets the bank's figure. Relationship cards (HSBC Premier, Emeralde Private, Magnus Burgundy, Pioneer) need
+ // money or salary moved to that bank, so at most two go in: one paid for by the money kept with one bank, one by
+ // the salary credit, picking the ones that add most. A switch the person set by hand always wins.
+ function vmAutoGates() {
+  try {
+   const p = k.elig || {}, sig = JSON.stringify([ p.work, p.inc, p.rel, p.city, p.score, k.held.slice().sort() ]);
+   if (k.gateSig === sig) return;
+   const user = k.gateUser || {}, prev = k.gateAuto || {}, auto = {};
+   if (Za()) {
+    const inc = +p.inc, rel = +p.rel, sal = "sal" === p.work || "gov" === p.work, cand = [];
+    // a gate the person switched by hand is left to them and does not use up a route
+    Ka.filter((x => x.gate && !(x.gate in user) && u[x.id] && !u[x.id].directoryOnly)).forEach((x => {
+     const st = Qa(x);
+     "yes" === st || "invite" === st && x.inc ? auto[x.gate] = "inc" : ("bank" === st || "invite" === st) && cand.push(x);
+    }));
+    if (cand.length) {
+     const base = k.held.filter((id => u[id] && !u[id].directoryOnly)), sc = ENG.scorer(k), b0 = base.length ? sc(base) : 0;
+     let ra = !0, rs = !0;
+     cand.map((x => ({
+      x: x,
+      v: sc(base.concat(x.id)) - b0,
+      a: null != x.rel && rel >= x.rel,
+      s: null != x.salM && sal && inc >= x.salM
+     }))).filter((o => o.v > 0)).sort(((a, b) => b.v - a.v)).forEach((o => {
+      if (auto[o.x.gate]) return;
+      o.a && ra ? (ra = !1, auto[o.x.gate] = "rel") : o.s && rs && (rs = !1, auto[o.x.gate] = "sal");
+     }));
+    }
+   }
+   for (const g in GATES) g in user || (auto[g] ? k.gates[g] = !0 : prev[g] && (k.gates[g] = !1));
+   k.gateAuto = auto, k.gateSig = sig;
+  } catch (x) {}
+ }
  function ue(e, quiet) {
+  vmAutoGates();
   const t = ++pe, a = JSON.parse(JSON.stringify(k)), fk = fKey(a), hit = fk && fGet(fk), 
   // speed (6 Dec): a spend change re-scores the last ranking straight away; the server's fresh search then refines it in place
   prov = !hit && !quiet && !!lastF && !!V && lastFIn === fIn(a);
@@ -929,7 +969,7 @@
   })), t;
  }
  function be(e) {
-  return e.directoryOnly ? '<span class="tag warn">Catalogue only · not scored</span>' : k.held.includes(e.id) ? '<span class="tag good">You hold it</span>' : "paused" === e.status ? '<span class="tag warn">Closed to new applicants</span>' : "gated" === e.status ? k.gates[e.gate] ? '<span class="tag good">Marked as eligible</span>' : `<span class="tag warn">Needs ${l(GATES[e.gate].need || GATES[e.gate].label)}</span>` : '<span class="tag">Open to apply</span>';
+  return e.directoryOnly ? '<span class="tag warn">Catalogue only · not scored</span>' : k.held.includes(e.id) ? '<span class="tag good">You hold it</span>' : "paused" === e.status ? '<span class="tag warn">Closed to new applicants</span>' : "gated" === e.status ? k.gates[e.gate] ? (k.gateAuto || {})[e.gate] && !(e.gate in (k.gateUser || {})) ? "inc" === k.gateAuto[e.gate] ? '<span class="tag good">Likely, from your answers</span>' : `<span class="tag warn">Needs ${l(GATES[e.gate].need || GATES[e.gate].label)}</span>` : '<span class="tag good">Marked as eligible</span>' : `<span class="tag warn">Needs ${l(GATES[e.gate].need || GATES[e.gate].label)}</span>` : '<span class="tag">Open to apply</span>';
  }
  const fe = e => Math.max(0, +k.spend[e] || 0), ve = e => Object.keys(e.cats).reduce(((e, t) => e + fe(t)), 0);
  function ye(e, t) {
@@ -4517,7 +4557,7 @@
   return e.sort(((e, a) => t[e.st] - t[a.st])), `<ul class="elig-l">${e.map((({e: e, c: t, st: a}) => {
    const [s, n] = Ja[a];
    return `<li><div class="elig-h"><button type="button" class="linkbtn" data-card="${t.id}">${l(t.name)}</button><span class="tag ${n}">${l("bank" === a ? s + " " + e.bank : s)}</span></div><p class="small" style="margin:2px 0 0">${l(e.need)}.</p>${pfWhy(t, 1)}${e.gate ? `<div class="switch sm"><div class="t">Show in my suggestions</div><button class="tog" type="button" role="switch" data-egate="${e.gate}" aria-checked="${!!k.gates[e.gate]}" aria-label="Show ${l(t.short)} in my suggestions"></button></div>` : ""}</li>`;
-  })).join("")}</ul>\n    <p class="small" style="margin:8px 0 0">These are estimates from the banks' published rules (checked November 2026). They are not an approval: the bank decides, and also looks at your credit score, existing cards and other loans.</p>${fitAll()}`;
+  })).join("")}</ul>\n    <p class="small" style="margin:8px 0 0">Cards you are likely to get are switched on from your answers. Cards that need a banking relationship are switched on for the ones that add most: one paid for by the money you keep with one bank, one by your salary credit. Switch any off if you would not move money or salary.</p><p class="small" style="margin:8px 0 0">These are estimates from the banks' published rules (checked November 2026). They are not an approval: the bank decides, and also looks at your credit score, existing cards and other loans.</p>${fitAll()}`;
  }
  function es() {
   k.eligSeen = 1, S(), e("#secIn").innerHTML = gt("secT", "Which cards can I get?", "Five quick questions, all optional. Nothing is shared with any bank.") + `<div id="eligBody">${function() {
@@ -4562,7 +4602,9 @@
   const n = a.target.closest("[data-egate]");
   if (n) {
    const e = n.dataset.egate;
-   k.gates[e] = !k.gates[e], t(`[data-egate="${e}"],[data-gate="${e}"]`).forEach((t => t.setAttribute("aria-checked", String(!!k.gates[e])))), 
+   k.gates[e] = !k.gates[e], k.gateUser = Object.assign({}, k.gateUser, {
+    [e]: k.gates[e]
+   }), t(`[data-egate="${e}"],[data-gate="${e}"]`).forEach((t => t.setAttribute("aria-checked", String(!!k.gates[e])))), 
    Ae.clear(), Me = "", Ee(), K.spends = !0, K.cards = !0, S(), rs();
   }
  }));
@@ -5179,6 +5221,7 @@
   return ENG.hasProf(k.elig) ? `<p class="note pf-n">Showing cards that fit: ${l(profSum())}. <button class="linkbtn" type="button" data-eligopen>Change</button></p>` : `<button class="pf-btn" type="button" data-eligopen><span aria-hidden="true">🎯</span><span><b>Hide cards you can't get</b><small>Add your income, city and credit score. About 30 seconds.</small></span><span class="pf-go" aria-hidden="true">›</span></button>`;
  }
  function profChanged() {
+  k.gateSig = "", vmAutoGates(), t("[data-egate]").forEach((x => x.setAttribute("aria-checked", String(!!k.gates[x.dataset.egate])))), 
   Ae.clear(), Me = "", Ee(), K.spends = !0, K.cards = !0, K.plan = !0, K.build = !0, K.home = !0, S(), rs();
  }
  document.addEventListener("change", (e => {
@@ -5421,7 +5464,7 @@
       const nw = t.per.filter((e => !k.held.includes(e.c.id) && (e.yrSpend > 0 || e.marg > 0)));
       return nw.length ? `<div class="sugg" role="list" aria-label="Cards to get">${nw.map((e => {
        const c = e.c, ok = ENG.eligible(k, c), ap = ok && xs(c) ? `<a class="btn sm" href="${l(REF[c.id])}" target="_blank" rel="sponsored noopener noreferrer" aria-label="Apply for ${l(c.name)}">Apply</a>` : ok && "open" === c.status && /^https:\/\//.test(c.source || "") ? `<a class="btn sm ghost" href="${l(c.source)}" target="_blank" rel="noopener noreferrer" aria-label="${l(c.name)} on the bank's site">Bank's page</a>` : !ok && c.gate && GATES[c.gate] ? `<span class="tag warn">Needs ${l(GATES[c.gate].need || GATES[c.gate].label)}</span>` : "";
-       return `<div class="sugg-i" role="listitem"><div class="sugg-t"><b>${gLink(c)}</b><span class="small num">${e.marg > 0 ? n(e.marg) + " a year" : ""}${c.fee && !c.relWaived ? " · fee " + s(1.18 * c.fee) : " · no fee"}</span></div><div class="sugg-b">${ap}<button class="btn ghost sm" type="button" data-card="${c.id}">More details</button></div></div>`;
+       return `<div class="sugg-i" role="listitem"><div class="sugg-t"><b>${gLink(c)}</b><span class="small num">${e.marg > 0 ? n(e.marg) + " a year" : ""}${c.fee && !c.relWaived ? " · fee " + s(1.18 * c.fee) : " · no fee"}</span>${ok && c.gate && GATES[c.gate] ? `<span class="small sugg-g">${l(((Ka.find((x => x.id === c.id)) || {}).need || GATES[c.gate].label + ": " + GATES[c.gate].d).replace(/\.?$/, "."))}</span>` : ""}</div><div class="sugg-b">${ap}<button class="btn ghost sm" type="button" data-card="${c.id}">More details</button></div></div>`;
       })).join("")}</div>` : "";
      })()}\n    <div class="hero-ctrl">${k.held.length ? '<a class="btn ghost sm" href="#cards">Edit cards</a>' : '<a class="btn sm" href="#cards">Add the cards I have</a>'}<a class="btn ghost sm" href="#spends">Edit spends</a></div>\n  </div>\n  ${(() => {
     // F-53 (8 Dec): one "Watch out" strip: spends nothing in the set earns on, and fees the card's own rewards do not cover
@@ -10502,7 +10545,7 @@
   };
   // speed (6 Dec): no welcome splash; the planner shows as soon as it is ready
   i = !0, requestAnimationFrame((() => setTimeout((async () => {
-   Ee();
+   Ee(), vmAutoGates(), S();
    const t = JSON.parse(JSON.stringify(k));
    let stale = !1, localBoot = null;
    {
