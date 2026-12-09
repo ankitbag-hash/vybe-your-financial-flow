@@ -6679,7 +6679,7 @@ CARDS.push({
   } ]
  }),
  perks: "₹250 Amazon voucher on the first transaction (paid cards only); 10% value back on Zomato, Blinkit and District",
- notes: [ "Since 12 Apr 2026 the 25% Airtel cashback is capped at twice, and the 10% utility cashback at once, the 1% base cashback you earn that month. The planner cannot link caps, so it assumes ₹10,000 of other spend a month: ₹200 and ₹100. With less other spend, the real caps are lower.", "Zomato and Blinkit value back goes to the partner wallet, not your card statement.", "Standard Axis exclusions assumed (fuel, rent, wallet loads, insurance, education, government, jewellery, gift cards, tolls). Apply through the Airtel Thanks app." ],
+ notes: [ "Since 12 Apr 2026 the 25% Airtel cashback is capped at twice, and the 10% utility cashback at once, the 1% base cashback you earn that month. The planner works these caps out from your other spending each month.", "Zomato and Blinkit value back goes to the partner wallet, not your card statement.", "Standard Axis exclusions assumed (fuel, rent, wallet loads, insurance, education, government, jewellery, gift cards, tolls). Apply through the Airtel Thanks app." ],
  source: "https://www.axis.bank.in/docs/default-source/default-document-library/terms-and-conditions-for-airtel-cbcc-cvp.pdf"
 }, {
  id: "myzone",
@@ -7046,11 +7046,11 @@ CARDS.push({
  cur: "au1",
  fee: 4999,
  waiver: 8e5,
- checked: "2026-11-22",
+ checked: "2026-12-09",
  status: "open",
  a: "#314d63",
  b: "#111820",
- fx: 1.17,
+ fx: 0,
  pools: {
   ZC: {
    cap: 1e3,
@@ -7073,7 +7073,7 @@ CARDS.push({
   intl: [ {
    r: 0,
    fx: 1,
-   via: "No points abroad from 1 Dec 2026 (AU notice); 0.99% + GST markup"
+   via: "No points abroad and no forex markup from 1 Dec 2026 (AU schedule of charges)"
   } ],
   utilities: [ {
    r: 1,
@@ -8142,7 +8142,7 @@ CARDS.push({
  id: "eterna",
  name: "BOB Eterna (BOBCARD)",
  short: "BOB Eterna",
- bank: "BOB",
+ bank: "BOBCARD",
  cur: "bobRP",
  fee: 2499,
  waiver: 25e4,

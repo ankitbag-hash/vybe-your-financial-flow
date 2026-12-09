@@ -25,7 +25,8 @@ const R = []; const ok = (id, c, d = '') => { R.push(!!c); console.log((c ? 'PAS
  await p.click('[data-wz-next]'); await p.waitForTimeout(4000);
  ok('D8 step 3 is one plain question', await p.evaluate(() => /What do you want your rewards for\?/.test(document.querySelector('.wz-q').textContent) && /Cash back and vouchers/.test(document.querySelector('.wz-opts').innerText)));
  const pv = await p.evaluate(() => [...document.querySelectorAll('.wz-pv')].map(e => e.textContent));
- ok('D8 every option shows a rupee preview', pv.length === 3 && pv.every(t => /^About ₹[\d,]+ a year/.test(t)), pv.join(' | '));
+ // N4 (9 Dec): the points step shows no rupee estimate any more; only the final plan has a number
+  ok('N4 the points step shows no rupee estimate', pv.length === 0 && !/₹/.test(await p.evaluate(() => document.querySelector('.wz-opts').textContent)), pv.join(' | '));
  await p.context().close();
  // a set of cards
  p = await fresh(st);

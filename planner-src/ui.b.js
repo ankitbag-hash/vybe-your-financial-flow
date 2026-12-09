@@ -114,7 +114,7 @@
   });
   Object.assign(n, {
    sbiTC: 1.2,
-   equitas: 1.2
+   equitas: 1
   });
   for (const e in CUR) a[e] = Math.max(t[e], i[e]), n[e] = Math.max(n[e], a[e]);
   let acc = !1;
@@ -680,7 +680,7 @@
    // first load and the server could not be reached: show the offline note, keep the page usable
    is = !1, document.body.classList.add("vm-offline");
    const n = document.getElementById("vmNet");
-   n && (n.hidden = !1);
+   n && (n.dataset.msg = n.dataset.msg || "Could not reach VybeMoney's server, so your best cards are not worked out yet.", n.hidden = !1);
    if (!V) {
     // a first visit with no cards or spending needs no plan: show the start page rather than the bare shell
     if (!k.held.length && ls() <= 0) {
@@ -1119,7 +1119,7 @@
   tricks: "pay",
   cats: "pay",
   deals: "pay"
- }, We = new Set([ "implement", "cats", "tricks", "route", "accelerate", "country", "cover", "cancel" ]), Ye = {
+ }, We = new Set([ "implement", "cats", "tricks", "route", "accelerate", "cover", "cancel" ]), Ye = {
   plan: "build",
   travel: "points",
   pay: "merchant"
@@ -1152,7 +1152,7 @@
   guide: [ "guide", "transfer" ],
   benefits: [ "benefits", "lounge" ],
   points: [ "points", "track" ],
-  country: [ "country", "cover", "cancel" ]
+  country: [ "country" ]
  }, Ze = {
   track: "points",
   cover: "country",
@@ -1357,7 +1357,7 @@
     const t = e(".subnav", n);
     t && t.insertAdjacentHTML("beforebegin", `<nav class="pro-crumb" aria-label="Breadcrumb"><a href="#pro">‹ Vybe Pro</a><b aria-current="page">${l(Ke[s] || "")}</b></nav>`), 
     r && (r.textContent = "Vybe Pro"), o && (o.textContent = Ke[s] || "");
-   } else Bt.everyday[a] && (r && (r.textContent = Bt.everyday[a][0]), o && (o.textContent = Bt.everyday[a][1]));
+   } else Bt.everyday[a] && (r && (r.textContent = Bt.everyday[a][0]), o && (o.textContent = "travel" === a && "country" === s ? "Plan a trip" : Bt.everyday[a][1]));
   }(a, We.has(i) ? i : s), t(".subnav button[data-sub]", r).forEach((e => e.setAttribute("aria-pressed", String(e.dataset.sub === s)))), 
   Ut(), t("[data-mod]", r).forEach((e => {
    e.hidden = !o.includes(e.dataset.mod);
@@ -1687,7 +1687,7 @@
    const s = e("#v-" + a);
    if (!s) return;
    const n = e(".kick", s), i = e("#t-" + a);
-   n && (n.textContent = t[a][0]), i && (i.textContent = t[a][1]);
+   n && (n.textContent = t[a][0]), i && (i.textContent = "travel" === a && "country" === k.sub.travel ? "Plan a trip" : t[a][1]);
   }));
  }
  window.addEventListener("resize", (() => {
@@ -4154,7 +4154,7 @@
    n.push(e));
   })))), n.slice(0, 16);
  }
- const Ea = e => [ ...e.childNodes ].filter((e => !(1 === e.nodeType && e.matches("button, .inf-b")))).map((e => e.textContent)).join("").replace(/\s+/g, " ").trim().replace(/^More detail: .*/, "More detail").slice(0, 40), Ca = [ "cards", "spends", "pay", "plan", "travel" ], Ta = {
+ const Ea = (e, n = 40) => [ ...e.childNodes ].filter((e => !(1 === e.nodeType && e.matches("button, .inf-b")))).map((e => e.textContent)).join("").replace(/\s+/g, " ").trim().replace(/^More detail: .*/, "More detail").slice(0, n), Ca = [ "cards", "spends", "pay", "plan", "travel" ], Ta = {
   home: "Home",
   cards: "Cards",
   spends: "Spending",
@@ -4202,7 +4202,7 @@
   if (innerWidth < 1280 || "home" === tt) return s && (s.hidden = !0), void a.classList.remove("has-side");
   s || (s = document.createElement("nav"), s.className = "sidenav", s.setAttribute("aria-label", "On this page"), 
   a.appendChild(s)), s.hidden = !1, a.classList.add("has-side");
-  const n = a.classList.contains("in-pro") ? [] : t(".subnav button[data-sub]", a).filter((e => !We.has(e.dataset.sub))), i = Ma(a).slice(0, 14).map((e => `<a href="#${tt}" data-jump="${e.id}">${l(e.textContent.replace(/\s+/g, " ").trim().replace(/^More detail: .*/, "More detail")).replace(/^(.{0,58}\S)\s.*$/s, (m, a) => m.length > 60 ? a.replace(/[,;:]$/, "") + "…" : m)}</a>`)).join(""), r = n.length ? `<p class="sn-h">Sections</p>${n.map((e => `<button type="button" data-sub="${e.dataset.sub}" aria-pressed="${e.getAttribute("aria-pressed")}">${l(e.textContent)}</button>${"true" === e.getAttribute("aria-pressed") && i ? `<div class="sn-in">${i}</div>` : ""}`)).join("")}` : i ? `<p class="sn-h">On this page</p><div class="sn-in">${i}</div>` : "";
+  const n = a.classList.contains("in-pro") ? [] : t(".subnav button[data-sub]", a).filter((e => !We.has(e.dataset.sub))), i = Ma(a).slice(0, 14).map((e => `<a href="#${tt}" data-jump="${e.id}">${l(Ea(e, 200)).replace(/^(.{0,58}\S)\s.*$/s, (m, a) => m.length > 60 ? a.replace(/[,;:]$/, "") + "…" : m)}</a>`)).join(""), r = n.length ? `<p class="sn-h">Sections</p>${n.map((e => `<button type="button" data-sub="${e.dataset.sub}" aria-pressed="${e.getAttribute("aria-pressed")}">${l(e.textContent)}</button>${"true" === e.getAttribute("aria-pressed") && i ? `<div class="sn-in">${i}</div>` : ""}`)).join("")}` : i ? `<p class="sn-h">On this page</p><div class="sn-in">${i}</div>` : "";
   s.innerHTML !== r && (s.innerHTML = r), s.hidden = !r, a.classList.toggle("has-side", !!r), 
   Ba();
  }
@@ -4628,7 +4628,7 @@
   const b = el.querySelector(".vtoast-u");
   b && (b.onclick = () => { el.classList.remove("on"), clearTimeout(vtT); try { undo(); } catch (x) {} });
   el.classList.remove("on"), void el.offsetWidth, el.classList.add("on"), clearTimeout(vtT), navigator.userActivation && navigator.userActivation.isActive && vmBuzz(8);
-  const hide = () => { vtT = setTimeout((() => el.classList.remove("on")), undo ? 6e3 : 3500); };
+  const hide = () => { vtT = setTimeout((() => { el.classList.remove("on"), setTimeout((() => { el.classList.contains("on") || (el.innerHTML = ""); }), 600); }), undo ? 6e3 : 3500); };
   el.onmouseenter = () => clearTimeout(vtT), el.onmouseleave = hide, el.onfocusin = () => clearTimeout(vtT), el.onfocusout = hide, hide();
  }
  function vbConfirm(o) {
@@ -7931,10 +7931,17 @@
   const t = e.target.closest("[data-acf]");
   t && (Ar.f = t.dataset.acf, Er());
  }));
- const Cr = [ [ ".hx", "Your yearly value", "What your cards earn in a year after fees. Tap View breakdown for each card." ], [ "#qPay", "Paying somewhere?", "Type the shop and amount to see which card and route gives the most back." ], [ "#rupiFab", "Ask Rupi", 'Ask anything in plain words, like "best card for Croma 20000".' ] ];
- let Tr = -1;
+ const CR0 = [ [ ".hx", "Your yearly value", "What your cards earn in a year after fees. Tap View breakdown for each card." ], [ "#qPay", "Paying somewhere?", "Type the shop and amount to see which card and route gives the most back." ], [ "#rupiFab", "Ask Rupi", 'Ask anything in plain words, like "best card for Croma 20000".' ] ];
+ let Tr = -1, Cr = CR0;
+ // F3: count only the steps that can be shown on this screen; on phones the Ask step points at the header Ask button
  function Ir() {
-  "home" === tt && (Tr = 0, Lr());
+  if ("home" !== tt) return;
+  const vis = q => {
+   const x = e(q);
+   return !!(x && x.getClientRects().length);
+  };
+  Cr = CR0.map((s => "#rupiFab" !== s[0] || vis("#rupiFab") ? s : [ ".ask-b", s[1], s[2] ])).filter((s => vis(s[0]))), 
+  Cr.length && (Tr = 0, Lr());
  }
  window.addEventListener("hashchange", (() => {
   Tr >= 0 && jr();
@@ -8261,7 +8268,7 @@
   const n = e.c, i = t ? Gr(t) : "the merchant", r = e.x.lines[0], o = e.val > .5 && e.pts ? Pr(n, e.pts) : "", c = e.vAmt && e.vAmt < a ? ` The voucher limit is ${s(e.vAmt)} a month; the rest is paid directly.` : "";
   if ("icash" === e.kind) return `<ol class="chain"><li><span class="st-k">Buy a voucher on</span><b>ICICI iShop</b> <a class="linkbtn" href="${l(VPLAT.is.url)}" target="_blank" rel="noopener noreferrer">Open</a><small>Pay by ICICI NetBanking instead of a card.</small></li><li><span class="st-k">You get</span><b>${e.d}% back as iCash, ${s(e.val)}</b><small>iCash is spent on later iShop bookings or vouchers. No card points on this route.</small></li><li><span class="st-k">Then</span><b>Pay ${l(i)} with the voucher</b></li></ol>`;
   const d = `<li><span class="st-k">Pay with</span><b>${l(n.name)}</b><small>${e.disc ? `Pay ${s(e.pay)} for ${s(e.vAmt)} of voucher. ${e.pts ? "You also get " + l(Pr(n, e.pts)) + " (base rate)." : "No card points on gift vouchers with this card."}${c}` : `${r ? l(Qr(e, t)) + ". " : ""}${o ? "You get " + l(o) + "." : ""}`}</small></li>`;
-  if ("direct" === e.kind) return `<ol class="chain">${d.replace("Pay with", "Pay " + l(i) + " directly with")}</ol>`;
+  if ("direct" === e.kind) return `<ol class="chain">${d.replace("Pay with", t ? "Pay " + l(i) + " directly with" : "Pay directly with")}</ol>`;
   if ("portal" === e.kind && e.shop) return `<ol class="chain"><li><span class="st-k">Order on</span><b>${l(e.pname)}</b><small>Place the same ${l(i)} order through the bank's ${l(e.pname)} page instead of the ${l(i)} app. Compare the price first; a higher price can cancel the extra points.</small></li>${d}</ol>`;
   if ("portal" === e.kind) return `<ol class="chain"><li><span class="st-k">Book on</span><b>${l(e.pname)}</b><small>Book the same ${t && "hotels" === t[3] ? "stay" : "ticket"} on the bank's travel portal instead of ${l(i)}. Compare the price with ${l(i)} first; a higher fare can cancel the extra points.</small></li>${d}</ol>`;
   const p = VPLAT[e.plat], u = "insta" === e.kind ? `Choose the Insta Deal: ${e.d}% off the ${l(i)} voucher instead of 5X points.` : "wh" === e.kind ? `${l(i)} voucher at ${e.d}% off.` : l(p.how);
@@ -8310,7 +8317,7 @@
       ${head.x.lines.length > 1 ? '<p class="small" style="margin:8px 0 0">Part of this goes past a monthly limit and earns less; the figure allows for that.</p>' : ""}</div>`, tv = trick ? `<div class="sheet trick"><p class="kick" style="margin:0">Small extra with a voucher</p><div class="between" style="align-items:flex-start;margin-top:4px"><div style="min-width:0"><b>${l(Xr(trick, e))} with ${l(trick.c.short)}</b><p class="small" style="margin:2px 0 0">Up to <b class="num">${s(trick.val)}</b> (${l(r(trick.val / a))}), ${l(vk(trick.c))}${"cash" !== trick.c.cur ? " at " + l(_e[Fe()]) : ""}, about <b class="pos">${n(trick.val - head.val)}</b> more.</p></div>${D(trick.c)}</div>
       <details class="tiny-more"><summary>How it works and the catch</summary>${Zr(trick, e, a)}<p class="small" style="margin:8px 0 0">${catch_(trick)}</p></details></div>` : "", av = alt ? `<div class="sheet"><p class="kick" style="margin:0">Or pay ${l(nm)} directly</p><div class="between" style="align-items:flex-start;margin-top:4px"><div style="min-width:0"><b>${l(alt.c.short)}: ${s(alt.val)}</b> <span class="small">(${l(r(alt.val / a))})</span><p class="small" style="margin:2px 0 0">No voucher to buy; earns ${s(head.val - alt.val)} less than the route above. ${l(Qr(alt, e))}.</p></div>${D(alt.c)}</div></div>` : "";
     return hv + av + tv;
-   })(), f = h.length ? `<div class="sheet"><h2 class="h3">Other options with your cards</h2><div class="opts" style="margin-top:8px">${h.map((t => `<button class="opt" type="button" data-card="${t.c.id}"><span>${D(t.c)}</span><span class="ot"><b>${"direct" === t.kind ? "Pay " + l(e ? Gr(e) : "direct") + " directly with " + l(t.c.short) : "icash" === t.kind ? l(Xr(t, e)) : l(Xr(t, e)) + " with " + l(t.c.short)}</b><small>${l(t.disc ? "Discount " + s(t.disc) + " plus card points" : "icash" === t.kind ? "Pay by ICICI NetBanking; iCash is spent on iShop" : Qr(t, e))}</small></span><span class="ov"><b class="num">${s(t.val)}</b><small>${l(r(t.val / a))} ${"cash" === t.c.cur ? "cashback" : "pts value"}</small></span></button>`)).join("")}</div></div>` : "", v = p.length ? `<div class="sheet"><div class="between"><h2 class="h3">Better with a card you don't hold</h2><span class="small">This purchase only</span></div><div class="opts" style="margin-top:8px">${p.map((t => `<button class="opt" type="button" data-card="${t.c.id}"><span>${D(t.c)}</span><span class="ot"><b>${l(t.c.name)}</b><small>${l(Xr(t, e))}. ${l(Va(t.c))}.</small>${be(t.c)}</span><span class="ov"><b class="num">${s(t.val)}</b><small>${l(r(t.val / a))}</small></span></button>`)).join("")}</div><p class="small" style="margin:8px 2px 0">Judge a new card on your whole spend; the planner weighs that after fees.</p></div>` : "", y = e ? VOUCHER_AT[e[0]] : null;
+   })(), f = h.length ? `<div class="sheet"><h2 class="h3">Other options with your cards</h2><div class="opts" style="margin-top:8px">${h.map((t => `<button class="opt" type="button" data-card="${t.c.id}"><span>${D(t.c)}</span><span class="ot"><b>${"direct" === t.kind ? (e ? "Pay " + l(Gr(e)) + " directly with " : "Pay directly with ") + l(t.c.short) : "icash" === t.kind ? l(Xr(t, e)) : l(Xr(t, e)) + " with " + l(t.c.short)}</b><small>${l(t.disc ? "Discount " + s(t.disc) + " plus card points" : "icash" === t.kind ? "Pay by ICICI NetBanking; iCash is spent on iShop" : Qr(t, e))}</small></span><span class="ov"><b class="num">${s(t.val)}</b><small>${l(r(t.val / a))} ${"cash" === t.c.cur ? "cashback" : "pts value"}</small></span></button>`)).join("")}</div></div>` : "", v = p.length ? `<div class="sheet"><div class="between"><h2 class="h3">Better with a card you don't hold</h2><span class="small">This purchase only</span></div><div class="opts" style="margin-top:8px">${p.map((t => `<button class="opt" type="button" data-card="${t.c.id}"><span>${D(t.c)}</span><span class="ot"><b>${l(t.c.name)}</b><small>${l(Xr(t, e))}. ${l(Va(t.c))}.</small>${be(t.c)}</span><span class="ov"><b class="num">${s(t.val)}</b><small>${l(r(t.val / a))}</small></span></button>`)).join("")}</div><p class="small" style="margin:8px 2px 0">Judge a new card on your whole spend; the planner weighs that after fees.</p></div>` : "", y = e ? VOUCHER_AT[e[0]] : null;
    return b + f + v + (y ? `<p class="small" style="margin:0 2px">Vouchers for ${l(Gr(e))}: ${[ y.sb ? "SmartBuy (5X points or 5% cashback" + (y.sb.d ? ", or " + y.sb.d + "% off" : "") + (y.sb.lim ? "; " + s(y.sb.lim) + " a month" : "") + ")" : "", y.is ? "iShop (" + (y.is.x ? "6X points by card" : "no bonus points") + (y.is.ic ? ", or " + y.is.ic + "% iCash by NetBanking" : "") + ")" : "", y.sw ? "Amex ShopWise (5X)" : "", y.wh ? "Woohoo (" + y.wh + "% off)" : "" ].filter(Boolean).map(l).join("; ")}. Checked 29 Oct 2026.</p>` : "");
   }(e, t, i);
   return `<div class="stack">${c}${d}<p class="small" style="margin:0 2px">Assumes this month's bonus limits are still unused, and values points ${l(se())}. Rewards depend on how the merchant's payment is coded, so a few may differ.</p>${vmPtsLine()}</div>`;
@@ -9492,7 +9499,7 @@
   if (-1 === xl) return gt("wizT", "Find my best cards", "") + `<div class="wz-promise"><div class="wz-orb" aria-hidden="true"></div><h2 class="wz-big">Get more back from every card you use.</h2><p class="wz-lead">Three questions, then your plan.</p><button class="btn wz-cta" type="button" data-wz-next>Get started</button><button class="linkbtn wz-try" type="button" data-wz-sample>Try it with a sample first</button><p class="wz-fine">About a minute. No sign-up needed.</p></div>`;
   const wsI = [ 0, 1, 1.5, 2 ].indexOf(xl), wch = [];
   k.held.length && xl > 0 && wch.push(k.held.length + (1 === k.held.length ? " card" : " cards")), ls() > 0 && xl > 1 && wch.push(i(ls()) + " a month"), xl > 1.5 && wch.push("Points: " + (Pe[Fe()] || "Easy"));
-  const e = `<div class="wz-top"><ol class="wz-seg" aria-label="Step ${wsI + 1} of 4">${[ "Your cards", "Your spending", "Your points", "Your plan" ].map(((e, t) => `<li class="${t < wsI ? "done" : t === wsI ? "on" : ""}"${t === wsI ? ' aria-current="step"' : ""}><span class="vh">${l(e)}</span></li>`)).join("")}</ol>${wch.length ? `<div class="wz-chips" aria-label="Your answers so far"><span class="wz-ck">Your plan</span>${wch.map((e => `<span class="wz-c">${l(e)}</span>`)).join("")}</div>` : ""}</div>`;
+  const e = `<div class="wz-top"><ol class="wz-seg" aria-label="${wsI < 3 ? "Question " + (wsI + 1) + " of 3" : "Your plan"}">${[ "Your cards", "Your spending", "Your points", "Your plan" ].map(((e, t) => `<li class="${t < wsI ? "done" : t === wsI ? "on" : ""}"${t === wsI ? ' aria-current="step"' : ""}><span class="vh">${l(e)}</span></li>`)).join("")}</ol>${wch.length ? `<div class="wz-chips" aria-label="Your answers so far"><span class="wz-ck">Your plan</span>${wch.map((e => `<span class="wz-c">${l(e)}</span>`)).join("")}</div>` : ""}</div>`;
   let t = "";
   if (1.5 === xl) t = `<h3 class="wz-q">What do you want your rewards for?</h3><p class="sub" style="margin:0 0 14px">This sets what your points are worth. You can change it any time.</p><div class="wz-opts" role="radiogroup" aria-label="What you want your rewards for">${Oe.map((([e, t, a]) => `<button class="wz-o" type="button" role="radio" data-wz-use="${e}" aria-checked="${Fe() === e}" aria-pressed="${Fe() === e}"><b>${l(WZ_USE[e] ? WZ_USE[e][0] : t)}</b><small>${l(WZ_USE[e] ? WZ_USE[e][1] : a)}</small>${wzPv(e)}</button>${"accor" === e && "accor" === Fe() ? `<label class="pts-acc"><input type="checkbox" data-accor ${k.accorOff ? "" : "checked"}><span>Include Accor hotel stays<small>Points moved to ALL Accor for hotel nights (HSBC, Axis and others)</small></span></label>` : ""}`)).join("")}</div>`; else if (0 === xl) {
    const e = [ ...new Set(CARDS.map((e => e.bank))) ], a = wzPop();
@@ -9578,7 +9585,7 @@
    t = `<div role="status" aria-live="polite">${e && !wzFail ? `${gauge || o}${e.list ? `<p class="lbl" style="margin:16px 0 8px">Use these cards</p>${e.list}` : ""}${V && V.best && (V.best.per || []).some((e => e.c.secured && !k.held.includes(e.c.id))) ? `<p class="small note" style="margin-top:12px">${l((V.best.per || []).filter((e => e.c.secured)).map((e => e.c.short)).join(", "))} is a secured card: the bank issues it against a fixed deposit, so you can get it without income proof or a credit history. It is a good first card to build a credit score.</p>` : ""}${nx}\n        <div class="wz-go"><button class="linkbtn" type="button" data-wz-full>See the full plan</button></div>` : ls() <= 0 ? '<p class="sub">Add your spending in the previous step to see your results.</p>' : wzFail ? '<p class="sub">We could not reach VybeMoney\'s server to work this out. Check your connection and try again.</p><div class="wz-go"><button class="btn sm" type="button" data-wz-retry>Try again</button></div>' : '<p class="sub">Working out your results…</p>'}</div>\n      <p class="small" style="margin:12px 0 0">Points counted ${l(se())}. Change it any time from the Points chip on Home.</p>`;
   }
   const a = 0 === xl ? k.held.length ? "Next: your spending" : "Next" : 1 === xl ? "Next: your points" : 1.5 === xl ? "Show my plan" : "Done", n = `<div class="wz-nav">${xl ? '<button class="btn ghost" type="button" data-wz-back>Back</button>' : ""}<button class="btn" style="flex:1" type="button" data-wz-next>${a}</button>${xl < 2 ? '<button class="linkbtn wz-skip" type="button" data-wz-skip>Skip for now</button>' : ""}</div>`;
-  return gt("wizT", "Find my best cards", xl < 2 ? "Three questions, then your plan. Rough numbers are fine." : "") + e + t + n;
+  return gt("wizT", "Find my best cards", xl < 2 ? "Three quick questions, then your plan. Rough numbers are fine." : "") + e + t + n;
  }
  function vmCashAlt(i) {
   // the headline counts points the way the visitor chose (travel by default); show the plain vouchers-or-cashback figure
@@ -9615,19 +9622,10 @@
   accor: [ "Cheaper flights and hotels", "Book on the bank's travel site, or economy seats with airline miles." ],
   both: [ "Business-class flights", "Move points to airlines for premium seats." ]
  };
+ // N4 (9 Dec): the points step no longer shows a rupee estimate; it left out milestones and could disagree with the
+ // final plan. Only the plan shows a number.
  function wzPv(u) {
-  try {
-   if (ls() <= 0) return "";
-   const ids = k.held.filter((e => u_ok(e))), set = ids.length ? ids : V && V.best ? V.best.cards.map((e => e.id)) : [];
-   if (!set.length) return "";
-   const st = JSON.parse(JSON.stringify(k));
-   "accor" === u && (st.stays = Object.assign({}, st.stays, { accor: !st.accorOff }));
-   st.use = u, st.pvTouched = 0, st.val = "portal" === u ? "easy" : "both" === u ? "savvy" : "custom", st.pv = $("portal" === u ? "easy" : "both" === u ? "savvy" : "accor", st);
-   const v = ENG.scorer(st)(set);
-   return isFinite(v) && v > 0 ? `<span class="wz-pv num">About ${s(v)} a year ${ids.length ? "with your cards" : "with the best cards for you"}</span>` : "";
-  } catch (e) {
-   return "";
-  }
+  return "";
  }
  const u_ok = e => u[e] && !u[e].directoryOnly;
  // P4 (8 Dec): "Tell Rupi in one line" in setup step 2 reads the line with Rupi's own spend reader (li) and fills the boxes
@@ -9816,7 +9814,7 @@
        S(), n.disabled = !0, n.textContent = "Working it out…";
        {
         const wi = e("#wizIn"), hv = U && k.held.length ? 12 * U.plan.total : 0;
-        wi && (wi.innerHTML = `<div class="wz-top"><ol class="wz-seg" aria-label="Step 4 of 4"><li class="done"></li><li class="done"></li><li class="done"></li><li class="on" aria-current="step"></li></ol></div><div class="wz-load" role="status" aria-live="polite"><div class="wz-orb sm" aria-hidden="true"></div><h3 class="wz-q">Building your plan…</h3><ul class="wl-steps"><li>Checking ${CARDS.filter((e => !e.directoryOnly)).length} cards against your spending</li><li>Applying monthly caps and fee waivers</li><li>Counting points ${l(se()).replace(/^at /, "at ")}</li></ul>${hv > 0 ? `<p class="sub">Your cards earn about ₹${Math.round(hv).toLocaleString("en-IN")} a year before fees. Now looking for a better set…</p>` : ""}</div>`);
+        wi && (wi.innerHTML = `<div class="wz-top"><ol class="wz-seg" aria-label="Your plan"><li class="done"></li><li class="done"></li><li class="done"></li><li class="on" aria-current="step"></li></ol></div><div class="wz-load" role="status" aria-live="polite"><div class="wz-orb sm" aria-hidden="true"></div><h3 class="wz-q">Building your plan…</h3><ul class="wl-steps"><li>Checking ${CARDS.filter((e => !e.directoryOnly)).length} cards against your spending</li><li>Applying monthly caps and fee waivers</li><li>Counting points ${l(se()).replace(/^at /, "at ")}</li></ul>${hv > 0 ? `<p class="sub">Your cards are counted. Now looking for a better set…</p>` : ""}</div>`);
        }
        wzFail = 0, ue((() => {
         wzFail = !V || !lastOk, Cl(), wzFail || track("results_seen");
