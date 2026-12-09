@@ -1,0 +1,54 @@
+/* 10 Dec (Ankit): phones get tighter boxes and spacing to match the smaller type; home hero shows a 3-card fan beside the figure. Appended by split/phone_type.py */
+@media (max-width:480px){
+:root{--tabh:66px}
+.view,.stack,#v-home .hm-m,#v-home .hm{gap:12px}
+.sheet,div.sheet,form.sheet,section.sheet,details.sheet,a.sheet,button.sheet{padding:14px!important;border-radius:18px!important}
+.sheet.flat{padding:0!important}
+.btn{min-height:44px;border-radius:14px;padding:0 16px}
+.btn.sm,a.btn.sm,button.btn.ghost,a.btn.ghost{min-height:36px;border-radius:10px;padding:0 12px}
+#v-home .hx-cta{min-height:46px!important}
+.inp,select.inp,.money,span.money,div.money{min-height:42px}
+.search input{height:46px;border-radius:14px}
+.chip,.subnav button,.wsw a,.subnav a{min-height:34px!important;padding:0 12px!important}
+.subnav,.wsw{padding:6px 12px 10px!important}
+html[data-ux]:not([data-ux=easy]) .view>.vhd{padding:12px 14px 10px!important}
+#v-home .home-top{padding:10px 14px 0!important}
+.brand{min-height:40px}
+summary{padding-top:12px!important;padding-bottom:12px!important}
+.cgroup{margin-top:14px!important}
+.ctiles,.two,.mtg{gap:12px!important}
+.gc-o{min-height:80px!important;padding:12px!important;border-radius:14px!important}
+.pf-btn{min-height:48px!important}
+.hero{padding:16px!important}
+.hero-ctrl{margin-top:14px!important}
+.wallet{margin-top:16px!important}
+.modc-h{padding:12px 14px!important}
+.qrow{margin-top:10px!important}
+.watch{padding:10px 12px!important;margin:10px 0!important}
+.tabbar{padding:8px 10px calc(8px + env(safe-area-inset-bottom,0))!important}
+.tabbar a{padding:6px 0!important;gap:2px!important}
+.tabbar a svg{width:21px;height:21px}
+}
+@media (max-width:899px){
+#v-home .hx{display:grid;grid-template-columns:minmax(0,1fr) 128px}
+#v-home .hx>*{grid-column:1/-1}
+#v-home .hx>.hx-in{grid-row:2;padding:14px 16px 18px!important}
+#v-home .hx::before{bottom:0!important;border-radius:0 0 28px 28px!important}
+#v-home .hx{padding-bottom:0!important}
+#v-home .hx>.hx-strip{grid-column:2;grid-row:2;align-self:start;position:relative;display:block!important;height:80px;overflow:visible!important;padding:0!important;margin:10px 14px 0 0;pointer-events:none;z-index:1}
+#v-home .hx-strip .art{position:absolute!important;right:0;top:6px;width:84px!important;border-radius:8px!important;box-shadow:0 10px 18px -10px rgba(20,8,18,.8);transition:transform .25s var(--ease);animation:vmFan .46s cubic-bezier(.2,.8,.2,1) both}
+#v-home .hx-strip .art:nth-child(1){transform:translate(0,14px) rotate(7deg);z-index:3}
+#v-home .hx-strip .art:nth-child(2){transform:translate(-20px,4px) rotate(-3deg);z-index:2;animation-delay:.06s}
+#v-home .hx-strip .art:nth-child(3){transform:translate(-38px,-4px) rotate(-11deg);z-index:1;animation-delay:.12s}
+#v-home .hx-strip .art:nth-child(n+4){display:none}
+#v-home .hx-k,#v-home .hx-big{padding-right:118px}
+#v-home .hx-big{font-size:clamp(28px,8.2vw,34px)!important;margin-top:2px}
+#v-home .hx-big small{font-size:13px!important}
+#v-home .hx-plain{margin-top:14px}
+}
+@keyframes vmFan{from{opacity:0;transform:translate(0,22px) rotate(0) scale(.9)}}
+@media (prefers-reduced-motion:reduce){#v-home .hx-strip .art{animation:none}}
+/* Exaggeration: an amount that cannot be read shakes once (about 6 Hz, settles in 0.4 s) */
+.money:has(input[aria-invalid=true]),input.inp[aria-invalid=true]{animation:vmShake .4s cubic-bezier(.36,.07,.19,.97)}
+@keyframes vmShake{15%{transform:translateX(-5px)}30%{transform:translateX(5px)}45%{transform:translateX(-4px)}60%{transform:translateX(3px)}75%{transform:translateX(-2px)}}
+@media (prefers-reduced-motion:reduce){.money:has(input[aria-invalid=true]),input.inp[aria-invalid=true]{animation:none}}

@@ -87,7 +87,11 @@ flush()
 extra = ('body,html[data-ux=everyday] body{font-size:14px}.app{padding-inline:12px}.view{gap:16px}.sheet{padding:16px}.btn{min-height:44px}.btn.sm{min-height:38px}'
          '.chip{min-height:36px;padding:0 12px}.subnav button{min-height:36px;padding:0 12px}.sec-h{margin-bottom:-6px}'
          '#v-home .hx-strip{gap:10px;padding-top:12px;padding-bottom:8px}#v-home .hx-strip .art{width:min(48vw,196px);border-radius:12px}')
-block = '<style id="phone-type">@media (max-width:480px){%s%s}</style>\n' % (''.join(rules), extra)
+import os
+dense = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'phone_dense.css'), encoding='utf8').read()
+dense = re.sub(r'/\*.*?\*/', '', dense, flags=re.S)
+dense = re.sub(r'\s*\n\s*', '', dense)
+block = '<style id="phone-type">@media (max-width:480px){%s%s}%s</style>\n' % (''.join(rules), extra, dense)
 i = src.rindex('</style>') + len('</style>')  # after the last stylesheet, so it wins ties
 src = src[:i] + '\n' + block.rstrip('\n') + src[i:]
 open(P, 'w', encoding='utf8').write(src)
