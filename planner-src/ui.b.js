@@ -144,6 +144,8 @@
   gateAuto: {},
   gateUser: {},
   gateSig: "",
+  noCard: 0,
+  alSeen: "",
   mode: "around",
   max: 5,
   maxSet: 0,
@@ -894,6 +896,20 @@
  // income meets the bank's figure. Relationship cards (HSBC Premier, Emeralde Private, Magnus Burgundy, Pioneer) need
  // money or salary moved to that bank, so at most two go in: one paid for by the money kept with one bank, one by
  // the salary credit, picking the ones that add most. A switch the person set by hand always wins.
+ // D20: the "checked" period comes from the card data (most cards' check dates up to the latest), not a fixed phrase
+ let chkr = "";
+ function CHKR() {
+  if (chkr) return chkr;
+  try {
+   const C = typeof CARDS !== "undefined" ? CARDS : {}, d = Object.values(C).filter((c => c && c.checked && "paused" !== c.status && !c.directoryOnly)).map((c => String(c.checked))).sort();
+   if (!d.length) return "recently";
+   const M = [ "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec" ], a = d[Math.floor(.1 * d.length)], b = d[d.length - 1], fm = x => M[+x.slice(5, 7) - 1], fy = x => x.slice(0, 4);
+   chkr = fy(a) === fy(b) ? fm(a) === fm(b) ? fm(b) + " " + fy(b) : fm(a) + "–" + fm(b) + " " + fy(b) : fm(a) + " " + fy(a) + "–" + fm(b) + " " + fy(b);
+  } catch (x) {
+   chkr = "recently";
+  }
+  return chkr;
+ }
  function vmAutoGates() {
   try {
    const p = k.elig || {}, sig = JSON.stringify([ p.work, p.inc, p.rel, p.city, p.score, k.held.slice().sort() ]);
@@ -948,7 +964,14 @@
     } catch (x) {
      console.error("plan", x);
     } finally {
-     t === pe && document.body.classList.remove("busy", "refining");
+     if (t === pe) {
+      // peak-end: when a visible update finishes, the headline figure settles once (skipped for quiet refreshes and Reduce Motion)
+      const wasBusy = document.body.classList.contains("busy") || document.body.classList.contains("refining");
+      document.body.classList.remove("busy", "refining");
+      wasBusy && !quiet && !vmRM() && document.querySelectorAll("#v-home .hx-big, .hero .big.num").forEach((x => {
+       x.classList.remove("vm-done"), void x.offsetWidth, x.classList.add("vm-done"), setTimeout((() => x.classList.remove("vm-done")), 700);
+      }));
+     }
     }
     e && e();
    }), 0))));
@@ -3668,7 +3691,9 @@
   <p class="cty-disc" data-noclamp>${l(CTY_DISC)}</p>`;
   const over = `<div class="sheet">${ctyH("🧭", "Visa, money and getting around")}<p class="small" style="margin:8px 0 0">${l(V[2])} ${l(C.sea)}</p>
   <dl class="kv wide mini" style="margin-top:12px"><dt>Visa</dt><dd>${l(C.visa)} ${tpConf(C.vc)} <a href="${C.vurl}" target="_blank" rel="noopener noreferrer">Official site</a></dd>${null != C.vf ? `<dt>Visa cost</dt><dd>${C.vf ? `About ₹${o(C.vf)} a person` : "No fee in the usual case"}${C.vn || 11500 === C.vf ? ". " + l(C.vn || "€90 Schengen fee plus the VFS service charge.") : ""}</dd>` : ""}<dt>Currency</dt><dd>${l(C.cur)}</dd><dt>Getting around</dt><dd>${l(C.go)}</dd><dt>Ride apps</dt><dd>${l(C.ride)}</dd><dt>Best months</dt><dd>${l(C.best.slice().sort(((a, b) => a - b)).map((m => ctyMon[m - 1].slice(0, 3))).join(", "))}</dd></dl></div>`;
-  out.innerHTML = `${form}${ctySum(C, S, V, who)}${over}${body}`, requestAnimationFrame((() => requestAnimationFrame(ctyAllLab)));
+  // F9: someone landing on a shared guide with no cards set up sees what this is and one next step
+  const orient = k.held.length || k.sample ? "" : `<div class="cty-orient"><p class="small"><b>VybeMoney trip guide.</b> Free, no sign-up. Add your credit cards to see what this trip would earn you.</p><button class="btn sm" type="button" data-wizard>Use my cards</button></div>`;
+  out.innerHTML = `${orient}${form}${ctySum(C, S, V, who)}${over}${body}`, requestAnimationFrame((() => requestAnimationFrame(ctyAllLab)));
  }
  document.addEventListener("change", (t => {
   const a = t.target;
@@ -3911,7 +3936,7 @@
   return `<section class="sheet hm-wal" aria-labelledby="hmWalT"><div class="between">${ha("cards", "#2563EB", "My cards", "hmWalT")}${e.length ? `<a class="more" href="#cards">View all ${e.length}</a>` : ""}</div>\n    <ul class="hm-wl">${n.map((e => `<li><button type="button" data-card="${e}" aria-label="${l(u[e].name)}">${D(u[e])}</button></li>`)).join("")}${e.length > 3 ? `<li><a class="hm-wm" href="#cards" aria-label="${e.length - 2} more cards"><b>+${e.length - 2}</b><small>more</small></a></li>` : ""}<li><a class="hm-wm add" href="#cards">${M("plus")}<small>${e.length ? "Add a card" : "Add my cards"}</small></a></li></ul>\n    ${a.length && Object.values(k.spend || {}).some((e => +e > 0)) ? `<p class="hm-drag"><span class="tag warn">${a.length} card${a.length > 1 ? "s" : ""} cost${a.length > 1 ? "" : "s"} more in fees than ${a.length > 1 ? "they earn" : "it earns"} for your spending</span> ${l(a.map((e => e.c.short)).join(", "))}. <button class="linkbtn" type="button" data-go="plan" data-gosub="build">See why</button></p>` : ""}\n    <div class="wpan-s"><span>Your spending</span><b class="num">${t > 0 ? s(t) + " a month" : "Not added"}</b><a class="small" href="#spends">${t > 0 ? "Change" : "Add"}</a></div></section>`;
  }
  const ga = () => `<section class="sheet hm-rupi d-only" aria-labelledby="hmRpT"><div class="between">${ha("chat", "#7C3AED", "Ask " + ci, "hmRpT")}<button class="more linkbtn" type="button" data-ask>Open chat</button></div><ul class="hm-rp">${ca.slice((ls(), 
- 0), 4).map((e => `<li><button type="button" data-askp="${l(e)}">${l(e)}</button></li>`)).join("")}</ul></section>`, $a = () => `<section class="hm-pts" aria-labelledby="hmPtT"><div class="sec-h"><h2 id="hmPtT">Ways to use points</h2><button class="more" type="button" data-go="travel" data-gosub="guide">See all</button></div>\n  <div class="feat hm-feat">${[ [ "transfer", "Air India Maharaja Club", "Domestic flights", "Pool HSBC, ICICI and Axis points in one account", "One-step transfer", "guide" ], [ "stay", "ALL Accor", "Hotel nights", "HSBC points move 1:1; an Accor point is worth about ₹2", "About ₹2 a point", "stay" ] ].map((([e, t, a, s, n, i]) => `<button class="scene" type="button" data-go="travel" data-gosub="${i}">${q(e)}<span class="shade"></span><span class="badge dark">${l(t)}</span><span class="txt"><b>${l(a)}</b><small>${l(s)}</small><span class="pts">${l(n)}</span></span></button>`)).join("")}</div></section>`, wa = () => '<p class="hm-trust">No bank login · No card numbers · Saved on this device · Referral fees never change the ranking · <button class="linkbtn" type="button" data-info="method">How it works</button></p>';
+ 0), 4).map((e => `<li><button type="button" data-askp="${l(e)}">${l(e)}</button></li>`)).join("")}</ul></section>`, $a = () => `<section class="hm-pts" aria-labelledby="hmPtT"><div class="sec-h"><h2 id="hmPtT">Ways to use points</h2><button class="more" type="button" data-go="travel" data-gosub="guide">See all</button></div>\n  <div class="feat hm-feat">${[ [ "transfer", "Air India Maharaja Club", "Domestic flights", "Pool HSBC, ICICI and Axis points in one account", "One-step transfer", "guide" ], [ "stay", "ALL Accor", "Hotel nights", "HSBC points move 1:1; an Accor point is worth about ₹2", "About ₹2 a point", "stay" ] ].map((([e, t, a, s, n, i]) => `<button class="scene" type="button" data-go="travel" data-gosub="${i}">${q(e)}<span class="shade"></span><span class="badge dark">${l(t)}</span><span class="txt"><b>${l(a)}</b><small>${l(s)}</small><span class="pts">${l(n)}</span></span></button>`)).join("")}</div></section>`, wa = () => '<p class="hm-trust">No bank login · No card numbers · Saved on this device · Referral fees never change the ranking · <button class="linkbtn" type="button" data-info="method">How it works</button> · <button class="linkbtn" type="button" data-yourdata>You and your data</button></p>';
  const pvTxt = c => ({ portal: "as vouchers or cashback", accor: "for flights and hotels", both: "for business-class flights", custom: c || "your way" })[Fe()] || "as vouchers or cashback";
  // S2 (8 Dec): "Worth its fee?" per held card, from the engine's own per-card numbers for the cards you hold (V.current)
  const feeV = p => !(p.fee > 0) ? { k: "", tag: "", t: p.waived && /^Waived: spend/.test(p.feeNote || "") ? "Fee waived on your spend" : p.feeNote || "No annual fee" } : p.net >= 0 ? { k: "good", tag: "Worth its fee", t: `${n(p.net)} a year after the ${s(p.fee)} fee with GST` } : { k: "warn", tag: "Costs more than it gives", t: `${s(p.net)} a year after the ${s(p.fee)} fee with GST` }, feeCur = () => {
@@ -4016,7 +4041,9 @@
  // S11 (8 Dec): setup progress (plain, not a game) and at most two nudges built from real numbers
  const hmProg = () => {
   if (k.sample) return "";
-  const it = [ [ "Cards", k.held.some((e => u[e])), 'data-go="cards"' ], [ "Spending", ls() > 0, 'data-go="spends"' ], [ "Eligibility", ENG.hasProf(k.elig), "data-eligopen" ], [ "Point balances", Object.values(k.bal || {}).some((e => +e > 0)), 'data-go="travel" data-gosub="points"' ] ];
+  const hasC = k.held.some((e => u[e])), none = !hasC && !!k.noCard;
+  // someone who said they have no card yet is not asked for cards or point balances
+  const it = [ [ none ? "Cards: none yet" : "Cards", hasC || none, 'data-go="cards"' ], [ "Spending", ls() > 0, 'data-go="spends"' ], [ "Eligibility", ENG.hasProf(k.elig), "data-eligopen" ] ].concat(none ? [] : [ [ "Point balances", Object.values(k.bal || {}).some((e => +e > 0)), 'data-go="travel" data-gosub="points"' ] ]);
   return it.every((e => e[1])) ? "" : `<nav class="hm-prog" aria-label="Setup progress"><span class="small">Setup:</span>${it.map((([e, t, a]) => `<button type="button" class="hm-pg${t ? " done" : ""}" ${a}><span aria-hidden="true">${t ? "✓" : "○"}</span>${l(e)}<span class="vh">${t ? ", done" : ", not done yet"}</span></button>`)).join("")}</nav>`;
  }, hmNudge = () => {
   const p = feeCur();
@@ -4038,7 +4065,7 @@
     <div class="hero2-art" aria-hidden="true">${[ "amazonpay", "millennia", "sbicb" ].filter((e => u[e])).map(((e, t) => `<span class="h2c" style="--i:${t}">${D(u[e])}</span>`)).join("")}</div></section>
     <div class="hm-cold2">${ma("Paying somewhere right now?")}${vmTrip()}</div>
     <section class="sheet hm-howx" aria-labelledby="hmHowT"><h2 class="hm-how-h" id="hmHowT">How it works</h2><ol class="hm-how"><li><b>Add your cards</b><small>Pick them from a list. No card numbers needed.</small></li><li><b>Add what you spend</b><small>Rough monthly amounts are enough.</small></li><li><b>See which card to use</b><small>For each kind of spend, after fees and caps.</small></li></ol></section>
-    <p class="hm-trust">Referral fees never change the ranking · <button class="linkbtn" type="button" data-info="method">How it works</button></p>`, 
+    <p class="hm-trust">Referral fees never change the ranking · <button class="linkbtn" type="button" data-info="method">How it works</button> · <button class="linkbtn" type="button" data-yourdata>You and your data</button></p>`, 
   Fa(t), void zt()) : !V || ls() <= 0 ? (t.innerHTML = `<section class="hx" aria-labelledby="hmValT">${ta()}<div class="hx-in"><h2 class="hx-k" id="hmValT">Your cards are in</h2><p class="hx-big hx-big2">Now add your spending</p><p class="hx-ex">What you spend each month decides which card wins.</p></div>${(() => { const h = k.held.map((e => u[e])).filter((e => e && !e.directoryOnly)); return h.length ? `<div class="hx-strip" aria-hidden="true">${h.slice(0, 6).map((e => D(e))).join("")}</div>` : ""; })()}</section>\n      <div class="hx-acts"><button class="btn hx-cta" type="button" data-wizard-step="1">Enter my spending</button><button class="btn ghost" type="button" data-ask>Tell ${ci}</button></div><div class="hm"><div class="hm-m">\n      ${ma("Which card should I use?")}${ba()}</div>\n      <aside class="hm-a" aria-label="Your cards and reminders">${ya()}${va("", 3)}${ga()}</aside></div>${wa()}`, 
   Fa(t), void zt()) : (t.innerHTML = `<h1 class="vh">Your card planner</h1>\n  ${function() {
    const e = k.held.filter((e => u[e] && !u[e].directoryOnly)), t = !!(e.length && V && V.current), a = ls(), n = Kt(), i = t ? V.current : V.best, o = i.net, c = 12 * a, d = c > 0 ? o / c : 0, p = `<ul class="brk" aria-label="What each card gives you in a year">${i.per.filter((e => e.yrSpend > 0 || e.fee > 0)).sort(((e, t) => t.net - e.net)).map((e => {
@@ -4338,7 +4365,7 @@
  const Oa = '<svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
  function Fa(e) {
   t("[data-settings]", e).forEach((e => {
-   e.firstChild || (e.innerHTML = Oa, e.classList.add("gear")), e.previousElementSibling && e.previousElementSibling.classList.contains("bell") || e.insertAdjacentHTML("beforebegin", `<button class="bell ask-b" type="button" data-ask aria-label="Ask the planner">${M("chat")}</button><button class="bell" type="button" data-alerts aria-label="Alerts">${M("bell")}<span class="bell-n" hidden></span></button>`);
+   e.firstChild || (e.innerHTML = Oa, e.classList.add("gear")), e.previousElementSibling && e.previousElementSibling.classList.contains("bell") || e.insertAdjacentHTML("beforebegin", `<button class="bell ask-b" type="button" data-ask aria-label="Ask the planner">${M("chat")}<span class="ask-l" aria-hidden="true">Ask</span></button><button class="bell" type="button" data-alerts aria-label="Alerts">${M("bell")}<span class="bell-n" hidden></span></button>`);
   })), V && Wn();
  }
  function _a(e, t, a) {
@@ -6276,11 +6303,13 @@
   })), e.sort(((e, t) => e.when - t.when));
  }
  const Un = e => e.filter((e => "due" === e.sev || "warn" === e.sev && e.days <= 7)).length;
+ // NV9: once Alerts has been opened, the count becomes a dot until a new alert comes in (screen readers still hear the count)
+ const alSig = a => a.filter((e => "due" === e.sev || "warn" === e.sev && e.days <= 7)).map((e => e.title + "@" + e.when)).sort().join("|");
  function Wn() {
-  const a = Vn(), s = Un(a);
+  const a = Vn(), s = Un(a), seen = !!s && k.alSeen === alSig(a);
   return t(".bell[data-alerts], .tb-al").forEach((t => {
    const a = e(".bell-n", t);
-   a && (a.hidden = !s, a.textContent = s > 9 ? "9+" : s), t.setAttribute("aria-label", s ? `Alerts, ${s} need attention` : "Alerts");
+   a && (a.hidden = !s, a.textContent = s > 9 ? "9+" : s, a.classList.toggle("seen", seen)), t.setAttribute("aria-label", s ? `Alerts, ${s} need attention` : "Alerts");
   })), a;
  }
  const Yn = e => `<li class="al al-${e.sev}"><span class="al-d"><b>${e.days < 0 ? "Past" : 0 === e.days ? "Today" : 1 === e.days ? "Tmrw" : l(Dn(e.when))}</b><small>${e.days > 1 ? e.days + " days" : ""}</small></span><span class="al-t"><b>${l(e.title)}</b><small>${l(e.detail)}</small>\n  <span class="al-a">${"bill" === e.kind ? `<button class="linkbtn" type="button" data-bill-paid="${l(e.id)}">Mark paid</button>` : ""}${"voucher" === e.kind ? `<button class="linkbtn" type="button" data-v-used="${l(e.vid)}">Mark used</button>` : ""}${"bill" === e.kind || "st" === e.kind || "fee" === e.kind || "voucher" === e.kind ? '<button class="linkbtn" type="button" data-go="travel" data-gosub="track" data-close>Open reminders</button>' : "points" === e.kind ? '<button class="linkbtn" type="button" data-go="travel" data-gosub="points" data-close>My points</button>' : "ms" === e.kind ? '<button class="linkbtn" type="button" data-go="plan" data-gosub="accelerate" data-close>Spending bonuses</button>' : ""}</span></span></li>`;
@@ -6537,7 +6566,7 @@
  document.addEventListener("click", (t => {
   const a = t.target.closest("[data-alerts],[data-bill-paid],[data-bill-unpaid],[data-v-used],[data-ics-all],[data-notif-on],[data-notif-off]");
   if (!a) return;
-  if (a.hasAttribute("data-alerts")) return void Qn();
+  if (a.hasAttribute("data-alerts")) return Qn(), k.alSeen = alSig(Vn()), S(), void Wn();
   const n = () => {
    if (S(), Wn(), K.home = !0, e("#alertDlg").open && Qn(), "travel" === tt && "track" === k.sub.travel) {
     const e = window.scrollY;
@@ -7090,7 +7119,7 @@
   if (/\b(pay|paying|clear)\b.*\b(credit[- ]?card|card)('?s)? (bill|dues?|outstanding|balance)\b.*\b(with|using|from|by)\b.*\b(another|other|second|different|credit) card\b|\bcard to pay (another|other|a) (credit )?card\b|\bpay (one|a) (credit[- ]?)?card (bill )?with another\b/.test(e)) return `<p>Not directly. Banks don't accept another credit card to pay a card bill. Some payment apps let you route it as a bill or rent-style payment, but:</p><ul class="ak-b"><li>they usually charge a fee, often about 1–3% plus GST;</li><li>the card you pay with often earns no rewards on it, and some banks treat it as a cash advance with a fee and interest from day one;</li><li>it only moves the debt to another card; it doesn't reduce it.</li></ul><p>If you can't pay a bill in full, ask your bank about converting it to EMI or a balance transfer, and compare their fees and interest before choosing.</p>${nr}`;
   if (/\b(points?|miles|avios|rewards?|neucoins?|jewels?|edge|membership rewards)\b.*\bexpir|\bexpir\w*\b.*\b(points?|miles|avios|rewards?)\b|\b(points?|miles)\b.*\b(lapse|valid|validity)\b/.test(e)) {
    const t = [ [ /\bhdfc\b/, "HDFC" ], [ /\bhsbc\b/, "HSBC" ], [ /\baxis\b|\bedge\b/, "Axis" ], [ /\bamex\b|\bamerican express\b|membership rewards/, "Amex" ], [ /\bicici\b|\btimes black\b/, "ICICI" ], [ /krisflyer|singapore/, "KrisFlyer" ], [ /avios|british airways|qatar|finnair/, "Avios" ], [ /\bjal\b/, "JAL" ], [ /marriott|bonvoy/, "Marriott" ], [ /accor/, "Accor" ] ].filter((([t]) => t.test(e))).map((e => e[1])), a = EXPIRY.filter((([e]) => t.some((t => e.includes(t)))));
-   return a.length ? `<p>From the planner's data (checked Oct–Nov 2026):</p><ul class="ak-l">${a.map((([e, t]) => `<li><span>${l(e)}</span><b>${l(t)}</b></li>`)).join("")}</ul><p class="small" style="margin:8px 0 0">Rules can differ by card variant and change over time. Your statement or the bank's rewards page shows the exact expiry for each batch of points.</p>` : t.length || /\b(sbi|idfc|kotak|indusind|yes|rbl|au|federal|bob|standard chartered)\b/.test(e) ? "<p>I don't have verified expiry rules for that bank's points in the planner. Check the rewards section of your statement or the bank's rewards terms; some banks' points never expire while the card is open, others lapse after 2–3 years.</p>" : `<p>It depends on the bank and card. Which bank or card do you mean? For example "do HDFC points expire?"</p><ul class="ak-l">${EXPIRY.slice(0, 5).map((([e, t]) => `<li><span>${l(e)}</span><b>${l(t)}</b></li>`)).join("")}</ul><p class="small" style="margin:8px 0 0">Planner data, checked Oct–Nov 2026.</p>`;
+   return a.length ? `<p>From the planner's data (checked ${CHKR()}):</p><ul class="ak-l">${a.map((([e, t]) => `<li><span>${l(e)}</span><b>${l(t)}</b></li>`)).join("")}</ul><p class="small" style="margin:8px 0 0">Rules can differ by card variant and change over time. Your statement or the bank's rewards page shows the exact expiry for each batch of points.</p>` : t.length || /\b(sbi|idfc|kotak|indusind|yes|rbl|au|federal|bob|standard chartered)\b/.test(e) ? "<p>I don't have verified expiry rules for that bank's points in the planner. Check the rewards section of your statement or the bank's rewards terms; some banks' points never expire while the card is open, others lapse after 2–3 years.</p>" : `<p>It depends on the bank and card. Which bank or card do you mean? For example "do HDFC points expire?"</p><ul class="ak-l">${EXPIRY.slice(0, 5).map((([e, t]) => `<li><span>${l(e)}</span><b>${l(t)}</b></li>`)).join("")}</ul><p class="small" style="margin:8px 0 0">Planner data, checked ${CHKR()}.</p>`;
   }
   return /^(which|what) cards? should i (get|apply)|^(recommend|suggest) (me )?(a |some )?cards?|^best cards? for me\b|^which cards? (are )?(best|good|right) for me/.test(e) && ls() <= 0 ? `<p>To suggest cards for <b>you</b>, I need roughly what you spend a month (rough is fine). Type it like <b>"20k groceries, 15k Amazon, 5k fuel a month"</b> and I'll show it to you to confirm before saving.</p><p style="margin:8px 0 0">Meanwhile, popular cards on the market (not cards you hold; the bank decides approval):</p><ul class="ak-l">${ra.slice(0, 5).filter((([e]) => u[e])).map((([e, t]) => `<li><span><button class="linkbtn" type="button" data-card="${e}" data-close>${l(u[e].name)}</button><small>${l(t)}</small></span><b>${l(Va(u[e]))}</b></li>`)).join("")}</ul>` : "";
  }
@@ -7161,7 +7190,7 @@
   if (/\b(eligib\w*|qualify|approv\w*|cibil|credit score)\b/.test(t) && !/\bhow (do|does) (a )?credit scores? work\b/.test(t)) {
    const c = Ii(t.replace(/\b(am i|eligible|eligibility|for|qualify|approved?|approval|cibil|credit score|score|need|do i|what|premium|super premium|a|an|the|good|top|high|i|get|card|cards)\b/g, " "));
    const g = c && "gated" === c.status && GATES[c.gate] ? GATES[c.gate].d : "";
-   return `<p><b>Only the bank decides approval.</b> If you answer "Which cards can I get?", the planner checks each bank\'s published income rule and city list. For credit scores it uses a rule of thumb, because banks don\'t publish cut-offs; CIBIL says 750 or more is good. Banks also look at your credit history, existing cards and their own policy.</p>${ENG.hasProf(k.elig) && c ? pfWhy(c) : ""}${c ? `<p>${l(c.name)}: ${"open" === c.status ? "open to apply" : "gated" === c.status ? "invite or criteria" : "paused" === c.status ? "not open to new applicants now" : "check the bank page"}${g ? ". " + l(g) : ""} <span class="small">(planner data, checked Oct–Nov 2026; confirm with the bank)</span></p>` : ""}<p>For a rough, optional estimate, use <b>Only see cards you can get</b> on Get a card: it asks your income band and banking relationship and marks cards as Likely, Possible or Invite only.</p><div class="chips" style="margin-top:8px"><button class="chip" type="button" data-go="cards">Open My cards</button></div>`;
+   return `<p><b>Only the bank decides approval.</b> If you answer "Which cards can I get?", the planner checks each bank\'s published income rule and city list. For credit scores it uses a rule of thumb, because banks don\'t publish cut-offs; CIBIL says 750 or more is good. Banks also look at your credit history, existing cards and their own policy.</p>${ENG.hasProf(k.elig) && c ? pfWhy(c) : ""}${c ? `<p>${l(c.name)}: ${"open" === c.status ? "open to apply" : "gated" === c.status ? "invite or criteria" : "paused" === c.status ? "not open to new applicants now" : "check the bank page"}${g ? ". " + l(g) : ""} <span class="small">(planner data, checked ${CHKR()}; confirm with the bank)</span></p>` : ""}<p>For a rough, optional estimate, use <b>Only see cards you can get</b> on Get a card: it asks your income band and banking relationship and marks cards as Likely, Possible or Invite only.</p><div class="chips" style="margin-top:8px"><button class="chip" type="button" data-go="cards">Open My cards</button></div>`;
   }
   {
    const pm = t.match(/(\d[\d,.]*)\s*(k|lakh|l)?\s+([a-z]+\s+)?(reward |)points?\b/);
@@ -7171,7 +7200,7 @@
     const curs = Object.keys(REDEEM).filter((e => CUR[e] && (REDEEM[e] || []).length && bank && new RegExp("\\b" + bank, "i").test(CUR[e].label + " " + e)));
     const held = curs.filter((e => k.held.some((t => u[t] && u[t].cur === e))));
     const use = (held.length ? held : curs).slice(0, 2);
-    if (N > 0 && use.length) return `<p>What <b>${o(N)}</b> ${l(bank.toUpperCase())} points are worth depends on the card and how you use them. They are not the same as ₹${o(N)} cash:</p>${use.map((e => `<p style="margin:8px 0 2px"><b>${l(CUR[e].who || CUR[e].label)}</b></p><ul class="ak-l">${(REDEEM[e] || []).filter((e => +e[2] > 0)).slice(0, 6).map((e => `<li><span>${l(e[0])}${e[1] ? " (" + l(e[1]) + ")" : ""}</span><b class="num">₹${o(Math.round(N * +e[2]))}</b></li>`)).join("")}</ul>`)).join("")}<p class="small" style="margin:8px 0 0">Values per point from the planner's data, checked Oct–Nov 2026. Airline and hotel values assume a good award seat or room is available; cash-like options are the safe floor. Transfers to airlines and hotels usually cannot be undone, so check award availability first.</p>`;
+    if (N > 0 && use.length) return `<p>What <b>${o(N)}</b> ${l(bank.toUpperCase())} points are worth depends on the card and how you use them. They are not the same as ₹${o(N)} cash:</p>${use.map((e => `<p style="margin:8px 0 2px"><b>${l(CUR[e].who || CUR[e].label)}</b></p><ul class="ak-l">${(REDEEM[e] || []).filter((e => +e[2] > 0)).slice(0, 6).map((e => `<li><span>${l(e[0])}${e[1] ? " (" + l(e[1]) + ")" : ""}</span><b class="num">₹${o(Math.round(N * +e[2]))}</b></li>`)).join("")}</ul>`)).join("")}<p class="small" style="margin:8px 0 0">Values per point from the planner's data, checked ${CHKR()}. Airline and hotel values assume a good award seat or room is available; cash-like options are the safe floor. Transfers to airlines and hotels usually cannot be undone, so check award availability first.</p>`;
    }
   }
   if (/\b(flights?|hotels?|book\w*)\b/.test(t) && /\b(direct(ly)?|airline'?s? (own )?(site|website|app)|portal|smartbuy|ishop|travel edge)\b/.test(t) && /\b(better|or|vs|versus|should)\b/.test(t) && !(ri(t) > 0)) return `<p><b>It depends on the card.</b> Bank portals (HDFC SmartBuy, ICICI iShop, Axis Travel EDGE and others) usually give extra points, often 3X to 10X inside a monthly cap. The airline's or hotel's own site often has a lower or more flexible fare and earns your card's normal rate plus the airline's or hotel's own points.</p><p>Compare the final price on both, after convenience fees. If the portal fare is higher by more than the extra rewards, book direct.</p><p>Tell me the card and the fare for a worked answer, for example:</p><div class="chips" style="margin-top:8px">${ir("Best card for MakeMyTrip 20000", "₹20,000 flight on MakeMyTrip")}${ir("Best card for Air India 20000", "₹20,000 on Air India")}</div>`;
@@ -9375,7 +9404,7 @@
   terms: [ "Terms", [ "A planning tool, not financial, legal or tax advice.", "Rates, caps, fees and partner ratios are checked against bank pages but change often. Confirm on the bank's page before a large payment or transfer.", "Live fares are a beta feature from third-party feeds and can be wrong or out of date. Always check the final price before you pay.", "Pay your card bill in full. Interest and late fees cost far more than any reward.", "Referral links never change the ranking; the planner ranks cards by value for your spend." ] ],
   method: [ "How it works", [ "You tell us the cards you hold and what you spend each month.", "For every spend, the planner finds the card that pays most until its monthly cap, then the next best card, and so on.", "It adds milestone bonuses you actually reach and subtracts annual fees (with GST) unless your spend clears the waiver.", "It checks every mix of up to three cards, then runs a guided search for larger sets up to your chosen limit (2 to 6, default 5), and tries swapping each card in the best few sets for every other card. It keeps the best after fees. This search runs on VybeMoney's server. Larger sets are close to, but not guaranteed to be, the very best.", "Yearly figures are for a typical year after the first. A card's first year (joining fee with GST, plus its welcome benefit when your spend meets the condition) is shown separately in its details and in \"Why\". First-year fee waivers are not counted.", "Banks that give points per ₹100 or ₹150 count only full blocks in each payment, so many small payments earn a little less than shown. For example, ₹149 on a per-₹150 card earns nothing.", "Points are valued at each bank's own portal or catalogue rate by default (₹0.20 to ₹1 a point, depending on the card); you can switch to transfer values in Settings.", "Method designed by a Chartered Accountant. Tested with fixed answers worked out by hand from bank rules and thousands of random profiles." ] ],
   contact: [ "Contact", [ "Found a wrong rate or a missing card? Tell us and we fix it, usually within a week.", "Grievances and data requests are handled by the VybeMoney team." ] ]
- }, ul = [ [ "Is the credit card planner free?", "Yes. It is free, needs no sign-in and never asks for card numbers. Your cards and spends are saved in your browser. To work out your best cards, your spends and card list go to VybeMoney's server, which does not save them; Ask Rupi and flight search also send what they need to answer." ], [ "How does it pick the best card for each spend?", "For every spend it finds the card that pays most until its monthly cap, then the next best card, adds milestone bonuses you reach and subtracts annual fees unless your spend clears the waiver." ], [ "Which banks are covered?", "HDFC, ICICI, Axis, HSBC, SBI, Amex, IDFC FIRST, IndusInd, YES, RBL, Standard Chartered and co-branded cards, with rates checked Oct–Nov 2026." ], [ "What is a credit card point worth?", "Most bank points are worth about ₹1 on bank portals or as cashback. Transfers to Accor or airlines can be worth more, mainly for business-class flights abroad." ] ];
+ }, ul = [ [ "Is the credit card planner free?", "Yes. It is free, needs no sign-in and never asks for card numbers. Your cards and spends are saved in your browser. To work out your best cards, your spends and card list go to VybeMoney's server, which does not save them; Ask Rupi and flight search also send what they need to answer." ], [ "How does it pick the best card for each spend?", "For every spend it finds the card that pays most until its monthly cap, then the next best card, adds milestone bonuses you reach and subtracts annual fees unless your spend clears the waiver." ], [ "Which banks are covered?", "HDFC, ICICI, Axis, HSBC, SBI, Amex, IDFC FIRST, IndusInd, YES, RBL, Standard Chartered and co-branded cards, with rates checked " + CHKR() + "." ], [ "What is a credit card point worth?", "Most bank points are worth about ₹1 on bank portals or as cashback. Transfers to Accor or airlines can be worth more, mainly for business-class flights abroad." ] ];
  function hl(e, t) {
   const a = [], n = ol[e.id];
   n && !/^none/i.test(n.dom || "") && a.push([ "lounge", "Airport lounges", `India: ${n.dom}. Abroad: ${n.intl || "none"}.${n.guest && !/^none/i.test(n.guest) ? " Guests: " + n.guest + "." : ""}`, n.rule && !/^no spend/i.test(n.rule) ? "Condition: " + n.rule : "Show the card at the lounge desk; some lounges ask for a small authorisation charge." ]);
@@ -9585,7 +9614,7 @@
       id: t[0],
       more: t.slice(1).map((e => u[e] && u[e].short)).filter(Boolean)
      };
-    })), c = i(ls()) + " a month of spending", d = t ? `Your cards earn about ${s(V.current.net)} a year` : `The right cards could earn you about ${s(V.best.net)} a year`, p = (t ? `Estimate after card fees, on ${c}.` : `Estimate with ${l(V.best.cards.map((e => e.short)).join(" + "))}, after fees, on ${c}. Add the cards you hold to see what yours earn.`) + ` Points counted ${l(se())}; bank rates checked Oct–Nov 2026. <button class="linkbtn" type="button" data-go="plan" data-gosub="build" data-close>See how it's worked out</button>`, h = {
+    })), c = i(ls()) + " a month of spending", d = t ? `Your cards earn about ${s(V.current.net)} a year` : `The right cards could earn you about ${s(V.best.net)} a year`, p = (t ? `Estimate after card fees, on ${c}.` : `Estimate with ${l(V.best.cards.map((e => e.short)).join(" + "))}, after fees, on ${c}. Add the cards you hold to see what yours earn.`) + ` Points counted ${l(se())}; bank rates checked ${CHKR()}. <button class="linkbtn" type="button" data-go="plan" data-gosub="build" data-close>See how it's worked out</button>`, h = {
      shop: "online",
      food: "grocery",
      bills: "utilities",
@@ -9639,7 +9668,7 @@
    const gC = a ? V.current.net : V && V.best ? V.best.net : 0, gB = V && V.best ? V.best.net : 0, gF = a && gB > 0 ? Math.max(4, Math.min(100, Math.round(100 * Math.max(0, gC) / gB))) : 100, gauge = V && V.best ? `<div class="wz-gauge"><svg viewBox="0 0 200 112" aria-hidden="true"><defs><linearGradient id="wzgG" x1="0" x2="1"><stop offset="0" stop-color="#F6A890"/><stop offset="1" stop-color="#F3C969"/></linearGradient></defs><path class="g-bg" d="M16 100 A84 84 0 0 1 184 100" pathLength="100"/><path class="g-fg" d="M16 100 A84 84 0 0 1 184 100" pathLength="100" style="--f:${gF}"/></svg><div class="g-v"><small>${a ? "Your cards give you" : "The right cards could give you"}</small><b class="num" data-count="${Math.round(gC)}">${s(gC)}</b><small>a year, after fees</small></div>${a && gB > gC + 500 ? `<p class="g-more">The best set could give ${s(gB)}: <b>${s(gB - gC)} more</b></p>` : ""}</div>` : "", nx = `<h3 class="wz-q2">What happens next</h3><ol class="wz-tl"><li><b>Today</b><span>Open Pay before you pay. It tells you which card to use at each shop.</span></li>${n && n.g > 500 ? `<li><b>This month</b><span>${l("swap" === n.kind ? "Replace " + n.h.short + " with " + n.c.short : "Get the " + n.c.short + " card")}: about +${s(n.g)} a year.</span></li>` : ""}<li><b>Any time</b><span>Change your cards or spending in My cards. Your plan updates straight away.</span></li></ol>`;
    t = `<div role="status" aria-live="polite">${e && !wzFail ? `${gauge || o}${e.list ? `<p class="lbl" style="margin:16px 0 8px">Use these cards</p>${e.list}` : ""}${V && V.best && (V.best.per || []).some((e => e.c.secured && !k.held.includes(e.c.id))) ? `<p class="small note" style="margin-top:12px">${l((V.best.per || []).filter((e => e.c.secured)).map((e => e.c.short)).join(", "))} is a secured card: the bank issues it against a fixed deposit, so you can get it without income proof or a credit history. It is a good first card to build a credit score.</p>` : ""}${nx}\n        <div class="wz-go"><button class="linkbtn" type="button" data-wz-full>See the full plan</button></div>` : ls() <= 0 ? '<p class="sub">Add your spending in the previous step to see your results.</p>' : wzFail ? '<p class="sub">We could not reach VybeMoney\'s server to work this out. Check your connection and try again.</p><div class="wz-go"><button class="btn sm" type="button" data-wz-retry>Try again</button></div>' : '<p class="sub">Working out your results…</p>'}</div>\n      <p class="small" style="margin:12px 0 0">Points counted ${l(se())}. Change it any time from the Points chip on Home.</p>`;
   }
-  const a = 0 === xl ? k.held.length ? "Next: your spending" : "Next" : 1 === xl ? "Next: your points" : 1.5 === xl ? "Show my plan" : "Done", n = `<div class="wz-nav">${xl ? '<button class="btn ghost" type="button" data-wz-back>Back</button>' : ""}<button class="btn" style="flex:1" type="button" data-wz-next>${a}</button>${xl < 2 ? '<button class="linkbtn wz-skip" type="button" data-wz-skip>Skip for now</button>' : ""}</div>`;
+  const a = 0 === xl ? k.held.length ? "Next: your spending" : "Next" : 1 === xl ? "Next: your points" : 1.5 === xl ? "Show my plan" : "Done", n = `<div class="wz-nav">${xl ? '<button class="btn ghost" type="button" data-wz-back>Back</button>' : ""}<button class="btn" style="flex:1" type="button" data-wz-next${1 === xl ? ` aria-disabled="${ls() <= 0}"` : ""}>${a}</button>${xl < 2 ? '<button class="linkbtn wz-skip" type="button" data-wz-skip>Skip for now</button>' : ""}</div>`;
   return gt("wizT", "Find my best cards", xl < 2 ? "Three quick questions, then your plan. Rough numbers are fine." : "") + e + t + n;
  }
  function vmCashAlt(i) {
@@ -9801,6 +9830,8 @@
     if (a.dataset.wzBk && setTimeout((() => {
      const t = e("#wzTot");
      t && (t.textContent = ls() > 0 ? `Total: ${s(ls())} a month` : "");
+     const nx = 1 === xl && e("[data-wz-next]");
+     nx && nx.setAttribute("aria-disabled", String(ls() <= 0));
     }), 0), a.hasAttribute("data-wz-name")) return k.name = a.value.slice(0, 24), void (K.home = !0);
     if (a.dataset.wzSp && (k.spend[a.dataset.wzSp] = v(a.value) / ke()), a.dataset.wzBk) {
      const e = BUCKETS.find((e => e.id === a.dataset.wzBk));
@@ -9826,6 +9857,7 @@
     o && 0 === xl && (o.textContent = k.held.length ? "Next: your spending" : "Next");
    } else {
     if (n.hasAttribute("data-wz-none")) {
+     k.noCard = 1, S();
      const x = [ ...a.querySelectorAll("[data-wz-next]") ].pop();
      return void (x && x.click());
     }
@@ -10434,6 +10466,11 @@
    n && n.focus(), x();
   })), Il(), Fa(document), zt(), document.addEventListener("click", (a => {
    if (a.target.closest("[data-settings]")) return void Fs();
+   // X13: the trust line opens Settings at "You and your data"
+   if (a.target.closest("[data-yourdata]")) return Fs(), void setTimeout((() => {
+    const h = [ ...document.querySelectorAll("h2.set-g") ].find((x => /your data/i.test(x.textContent)));
+    h && (h.scrollIntoView({ block: "start" }), h.setAttribute("tabindex", "-1"), h.focus({ preventScroll: !0 }));
+   }), 350);
    const s = a.target.closest("[data-mode2]");
    if (s) {
     k.mode2 = s.dataset.mode2, zt();
@@ -10557,7 +10594,7 @@
   };
   // speed (6 Dec): no welcome splash; the planner shows as soon as it is ready
   i = !0, requestAnimationFrame((() => setTimeout((async () => {
-   Ee(), vmAutoGates(), S();
+   Ee(), vmAutoGates(), S(), document.querySelectorAll("[data-chkr]").forEach((x => x.textContent = CHKR()));
    const t = JSON.parse(JSON.stringify(k));
    let stale = !1, localBoot = null;
    {

@@ -9,6 +9,8 @@ src = re.sub(r'<style id="phone-type">.*?</style>\n?', '', src, flags=re.S)
 PHONE = 412  # OnePlus 12 and most Android phones in CSS pixels
 
 def sc(x):
+    # A4: nothing under 12 px on phones (decorative sizes under 9 px are left alone)
+    if 9 <= x < 12: return 12
     if x <= 12: return x
     if x <= 14: return max(12, x - 1)
     if x <= 18: return round(x * 0.94 * 2) / 2
