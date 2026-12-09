@@ -26,7 +26,8 @@ const ok = (name, cond, info) => { cond ? pass++ : fail++; console.log((cond ? '
   const ld = await p.evaluate(() => { const b = document.querySelector('.vm-prog'), pl = document.querySelector('.busy-pill'); return { bar: b ? +getComputedStyle(b).opacity : -1, pillW: pl ? pl.getBoundingClientRect().width : -1, pillRole: pl && pl.getAttribute('role') }; });
   ok('Loader: top bar shows while the plan updates', ld.bar > 0.9, JSON.stringify(ld));
   ok('Loader: no floating pill over the page (kept for screen readers)', ld.pillW <= 1 && ld.pillRole === 'status', JSON.stringify(ld));
-  await p.evaluate(() => document.body.classList.remove('refining')); await p.waitForTimeout(500);
+  await p.evaluate(() => document.body.classList.remove('refining'));
+  await p.waitForFunction(() => !document.body.classList.contains('busy') && !document.body.classList.contains('refining'), null, { timeout: 20000 }).catch(() => {}); await p.waitForTimeout(500);
   ok('Loader: top bar hides when done', await p.evaluate(() => +getComputedStyle(document.querySelector('.vm-prog')).opacity < 0.1));
   // L6 + V5: Trip guide tab shows and the header follows it
   await p.evaluate(() => { location.hash = '#travel'; }); await p.waitForTimeout(1500);
