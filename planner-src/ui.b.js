@@ -903,8 +903,8 @@
     const inc = +p.inc, rel = +p.rel, sal = "sal" === p.work || "gov" === p.work, cand = [];
     // a gate the person switched by hand is left to them and does not use up a route
     Ka.filter((x => x.gate && !(x.gate in user) && u[x.id] && !u[x.id].directoryOnly)).forEach((x => {
-     const st = Qa(x);
-     "yes" === st || "invite" === st && x.inc ? auto[x.gate] = "inc" : ("bank" === st || "invite" === st) && cand.push(x);
+     const st = Qa(x), incYes = !!(x.inc && p.work && "yes" === Ya(inc, x.inc[p.work]));
+     "yes" === st || "invite" === st && incYes ? auto[x.gate] = "inc" : ("bank" === st || "invite" === st) && cand.push(x);
     }));
     if (cand.length) {
      const base = k.held.filter((id => u[id] && !u[id].directoryOnly)), sc = ENG.scorer(k), b0 = base.length ? sc(base) : 0;
@@ -4445,9 +4445,14 @@
   bank: "ICICI",
   gate: "icici",
   invite: !0,
+  inc: {
+   sal: 60,
+   gov: 60,
+   self: 60,
+   biz: 60
+  },
   rel: 50,
-  salM: 36,
-  need: "Invite only, usually for ICICI Wealth or Private Banking customers (Wealth starts at ₹50 lakh with ICICI or ₹3 lakh monthly salary credited)"
+  need: "Invite only. Reported in 2026: take-home around ₹5 lakh a month (your salary can be with any bank), or ICICI Wealth (₹50 lakh with ICICI). Reported figures vary, so check with ICICI"
  }, {
   id: "premier",
   bank: "HSBC",
@@ -5031,7 +5036,14 @@
   return `<button class="opt" type="button" role="radio" aria-checked="${!!n.sel}" data-opt="${t}" data-cat="${e}"><span>${D(i)}</span><span class="ot"><b>${l(i.name)}</b><small>${l(Be(a))}</small>${n.best ? '<span class="tag ink">Best</span>' : ""}${n.mkt ? be(i) : ""}</span><span class="ov"><b class="num${a.val > .01 ? "" : " z"}">${a.val > .01 ? s(12 * a.val) : "₹0"}</b><small>${a.val > .01 ? l("cash" === i.cur ? s(a.pts) + " a month" : o(a.pts) + " pts a month") : "earns nothing"}</small></span></button>`;
  }
  let ks = null;
- const xs = e => !(!(e && REF[e.id] && /^https:\/\/bitli\.in\/[A-Za-z0-9]+$/.test(REF[e.id]) && "paused" !== e.status) || e.directoryOnly), Ss = e => xs(e) ? `<div class="applyBox"><a class="btn applyBtn" href="${l(REF[e.id])}" target="_blank" rel="sponsored noopener noreferrer">Apply for ${l(e.short || e.name)}</a><p class="small">Opens ${l(e.bank)}'s application through a partner link. ${l(REF_NOTE)}</p></div>` : "", As = e => xs(e) && !k.held.includes(e.id) ? ` <a class="applink" href="${l(REF[e.id])}" target="_blank" rel="sponsored noopener noreferrer" aria-label="Apply for ${l(e.name)} (opens ${l(e.bank)} through a partner link)">Apply</a>` : "";
+ // invite and relationship cards have no public application: say how people usually get them, where Apply would be
+ function howGet(e) {
+  if (!e || e.directoryOnly || "gated" !== e.status || k.held.includes(e.id)) return "";
+  const ka = Ka.find((x => x.id === e.id)), g = GATES[e.gate] || {}, need = ka && ka.need || g.d || "", inv = ka ? !!ka.invite : /invite/i.test(g.need || "");
+  const steps = "business" === e.gate ? [ "Apply through " + e.bank + "'s business banking with your GST registration and business tax returns.", "A current account with " + e.bank + " usually helps." ] : inv ? [ "There is no public application form. " + e.bank + " offers it to customers who meet its criteria.", "Ask your relationship manager or branch to put you forward, or call the bank and ask to be considered.", "Meeting the criteria makes an offer likely, not certain." ] : [ "Open or upgrade to " + (g.label || "the bank's premium banking") + ", then ask for the card.", "Your relationship manager can usually issue it once the balance or salary rule is met." ];
+  return `<div class="applyBox howGet"><p><b>How to get this card</b></p>${need ? `<p class="small">${l(need)}</p>` : ""}<ul class="small">${steps.map((x => `<li>${l(x)}</li>`)).join("")}</ul><p class="small">Figures change, so check with ${l(e.bank)} before you rely on them.</p></div>`;
+ }
+ const xs = e => !(!(e && REF[e.id] && /^https:\/\/bitli\.in\/[A-Za-z0-9]+$/.test(REF[e.id]) && "paused" !== e.status) || e.directoryOnly), Ss = e => xs(e) ? `<div class="applyBox"><a class="btn applyBtn" href="${l(REF[e.id])}" target="_blank" rel="sponsored noopener noreferrer">Apply for ${l(e.short || e.name)}</a><p class="small">Opens ${l(e.bank)}'s application through a partner link. ${l(REF_NOTE)}</p></div>` : howGet(e), As = e => xs(e) && !k.held.includes(e.id) ? ` <a class="applink" href="${l(REF[e.id])}" target="_blank" rel="sponsored noopener noreferrer" aria-label="Apply for ${l(e.name)} (opens ${l(e.bank)} through a partner link)">Apply</a>` : "";
  let Ms = null;
  // first-year facts for the card sheet: joining fee and welcome benefit (Release H2)
  function fyFacts(a) {

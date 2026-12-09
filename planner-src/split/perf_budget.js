@@ -8,7 +8,7 @@ const lean = JSON.stringify(Object.fromEntries(Object.entries(d).filter(([k]) =>
 const runtime = Buffer.concat([Buffer.from(lean), fs.readFileSync('out/engine.client.js'), fs.readFileSync('out/ui.min.js')]);
 const travel = Buffer.from(JSON.stringify({ TG: d.TG, AIRPORTS: d.AIRPORTS }));
 const rows = [
-  ['page (index.html)', gz(fs.readFileSync('lovable/public/creditcardplanner/index.html')), 60e3],
+  ['page (index.html)', gz(fs.readFileSync('lovable/public/creditcardplanner/index.html')), 64e3], // +4 KB on 9 Dec: phone type scale (split/phone_type.py),
   ['boot loader', gz(fs.readFileSync('out/boot.min.js')), 2.5e3],
   ['runtime (data + engine + interface)', gz(runtime), 380e3],
   ['Travel data (loaded later)', gz(travel), 90e3],
