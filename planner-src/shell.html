@@ -596,6 +596,35 @@ body.print-cty #ctyOut .note{background:#f5f5f5!important;color:#111!important;b
 @media (min-width:960px){.orient{bottom:24px}}
 @media print{.orient{display:none!important}}
 </style>
+<style id="loaders">
+/* 9 Dec loaders. Updating the plan: a thin bar slides along the top edge and the headline figure pulses faintly
+   until the new result lands (it no longer floats a pill over the page). The pill stays for screen readers. */
+.vm-prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:1000;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .2s ease}
+.vm-prog::before{content:"";position:absolute;top:0;bottom:0;left:-40%;width:40%;border-radius:0 3px 3px 0;background:linear-gradient(90deg,rgba(246,168,144,0),#F6A890 35%,#E0607E);animation:wlBar 1.1s cubic-bezier(.4,0,.2,1) infinite}
+body.busy .vm-prog,body.refining .vm-prog{opacity:1;transition-delay:.3s}
+body.busy .busy-pill,body.refining .busy-pill{position:fixed!important;width:1px!important;height:1px!important;padding:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important;animation:none!important}
+body.busy .hx-big,body.refining .hx-big,body.busy .big.num,body.refining .big.num{animation:vmPend 1.4s ease-in-out .3s infinite}
+@keyframes vmPend{0%,to{opacity:1}50%{opacity:.5}}
+/* Setup "Building your plan": a step ticks only when its turn has passed; the last step keeps turning until the plan is ready */
+.wl-steps li::before{transform:scale(0);animation:wlTick .25s cubic-bezier(.2,.8,.3,1.2) forwards}
+.wl-steps li::after{content:"";position:absolute;left:0;top:0;width:20px;height:20px;box-sizing:border-box;border-radius:50%;border:2px solid var(--line-2,rgba(127,127,127,.35));border-top-color:var(--gold);animation:wlSpin .8s linear infinite,wlGone .01s linear forwards}
+.wl-steps li:nth-child(1)::before,.wl-steps li:nth-child(1)::after{animation-delay:0s,.7s}
+.wl-steps li:nth-child(1)::before{animation-delay:.7s}
+.wl-steps li:nth-child(2)::before{animation-delay:1.5s}
+.wl-steps li:nth-child(2)::after{animation-delay:0s,1.5s}
+.wl-steps li:last-child::before{animation:none}
+.wl-steps li:last-child::after{animation:wlSpin .8s linear infinite}
+@keyframes wlTick{to{transform:scale(1)}}
+@keyframes wlGone{to{opacity:0}}
+@media (prefers-reduced-motion:reduce){
+ .vm-prog::before{animation:none;left:0;width:100%;opacity:.6}
+ body.busy .hx-big,body.refining .hx-big,body.busy .big.num,body.refining .big.num{animation:none;opacity:.6}
+ .wl-steps li::before{animation:none!important;transform:scale(1)}
+ .wl-steps li::after{animation:none!important;opacity:0}
+ .wl-steps li:last-child::before{transform:scale(0)}
+ .wl-steps li:last-child::after{opacity:1;border-style:dotted}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -612,7 +641,7 @@ body.print-cty #ctyOut .note{background:#f5f5f5!important;color:#111!important;b
 
 <div class="app" id="app">
   <main id="main">
-    <div class="bootmsg" id="bootMsg" role="status">Working out your best cards…</div><div class="vm-net" id="vmNet" role="alert" hidden><button class="linkbtn" type="button" data-vm-retry>Try again</button></div><div class="busy-pill" role="status" aria-live="polite"><span class="bp-t">Updating your plan…</span></div>
+    <div class="bootmsg" id="bootMsg" role="status">Working out your best cards…</div><div class="vm-net" id="vmNet" role="alert" hidden><button class="linkbtn" type="button" data-vm-retry>Try again</button></div><div class="vm-prog" aria-hidden="true"></div><div class="busy-pill" role="status" aria-live="polite"><span class="bp-t">Updating your plan…</span></div>
     <section class="view" id="v-home" data-view="home" aria-label="Home"><div class="boot-skel" aria-hidden="true"><p class="bk-top"><img src="/icon-192.png" alt="" width="30" height="30"><b>vybe<i>.</i></b></p><p class="bk-k">Your cards earn you</p><i class="sk sk-xl"></i><i class="sk sk-m"></i><div class="sk-row"><i class="sk sk-card"></i><i class="sk sk-card"></i></div></div><div class="seo-static"><p class="boot-brand" aria-hidden="true"><img src="/icon-192.png" alt="" width="36" height="36" style="border-radius:10px;background:#fff"><b>vybe<i>.</i></b></p><h1>Credit Card Planner for India</h1><p>Enter the credit cards you hold and what you spend each month. The planner shows the best card for every spend after reward caps, annual fees and milestones; what your points are worth; and how to use them for flights, hotels and lounges. Free, sign-in optional, no card numbers; your cards and spends are saved in your browser.</p><p>Covers HDFC, ICICI, Axis, HSBC, SBI, Amex, IDFC FIRST, IndusInd, YES, RBL, Standard Chartered and co-branded cards, with rates reviewed Oct–Nov 2026 and each card's bank source shown.</p></div><div class="boot-sk" aria-hidden="true"><i class="bs-a"></i><i class="bs-b"></i><i class="bs-c"></i><i class="bs-c"></i></div></section>
 
     <section class="view" id="v-cards" data-view="cards" aria-labelledby="t-cards" hidden></section>

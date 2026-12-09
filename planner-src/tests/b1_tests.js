@@ -21,6 +21,13 @@ const ok = (name, cond, info) => { cond ? pass++ : fail++; console.log((cond ? '
   await p.evaluate(() => { const x = [...document.querySelectorAll('button,a')].find(e => /See an example/i.test(e.textContent)); x && x.click(); });
   await p.waitForTimeout(6000);
 
+  // Loaders (9 Dec): while the plan updates, a thin bar shows at the top and the floating pill is only for screen readers
+  await p.evaluate(() => document.body.classList.add('refining')); await p.waitForTimeout(700);
+  const ld = await p.evaluate(() => { const b = document.querySelector('.vm-prog'), pl = document.querySelector('.busy-pill'); return { bar: b ? +getComputedStyle(b).opacity : -1, pillW: pl ? pl.getBoundingClientRect().width : -1, pillRole: pl && pl.getAttribute('role') }; });
+  ok('Loader: top bar shows while the plan updates', ld.bar > 0.9, JSON.stringify(ld));
+  ok('Loader: no floating pill over the page (kept for screen readers)', ld.pillW <= 1 && ld.pillRole === 'status', JSON.stringify(ld));
+  await p.evaluate(() => document.body.classList.remove('refining')); await p.waitForTimeout(500);
+  ok('Loader: top bar hides when done', await p.evaluate(() => +getComputedStyle(document.querySelector('.vm-prog')).opacity < 0.1));
   // L6 + V5: Trip guide tab shows and the header follows it
   await p.evaluate(() => { location.hash = '#travel'; }); await p.waitForTimeout(1500);
   const tg = await p.evaluate(() => { const b = document.querySelector('#v-travel .subnav button[data-sub="country"]'); return b && !b.hidden && b.getClientRects().length > 0; });
