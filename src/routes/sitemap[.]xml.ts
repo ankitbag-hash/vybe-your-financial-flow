@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { routeTree } from "@/routeTree.gen";
-import { CARD_PAGE_PATHS } from "@/data/card-pages";
+import { CARD_PAGE_PATHS, CARD_PAGE_LASTMOD } from "@/data/card-pages";
 
 const BASE_URL = "https://vybemoney.co.in";
 
@@ -9,6 +9,7 @@ interface SitemapEntry {
   path: string;
   changefreq?: "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never";
   priority?: string;
+  lastmod?: string;
 }
 
 /**
@@ -95,12 +96,13 @@ export const Route = createFileRoute("/sitemap.xml")({
         if (cardPlannerIdx >= 0) entries.splice(cardPlannerIdx, 1);
         entries.push({ path: "/creditcardplanner/", changefreq: "weekly", priority: "0.7" });
         // One static page per card, generated with the planner from the same card data.
-        for (const path of CARD_PAGE_PATHS) entries.push({ path, changefreq: "weekly", priority: "0.5" });
+        for (const path of CARD_PAGE_PATHS) entries.push({ path, changefreq: "weekly", priority: "0.5", lastmod: CARD_PAGE_LASTMOD[path] });
 
         const urls = entries.map((e) =>
           [
             `  <url>`,
             `    <loc>${BASE_URL}${e.path}</loc>`,
+            e.lastmod ? `    <lastmod>${e.lastmod}</lastmod>` : null,
             e.changefreq ? `    <changefreq>${e.changefreq}</changefreq>` : null,
             e.priority ? `    <priority>${e.priority}</priority>` : null,
             `  </url>`,

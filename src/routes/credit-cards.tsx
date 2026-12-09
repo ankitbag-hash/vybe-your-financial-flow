@@ -2,6 +2,13 @@ import { createFileRoute } from "@tanstack/react-router";
 import { MarketingNav } from "@/components/MarketingNav";
 import { MarketingFooter } from "@/components/MarketingFooter";
 import { SHORTLIST, SHORTLIST_COUNT, type ShortlistCard } from "@/data/credit-cards-shortlist";
+import { CARD_PAGE_PATHS } from "@/data/card-pages";
+
+const CARD_PAGES = new Set(CARD_PAGE_PATHS);
+const cardPage = (id: string) => {
+  const p = `/creditcardplanner/card/${id}.html`;
+  return CARD_PAGES.has(p) ? p : null;
+};
 
 // Every fee, waiver, forex markup, status, source and check date on this page comes from the card planner's
 // verified data (generated into src/data/credit-cards-shortlist.ts). Only the one-line picks are editorial.
@@ -126,6 +133,14 @@ function CardRow({ c }: { c: ShortlistCard }) {
             {c.catch}
           </p>
           <p className="mt-3 text-xs text-ink-soft">
+            {cardPage(c.id) && (
+              <>
+                <a className="underline decoration-line underline-offset-2 hover:text-ink" href={cardPage(c.id)!}>
+                  Fees and rewards in full
+                </a>
+                <span> · </span>
+              </>
+            )}
             <a className="underline decoration-line underline-offset-2 hover:text-ink" href={c.source} target="_blank" rel="noopener noreferrer nofollow">
               {c.bank}'s terms
             </a>
@@ -197,6 +212,13 @@ function CreditCardsPage() {
             <p>
               Terms change often, so confirm on the bank's page before you apply. This is a planning guide, not financial advice;
               use credit only if you can repay the full balance each month.
+            </p>
+            <p>
+              Looking for a card not listed here?{" "}
+              <a className="underline decoration-line underline-offset-2 hover:text-ink" href="/creditcardplanner/card/">
+                See the fees and rewards of every card in the planner
+              </a>
+              .
             </p>
           </div>
           <div className="mt-8">

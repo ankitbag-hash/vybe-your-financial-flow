@@ -146,6 +146,7 @@
   gateSig: "",
   noCard: 0,
   alSeen: "",
+  instNo: 0,
   mode: "around",
   max: 5,
   maxSet: 0,
@@ -3936,7 +3937,7 @@
   return `<section class="sheet hm-wal" aria-labelledby="hmWalT"><div class="between">${ha("cards", "#2563EB", "My cards", "hmWalT")}${e.length ? `<a class="more" href="#cards">View all ${e.length}</a>` : ""}</div>\n    <ul class="hm-wl">${n.map((e => `<li><button type="button" data-card="${e}" aria-label="${l(u[e].name)}">${D(u[e])}</button></li>`)).join("")}${e.length > 3 ? `<li><a class="hm-wm" href="#cards" aria-label="${e.length - 2} more cards"><b>+${e.length - 2}</b><small>more</small></a></li>` : ""}<li><a class="hm-wm add" href="#cards">${M("plus")}<small>${e.length ? "Add a card" : "Add my cards"}</small></a></li></ul>\n    ${a.length && Object.values(k.spend || {}).some((e => +e > 0)) ? `<p class="hm-drag"><span class="tag warn">${a.length} card${a.length > 1 ? "s" : ""} cost${a.length > 1 ? "" : "s"} more in fees than ${a.length > 1 ? "they earn" : "it earns"} for your spending</span> ${l(a.map((e => e.c.short)).join(", "))}. <button class="linkbtn" type="button" data-go="plan" data-gosub="build">See why</button></p>` : ""}\n    <div class="wpan-s"><span>Your spending</span><b class="num">${t > 0 ? s(t) + " a month" : "Not added"}</b><a class="small" href="#spends">${t > 0 ? "Change" : "Add"}</a></div></section>`;
  }
  const ga = () => `<section class="sheet hm-rupi d-only" aria-labelledby="hmRpT"><div class="between">${ha("chat", "#7C3AED", "Ask " + ci, "hmRpT")}<button class="more linkbtn" type="button" data-ask>Open chat</button></div><ul class="hm-rp">${ca.slice((ls(), 
- 0), 4).map((e => `<li><button type="button" data-askp="${l(e)}">${l(e)}</button></li>`)).join("")}</ul></section>`, $a = () => `<section class="hm-pts" aria-labelledby="hmPtT"><div class="sec-h"><h2 id="hmPtT">Ways to use points</h2><button class="more" type="button" data-go="travel" data-gosub="guide">See all</button></div>\n  <div class="feat hm-feat">${[ [ "transfer", "Air India Maharaja Club", "Domestic flights", "Pool HSBC, ICICI and Axis points in one account", "One-step transfer", "guide" ], [ "stay", "ALL Accor", "Hotel nights", "HSBC points move 1:1; an Accor point is worth about ₹2", "About ₹2 a point", "stay" ] ].map((([e, t, a, s, n, i]) => `<button class="scene" type="button" data-go="travel" data-gosub="${i}">${q(e)}<span class="shade"></span><span class="badge dark">${l(t)}</span><span class="txt"><b>${l(a)}</b><small>${l(s)}</small><span class="pts">${l(n)}</span></span></button>`)).join("")}</div></section>`, wa = () => '<p class="hm-trust">No bank login · No card numbers · Saved on this device · Referral fees never change the ranking · <button class="linkbtn" type="button" data-info="method">How it works</button> · <button class="linkbtn" type="button" data-yourdata>You and your data</button></p>';
+ 0), 4).map((e => `<li><button type="button" data-askp="${l(e)}">${l(e)}</button></li>`)).join("")}</ul></section>`, $a = () => `<section class="hm-pts" aria-labelledby="hmPtT"><div class="sec-h"><h2 id="hmPtT">Ways to use points</h2><button class="more" type="button" data-go="travel" data-gosub="guide">See all</button></div>\n  <div class="feat hm-feat">${[ [ "transfer", "Air India Maharaja Club", "Domestic flights", "Pool HSBC, ICICI and Axis points in one account", "One-step transfer", "guide" ], [ "stay", "ALL Accor", "Hotel nights", "HSBC points move 1:1; an Accor point is worth about ₹2", "About ₹2 a point", "stay" ] ].map((([e, t, a, s, n, i]) => `<button class="scene" type="button" data-go="travel" data-gosub="${i}">${q(e)}<span class="shade"></span><span class="badge dark">${l(t)}</span><span class="txt"><b>${l(a)}</b><small>${l(s)}</small><span class="pts">${l(n)}</span></span></button>`)).join("")}</div></section>`, wa = () => '<p class="hm-trust">Rules checked ' + CHKR() + ' · No bank login · No card numbers · Saved on this device · Referral fees never change the ranking · <button class="linkbtn" type="button" data-info="method">How it works</button> · <button class="linkbtn" type="button" data-yourdata>You and your data</button></p>';
  const pvTxt = c => ({ portal: "as vouchers or cashback", accor: "for flights and hotels", both: "for business-class flights", custom: c || "your way" })[Fe()] || "as vouchers or cashback";
  // S2 (8 Dec): "Worth its fee?" per held card, from the engine's own per-card numbers for the cards you hold (V.current)
  const feeV = p => !(p.fee > 0) ? { k: "", tag: "", t: p.waived && /^Waived: spend/.test(p.feeNote || "") ? "Fee waived on your spend" : p.feeNote || "No annual fee" } : p.net >= 0 ? { k: "good", tag: "Worth its fee", t: `${n(p.net)} a year after the ${s(p.fee)} fee with GST` } : { k: "warn", tag: "Costs more than it gives", t: `${s(p.net)} a year after the ${s(p.fee)} fee with GST` }, feeCur = () => {
@@ -4051,6 +4052,23 @@
   const w = p.filter((e => e.fee > 0 && / short of /.test(e.feeNote || ""))).sort(((e, t) => t.fee - e.fee)).slice(0, 2);
   return w.length ? `<ul class="sheet hm-ndg" aria-label="Worth knowing">${w.map((e => `<li><b>${l(e.c.short)}</b>: ${l(e.feeNote)} a year. Reaching it saves the ${s(e.fee)} fee. <button class="linkbtn" type="button" data-card="${e.c.id}">See the card</button></li>`)).join("")}</ul>` : "";
  };
+ // 10 Dec (audit): a quiet card on Home offering to add the planner to the home screen once two cards are in.
+ // Inline and dismissible, never a pop-up; shown only where the browser can install it, or on an iPhone or iPad.
+ const vmStand = () => {
+  try {
+   return matchMedia("(display-mode: standalone)").matches || !0 === navigator.standalone;
+  } catch (x) {
+   return !1;
+  }
+ }, vmIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent || "") || "MacIntel" === navigator.platform && navigator.maxTouchPoints > 1, vmInst = () => {
+  if (k.instNo || k.sample || vmStand() || k.held.filter((e => u[e])).length < 2) return "";
+  let can = !1;
+  try {
+   can = !!Ll;
+  } catch (x) {}
+  const ios = vmIOS();
+  return `<aside class="sheet inst-card" data-inst-card aria-label="Add to home screen"${ios || can ? "" : " hidden"}><p><b>Keep the planner on your home screen</b><small>${ios ? "Tap Share, then Add to Home Screen. " : ""}It opens like an app, so you can check which card to use before you pay.</small></p><span class="inst-b">${ios ? "" : '<button class="btn sm" type="button" data-inst>Add to home screen</button>'}<button class="linkbtn" type="button" data-inst-no>Not now</button></span></aside>`;
+ };
  let hmNx = "";
  function ka() {
   K.home = !1;
@@ -4058,7 +4076,7 @@
   return !k.held.filter((e => u[e])).length && ls() <= 0 && !k.sample ? (t.innerHTML = `${ta()}
     <section class="hm-intro" aria-labelledby="hmIntroT"><div class="hm-intro-t">
     <h1 class="sm-h" id="hmIntroT">Know which credit card to use, every time you pay</h1>
-    <p class="sm-sub">A free planner for 100+ Indian credit cards. It counts reward caps, annual fees and what your points are really worth.</p><p class="hm-proof">Every card links to its bank's own page, so you can check the rules yourself.</p>
+    <p class="sm-sub">A free planner for 100+ Indian credit cards. It counts reward caps, annual fees and what your points are really worth.</p><p class="hm-proof">Rules checked ${CHKR()}. Every card links to its bank's own page, so you can check them yourself.</p>
     <div class="hm-cta-row"><button class="btn hm-cta" type="button" data-wizard>Set up my cards</button><button class="btn hm-ex" type="button" data-wz-demo>See an example first</button></div>
     <p class="hm-cta-s">About a minute · No card numbers or bank logins · Saved on this device · Method designed by a Chartered Accountant</p>
     <ul class="hm-top3">${[ [ "tag", "Which card to pay with", "Type a shop and an amount; see the card that gives the most back.", 'data-go="pay" data-gosub="merchant"' ], [ "wallet", "What your cards earn", "Your yearly value after fees, and any card that costs more than it gives.", "data-wizard" ], [ "star", "Which card to get next", "Cards ranked on your own spending, after fees.", 'data-go="plan" data-gosub="build"' ] ].map((([e, a, n, i]) => `<li><button type="button" class="hm-t3" ${i}>${N(e, "var(--gold)")}<span><b>${l(a)}</b><small>${l(n)}</small></span><span class="hm-t3-go" aria-hidden="true">›</span></button></li>`)).join("")}</ul></div>
@@ -4075,7 +4093,7 @@
     <p class="small brk-note">Bonuses are spend milestones and renewal benefits. Points counted ${l(se())}. Spend past a card's monthly cap moves to your next best card. <button class="linkbtn" type="button" data-info="method">How it's worked out</button></p>`;
    const cta = k.sample || !e.length ? `<button class="btn hx-cta" type="button" data-wizard>Set up my cards</button>` : "", nb = n && n.gap > 500 ? `<button class="sheet hx-next" type="button" data-go="plan" data-gosub="build" data-hmbest><span class="hx-next-t"><span class="hx-next-k">Your next step</span><b>Earn ${s(n.gap)} more a year</b><span class="hx-next-s">with a better set of cards. See which ones</span></span><span class="hx-go" aria-hidden="true">›</span></button>` : "";
    const mv = V && V.opts && V.opts.moves && V.opts.moves[0], nx3 = k.sample ? "" : `<details class="sheet hx-nx"><summary><span class="h3">Your next 3 moves</span></summary><ol class="wz-tl hx-nx-l"><li><b>Today</b><span>Open Pay before you pay. It tells you which card to use at each shop. <button class="linkbtn" type="button" data-go="pay" data-gosub="merchant">Open Pay</button></span></li>${mv && mv.g > 500 ? `<li><b>This month</b><span>${l("swap" === mv.kind ? "Replace " + mv.h.short + " with " + mv.c.short : "Get the " + mv.c.short + " card")}: about +${s(mv.g)} a year. <button class="linkbtn" type="button" data-go="plan" data-gosub="build">See the plan</button></span></li>` : ""}<li><b>Any time</b><span>Change your cards or spending in My cards. Your plan updates straight away. <button class="linkbtn" type="button" data-go="cards">Open My cards</button></span></li></ol></details>`;
-  hmNx = hmProg() + hmNudge() + nb + nx3; // R2 (8 Dec): next step and next moves now sit under "Which card for what"
+  hmNx = hmProg() + hmNudge() + vmInst() + nb + nx3; // R2 (8 Dec): next step and next moves now sit under "Which card for what"
   return `<section class="hx" aria-labelledby="hmValT">${ta()}<div class="hx-in"><h2 class="hx-k" id="hmValT">${t ? "Your cards earn you" : k.sample ? "Example: the right cards could earn" : "The right cards could earn you"}</h2>\n    <p class="hx-big num" aria-live="polite"><span class="hm-num" data-to="${Math.round(o)}">${s(o)}</span><small>a year</small></p>\n    <p class="hx-plain">${k.sample ? "These are sample numbers, not yours. <button class=\"hx-lnk\" type=\"button\" data-sample-exit>Clear the example</button> · " : (e.length ? e.length + (1 === e.length ? " card" : " cards") + " · " : "") + (a > 0 ? s(a) + " a month · " : "") + (d > 0 ? "about " + Math.max(1, Math.round(100 * d)) + "% back, " : "") + "after fees. "}<button class="hx-lnk" type="button" data-hxbrk aria-expanded="false" aria-controls="hxBrk">How it adds up</button></p>\n    ${k.sample ? '<p class="hx-ex">Example: a young professional spending ₹85,000 a month</p>' : ""}
     <p class="hx-pv">Points valued ${{ portal: "as vouchers or cashback", accor: "for flights and hotels", both: "for business-class flights", custom: "your way" }[Fe()] || "as vouchers or cashback"}${vmCashAlt(i)}. <button class="hx-lnk" type="button" data-ptsopen>Change</button></p></div>\n    ${i.cards.length ? `<div class="hx-strip" aria-hidden="true">${i.cards.slice(0, 6).map((e => D(e))).join("")}</div>` : ""}</section>\n  ${cta}\n  <div class="hm"><div class="hm-m"><section class="sheet hx-brk" id="hxBrk" hidden><h2 class="h3">What each card gives you</h2>${p}</section>`;
   }()}\n    ${ma("Which card should I use?")}\n    ${function(e) {
@@ -10668,9 +10686,18 @@
  window.addEventListener("beforeinstallprompt", (t => {
   t.preventDefault(), Ll = t;
   const a = e("#installBtn");
-  a && (a.hidden = !1);
+  a && (a.hidden = !1), document.querySelectorAll("[data-inst-card]").forEach((x => x.hidden = !1));
+ })), window.addEventListener("appinstalled", (() => {
+  Ll = null, k.instNo = 1, S(), document.querySelectorAll("[data-inst-card]").forEach((x => x.remove()));
  })), document.addEventListener("click", (e => {
   e.target.closest("#installBtn") && Ll && (Ll.prompt(), Ll = null, e.target.closest("#installBtn").hidden = !0);
+  if (e.target.closest("[data-inst]") && Ll) {
+   const p = Ll;
+   Ll = null, p.prompt(), Promise.resolve(p.userChoice).then((r => {
+    r && "accepted" === r.outcome && (k.instNo = 1, S()), document.querySelectorAll("[data-inst-card]").forEach((x => x.remove()));
+   })).catch((() => {}));
+  }
+  e.target.closest("[data-inst-no]") && (k.instNo = 1, S(), document.querySelectorAll("[data-inst-card]").forEach((x => x.remove())));
  })), "loading" === document.readyState ? document.addEventListener("DOMContentLoaded", Bl) : Bl();
  // 29 Nov: mobile navigation patterns (tab bar, menu, top tabs, bottom sheets, swipes)
  (() => {
