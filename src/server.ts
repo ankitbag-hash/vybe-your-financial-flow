@@ -67,12 +67,27 @@ function isH3SwallowedErrorBody(body: string): boolean {
   }
 }
 
+// Baseline headers for pages the server renders on vybemoney.co.in (Netlify's _headers file covers static files only).
+// No framing by other sites, no plugins, no <base> hijack. Lovable's preview hosts are left alone so the editor can
+// still show the site in its frame. The planner sends its own, stricter policy and is skipped here.
+function withSecurityHeaders(request: Request, response: Response): Response {
+  if (!(response.headers.get("content-type") ?? "").includes("text/html")) return response;
+  if (response.headers.has("content-security-policy")) return response;
+  if (!/(^|\.)vybemoney\.co\.in$/.test(new URL(request.url).hostname)) return response;
+  const headers = new Headers(response.headers);
+  headers.set("Content-Security-Policy", "frame-ancestors 'self'; object-src 'none'; base-uri 'self'");
+  headers.set("X-Frame-Options", "SAMEORIGIN");
+  headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+  headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=(), usb=()");
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      return withEdgeCache(request, await normalizeCatastrophicSsrResponse(response));
+      return withSecurityHeaders(request, withEdgeCache(request, await normalizeCatastrophicSsrResponse(response)));
     } catch (error) {
       console.error(error);
       return new Response(renderErrorPage(), {

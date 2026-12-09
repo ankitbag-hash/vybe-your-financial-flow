@@ -108,6 +108,7 @@ function isDate(v: unknown) {
 
 async function ignav(path: string, init: RequestInit, key: string) {
   const r = await fetch(IGNAV + path, {
+    signal: AbortSignal.timeout(15_000),
     ...init,
     headers: { "X-Api-Key": key, "Content-Type": "application/json", ...(init.headers || {}) },
   });
@@ -130,7 +131,11 @@ export const Route = createFileRoute("/api/public/flight-fares")({
         if (!hostAllowed(request)) return json({ error: "Not allowed" }, 403);
 
         let b: any;
-        try { b = await request.json(); } catch { return json({ error: "Bad request" }, 400); }
+        try {
+          const raw = await request.text();
+          if (raw.length > 10_000) return json({ error: "Too large" }, 413);
+          b = JSON.parse(raw);
+        } catch { return json({ error: "Bad request" }, 400); }
         const action = b && b.action;
 
         if (action === "event") {
@@ -158,7 +163,7 @@ export const Route = createFileRoute("/api/public/flight-fares")({
           if (!token) return json({ prices: [] });
           try {
             const qs = new URLSearchParams({ origin, destination, departure_at: month, one_way: "true", direct: "false", currency: "inr", market: "in", sorting: "price", limit: "100" });
-            const r = await fetch(`https://api.travelpayouts.com/aviasales/v3/prices_for_dates?${qs}`, { headers: { "X-Access-Token": token } });
+            const r = await fetch(`https://api.travelpayouts.com/aviasales/v3/prices_for_dates?${qs}`, { headers: { "X-Access-Token": token }, signal: AbortSignal.timeout(10_000) });
             if (!r.ok) return json({ prices: [] });
             const d: any = await r.json();
             const body = { prices: (Array.isArray(d && d.data) ? d.data : []).map((x: any) => ({ departure_at: x.departure_at, price: x.price, airline: x.airline, transfers: x.transfers, flight_number: x.flight_number })) };
@@ -179,6 +184,8 @@ export const Route = createFileRoute("/api/public/flight-fares")({
             const ck = "a:" + q.toLowerCase();
             const c = cache.get(ck);
             if (c && Date.now() - c.at < c.ttl) return json(c.body);
+            const blockA = await sharedVisitor(clientIp(request));
+            if (blockA) return json({ error: blockA }, 429);
             const r = await ignav(`/airports?q=${encodeURIComponent(q)}&limit=8`, { method: "GET" }, key);
             if (r.status !== 200) return json({ error: friendly(r.status) }, 502);
             const body = { airports: (Array.isArray(r.body) ? r.body : []).map((a: any) => ({ code: a.code, name: a.name, city: a.city, country: a.country })) };

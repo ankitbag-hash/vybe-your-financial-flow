@@ -44,6 +44,14 @@ export async function handleAsk(request: Request) {
   const userId = auth.user?.id;
   if (!userId) return json(401, "Please sign in to ask about your dashboard.");
 
+  // Sign-up is free, so caps per account and per visitor keep one person from spending the AI budget.
+  if (Number(request.headers.get("content-length") || 0) > 200_000) return json(413, "Too long.");
+  const P = await import("@/server/card-planner/planner.server");
+  const rdb = await P.serverDb();
+  if (!(await P.rateOk(rdb, "ask:u:" + userId, 86400, 50)) || !(await P.rateOk(rdb, "ask:ip:" + P.ipKey(request), 86400, 150))) {
+    return json(429, "You've reached today's limit for questions. Please try again tomorrow.");
+  }
+
   let body: { id?: string; messages?: UIMessage[]; dashboard?: string };
   try {
     body = await request.json();
@@ -87,7 +95,7 @@ export async function handleAsk(request: Request) {
     model: provider.responses(MODEL),
     system: `${SYSTEM}\n\nThe user's current dashboard (computed by the app):\n${dashboard || "No saved plan data was sent."}`,
     messages: await convertToModelMessages(messages),
-    abortSignal: request.signal,
+    abortSignal: AbortSignal.any([request.signal, AbortSignal.timeout(60_000)]),
     providerOptions: {
       openai: {
         forceReasoning: true,

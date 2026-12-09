@@ -1247,11 +1247,70 @@
   if (!on) return void (b && b.remove());
   b || (document.body.insertAdjacentHTML("beforeend", '<div class="ex-bar" id="exBar" role="status"><span>Example: sample cards and spending, not yours.</span><button class="hx-lnk" type="button" data-sample-exit>Clear the example</button></div>'));
  }
+ // 9 Dec navigation fixes: tap the current tab to go to the top (then to its first section); each tab and
+ // sub-tab keeps its scroll position; tabs replace each other in history, so Back from a tab returns to Home
+ // (and Back from Home leaves the site); an open sheet gets its own history entry, so Back closes it first.
+ let vmPdTab = null, vmPdAt = 0, vmTabTap = !1, vmSkipPop = !1, vmGoing = !1;
+ const vmDepth = () => +(history.state && history.state.vmDepth) || 0;
+ function vmTabNav(h, tab) {
+  // history.go finishes later: never start a second one before it lands
+  if (vmGoing) return;
+  it = !0, vmTabTap = !0;
+  const dep = vmDepth();
+  if ("home" === tab && dep > 0) return vmGoing = !0, setTimeout((() => vmGoing = !1), 1500), void history.go(-dep);
+  if ("home" === tt && "home" !== tab) {
+   location.hash = h;
+   try { history.replaceState({ vmDepth: 1 }, "", h); } catch (x) {}
+   return;
+  }
+  const old = location.href;
+  try {
+   history.replaceState({ vmDepth: "home" === tab ? 0 : dep }, "", h);
+  } catch (x) {
+   return void (location.hash = h);
+  }
+  window.dispatchEvent(new HashChangeEvent("hashchange", { oldURL: old, newURL: location.href }));
+ }
+ function vmReselect(tab) {
+  if (window.scrollY > 8) return void window.scrollTo({ top: 0, behavior: d() ? "auto" : "smooth" });
+  Ye[tab] && k.sub[tab] !== Ye[tab] && nt(tab, Ye[tab], { top: !0 });
+ }
+ function vmRestoreY(y) {
+  if (!y) return void window.scrollTo(0, 0);
+  let stop = !1;
+  const quit = () => stop = !0;
+  window.addEventListener("touchstart", quit, { once: !0, passive: !0 }), window.addEventListener("wheel", quit, { once: !0, passive: !0 });
+  const t0 = performance.now(), step = () => {
+   if (stop) return;
+   const max = document.documentElement.scrollHeight - window.innerHeight;
+   window.scrollTo(0, Math.min(y, max));
+   // results can render after the tab shows: keep trying for up to 600 ms
+   max < y && performance.now() - t0 < 600 && requestAnimationFrame(step);
+  };
+  window.scrollTo(0, y), requestAnimationFrame(step);
+ }
+ function vmSheetBack(ev) {
+  if (vmSkipPop) return vmSkipPop = !1, !0;
+  const ds = Array.from(document.querySelectorAll("dialog[open]")), dl = ds[ds.length - 1];
+  if (!dl || !dl.dataset.vmH || ev.state && ev.state.vmSheet === dl.id) return !1;
+  return delete dl.dataset.vmH, dl.close(), !0;
+ }
+ new MutationObserver((list => list.forEach((m => {
+  const dl = m.target;
+  if ("DIALOG" !== dl.tagName || "open" !== m.attributeName) return;
+  if (dl.open && !dl.dataset.vmH) {
+   dl.dataset.vmH = "1";
+   try { history.pushState({ vmSheet: dl.id, vmDepth: vmDepth() }, "", location.href); } catch (x) {}
+  } else if (!dl.open && dl.dataset.vmH) {
+   // closed by its own button, Escape or a drag: take its history entry away again
+   delete dl.dataset.vmH, history.state && history.state.vmSheet === dl.id && (vmSkipPop = !0, history.back());
+  }
+ })))).observe(document.documentElement, { subtree: !0, attributes: !0, attributeFilter: [ "open" ] });
  function nt(e, t, a) {
   a = a || {}, t && Xe[e] && Xe[e].includes(t) ? k.sub[e] = t : !t && Xe[e] && We.has(k.sub[e]) && (k.sub[e] = Ye[e]);
   const s = t && We.has(t) ? t : e;
   if (location.hash.slice(1) !== s) try {
-   history.pushState(null, "", "#" + s);
+   history.pushState({ vmDepth: "home" === tt ? 1 : vmDepth() + 1 }, "", "#" + s);
   } catch (e) {
    return void (location.hash = s);
   }
@@ -1267,7 +1326,7 @@
  function ot(a, s) {
   s = s || {}, Ve.includes(a) || (a = "home");
   const n = tt;
-  if (n !== a && (at[n] = window.scrollY), tt = a, setTimeout(exSync, 0), is && "cards" === n && "cards" !== a && (is = !1, 
+  if (n !== a && (at[n] = at[n + "/" + (k.sub[n] || "")] = window.scrollY), tt = a, setTimeout(exSync, 0), is && "cards" === n && "cards" !== a && (is = !1, 
   ue()), t(".view").forEach((e => {
    e.hidden = e.dataset.view !== a;
   })), n !== a && !s.boot && !s.vt && !d()) {
@@ -1281,7 +1340,7 @@
     preventScroll: !0
    })), 30));
   }
-  s.keepScroll || (s.top || n === a ? n !== a && window.scrollTo(0, 0) : window.scrollTo(0, at[a] || 0));
+  s.keepScroll || (s.top || n === a ? n !== a && window.scrollTo(0, 0) : vmRestoreY(at[a + "/" + (k.sub[a] || "")] || 0));
  }
  function lt(a, s, n) {
   Xe[a].includes(s) || (s = Ye[a] || Xe[a][0]);
@@ -1310,14 +1369,21 @@
   }), 60), La(), n || S();
  }
  document.addEventListener("click", (e => {
-  e.target.closest("#tabbar a[data-tab]") && (it = !0);
+  const a = e.target.closest && e.target.closest("#tabbar a[data-tab]");
+  if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button > 0) return;
+  e.preventDefault();
+  // a touch or mouse press already moved on pointerdown; the click only acts for the keyboard (or a lone click)
+  const recent = e.detail > 0 && null !== vmPdTab && Date.now() - vmPdAt < 1500, was = recent ? vmPdTab : tt, h = a.getAttribute("href") || "";
+  if (vmPdTab = null, a.dataset.tab === was) return void vmReselect(was);
+  recent || "#" === h.charAt(0) && h !== location.hash && vmTabNav(h, a.dataset.tab);
  }), !0);
  document.addEventListener("pointerdown", (e => {
   if (!e.isPrimary || e.button > 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
   const a = e.target.closest && e.target.closest("#tabbar a[data-tab]");
   if (!a) return;
+  if (vmPdTab = tt, vmPdAt = Date.now(), a.dataset.tab === tt) return;
   const h = a.getAttribute("href") || "";
-  h.charAt(0) === "#" && h !== location.hash && (it = !0, location.hash = h);
+  h.charAt(0) === "#" && h !== location.hash && vmTabNav(h, a.dataset.tab);
  }), !0);
  const ct = [ [ "Points", [ [ "travel", "guide", "Ways to use points", "Every option for each currency, with steps" ], [ "travel", "transfer", "Move points to airlines and hotels", "A points calculator, partners, ratios and steps" ], [ "travel", "fly", "Flights on points", "Whether points beat paying cash" ], [ "travel", "stay", "Hotels on points", "Whether points beat paying for the room" ], [ "travel", "cancel", "Change or cancel an award", "Fees for 26 airline programmes, and which are free" ] ] ], [ "Research", [ [ "plan", "compare", "Compare cards", "Fees, lounges, forex and what each earns for you" ], [ "plan", "cguide", "Card guides", "25 popular cards, one slide deck each: earn, partners, lounges, fine print" ], [ "pay", "cats", "Best cards by category", "Groceries, fuel, tax and more, plus low-forex, lounge and no-fee cards" ], [ "pay", "deals", "Offers and deals", "Live bank, Visa and status offers, movies and hotel deals" ] ] ], [ "Travel extras", [ [ "travel", "lounge", "Airport lounges", "Which cards get you in, and how often" ], [ "travel", "country", "Trip guide by country", "Visa, money, transport, hotels and your points for 52 countries" ], [ "travel", "cover", "Travel insurance on your cards", "Cover you get when you pay for a trip with the card" ], [ "travel", "benefits", "Insurance and card benefits", "Your cards' benefits, plus Visa and Mastercard perks" ] ] ], [ "Tools", [ [ "plan", "accelerate", "Spending bonuses and fee waivers", "How close you are to each bonus and waiver" ], [ "pay", "tricks", "Money-saving tips", "Small habits that add up" ], [ "", "settings", "How you use points", "Set what a point is worth to you" ], [ "", "alltools", "All tools", "Search everything in the planner" ] ] ] ];
  function vmPop(e) {
@@ -10411,9 +10477,10 @@
   })), k.off.pv || (k.off.pv = ENG.pvOf(k, u[k.off.card] || CARDS[0])), window.addEventListener("hashchange", (() => {
    const e = st();
    e && (e.sub && (k.sub[e.t] = e.sub), rt(e.t, {
-    top: tt !== e.t
-   }));
-  })), window.addEventListener("popstate", (() => {
+    top: tt !== e.t && !vmTabTap
+   })), vmTabTap = !1;
+  })), window.addEventListener("popstate", (ev => {
+   if (vmGoing = !1, vmSheetBack(ev)) return;
    const e = st();
    e && (e.sub && (k.sub[e.t] = Ze[e.sub] && !We.has(e.sub) ? Ze[e.sub] : e.sub), rt(e.t, {}));
   }));

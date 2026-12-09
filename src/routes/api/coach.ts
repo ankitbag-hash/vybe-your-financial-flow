@@ -24,9 +24,21 @@ export const Route = createFileRoute("/api/coach")({
     handlers: {
       POST: async ({ request }) => {
         try {
-          const { messages } = (await request.json()) as {
-            messages?: Array<{ role: string; content: string }>;
-          };
+          const raw = await request.text();
+          if (raw.length > 100_000) {
+            return new Response(JSON.stringify({ error: "Message too long." }), { status: 413, headers: { "Content-Type": "application/json" } });
+          }
+          // Each answer costs AI credits: cap it per visitor and for the whole site, as the card assistant does.
+          const P = await import("@/server/card-planner/planner.server");
+          const db = await P.serverDb();
+          if (!(await P.rateOk(db, "coach:v:" + P.ipKey(request), 86400, 60)) || !(await P.rateOk(db, "coach:all", 86400, 2000))) {
+            return new Response(JSON.stringify({ error: "The AI coach has reached today's limit. Please try again tomorrow." }), { status: 429, headers: { "Content-Type": "application/json" } });
+          }
+          let parsed: { messages?: Array<{ role: string; content: string }> };
+          try { parsed = JSON.parse(raw); } catch {
+            return new Response(JSON.stringify({ error: "messages required" }), { status: 400, headers: { "Content-Type": "application/json" } });
+          }
+          const { messages } = parsed;
           if (!Array.isArray(messages) || messages.length === 0) {
             return new Response(JSON.stringify({ error: "messages required" }), {
               status: 400,
@@ -48,6 +60,7 @@ export const Route = createFileRoute("/api/coach")({
           }));
 
           const upstream = await fetch(GATEWAY_URL, {
+            signal: AbortSignal.timeout(25_000),
             method: "POST",
             headers: {
               Authorization: `Bearer ${key}`,

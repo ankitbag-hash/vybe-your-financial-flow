@@ -12,7 +12,8 @@ export const Route = createFileRoute("/api/public/digest-unsubscribe")({
       POST: async ({ request }) => {
         let token = "";
         try {
-          const body = (await request.json()) as { token?: unknown };
+          const raw = await request.text();
+          const body = (raw.length <= 2_000 ? JSON.parse(raw) : {}) as { token?: unknown };
           token = typeof body.token === "string" ? body.token.trim() : "";
         } catch {
           /* fall through to the 400 below */
