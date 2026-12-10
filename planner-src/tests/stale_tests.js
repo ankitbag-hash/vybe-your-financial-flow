@@ -20,7 +20,8 @@ const ready = p => p.waitForFunction(() => !document.body.classList.contains('bo
  await p.reload(); await ready(p);
  ok('STALE-1 the older build never runs', await p.evaluate(() => !window.__OLD_RAN));
  ok('STALE-2 the new build is fetched before the planner starts', rt >= 1 && await p.evaluate(() => !document.body.classList.contains('booting')), rt + ' runtime requests');
- await p.waitForTimeout(1500);
+ // the runtime is written to the device after it starts; give a slow connection time to finish
+ for (let i = 0; i < 30; i++) { const ks = await p.evaluate(async () => (await (await caches.open('vm-rt')).keys()).map(k => k.url)); if (ks.length === 1 && !ks[0].includes('old-')) break; await p.waitForTimeout(500); }
  const keys = await p.evaluate(async () => (await (await caches.open('vm-rt')).keys()).map(k => new URL(k.url).pathname));
  ok('STALE-3 the device now keeps only the current build', keys.length === 1 && keys[0].endsWith(build), keys.join());
  // exact match: starts from this device, with no second download
