@@ -24,7 +24,9 @@ export function AuthMenu() {
   }, []);
 
   if (!mounted) {
-    return <span className="text-[10px] font-mono uppercase tracking-widest text-ink-soft">on-device</span>;
+    // 10 Dec (report H): an empty placeholder of the same size while the session is checked; the old "on-device" label
+    // looked like a badge crowding the Card planner button
+    return <span className="inline-block w-[60px]" aria-hidden="true" />;
   }
 
   if (email) {

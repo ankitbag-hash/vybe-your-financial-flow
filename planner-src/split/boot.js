@@ -152,9 +152,13 @@
     if (cached && local) { run(cached); accountLater(); return; }
     if (cached) { prepareAccount().then(function () { run(cached); }); return; }
     return fresh();
-  }).catch(function () {
+  }).catch(function (e) {
+    // 10 Dec (report H): say why. A busy shared network (an office, or a mobile network sharing one address) can hit
+    // the hourly limit; that is not a connection problem
+    if (/ 429$/.test(String(e && e.message))) { track429(); msg("Lots of visits from your network right now, so the planner is paused for a few minutes. Please try again shortly.", true); return; }
     msg("Could not reach VybeMoney's server, so the planner can't load. Check your connection and try again.", true);
   });
+  function track429() { try { typeof window.gtag === "function" && window.gtag("event", "vm_runtime_429"); } catch (e) {} }
   // 10 Dec: a tab left open across a release. The page asks the server for the live build id (a tiny file, never cached)
   // when the visitor comes back to the tab, when the browser restores the page from its back/forward cache, and every
   // 15 minutes while it is in view. On a new build: back after 10 minutes or more away with nothing being typed or open,

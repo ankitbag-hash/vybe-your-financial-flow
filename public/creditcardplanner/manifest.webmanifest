@@ -24,5 +24,41 @@
    "type": "image/png"
   }
  ],
- "id": "/creditcardplanner/"
+ "id": "/creditcardplanner/",
+ "description": "Which credit card to use for every spend, live flight fares and your points, for Indian cards.",
+ "shortcuts": [
+  {
+   "name": "Which card to pay with",
+   "short_name": "Pay",
+   "url": "/creditcardplanner/#pay",
+   "icons": [
+    {
+     "src": "/icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Live flight fares",
+   "short_name": "Flights",
+   "url": "/creditcardplanner/#fly",
+   "icons": [
+    {
+     "src": "/icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "My points",
+   "short_name": "Points",
+   "url": "/creditcardplanner/#points",
+   "icons": [
+    {
+     "src": "/icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  }
+ ]
 }

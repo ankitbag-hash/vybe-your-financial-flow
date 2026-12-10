@@ -42,7 +42,8 @@ const R = []; const ok = (id, c, d = '') => { R.push(!!c); console.log((c ? 'PAS
  ok('Card sheet shows the same verdict for a held card', await p.locator('#cardIn .cd-fee').count() === 1, await p.locator('#cardIn .cd-fee').innerText().catch(() => ''));
  await p.keyboard.press('Escape'); await p.waitForTimeout(300);
  await p.locator('#wStrip [data-held]').first().click(); await p.waitForTimeout(400);
- ok('Removing a card hides the now-stale verdicts', await p.evaluate(() => { const w = document.querySelector('#wFee'); return !!w && w.hidden; }));
+ // 10 Dec (report H): the panel now stays as "Working this out…" instead of vanishing; stale verdicts must still go
+ ok('Removing a card hides the now-stale verdicts', await p.evaluate(() => { const w = document.querySelector('#wFee'); return !!w && (w.hidden || (w.getAttribute('aria-busy') === 'true' && !w.querySelector('li'))); }));
  ok('No page errors', !errs.length, errs.join(' | '));
  await ctx.close();
  // example mode: no cheat sheet (sample numbers are not the person's)

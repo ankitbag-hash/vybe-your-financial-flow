@@ -164,7 +164,7 @@ export function MarketingNav() {
           </Dropdown>
         </nav>
 
-        <div className="col-span-3 row-start-2 flex items-center justify-end gap-2 pb-2 lg:col-span-1 lg:col-start-3 lg:row-start-1 lg:pb-0">
+        <div className="col-span-3 row-start-2 flex items-center justify-end gap-3 pb-2 lg:col-span-1 lg:col-start-3 lg:row-start-1 lg:pb-0">
           <div className="hidden lg:block"><PlainToggle /></div>
           <a
             href="/creditcardplanner/"
