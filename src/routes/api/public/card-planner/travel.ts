@@ -11,7 +11,7 @@ export const Route = createFileRoute("/api/public/card-planner/travel")({
         try {
           if (!P.checkPass(request)) return P.json({ error: "Pass expired" }, 401);
           const db = await P.serverDb();
-          if (!(await P.rateOk(db, "cp:t:" + P.ipKey(request), 3600, 60))) return P.json({ error: "Too many requests. Please try again later." }, 429);
+          if (!(await P.rateOk(db, "cp:t:" + P.ipKey(request), 3600, 150))) return P.json({ error: "Too many requests. Please try again later." }, 429);
           const body = await P.travelFor(db);
           return new Response(body, {
             headers: { "content-type": "application/json", "cache-control": "private, max-age=3600", "x-content-type-options": "nosniff", "x-robots-tag": "noindex" },

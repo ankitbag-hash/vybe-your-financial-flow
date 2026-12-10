@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+// 10 Dec (OQ26, approved): loads per network address raised to 150 an hour (passes 250, travel data 150); mobile networks and offices share one address
 
 // Sends the planner runtime (card data, the browser part of the engine, and the interface) to a
 // browser that holds a valid visitor pass. Not cacheable; each copy carries a short reference to trace reuse.
@@ -22,7 +23,7 @@ export const Route = createFileRoute("/api/public/card-planner/runtime")({
           const db = await P.serverDb();
           // Release S2: the rate check and the runtime run side by side; the runtime is sent only if the check passes
           const ref = P.refFor(nonce, P.ipKey(request));
-          const [ok, js] = await Promise.all([P.rateOk(db, "cp:r:" + P.ipKey(request), 3600, 40), P.runtimeFor(db, ref)]);
+          const [ok, js] = await Promise.all([P.rateOk(db, "cp:r:" + P.ipKey(request), 3600, 150), P.runtimeFor(db, ref)]);
           if (!ok) return P.json({ error: "Too many requests. Please try again later." }, 429);
           console.info("card-planner runtime", ref);
           return new Response(js, { headers: JS_HEADERS });
@@ -42,8 +43,8 @@ export const Route = createFileRoute("/api/public/card-planner/runtime")({
           const nonce = pass.split(".")[2];
           const ref = P.refFor(nonce, P.ipKey(request));
           const [okS, okR, js] = await Promise.all([
-            P.rateOk(db, "cp:s:" + P.ipKey(request), 3600, 60),
-            P.rateOk(db, "cp:r:" + P.ipKey(request), 3600, 40),
+            P.rateOk(db, "cp:s:" + P.ipKey(request), 3600, 250),
+            P.rateOk(db, "cp:r:" + P.ipKey(request), 3600, 150),
             P.runtimeFor(db, ref),
           ]);
           if (!okS || !okR) return P.json({ error: "Too many requests. Please try again later." }, 429);
