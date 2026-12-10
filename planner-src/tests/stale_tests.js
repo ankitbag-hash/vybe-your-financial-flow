@@ -18,6 +18,8 @@ const R = []; const ok = (id, c, d = '') => { R.push(!!c); console.log((c ? 'PAS
  ok('STALE-1 planner starts from the older build', await p.evaluate(() => !document.body.classList.contains('booting')), ms + ' ms');
  await p.waitForTimeout(4000);
  ok('STALE-2 the new build is fetched in the background', rt >= 1, rt + ' runtime requests');
+ const note = await p.evaluate(() => { const n = document.getElementById('vmNew'); return n ? n.innerText.replace(/\s+/g, ' ') : ''; });
+ ok('STALE-2b a quiet note offers the newer version (OQ20)', /newer version of the planner is ready/.test(note) && /Reload/.test(note), note);
  const keys = await p.evaluate(async () => (await (await caches.open('vm-rt')).keys()).map(k => new URL(k.url).pathname));
  const build = await p.evaluate(() => document.querySelector('meta[name="vm-build"]').content);
  ok('STALE-3 cache now holds only the new build', keys.length === 1 && keys[0].endsWith(build), keys.join());

@@ -536,7 +536,7 @@
   travel: "flights",
   fuel: "fuel",
   other: "offline"
- }, P = e => O[e] || (h[e] ? R[h[e].g] : "") || "#7A6AD8", N = (e, t) => `<span class="ci" style="--ci:${t}" aria-hidden="true">${M(e)}</span>`, CI = new Set(["ace", "airtelaxis", "amazonpay", "bobcashback", "idfcwealth", "kotakcbplus", "amexgold", "amexmrcc", "amexplat", "amexpr", "amexpt", "atlas", "auixigo", "aurum", "aviosind", "axiscash", "axisiocl", "axisioilprem", "axisneo", "bizblack", "bizgrow", "bizpower", "bobetihad", "bpclsbi", "burgprivate", "dcb", "eazydiner", "emeralde", "epm", "eterna", "eternalsbi", "flipkartaxis", "flipkartsbi", "hdfcfreedom", "horizon", "hsbcplat", "icicicoral", "icicihpcl", "icicimmt", "icicirubyx", "icicisapphiro", "idfcselect", "idfcwow", "infinia", "iochdfc", "irctcsbi", "jupiteredge", "krisflyersbi", "liveplus", "magnus", "marquee", "marriott", "mayura", "millennia", "myzone", "octane", "paytmselect", "phonepeblack", "phonepepurple", "phonepeultimo", "phonepeuno", "pioneerheritage", "powermiles", "powerplus", "premier", "rblsafari", "rblsafarilite", "regalia", "relianceprime", "reserve", "rupaycb", "samsungaxissig", "sbicb", "sbielite", "sbimiles", "sbimileselite", "sbimilesprime", "sbiprime", "scultimate", "simplyclick", "simplysave", "smartsc", "solitaire", "swiggy", "swiggyblck", "swiggyornge", "tataneu", "tataneusbi", "timesblack", "titansbi", "travelone", "zenithplus"]), CIU = e => "/creditcardplanner/cards/" + e + ".webp?v=2", D = (e, t) => CI.has(e.id) ? `<span class="art img" style="--a:${e.a};--b:${e.b}"><img src="${CIU(e.id)}" alt="" aria-hidden="true" loading="lazy" decoding="async" width="640" height="404"><span class="vh">${l(e.short)}</span>${t ? `<span class="a-x">${l(t)}</span>` : ""}</span>` : `<span class="art${(e => /Metal|Infinia|Magnus|Reserve|Olympus|Emeralde|Times Black|Platinum Charge|Burgundy|Marquee|Mayura|Premier/.test(e.name))(e) ? " metal" : ""}" style="--a:${e.a};--b:${e.b}"><span class="a-bank">${B(e.bank)}</span>${j}<svg class="a-nfc" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8.5a5 5 0 0 1 0 7M11.5 6a8.5 8.5 0 0 1 0 12M15 3.5a12 12 0 0 1 0 17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="a-nm">${l(e.short)}</span>${t ? `<span class="a-x">${l(t)}</span>` : ""}</span>`, H = e => (CI.has(e.id) ? `<span class="sw img" style="--ci:url(${CIU(e.id)})" aria-hidden="true"></span>` : `<span class="sw" style="--a:${e.a};--b:${e.b}" aria-hidden="true"></span>`) + B(e.bank);
+ }, P = e => O[e] || (h[e] ? R[h[e].g] : "") || "#7A6AD8", N = (e, t) => `<span class="ci" style="--ci:${t}" aria-hidden="true">${M(e)}</span>`, CI = new Set(["ace", "airtelaxis", "amazonpay", "bobcashback", "idfcwealth", "kotakcbplus", "amexgold", "amexmrcc", "amexplat", "amexpr", "amexpt", "atlas", "auixigo", "aurum", "aviosind", "axiscash", "axisiocl", "axisioilprem", "axisneo", "bizblack", "bizgrow", "bizpower", "bobetihad", "bpclsbi", "burgprivate", "dcb", "eazydiner", "emeralde", "epm", "eterna", "eternalsbi", "flipkartaxis", "flipkartsbi", "hdfcfreedom", "horizon", "hsbcplat", "icicicoral", "icicihpcl", "icicimmt", "icicirubyx", "icicisapphiro", "idfcselect", "idfcwow", "infinia", "iochdfc", "irctcsbi", "jupiteredge", "krisflyersbi", "liveplus", "magnus", "marquee", "marriott", "mayura", "millennia", "myzone", "octane", "paytmselect", "phonepeblack", "phonepepurple", "phonepeultimo", "phonepeuno", "pioneerheritage", "powermiles", "powerplus", "premier", "rblsafari", "rblsafarilite", "regalia", "relianceprime", "reserve", "rupaycb", "samsungaxissig", "sbicb", "sbielite", "sbimiles", "sbimileselite", "sbimilesprime", "sbiprime", "scultimate", "simplyclick", "simplysave", "smartsc", "solitaire", "swiggy", "swiggyblck", "swiggyornge", "tataneu", "tataneusbi", "timesblack", "titansbi", "travelone", "zenithplus"]), CIU = e => "/creditcardplanner/cards/" + e + ".webp?v=" + ({ sbicb: 3, liveplus: 3, travelone: 3 }[e] || 2), D = (e, t) => CI.has(e.id) ? `<span class="art img" style="--a:${e.a};--b:${e.b}"><img src="${CIU(e.id)}" alt="" aria-hidden="true" loading="lazy" decoding="async" width="640" height="404"><span class="vh">${l(e.short)}</span>${t ? `<span class="a-x">${l(t)}</span>` : ""}</span>` : `<span class="art${(e => /Metal|Infinia|Magnus|Reserve|Olympus|Emeralde|Times Black|Platinum Charge|Burgundy|Marquee|Mayura|Premier/.test(e.name))(e) ? " metal" : ""}" style="--a:${e.a};--b:${e.b}"><span class="a-bank">${B(e.bank)}</span>${j}<svg class="a-nfc" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8.5a5 5 0 0 1 0 7M11.5 6a8.5 8.5 0 0 1 0 12M15 3.5a12 12 0 0 1 0 17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="a-nm">${l(e.short)}</span>${t ? `<span class="a-x">${l(t)}</span>` : ""}</span>`, H = e => (CI.has(e.id) ? `<span class="sw img" style="--ci:url(${CIU(e.id)})" aria-hidden="true"></span>` : `<span class="sw" style="--a:${e.a};--b:${e.b}" aria-hidden="true"></span>`) + B(e.bank);
  let z = 0;
  const G = {
   me: {
@@ -8889,6 +8889,9 @@
    navigator.sendBeacon && navigator.sendBeacon(Eo, new Blob([ a ], {
     type: "application/json"
    }));
+   // 10 Dec (OQ23): the same name also goes to Google Analytics as an event (name only, never amounts or cards), because
+   // the server on Netlify cannot reach the database that stores these counts
+   "function" == typeof window.gtag && window.gtag("event", "vm_" + String(e).slice(0, 32));
   } catch (e) {}
  };
  const Co = () => /(^|\.)vybemoney\.co\.in$|\.lovable\.app$|^localhost$|^127\.0\.0\.1$/.test(location.hostname), To = {
@@ -8924,6 +8927,7 @@
   }
   if (!t.ok || !n || n.error) {
    const e = n && n.error || "";
+   429 === t.status && track("fare_429");
    if (/not configured/i.test(e)) throw new Error("Live fares are switching on shortly. Until then, enter a fare you found yourself below to compare points with cash.");
    throw new Error(e || "Live fares are unavailable right now. Please try again.");
   }
@@ -9975,7 +9979,7 @@
        let wzDone = 0;
        const wzT = setTimeout((() => {
         // hard fallback: never leave the loading screen up; offer Try again instead
-        wzDone || 2 !== xl || !e("#wizIn .wz-load") || (wzDone = 1, wzFail = 1, Cl());
+        wzDone || 2 !== xl || !e("#wizIn .wz-load") || (wzDone = 1, wzFail = 1, Cl(), track("plan_timeout"));
        }), 25e3);
        ue((() => {
         wzDone || (wzDone = 1, clearTimeout(wzT), wzFail = !V || !lastOk, Cl(), wzFail || track("results_seen"));

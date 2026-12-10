@@ -173,7 +173,8 @@
         if (!old) return fresh();
         run(old);
         accountLater();
-        fetchCode().then(cachePut).catch(function () {});
+        // 10 Dec (OQ20): this visit runs the previous build; once the new one is saved, offer a one-tap reload
+        fetchCode().then(function (code) { cachePut(code); newReady(); }).catch(function () {});
       });
     }
     if (cached) {
@@ -185,6 +186,19 @@
   }).catch(function () {
     msg("Could not reach VybeMoney's server, so the planner can't load. Check your connection and try again.", true);
   });
+  // a quiet note at the bottom, never a pop-up; goes away by itself after 25 s
+  function newReady() {
+    window.VM_NEW_READY = 1;
+    setTimeout(function () {
+      if (document.getElementById("vmNew")) return;
+      var d = document.createElement("div");
+      d.id = "vmNew"; d.className = "vtoast"; d.setAttribute("role", "status");
+      d.innerHTML = '<span>A newer version of the planner is ready.</span> <button type="button" class="linkbtn">Reload</button>';
+      d.querySelector("button").addEventListener("click", function () { location.reload(); });
+      document.body.appendChild(d);
+      setTimeout(function () { d.remove(); }, 25000);
+    }, 1500);
+  }
   function fresh() {
     // a new build: fetch the planner and line up the account at the same time, and start the first search as soon as
     // a pass arrives so it runs while the planner downloads (results kept from the old build are no longer valid)

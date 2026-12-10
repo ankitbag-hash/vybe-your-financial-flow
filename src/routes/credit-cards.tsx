@@ -64,7 +64,7 @@ function CardFace({ c }: { c: ShortlistCard }) {
   if (CARD_IMG.has(c.id)) {
     return (
       <img
-        src={`/creditcardplanner/cards/${c.id}.webp?v=2`}
+        src={`/creditcardplanner/cards/${c.id}.webp?v=${({ sbicb: 3, liveplus: 3, travelone: 3 } as Record<string, number>)[c.id] || 2}`}
         alt=""
         aria-hidden="true"
         width={96}

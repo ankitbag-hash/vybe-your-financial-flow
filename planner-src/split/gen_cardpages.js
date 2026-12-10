@@ -69,7 +69,7 @@ for (const c of CARDS) {
   if (c.checked) lastmod[url] = String(c.checked).slice(0, 10);
   const body = `<nav><a href="/creditcardplanner/">Card planner</a> · <a href="${BASE}">All cards</a></nav>
 <h1>${esc(c.name)}</h1><p class="bank">${esc(c.bank)}${c.status === 'paused' ? ' · closed to new applicants' : ''}</p>
-${img.has(c.id + '.webp') ? `<img class="art" src="/creditcardplanner/cards/${c.id}.webp?v=2" alt="${esc(c.name)} card" width="340" height="214" loading="lazy">` : ''}
+${img.has(c.id + '.webp') ? `<img class="art" src="/creditcardplanner/cards/${c.id}.webp?v=${({ sbicb: 3, liveplus: 3, travelone: 3 })[c.id] || 2}" alt="${esc(c.name)} card" width="340" height="214" loading="lazy">` : ''}
 <div class="facts"><div><small>Annual fee</small><b>${esc(fee)}</b></div><div><small>Fee waiver</small><b>${c.relWaived ? 'Relationship' : c.waiver ? esc(L(c.waiver)) + ' spend a year' : c.fee ? 'No spend waiver' : 'Not needed'}</b></div><div><small>Points worth</small><b>${pv ? '₹' + pv.simple.toFixed(2) + ' each' : 'Cashback'}</b></div><div><small>Charge on spends abroad</small><b>${esc(fx)}</b></div></div>
 ${suits ? `<h2>Who it suits</h2><p>${esc(suits)}</p>` : ''}
 <h2>First year</h2><p>${jf ? 'Joining fee ' + R(jf) + ' + GST' + (c.fee && jf !== +c.fee ? ' (' + R(c.fee) + ' from the second year)' : '') + '.' : 'No joining fee.'} ${w ? 'Welcome: ' + esc(w.d) + (wv > 0 && !w.uc ? ', worth about ' + R(wv) + (w.pts ? ' at the bank’s own redemption value' : '') : '') + '.' : jf ? 'No welcome benefit recorded; check the bank’s current offer.' : ''}</p>

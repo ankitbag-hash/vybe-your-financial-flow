@@ -16,9 +16,9 @@ function fallback() {
 }
 
 describe("flight fare in-memory fallback", () => {
-  it("allows six paid calls per visitor per hour, then blocks the seventh", () => {
+  it("allows twenty paid calls per visitor per hour, then blocks the next", () => {
     const { allowPaid } = fallback();
-    for (let i = 0; i < 6; i++) expect(allowPaid("visitor")).toBe("");
+    for (let i = 0; i < 20; i++) expect(allowPaid("visitor")).toBe("");
     expect(allowPaid("visitor")).toBe("Too many searches in the last hour. Please wait a little and try again.");
   });
 

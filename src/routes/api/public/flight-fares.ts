@@ -14,7 +14,9 @@ const AIRPORT_TTL_MS = 24 * 60 * 60 * 1000;
 const LINKS_TTL_MS = 10 * 60 * 1000;
 const PER_IP_PER_HOUR = 20; // paid calls (search + links) per visitor per hour
 const DAILY_CAP = 800; // paid calls per day across all visitors, to protect the bill
-const FALLBACK_PER_IP_PER_HOUR = 6;
+// 10 Dec: on Netlify the server has no database keys, so these in-memory limits are the live ones (per server
+// instance). 6 paid calls an hour ran out inside one Mumbai search (2 airports × 2 calls + 3 booking links).
+const FALLBACK_PER_IP_PER_HOUR = 20;
 // 10 Dec (outside report): airport look-ups and the month price strip used to share the paid-search budget, so one
 // BOM→DXB search (typeahead + price strip + 2 airports × 2 calls + booking links) could use up the hour and return 429.
 // They now have their own, larger allowance; paid calls keep PER_IP_PER_HOUR and DAILY_CAP.
