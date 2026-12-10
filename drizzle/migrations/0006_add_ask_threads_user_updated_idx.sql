@@ -1,0 +1,1 @@
+CREATE INDEX IF NOT EXISTS ask_threads_user_updated_idx ON public.ask_threads (user_id, updated_at DESC);

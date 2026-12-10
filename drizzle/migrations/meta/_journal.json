@@ -43,6 +43,13 @@
       "when": 1795958664159,
       "tag": "0005_harden_public_grants",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796926700549,
+      "tag": "0006_add_ask_threads_user_updated_idx",
+      "breakpoints": true
     }
   ]
 }
