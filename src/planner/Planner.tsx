@@ -1695,6 +1695,8 @@ function CasImportCard() {
             className="rounded-lg ring-1 ring-line/70 bg-cream p-2"
             width={128}
             height={128}
+            loading="lazy"
+            decoding="async"
             src={`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent("https://www.mfcentral.com/investors/signin")}`}
           />
           <div className="text-sm space-y-2 text-ink-soft">

@@ -43,6 +43,7 @@ function isMeaningful(data: Record<string, unknown> | null | undefined): boolean
 export function useCloudSync() {
   const activeUserId = useRef<string | null>(null);
   const suppressPush = useRef(false);
+  const pushWarned = useRef(false);
   const debounceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -87,7 +88,17 @@ export function useCloudSync() {
         const { error } = await supabase
           .from("planner_state")
           .upsert({ user_id: userId, data: payload as unknown as JsonSafe as any }, { onConflict: "user_id" });
-        if (error) console.error("[cloud-sync] push failed", error);
+        if (error) {
+          console.error("[cloud-sync] push failed", error);
+          // Tell the person once per failure streak; their edit stays on this device and the next change retries.
+          if (!pushWarned.current) {
+            pushWarned.current = true;
+            toast.error("Couldn't back up your latest change to your account. It's kept on this device; we'll try again on your next change.");
+          }
+        } else if (pushWarned.current) {
+          pushWarned.current = false;
+          toast.success("Backed up to your account again");
+        }
       }, 1200);
     }
 

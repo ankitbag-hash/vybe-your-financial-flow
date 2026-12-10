@@ -10,8 +10,10 @@ import { track } from "@/lib/analytics";
  * nudge and a link, nothing more — your numbers stay on your device.
  */
 export function DigestOptIn({ onInk = false }: { onInk?: boolean }) {
-  const [state, setState] = useState<"loading" | "anon" | "off" | "on" | "saving">("loading");
+  const [state, setState] = useState<"loading" | "anon" | "off" | "on">("loading");
   const [email, setEmail] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -40,8 +42,13 @@ export function DigestOptIn({ onInk = false }: { onInk?: boolean }) {
     };
   }, []);
 
+  // Optimistic: the tick changes at once, the save runs in the background, and a failed save puts the tick back
+  // with a message instead of silently flipping.
   const toggle = async (next: boolean) => {
-    setState("saving");
+    const prev = state;
+    setErr(null);
+    setState(next ? "on" : "off");
+    setSaving(true);
     try {
       const { data: auth } = await supabase.auth.getUser();
       if (!auth.user?.email) {
@@ -56,9 +63,11 @@ export function DigestOptIn({ onInk = false }: { onInk?: boolean }) {
         );
       if (error) throw error;
       track(next ? "digest_opt_in" : "digest_opt_out", {});
-      setState(next ? "on" : "off");
     } catch {
-      setState(next ? "off" : "on");
+      setState(prev);
+      setErr(next ? "Couldn't switch the reminder on. Check your connection and try again." : "Couldn't switch the reminder off. Check your connection and try again.");
+    } finally {
+      setSaving(false);
     }
   };
 
@@ -82,7 +91,7 @@ export function DigestOptIn({ onInk = false }: { onInk?: boolean }) {
         <input
           type="checkbox"
           checked={state === "on"}
-          disabled={state === "saving"}
+          disabled={saving}
           onChange={(e) => toggle(e.target.checked)}
           className="mt-1 h-4 w-4 accent-[var(--jade)]"
         />
@@ -95,6 +104,11 @@ export function DigestOptIn({ onInk = false }: { onInk?: boolean }) {
           </span>
         </span>
       </label>
+      {err ? (
+        <p role="alert" className="mt-2 text-[12px] text-clay">
+          {err}
+        </p>
+      ) : null}
     </div>
   );
 }
