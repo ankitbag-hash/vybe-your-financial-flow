@@ -1378,15 +1378,21 @@
    dl.dataset.vmH = "1";
    try { history.pushState({ vmSheet: dl.id, vmDepth: vmDepth() }, "", location.href); } catch (x) {}
   } else if (!dl.open && dl.dataset.vmH) {
-   // closed by its own button, Escape or a drag: take its history entry away again
-   delete dl.dataset.vmH, history.state && history.state.vmSheet === dl.id && (vmSkipPop = !0, history.back());
+   // closed by its own button, Escape or a drag: take its history entry away again. Checked a moment later: when a link
+   // in the sheet opened another tab, nt() has already replaced the sheet's entry, and going back here used to undo that
+   // (10 Dec: Alerts "Open the tracker" landed on the previous tab)
+   const id = dl.id;
+   delete dl.dataset.vmH, setTimeout((() => {
+    history.state && history.state.vmSheet === id && !document.getElementById(id).open && (vmSkipPop = !0, history.back());
+   }), 0);
   }
  })))).observe(document.documentElement, { subtree: !0, attributes: !0, attributeFilter: [ "open" ] });
  function nt(e, t, a) {
   a = a || {}, t && Xe[e] && Xe[e].includes(t) ? k.sub[e] = t : !t && Xe[e] && We.has(k.sub[e]) && (k.sub[e] = Ye[e]);
   const s = t && We.has(t) ? t : e;
   if (location.hash.slice(1) !== s) try {
-   history.pushState({ vmDepth: "home" === tt ? 1 : vmDepth() + 1 }, "", "#" + s);
+   // from inside an open sheet, the tab takes the sheet's history entry instead of adding one after it
+   history.state && history.state.vmSheet ? history.replaceState({ vmDepth: "home" === tt ? 1 : vmDepth() + 1 }, "", "#" + s) : history.pushState({ vmDepth: "home" === tt ? 1 : vmDepth() + 1 }, "", "#" + s);
   } catch (e) {
    return void (location.hash = s);
   }
@@ -1587,6 +1593,19 @@
    cancel: "Change or cancel an award ticket",
    track: "Reminders: bills, fees, vouchers and expiry"
   }[m];
+ }
+ // 10 Dec (outside report): a link to a section inside a tab (e.g. Alerts "Open the tracker" → Reminders under My points)
+ // opened the tab at the top, so it looked like the wrong page. Now it opens that section and scrolls to it.
+ function vmModGo(v, m) {
+  let n = 0;
+  const f = () => {
+   const box = document.querySelector(`#v-${v} [data-mod="${m}"]`);
+   if (!box || box.hidden || !box.offsetParent) return void (++n < 20 && setTimeout(f, 50));
+   shcKeep(m) < 0 && shcModOpen(box, !0);
+   const sn = document.querySelector(`#v-${v} .subnav`), y = box.getBoundingClientRect().top + window.scrollY - (sn ? sn.offsetHeight : 0) - (innerWidth >= 960 ? 78 : 4);
+   window.scrollTo({ top: Math.max(0, y), behavior: "auto" });
+  };
+  setTimeout(f, 80);
  }
  function shcModOpen(box, o) {
   box.classList.toggle("open", o);
@@ -4779,8 +4798,19 @@
   t(`[data-held="${a}"].tg`).forEach((e => e.setAttribute("aria-pressed", String(k.held.includes(a)))));
   const s = e("#wStrip");
   s && (s.innerHTML = qa(), s.classList.toggle("empty", !k.held.length));
-  const wf = e("#wFee");
-  wf && (wf.outerHTML = wFee());
+  // 10 Dec (outside report): on My cards the plan is not recomputed after each tap, so the header kept the old count and
+  // the fee panel vanished. Now the count updates at once, the panel waits, and the plan refreshes after a pause.
+  const ld = e("#v-cards .vhd .lede");
+  ld && (ld.textContent = k.held.length ? k.held.length + (1 === k.held.length ? " card" : " cards") + " in your wallet. Add or remove below." : "Tap the cards you hold.");
+  const wf = e("#wFee"), wh = wFee();
+  wf && (wh ? wf.outerHTML = wh : (wf.classList.add("wfee-wait"), wf.setAttribute("aria-busy", "true")));
+  clearTimeout(nsT), nsT = setTimeout((() => {
+   "cards" === tt && ue((() => {
+    if ("cards" !== tt) return;
+    const y = window.scrollY;
+    ts(), window.scrollTo(0, y);
+   }), !0);
+  }), 1200);
   const cb = e("#cdBox");
   cb && (cb.outerHTML = cdBox()), K.country = !0;
   const n = e("#dkN"), cd = e("#cDock");
@@ -4790,6 +4820,7 @@
   K.home = !0, S(), rs();
  }
  let is = !1;
+ let nsT = 0;
  function rs() {
   const t = e("#wizDlg");
   "cards" === tt || t && t.open ? is = !0 : he();
@@ -5226,7 +5257,7 @@
     d: a - s
    };
   })).filter((e => e.d > .004)).sort(((e, t) => t.d - e.d)).slice(0, 3) : [], c = i > 1500 ? [ "good", "Worth getting" ] : i > 300 ? [ "", "Small gain" ] : [ "warn", "Not worth it for your spend" ], d = r > 0 && i > 0 ? Math.max(1, Math.round(r / ((i + r) / 12))) : 0;
-  return `<div class="sheet sg"><div class="between"><p class="opts-h" style="margin:0">Should I get it?</p><span class="tag ${c[0]}">${c[1]}</span></div>\n    <ul class="pts-b"><li>Adds <b class="num ${i >= 0 ? "pos" : "neg"}">${n(i)}</b> a year to your cards, after its fee.</li>${d ? `<li>The first-year fee pays back in about ${d} month${1 === d ? "" : "s"}.</li>` : ""}${o.length ? "" : "<li>None of your spends earns more on it than on your cards today.</li>"}</ul>${o.length && i > 0 ? Is(t, t.concat(e.id), e.id, null) : ""}\n    ${!ENG.eligible(k, e) && e.gate ? `<p class="small" style="margin:8px 0 0">Needs ${l((GATES[e.gate] || {}).label || "a relationship")}.</p>` : ""}\n    ${i > 1500 && xs(e) ? `<a class="btn block applyBtn" href="${l(REF[e.id])}" target="_blank" rel="sponsored noopener noreferrer" style="margin-top:12px">Apply: ${l(n(i))} a year for you</a><p class="small" style="margin:8px 0 0">Opens ${l(e.bank)} through a partner link that may pay us. It never changes the ranking.</p>` : ""}</div>`;
+  return `<div class="sheet sg"><div class="between"><p class="opts-h" style="margin:0">Should I get it?</p><span class="tag ${c[0]}">${c[1]}</span></div>\n    <ul class="pts-b"><li>Adds <b class="num ${i >= 0 ? "pos" : "neg"}">${n(i)}</b> a year to your cards, after its fee.</li>${d ? `<li>The first-year fee pays back in about ${d} month${1 === d ? "" : "s"}.</li>` : ""}${o.length ? "" : "<li>None of your spends earns more on it than on your cards today.</li>"}</ul>${o.length && i > 0 ? Is(t, t.concat(e.id), e.id, null) : ""}\n    ${!ENG.eligible(k, e) && e.gate ? `<p class="small" style="margin:8px 0 0">Needs ${l((GATES[e.gate] || {}).need || (GATES[e.gate] || {}).label || "a relationship")}.</p>` : ""}\n    ${i > 1500 && xs(e) ? `<a class="btn block applyBtn" href="${l(REF[e.id])}" target="_blank" rel="sponsored noopener noreferrer" style="margin-top:12px">Apply: ${l(n(i))} a year for you</a><p class="small" style="margin:8px 0 0">Opens ${l(e.bank)} through a partner link that may pay us. It never changes the ranking.</p>` : ""}</div>`;
  }
  const Bs = [ "hsbc", "hdfc", "hdfcBB", "icici", "axisRP", "axisM" ], Rs = [ "axisOL", "axisHZ", "axisEM", "amex", "amexMRCC", "amexPT", "amexPC", "axisBP", "avios", "marriott", "hdfcRG", "rblFuel", "bpcl", "axisFuel", "idfcFuel", "titanVoucher", "phonepeRP" ], pvBase = () => "both" === k.use || "air" === k.use ? $("savvy") : "accor" === k.use ? $("accor") : $("easy"), pvDef = (e, D) => {
   const d = +(D || pvBase())[e] || 0, v = +k.pv[e] || 0;
@@ -6351,7 +6382,7 @@
  const Jn = () => "undefined" != typeof Notification;
  function Qn() {
   const t = Wn(), a = k.al || {}, s = Jn() ? "denied" === Notification.permission ? "Notifications are blocked for this site in your browser settings." : a.notif && "granted" === Notification.permission ? "On: when you open this site, you get a notification for anything due in the next two days." : "" : "This browser cannot show notifications.";
-  e("#alertIn").innerHTML = gt("alertT", "Alerts", "Bill due dates, annual fees, vouchers and points expiring. Worked out on this device from what you entered.") + Kn(t) + `<div class="sheet" style="margin-top:16px"><h3 class="h4">Get reminded</h3>\n      <ul class="pts-b"><li>This site cannot message you while it is closed. For reminders that always arrive, add the dates to your calendar.</li><li>Bill due dates repeat every month; voucher and points dates are one-off.</li></ul>\n      <div class="chips" style="margin-top:12px">${Co() ? '<button class="btn sm" type="button" data-ics-all>Add all dates to my calendar (.ics)</button>' : '<span class="small">Calendar download works on vybemoney.co.in.</span>'}${!Jn() || "denied" === Notification.permission || a.notif && "granted" === Notification.permission ? "" : '<button class="btn sm ghost" type="button" data-notif-on>Turn on notifications</button>'}${a.notif ? '<button class="btn sm ghost" type="button" data-notif-off>Turn off notifications</button>' : ""}</div>\n      ${s ? `<p class="small" style="margin:8px 0 0">${l(s)}</p>` : ""}</div>`, 
+  e("#alertIn").innerHTML = gt("alertT", "Alerts", "Bill due dates, annual fees, vouchers and points expiring. Worked out on this device from what you entered.") + Kn(t) + `<div class="sheet" style="margin-top:16px"><h3 class="h4">Get reminded</h3>\n      <ul class="pts-b"><li>This site cannot message you while it is closed. For reminders that always arrive, add the dates to your calendar.</li><li>Bill due dates repeat every month; voucher and points dates are one-off.</li></ul>\n      <div class="chips" style="margin-top:12px">${Co() ? t.length ? '<button class="btn sm" type="button" data-ics-all>Add all dates to my calendar (.ics)</button>' : '<span class="small">Add dates in the tracker first; then you can put them all in your calendar.</span>' : '<span class="small">Calendar download works on vybemoney.co.in.</span>'}${!Jn() || "denied" === Notification.permission || a.notif && "granted" === Notification.permission ? "" : '<button class="btn sm ghost" type="button" data-notif-on>Turn on notifications</button>'}${a.notif ? '<button class="btn sm ghost" type="button" data-notif-off>Turn off notifications</button>' : ""}</div>\n      ${s ? `<p class="small" style="margin:8px 0 0">${l(s)}</p>` : ""}</div>`, 
   vt("alertDlg");
  }
  function Zn() {
@@ -10272,19 +10303,19 @@
      const a = JSON.parse(t, ((e, t) => "__proto__" === e || "constructor" === e || "prototype" === e ? void 0 : t));
      if (a && a.spend && "object" == typeof a.spend) for (const e in a.spend) a.spend[e] = Math.min(5e6, Math.max(0, +a.spend[e] || 0));
      if (!a || "object" != typeof a || Array.isArray(a) || !Array.isArray(a.held) || a.held.length > 100 || !a.held.every((e => "string" == typeof e)) || a.spend && "object" != typeof a.spend) throw new Error("bad");
-     localStorage.setItem(g, JSON.stringify(a)), location.reload();
+     localStorage.setItem(g, JSON.stringify(a)), setTimeout((() => location.reload()), 300); // 10 Dec: after the dialog's history.back(), which used to cancel the reload
     } catch (e) {
      n.insertAdjacentHTML("beforeend", '<p class="small neg" role="alert">That does not look like planner data. Copy it again from the other device.</p>');
     } else if (a.target.closest("[data-clear]")) vbConfirm({ title: "Clear everything?", body: "This removes your cards, spends and settings from this browser. It cannot be undone.", yes: "Clear everything", danger: !0, attr: "data-clear-go", onYes: () => {
      try {
       Object.keys(localStorage).filter((e => 0 === e.indexOf("four-card-ledger"))).forEach((e => localStorage.removeItem(e))), sessionStorage.clear();
      } catch (e) {}
-     location.reload();
+     setTimeout((() => location.reload()), 300); // 10 Dec: after the dialog's history.back(), which used to cancel the reload
     } }); else if (a.target.closest("[data-clear-go]")) {
      try {
       Object.keys(localStorage).filter((e => 0 === e.indexOf("four-card-ledger"))).forEach((e => localStorage.removeItem(e))), sessionStorage.clear();
      } catch (e) {}
-     location.reload();
+     setTimeout((() => location.reload()), 300); // 10 Dec: after the dialog's history.back(), which used to cancel the reload
     }
    }));
    const a = e("#setIn");
@@ -10607,9 +10638,9 @@
     }));
    }
    const b = a.target.closest("[data-go]");
-   b && nt(b.dataset.go, b.dataset.gosub, {
+   b && (nt(b.dataset.go, b.dataset.gosub, {
     top: !0
-   });
+   }), b.dataset.gosub && Ze[b.dataset.gosub] && vmModGo(b.dataset.go, b.dataset.gosub));
   })), k.off.pv || (k.off.pv = ENG.pvOf(k, u[k.off.card] || CARDS[0])), window.addEventListener("hashchange", (() => {
    const e = st();
    e && (e.sub && (k.sub[e.t] = e.sub), rt(e.t, {
