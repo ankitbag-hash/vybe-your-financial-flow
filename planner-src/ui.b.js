@@ -846,7 +846,7 @@
    let h = 0;
    const ids = CARDS.map((c => c.id)).join(",");
    for (let i = 0; i < ids.length; i++) h = 31 * h + ids.charCodeAt(i) | 0;
-   return "s10|" + CARDS.length + "|" + h + "|" + (ENG.datedKey ? ENG.datedKey() : "") + "|" + JSON.stringify([ a.held, a.spend, a.max, a.gates, a.val, a.use, a.pv, a.ltf, a.opts, a.feeCap, a.pump, a.stays, a.jb, a.mode2, a.ts, a.inc, a.elig ]);
+   return "s11|" + ((document.querySelector('meta[name="vm-build"]') || {}).content || "") + "|" + CARDS.length + "|" + h + "|" + (ENG.datedKey ? ENG.datedKey() : "") + "|" + JSON.stringify([ a.held, a.spend, a.max, a.gates, a.val, a.use, a.pv, a.ltf, a.opts, a.feeCap, a.pump, a.stays, a.jb, a.mode2, a.ts, a.inc, a.elig ]);
   } catch (e) {
    return "";
   }
@@ -10679,8 +10679,9 @@
    const t = JSON.parse(JSON.stringify(k));
    let stale = !1, localBoot = null;
    {
-    const fk = fKey(t), hit = fk && fGet(fk), sk = !hit && fSig(t), old = sk && sGet(sk);
-    if (hit) ce = hit, sPut(fSig(t), hit); else if (old) ce = old, stale = !0; else if (localBoot = localF(t)) ce = localBoot; else ce = await le(t), ce && fk && (fPut(fk, ce), sPut(sk, ce));
+    // 10 Dec: a result is reused only from this exact build; a result kept from an earlier release is never shown
+    const fk = fKey(t), hit = fk && fGet(fk), sk = !hit && fSig(t);
+    if (hit) ce = hit, sPut(fSig(t), hit); else if (localBoot = localF(t)) ce = localBoot; else ce = await le(t), ce && fk && (fPut(fk, ce), sPut(sk, ce));
     ce && (lastF = ce, lastFIn = fIn(t));
    }
    try {

@@ -8,8 +8,8 @@ const lean = JSON.stringify(Object.fromEntries(Object.entries(d).filter(([k]) =>
 const runtime = Buffer.concat([Buffer.from(lean), fs.readFileSync('out/engine.client.js'), fs.readFileSync('out/ui.min.js')]);
 const travel = Buffer.from(JSON.stringify({ TG: d.TG, AIRPORTS: d.AIRPORTS }));
 const rows = [
-  ['page (index.html)', gz(fs.readFileSync('lovable/public/creditcardplanner/index.html')), 64e3], // +4 KB on 9 Dec: phone type scale (split/phone_type.py),
-  ['boot loader', gz(fs.readFileSync('out/boot.min.js')), 2.5e3],
+  ['page (index.html)', gz(fs.readFileSync('lovable/public/creditcardplanner/index.html')), 64.5e3], // +0.5 KB on 10 Dec: open-tab version check in the loader; +4 KB on 9 Dec: phone type scale (split/phone_type.py),
+  ['boot loader', gz(fs.readFileSync('out/boot.min.js')), 2.8e3], // 10 Dec: +0.3 KB for the open-tab version check
   ['runtime (data + engine + interface)', gz(runtime), 380e3],
   ['Travel data (loaded later)', gz(travel), 90e3],
   ['largest card page', Math.max(...fs.readdirSync('lovable/public/creditcardplanner/card').map(f => gz(fs.readFileSync('lovable/public/creditcardplanner/card/' + f)))), 8e3],

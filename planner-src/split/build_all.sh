@@ -10,7 +10,7 @@ npx terser ui.b.js -c -m -o out/ui.min.js
 npx terser split/boot.js -c -m -o out/boot.min.js
 python3 - <<'PY'
 import json,hashlib,os,datetime
-V='2026-12-10.1'
+V='2026-12-10.2'
 s=open('shell.html',encoding='utf8').read()
 boot=open('out/boot.min.js',encoding='utf8').read().strip()
 tags='<script id="core">/*CORE*/</script>\n<script>/*UI*/</script>'
@@ -33,6 +33,7 @@ open('lovable/src/server/card-planner/dataset-seed.server.ts','w',encoding='utf8
   'export const DATASET_VERSION = '+json.dumps(V)+';\n'+
   'export const DATASET_SEED = '+json.dumps(ds,ensure_ascii=False)+';\n')
 open('lovable/public/creditcardplanner/index.html','w',encoding='utf8').write(s)
+open('lovable/public/creditcardplanner/version.json','w',encoding='utf8').write(json.dumps({'build':build+'-'+V})+'\n')  # 10 Dec: open tabs compare this with their own build
 for f in ['bundle.server.ts','dataset-seed.server.ts']:
     print(f, os.path.getsize('lovable/src/server/card-planner/'+f))
 print('index.html', os.path.getsize('out/index.html'), 'build', build)

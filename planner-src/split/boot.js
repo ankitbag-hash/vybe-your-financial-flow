@@ -86,12 +86,11 @@
       return fetch(API + "runtime", { headers: { "x-vm-pass": p }, credentials: "same-origin", cache: "no-store" });
     });
   }
-  // The runtime is kept on this device, keyed by the page's build id, so a repeat visit starts at once.
-  // A fresh copy is fetched in the background and used from the next visit.
+  // The runtime is kept on this device, keyed by the page's build id, so a repeat visit starts at once. It is used only
+  // when its build id is exactly the page's (10 Dec): after a release the new runtime is fetched before the planner starts,
+  // so no visitor ever runs an earlier build. The page itself is always checked with the server (max-age=0).
   var meta = document.querySelector('meta[name="vm-build"]'), BUILD = meta ? meta.getAttribute("content") : "";
   var CK = "/creditcardplanner/__rt/" + BUILD;
-  // Release S2: the shell's compatibility number. A runtime kept from an earlier build may start this page only while it
-  // matches; raise vm-shell in shell.html whenever the page's markup changes in a way an older runtime cannot handle.
   var sm = document.querySelector('meta[name="vm-shell"]'), SHELL = sm ? sm.getAttribute("content") : "0";
   function cacheGet() {
     if (!BUILD || !window.caches) return Promise.resolve(null);
@@ -104,16 +103,6 @@
         return Promise.all(ks.filter(function (k) { return k.url.indexOf(BUILD) < 0; }).map(function (k) { return c.delete(k); }));
       }).then(function () { return c.put(CK, new Response(code, { headers: { "content-type": "text/javascript", "x-vm-shell": SHELL } })); });
     }).catch(function () {});
-  }
-  // Release S2: the runtime kept from the previous build, if it suits this page (same vm-shell number)
-  function staleGet() {
-    if (!BUILD || !window.caches) return Promise.resolve(null);
-    return caches.open("vm-rt").then(function (c) {
-      return c.keys().then(function (ks) {
-        var k = ks.filter(function (k) { return k.url.indexOf(BUILD) < 0; })[0];
-        return k ? c.match(k) : null;
-      });
-    }).then(function (r) { return r && (r.headers.get("x-vm-shell") || "") === SHELL ? r.text() : null; }).catch(function () { return null; });
   }
   // Release G2: without a pass yet, ask for the pass and the runtime in one request (POST); older servers fall back to two
   function loadOne() {
@@ -160,48 +149,59 @@
     }).catch(function () {});
   }
   cacheGet().then(function (cached) {
-    if (cached && local) {
-      run(cached);
-      accountLater();
-      setTimeout(function () { fetchCode().then(cachePut).catch(function () {}); }, 4000);
-      return;
-    }
-    if (!cached && local) {
-      // Release S2: a new release, and this browser has a plan: start with the previous build at once and fetch the new
-      // one in the background for the next visit (how most apps update). Without a usable previous build, load as before.
-      return staleGet().then(function (old) {
-        if (!old) return fresh();
-        run(old);
-        accountLater();
-        // 10 Dec (OQ20): this visit runs the previous build; once the new one is saved, offer a one-tap reload
-        fetchCode().then(function (code) { cachePut(code); newReady(); }).catch(function () {});
-      });
-    }
-    if (cached) {
-      prepareAccount().then(function () { run(cached); });
-      setTimeout(function () { fetchCode().then(cachePut).catch(function () {}); }, 4000);
-      return;
-    }
+    if (cached && local) { run(cached); accountLater(); return; }
+    if (cached) { prepareAccount().then(function () { run(cached); }); return; }
     return fresh();
   }).catch(function () {
     msg("Could not reach VybeMoney's server, so the planner can't load. Check your connection and try again.", true);
   });
-  // a quiet note at the bottom, never a pop-up; goes away by itself after 25 s
+  // 10 Dec: a tab left open across a release. The page asks the server for the live build id (a tiny file, never cached)
+  // when the visitor comes back to the tab, when the browser restores the page from its back/forward cache, and every
+  // 15 minutes while it is in view. On a new build: back after 10 minutes or more away with nothing being typed or open,
+  // the page reloads itself (the plan is kept in this browser); otherwise a note at the bottom offers a one-tap reload.
+  var hidAt = 0, lastChk = Date.now(), noted = false;
+  function busy() {
+    var a = document.activeElement;
+    if (document.querySelector("dialog[open]")) return true;
+    return !!(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.value);
+  }
+  function check(away) {
+    if (!BUILD || noted) return;
+    lastChk = Date.now();
+    fetch("/creditcardplanner/version.json", { cache: "no-store", credentials: "omit" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        if (!j || !j.build || j.build === BUILD) return;
+        // one automatic reload per new build in this tab, so a server still rolling out can never cause a reload loop
+        if (away >= 600000 && !busy()) {
+          var once = false;
+          try { once = sessionStorage.getItem("vm-rel") !== j.build; if (once) sessionStorage.setItem("vm-rel", j.build); } catch (e) {}
+          if (once) { location.reload(); return; }
+        }
+        newReady();
+      }).catch(function () {});
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "hidden") { hidAt = Date.now(); return; }
+    var away = hidAt ? Date.now() - hidAt : 0; hidAt = 0;
+    if (away >= 60000 || Date.now() - lastChk >= 300000) check(away);
+  });
+  window.addEventListener("pageshow", function (e) { if (e.persisted) check(600000); });
+  setInterval(function () { if (document.visibilityState === "visible") check(0); }, 900000);
+  // a quiet note at the bottom, never a pop-up; stays until the visitor reloads or closes it
   function newReady() {
-    window.VM_NEW_READY = 1;
-    setTimeout(function () {
-      if (document.getElementById("vmNew")) return;
-      var d = document.createElement("div");
-      d.id = "vmNew"; d.className = "vtoast"; d.setAttribute("role", "status");
-      d.innerHTML = '<span>A newer version of the planner is ready.</span> <button type="button" class="linkbtn">Reload</button>';
-      d.querySelector("button").addEventListener("click", function () { location.reload(); });
-      document.body.appendChild(d);
-      setTimeout(function () { d.remove(); }, 25000);
-    }, 1500);
+    noted = true; window.VM_NEW_READY = 1;
+    if (document.getElementById("vmNew")) return;
+    var d = document.createElement("div");
+    d.id = "vmNew"; d.className = "vtoast"; d.setAttribute("role", "status");
+    d.innerHTML = '<span>A newer version of the planner is ready.</span> <button type="button" class="linkbtn" data-r>Reload</button> <button type="button" class="linkbtn" data-x aria-label="Close">\u00d7</button>';
+    d.querySelector("[data-r]").addEventListener("click", function () { location.reload(); });
+    d.querySelector("[data-x]").addEventListener("click", function () { d.remove(); });
+    document.body.appendChild(d);
   }
   function fresh() {
-    // a new build: fetch the planner and line up the account at the same time, and start the first search as soon as
-    // a pass arrives so it runs while the planner downloads (results kept from the old build are no longer valid)
+    // a new build or a first visit: fetch the planner and line up the account at the same time, and start the first search
+    // as soon as a pass arrives so it runs while the planner downloads (results kept from an older build are never used)
     var codeP = fetchCode();
     var accP = local ? passReady : passReady.then(prepareAccount);
     if (local) codeP.then(function () { accountLater(); }, function () {});
