@@ -13361,7 +13361,9 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
   const r = B(a, n, t, i, !0, 4, !0, !0);
   r.per.forEach((e => {
    const o = t.filter((a => a !== e.ci));
-   e.marg = o.length ? r.net - B(a, n, o, i, !1, 4, !0).net : r.net;
+   // 10 Dec (N3): the plan without this card is re-optimised the same way as the full plan (milestone push included),
+   // so the difference is what the card really adds; before, the full plan alone had the push and every card looked better
+   e.marg = o.length ? r.net - B(a, n, o, i, !1, 4, !0, !0).net : r.net;
   }));
   const o = {};
   r.per.forEach((e => {
@@ -13442,7 +13444,15 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
    const t = n.join(",");
    return o.has(t) || o.set(t, B(a, i, n, r, !1, 4, !0).net), o.get(t);
   };
-  return c.fast = e => {
+  // 10 Dec (N3, OQ25): the same full yearly scoring as the plan itself (milestone push included), so a move's gain and the
+  // plan's figures are measured the same way
+  const fm = new Map;
+  return c.full = e => {
+   const n = l(e);
+   if (!n.length) return 0;
+   const t = n.join(",");
+   return fm.has(t) || fm.set(t, B(a, i, n, r, !1, 4, !0, !0).net), fm.get(t);
+  }, c.fast = e => {
    const n = l(e);
    if (!n.length) return 0;
    const t = n.join(",");

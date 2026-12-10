@@ -15,7 +15,7 @@ const R = []; const ok = (id, c, d = '') => { R.push(!!c); console.log((c ? 'PAS
  ok('Home has the share button', await p.locator('.hx-share[data-cheat]').count() === 1);
  ok('Which card for what has the share link', await p.locator('.hm-use [data-cheat]').count() === 1);
  const tags = await p.evaluate(() => [...document.querySelectorAll('#hxBrk .tag')].map(e => e.textContent));
- ok('Home breakdown: fee-paying cards carry a verdict tag', tags.length >= 1 && tags.every(t => /Worth its fee|Costs more than it gives/.test(t)), tags.join(', '));
+ ok('Home breakdown: fee-paying cards carry a verdict tag', tags.length >= 1 && tags.every(t => /Worth its fee|Adds little|Costs more than it adds/.test(t)), tags.join(', '));
  await p.locator('.hx-share').click(); await p.waitForTimeout(400);
  const txt = await p.locator('#csTxt').innerText();
  ok('Cheat sheet opens with a title, card lines and the planner link', /^My credit card cheat sheet/.test(txt) && /→/.test(txt) && /vybemoney\.co\.in\/creditcardplanner/.test(txt), txt);
@@ -36,7 +36,7 @@ const R = []; const ok = (id, c, d = '') => { R.push(!!c); console.log((c ? 'PAS
  await p.goto(BASE + '/creditcardplanner/#cards'); await p.waitForTimeout(2500);
  const rows = await p.evaluate(() => [...document.querySelectorAll('#wFee li')].map(e => e.innerText.replace(/\s+/g, ' ')));
  ok('My cards: one fee verdict per held card', rows.length === 3, rows.join(' | '));
- ok('My cards: each verdict says worth it, costs more, or no fee', rows.every(r => /Worth its fee .*a year after the ₹[\d,]+ fee with GST|Costs more than it gives .*a year after|No fee to cover/.test(r)), rows.join(' | '));
+ ok('My cards: each verdict says worth it, costs more, or no fee', rows.every(r => /Worth its fee .*after its ₹[\d,]+ fee with GST|Adds little .*after its ₹[\d,]+ fee with GST|Costs more than it adds .*after its ₹[\d,]+ fee with GST|No fee to cover .*(Adds|compared with)/.test(r)) /* 10 Dec (N3): verdict from what each card adds */, rows.join(' | '));
  // engine agreement: verdict sign matches V.current per-card net
  await p.locator('#wFee [data-card]').first().click(); await p.waitForTimeout(400);
  ok('Card sheet shows the same verdict for a held card', await p.locator('#cardIn .cd-fee').count() === 1, await p.locator('#cardIn .cd-fee').innerText().catch(() => ''));
