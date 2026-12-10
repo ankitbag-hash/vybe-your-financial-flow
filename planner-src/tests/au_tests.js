@@ -14,8 +14,8 @@ const card = p => p.evaluate(() => { const x = document.querySelector('[data-ins
   const cp = await (await fetch(BASE + '/creditcardplanner/card/infinia.html')).text();
   ok('SEO card page has a Who it suits section', /<h2>Who it suits<\/h2><p>Suits you if/.test(cp));
   ok('SEO card page has a breadcrumb', /"@type":"BreadcrumbList"/.test(cp));
-  const more = (cp.match(/<h2>More HDFC cards<\/h2><ul class="list">(.*?)<\/ul>/) || [])[1] || '';
-  const firstLink = (more.match(/href="([^"]+)"/) || [])[1];
+  const more = (cp.match(/<h2>More HDFC cards<\/h2><ul class=["']?list["']?>(.*?)<\/ul>/) || [])[1] || ''; // Netlify rewrites links (single quotes, no .html)
+  const firstLink = (more.match(/href=["']([^"']+)["']/) || [])[1];
   ok('SEO card page links to more cards from the bank, and the link works', !!firstLink && (await fetch(BASE + firstLink)).status === 200, firstLink);
   ok('SEO card page links to cards that lead the same spend', /<h2>Other cards that lead on /.test(cp));
 

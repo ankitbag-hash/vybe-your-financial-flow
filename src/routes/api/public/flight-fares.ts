@@ -15,11 +15,17 @@ const LINKS_TTL_MS = 10 * 60 * 1000;
 const PER_IP_PER_HOUR = 20; // paid calls (search + links) per visitor per hour
 const DAILY_CAP = 800; // paid calls per day across all visitors, to protect the bill
 const FALLBACK_PER_IP_PER_HOUR = 6;
+// 10 Dec (outside report): airport look-ups and the month price strip used to share the paid-search budget, so one
+// BOM→DXB search (typeahead + price strip + 2 airports × 2 calls + booking links) could use up the hour and return 429.
+// They now have their own, larger allowance; paid calls keep PER_IP_PER_HOUR and DAILY_CAP.
+const FREE_PER_IP_PER_HOUR = 150;
+const FREE_FALLBACK_PER_IP_PER_HOUR = 60;
 const FALLBACK_DAILY_CAP = 60;
 const CABINS = new Set(["economy", "premium_economy", "business", "first"]);
 
 const cache = new Map<string, { at: number; ttl: number; body: unknown }>();
 const hits = new Map<string, number[]>();
+const freeHits = new Map<string, number[]>();
 let day = "";
 let dayCount = 0;
 
@@ -58,9 +64,9 @@ function allowPaid(ip: string) {
 }
 function allowVisitor(ip: string) {
   const now = Date.now();
-  const list = (hits.get(ip) || []).filter((t) => now - t < 3600_000);
-  if (list.length >= FALLBACK_PER_IP_PER_HOUR) return "Too many searches in the last hour. Please wait a little and try again.";
-  list.push(now); hits.set(ip, list);
+  const list = (freeHits.get(ip) || []).filter((t) => now - t < 3600_000);
+  if (list.length >= FREE_FALLBACK_PER_IP_PER_HOUR) return "Too many searches in the last hour. Please wait a little and try again.";
+  list.push(now); freeHits.set(ip, list);
   return "";
 }
 async function visitorKey(ip: string) {
@@ -92,7 +98,7 @@ async function sharedPaid(ip: string, calls: number) {
   return "";
 }
 async function sharedVisitor(ip: string) {
-  const per = await rateHit("ff:v:" + (await visitorKey(ip)), 3600, PER_IP_PER_HOUR);
+  const per = await rateHit("ff:f:" + (await visitorKey(ip)), 3600, FREE_PER_IP_PER_HOUR);
   if (per === null) return allowVisitor(ip);
   return per ? "" : TOO_MANY;
 }

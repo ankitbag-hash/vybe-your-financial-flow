@@ -941,8 +941,18 @@
    k.gateAuto = auto, k.gateSig = sig;
   } catch (x) {}
  }
+ // 10 Dec (outside report): a callback used to be dropped when a newer update started first (e.g. tapping Show my plan
+ // within 220 ms of picking a points option), which left "Building your plan…" up for good. Callbacks now wait for the latest run.
+ let ueCbs = [];
+ const ueFlush = () => ueCbs.splice(0).forEach((f => {
+  try {
+   f();
+  } catch (x) {
+   console.error("plan", x);
+  }
+ }));
  function ue(e, quiet) {
-  vmAutoGates();
+  vmAutoGates(), e && ueCbs.push(e);
   const t = ++pe, a = JSON.parse(JSON.stringify(k)), fk = fKey(a), hit = fk && fGet(fk), 
   // speed (6 Dec): a spend change re-scores the last ranking straight away; the server's fresh search then refines it in place
   prov = !hit && !quiet && !!lastF && !!V && lastFIn === fIn(a);
@@ -955,7 +965,7 @@
   (hit ? Promise.resolve(hit) : le(a)).then((s => {
    if (quiet && s && lastF && t === pe && JSON.stringify(s) === JSON.stringify(lastF)) {
     // a quiet refresh that changed nothing: keep the page as it is
-    return !hit && fk && (fPut(fk, s), sPut(fSig(a), s)), document.body.classList.remove("busy", "refining"), void (e && e());
+    return !hit && fk && (fPut(fk, s), sPut(fSig(a), s)), document.body.classList.remove("busy", "refining"), void ueFlush();
    }
    lastOk = !!s, s && (lastF = s, lastFIn = fIn(a), !hit && fk && (fPut(fk, s), sPut(fSig(a), s)));
    t === pe && (ce = s && JSON.stringify(a.spend) === JSON.stringify(k.spend) && a.held.join() === k.held.join() ? s : null, 
@@ -974,8 +984,10 @@
       }));
      }
     }
-    e && e();
+    t === pe && ueFlush();
    }), 0))));
+  })).catch((x => {
+   console.error("plan", x), t === pe && (document.body.classList.remove("busy", "refining"), lastOk = !1, ueFlush());
   }));
  }
  const he = c((() => ue()), 220);
@@ -6657,6 +6669,7 @@
  const oi = e => /\b(a|per|every|each)\s+(year|annum)|\byearly|\bannual|\bp\.?\s?a\b|\/\s?y(ea)?r/.test(e) ? 12 : /\b(a|per|every|each)\s+quarter|quarterly/.test(e) ? 3 : 1;
  function li(e) {
   const t = [];
+  t.miss = [];
   return String(e).toLowerCase().split(/[\n;,]+|\band\b|\bplus\b/).forEach((e => {
    if (!(e = e.trim())) return;
    const a = ri(e);
@@ -6673,6 +6686,12 @@
     s = a;
     break;
    }
+   // 10 Dec (outside report): "30k travel" used to be dropped; a general travel amount is split 60:40 between flights and hotels
+   if (!s && /\b(travel(l?ing)?|trips?|holidays?|vacations?|tours?|tourism)\b/.test(e) && h.flights && h.hotels) {
+    const m = Math.round(a / oi(e));
+    return t.push({ cat: "flights", m: Math.round(.6 * m), from: e.slice(0, 60), key: "", split: 1 }, { cat: "hotels", m: m - Math.round(.6 * m), from: e.slice(0, 60), key: "", split: 1 });
+   }
+   if (!s || !h[s]) return void t.miss.push(e.slice(0, 40));
    s && h[s] && ("samsungStore" !== s && "ppInsurance" !== s && "ppUtilities" !== s || (s = h.online ? "online" : s), 
    t.push({
     cat: s,
@@ -6706,11 +6725,11 @@
    pi();
   }
  }
- function hi(e) {
-  const t = {};
+ function hi(e, miss) {
+  const t = {}, sp = e.some((e => e.split)), ms = (miss || []).filter(Boolean);
   return e.forEach((e => {
    t[e.cat] = (t[e.cat] || 0) + e.m;
-  })), di.pend = t, `<p>I read these monthly spends:</p><ul class="ak-l">${Object.entries(t).map((([e, t]) => `<li><span>${l(h[e].name)}</span><b class="num">${s(t)}</b></li>`)).join("")}</ul>\n    <div class="chips" style="margin-top:8px"><button class="btn sm" type="button" data-ask-apply="add">Add to my spends</button><button class="btn sm ghost" type="button" data-ask-apply="replace">Replace all my spends</button></div>\n    <p class="small" style="margin:8px 0 0">"Add" keeps your other categories and sets these. Yearly amounts were divided by 12.</p>`;
+  })), di.pend = t, `<p>I read these monthly spends:</p><ul class="ak-l">${Object.entries(t).map((([e, t]) => `<li><span>${l(h[e].name)}</span><b class="num">${s(t)}</b></li>`)).join("")}</ul>\n    <div class="chips" style="margin-top:8px"><button class="btn sm" type="button" data-ask-apply="add">Add to my spends</button><button class="btn sm ghost" type="button" data-ask-apply="replace">Replace all my spends</button></div>\n    <p class="small" style="margin:8px 0 0">"Add" keeps your other categories and sets these. Yearly amounts were divided by 12.${sp ? " Travel was split 60:40 between flights and hotels." : ""}</p>${ms.length ? `<p class="small" style="margin:6px 0 0">I couldn't place ${ms.map((x => "\u201c" + l(x) + "\u201d")).join(", ")}. Tell me what ${ms.length > 1 ? "they are" : "it is"}, or add ${ms.length > 1 ? "them" : "it"} under My spends.</p>` : ""}`;
  }
  const mi = '<p>To pick cards I first need roughly what you spend each month. Type it the way you\'d say it, for example:</p><p><b>"25k Swiggy, 60k rent, 15k petrol, 20k groceries, 2 lakh flights a year"</b></p><div class="chips" style="margin-top:8px"><button class="chip" type="button" data-ask-q="25k Swiggy, 60k rent, 15k petrol, 20k groceries, 2 lakh flights a year">Use this example</button><button class="chip" type="button" data-go="spends" data-close>Enter them on the page</button></div>';
  function bi(e) {
@@ -7253,11 +7272,11 @@
     once: e
    });
   }
-  const i = Wi.test(a), r = li(e).filter((e => e.m >= 300)), o = ri(a), c = a.split(/\s+/).length, d = a.split(/[\n;,]+|\band\b|\bplus\b|\baur\b/).filter((e => ri(e))).length;
+  const i = Wi.test(a), r0 = li(e), r = r0.filter((e => e.m >= 300)), o = ri(a), c = a.split(/\s+/).length, d = a.split(/[\n;,]+|\band\b|\bplus\b|\baur\b/).filter((e => ri(e))).length;
   if (1 === r.length && 1 === d && r[0].key && Or[r[0].key] && !/\b(a|per|every|each)\s+(month|year|quarter)|monthly|yearly|annual|mahina|mahine|spend|spent|kharch/.test(a) && c <= 6 && !cr(a).length) return n.kind = "mer", 
   n.mer = r[0].key, n.amt = o, wi(Or[r[0].key], o);
   if (r.length && r.length >= d && !/\?/.test(a) && !/\b(which|what|best|how|kaunsa|konsa|should)\b/.test(a)) return n.kind = "spends", 
-  hi(r);
+  hi(r, r0.miss);
   if (/\b(each|every)\b.*\b(spend|spends|expense|expenses|category|categories|these|them|of these)\b|\bcard for each\b|\btag(ged|ging)?\b.*\bcards?\b|\b(which|what) (expense|expenses|spend|spends)\b.*\b(which|what) cards?\b|\bwhich card for what\b|\bwhich card (to use )?where\b/.test(a)) return Hi();
   {
    const e = a.match(/^(?:please\s+)?(?:add|include|put)\s+(.+?)\s+(?:to|in|into)\s+my\s+(?:cards?|wallet)\b|^i (?:got|have got|just got|received)\s+(?:a |an |the |my )?(?:new )?(.+?)(?:,|\.|$| card\b)|^(?:remove|delete|drop)\s+(.+?)\s+from\s+my\s+(?:cards?|wallet)\b|^i (?:closed|cancelled|canceled)\s+(?:my )?(.+?)(?:,|\.|$| card\b)/);
@@ -7400,7 +7419,7 @@
   if (/^(what'?s|what is|anything) (due|coming up)\b|\b(my|upcoming) (bills?|dues|reminders?|alerts?)\b/.test(t)) return Ui();
   const a = hr(e);
   if (a) return a;
-  const s = li(e).filter((e => e.m >= 300)), n = Vi(t);
+  const s0 = li(e), s = s0.filter((e => e.m >= 300)), n = Vi(t);
   if (n) return wi(n, ri(t) || 0);
   const i = Ii(t);
   if (i) return Gi(i);
@@ -7423,7 +7442,7 @@
   }
   return r && /\b(best|which|card)\b/.test(t) ? Ni(r, ri(t) || Math.round(fe(r)) || 0, {
    saved: !ri(t) && fe(r) > 0
-  }) : s.length ? hi(s) : /\b(get|add|apply|new card|better card|recommend|upgrade|swap|good|earn)\b/.test(t) ? bi(!1) : /\b(point|redeem|transfer|miles|lounge)/.test(t) ? '<p>Your points and how to use them are under Use my points.</p><div class="chips" style="margin-top:8px"><button class="chip" type="button" data-go="travel" data-gosub="points" data-close>My points</button><button class="chip" type="button" data-go="travel" data-gosub="guide" data-close>Ways to use points</button></div>' : "<p>I'm not sure I understood that.</p>" + rr();
+  }) : s.length ? hi(s, s0.miss) : /\b(get|add|apply|new card|better card|recommend|upgrade|swap|good|earn)\b/.test(t) ? bi(!1) : /\b(point|redeem|transfer|miles|lounge)/.test(t) ? '<p>Your points and how to use them are under Use my points.</p><div class="chips" style="margin-top:8px"><button class="chip" type="button" data-go="travel" data-gosub="points" data-close>My points</button><button class="chip" type="button" data-go="travel" data-gosub="guide" data-close>Ways to use points</button></div>' : "<p>I'm not sure I understood that.</p>" + rr();
  }
  async function br() {
   if (null !== di.ai) return di.ai;
@@ -8326,7 +8345,7 @@
    } : null;
    return Wr.size > 400 && Wr.clear(), Wr.set(n, o), o;
   }(e) : null, n = MER_GROUP[e] || "shop";
-  return `<button class="mt" type="button" data-mer-key="${e}"><span class="mt-c g-${n}" aria-hidden="true">${l(qr(a))}</span>${s ? `<span class="mt-b">${s.mine ? "" : "up to "}${(100 * s.pct).toFixed(s.pct < .1 ? 1 : 0)}%</span>` : ""}<span class="mt-n">${l(Gr(a))}</span><span class="mt-g">${l(zr[n])}</span></button>`;
+  return `<button class="mt" type="button" data-mer-key="${e}"><span class="mt-c g-${n}" aria-hidden="true">${l(qr(a))}</span>${s ? `<span class="mt-b">${s.mine ? "" : "up to "}${(100 * s.pct).toFixed(s.pct < .1 ? 1 : 0)}%</span>` : ""}<span class="mt-n">${l(Gr(a)).replace(/\b[A-Za-z]{9,}\b/g, (w => w.replace(/([a-z])(?=[A-Z])/g, "$1\u00ad")))}</span><span class="mt-g">${l(zr[n])}</span></button>`;
  };
  let azCache = "";
  // S6 (8 Dec): the A to Z list is built only when opened, and can be filtered
@@ -8892,7 +8911,7 @@
  }));
  function Fo() {
   const e = k.live;
-  return `<div class="sheet" id="liveSheet">\n    <h2 class="h3">Live cash fares <span class="beta">Beta</span></h2>\n    <ul class="pts-b"><li>Search today's fares, then see what your card earns or whether points beat cash.</li><li><b>Beta:</b> prices come from third-party feeds and can differ from the airline's own site; some airlines (like SpiceJet) may be missing. Always check the final price on the booking page before you pay.</li></ul>\n    ${Co() ? "" : '<p class="note">Live fares run on vybemoney.co.in/creditcardplanner. This preview cannot reach the fare server, so searching is switched off here.</p>'}\n    <div class="chips scroll" role="group" aria-label="Popular routes" style="margin-top:12px">${LV_ROUTES.map((([a, b]) => `<button class="chip" type="button" data-lvr="${a}-${b}">${l((AP_CITY[a] || a) + " → " + (AP_CITY[b] || b))}</button>`)).join("")}</div>\n    <form id="liveForm" class="grid-inp" style="margin-top:12px" autocomplete="off">\n      <div><label class="lbl" for="lv-from">From (city or airport code)</label><input class="inp" id="lv-from" data-lv="from" list="lv-ap-from" maxlength="40" placeholder="Mumbai or BOM" value="${l(e.from)}"><datalist id="lv-ap-from"></datalist></div>\n      <div><label class="lbl" for="lv-to">To (city or airport code)</label><input class="inp" id="lv-to" data-lv="to" list="lv-ap-to" maxlength="40" placeholder="London or LHR" value="${l(e.to)}"><datalist id="lv-ap-to"></datalist></div>\n      <div><label class="lbl" for="lv-date">Departure</label><input class="inp" type="date" id="lv-date" data-lv="date" min="${Oo()}" value="${l(e.date)}"></div>\n      <div><label class="lbl" for="lv-ret">Return (optional)</label><input class="inp" type="date" id="lv-ret" data-lv="ret" min="${Oo()}" value="${l(e.ret)}"></div>\n      <div><label class="lbl" for="lv-cabin">Cabin</label><select class="inp" id="lv-cabin" data-lv="cabin">${[ [ "economy", "Economy" ], [ "premium_economy", "Premium economy" ], [ "business", "Business" ], [ "first", "First" ] ].map((([t, a]) => `<option value="${t}" ${e.cabin === t ? "selected" : ""}>${a}</option>`)).join("")}</select></div>\n      <div><label class="lbl" for="lv-ad">Adults</label><select class="inp" id="lv-ad" data-lv="adults">${[ 1, 2, 3, 4, 5, 6 ].map((t => `<option ${+e.adults === t ? "selected" : ""}>${t}</option>`)).join("")}</select></div>\n      ${[ "BOM", "NMI" ].includes(Lo(e.from)) || [ "BOM", "NMI" ].includes(Lo(e.to)) ? `<label class="small" style="grid-column:1/-1;display:flex;gap:8px;align-items:center"><input type="checkbox" data-lv-near ${!1 !== e.near ? "checked" : ""}> Include both Mumbai airports (BOM and Navi Mumbai NMI)</label>` : ""}\n      <div style="grid-column:1/-1"><button class="btn block" type="submit" ${Co() && !To.busy ? "" : "disabled"}>${To.busy ? "Searching…" : "Search live fares"}</button></div>\n    </form>\n    <div id="liveRes" aria-live="polite">${Jo()}</div>\n  </div>`;
+  return `<div class="sheet" id="liveSheet">\n    <h2 class="h3">Live cash fares <span class="beta">Beta</span></h2>\n    <ul class="pts-b"><li>Search today's fares, then see what your card earns or whether points beat cash.</li><li><b>Beta:</b> prices come from third-party feeds and can differ from the airline's own site; some airlines (like SpiceJet) may be missing. Always check the final price on the booking page before you pay.</li></ul>\n    ${Co() ? "" : '<p class="note">Live fares run on vybemoney.co.in/creditcardplanner. This preview cannot reach the fare server, so searching is switched off here.</p>'}\n    <div class="chips scroll" role="group" aria-label="Popular routes" style="margin-top:12px">${LV_ROUTES.map((([a, b]) => `<button class="chip" type="button" data-lvr="${a}-${b}">${l((AP_CITY[a] || a) + " → " + (AP_CITY[b] || b))}</button>`)).join("")}</div>\n    <form id="liveForm" class="grid-inp" style="margin-top:12px" autocomplete="off">\n      <div><label class="lbl" for="lv-from">From <span class="lbl-h">city or code</span></label><input class="inp" id="lv-from" data-lv="from" list="lv-ap-from" maxlength="40" placeholder="Mumbai or BOM" value="${l(e.from)}"><datalist id="lv-ap-from"></datalist></div>\n      <div><label class="lbl" for="lv-to">To <span class="lbl-h">city or code</span></label><input class="inp" id="lv-to" data-lv="to" list="lv-ap-to" maxlength="40" placeholder="London or LHR" value="${l(e.to)}"><datalist id="lv-ap-to"></datalist></div>\n      <div><label class="lbl" for="lv-date">Departure</label><input class="inp" type="date" id="lv-date" data-lv="date" min="${Oo()}" value="${l(e.date)}"></div>\n      <div><label class="lbl" for="lv-ret">Return (optional)</label><input class="inp" type="date" id="lv-ret" data-lv="ret" min="${Oo()}" value="${l(e.ret)}"></div>\n      <div><label class="lbl" for="lv-cabin">Cabin</label><select class="inp" id="lv-cabin" data-lv="cabin">${[ [ "economy", "Economy" ], [ "premium_economy", "Premium economy" ], [ "business", "Business" ], [ "first", "First" ] ].map((([t, a]) => `<option value="${t}" ${e.cabin === t ? "selected" : ""}>${a}</option>`)).join("")}</select></div>\n      <div><label class="lbl" for="lv-ad">Adults</label><select class="inp" id="lv-ad" data-lv="adults">${[ 1, 2, 3, 4, 5, 6 ].map((t => `<option ${+e.adults === t ? "selected" : ""}>${t}</option>`)).join("")}</select></div>\n      ${[ "BOM", "NMI" ].includes(Lo(e.from)) || [ "BOM", "NMI" ].includes(Lo(e.to)) ? `<label class="small" style="grid-column:1/-1;display:flex;gap:8px;align-items:center"><input type="checkbox" data-lv-near ${!1 !== e.near ? "checked" : ""}> Include both Mumbai airports (BOM and Navi Mumbai NMI)</label>` : ""}\n      <div style="grid-column:1/-1"><button class="btn block" type="submit" ${Co() && !To.busy ? "" : "disabled"}>${To.busy ? "Searching…" : "Search live fares"}</button></div>\n    </form>\n    <div id="liveRes" aria-live="polite">${Jo()}</div>\n  </div>`;
  }
  const _o = {
   view: "best",
@@ -9162,7 +9181,7 @@
     month: "short",
     timeZone: "UTC"
    })}${n ? " · ≈" + s(n.price) : ""}</button>`;
-  })).join("")}</div>${v.some((t => To.tp && To.tp.tag === e && To.tp.byDay[t])) ? '<p class="small" style="margin:8px 2px 0">≈ prices on dates are earlier sightings on travel sites (up to 2 days old), not live. Tap a date for live fares.</p>' : ""}`, g = To.tp && To.tp.tag === e ? To.tp.byDay[f] : null, $ = (g ? `<p class="small" style="margin:12px 0 0">Cheapest seen on travel sites for this date: <b>${s(g.price)}</b>${g.airline ? " (" + l({
+  })).join("")}</div>${v.some((t => To.tp && To.tp.tag === e && To.tp.byDay[t])) ? '<p class="small" style="margin:8px 2px 0">≈ prices on dates are earlier sightings on travel sites (up to 2 days old), not live. Tap a date for live fares.</p>' : ""}`, g = To.tp && To.tp.tag === e ? To.tp.byDay[f] : null, gNote = (g ? `<p class="small" style="margin:10px 2px 0">For comparison, travel sites showed <b>${s(g.price)}</b>${g.airline ? " (" + l({
    "6E": "IndiGo",
    AI: "Air India",
    IX: "Air India Express",
@@ -9173,10 +9192,10 @@
    QR: "Qatar Airways",
    EY: "Etihad",
    SQ: "Singapore Airlines"
-  }[g.airline] || "undefined" != typeof AVIOS_CARRIERS && AVIOS_CARRIERS[g.airline] || g.airline) + ")" : ""}, from Aviasales searches in the last 48 hours. This is not a live price; use the links above to check today's fare.</p>` : "") + `<div class="vd-grid" style="margin-top:12px">\n    <div><small>Cheapest fare</small><b class="num">${p ? s(p.price) : "—"}</b><div class="small">${p ? l(p.air + " " + p.dep) : ""}</div></div>\n    <div><small>Lowest after rewards</small><b class="num pos">${h && t.length ? s(h.eff) : "—"}</b><div class="small">${h && t.length ? l(h.air + " " + h.dep) : "Add your cards to see this"}</div></div>\n    <div><small>Fastest</small><b class="num">${m && m.dur ? Bo(m.dur) : "—"}</b><div class="small">${m ? l(m.air + " " + m.dep) : ""}</div></div>\n    <div><small>${n.some((e => e.ai)) ? "Fewest points" : "Flights"}</small>${n.some((e => e.ai)) ? (() => {
+  }[g.airline] || "undefined" != typeof AVIOS_CARRIERS && AVIOS_CARRIERS[g.airline] || g.airline) + ")" : ""} for this date in Aviasales searches over the last 48 hours. Earlier sighting, not today's price.</p>` : ""), $ = `<p class="small" style="margin:12px 2px 0"><b>Live fares for this date</b></p><div class="vd-grid" style="margin-top:6px">\n    <div><small>Cheapest fare</small><b class="num">${p ? s(p.price) : "—"}</b><div class="small">${p ? l(p.air + " " + p.dep) : ""}</div></div>\n    <div><small>Lowest after rewards</small><b class="num pos">${h && t.length ? s(h.eff) : "—"}</b><div class="small">${h && t.length ? l(h.air + " " + h.dep) : "Add your cards to see this"}</div></div>\n    <div><small>Fastest</small><b class="num">${m && m.dur ? Bo(m.dur) : "—"}</b><div class="small">${m ? l(m.air + " " + m.dep) : ""}</div></div>\n    <div><small>${n.some((e => e.ai)) ? "Fewest points" : "Flights"}</small>${n.some((e => e.ai)) ? (() => {
    const e = n.filter((e => e.ai)).sort(((e, t) => e.ai.pts - t.ai.pts))[0];
    return `<b class="num">${o(e.ai.pts)}</b><div class="small">${l(e.air + " " + e.dep)}, ${l(e.ai.unit)}</div>`;
-  })() : `<b class="num">${r.length} of ${n.length}</b><div class="small">after filters</div>`}</div></div>`, w = `<div class="subnav" role="group" aria-label="Sort flights" style="margin-top:12px">${[ [ "best", "Best for me" ], [ "cash", "Cheapest" ], [ "points", "Fewest points" ], [ "fast", "Fastest" ], [ "early", "Earliest" ] ].map((([e, t]) => `<button type="button" data-lv-view="${e}" aria-pressed="${_o.view === e}" class="${_o.view === e ? "on" : ""}">${t}</button>`)).join("")}</div>`, x = `<details class="lv-filt" ${_o.stops.length || _o.air.length || _o.dep.length ? "open" : ""} style="margin-top:12px"><summary class="small" style="cursor:pointer;font-weight:600">Filters${_o.stops.length + _o.air.length + _o.dep.length ? " (" + (_o.stops.length + _o.air.length + _o.dep.length) + " on)" : ""}</summary>\n    <div class="lbl" style="margin-top:8px">Stops</div><div class="chips">${b("stops", "0", "Non-stop")}${b("stops", "1", "1 stop")}${b("stops", "2", "2+ stops")}</div>\n    <div class="lbl" style="margin-top:8px">Airlines</div><div class="chips">${i.map((e => b("air", e, e))).join("")}</div>\n    <div class="lbl" style="margin-top:8px">Departure</div><div class="chips">${Po.map((e => b("dep", e[0], e[1]))).join("")}</div>\n    ${_o.stops.length + _o.air.length + _o.dep.length ? '<button class="linkbtn" type="button" data-lv-clear style="margin-top:8px">Clear filters</button>' : ""}</details>`, S = _o.all ? r : r.slice(0, 12), A = S.map((e => {
+  })() : `<b class="num">${r.length} of ${n.length}</b><div class="small">after filters</div>`}</div></div>` + gNote, w = `<div class="subnav" role="group" aria-label="Sort flights" style="margin-top:12px">${[ [ "best", "Best for me" ], [ "cash", "Cheapest" ], [ "points", "Fewest points" ], [ "fast", "Fastest" ], [ "early", "Earliest" ] ].map((([e, t]) => `<button type="button" data-lv-view="${e}" aria-pressed="${_o.view === e}" class="${_o.view === e ? "on" : ""}">${t}</button>`)).join("")}</div>`, x = `<details class="lv-filt" ${_o.stops.length || _o.air.length || _o.dep.length ? "open" : ""} style="margin-top:12px"><summary class="small" style="cursor:pointer;font-weight:600">Filters${_o.stops.length + _o.air.length + _o.dep.length ? " (" + (_o.stops.length + _o.air.length + _o.dep.length) + " on)" : ""}</summary>\n    <div class="lbl" style="margin-top:8px">Stops</div><div class="chips">${b("stops", "0", "Non-stop")}${b("stops", "1", "1 stop")}${b("stops", "2", "2+ stops")}</div>\n    <div class="lbl" style="margin-top:8px">Airlines</div><div class="chips">${i.map((e => b("air", e, e))).join("")}</div>\n    <div class="lbl" style="margin-top:8px">Departure</div><div class="chips">${Po.map((e => b("dep", e[0], e[1]))).join("")}</div>\n    ${_o.stops.length + _o.air.length + _o.dep.length ? '<button class="linkbtn" type="button" data-lv-clear style="margin-top:8px">Clear filters</button>' : ""}</details>`, S = _o.all ? r : r.slice(0, 12), A = S.map((e => {
    const t = e.x, a = To.links[t.ignav_id], n = t.price, i = a ? a.length ? `<div class="chips" style="margin-top:8px">${a.slice(0, 6).map((e => `<a class="chip" href="${l(e.url)}" target="_blank" rel="noopener nofollow">${l(e.provider_name)}${e.price && e.price.amount ? " · " + l(("INR" === e.price.currency ? "₹" : e.price.currency + " ") + o(e.price.amount)) : ""}</a>`)).join("")}</div>` : '<p class="small">No booking links returned; search the airline\'s site.</p>' : "", r = [], c = e.portal && (!e.earn || e.portal.val >= e.earn.val) ? e.portal : e.earn;
    c && r.push(`<b>Pay cash:</b> ${l(c.c.short)}${c === e.portal ? " on " + l(String(c.lines[0].t.via).split(/;\s*/)[0]) : " on the airline or travel site"}. Earns ${s(c.val)}, so it costs you ${s(e.price - c.val)}.`);
    const d = e => e.usual ? e.vpp >= 1.15 * e.usual ? '<span class="tag good">Good use</span>' : e.vpp >= .85 * e.usual ? '<span class="tag">Fair</span>' : '<span class="tag warn">Pay cash</span>' : "", p = e.popts[0];
@@ -9255,7 +9274,7 @@
    To.err = e.message;
   }
   To.busy = !1, Zo(), To.res && (async function() {
-   const e = (To.res.itineraries || []).filter((e => e && e.price && e.price.amount > 0 && !To.links[e.ignav_id])).sort(((e, t) => e.price.amount - t.price.amount)).slice(0, 6), t = To.res;
+   const e = (To.res.itineraries || []).filter((e => e && e.price && e.price.amount > 0 && !To.links[e.ignav_id])).sort(((e, t) => e.price.amount - t.price.amount)).slice(0, 3), t = To.res; // 10 Dec: 3 cheapest get links up front (was 6); the rest load on tap
    for (const a of e) try {
     const e = await jo({
      action: "links",
@@ -9411,11 +9430,11 @@
    const fee = e => e.fee ? e.relWaived ? "Waived for the relationship" : s(1.18 * e.fee) : "No fee", wv = e => e.fee && !e.relWaived ? e.waiver ? "At " + i(e.waiver) + " a year" : "No waiver" : "—", fxo = e => null != e.fx ? e.fx ? +e.fx.toFixed(2) + "%" : "None" : "Not stated", lg = e => {
     const x = w(e);
     return x.dom || x.intl ? "India: " + (x.dom || "none") + "; abroad: " + (x.intl || "none") : "None";
-   }, ct = e => "paused" === e.status ? "Closed to new applicants" : "open" !== e.status ? "Needs " + ((GATES[e.gate] || {}).label || "a relationship or invite") : ((e.notes || [])[0] || "").split(/(?<=\.)\s/)[0] || "—";
+   }, ct = e => "paused" === e.status ? "Closed to new applicants" : "open" !== e.status ? "Needs " + ((GATES[e.gate] || {}).need || (GATES[e.gate] || {}).label || "a relationship or invite") : ((e.notes || [])[0] || "").split(/(?<=\.)\s/)[0] || "—";
    const rows = [ [ "Net a year on your spend", (e, t) => `<b class="num ${p[t] >= 0 ? "pos" : "neg"}">${n(p[t])}</b>` ], [ "Fee with GST", e => l(fee(e)) ], [ "Fee waived", e => l(wv(e)) ], [ "Extra charge abroad", e => l(fxo(e)) ], [ "Airport lounges", e => l(lg(e)) ], [ "The catch", e => `<span class="small">${l(ct(e))}</span>` ] ];
    return `<div class="sheet cmp-sum"><h2 class="h3">At a glance</h2><div class="tbl-wrap" tabindex="0"><table class="tbl"><thead><tr><th><span class="vh">Question</span></th>${a.map((e => `<th>${gLink(e, e.short)}</th>`)).join("")}</tr></thead><tbody>${rows.map((([r, f]) => `<tr><th scope="row">${l(r)}</th>${a.map(((e, t) => `<td>${f(e, t)}</td>`)).join("")}</tr>`)).join("")}</tbody></table></div></div>`;
   })()}\n  <div class="cmp-cards">${a.map(((e, t) => `<div class="sheet cmp-c${t === y ? " win" : ""}">\n    ${t === y && a.length > 1 ? '<span class="tag good cmp-badge">Best for your spend</span>' : ""}\n    <div class="cmp-art">${D(e)}</div>\n    <h2 class="h3" style="margin:12px 0 0"><button class="linkbtn" type="button" data-card="${e.id}">${l(e.name)}</button></h2><p class="small" style="margin:2px 0 0"><a class="glink" href="${gHref(e)}">Read the card guide</a></p>\n    <div class="cmp-big num ${p[t] >= 0 ? "pos" : "neg"}">${n(p[t])}<small> a year</small></div>\n    ${null !== h[t] ? `<p class="small" style="margin:2px 0 0">${k.held.includes(e.id) ? "Adds to your wallet today" : "Would add to your wallet"}: <b class="num ${h[t] >= 0 ? "pos" : "neg"}">${n(h[t])}</b></p>` : ""}\n    <dl class="kv cmp-kv"><dt>Annual fee</dt><dd>${l((e => (V && V.best, 
-  e.fee ? e.relWaived ? "Waived for the relationship" : "₹" + o(e.fee) + " + GST" + (e.waiver ? ", waived at " + i(e.waiver) + (e.waiverGt ? "+" : "") : "") : "No annual fee"))(e))}</dd><dt>Lounges in India</dt><dd>${l(w(e).dom || "—")}</dd><dt>Lounges abroad</dt><dd>${l(w(e).intl || "—")}</dd><dt>Extra charge abroad</dt><dd>${l((e => null != e.fx ? e.fx ? +e.fx.toFixed(2) + "%" : "None" : "Not stated")(e))}</dd><dt>Categories won</dt><dd>${f[t]} of ${m.length}</dd><dt>Status</dt><dd>${"open" === e.status ? "Open to apply" : "paused" === e.status ? "Closed to new applicants" : "Needs " + l((GATES[e.gate] || {}).label || "relationship")}</dd></dl>\n    ${!k.held.includes(e.id) && xs(e) ? `<a class="btn sm block" href="${l(REF[e.id])}" target="_blank" rel="sponsored noopener noreferrer" style="margin-top:12px">Apply</a>` : k.held.includes(e.id) ? '<span class="tag good">In your wallet</span>' : ""}\n  </div>`)).join("")}</div>\n  ${a.length > 1 ? `<p class="note">${g > -Infinity && p[y] - g < 1e3 ? "These cards come out about the same for your spend; pick on fees, lounges or the brands you use." : `<b>${l(a[y].short)}</b> earns ${s(p[y] - g)} a year more than the next card on your spend.`}</p>` : ""}\n  <div class="sheet"><div class="between"><h2 class="h3">Winner by category</h2><span class="small">₹ a year on your spend</span></div>\n    ${m.length ? `<div class="tbl-wrap" tabindex="0" style="margin-top:8px"><table class="tbl cmp"><thead><tr><th scope="col">Spend</th>${a.map((e => `<th scope="col" class="r">${l(e.short)}</th>`)).join("")}</tr></thead><tbody>${v.map((e => `<tr><th scope="row">${l(e.k.name)}<div class="small num">${s(fe(e.k.id))} a month</div></th>${e.vals.map(((t, a) => `<td class="r"><span class="num${a === e.wi ? " pos win-c" : ""}">${t > .5 ? s(t) : "₹0"}</span></td>`)).join("")}</tr>`)).join("")}</tbody></table></div>` : '<p class="empty">Enter your spends to see which card wins each one.</p>'}\n    <p class="small" style="margin:8px 0 0">Each card carries all your spend here, so its caps are shared across categories. Points valued ${l(se())}.</p>\n  </div>\n  <div class="sheet"><div class="between"><h2 class="h3">Share this comparison</h2>${$ ? `<button class="btn ghost sm" type="button" data-copy="${l($)}">Copy</button>` : ""}</div><p class="small" style="margin:8px 0 0;word-break:break-all">${$ ? l($) : "Open the planner on vybemoney.co.in to get a link."}</p><p class="small" style="margin:8px 0 0">The link carries only the card names, never your spends.</p></div>\n  ${a.some((e => xs(e) && !k.held.includes(e.id))) ? `<p class="small" style="margin:0 4px">${l(REF_NOTE)}</p>` : ""}`;
+  e.fee ? e.relWaived ? "Waived for the relationship" : "₹" + o(e.fee) + " + GST" + (e.waiver ? ", waived at " + i(e.waiver) + (e.waiverGt ? "+" : "") : "") : "No annual fee"))(e))}</dd><dt>Lounges in India</dt><dd>${l(w(e).dom || "—")}</dd><dt>Lounges abroad</dt><dd>${l(w(e).intl || "—")}</dd><dt>Extra charge abroad</dt><dd>${l((e => null != e.fx ? e.fx ? +e.fx.toFixed(2) + "%" : "None" : "Not stated")(e))}</dd><dt>Categories won</dt><dd>${f[t]} of ${m.length}</dd><dt>Status</dt><dd>${"open" === e.status ? "Open to apply" : "paused" === e.status ? "Closed to new applicants" : "Needs " + l((GATES[e.gate] || {}).need || (GATES[e.gate] || {}).label || "relationship")}</dd></dl>\n    ${!k.held.includes(e.id) && xs(e) ? `<a class="btn sm block" href="${l(REF[e.id])}" target="_blank" rel="sponsored noopener noreferrer" style="margin-top:12px">Apply</a>` : k.held.includes(e.id) ? '<span class="tag good">In your wallet</span>' : ""}\n  </div>`)).join("")}</div>\n  ${a.length > 1 ? `<p class="note">${g > -Infinity && p[y] - g < 1e3 ? "These cards come out about the same for your spend; pick on fees, lounges or the brands you use." : `<b>${l(a[y].short)}</b> earns ${s(p[y] - g)} a year more than the next card on your spend.`}</p>` : ""}\n  <div class="sheet"><div class="between"><h2 class="h3">Winner by category</h2><span class="small">₹ a year on your spend</span></div>\n    ${m.length ? `<div class="tbl-wrap" tabindex="0" style="margin-top:8px"><table class="tbl cmp"><thead><tr><th scope="col">Spend</th>${a.map((e => `<th scope="col" class="r">${l(e.short)}</th>`)).join("")}</tr></thead><tbody>${v.map((e => `<tr><th scope="row">${l(e.k.name)}<div class="small num">${s(fe(e.k.id))} a month</div></th>${e.vals.map(((t, a) => `<td class="r"><span class="num${a === e.wi ? " pos win-c" : ""}">${t > .5 ? s(t) : "₹0"}</span></td>`)).join("")}</tr>`)).join("")}</tbody></table></div>` : '<p class="empty">Enter your spends to see which card wins each one.</p>'}\n    <p class="small" style="margin:8px 0 0">Each card carries all your spend here, so its caps are shared across categories. Points valued ${l(se())}.</p>\n  </div>\n  <div class="sheet"><div class="between"><h2 class="h3">Share this comparison</h2>${$ ? `<button class="btn ghost sm" type="button" data-copy="${l($)}">Copy</button>` : ""}</div><p class="small" style="margin:8px 0 0;word-break:break-all">${$ ? l($) : "Open the planner on vybemoney.co.in to get a link."}</p><p class="small" style="margin:8px 0 0">The link carries only the card names, never your spends.</p></div>\n  ${a.some((e => xs(e) && !k.held.includes(e.id))) ? `<p class="small" style="margin:0 4px">${l(REF_NOTE)}</p>` : ""}`;
  }
  const pl = {
   privacy: [ "Privacy", [ "No sign-in and no bank login. We never ask for card numbers.", "Your cards, spends and settings are saved in this browser (local storage). Clear them any time in Settings.", "Signing in is optional. If you sign in with your VybeMoney account, your cards, spends, reminders, vouchers and settings are also saved to your account so you can use them on other devices; only you can read them. Delete that copy any time in Settings, Your account.", "To work out your best cards, your spends, the cards you hold and your plan settings go to VybeMoney's server, which returns the result and does not save them. Bill dates, card endings and vouchers are not sent.", "The card data and the planner's engine are served by VybeMoney's server for use on this site only. Each page load gets a short reference so copies can be traced.", "Flight searches send the route, dates, cabin and number of travellers to our server, which asks Ignav and Travelpayouts for fares. They do not receive your cards or spends.", "Rupi answers many questions on your device. When a question needs the AI, your message, recent messages in that chat, your monthly spends by category, card names and point-value setting go through our server to Google Gemini, or Groq as a backup. Card numbers, card endings, OTPs, CVVs and PINs are removed before sending. Bill dates and vouchers from the Tracker are sent only when you ask Rupi about them. Our server passes messages on and counts them per anonymous visitor ID for daily limits; it does not store what you write. Google and Groq handle requests under their own API terms.", 'We count simple events (for example, "setup finished" or "apply clicked") without any amounts, cards or personal details, to see which features help.', "Google Analytics counts visits to this page: the page address (not the part after #), the site you came from, and the device and browser type. Your cards, spends and amounts never go to it. Google signals and ad personalisation are off.", "Apply links go to the bank through partner links that may pay us a referral fee. The bank then handles your application under its own privacy policy.", "Questions or a data request: use the Contact link." ] ],
@@ -9455,7 +9474,7 @@
   a && function(t) {
    const a = pl[t];
    if (!a) return;
-   const s = "contact" === t ? '<p class="p">Use the feedback form on vybemoney.co.in.</p>' : "";
+   const s = "contact" === t ? '<p class="p">Write to <a href="mailto:contact@vybemoney.co.in">contact@vybemoney.co.in</a>. Please don\'t send card numbers, statements or passwords.</p>' : "";
    e("#infoIn").innerHTML = gt("infoT", a[0], "") + `<ul class="pts-b">${a[1].map((e => `<li>${l(e)}</li>`)).join("")}</ul>${s}`, 
    vt("infoDlg");
   }(a.dataset.info);
@@ -9734,7 +9753,7 @@
  function wzOne() {
   const f = e("#wzOne");
   if (!f || !f.value.trim()) return;
-  const r = li(f.value).filter((e => e.m >= 100)), t = {};
+  const r0 = li(f.value), r = r0.filter((e => e.m >= 100)), t = {};
   if (!r.length) {
    const m = e("#wzOneMsg");
    m && (m.textContent = 'I could not read any amounts. Try it like this: "25k Swiggy, 20k groceries, 15k petrol".');
@@ -9743,7 +9762,7 @@
   r.forEach((e => { t[e.cat] = (t[e.cat] || 0) + e.m; }));
   for (const a in t) k.spend[a] = t[a];
   k.preset = null, k.acc.v = null, track("setup_one_line");
-  wzOneNote = "Filled from your line: " + Object.entries(t).map((([a, n]) => h[a].name + " " + s(n))).join(", ") + ". Check the boxes below.";
+  wzOneNote = "Filled from your line: " + Object.entries(t).map((([a, n]) => h[a].name + " " + s(n))).join(", ") + "." + (r.some((e => e.split)) ? " Travel was split 60:40 between flights and hotels." : "") + (r0.miss.length ? ` I couldn't place "${r0.miss.join('", "')}"; add ${r0.miss.length > 1 ? "them" : "it"} in the boxes below.` : " Check the boxes below.");
   S(), Cl(), wzOneNote = "";
  }
  function El(t, noIntro) {
@@ -9921,8 +9940,14 @@
         const wi = e("#wizIn"), hv = U && k.held.length ? 12 * U.plan.total : 0;
         wi && (wi.innerHTML = `<div class="wz-top"><ol class="wz-seg" aria-label="Your plan"><li class="done"></li><li class="done"></li><li class="done"></li><li class="on" aria-current="step"></li></ol></div><div class="wz-load" role="status" aria-live="polite"><div class="wz-orb sm" aria-hidden="true"></div><h3 class="wz-q">Building your plan…</h3><ul class="wl-steps"><li>Checking ${CARDS.filter((e => !e.directoryOnly)).length} cards against your spending</li><li>Applying monthly caps and fee waivers</li><li>Counting points ${l(se()).replace(/^at /, "at ")}</li></ul>${hv > 0 ? `<p class="sub">Your cards are counted. Now looking for a better set…</p>` : ""}</div>`);
        }
-       wzFail = 0, ue((() => {
-        wzFail = !V || !lastOk, Cl(), wzFail || track("results_seen");
+       wzFail = 0;
+       let wzDone = 0;
+       const wzT = setTimeout((() => {
+        // hard fallback: never leave the loading screen up; offer Try again instead
+        wzDone || 2 !== xl || !e("#wizIn .wz-load") || (wzDone = 1, wzFail = 1, Cl());
+       }), 25e3);
+       ue((() => {
+        wzDone || (wzDone = 1, clearTimeout(wzT), wzFail = !V || !lastOk, Cl(), wzFail || track("results_seen"));
        }));
       } else Tl(), setTimeout((() => vbToast("You're all set. Your plan is on Home.")), 500);
      }
@@ -9934,6 +9959,9 @@
  }
  function jl() {
   const e = document.documentElement;
+  // 10 Dec (outside report): switch colours without the 0.15 s background fade, which showed light pills with light text
+  // mid-switch (and froze that way in browsers that pause animations)
+  e.classList.add("no-tx"), requestAnimationFrame((() => requestAnimationFrame((() => e.classList.remove("no-tx")))));
   k.accent ? e.setAttribute("data-accent", k.accent) : e.removeAttribute("data-accent"), 
   "light" === k.theme || "dark" === k.theme ? e.setAttribute("data-mode", k.theme) : e.removeAttribute("data-mode");
   const t = document.querySelector('meta[name="theme-color"]');

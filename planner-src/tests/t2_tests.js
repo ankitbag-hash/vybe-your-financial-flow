@@ -30,7 +30,7 @@ const R = []; const ok = (id, c, d = '') => { R.push(!!c); console.log((c ? 'PAS
  ok(w + ' S9 route chips named by city', rc >= 5 && /Mumbai → Dubai/.test(await p.locator('[data-lvr]').first().innerText()), rc);
  await p.locator('[data-lvr="DEL-LHR"]').click(); await p.waitForTimeout(300);
  ok(w + ' S9 a route chip fills From and To', (await p.inputValue('#lv-from')) === 'DEL' && (await p.inputValue('#lv-to')) === 'LHR');
- ok(w + ' S9 airport boxes accept a city', /city or airport code/.test(await p.locator('label[for="lv-from"]').innerText()));
+ ok(w + ' S9 airport boxes accept a city', /city or code/.test(await p.locator('label[for="lv-from"]').innerText()));
  await go('#stay');
  ok(w + ' S9 Accor helper line', /Accor's own value/.test(await p.locator('.st-help').innerText().catch(() => '')));
  ok(w + ' No page errors', !errs.length, errs.join(' | '));
