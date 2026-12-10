@@ -18,8 +18,8 @@ const KEY = 'four-card-ledger.v1';
     await p.click('[data-wizard]'); await p.waitForTimeout(400); await toStep(p, '[data-wz-use]');
     const use = await p.$$('#wizIn [data-wz-use]'); await use[1].click(); await p.waitForTimeout(gap);
     const nx = await p.$$('#wizIn [data-wz-next]'); await nx[nx.length - 1].click();
-    await p.waitForTimeout(6000);
-    const t = await wzText(p);
+    let t = '';
+    for (let w = 0; w < 30; w++) { await p.waitForTimeout(500); t = await wzText(p); if (/a year, after fees/.test(t)) break; } // live search can take several seconds
     ok(`Plan shows after a ${gap} ms tap (no stuck "Building your plan")`, !/Building your plan/.test(t) && /a year, after fees/.test(t), t.slice(0, 120));
     await c.close();
   }
