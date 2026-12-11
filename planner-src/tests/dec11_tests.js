@@ -47,6 +47,16 @@ const rs = t => +((/[−-]?₹([\d,]+)/.exec(t) || [, '0'])[1].replace(/,/g, '')
     const tip = await p.$('.coach-tip [data-coach-skip]'); if (tip) { await tip.click(); await p.waitForTimeout(400); }
     ok('Tour: Skip closes it', !(await p.$('.coach-tip')));
     await c.close(); }
+  // Rupi: "send me apply link for X" answers with the planner's own Apply button
+  for (const [q, want, re] of [['Send me apply link for HSBC live + card', 'Live+', /bitli\.in/], ['how to apply for axis atlas', 'not taking new applications', null], ['apply link for regalia gold', 'Regalia Gold', /./]]) {
+    const { c, p } = await fresh(null);
+    await p.goto(BASE + '/creditcardplanner/#home'); await p.waitForTimeout(3000);
+    await p.evaluate(() => [...document.querySelectorAll('[data-ask]')].find(x => x.offsetParent).click()); await p.waitForTimeout(500);
+    await p.fill('#askTxt', q); await p.keyboard.press('Enter'); await p.waitForTimeout(2000);
+    const r = await p.evaluate(() => { const log = document.querySelector('#askLog'); const a = [...log.querySelectorAll('a')].map(x => [x.innerText, x.href]); return { t: log.innerText.slice(-400), a }; });
+    const ap = r.a.find(([t]) => /Apply|bank|page/i.test(t));
+    ok('Rupi "' + q + '": names ' + want + ' and gives an Apply or bank link, no refusal', r.t.includes(want) && (re ? ap && re.test(ap[1]) : true) && !/cannot share/i.test(r.t), JSON.stringify(r).slice(0, 400));
+    await c.close(); }
   ok('No page errors', !errs.length, errs.slice(0, 3).join(' | '));
   await b.close(); console.log(pass + ' / ' + (pass + fail) + ' passed'); process.exit(fail ? 1 : 0);
 })();

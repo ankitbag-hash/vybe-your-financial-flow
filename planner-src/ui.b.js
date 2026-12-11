@@ -7310,6 +7310,20 @@
   return t.filter((t => a || Ki(e) === t)).map((e => e.id));
  }
  const dr = e => /\b(purchase|purchasing|buy|buying|bought|order|ordering|one[- ]?time|one[- ]?off|single|once|just this|this time)\b/.test(e), pr = e => /\b(a|per|every|each)\s+(month|year|annum|quarter)\b|\bmonthly\b|\byearly\b|\bannual(ly)?\b|\bmahina|mahine\b|\bp\.?\s?m\b|\/\s?mo(nth)?\b|\bevery month\b|\bregular(ly)?\b/.test(e), ur = e => e.split(/\s+/).filter(Boolean).length;
+ // 11 Dec (Ankit): "send me the apply link for X" answers at once with the planner's own Apply button (or how to get it)
+ function ap7(t) {
+  if (!/\b(apply|applying|application|sign ?up for|link to (apply|get)|kaise (le|lu|lun|milega|apply)|where (do|can) i get)\b/.test(t)) return "";
+  if (/\b(vs|versus|compare|better|which)\b/.test(t)) return "";
+  const c = Ii(t.replace(/\b(send|share|give|me|my|the|a|an|for|to|please|pls|plz|apply|applying|application|link|links|url|of|card|cards|credit|online|how|do|can|i|where|get|this|kaise|karu|karna|le|lu|lun|milega|want|need|sign|up)\b/g, " ").replace(/\+/g, " plus "));
+  if (!c || c.directoryOnly) return "";
+  di.ctx = {
+   kind: "card",
+   card: c.id
+  };
+  const fee = c.fee ? `${s(c.fee)} + GST a year${c.waiver ? `, waived when you spend ${s(c.waiver)} in a year` : ""}` : "No annual fee";
+  const box = Ss(c) || ("paused" === c.status ? `<p>${l(c.bank)} is not taking new applications for this card right now.</p>` : /^https:\/\//.test(c.source || "") ? `<p><a class="btn sm ghost" href="${l(c.source)}" target="_blank" rel="noopener noreferrer">${l(c.name)} on ${l(c.bank)}'s site</a></p>` : "");
+  return `<p><b>${l(c.name)}</b>: ${l(fee)}.${"open" === c.status ? " Open to apply." : ""}</p>` + box;
+ }
  function x7(t) {
   if (/\b(eligib\w*|qualify|approv\w*|cibil|credit score)\b/.test(t) && !/\bhow (do|does) (a )?credit scores? work\b/.test(t)) {
    const c = Ii(t.replace(/\b(am i|eligible|eligibility|for|qualify|approved?|approval|cibil|credit score|score|need|do i|what|premium|super premium|a|an|the|good|top|high|i|get|card|cards)\b/g, " "));
@@ -7346,6 +7360,10 @@
   }
   {
    const e = x7(a);
+   if (e) return e;
+  }
+  {
+   const e = ap7(a);
    if (e) return e;
   }
   {

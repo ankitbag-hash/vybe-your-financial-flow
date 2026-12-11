@@ -184,7 +184,7 @@ export const CARD_PAGE_LASTMOD: Record<string, string> = {
  "/creditcardplanner/card/icicicoral.html": "2026-12-05",
  "/creditcardplanner/card/icicirubyx.html": "2026-12-05",
  "/creditcardplanner/card/icicisapphiro.html": "2026-12-05",
- "/creditcardplanner/card/icicimmt.html": "2026-12-05",
+ "/creditcardplanner/card/icicimmt.html": "2026-12-11",
  "/creditcardplanner/card/zenithplus.html": "2026-12-09",
  "/creditcardplanner/card/idfcselect.html": "2026-12-05",
  "/creditcardplanner/card/idfcwow.html": "2026-12-05",
@@ -218,5 +218,5 @@ export const CARD_PAGE_LASTMOD: Record<string, string> = {
  "/creditcardplanner/card/gpayflex.html": "2026-12-08",
  "/creditcardplanner/card/kotakcbprime.html": "2026-12-08",
  "/creditcardplanner/card/lumiere.html": "2026-12-08",
- "/creditcardplanner/card/": "2026-12-09"
+ "/creditcardplanner/card/": "2026-12-11"
 };
