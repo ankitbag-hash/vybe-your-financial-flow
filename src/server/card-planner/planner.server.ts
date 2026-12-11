@@ -156,7 +156,13 @@ async function getDataset(db: Db | null): Promise<{ version: string; set: Datase
         // to the database. This build's bundled copy answers at once; the write and activation run in the background.
         const seed = JSON.parse(DATASET_SEED) as Dataset;
         row = { version: DATASET_VERSION, dataset: seed };
-        if (!seeding) {
+        // 11 Dec: on Netlify a function stops when its reply is sent, so a background activation can be cut off after the
+        // write. If this build's data set is already stored, activating it is one small call: do it now.
+        const { data: have } = await db.from("card_planner_data").select("version").eq("version", DATASET_VERSION).maybeSingle();
+        if (have) {
+          const { error: ea } = await db.rpc("card_planner_data_activate", { p_version: DATASET_VERSION });
+          if (ea) console.error("card-planner dataset activate", ea.message);
+        } else if (!seeding) {
           const sha = createHash("sha256").update(DATASET_SEED).digest("hex");
           seeding = (async () => {
             const { error: e1 } = await db.from("card_planner_data").upsert({ version: DATASET_VERSION, dataset: seed, sha256: sha, active: false, note: "build " + BUILD_ID }, { onConflict: "version" });
