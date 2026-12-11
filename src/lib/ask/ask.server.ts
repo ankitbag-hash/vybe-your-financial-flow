@@ -27,8 +27,12 @@ function json(status: number, error: string) {
 export async function handleAsk(request: Request) {
   const token = request.headers.get("authorization")?.replace(/^Bearer\s+/i, "");
   if (!token) return json(401, "Please sign in to ask about your dashboard.");
-  const url = process.env.SUPABASE_URL!;
-  const key = process.env.SUPABASE_PUBLISHABLE_KEY!;
+  // 11 Dec: the Netlify server has no SUPABASE_URL, so fall back to the public sign-in values built into the site
+  // (the same address and publishable key the browser uses; neither is secret).
+  const env = ((import.meta as any).env || {}) as Record<string, string | undefined>;
+  const url = process.env.SUPABASE_URL || env.VITE_SUPABASE_URL || process.env.VITE_SUPABASE_URL;
+  const key = process.env.SUPABASE_PUBLISHABLE_KEY || env.VITE_SUPABASE_PUBLISHABLE_KEY || process.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+  if (!url || !key) return json(503, "Ask is not available right now.");
   const db = createClient<Database>(url, key, {
     auth: { persistSession: false, autoRefreshToken: false },
     global: {

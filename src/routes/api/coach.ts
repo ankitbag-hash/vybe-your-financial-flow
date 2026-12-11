@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { preflight, withCors } from "@/server/ai-cors";
 
 const GATEWAY_URL = "https://ai.gateway.lovable.dev/v1/chat/completions";
 const MODEL = "google/gemini-2.5-flash";
@@ -22,87 +23,106 @@ Rules:
 export const Route = createFileRoute("/api/coach")({
   server: {
     handlers: {
-      POST: async ({ request }) => {
-        try {
-          const raw = await request.text();
-          if (raw.length > 100_000) {
-            return new Response(JSON.stringify({ error: "Message too long." }), { status: 413, headers: { "Content-Type": "application/json" } });
-          }
-          // Each answer costs AI credits: cap it per visitor and for the whole site, as the card assistant does.
-          const P = await import("@/server/card-planner/planner.server");
-          const db = await P.serverDb();
-          if (!(await P.rateOk(db, "coach:v:" + P.ipKey(request), 86400, 60)) || !(await P.rateOk(db, "coach:all", 86400, 2000))) {
-            return new Response(JSON.stringify({ error: "The AI coach has reached today's limit. Please try again tomorrow." }), { status: 429, headers: { "Content-Type": "application/json" } });
-          }
-          let parsed: { messages?: Array<{ role: string; content: string }> };
-          try { parsed = JSON.parse(raw); } catch {
-            return new Response(JSON.stringify({ error: "messages required" }), { status: 400, headers: { "Content-Type": "application/json" } });
-          }
-          const { messages } = parsed;
-          if (!Array.isArray(messages) || messages.length === 0) {
-            return new Response(JSON.stringify({ error: "messages required" }), {
-              status: 400,
-              headers: { "Content-Type": "application/json" },
-            });
-          }
-          const key = process.env.LOVABLE_API_KEY;
-          if (!key) {
-            return new Response(JSON.stringify({ error: "AI is not configured on this server." }), {
-              status: 500,
-              headers: { "Content-Type": "application/json" },
-            });
-          }
-
-          // Trim to last 20 turns to keep the request small
-          const trimmed = messages.slice(-20).map((m) => ({
-            role: m.role === "assistant" ? "assistant" : "user",
-            content: String(m.content ?? "").slice(0, 4000),
-          }));
-
-          const upstream = await fetch(GATEWAY_URL, {
-            signal: AbortSignal.timeout(25_000),
-            method: "POST",
-            headers: {
-              Authorization: `Bearer ${key}`,
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify({
-              model: MODEL,
-              stream: false,
-              messages: [{ role: "system", content: SYSTEM_PROMPT }, ...trimmed],
-            }),
-          });
-
-          if (!upstream.ok) {
-            const body = await upstream.text();
-            console.error("coach gateway error", upstream.status, body);
-            const friendly =
-              upstream.status === 429
-                ? "The AI coach is a bit busy right now — please try again in a few seconds."
-                : upstream.status === 402
-                  ? "The Vybe AI coach has hit its free-tier limit for today. Please try again tomorrow."
-                  : "The AI coach couldn't answer just now. Please try again.";
-            return new Response(JSON.stringify({ error: friendly }), {
-              status: upstream.status,
-              headers: { "Content-Type": "application/json" },
-            });
-          }
-
-          const data = (await upstream.json()) as {
-            choices?: Array<{ message?: { content?: string } }>;
-          };
-          const text = data.choices?.[0]?.message?.content ?? "";
-          return new Response(JSON.stringify({ text }), {
-            headers: { "Content-Type": "application/json" },
-          });
-        } catch (err) {
-          console.error("coach handler crash", err);
-          return new Response(
-            JSON.stringify({ error: "Something went wrong. Please try again." }),
-            { status: 500, headers: { "Content-Type": "application/json" } },
-          );
-        }
-      },
+      OPTIONS: ({ request }) => preflight(request),
+      POST: ({ request }) => withCors(request, coach(request)),
     },
   },
 });
+
+async function coach(request: Request): Promise<Response> {
+  try {
+    const raw = await request.text();
+    if (raw.length > 100_000) {
+      return new Response(JSON.stringify({ error: "Message too long." }), {
+        status: 413,
+        headers: { "Content-Type": "application/json" },
+      });
+    }
+    // Each answer costs AI credits: cap it per visitor and for the whole site, as the card assistant does.
+    const P = await import("@/server/card-planner/planner.server");
+    const db = await P.serverDb();
+    if (
+      !(await P.rateOk(db, "coach:v:" + P.ipKey(request), 86400, 60)) ||
+      !(await P.rateOk(db, "coach:all", 86400, 2000))
+    ) {
+      return new Response(
+        JSON.stringify({
+          error: "The AI coach has reached today's limit. Please try again tomorrow.",
+        }),
+        { status: 429, headers: { "Content-Type": "application/json" } },
+      );
+    }
+    let parsed: { messages?: Array<{ role: string; content: string }> };
+    try {
+      parsed = JSON.parse(raw);
+    } catch {
+      return new Response(JSON.stringify({ error: "messages required" }), {
+        status: 400,
+        headers: { "Content-Type": "application/json" },
+      });
+    }
+    const { messages } = parsed;
+    if (!Array.isArray(messages) || messages.length === 0) {
+      return new Response(JSON.stringify({ error: "messages required" }), {
+        status: 400,
+        headers: { "Content-Type": "application/json" },
+      });
+    }
+    const key = process.env.LOVABLE_API_KEY;
+    if (!key) {
+      return new Response(JSON.stringify({ error: "AI is not configured on this server." }), {
+        status: 500,
+        headers: { "Content-Type": "application/json" },
+      });
+    }
+
+    // Trim to last 20 turns to keep the request small
+    const trimmed = messages.slice(-20).map((m) => ({
+      role: m.role === "assistant" ? "assistant" : "user",
+      content: String(m.content ?? "").slice(0, 4000),
+    }));
+
+    const upstream = await fetch(GATEWAY_URL, {
+      signal: AbortSignal.timeout(25_000),
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${key}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        model: MODEL,
+        stream: false,
+        messages: [{ role: "system", content: SYSTEM_PROMPT }, ...trimmed],
+      }),
+    });
+
+    if (!upstream.ok) {
+      const body = await upstream.text();
+      console.error("coach gateway error", upstream.status, body);
+      const friendly =
+        upstream.status === 429
+          ? "The AI coach is a bit busy right now — please try again in a few seconds."
+          : upstream.status === 402
+            ? "The Vybe AI coach has hit its free-tier limit for today. Please try again tomorrow."
+            : "The AI coach couldn't answer just now. Please try again.";
+      return new Response(JSON.stringify({ error: friendly }), {
+        status: upstream.status,
+        headers: { "Content-Type": "application/json" },
+      });
+    }
+
+    const data = (await upstream.json()) as {
+      choices?: Array<{ message?: { content?: string } }>;
+    };
+    const text = data.choices?.[0]?.message?.content ?? "";
+    return new Response(JSON.stringify({ text }), {
+      headers: { "Content-Type": "application/json" },
+    });
+  } catch (err) {
+    console.error("coach handler crash", err);
+    return new Response(JSON.stringify({ error: "Something went wrong. Please try again." }), {
+      status: 500,
+      headers: { "Content-Type": "application/json" },
+    });
+  }
+}

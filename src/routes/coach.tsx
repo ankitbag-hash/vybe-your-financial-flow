@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { aiUrl } from "@/lib/ai-host";
 import { MarketingNav } from "@/components/MarketingNav";
 import { useEffect, useRef, useState } from "react";
 
@@ -65,7 +66,7 @@ function CoachPage() {
     setInput("");
     setBusy(true);
     try {
-      const res = await fetch("/api/coach", {
+      const res = await fetch(aiUrl("/api/coach"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ messages: next }),

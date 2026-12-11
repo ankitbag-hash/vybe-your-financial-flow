@@ -25,7 +25,7 @@ for (const id of ['scapia', 'auixigo', 'rblsafari']) { const r = net(ENG, id, { 
   t('ACE breakdown total = −₹1,356 and shows the abroad line as a cost', near(y, -1356) && pl.by.intl.val < 0, { y, intl: pl.by.intl }); }
 // HSBC RuPay Cashback: 0% markup to 31 Jan 2027, 3.5% + GST from 1 Feb 2027 (1% earn inside the ₹400 cap); ₹1.2L is under the ₹2L waiver, so ₹589 fee
 { const a = net(load('2027-01-31').ENG, 'rupaycb', { intl: 10000 }), b = net(load('2027-02-01').ENG, 'rupaycb', { intl: 10000 });
-  t('RuPay Cashback ₹10k/mo abroad: +₹611 to 31 Jan, −₹4,345 from 1 Feb 2027', near(a.net, 1200 - 589) && near(b.net, -3756 - 589), { a: a.net, b: b.net }); }
+  t('RuPay Cashback ₹10k/mo abroad: +₹611 before and after 31 Jan 2027 (E3: offer assumed to continue)', near(a.net, 1200 - 589) && near(b.net, 1200 - 589), { a: a.net, b: b.net }); }
 // Every card says what happens abroad (UPI-only Kiwi cards excepted), and every rule charges the markup
 { const miss = CARDS.filter(c => !c.directoryOnly && !c.noIntl && !c.r.intl).map(c => c.id), nofx = CARDS.filter(c => c.r.intl && c.fx && c.r.intl.some(r => !r.fx)).map(c => c.id);
   t('every card has an abroad rule that charges its markup', !miss.length && !nofx.length, { miss, nofx }); }

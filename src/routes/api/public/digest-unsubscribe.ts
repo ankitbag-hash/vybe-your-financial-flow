@@ -26,8 +26,16 @@ export const Route = createFileRoute("/api/public/digest-unsubscribe")({
           });
         }
 
-        const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-        const { error } = await supabaseAdmin.rpc("digest_unsubscribe", { _token: token });
+        // 11 Dec: digest_unsubscribe is open to the public key by design (the token is the only authorisation), so the
+        // Netlify server, which has no service key, can use the same public values as the browser.
+        const env = ((import.meta as any).env || {}) as Record<string, string | undefined>;
+        const url = process.env.SUPABASE_URL || env.VITE_SUPABASE_URL || process.env.VITE_SUPABASE_URL;
+        const pub = process.env.SUPABASE_PUBLISHABLE_KEY || env.VITE_SUPABASE_PUBLISHABLE_KEY || process.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+        let db: any;
+        if (process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY) db = (await import("@/integrations/supabase/client.server")).supabaseAdmin;
+        else if (url && pub) db = (await import("@supabase/supabase-js")).createClient(url, pub, { auth: { persistSession: false, autoRefreshToken: false } });
+        else return new Response(JSON.stringify({ error: "Could not unsubscribe" }), { status: 503, headers: { "Content-Type": "application/json" } });
+        const { error } = await db.rpc("digest_unsubscribe", { _token: token });
 
         if (error) {
           console.error("digest_unsubscribe failed:", error.message);

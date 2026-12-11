@@ -10,7 +10,7 @@ const rs = t => +((/[−-]?₹([\d,]+)/.exec(t) || [, '0'])[1].replace(/,/g, '')
   const fresh = async (st, vp) => { const c = await b.newContext({ viewport: vp || { width: 390, height: 844 } }); const p = await c.newPage(); p.on('pageerror', e => errs.push(e.message)); if (st) await p.addInitScript(`if(!sessionStorage.x){sessionStorage.x=1;localStorage.setItem('four-card-ledger.v1',${JSON.stringify(JSON.stringify(st))})}`); return { c, p }; };
   { const { c, p } = await fresh(ST);
     await p.goto(BASE + '/creditcardplanner/#plan'); await p.waitForTimeout(7000);
-    const r = await p.evaluate(() => ({ better: (document.querySelector('.pill.better') || {}).innerText || '', set: [...document.querySelectorAll('.pill.up')].map(x => x.innerText).find(x => /more than your cards make today/.test(x)) || '', note: (document.querySelector('.better-n') || {}).innerText || '' }));
+    const r = await p.evaluate(() => ({ better: (document.querySelector('.pill.better') || {}).innerText || '', set: ((document.querySelector('.hi-n') || {}).innerText || '').replace(/^.*Keeping all your cards: /, '') || [...document.querySelectorAll('.pill.up')].map(x => x.innerText).find(x => /^(?!Up to).*more than your cards make today/.test(x)) || '', note: (document.querySelector('.better-n') || {}).innerText || '' }));
     ok('Get a card: "Better still: swap TravelOne for Regalia Gold" leads', /Better still: swap TravelOne for Regalia Gold/.test(r.better), JSON.stringify(r));
     ok('…and its gain is larger than the set\'s', rs(r.better) > rs(r.set) && rs(r.set) > 0, rs(r.better) + ' vs ' + rs(r.set));
     ok('…with the reason (TravelOne\'s fee once Regalia Gold takes its spend)', /TravelOne (costs more in fees|takes one of your)/.test(r.note), r.note);

@@ -65,8 +65,30 @@ export function checkPass(req: Request): string | null {
 
 // ---------- server database (optional: null when the host has no Supabase variables) ----------
 let warned = false;
+let shared: Db | null = null;
 export async function serverDb(): Promise<Db | null> {
   try {
+    // 11 Dec (OQ24): on Netlify, shared server state (rate limits, usage counts, card data) lives in the owner's own
+    // Supabase project, under its own key names so sign-in and saved plans stay on the main database.
+    const surl = process.env.VM_SHARED_DB_URL, skey = process.env.VM_SHARED_DB_KEY;
+    if (surl && skey) {
+      if (!shared) {
+        const { createClient } = await import("@supabase/supabase-js");
+        shared = createClient(surl, skey, {
+          auth: { persistSession: false, autoRefreshToken: false },
+          global: {
+            fetch: (input: any, init?: any) => {
+              const h = new Headers(init?.headers);
+              h.set("apikey", skey);
+              // new-style secret keys are not bearer tokens
+              if (skey.startsWith("sb_secret_") && h.get("Authorization") === `Bearer ${skey}`) h.delete("Authorization");
+              return fetch(input, { ...init, headers: h });
+            },
+          },
+        }) as unknown as Db;
+      }
+      return shared;
+    }
     if (process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY) {
       const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
       return supabaseAdmin as unknown as Db;

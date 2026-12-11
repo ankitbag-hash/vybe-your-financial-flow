@@ -3004,13 +3004,6 @@ const CARDS = [ {
  a: "#4d2c6d",
  b: "#1a0f2a",
  fx: 0,
- dated: [ {
-  from: "2027-02-01",
-  set: {
-   fx: 4.13
-  },
-  why: "HSBC's 0% forex markup offer ends on 31 Jan 2027 (HSBC page, checked 4 Dec 2026); the usual 3.5% + GST is assumed after that."
- } ],
  pools: {
   RC: {
    cap: 400,
@@ -6991,9 +6984,10 @@ CARDS.push({
  fee: 999,
  waiver: 3e5,
  status: "open",
+ upi: 1,
  a: "#24475f",
  b: "#0c1722",
- fx: 1.17,
+ fx: 0,
  pools: {
   MI: {
    cap: 83,
@@ -7025,7 +7019,11 @@ CARDS.push({
   intl: [ {
    r: 1,
    fx: 1,
-   via: "1 myCash per ₹100 abroad; 0.99% + GST markup"
+   via: "1 myCash per ₹100 abroad; no forex markup from 10 Nov 2026"
+  } ],
+  upi: [ {
+   r: 1,
+   via: "1 myCash per ₹100 on UPI (RuPay card); RuPay coins on top not counted"
   } ],
   insurance: [ {
    r: 1,
@@ -7035,7 +7033,7 @@ CARDS.push({
    }
   } ]
  }),
- perks: "Low 0.99% forex markup; myCash never expires",
+ perks: "No forex markup from 10 Nov 2026; myCash is worth ₹1 and expires 2 years after it is credited",
  notes: [ "1 myCash = ₹1, but it can only be spent on MakeMyTrip and cannot be cashed out.", "Train bookings on MakeMyTrip earn a flat 25 myCash each (not modeled).", "No myCash on rent, EMI or fees. ICICI does not mention fuel, wallet loads, government or jewellery, so they are left out." ],
  source: "https://promos.makemytrip.com/mmt-icici-rupay-card-terms.html"
 }), CARDS.push({
@@ -15519,7 +15517,7 @@ const TG_NET = [ [ "vinf", "Visa Infinite" ], [ "vsig", "Visa Signature" ], [ "v
  // Pioneer Heritage: IndusInd's own update page confirms 0% markup from 5 Oct 2024
  swapNote(ck("pioneerheritage", "https://www.indusind.bank.in/in/en/personal/cards/credit-card/pioneer-heritage-credit-card.html"), /Sources disagree on the fee and forex markup/, "IndusInd cut the markup to 0% on 5 Oct 2024 (its own updates page). The annual fee is ₹25,000 + GST, reversed at ₹10 lakh a year; the joining fee is ₹90,000 + GST (IndusInd's MITC). Reviews say new and renewed cards are plastic from April 2026.");
  // checked with no change
- ck("sbielite"), ck("icicimmt"), ck("solitaire"), ck("airtelaxis", "https://www.axis.bank.in/retail/cards/credit-card/airtel-axis-bank-credit-card");
+ ck("sbielite"), (ck("icicimmt") || {}).checked = "2026-12-11", ck("solitaire"), ck("airtelaxis", "https://www.axis.bank.in/retail/cards/credit-card/airtel-axis-bank-credit-card");
  // spends abroad: written sources now confirm the base rate
  const up = (id, txt) => { const c = C(id); if (!c || "assumed" !== c.intlSrc) return; c.intlSrc = "terms", swapNote(c, /^Spends abroad: assumed/, txt), c.checked = "2026-12-05"; };
  up("tataneu", "Spends abroad earn 1.5% NeuCoins: Tata's launch release says non-Tata purchases, in India or abroad, earn the card's base rate. Markup: 2% + GST.");

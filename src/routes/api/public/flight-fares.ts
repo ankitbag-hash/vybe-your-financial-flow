@@ -78,8 +78,10 @@ async function visitorKey(ip: string) {
 // Shared limit across server instances; returns null when the database is unreachable.
 async function rateHit(p_key: string, p_window_s: number, p_max: number): Promise<boolean | null> {
   try {
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { data, error } = await (supabaseAdmin as any).rpc("api_rate_hit", { p_key, p_window_s, p_max });
+    const P = await import("@/server/card-planner/planner.server");
+    const db = await P.serverDb();
+    if (!db) return null;
+    const { data, error } = await db.rpc("api_rate_hit", { p_key, p_window_s, p_max });
     if (error || typeof data !== "boolean") return null;
     return data;
   } catch {
@@ -152,8 +154,9 @@ export const Route = createFileRoute("/api/public/flight-fares")({
           try {
             const ok = await rateHit("ev:" + (await visitorKey(clientIp(request))), 86400, 200);
             if (ok) {
-              const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-              await (supabaseAdmin as any).rpc("card_planner_event_hit", { p_name: name });
+              const P = await import("@/server/card-planner/planner.server");
+              const db = await P.serverDb();
+              if (db) await db.rpc("card_planner_event_hit", { p_name: name });
             }
           } catch { /* never break the page */ }
           return new Response(null, { status: 204 });

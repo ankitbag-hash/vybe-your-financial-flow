@@ -5508,7 +5508,10 @@
    const e = t.net - V.current.net;
    // 10 Dec (OQ25): "Build around my cards" keeps every card you hold; when dropping or swapping one beats the whole set, say so first
    const bo = "around" === k.mode && V.opts ? (V.opts.moves || []).filter((m => "swap" === m.kind)).concat(V.opts.drops || []).sort(((a, b) => b.g - a.g))[0] : null, bx = bo && bo.g > Math.max(e, 0) + 500 && ("swap" === bo.kind || "drop" === bo.kind) ? `<div class="pill up better">Better still: ${"swap" === bo.kind ? "swap " + l(bo.h.short) + " for " + l(bo.c.short) : "drop " + l(bo.c.short)}, ${n(bo.g)} a year</div><p class="small better-n">That beats this set${e > 500 ? ` (${n(e)})` : ""}: building around your cards keeps every card you hold, and ${(x => x.fee > 0 && !x.relWaived ? `${l(x.short)} costs more in fees than it adds once ${"swap" === bo.kind ? l(bo.c.short) + " takes" : "your other cards take"} its spend` : `${l(x.short)} takes one of your ${k.max} card places without adding much`)("swap" === bo.kind ? bo.h : bo.c)}.</p>` : "";
-   c = bx + (e > 500 ? `<div class="pill up">${n(e)} a year more than your cards make today</div>` : p && p.gap > 500 ? `<div class="pill flat">Best you can do with the cards you hold</div><div class="pill up">Adding or swapping cards could add ${n(p.gap)} a year</div>` : '<div class="pill flat">You don\'t need another card for this spend</div>') + (p ? `<div class="hero-bars">${Jt(p)}${p.fromScratch && "around" === k.mode ? `<p class="small" style="margin:8px 0 0;text-align:center">Best from scratch is ${l(p.cards.map((e => e.short)).join(" + "))}, which replaces more of your cards: switch to “Start from scratch” to see it.</p>` : ""}</div>` : "");
+   // 11 Dec (N2, Ankit): lead with the higher figure everywhere, the same one Home shows; say which approach gives it
+   const hi = p && "around" === k.mode && p.fromScratch && p.gap > Math.max(e, 0) + 500;
+   const hiP = hi ? `<div class="pill up">Up to ${n(p.gap)} a year more than your cards make today</div><p class="small hi-n">That is starting from scratch with ${l(p.cards.map((x => x.short)).join(" + "))}. Keeping all your cards: ${e > 500 ? n(e) + " a year" : "little extra"}.</p>` : "";
+   c = (hi && bx && p.gap >= bo.g ? hiP + bx : bx + hiP) + (hi ? "" : e > 500 ? `<div class="pill up">${n(e)} a year more than your cards make today</div>` : p && p.gap > 500 ? `<div class="pill flat">Best you can do with the cards you hold</div><div class="pill up">Adding or swapping cards could add ${n(p.gap)} a year</div>` : '<div class="pill flat">You don\'t need another card for this spend</div>') + (p ? `<div class="hero-bars">${Jt(p)}${p.fromScratch && "around" === k.mode ? `<p class="small" style="margin:8px 0 0;text-align:center">${hi ? "To see that set" : "Best from scratch is " + l(p.cards.map((e => e.short)).join(" + ")) + ", which replaces more of your cards"}: switch to “Start from scratch” to see it.</p>` : ""}</div>` : "");
   }
   let m = "";
   const b = k.held.filter((e => u[e] && !u[e].directoryOnly));
@@ -5530,7 +5533,20 @@
   const f = t.per.reduce(((e, t) => e + t.yrSpend), 0), v = t.per.reduce(((e, t) => e + t.earn), 0), y = t.per.reduce(((e, t) => e + t.ms.value + t.renew), 0), g = t.per.reduce(((e, t) => e + t.fee), 0), $ = 12 * t.cats.reduce(((e, t) => e + (t.rem > 1 && t.list.length ? t.rem : 0)), 0), w = t.net - (v + y - g), x = `<details class="acc how"><summary>How we calculate ${s(t.net)}</summary><div class="body">\n    <ol class="calc">\n      <li><span>Your spend a year</span><b class="num">${s(f)}</b></li>\n      <li><span>Rewards earned on it, card by card, at the best rate each spend can get, after every monthly and yearly cap${$ > 1 ? ` (${s($)} a year of spend is past its caps and earns nothing)` : ""}; points valued ${l(se())}</span><b class="num pos">+${s(v)}</b></li>\n      <li><span>Milestone bonuses you reach and renewal benefits</span><b class="num pos">+${s(y)}</b></li>\n      <li><span>Annual fees, with GST, unless your spend clears the waiver</span><b class="num neg">−${s(g)}</b></li>\n      ${Math.abs(w) > 1 ? `<li><span>Cards with almost no spend are counted at zero, not at their renewal benefit</span><b class="num">${w > 0 ? "+" : "−"}${s(Math.abs(w))}</b></li>` : ""}\n      <li class="tot"><span>A year, after fees</span><b class="num">${s(t.net)}</b></li>\n    </ol>\n    <p class="small" style="margin:8px 0 0">The planner checks every mix of up to 3 cards, then a guided search up to ${k.max} cards; it routes each spend to the card that pays most until its cap is used, then moves the rest to the next best. Change point values in Settings.</p>\n  </div></details>`;
   let S = "";
   !1 && (S = `<p class="note">Starting from scratch, ${l(V.scratchBest.cards.map((e => e.short)).join(" + "))} would make ${s(V.scratchBest.net)}, ${n(V.scratchBest.net - t.net)} more. Switch the approach to "Start from scratch" to see it.</p>`);
-  const A = se(), M = k.held.length ? "" : `<p class="note">No cards picked yet, so this is the best stack you can apply for${Object.values(k.gates).some(Boolean) ? " with the relationships you switched on" : " without a relationship or invite"}. <a href="#cards">Pick the cards you hold</a> to build around them.</p>`, C = V.opts || {
+  const ord = (() => {
+   if (!k.noCard || k.held.length || !V.M) return "";
+   const sc = ENG.scorer(k, V.M), ids = t.per.filter((x => x.yrSpend > 0)).map((x => x.c.id)), o = [];
+   for (;o.length < ids.length; ) {
+    let b = null, bv = -1 / 0;
+    ids.filter((x => !o.includes(x))).forEach((x => {
+     const v = sc(o.concat(x));
+     v > bv && (bv = v, b = x);
+    })), o.push(b);
+   }
+   if (o.length < 2) return "";
+   const when = [ "Apply now", "After 6–12 months of paying on time", "After another 6–12 months" ];
+   return `<div class="sheet ord-s"><h2 class="h3">Apply in this order</h2><p class="sub">New to credit? Start with one card and pay it in full on time. Each new card is easier to get once you have a record, and too many applications at once can hurt your score.</p><ol class="roles aplist ord-l" style="margin-top:8px">${o.map(((x, i) => `<li><div><b>${l(u[x].short)}</b><div class="small">${when[i] || "Later"}</div></div><div class="num">${s(sc(o.slice(0, i + 1)))}<span class="small"> a year ${i ? "with the cards above" : "on its own"}</span></div></li>`)).join("")}</ol></div>`;
+  })(), A = se(), M = ord + (k.held.length ? "" : `<p class="note">No cards picked yet, so this is the best stack you can apply for${Object.values(k.gates).some(Boolean) ? " with the relationships you switched on" : " without a relationship or invite"}. <a href="#cards">Pick the cards you hold</a> to build around them.</p>`), C = V.opts || {
    moves: [],
    gated: [],
    drops: [],
@@ -8155,7 +8171,8 @@
  function Lr() {
   t(".coach-ring,.coach-tip").forEach((e => e.remove()));
   const a = Cr[Tr];
-  if (!a) return jr();
+  // 11 Dec (ON3): count finished tours (name only)
+  if (!a) return Tr >= Cr.length && Cr.length && window.track && track("tour_done"), jr();
   const s = e(a[0]);
   if (!s || !s.getClientRects().length) return Tr++, Lr();
   "#rupiFab" !== a[0] ? s.scrollIntoView({
@@ -8182,7 +8199,8 @@
  }
  document.addEventListener("click", (e => {
   if (!e.target.closest("[data-coach]")) return e.target.closest("[data-coach-next]") ? (Tr++, 
-  void Lr()) : void ((e.target.closest("[data-coach-skip]") || Tr >= 0 && !e.target.closest(".coach-tip")) && jr());
+  void Lr()) : void ((e.target.closest("[data-coach-skip]") || Tr >= 0 && !e.target.closest(".coach-tip")) && (Tr >= 0 && window.track && track("tour_skip_" + (Tr + 1)), 
+  jr()));
   setTimeout((() => {
    nt("home", null, {
     top: !0
@@ -9980,7 +9998,8 @@
     o && 0 === xl && (o.textContent = k.held.length ? "Next: your spending" : "Next");
    } else {
     if (n.hasAttribute("data-wz-none")) {
-     k.noCard = 1, S();
+     // 11 Dec (F1, Ankit): someone new to credit gets 2 or 3 cards, in the order to apply for them
+     k.noCard = 1, k.maxSet || (k.max = 3), S();
      const x = [ ...a.querySelectorAll("[data-wz-next]") ].pop();
      return void (x && x.click());
     }

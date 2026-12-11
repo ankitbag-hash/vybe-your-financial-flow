@@ -8,8 +8,7 @@ import { renderMoneyDateDigest } from "@/emails/money-date-digest";
  * carries no score, no rupee amount and no financial figure of any kind; that
  * promise is why people accept it, so it must stay true in the payload too.
  *
- * Authorised with the project's anon key in the `apikey` header, matching the
- * scheduled-job convention.
+ * Authorised with a database-held secret in the Authorization header (see below).
  */
 const SITE = "https://vybemoney.co.in";
 const BATCH = 200;
@@ -18,12 +17,19 @@ export const Route = createFileRoute("/api/public/hooks/monthly-digest")({
   server: {
     handlers: {
       POST: async ({ request }) => {
-        const key = request.headers.get("apikey");
-        const allowed = [
-          process.env['SUPABASE_ANON_KEY'],
-          process.env['SUPABASE_PUBLISHABLE_KEY'],
-        ].filter(Boolean);
-        if (!key || !allowed.includes(key)) {
+        // 11 Dec (OQ7): the publishable key is public, so it cannot authorise a mail-out. The scheduled job sends
+        // "Authorization: Bearer <secret>", where the secret was generated inside the database and lives only in its
+        // vault; digest_hook_ok() compares it there, so no person ever sees or types it.
+        const got = (request.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
+        let ok = false;
+        if (got.length >= 32 && got.length <= 200) {
+          try {
+            const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+            const { data } = await (supabaseAdmin as any).rpc("digest_hook_ok", { p_token: got });
+            ok = data === true;
+          } catch { ok = false; }
+        }
+        if (!ok) {
           return new Response(JSON.stringify({ error: "Unauthorized" }), {
             status: 401,
             headers: { "Content-Type": "application/json" },
@@ -34,6 +40,15 @@ export const Route = createFileRoute("/api/public/hooks/monthly-digest")({
         const sendKey = process.env['RESEND_API_KEY'];
         const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
+        // Idempotency: one mail-out per calendar month, even if the job fires twice or is retried.
+        const month = new Date().toISOString().slice(0, 7);
+        const { data: first } = await (supabaseAdmin as any).rpc("api_rate_hit", { p_key: "digest:" + month, p_window_s: 40 * 86400, p_max: 1 });
+        if (first !== true) {
+          return new Response(JSON.stringify({ ok: true, sent: 0, note: "Already sent this month." }), {
+            headers: { "Content-Type": "application/json" },
+          });
+        }
+
         const { data, error } = await supabaseAdmin
           .from("digest_optins")
           .select("email, unsubscribe_token")
@@ -42,7 +57,7 @@ export const Route = createFileRoute("/api/public/hooks/monthly-digest")({
 
         if (error) {
           console.error("digest fetch failed:", error.message);
-          return new Response(JSON.stringify({ error: error.message }), {
+          return new Response(JSON.stringify({ error: "Digest unavailable" }), {
             status: 500,
             headers: { "Content-Type": "application/json" },
           });
@@ -71,6 +86,7 @@ export const Route = createFileRoute("/api/public/hooks/monthly-digest")({
           });
           try {
             const res = await fetch("https://api.resend.com/emails", {
+              signal: AbortSignal.timeout(10_000),
               method: "POST",
               headers: {
                 Authorization: `Bearer ${sendKey}`,

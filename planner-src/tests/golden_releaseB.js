@@ -11,7 +11,8 @@ const t = (name, ok, got) => { ok ? pass++ : fail++; console.log((ok ? 'PASS ' :
 // B1 dated terms: HSBC RuPay Cashback 0% forex to 31 Jan 2027, 3.5% + GST from 1 Feb 2027
 { const a = load('2027-01-31'), b = load('2027-02-01');
   t('RuPay Cashback forex 0 on 31 Jan 2027', a.CARDS.find(c => c.id === 'rupaycb').fx === 0 && a.ENG.datedKey() === '', a.ENG.datedKey());
-  t('RuPay Cashback forex 4.13 from 1 Feb 2027, with a cache key', b.CARDS.find(c => c.id === 'rupaycb').fx === 4.13 && b.ENG.datedKey() === 'rupaycb@2027-02-01', b.ENG.datedKey()); }
+  // 11 Dec (E3, Ankit): offers are assumed to continue, so the 0% stays after 31 Jan
+  t('RuPay Cashback forex still 0 on 1 Feb 2027 (offer assumed to continue)', b.CARDS.find(c => c.id === 'rupaycb').fx === 0, b.ENG.datedKey()); }
 // B9 ACE: fee waived only on spend greater than ₹2L (Axis page)
 { const c = C('ace'), k = { ltf: {} };
   t('ACE fee charged at exactly ₹2,00,000', !ENG.feeCalc(k, c, 200000).waived, ENG.feeCalc(k, c, 200000));

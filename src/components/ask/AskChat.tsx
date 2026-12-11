@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { aiUrl } from "@/lib/ai-host";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport, type UIMessage } from "ai";
@@ -112,7 +113,7 @@ export function AskChat({ threadId, initialMessages, onSaved }: { threadId: stri
   const transport = useMemo(
     () =>
       new DefaultChatTransport({
-        api: "/api/ask",
+        api: aiUrl("/api/ask"),
         headers: async (): Promise<Record<string, string>> => {
           const { data } = await supabase.auth.getSession();
           return data.session ? { Authorization: `Bearer ${data.session.access_token}` } : {};
