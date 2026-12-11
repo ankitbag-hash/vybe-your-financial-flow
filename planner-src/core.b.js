@@ -13936,7 +13936,7 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
   (L || []).forEach((r => {
    if (!r.m || r.mo || null != r.sh || r.opt) return;
    const sh = BROAD[cat] || (r.pt && !r.m.includes(cat) ? .3 : 0);
-   sh && (r.sh = sh, r.via = r.via + " (counted on " + Math.round(100 * sh) + "% of this spend type)");
+   sh && (r.sh = sh, r.via = r.via + " (assumes about " + Math.round(100 * sh) + "% of this spend is at that shop)");
   }));
  }))));
 })();
