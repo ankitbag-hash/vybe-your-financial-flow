@@ -57,6 +57,14 @@ const rs = t => +((/[−-]?₹([\d,]+)/.exec(t) || [, '0'])[1].replace(/,/g, '')
     const ap = r.a.find(([t]) => /Apply|bank|page/i.test(t));
     ok('Rupi "' + q + '": names ' + want + ' and gives an Apply or bank link, no refusal', r.t.includes(want) && (re ? ap && re.test(ap[1]) : true) && !/cannot share/i.test(r.t), JSON.stringify(r).slice(0, 400));
     await c.close(); }
+  // Rupi follow-up: "send me the link here" after asking about a card
+  { const { c, p } = await fresh(null);
+    await p.goto(BASE + '/creditcardplanner/#home'); await p.waitForTimeout(3000);
+    await p.evaluate(() => [...document.querySelectorAll('[data-ask]')].find(x => x.offsetParent).click()); await p.waitForTimeout(500);
+    for (const q of ['Hsbc live + apply link', 'Send me the link here']) { await p.fill('#askTxt', q); await p.keyboard.press('Enter'); await p.waitForTimeout(2200); }
+    const a = await p.evaluate(() => [...document.querySelectorAll('#askLog a')].map(x => x.href));
+    ok('Rupi: "Send me the link here" after Live+ gives the Live+ Apply link again', a.length === 2 && a.every(h => /bitli\.in/.test(h)), JSON.stringify(a));
+    await c.close(); }
   ok('No page errors', !errs.length, errs.slice(0, 3).join(' | '));
   await b.close(); console.log(pass + ' / ' + (pass + fail) + ' passed'); process.exit(fail ? 1 : 0);
 })();
