@@ -13115,7 +13115,11 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
   // than without that card (Ixigo AU added to Regalia Gold + Amazon Pay). Also try each milestone card without its
   // milestone push and keep the higher yearly result, so adding a card never lowers the plan.
   if (n.length > 1 && r !== 0 && r !== 1) for (const p of n) {
-   if (!(CARDS[p].ms && CARDS[p].ms.length)) continue;
+   const ms = CARDS[p].ms;
+   if (!(ms && ms.length)) continue;
+   // only when the chase left the card with no spend at all (search speed: trying every milestone card tripled the
+   // server search time; an unused card is the case that broke "adding a card never lowers the plan")
+   if ((l.A.cs[p] || 0) >= 1) continue;
    const keep = x => !(x.ci === p && x.bonus);
    const q = N(e, a, a.T1.filter(keep), n, t, i, 1, r, o, z);
    q.net > l.net + .5 && (l = q);
