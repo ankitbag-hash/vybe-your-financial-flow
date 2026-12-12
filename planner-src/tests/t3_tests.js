@@ -17,7 +17,7 @@ const R = []; const ok = (id, c, d = '') => { R.push(!!c); console.log((c ? 'PAS
  ok('S11 setup progress shows done and not-done steps', pg.length === 5 && /^✓.*cards/.test(pg[0]) && /^✓.*spending/.test(pg[1]) && /^○/.test(pg[3]) && /of 5/.test(await p.evaluate(() => (document.querySelector('.hm-cl summary') || {}).textContent || '')), pg.join(' | '));
  const nd = await p.evaluate(() => [...document.querySelectorAll('.hm-ndg li')].map(e => e.textContent));
  ok('S11 nudges: at most two, each from a real waiver gap', nd.length >= 1 && nd.length <= 2 && nd.every(t => /short of the ₹[\d.,L]+ waiver a year on your plan\. Reaching it saves the ₹[\d,]+ fee/.test(t)), nd.join(' | ') || '(none)');
- ok('S11 trip card links trip costs, offers and lounges', await p.locator('.hm-trip-x [data-gosub]').count() === 3);
+ ok('S11 trip card links trip costs, offers, free eSIMs and lounges', await p.locator('.hm-trip-x [data-gosub]').count() === 4);
  await p.evaluate(() => { document.querySelector('.hm-cl details').open = true; }); await p.locator('.hm-cl-l button', { hasText: 'points' }).click(); await p.waitForTimeout(500);
  ok('S11 checklist "Choose how you use your points" opens the points choice', await p.evaluate(() => [...document.querySelectorAll('dialog')].some(d => d.open)));
  await p.keyboard.press('Escape'); await p.waitForTimeout(300);

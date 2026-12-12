@@ -309,7 +309,7 @@ export const SHORTLIST: ShortlistGroup[] = [
     "pick": "Lifetime free with no forex markup. Earns about 2% in coins, 4% on bookings in the Scapia app.",
     "catch": "Coins pay only for flights, hotels and buses booked in the Scapia app, and expire after 36 months.",
     "source": "https://www.federal.bank.in/credit-cards",
-    "checked": null,
+    "checked": "2026-12-12",
     "colors": [
      "#2a4e5f",
      "#0c1b22"

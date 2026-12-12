@@ -2078,7 +2078,7 @@
  // Release T1: a Travel entry on Home that opens a country guide straight away
  const VM_TRIP = [ [ "ae", "Dubai" ], [ "th", "Thailand" ], [ "sg", "Singapore" ], [ "id", "Bali" ], [ "vn", "Vietnam" ], [ "jp", "Japan" ], [ "tz", "Tanzania" ] ];
  function vmTrip() {
-  return `<section class="sheet hm-trip" aria-labelledby="hmTripT"><div class="between">${ha("intl", "#0E7490", "Planning a trip abroad?", "hmTripT")}<button class="more linkbtn" type="button" data-go="travel" data-gosub="country">All countries</button></div><p class="small" style="margin:4px 0 0">Country guides with visas, Indian food, lounges, which card to pay with, and a budget for your family.</p><div class="chips scroll" style="margin-top:10px">${VM_TRIP.map((([id, n]) => `<button class="chip" type="button" data-go="travel" data-gosub="country" data-hmcty="${id}">${l(n)}</button>`)).join("")}</div><p class="small hm-trip-x">Before you fly: <button class="linkbtn" type="button" data-go="pay" data-gosub="trip">Trip costs and the card to use</button> · <button class="linkbtn" type="button" data-go="pay" data-gosub="deals">Offers abroad</button> · <button class="linkbtn" type="button" data-go="travel" data-gosub="lounge">Lounges on my cards</button></p></section>`;
+  return `<section class="sheet hm-trip" aria-labelledby="hmTripT"><div class="between">${ha("intl", "#0E7490", "Planning a trip abroad?", "hmTripT")}<button class="more linkbtn" type="button" data-go="travel" data-gosub="country">All countries</button></div><p class="small" style="margin:4px 0 0">Country guides with visas, Indian food, lounges, which card to pay with, and a budget for your family.</p><div class="chips scroll" style="margin-top:10px">${VM_TRIP.map((([id, n]) => `<button class="chip" type="button" data-go="travel" data-gosub="country" data-hmcty="${id}">${l(n)}</button>`)).join("")}</div><p class="small hm-trip-x">Before you fly: <button class="linkbtn" type="button" data-go="pay" data-gosub="trip">Trip costs and the card to use</button> · <button class="linkbtn" type="button" data-go="pay" data-gosub="deals">Offers abroad</button> · <button class="linkbtn" type="button" data-go="travel" data-gosub="benefits" data-npcat="esim">Free eSIMs on my cards</button> · <button class="linkbtn" type="button" data-go="travel" data-gosub="lounge">Lounges on my cards</button></p></section>`;
  }
  document.addEventListener("click", (t => {
   const a = t.target.closest("[data-hmcty]");
@@ -2599,19 +2599,26 @@
   <div class="chips" style="margin-top:12px"><button class="chip" type="button" data-go="travel" data-gosub="transfer">Points calculator</button><button class="chip" type="button" data-go="travel" data-gosub="cancel">Change or cancel rules</button></div></div>`;
  }
 
- const NP_CAT = [ [ "abroad", "Spending and travel abroad" ], [ "airport", "At the airport" ], [ "hotels", "Hotel stays" ], [ "dining", "Dining and offers" ], [ "member", "Welcome gifts and memberships" ], [ "help", "Concierge and help" ] ];
+ const NP_CAT = [ [ "abroad", "Spending and travel abroad" ], [ "esim", "Free eSIMs and travel data" ], [ "airport", "At the airport" ], [ "hotels", "Hotel stays" ], [ "dining", "Dining and offers" ], [ "member", "Welcome gifts and memberships" ], [ "help", "Concierge and help" ] ];
  const NP_T = [ [ "all", "All cards" ], [ "vinf", "Visa Infinite" ], [ "vsig", "Visa Signature" ], [ "vplat", "Visa Platinum" ], [ "mwe", "Mastercard World Elite" ], [ "mw", "Mastercard World" ] ];
  function netBox() {
   const t = k.npT || "all", fit = p => "all" === t || p.tiers.includes(t) || p.tiers.includes("vany") && "v" === t[0] || p.tiers.includes("many") && "m" === t[0] || "vsig" === t && p.tiers.includes("vinf") && !1;
   const L = NETPERKS.filter(fit);
-  return `<section class="sheet" id="netBox" aria-labelledby="npT"><h2 class="h3" id="npT">Visa and Mastercard perks</h2><p class="small" style="margin-top:4px">These come from the card network, not the bank, so they sit on top of your card's own benefits. Your card's tier is printed on it (Infinite, Signature, World Elite). Checked on Visa's and Mastercard's own sites, 20 Nov 2026.</p>
+  return `<section class="sheet" id="netBox" aria-labelledby="npT"><h2 class="h3" id="npT">Visa and Mastercard perks</h2><p class="small" style="margin-top:4px">These come from the card network, not the bank, so they sit on top of your card's own benefits. Your card's tier is printed on it (Infinite, Signature, World Elite). Checked on Visa's and Mastercard's own sites, 20 Nov 2026; free eSIM offers checked on the providers' pages, 13 Dec 2026.</p>
   <div class="chips scroll" role="group" aria-label="Card tier" style="margin-top:12px">${NP_T.map((([v, n]) => `<button class="chip" type="button" data-npt="${v}" aria-pressed="${t === v}">${l(n)}</button>`)).join("")}</div>
   ${NP_CAT.map((([cv, cn], i) => {
    const it = L.filter((p => p.cat === cv));
-   return it.length ? `<details class="acc"${0 === i ? " open" : ""}><summary><span>${l(cn)}</span> <span class="tag">${it.length}</span></summary><div class="body"><ul class="ally-l">${it.map((p => `<li class="ally"><div class="ally-h"><b>${l(p.t)}</b> <span class="tag np-${"Visa" === p.net ? "v" : "m"}">${p.net}</span>${p.till ? `<span class="ally-n small">Till ${l(p.till)}</span>` : ""}</div><div class="small" style="margin-top:2px;color:var(--ink-3)">${l(p.who)}${p.conf ? " · " + p.conf + " confidence" : ""}</div><p class="small" style="margin:8px 0 0">${l(p.d)}</p><p class="small" style="margin:4px 0 0"><b>How:</b> ${l(p.how)} <a href="${l(p.src)}" target="_blank" rel="noopener noreferrer">Source</a></p></li>`)).join("")}</ul></div></details>` : "";
+   return it.length ? `<details class="acc" data-npc="${cv}"${(k.npC && L.some((p => p.cat === k.npC)) ? k.npC === cv : 0 === i) ? " open" : ""}><summary><span>${l(cn)}</span> <span class="tag">${it.length}</span></summary><div class="body"><ul class="ally-l">${it.map((p => `<li class="ally"><div class="ally-h"><b>${l(p.t)}</b> <span class="tag np-${"Visa" === p.net ? "v" : "m"}">${p.net}</span>${p.till ? `<span class="ally-n small">Till ${l(p.till)}</span>` : ""}</div><div class="small" style="margin-top:2px;color:var(--ink-3)">${l(p.who)}${p.conf ? " · " + p.conf + " confidence" : ""}</div><p class="small" style="margin:8px 0 0">${l(p.d)}</p><p class="small" style="margin:4px 0 0"><b>How:</b> ${l(p.how)} <a href="${l(p.src)}" target="_blank" rel="noopener noreferrer">Source</a></p></li>`)).join("")}</ul></div></details>` : "";
   })).join("")}
   <p class="small" style="margin:12px 0 0">Mastercard benefits depend on your bank taking part, so check with it first. Offers end or change without notice.</p></section>`;
  }
+ document.addEventListener("click", (t => {
+  const a = t.target.closest("[data-npcat]");
+  a && (k.npC = a.dataset.npcat, setTimeout((() => {
+   const b = e("#netBox");
+   b && (b.outerHTML = netBox(), (e('#netBox [data-npc="' + k.npC + '"]') || e("#netBox")).scrollIntoView({ block: "start" }));
+  }), 60));
+ }));
  document.addEventListener("click", (t => {
   const a = t.target.closest("[data-npt]");
   if (!a) return;
@@ -3567,7 +3574,28 @@
  function ctyLocal(C) {
   if (!C.lang) return "";
   const vt = [ "", "Hard", "Some effort", "Easy" ][C.vegL] || "", vx = C.veg.replace(/^(Very easy|Easy|Fairly easy|Moderate|Hard)( and expensive| but expensive)?\.\s*/, ((m, a, b) => b ? "Expensive. " : ""));
-  return `<div class="sheet">${ctyH("🗣️", "Language, SIM and food")}<dl class="kv wide mini" style="margin-top:8px"><dt>Language</dt><dd>${l(C.lang)}</dd><dt>SIM or eSIM</dt><dd>${l(C.sim)} Compare the cost with your Indian roaming pack, and buy eSIMs only from the operator or a known app.</dd><dt>Vegetarian food</dt><dd>${vt ? `<span class="tp-v ${3 === C.vegL ? "tp-v-great" : 2 === C.vegL ? "tp-v-good" : "tp-v-weak"}">${vt}</span> ` : ""}${l(vx)}</dd></dl></div>`;
+  return `<div class="sheet">${ctyH("🗣️", "Language and food")}<dl class="kv wide mini" style="margin-top:8px"><dt>Language</dt><dd>${l(C.lang)}</dd><dt>Vegetarian food</dt><dd>${vt ? `<span class="tp-v ${3 === C.vegL ? "tp-v-great" : 2 === C.vegL ? "tp-v-good" : "tp-v-weak"}">${vt}</span> ` : ""}${l(vx)}</dd></dl></div>`;
+ }
+
+ // eSIM for this country: free data on the user's card tiers (ESIM in core.b.js), then local SIM and roaming tips
+ const ESIM_TN = { vinf: "Visa Infinite", vsig: "Visa Signature", vplat: "Visa Platinum", vany: "other Visa cards", mwe: "World Elite", mw: "World" };
+ function ctyEsim(C) {
+  const mine = k.held.filter((i => u[i] && !u[i].directoryOnly)).map((i => [ u[i].short, cnetOf(i) ])).filter((r => r[1])), nets = new Set(mine.map((r => r[1]))), visa = [ ...nets ].some((n => /^v/.test(n))), mc = [ ...nets ].some((n => /^m/.test(n)));
+  const tierOf = o => {
+   const ord = "Visa" === o.net ? [ "vinf", "vsig", "vplat", "vany" ] : [ "mwe", "mw" ], t = ord.find((t => o.get[t] && (nets.has(t) || "vany" === t && visa)));
+   return t ? [ t, mine.filter((r => r[1] === t || "vany" === t && /^v/.test(r[1]) && !o.get[r[1]])).map((r => r[0])) ] : null;
+  };
+  const rows = ESIM.filter((o => o.forex ? o.reg[C.id] : !(o.out || []).includes(C.id) && (!mine.length || ("Visa" === o.net ? visa : mc)))).map((o => {
+   if (o.forex) return `<li style="grid-template-columns:minmax(0,1fr)"><div><b>${l(o.n)}</b> <span class="tag np-v">Visa</span><div class="what">If you carry a Visa forex prepaid card: ${l(o.reg[C.id])} here. ${l(o.how)} Till ${l(o.till)}. <a href="${o.src}" target="_blank" rel="noopener noreferrer">Terms</a></div></div></li>`;
+   const t = tierOf(o), ap = o.apac && !o.apac.includes(C.r) ? " The Asia Pacific data does not work here; only the global data and messaging do." : "";
+   const what = t ? `<b>Your ${l(t[1].join(", "))} (${l(ESIM_TN[t[0]])}):</b> ${l(o.get[t[0]])}.` : Object.keys(o.get).map((tt => `${l(ESIM_TN[tt])}: ${l(o.get[tt])}`)).join("; ") + ".";
+   return `<li style="grid-template-columns:minmax(0,1fr)"><div><b>${l(o.n)}</b> <span class="tag np-${"Visa" === o.net ? "v" : "m"}">${o.net}</span>${o.conf ? ` ${tpConf(o.conf)}` : ""}<div class="what">${what}${l(ap)} ${l(o.more)}</div><p class="small" style="margin:4px 0 0"><b>How:</b> ${l(o.how)}${o.till ? ` Till ${l(o.till)}.` : ""} <a href="${o.src}" target="_blank" rel="noopener noreferrer">Source</a></p></div></li>`;
+  }));
+  const gs = tierOf(ESIM[0]), pick = !mine.length ? 'Set each card\'s network (Visa Infinite, Signature and so on) in My cards to see exactly what your cards give you here. <button class="linkbtn" type="button" data-go="cards">Open My cards</button>' : gs && "vinf" === gs[0] ? "Your Visa Infinite card covers most trips on its own: claim the GigSky plan first, and add Travelgoogoo if you want messaging that keeps working after the data runs out." : visa ? "Your cards give 1–3 GB free, enough for maps and messaging for a few days. For more, buy a local SIM or a paid eSIM and use the free plan as a backup." : "Your cards' networks have no confirmed free eSIM here. Compare a local SIM or a paid eSIM with your Indian roaming pack.";
+  return `<div class="sheet" id="ctyEsim">${ctyH("📶", `eSIM and phone data in ${l(C.n)}`)}<p class="small" style="margin-top:8px">${pick}</p>${rows.length ? `${ctyH("🎁", "Free data on your cards", 1)}<ul class="roles" style="margin-top:8px">${rows.join("")}</ul>` : ""}
+  ${ctyH("📍", "Local SIM or paid eSIM", 1)}<p class="small" style="margin-top:4px">${l(C.sim || "")} Compare the cost with your Indian operator's roaming pack, and buy eSIMs only from the operator or a known app.</p>
+  ${ctyH("💡", "Tips", 1)}<ul class="tp-h" style="margin-top:4px"><li>Install the eSIM at home on Wi-Fi and switch it on when you land; most plans start counting days when they first connect.</li><li>Keep your Indian SIM in the phone with data roaming off, so bank OTPs still reach you. Ask your operator what incoming SMS cost while roaming.</li><li>Free plans are small: 1 GB lasts a day or two of maps and messaging, not video. Download offline maps before you go.</li><li>Your phone must be unlocked and support eSIM. Most phones from the last few years do.</li></ul>
+  <p class="small" style="margin:8px 0 0;color:var(--ink-3)">${tpConf("Medium")} Offer terms checked on Visa's, Travelgoogoo's and the Visa forex SIM pages on 13 Dec 2026. Providers change plans and country lists without notice; check in the app before you travel.</p></div>`;
  }
  function ctyBudget(C, S) {
   if (!C.c) return "";
@@ -3708,7 +3736,7 @@
   t.target.closest && t.target.closest("#ctyOut .shc-h") && setTimeout(ctyAllLab, 0);
  }));
  function ctyBefore(C, S) {
-  const it = [ [ "🛂", l(ctyVisaStep(C, S)) ], [ "💳", "Turn on international use and set limits for each card in your bank's app; keep one card as a spare in a separate bag." ], [ "🛡️", "Check the travel insurance your card gives when you book the ticket with it, and buy cover if it falls short." ], [ "📶", "Get an eSIM or roaming pack before you land." ] ];
+  const it = [ [ "🛂", l(ctyVisaStep(C, S)) ], [ "💳", "Turn on international use and set limits for each card in your bank's app; keep one card as a spare in a separate bag." ], [ "🛡️", "Check the travel insurance your card gives when you book the ticket with it, and buy cover if it falls short." ], [ "📶", "Claim any free eSIM your cards give (see eSIM and phone data above), or get an eSIM or roaming pack before you land." ] ];
   +S.inf && it.push([ "👶", "With an infant, ask the airline for a bassinet seat when you book; a stroller can usually go to the aircraft door. Carry enough diapers and baby food for the first days, and check whether taxis need a baby seat." ]);
   +S.kids && it.push([ "🧒", "With children, book seats together early, pack snacks and something to do on the flight, and check whether taxis there need a child seat." ]);
   it.push([ "📲", `Download ${l(C.ride.replace(/\.$/, ""))}${/^none|^few/i.test(C.ride) ? "" : " and add a card"}.` ]);
@@ -3765,7 +3793,7 @@
   const form = C ? `<div class="sheet cty-trip" id="ctyForm">${ctyH("🧳", `${l(C.n)} · ${l(ctyMon[S.m - 1].slice(0, 3))} · ${l(who)} · from ${l(awCity(S.from))}`)}<details class="cty-edit"><summary>Change country, month or travellers</summary>${pop}${sel}</details></div>` : `<div class="sheet" id="ctyForm">${ctyH("🌍", "Trip guide by country")}<p class="small" style="margin-top:4px">Pick a country and month. The guide uses your cards and points to plan flights, hotels and spending, and gives a ready reckoner for visas, money, getting around and things to do.</p>${pop}${sel}</div>`;
   if (!C) return void (out.innerHTML = ctyNoEm(form + ctyIdeas(S)));
   const V = ctyVerdict(C, +S.m);
-  const body = `${ctyWhere(C, S)}${ctyLocal(C)}${(() => {
+  const body = `${ctyWhere(C, S)}${ctyLocal(C)}${ctyEsim(C)}${(() => {
    const fl = ctyFly(C, S);
    return ctyBudget(C, S) + fl;
   })()}${ctyHotel(C, S)}${ctyPay(C, S)}
@@ -9687,7 +9715,7 @@
  }
  function ml() {
   const t = k.held.filter((e => u[e] && !u[e].directoryOnly)), a = e => V && V.current ? V.current.per.find((t => t.c.id === e)) : null;
-  if (!t.length) return void (e("#benOut").innerHTML = '<div class="sheet"><h2 class="h3">Add your cards to see your benefits</h2><ul class="pts-b"><li>Lounges, insurance, fuel waivers, movie offers, milestones and renewal gifts, card by card.</li><li>With how close your spend is to each milestone.</li></ul><a class="btn sm" href="#cards" style="margin-top:12px">Add my cards</a></div>');
+  if (!t.length) return void (e("#benOut").innerHTML = '<div class="sheet"><h2 class="h3">Add your cards to see your benefits</h2><ul class="pts-b"><li>Lounges, insurance, fuel waivers, movie offers, milestones and renewal gifts, card by card.</li><li>With how close your spend is to each milestone.</li></ul><a class="btn sm" href="#cards" style="margin-top:12px">Add my cards</a></div>' + netBox());
   const s = t.map((e => ({
    c: u[e],
    b: hl(u[e], a(e))
