@@ -9997,9 +9997,22 @@
  function El(t, noIntro) {
   xl = t || 0, 0 === xl && !k.onb && !k.held.length && !noIntro && (xl = -1), track("setup_start"), e("#wizIn").innerHTML = Ml(), e("#wizIn").classList.toggle("wz-p", -1 === xl), vt("wizDlg");
  }
+ // AUD1 (12 Dec): while someone is on the points step, the plan search for their current answers starts in the
+ // background, so "Show my plan" usually finds it already worked out (or well under way) instead of starting from zero
+ let wzPreT = 0;
+ const wzPre = () => {
+  clearTimeout(wzPreT), wzPreT = setTimeout((() => {
+   try {
+    if (1.5 !== xl || "function" != typeof window.VM_SEARCH || ls() <= 0) return;
+    vmAutoGates();
+    const a = JSON.parse(JSON.stringify(k)), fk = fKey(a);
+    fk && fGet(fk) || window.VM_SEARCH(a, 1);
+   } catch (x) {}
+  }), 250);
+ };
  function Cl() {
   const t = e("#wizIn");
-  t.innerHTML = Ml(), t.scrollTop = 0, t.classList.toggle("wz-p", -1 === xl);
+  t.innerHTML = Ml(), t.scrollTop = 0, t.classList.toggle("wz-p", -1 === xl), 1.5 === xl && wzPre();
   const cu = t.querySelector("[data-count]");
   cu && t.querySelector(".wz-gauge") && !Cl.party && (Cl.party = 1, setTimeout(vmConfetti, 1150));
   if (cu && !matchMedia("(prefers-reduced-motion: reduce)").matches) {

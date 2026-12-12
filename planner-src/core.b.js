@@ -12813,6 +12813,7 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
    });
   }
  }
+ let LPB = null, LPX = null;
  function S(e, a, t, i, r, o) {
   const s = i.slice(), l = (o || e.poolCap).slice(), c = new Float64Array(n), p = new Float64Array(n), d = new Float64Array(n), h = new Float64Array(n), u = new Float64Array(n), A = new Float64Array(n), m = new Float64Array(n), S = new Float64Array(n), f = r ? [] : null;
   let LU = null;
@@ -12871,7 +12872,11 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
   }))));
   const u = h.length, A = c.length, m = A + u + 1;
   if (!A) return S(e, a, t, i, r, o);
-  const f = new Float64Array((u + 1) * m), g = u * m;
+  // AUD1 (12 Dec): one reused tableau buffer (zeroed) instead of a new array per solve, and pivots that only touch
+  // the pivot row's non-zero columns. Same arithmetic in the same order, so the same answers, with less work and GC.
+  const fz = (u + 1) * m;
+  (!LPB || LPB.length < fz) && (LPB = new Float64Array(Math.max(fz, 2 * (LPB ? LPB.length : 0)))), (!LPX || LPX.length < m) && (LPX = new Int32Array(Math.max(m, 2 * (LPX ? LPX.length : 0))));
+  const f = LPB.subarray(0, fz).fill(0), g = u * m, X = LPX;
   for (let e = 0; e < A; e++) {
    const a = c[e][0];
    f[p.get(a.cat) * m + e] = 1;
@@ -12902,13 +12907,14 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
    }
    if (n < 0) break;
    const i = n * m, r = f[i + e];
-   for (let e = 0; e < m; e++) f[i + e] /= r;
+   let q = 0;
+   for (let e = 0; e < m; e++) f[i + e] /= r, 0 !== f[i + e] && (X[q++] = e);
    for (let a = 0; a <= u; a++) {
     if (a === n) continue;
     const t = a * m, r = f[t + e];
-    if (0 !== r) for (let e = 0; e < m; e++) {
-     const a = f[i + e];
-     0 !== a && (f[t + e] -= r * a);
+    if (0 !== r) for (let j = 0; j < q; j++) {
+     const e = X[j];
+     f[t + e] -= r * f[i + e];
     }
    }
    b[n] = e;
