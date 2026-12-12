@@ -257,3 +257,9 @@ Where an issuer lists no exclusions, each card's notes say what the planner assu
 - R4 card names open their guide: the in-app guide (#cguide.id) where one exists, otherwise the card page (/creditcardplanner/card/id.html). Used in the suggestions, the plan's card list and Compare (`gHref`, `gLink`).
 - R5: the Home total is a polite live region (Pay's answer and Best set's total already were); sheets are native modal dialogs, and focus returns to the button that opened them (tested).
 - New test: tests/r1_tests.js (13 checks).
+
+## Free eSIMs (13 Dec 2026)
+- `ESIM` in core.b.js lists free eSIM data by card network tier: Visa × GigSky (visa.co.in offer page), Visa × Travelgoogoo365 (travelgoogoo.com/en/visa), the Visa forex prepaid SIM (Razorpay terms of 14 May 2026, `reg` maps guide countries to the plan offered there) and Mastercard × Flexiroam (Low confidence: India terms not published). `out` lists guide countries an offer does not cover.
+- Every country guide has an "eSIM and phone data" section (`ctyEsim` in ui.b.js): what the user's own card tiers get there, the local SIM line (moved from Language and food) and practical tips. Offers for a network the user does not hold are hidden once their cards' networks are set.
+- The same offers sit under "Free eSIMs and travel data" in Visa and Mastercard perks (NETPERKS `cat: "esim"`); the home trip card links there (`data-npcat`). The benefits page now shows network perks even before cards are added.
+- No referral links: none of these offers pays one, and the planner uses only the owner's EarnKaro links (`C.ref.sim` stays empty).
