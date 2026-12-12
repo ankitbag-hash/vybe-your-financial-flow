@@ -41,4 +41,10 @@ t('every card counts its markup abroad', CARDS.filter(c => !c.directoryOnly && c
 { const st = Object.assign(JSON.parse(JSON.stringify(base)), { held: ['millennia'], spend: Object.assign({}, zero, { upi: 10000 }), opts: {} });
   const v0 = ENG.spendPlan(st, { upi: 'millennia' }).by.upi.val, v1 = ENG.spendPlan(Object.assign({}, st, { opts: { rupay_millennia: true } }), { upi: 'millennia' }).by.upi.val;
   t('E5 Millennia earns on UPI only as RuPay', v0 <= 0 && v1 > 0, { v0, v1 }); }
+// D18 (Ankit, 12 Dec): every scored card carries the date its terms were last checked. The nine below are waiting
+// for a re-check; the list may only shrink, and a new card without a date fails the build.
+{ const PENDING = ['bizblack', 'scapia', 'samsungaxissig', 'amexpt', 'amexmrcc', 'amexgold', 'burgprivate', 'auixigo', 'powermiles'];
+  const miss = CARDS.filter(c => !c.directoryOnly && !c.checked).map(c => c.id), extra = miss.filter(id => !PENDING.includes(id));
+  const ok = CARDS.filter(c => c.checked).every(c => /^20\d\d-\d\d-\d\d$/.test(String(c.checked)));
+  t('D18 every scored card has a checked date (only the 9 known pending)', !extra.length && ok, { extra }); }
 console.log(`${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

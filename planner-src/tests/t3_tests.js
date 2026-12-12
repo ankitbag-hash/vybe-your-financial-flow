@@ -30,7 +30,7 @@ const R = []; const ok = (id, c, d = '') => { R.push(!!c); console.log((c ? 'PAS
  ok('S14 Settings sections sit under the right group', order.every((x, i) => x > 0 && (i === 0 || x > order[i - 1])), order.join(','));
  await p.keyboard.press('Escape'); await p.waitForTimeout(300);
  await go('#pro');
- ok('S14 All tools: every tile has an icon, plus a back link', await p.evaluate(() => { const t = [...document.querySelectorAll('.pro-t')]; return t.length > 10 && t.every(e => e.querySelector('svg.pro-ic')); }) && await p.locator('.pro-back[href="#home"]').count() === 1);
+ ok('S14 All tools: every tile has an icon; L5 one way back (the Home tab, no extra back link)', await p.evaluate(() => { const t = [...document.querySelectorAll('.pro-t')]; return t.length > 10 && t.every(e => e.querySelector('svg.pro-ic')); }) && await p.locator('#v-pro .pro-back').count() === 0);
  await go('#pay');
  const sh = await p.evaluate(() => ({ tag: getComputedStyle(document.querySelector('.tag') || document.body).borderRadius, mt: getComputedStyle(document.querySelector('.mt-c')).borderRadius, chip: getComputedStyle(document.querySelector('.chip')).borderRadius, sw: getComputedStyle(document.querySelector('svg.i')).strokeWidth }));
  ok('S12 merchants are squares, chips stay pills', sh.mt === '14px' && /999/.test(sh.chip), JSON.stringify(sh));

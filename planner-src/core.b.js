@@ -384,7 +384,7 @@ const CUR = {
   label: "KrisFlyer miles",
   who: "KrisFlyer SBI Card",
   simple: 1,
-  savvy: 1.4,
+  savvy: 1.6,
   max: 1.8,
   how: "Estimate: Singapore Airlines and Star Alliance award flights. Miles land directly in KrisFlyer and expire 3 years after they are credited"
  },
@@ -1556,6 +1556,7 @@ const CARDS = [ {
  fee: 500,
  waiver: 2e5,
  status: "paused",
+ retired: 1,
  a: "#6d3616",
  b: "#25110a",
  fx: 4.13,
@@ -1695,7 +1696,7 @@ const CARDS = [ {
   } ]
  },
  perks: "Swiggy BLCK (₹1,000 fee) pays the same 10% with extra Swiggy perks",
- notes: [ "Orders under ₹249 earn only 1% since April 2026. Genie is no longer in the 10% (September 2026 terms).", "The 5% online rate is for a list of shop types (clothes, electronics, department and discount stores, pharmacies, local cabs, entertainment) and Cleartrip, not every online site.", "HDFC began phasing this card out in September 2026; holders are being moved to Swiggy ORNGE or BLCK by March 2027, so it is not suggested to new applicants." ]
+ notes: [ "Orders under ₹249 earn only 1% since April 2026. Genie is no longer in the 10% (September 2026 terms).", "The 5% online rate is for a list of shop types (clothes, electronics, department and discount stores, pharmacies, local cabs, entertainment) and Cleartrip, not every online site.", "HDFC began phasing this card out in September 2026; holders are being moved to Swiggy ORNGE or BLCK by March 2027, so it is no longer listed in the planner. If you still hold it, it keeps counting until HDFC moves you." ]
 }, {
  id: "swiggyblck",
  name: "Swiggy BLCK HDFC Bank",
@@ -1825,7 +1826,7 @@ const CARDS = [ {
   } ]
  },
  perks: "10% on Swiggy, Instamart and Dineout up to ₹1,500 a month; 3 months of Swiggy BLCK membership",
- notes: [ "Orders under ₹249 earn 1%, not 10%.", "Renewal fee waived at ₹2L of spend a year, and the joining fee at ₹75,000 in the first 90 days (HDFC product page). Foreign-currency spends earn no cashback.", "Replaces the old Swiggy HDFC card, whose holders are being moved to BLCK or ORNGE." ],
+ notes: [ "Orders under ₹249 earn 1%, not 10%.", "Renewal fee waived at ₹2L of spend a year, and the joining fee at ₹75,000 in the first 90 days (HDFC product page). Foreign-currency purchases and their fees earn nothing; an ordinary overseas shop may still earn the 1% other-spend rate if its merchant code qualifies under HDFC rules (D3, 12 Dec 2026).", "Replaces the old Swiggy HDFC card, whose holders are being moved to BLCK or ORNGE." ],
  source: "https://www.swiggy.com/swiggy-hdfc-bank-credit-card"
 }, {
  id: "swiggyornge",
@@ -2240,6 +2241,11 @@ const CARDS = [ {
  waiver: 3e5,
  status: "open",
  upi: 1,
+ optSwitch: {
+  k: "neupass",
+  t: "NeuPass / Tata Neu Rewards membership active",
+  d: "Adds HDFC's extra 5% NeuCoins only on eligible Tata brand purchases paid with this card in the Tata Neu app (BigBasket, Croma, IHCL hotels). Not on Tata Pay bills, Tanishq, Cult.fit, Air India or Tata Play. Your Tata Neu and partner accounts must use the card's registered mobile number; some partners need activation in Tata Neu first, and enrolment can take up to 45 working days after the card is issued."
+ },
  a: "#3d2659",
  b: "#140b22",
  fx: 2.36,
@@ -2276,14 +2282,22 @@ const CARDS = [ {
   } ],
   hotels: [ {
    r: 5,
-   via: "5% on Taj, Vivanta, SeleQtions or Ginger (IHCL) booked in Tata Neu"
+   optR: {
+    k: "neupass",
+    r: 10
+   },
+   via: "5% on Taj, Vivanta, SeleQtions or Ginger (IHCL) booked in Tata Neu; 10% with NeuPass switched on"
   }, {
    r: 1.5,
    via: "1.5% on other hotels"
   } ],
   grocery: [ {
    r: 5,
-   via: "5% on BigBasket in Tata Neu, paid with this card"
+   optR: {
+    k: "neupass",
+    r: 10
+   },
+   via: "5% on BigBasket in Tata Neu, paid with this card; 10% with NeuPass switched on"
   }, {
    r: 1.5,
    via: "1.5%; grocery stops at 2,000 NeuCoins a month",
@@ -2291,7 +2305,11 @@ const CARDS = [ {
   } ],
   electronics: [ {
    r: 5,
-   via: "5% at Croma via Tata Neu"
+   optR: {
+    k: "neupass",
+    r: 10
+   },
+   via: "5% at Croma via Tata Neu; 10% with NeuPass switched on"
   }, {
    r: 1.5,
    via: "1.5%"
@@ -2340,7 +2358,7 @@ const CARDS = [ {
   } ]
  }),
  perks: "Domestic lounges need ₹50,000 of spend a quarter",
- notes: [ "From 25 Nov 2026 NeuCoins earned on this card are not credited automatically: claim them in the Tata Neu app (NeuCard, Claim NeuCoins) about 7 working days after each statement, at least 100 at a time, up to 3 claims a day. Unclaimed coins expire 12 months after the statement.", "Since 1 May 2026 the 5% applies only when this card itself pays.", "Tanishq is excluded from the separate NeuPass additional 5%; the modeled route is 5% NeuCoins at face value only for eligible non-EMI spend. Quarterly/yearly eligibility limits, Merchant IDs and channel can change the actual award.", "Some sources show 5% on insurance via Tata Neu; the ledger uses the HDFC FAQ figure of 1.5%.", "Comparison tables often show 10% at BigBasket, Croma, Air India or Taj: that adds Tata Neu's NeuPass membership NeuCoins, which you get whichever card pays. The planner counts only what this card adds (5% on Tata brands), so it can rank cards fairly." ],
+ notes: [ "From 25 Nov 2026 NeuCoins earned on this card are not credited automatically: claim them in the Tata Neu app (NeuCard, Claim NeuCoins) about 7 working days after each statement, at least 100 at a time, up to 3 claims a day. Unclaimed coins expire 12 months after the statement.", "Since 1 May 2026 the 5% applies only when this card itself pays.", "Tanishq is excluded from the separate NeuPass additional 5%; the modeled route is 5% NeuCoins at face value only for eligible non-EMI spend. Quarterly/yearly eligibility limits, Merchant IDs and channel can change the actual award.", "Some sources show 5% on insurance via Tata Neu; the ledger uses the HDFC FAQ figure of 1.5%.", "NeuPass adds 5% more NeuCoins on eligible Tata brand purchases paid with this card. The planner adds it only when you switch on NeuPass / Tata Neu Rewards membership, and only on BigBasket, Croma and IHCL hotels. Air India Express in Tata Neu also qualifies, but Air India does not, so flights stay at 5%. HDFC excludes Tata Pay bills, Tanishq, Cult.fit, Air India and Tata Play (HDFC product page, checked 12 Dec 2026)." ],
  source: "https://www.hdfc.bank.in/credit-cards/tata-neu-infinity-hdfc-bank-credit-card/value-chart"
 }, {
  source: "https://www.hdfc.bank.in/credit-cards",
@@ -2564,7 +2582,7 @@ const CARDS = [ {
   label: "Two EaseMyTrip vouchers at ₹8L a year (valued at ₹3,000 each)"
  } ],
  perks: "Unlimited lounges for primary and add-on cards; BookMyShow offer needs ₹25,000 of spend the previous quarter",
- notes: [ "Amazon Pay, Swiggy, Tanishq and Kalyan vouchers on iShop dropped from 6X to 1X. Current iShop FAQ lists a 2.5% processing fee on select card-paid Amazon e-Pay, Flipkart and Swiggy Money vouchers; NetBanking has no such fee.", "The model subtracts 2.5% only on the selected accelerated Amazon/Flipkart route. A ₹99 + GST fee applies when reward points are redeemed in a transaction and is not modeled.", "Fee waived at ₹10 lakh; otherwise 12,500 points come back on payment.", "Earns nothing on fuel, rent and wallet loads. ICICI has counted government payments as utilities since 5 Feb 2024, so they earn inside the utilities cap." ],
+ notes: [ "Complimentary air accident and related insurance (including cancellation cover) ends on 15 Dec 2026. Card replacement costs ₹300 + GST from 11 Dec 2026.", "Amazon Pay, Swiggy, Tanishq and Kalyan vouchers on iShop dropped from 6X to 1X. Current iShop FAQ lists a 2.5% processing fee on select card-paid Amazon e-Pay, Flipkart and Swiggy Money vouchers; NetBanking has no such fee.", "The model subtracts 2.5% only on the selected accelerated Amazon/Flipkart route. A ₹99 + GST fee applies when reward points are redeemed in a transaction and is not modeled.", "Fee waived at ₹10 lakh; otherwise 12,500 points come back on payment.", "Earns nothing on fuel, rent and wallet loads. ICICI has counted government payments as utilities since 5 Feb 2024, so they earn inside the utilities cap." ],
  source: "https://www.icici.bank.in/personal-banking/cards/credit-card/emeralde-private-metal-credit-card"
 }, {
  id: "timesblack",
@@ -2737,7 +2755,7 @@ const CARDS = [ {
   label: "₹20,000 Lohono or Ayatana stay at ₹20L (valued at ₹12,000)"
  } ],
  perks: "Invite-only for ICICI wealth clients; the ₹20,000 + GST joining fee is never waived",
- notes: [ "Points are worth up to ₹1 on iShop vouchers or move 1:1 to Air India Maharaja Club; ₹0.40 as cashback.", "Amazon Pay, Swiggy, Kalyan, Tanishq and Reliance Jewels vouchers earn base only since about 1 Feb 2026. Current iShop FAQ lists a 2.5% processing fee for select card-paid Amazon e-Pay, Flipkart and Swiggy Money vouchers; NetBanking has no such fee.", "A ₹99 + GST fee applies when reward points are redeemed in a transaction and is not modeled. Fuel, rent, wallet loads and EMIs earn nothing; points lapse after 365 days without card use." ],
+ notes: [ "Complimentary air accident and related insurance (including cancellation cover) ends on 15 Dec 2026. Card replacement costs ₹300 + GST from 11 Dec 2026.", "Points are worth up to ₹1 on iShop vouchers or move 1:1 to Air India Maharaja Club; ₹0.40 as cashback.", "Amazon Pay, Swiggy, Kalyan, Tanishq and Reliance Jewels vouchers earn base only since about 1 Feb 2026. Current iShop FAQ lists a 2.5% processing fee for select card-paid Amazon e-Pay, Flipkart and Swiggy Money vouchers; NetBanking has no such fee.", "A ₹99 + GST fee applies when reward points are redeemed in a transaction and is not modeled. Fuel, rent, wallet loads and EMIs earn nothing; points lapse after 365 days without card use." ],
  source: "https://www.icici.bank.in/ishop/faqs"
 }, {
  id: "amazonpay",
@@ -2941,7 +2959,17 @@ const CARDS = [ {
    label: "10% cashback, ₹1,200 a month shared"
   }
  },
- r: Object.assign(base(1.5, "1.5% everywhere else", [ "flights", "hotels", "amazon", "flipkart", "electronics", "telecom", "offline" ]), {
+ r: Object.assign(base(1.5, "1.5% everywhere else", [ "flights", "hotels", "amazon", "flipkart", "telecom", "offline" ]), {
+  electronics: [ {
+   r: 10,
+   p: {
+    LV: 10
+   },
+   via: "10% when the shop is coded as an electronics store (MCC 5732), inside the shared ₹1,200 cap; Amazon, Flipkart and Myntra stay at 1.5%"
+  }, {
+   r: 1.5,
+   via: "1.5% if the shop uses another code"
+  } ],
   swiggy: [ {
    r: 10,
    via: "10% food delivery",
@@ -2987,7 +3015,7 @@ const CARDS = [ {
   jewel: []
  }),
  perks: "Live+ dining programme adds up to 15% off at partner restaurants",
- notes: [ "Fuel earns ₹250 once a quarter after ₹10,000 of contactless fuel spend (not modelled). Hospitals and local transit earn nothing from 26 Jul 2026.", "One ₹1,200 monthly cap covers every 10% category, about ₹12,000 of spend. Spend in those categories beyond the cap earns nothing more; the 1.5% is only for other categories (HSBC's own worked example, checked 4 Dec 2026).", "Since 26 Jul 2026: no cashback on hospitals or local transit, and no 1.5% on spends abroad.", "Fuel earns ₹250 once a quarter after ₹10,000 of contactless fuel spend in that quarter. The planner cannot model a quarterly rule, so fuel shows nothing." ],
+ notes: [ "Fuel earns ₹250 once a quarter after ₹10,000 of contactless fuel spend (not modelled). Hospitals and local transit earn nothing from 26 Jul 2026.", "One ₹1,200 monthly cap covers every 10% category, about ₹12,000 of spend. Spend in those categories beyond the cap earns nothing more; the 1.5% is only for other categories (HSBC's own worked example, checked 4 Dec 2026).", "Since 26 Jul 2026: no cashback on hospitals or local transit, and no 1.5% on spends abroad. HSBC has not said the 10% shopping rate applies abroad, so the planner does not assume it.", "Electronics earns 10% only when the shop's merchant code is 5732 (electronics stores); the planner counts your electronics spend that way and keeps Amazon, Flipkart and Myntra at 1.5%.", "Fuel earns ₹250 once a quarter after ₹10,000 of contactless fuel spend in that quarter. The planner cannot model a quarterly rule, so fuel shows nothing." ],
  source: "https://www.hsbc.bank.in/credit-cards/products/live-plus/"
 }, {
  id: "rupaycb",
@@ -3651,7 +3679,7 @@ const CARDS = [ {
  }),
  fx: 4.13,
  perks: "₹500 + GST annual fee; fee waiver at ₹1.5L eligible annual spend",
- notes: [ "Reward points are converted at ₹0.25 each, which matches ICICI's own description of the 20-points-per-₹100 essentials rate as 5%. The essentials bonus (utilities, groceries, department stores) is capped at 400 points a month.", "This models the 4% cashback only. The issuer separately describes a 1% surcharge waiver on eligible ₹400–₹4,000 transactions and 1.5% Happy Coins for HP Pay app fuel; those are not added to the cash figure. Check current transaction and redemption terms." ],
+ notes: [ "The complimentary INOX benefit ends on 15 Dec 2026. Card replacement costs ₹300 + GST from 11 Dec 2026.", "Reward points are converted at ₹0.25 each, which matches ICICI's own description of the 20-points-per-₹100 essentials rate as 5%. The essentials bonus (utilities, groceries, department stores) is capped at 400 points a month.", "This models the 4% cashback only. The issuer separately describes a 1% surcharge waiver on eligible ₹400–₹4,000 transactions and 1.5% Happy Coins for HP Pay app fuel; those are not added to the cash figure. Check current transaction and redemption terms." ],
  source: "https://www.icici.bank.in/personal-banking/cards/credit-card/hpcl-super-saver"
 }, {
  id: "titansbi",
@@ -3876,6 +3904,24 @@ const CARDS = [ {
    prog: "online",
    via: "Axis online tiers: 2% on first ₹5k, 5% to ₹40k, then 7%; ₹4k statement cap"
   } ],
+  grocery: [ {
+   r: 7,
+   prog: "online",
+   sh: 0.5,
+   via: "Online grocery orders count in the online tiers (2% to ₹5k, 5% to ₹40k, then 7%); assumes about half is online"
+  }, {
+   r: .75,
+   via: "0.75% in shops"
+  } ],
+  telecom: [ {
+   r: 7,
+   prog: "online",
+   sh: 0.5,
+   via: "Online recharges count in the online tiers (2% to ₹5k, 5% to ₹40k, then 7%); assumes about half is online"
+  }, {
+   r: .75,
+   via: "0.75% in shops"
+  } ],
   utilities: [ {
    r: .5,
    via: "0.5% utility bonus; ₹100 monthly cap",
@@ -3885,7 +3931,7 @@ const CARDS = [ {
   } ]
  }),
  perks: "Up to 7% online cashback, 0.75% offline/travel and 0.5% utility bonus; ₹4,000 accelerated cashback statement cap",
- notes: [ "Online cashback is calculated across the eligible online categories together: 2% on the first ₹5,000, 5% on the next ₹35,000, then 7%, capped at ₹4,000 per statement. The planner uses monthly totals and cannot reproduce transaction-level rounding, refunds, EMI conversion or statement dates.", "Jewellery, fuel, insurance, education, government, rent, wallet and gift-card spends are excluded. A generic grocery or telephone channel may classify differently; this planner uses a conservative 0.75% base route there.", "Annual fee ₹1,000 + GST; waived at ₹4 lakh eligible anniversary-year spend. Cash back on utilities is separate and capped at ₹100 per statement. August 2026 issuer notice also excludes gift cards, toll/road/bridge fees from rewards." ],
+ notes: [ "Online cashback is calculated across the eligible online categories together: 2% on the first ₹5,000, 5% on the next ₹35,000, then 7%, capped at ₹4,000 per statement. The planner uses monthly totals and cannot reproduce transaction-level rounding, refunds, EMI conversion or statement dates.", "Jewellery, fuel, insurance, education, government, rent, wallet and gift-card spends are excluded. Online grocery and telecom payments join the online tiers; in-shop ones earn 0.75%. The planner assumes about half of each is online.", "Annual fee ₹1,000 + GST; waived at ₹4 lakh eligible anniversary-year spend. Cash back on utilities is separate and capped at ₹100 per statement. August 2026 issuer notice also excludes gift cards, toll/road/bridge fees from rewards." ],
  source: "https://www.axis.bank.in/cards/credit-card/cashback-credit-card"
 }, {
  id: "phonepeblack",
@@ -4434,7 +4480,7 @@ const CARDS = [ {
   } ]
  }),
  perks: "Closed to new applicants",
- notes: [ "Bill cashback works through Google Pay on Android only. Utility and telecom payments made anywhere else earn nothing.", "The 5% and 4% categories share one ₹500 cap a statement.", "Fuel, jewellery, insurance, rent, wallet loads, education, government, gift cards and tolls earn nothing." ],
+ notes: [ "Some reviewers report Axis has paused new ACE applications; Axis's own page still shows Apply Now (checked 12 Dec 2026).", "Bill cashback works through Google Pay on Android only. Utility and telecom payments made anywhere else earn nothing.", "The 5% and 4% categories share one ₹500 cap a statement.", "Fuel, jewellery, insurance, rent, wallet loads, education, government, gift cards and tolls earn nothing." ],
  source: "https://www.axis.bank.in/docs/default-source/default-document-library/axis-bank-ace-credit-card-tncs.pdf"
 }, {
  source: "https://www.americanexpress.com/in/credit-cards/platinum-travel-credit-card/",
@@ -4700,7 +4746,7 @@ const CARDS = [ {
   label: "1,000 more a month at ₹20,000 of monthly spend"
  } ],
  perks: "Closed to new applicants; fee fully waived at ₹1.5 lakh a year (the 50% waiver at ₹90,000 ended on 15 Nov 2026)",
- notes: [ "The monthly bonuses are the card: four spends of ₹1,500 earn 1,000 extra points, and ₹20,000 in the month another 1,000.", "Fuel, insurance, utilities, cash and merchant EMIs earn nothing.", "From 15 Nov 2026 the monthly bonus counts spends by the date they post, not the date you swipe; points stay on this card and no longer pool with your other Amex cards; and any overdue amount at statement date stops points until it is paid." ]
+ notes: [ "The monthly bonuses are the card: four spends of ₹1,500 earn 1,000 extra points, and ₹20,000 in the month another 1,000.", "Fuel, insurance, utilities, cash and merchant EMIs earn nothing.", "5,000 bonus points when you pay the fee at your first card renewal (Amex India product page); counted once, so not in the yearly figure.", "From 15 Nov 2026 the monthly bonus counts spends by the date they post, not the date you swipe; points stay on this card and no longer pool with your other Amex cards; and any overdue amount at statement date stops points until it is paid." ]
 ,
  source: "https://www.americanexpress.com/in/credit-cards/membership-rewards-card/"
 }, {
@@ -4899,6 +4945,10 @@ const CARDS = [ {
   } ]
  }),
  ms: [ {
+  at: 4e5,
+  pts: 6e3,
+  label: "6,000 Avios at ₹4L (new; from your next card anniversary)"
+ }, {
   at: 8e5,
   pts: 18e3,
   label: "18,000 Avios at ₹8L"
@@ -4907,8 +4957,8 @@ const CARDS = [ {
   pts: 18e3,
   label: "18,000 more at ₹16L"
  } ],
- perks: "20,000 Avios with the ₹10,000 joining fee; 5,000 on renewal; 2 domestic and 2 international lounge visits a quarter; 2 airport meet-and-greets a year; you choose Qatar or British Airways when you apply",
- notes: [ "Avios land straight in Qatar or British Airways, with no bank transfer step.", "Forex is 3.5% + GST outside your nominated region.", "Fuel earns nothing, and bonus Avios do not post on payments through UPI, wallets (Google Pay, Apple Pay, Samsung Pay, PayPal) or netbanking.", "The 5 Avios per ₹200 on flights count only on the airline you chose at application, and only for the primary cardholder." ]
+ perks: "20,000 Avios with the ₹10,000 joining fee; 5,000 on renewal; 2 domestic and 2 international lounge visits a quarter; 2 airport meet-and-greets a year until IndusInd ends them on 31 Dec 2026; you choose Qatar or British Airways when you apply",
+ notes: [ "Avios land straight in Qatar or British Airways, with no bank transfer step.", "IndusInd adds 6,000 bonus Avios at ₹4 lakh of yearly spend from your next card anniversary; the 18,000 at ₹8 lakh and ₹16 lakh continue. Airport meet-and-greet ends on 31 Dec 2026.", "Forex is 3.5% + GST outside your nominated region.", "Fuel earns nothing, and bonus Avios do not post on payments through UPI, wallets (Google Pay, Apple Pay, Samsung Pay, PayPal) or netbanking.", "The 5 Avios per ₹200 on flights count only on the airline you chose at application, and only for the primary cardholder." ]
 ,
  source: "https://www.indusind.bank.in/in/en/personal/cards/credit-card/avios-visa-infinite-credit-card.html"
 }, {
@@ -4920,6 +4970,12 @@ const CARDS = [ {
  cur: "idfc",
  fee: 5999,
  status: "open",
+ pools: {
+  MB: {
+   cap: 15e3,
+   label: "App travel bonus points, 15,000 a month (IDFC sources say 15,000 or 25,000; the planner uses the smaller)"
+  }
+ },
  a: "#5a1f2f",
  b: "#1d0a10",
  fx: 0,
@@ -4938,6 +4994,30 @@ const CARDS = [ {
    } ];
   })), e;
  })(), {
+  hotels: [ {
+   r: 36.6667,
+   pt: 1,
+   p: {
+    MB: 33.3333
+   },
+   via: "50 bonus points per ₹150 on top of 5 base when booked in the IDFC app (Travel & Shop); points worth ₹0.50 there; bonus capped at 15,000 a month"
+  }, {
+   r: 10 / 3,
+   tier: 1,
+   via: "5 points per ₹150 up to ₹20,000 a cycle, 10 above"
+  } ],
+  flights: [ {
+   r: 23.3333,
+   pt: 1,
+   p: {
+    MB: 20.0
+   },
+   via: "30 bonus points per ₹150 on top of 5 base when booked in the IDFC app (Travel & Shop); points worth ₹0.50 there; bonus capped at 15,000 a month"
+  }, {
+   r: 10 / 3,
+   tier: 1,
+   via: "5 points per ₹150 up to ₹20,000 a cycle, 10 above"
+  } ],
   rent: [ {
    r: 2,
    via: "3X: 3 points per ₹150"
@@ -4978,7 +5058,7 @@ const CARDS = [ {
   label: "7,500 more at ₹15L"
  } ],
  perks: "Zero forex markup; IDFC dropped its planned cut and moved all its cards to 0% forex in September 2026",
- notes: [ "Points are worth ₹0.50 on travel booked in the IDFC app and ₹0.25 otherwise; no airline transfers.", "Nothing is earned on spend above the credit limit in a cycle (from 18 Jun 2026).", "IDFC FIRST cancelled its plan to stop points on foreign spend; all its cards keep earning abroad at 0% markup (bank release, 18 Sep 2026).", "IDFC's page lists 15,000 points at ₹15 lakh; it is unclear whether that includes the 7,500 at ₹8 lakh. The planner counts the smaller reading (7,500 more)." ]
+ notes: [ "Points are worth ₹0.50 on travel booked in the IDFC app and ₹0.25 otherwise; no airline transfers.", "Hotels booked in the IDFC app earn 50 bonus points per ₹150 and flights 30, on top of the base points (IDFC product page). The planner does not use the 60-per-₹150 figure some sites quote. IDFC pages give the monthly bonus cap as 15,000 or 25,000 points; the planner uses 15,000. 4,000 points come when the joining fee is paid.", "Nothing is earned on spend above the credit limit in a cycle (from 18 Jun 2026).", "IDFC FIRST cancelled its plan to stop points on foreign spend; all its cards keep earning abroad at 0% markup (bank release, 18 Sep 2026).", "IDFC's page lists 15,000 points at ₹15 lakh; it is unclear whether that includes the 7,500 at ₹8 lakh. The planner counts the smaller reading (7,500 more)." ]
 } ];
 
 CARDS.push({
@@ -6895,7 +6975,7 @@ CARDS.push({
   label: "1,000 more at ₹" + e + "L (10,000 a year cap)"
  })))),
  perks: "BookMyShow offer needs ₹25,000 of spend the previous quarter",
- notes: [ "No points on fuel, rent or wallet loads.", "ICICI does not say whether education earns, so it is left out.", "RuPay UPI earning is not modeled." ],
+ notes: [ "The complimentary INOX benefit ends on 15 Dec 2026. Card replacement costs ₹300 + GST from 11 Dec 2026.", "Transport spends (rail, bus, cabs, tolls) earn points only on the first ₹10,000 a month since 1 Feb 2026, and a 1% fee applies past ₹50,000 a month.", "No points on fuel, rent or wallet loads.", "ICICI does not say whether education earns, so it is left out.", "RuPay UPI earning is not modeled." ],
  source: "https://www.icici.bank.in/personal-banking/cards/credit-card/coral-credit-card"
 }, {
  id: "icicirubyx",
@@ -6938,7 +7018,7 @@ CARDS.push({
   label: "1,500 more at ₹" + e + "L (15,000 a year cap)"
  })))),
  perks: "Joining fee ₹3,000 + GST; annual fee ₹2,000 + GST, waived at ₹3 lakh",
- notes: [ "No points on fuel, rent or wallet loads. ICICI does not say whether education earns, so it is left out." ],
+ notes: [ "Complimentary air accident insurance and the INOX benefit both end on 15 Dec 2026. Card replacement costs ₹300 + GST from 11 Dec 2026.", "Transport spends (rail, bus, cabs, tolls) earn points only on the first ₹20,000 a month since 1 Feb 2026, and a 1% fee applies past ₹50,000 a month.", "No points on fuel, rent or wallet loads. ICICI does not say whether education earns, so it is left out." ],
  source: "https://www.icici.bank.in/personal-banking/cards/credit-card/rubyx-credit-card"
 }, {
  id: "icicisapphiro",
@@ -6948,6 +7028,7 @@ CARDS.push({
  cur: "iciciStd",
  fee: 3500,
  waiver: 6e5,
+ waiverGt: 1,
  status: "open",
  a: "#4c3056",
  b: "#170e1c",
@@ -6981,7 +7062,7 @@ CARDS.push({
   label: "2,000 more at ₹" + e + "L (20,000 a year cap)"
  })))),
  perks: "Joining fee ₹6,500 + GST; annual fee ₹3,500 + GST, waived at ₹6 lakh",
- notes: [ "No points on fuel, rent or wallet loads. ICICI does not say whether education earns, so it is left out." ],
+ notes: [ "Complimentary air accident and related insurance (including cancellation cover) ends on 15 Dec 2026. Card replacement costs ₹300 + GST from 11 Dec 2026.", "Transport spends (rail, bus, cabs, tolls) earn points only on the first ₹20,000 a month since 1 Feb 2026, and a 1% fee applies past ₹50,000 a month.", "No points on fuel, rent or wallet loads. ICICI does not say whether education earns, so it is left out." ],
  source: "https://www.icici.bank.in/personal-banking/cards/credit-card/sapphiro-card"
 }, {
  id: "icicimmt",
@@ -7042,7 +7123,7 @@ CARDS.push({
   } ]
  }),
  perks: "No forex markup from 10 Nov 2026; myCash is worth ₹1 and expires 2 years after it is credited",
- notes: [ "1 myCash = ₹1, but it can only be spent on MakeMyTrip and cannot be cashed out.", "Train bookings on MakeMyTrip earn a flat 25 myCash each (not modeled).", "No myCash on rent, EMI or fees. ICICI does not mention fuel, wallet loads, government or jewellery, so they are left out." ],
+ notes: [ "The complimentary INOX benefit ends on 15 Dec 2026. Card replacement costs ₹300 + GST from 11 Dec 2026.", "1 myCash = ₹1, but it can only be spent on MakeMyTrip and cannot be cashed out.", "Train bookings on MakeMyTrip earn a flat 25 myCash each (not modeled).", "No myCash on rent, EMI or fees. ICICI does not mention fuel, wallet loads, government or jewellery, so they are left out." ],
  source: "https://promos.makemytrip.com/mmt-icici-rupay-card-terms.html"
 }), CARDS.push({
  id: "zenithplus",
@@ -7613,8 +7694,8 @@ CARDS.push({
    via: "4 points per ₹100 abroad; 2% + GST markup"
   } ]
  }),
- perks: "Not the Emeralde Private Metal. Joining and annual fee ₹12,000 + GST each, annual fee waived at ₹10 lakh; unlimited lounges for the primary card; golf, ₹5,000 birthday voucher, cancellation cover up to ₹12,000 twice a year",
- notes: [ "Points are worth about ₹0.25 as statement credit and up to about ₹0.40 on iShop bookings; 6 points move to 1 Air India mile, about ₹0.17. Expect roughly 1–1.6% back.", "No points on fuel, rent, cash advances or wallet loads. ICICI does not say whether education earns, so it is left out.", "BookMyShow: buy one, get one up to ₹750, 4 times a month, with ₹25,000 of spend the previous quarter. Golf: one round per ₹50,000 spent the previous month, up to 4.", "The ₹12,000 + GST joining fee is due even if you spend ₹10 lakh; ask ICICI to waive it on an upgrade." ],
+ perks: "Not the Emeralde Private Metal. Joining and annual fee ₹12,000 + GST each, annual fee waived at ₹10 lakh; unlimited lounges for the primary card; golf, ₹5,000 birthday voucher, cancellation cover up to ₹12,000 twice a year until 15 Dec 2026",
+ notes: [ "Complimentary air accident and related insurance (including cancellation cover) ends on 15 Dec 2026. Card replacement costs ₹300 + GST from 11 Dec 2026.", "Transport spends (rail, bus, cabs, tolls) earn points only on the first ₹20,000 a month since 1 Feb 2026, and a 1% fee applies past ₹50,000 a month.", "Points are worth about ₹0.25 as statement credit and up to about ₹0.40 on iShop bookings; 6 points move to 1 Air India mile, about ₹0.17. Expect roughly 1–1.6% back.", "No points on fuel, rent, cash advances or wallet loads. ICICI does not say whether education earns, so it is left out.", "BookMyShow: buy one, get one up to ₹750, 4 times a month, with ₹25,000 of spend the previous quarter. Golf: one round per ₹50,000 spent the previous month, up to 4.", "The ₹12,000 + GST joining fee is due even if you spend ₹10 lakh; ask ICICI to waive it on an upgrade." ],
  source: "https://www.icici.bank.in/personal-banking/cards/credit-card/emeralde-credit-card"
 }, {
  id: "aurum",
@@ -10711,23 +10792,27 @@ const XFER = {
  id: "marriott",
  name: "Marriott Bonvoy",
  unit: "points",
- v: .7,
+ v: .6,
+ vb: .8,
  how: "Free nights at ₹0.6–1.5 a point; book 5 award nights and the 5th is free, no status needed; ITC hotels via Marriott often price well" }, {
  id: "airindia",
  name: "Air India Maharaja Club",
  unit: "points",
- v: 1.5,
+ v: 1,
+ vb: 1.3,
  how: "Domestic awards from 1,500 points; business to Europe or USA 25–45% cheaper since April 2026"
 }, {
  id: "krisflyer",
  name: "Singapore KrisFlyer",
  unit: "miles",
- v: 1.8,
+ v: 1,
+ vb: 1.6,
  how: "Business to Singapore 45,000 miles one-way from Delhi or Mumbai; a return Saver adds a free Singapore stopover of up to 30 days; watch Spontaneous Escapes" }, {
  id: "avios",
  name: "Avios (Qatar, BA, Iberia, Finnair)",
  unit: "Avios",
- v: 2.2,
+ v: 1,
+ vb: 1.8,
  how: "Qsuites India–Europe about 80,000 one-way; move Finnair Avios out within 18 months"
 }, {
  id: "itc",
@@ -10740,6 +10825,7 @@ const XFER = {
  name: "IHG One Rewards",
  unit: "points",
  v: .4,
+ vb: .5,
  how: "Award nights; fourth night free"
 } ], TRAVEL_SITES = [ "mmt", "goibibo", "cleartrip", "yatra", "easemytrip", "ixigo", "agoda", "bookingcom" ], MERCHANTS = [ [ "mmt", "MakeMyTrip", [ "make my trip", "mmt" ], "hotels" ], [ "goibibo", "Goibibo", [], "hotels" ], [ "cleartrip", "Cleartrip", [], "flights" ], [ "yatra", "Yatra", [], "flights" ], [ "easemytrip", "EaseMyTrip", [ "ease my trip" ], "flights" ], [ "ixigo", "ixigo", [], "flights" ], [ "agoda", "Agoda", [], "hotels" ], [ "bookingcom", "Booking.com", [ "booking com", "booking" ], "hotels" ], [ "indigo", "IndiGo", [ "6e", "indigo airlines" ], "flights" ], [ "airindia", "Air India", [ "air india airline" ], "flights" ], [ "airindiaexpress", "Air India Express", [ "ai express" ], "flights" ], [ "akasa", "Akasa Air", [ "akasa" ], "flights" ], [ "spicejet", "SpiceJet", [], "flights" ], [ "emirates", "Emirates", [], "flights" ], [ "qatarairways", "Qatar Airways", [ "qatar" ], "flights" ], [ "singaporeair", "Singapore Airlines", [ "sia", "singapore airlines" ], "flights" ], [ "britishairways", "British Airways", [ "ba" ], "flights" ], [ "irctc", "IRCTC train tickets", [ "indian railways", "train ticket", "railways" ], "rail" ], [ "marriott", "Marriott hotel (JW, Westin, Sheraton, W, Courtyard and others)", [ "jw marriott", "westin", "sheraton", "courtyard", "st regis", "ritz carlton", "fairfield", "four points", "renaissance", "le meridien", "aloft", "w hotel" ], "hotels" ], [ "taj", "Taj, Vivanta or Ginger (IHCL)", [ "ihcl", "vivanta", "ginger", "seleqtions" ], "hotels" ], [ "itc", "ITC Hotels", [ "itc hotel", "welcomhotel", "fortune hotel" ], "hotels" ], [ "accor", "Accor hotel (Novotel, Pullman, Ibis, Sofitel and others)", [ "novotel", "pullman", "ibis", "sofitel", "fairmont", "mercure", "raffles" ], "hotels" ], [ "hyatt", "Hyatt", [ "grand hyatt", "park hyatt", "andaz" ], "hotels" ], [ "hilton", "Hilton", [ "conrad", "doubletree", "hampton" ], "hotels" ], [ "ihg", "IHG hotel (Holiday Inn, InterContinental, Crowne Plaza)", [ "holiday inn", "intercontinental", "crowne plaza" ], "hotels" ], [ "oberoi", "Oberoi or Trident", [ "trident" ], "hotels" ], [ "radisson", "Radisson", [], "hotels" ], [ "lemontree", "Lemon Tree", [ "lemon tree" ], "hotels" ], [ "oyo", "OYO", [], "hotels" ], [ "airbnb", "Airbnb", [], "hotels" ], [ "amazon", "Amazon", [ "amazon.in", "amazon india" ], "amazon" ], [ "flipkart", "Flipkart", [], "flipkart" ], [ "myntra", "Myntra", [], "flipkart" ], [ "ajio", "AJIO", [], "online" ], [ "nykaa", "Nykaa", [], "online" ], [ "tatacliq", "Tata CLiQ", [ "tata cliq", "cliq" ], "online" ], [ "meesho", "Meesho", [], "online" ], [ "mands", "Marks & Spencer", [ "m&s", "marks and spencer", "marks spencer" ], "online" ], [ "firstcry", "FirstCry", [ "first cry" ], "online" ], [ "lenskart", "Lenskart", [], "online" ], [ "bookmyshow", "BookMyShow", [ "bms", "book my show" ], "online" ], [ "igp", "IGP", [ "indian gifts portal" ], "online" ], [ "croma", "Croma", [], "electronics" ], [ "reliancedigital", "Reliance Digital", [], "electronics" ], [ "vijaysales", "Vijay Sales", [ "vijay sales" ], "electronics" ], [ "apple", "Apple Store", [ "apple", "iphone" ], "electronics" ], [ "samsung", "Samsung eStore or Shop app", [ "samsung shop", "samsung store online" ], "samsung" ], [ "tanishq", "Tanishq", [], "jewel", {
  jBrand: "tanishq"
@@ -12488,7 +12574,7 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
  PVG: "Shanghai"
 }, ENG = (() => {
  vmDated();
- const e = CATS.map((e => e.id)), a = Object.fromEntries(e.map(((e, a) => [ e, a ]))), n = CARDS.length, t = Object.fromEntries(CARDS.map(((e, a) => [ e.id, a ]))), i = (e, a) => "cash" === a.cur ? 1 : e.pv[a.cur] ?? CUR[a.cur]?.simple ?? 1, r = e => CUR[e.cur] && CUR[e.cur].xa || null, o = (e, a) => a.prime && !e.prime ? 3 : a.r, s = (e, n) => e.r[n] || ("samsung" === n ? e.r.electronics ? e.r.electronics.slice(-1) : null : "samsungStore" === n ? e.r.offline : "ppUtilities" === n ? e.r.utilities : "ppInsurance" === n ? e.r.insurance : CATS[a[n]]?.fallback ? e.r[CATS[a[n]].fallback] : null) || [];
+ const e = CATS.map((e => e.id)), a = Object.fromEntries(e.map(((e, a) => [ e, a ]))), n = CARDS.length, t = Object.fromEntries(CARDS.map(((e, a) => [ e.id, a ]))), i = (e, a) => "cash" === a.cur ? 1 : e.pv[a.cur] ?? CUR[a.cur]?.simple ?? 1, r = e => CUR[e.cur] && CUR[e.cur].xa || null, o = (e, a) => a.prime && !e.prime ? 3 : a.optR && e.opts && e.opts[a.optR.k] ? a.optR.r : a.r, s = (e, n) => e.r[n] || ("samsung" === n ? e.r.electronics ? e.r.electronics.slice(-1) : null : "samsungStore" === n ? e.r.offline : "ppUtilities" === n ? e.r.utilities : "ppInsurance" === n ? e.r.insurance : CATS[a[n]]?.fallback ? e.r[CATS[a[n]].fallback] : null) || [];
  function l(e, a) {
   const n = e.progressiveCashback;
   if (!(n && a > 0)) return 0;
@@ -12503,7 +12589,8 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
   const n = function(e, a) {
    // F-19: every spend that reaches the card through a tiered rule counts towards the slabs, including fallback
    // categories (subscriptions, Samsung eStore) that borrow the online rule
-   return a.progressiveCashback ? CATS.reduce(((n, t) => n + ((a.progressiveCashback.cats || []).includes(t.id) || s(a, t.id).some((e => e.prog)) ? Math.max(0, +e.spend[t.id] || 0) : 0)), 0) : 0;
+   // D8: a tiered rule with a share (sh) adds only that share of the spend type to the slabs
+   return a.progressiveCashback ? CATS.reduce(((n, t) => { const pr = s(a, t.id).find((e => e.prog)), m = (a.progressiveCashback.cats || []).includes(t.id) ? 1 : pr ? pr.sh ?? 1 : 0; return n + m * Math.max(0, +e.spend[t.id] || 0); }), 0) : 0;
   }(e, a);
   return n > 0 ? l(a, n) / n * 100 : 0;
  }
