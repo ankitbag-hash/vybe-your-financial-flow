@@ -52,7 +52,7 @@ async function open(b, state, hash, vp) {
  // ---- Clear everything removes every planner key (S7-2)
  { const p = await open(b, ST({ held: ['infinia'], spend: { dining: 9137 } }), 'home');
   await p.evaluate(() => { localStorage.setItem('four-card-ledger.fc', '[["k",1]]'); localStorage.setItem('four-card-ledger.other', '1'); });
-  await p.click('[data-settings]'); await p.waitForTimeout(500); await p.click('[data-clear]'); await p.waitForTimeout(200);
+  await p.click('[data-settings]'); await p.waitForTimeout(500); await p.click('#mnData summary'); await p.click('[data-clear]'); await p.waitForTimeout(200);
   await Promise.all([p.waitForNavigation({ timeout: 8000 }).catch(() => 0), p.click('[data-clear-go]')]); await p.waitForTimeout(1500);
   // the page rebuilds a fresh default state and cache after the reload; what must be gone is the old profile
   const keys = await p.evaluate(() => Object.keys(localStorage).filter(k => k.startsWith('four-card-ledger')).map(k => [k, localStorage.getItem(k) || '']));
@@ -62,7 +62,7 @@ async function open(b, state, hash, vp) {
   ok('S7-2 clear removes saved spends', !leftSpend); await p.context().close(); }
  // ---- Import is cleaned (S7-4)
  { const p = await open(b, ST(), 'home');
-  await p.click('[data-settings]'); await p.waitForTimeout(400); await p.click('[data-import]'); await p.waitForTimeout(200);
+  await p.click('[data-settings]'); await p.waitForTimeout(400); await p.evaluate(() => document.querySelectorAll('#setIn details').forEach(d => d.open = true)); await p.click('[data-import]'); await p.waitForTimeout(200);
   await p.fill('#impTxt', '{"held":["infinia"],"spend":{"dining":1e12,"grocery":-50,"online":"abc"},"__proto__":{"polluted":1},"pv":{"__proto__":{"x":1}}}');
   await Promise.all([p.waitForNavigation({ timeout: 8000 }).catch(() => 0), p.click('[data-import-go]')]); await p.waitForTimeout(1500);
   const s = await p.evaluate(() => JSON.parse(localStorage.getItem('four-card-ledger.v1') || '{}'));

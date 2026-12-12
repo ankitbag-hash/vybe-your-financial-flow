@@ -158,7 +158,7 @@ export function PlanBuilder() {
             />
           </div>
           <p className="mt-2 text-[10px] font-mono uppercase tracking-widest text-ink-soft">
-            Stored only on this device · we never see your numbers
+            Saved on this device · copied to your account only if you sign in
           </p>
           <div className="mt-5 flex justify-between">
             <button type="button" onClick={() => setStep(2)} className="rounded-[10px] border border-line text-ink text-sm px-4 py-2">← Back</button>

@@ -12,10 +12,10 @@ export const Route = createFileRoute("/about")({
       {
         name: "description",
         content:
-          "About Vybe Money — a private, encrypted personal finance and wealth planner for India. SIP, FIRE, retirement, tax, portfolio and 1:1 consultation.",
+          "About Vybe Money — a private personal finance and wealth planner for India. SIP, FIRE, retirement, tax, portfolio and 1:1 consultation.",
       },
       { property: "og:title", content: "About — Vybe Money" },
-      { property: "og:description", content: "A private, encrypted personal finance planner for India." },
+      { property: "og:description", content: "A private personal finance planner for India." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { property: "og:url", content: `${SITE}/about` },
@@ -90,7 +90,7 @@ function AboutPage() {
 
         <h2 id="privacy" className="mt-10 font-display text-2xl">How your data stays yours</h2>
         <p className="mt-3 text-ink-soft">
-          Your financial numbers — salary, savings, holdings, goals — are encrypted on this device before anything is stored. We hold your email for your account; nothing about your money is readable to us. No data is ever sold, shared or used to sell you products. If you don't sign in, everything stays in your browser and you can export a JSON backup any time. Signing in only adds cross-device sync — the encryption stays.
+          If you don't sign in, your numbers stay in your browser and you can export a JSON backup any time. If you sign in, your plan is also saved to your VybeMoney account so it follows you across devices, kept private to your account. No data is ever sold, shared or used to sell you products.
         </p>
 
         <h2 className="mt-10 font-display text-2xl">A note on the name</h2>

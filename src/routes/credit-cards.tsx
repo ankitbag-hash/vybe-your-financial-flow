@@ -6,7 +6,7 @@ import { CARD_PAGE_PATHS } from "@/data/card-pages";
 
 const CARD_PAGES = new Set(CARD_PAGE_PATHS);
 const cardPage = (id: string) => {
-  const p = `/creditcardplanner/card/${id}.html`;
+  const p = `/creditcardplanner/card/${id}`;
   return CARD_PAGES.has(p) ? p : null;
 };
 

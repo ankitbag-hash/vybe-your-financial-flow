@@ -87,7 +87,7 @@ export const TRUTHS: { big: string; label: string }[] = [
   { big: "25×", label: "your yearly expense = financial independence" },
   { big: "72÷r", label: "years for your money to double" },
   { big: "8%", label: "avg. yearly SIP step-up that quietly doubles your total" },
-  { big: "🔒", label: "Encrypted on your device. We see your email, never your numbers." },
+  { big: "🔒", label: "Saved in your browser. Sign in only to use it on more devices." },
 ];
 
 export const WHY_CARDS = [
@@ -97,7 +97,7 @@ export const WHY_CARDS = [
   },
   {
     h: "Private by design",
-    p: "Your numbers are encrypted on this device before they're stored. We see your email — never your salary, savings or holdings.",
+    p: "Your numbers are saved in your browser. Sign in and your plan is also saved to your account, kept private to you. We never ask for bank logins, PAN or Aadhaar.",
   },
   {
     h: "Made for the long game",
@@ -159,7 +159,7 @@ export const LESSONS: {
 export const FAQS: { q: string; a: string }[] = [
   {
     q: "What is Vybe Money?",
-    a: "Vybe Money is a personal finance and wealth planner for India. It combines SIP, FIRE, retirement, tax and portfolio calculators into a single connected app. Your financial numbers are encrypted on your device before they're stored — sign in with Google if you want your plan to sync across devices.",
+    a: "Vybe Money is a personal finance and wealth planner for India. It combines SIP, FIRE, retirement, tax and portfolio calculators into a single connected app. Your numbers are saved in your browser; sign in if you want your plan to follow you across devices.",
   },
   {
     q: "How is the FIRE number calculated?",
@@ -167,7 +167,7 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "Does Vybe Money store my data?",
-    a: "Your financial numbers are encrypted on this device before anything is stored. If you sign in with Google, an encrypted copy syncs to our backend so your plan follows you across devices — we hold your email for your account, never your salary, savings or holdings. If you don't sign in, everything stays in your browser. You can export a JSON backup at any time.",
+    a: "If you don't sign in, your plan stays in your browser. If you sign in, your plan is also saved to your VybeMoney account so it follows you across devices; it is kept private to your account, and we never sell or share it. The privacy policy lists exactly what is saved. You can export a JSON backup at any time.",
   },
   {
     q: "Which tax regime does the tax planner support?",

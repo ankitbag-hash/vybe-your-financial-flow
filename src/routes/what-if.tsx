@@ -92,7 +92,7 @@ function WhatIfPage() {
         </h1>
         <p className="mt-4 text-ink-soft max-w-2xl">
           Change one number — extra SIP, pay cut, sabbatical, home loan. See how your Financial Freedom (FIRE) year moves.
-          All rule-based, and encrypted on your device.
+          All rule-based, and saved on your device.
         </p>
 
       </section>

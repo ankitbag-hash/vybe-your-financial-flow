@@ -62,7 +62,7 @@ const OVL = () => { const out = []; document.querySelectorAll('.ctl-b').forEach(
   {
     const { c, p } = await fresh({ v: 8, held: ['infinia'], spend: SP, onb: true, ts: 2 });
     await p.goto(BASE + '/creditcardplanner/#home'); await p.waitForTimeout(4000);
-    await p.evaluate(() => document.querySelector('[data-settings]').click()); await p.waitForTimeout(700);
+    await p.evaluate(() => { document.querySelector('[data-settings]').click(); document.querySelectorAll('#setIn details').forEach(d => d.open = true); }); await p.waitForTimeout(700);
     const r = await p.evaluate(() => { const row = document.querySelector('#setIn .max-row'); if (!row) return null; const ys = [...row.children].map(x => Math.round(x.getBoundingClientRect().top + x.getBoundingClientRect().height / 2)); return Math.max(...ys) - Math.min(...ys); });
     ok('Settings: "Up to … cards" on one line at the largest text', r !== null && r < 8, String(r));
     await c.close();

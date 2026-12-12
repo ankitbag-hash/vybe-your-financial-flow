@@ -64,7 +64,7 @@ const KEY = 'four-card-ledger.v1';
   {
     const { c, p } = await fresh(null, { v: 8 });
     await p.goto(BASE + '/creditcardplanner/#home'); await p.waitForTimeout(3000);
-    await p.evaluate(() => document.querySelector('[data-settings]').click()); await p.waitForTimeout(600);
+    await p.evaluate(() => { document.querySelector('[data-settings]').click(); document.querySelectorAll('#setIn details').forEach(d => d.open = true); }); await p.waitForTimeout(600);
     const read = () => p.evaluate(() => { const x = document.querySelector('[data-accent-set="emerald"]'); const c = getComputedStyle(x); return [c.backgroundColor, c.color]; });
     await p.click('[data-theme-set="dark"] >> visible=true'); await p.waitForTimeout(40); const d = await read();
     await p.click('[data-theme-set="light"] >> visible=true'); await p.waitForTimeout(40); const l = await read();

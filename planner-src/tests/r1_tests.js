@@ -15,7 +15,7 @@ const R = []; const ok = (id, c, d = '') => { R.push(!!c); console.log((c ? 'PAS
  const sg = await p.evaluate(() => [...document.querySelectorAll('.sugg-i')].map(e => ({ t: e.querySelector('.sugg-t').innerText, apply: !!e.querySelector('a.btn'), more: !!e.querySelector('[data-card]'), guide: (e.querySelector('a.glink') || {}).getAttribute && e.querySelector('a.glink').getAttribute('href') })));
  ok('R1 each suggested card has More details', sg.length > 0 && sg.every(e => e.more), JSON.stringify(sg));
  ok('R1 suggested cards offer Apply or the bank\'s page where open', sg.some(e => e.apply), JSON.stringify(sg.map(e => e.apply)));
- ok('R4 suggested card names open their guide', sg.every(e => /^#cguide\.|^\/creditcardplanner\/card\/[a-z0-9]+\.html$/.test(e.guide || '')), JSON.stringify(sg.map(e => e.guide)));
+ ok('R4 suggested card names open their guide', sg.every(e => /^#cguide\.|^\/creditcardplanner\/card\/[a-z0-9]+$/.test(e.guide || '')), JSON.stringify(sg.map(e => e.guide)));
  const w = await p.evaluate(() => (document.querySelector('.watch') || {}).innerText || '');
  ok('F-53 watch-out names the spend nothing earns on', /Watch out/.test(w) && /Rent earns nothing/.test(w), w);
  await p.click('.sugg-i [data-card]'); await p.waitForTimeout(800); console.log('open dialogs', await p.evaluate(() => [...document.querySelectorAll('dialog')].filter(d => d.open).map(d => d.id)));

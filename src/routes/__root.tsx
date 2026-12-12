@@ -168,7 +168,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         {
           name: "description",
           content:
-            "Private, encrypted personal finance planner for India. SIP, FIRE, retirement, tax, portfolio and net worth — all in one calm place.",
+            "Private personal finance planner for India. SIP, FIRE, retirement, tax, portfolio and net worth — all in one calm place.",
         },
         { name: "author", content: "Vybe Money" },
         { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1" },
@@ -184,7 +184,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         {
           property: "og:description",
           content:
-            "SIP, FIRE, retirement, tax and net worth in one calm, encrypted planner for India.",
+            "SIP, FIRE, retirement, tax and net worth in one calm, private planner for India.",
         },
 
         { property: "og:type", content: "website" },
@@ -194,7 +194,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         {
           name: "twitter:description",
           content:
-            "SIP, FIRE, retirement, tax and net worth in one calm, encrypted planner for India.",
+            "SIP, FIRE, retirement, tax and net worth in one calm, private planner for India.",
         },
 
       ],

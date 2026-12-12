@@ -7,7 +7,7 @@ const PROMISES = [
   { icon: ShieldCheck, text: "No sign-up, no bank login" },
   { icon: PhoneOff, text: "Nobody here will ever call you" },
   { icon: Laptop, text: "Signed-out numbers stay on this device" },
-  { icon: Cloud, text: "Account sync is optional and encrypted" },
+  { icon: Cloud, text: "Account sync is optional and private to you" },
 ];
 
 /**

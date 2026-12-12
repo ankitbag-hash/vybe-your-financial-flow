@@ -15,7 +15,7 @@ const seed = st => `try{if(!localStorage.getItem('seeded')){localStorage.setItem
     const { c, p } = await fresh({ v: 8, held: ['infinia', 'sbicb'], spend: { online: 30000, dining: 15000 } });
     await p.goto(BASE + '/creditcardplanner/#home'); await p.waitForTimeout(4000);
     await p.evaluate(() => document.querySelector('[data-settings]').click()); await p.waitForTimeout(600);
-    await p.click('[data-clear] >> visible=true'); await p.waitForTimeout(400);
+    await p.click('#mnData summary'); await p.click('[data-clear] >> visible=true'); await p.waitForTimeout(400);
     await p.click('[data-clear-go] >> visible=true'); await p.waitForTimeout(4500);
     const r = await p.evaluate(() => [performance.getEntriesByType('navigation')[0].type, (JSON.parse(localStorage.getItem('four-card-ledger.v1') || '{}').held || []).length, document.querySelector('#v-home').innerText.slice(0, 80)]);
     ok('Clear everything: page reloads empty', r[0] === 'reload' && r[1] === 0 && /Know which credit card/.test(r[2]), JSON.stringify(r));

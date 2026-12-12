@@ -5,7 +5,7 @@ const COLS = [
   { t: "Plan", l: [["Planner", "/plan"], ["Budget", "/budget-planner"], ["SIP", "/sip-calculator"], ["Retirement", "/retirement-calculator"], ["FIRE", "/fire-calculator"], ["Tax", "/tax-planner"]] },
   { t: "Track & decide", l: [["Net worth", "/net-worth-calculator"], ["Portfolio", "/investment-tracker"], ["What-if", "/what-if"], ["Decide", "/decide"], ["Money coach", "/coach"], ["Cards", "/credit-cards"]] },
   { t: "Learn", l: [["Money, explained", "/learn"], ["Playbooks", "/playbooks"], ["Score history", "/score-history"], ["Methodology", "/methodology"]] },
-  { t: "Company", l: [["About", "/about"], ["₹199 consultation", "/consultation"], ["Why we won't call", "/why-we-wont-call"], ["How your data is stored", "/how-your-data-is-stored"]] },
+  { t: "Company", l: [["About", "/about"], ["₹199 consultation", "/consultation"], ["Why we won't call", "/why-we-wont-call"], ["How your data is stored", "/how-your-data-is-stored"], ["Privacy", "/privacy"], ["Terms", "/terms"], ["Contact", "/contact"]] },
 ] as const;
 
 export function MarketingFooter() {

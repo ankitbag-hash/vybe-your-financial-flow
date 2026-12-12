@@ -1,0 +1,100 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { LegalPage, LegalSection, Ul, Mail } from "@/components/LegalPage";
+
+const SITE = "https://vybemoney.co.in";
+const DESC = "What VybeMoney saves, where it goes, who helps us run the service, and how to get a copy or delete it.";
+
+export const Route = createFileRoute("/privacy")({
+  head: () => ({
+    meta: [
+      { title: "Privacy policy — VybeMoney" },
+      { name: "description", content: DESC },
+      { property: "og:title", content: "Privacy policy — VybeMoney" },
+      { property: "og:description", content: DESC },
+      { property: "og:url", content: `${SITE}/privacy` },
+    ],
+    links: [{ rel: "canonical", href: `${SITE}/privacy` }],
+  }),
+  component: Page,
+});
+
+// X1 (12 Dec 2026). Every statement here was checked against the code and the database on 12 Dec 2026.
+// Update this page whenever a feature starts sending or saving something new.
+function Page() {
+  return (
+    <LegalPage
+      kicker="Privacy"
+      title="Privacy policy"
+      updated="12 December 2026"
+      intro={<p>VybeMoney (vybemoney.co.in) is a personal finance planner for India, including the credit card planner. This page says what we save, where it goes and what you can do about it. We never ask for bank logins, card numbers, PAN or Aadhaar, and we do not sell or share your data for marketing.</p>}
+    >
+      <LegalSection title="If you do not sign in">
+        <p>Your plan, card planner, reminders and settings are saved in your browser's local storage on that device. They stay there until you clear them. We do not receive them, except for the features listed in the next section, which send only what they need to answer.</p>
+      </LegalSection>
+
+      <LegalSection title="Features that send data to our servers">
+        <Ul>
+          <li><b>Card planner, best cards:</b> your monthly spends, the cards you hold and your plan settings go to our server to work out the best cards. The server sends back the answer and does not save them.</li>
+          <li><b>Rupi, the card planner assistant:</b> your question, monthly spends, card names and points setting go to our server and an AI service (Google Gemini, with Groq as a backup). Card numbers, card endings, OTPs, CVVs and PINs are removed first.</li>
+          <li><b>Money coach:</b> your question and any numbers you include go to an AI model (Google Gemini) through Lovable's AI gateway.</li>
+          <li><b>Ask about your dashboard:</b> your question and a summary of your dashboard figures go to an AI model (OpenAI) through Lovable's AI gateway.</li>
+          <li><b>Live flight fares:</b> the route, dates, cabin and number of travellers go to our server, which asks Ignav and Travelpayouts for fares.</li>
+          <li><b>Vybe Score comparison:</b> your score and age band are saved without your name, email or any other identifier, so we can show how you compare with others your age.</li>
+        </Ul>
+        <p>AI answers can be wrong. Do not put card numbers, passwords or other secrets in a question.</p>
+      </LegalSection>
+
+      <LegalSection title="If you sign in">
+        <p>Signing in is optional (Google, email and password, or an email link). When you sign in, we save to your VybeMoney account:</p>
+        <Ul>
+          <li>your email address and, with Google sign-in, your name;</li>
+          <li>your plan (the figures you enter, such as income, savings, investments, loans and goals) and your card planner (cards, spends, reminders, vouchers and settings), so they follow you across devices;</li>
+          <li>one snapshot a month of your score, total assets, loans, income, living costs, EMIs and SIPs, to show your trend;</li>
+          <li>your Vybe Score history;</li>
+          <li>your Ask conversations, so you can come back to them;</li>
+          <li>whether you asked for the monthly email.</li>
+        </Ul>
+        <p>This is stored in our database (Lovable Cloud), with access rules that let each account read and change only its own data. It is not end-to-end encrypted: like most web services, the people who run it can technically reach stored data. We look at it only to fix a problem you report or to keep the service secure.</p>
+      </LegalSection>
+
+      <LegalSection title="Monthly email">
+        <p>If you switch it on, we use your email address to send one email a month through Resend. Every email has a one-click unsubscribe link that works without signing in.</p>
+      </LegalSection>
+
+      <LegalSection title="Usage counts and security">
+        <Ul>
+          <li><b>Google Analytics</b> counts visits: the page address, the site you came from and your device type. Your figures, cards and spends are never sent to it. It uses cookies.</li>
+          <li><b>Feature counters:</b> we count how often features are used (for example "setup finished"), with no amounts, card names or personal details.</li>
+          <li><b>Abuse limits:</b> to stop automated misuse, our servers count requests against a one-way code made from your network address. The address itself is not saved.</li>
+        </Ul>
+      </LegalSection>
+
+      <LegalSection title="Who helps us run the service">
+        <p>These providers process data for us only to provide their part of the service: Lovable (website and database), Netlify (website hosting), Supabase (server counters and card data, no personal data), Google (sign-in, Analytics and the Gemini AI model), Groq and OpenAI (AI models), Resend (email), Ignav and Travelpayouts (flight fares), and Razorpay if you pay for a consultation. Some of them process data outside India.</p>
+        <p>We disclose data to anyone else only if the law requires it.</p>
+      </LegalSection>
+
+      <LegalSection title="How long we keep it">
+        <p>Data in your browser stays until you clear it. Data in your account stays until you delete it or ask us to. Server requests for best cards, fares and AI answers are not kept by us beyond what is needed to answer and to apply the abuse limits.</p>
+      </LegalSection>
+
+      <LegalSection title="Your choices and rights">
+        <Ul>
+          <li><b>See or copy your data:</b> the card planner's menu has Copy my data; your account page shows what is synced.</li>
+          <li><b>Correct it:</b> edit it in the planner; signed-in changes sync to your account.</li>
+          <li><b>Delete it:</b> <Link to="/account" className="underline text-sage">Your account</Link> has "Delete everything saved to my account". In the card planner, Clear everything removes this browser's copy. To close the sign-in itself, email us.</li>
+          <li><b>Withdraw consent:</b> sign out, unsubscribe from the monthly email, or delete your data as above.</li>
+        </Ul>
+        <p>For any of these, or a grievance about how we handle your data, write to <Mail />. We aim to reply within 7 days. Please do not send card numbers, statements or passwords.</p>
+      </LegalSection>
+
+      <LegalSection title="Children">
+        <p>VybeMoney is meant for adults. Please do not use it if you are under 18.</p>
+      </LegalSection>
+
+      <LegalSection title="Changes">
+        <p>When we change what is saved or sent, we update this page and the date at the top. See also <Link to="/terms" className="underline text-sage">Terms</Link> and <Link to="/contact" className="underline text-sage">Contact</Link>.</p>
+      </LegalSection>
+    </LegalPage>
+  );
+}

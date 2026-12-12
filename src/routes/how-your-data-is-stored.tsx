@@ -5,7 +5,7 @@ import { MarketingFooter } from "@/components/MarketingFooter";
 const SITE = "https://vybemoney.co.in";
 const PATH = "/how-your-data-is-stored";
 const DESC =
-  "How Vybe Money stores encrypted plan data, and when a Coach question is sent to the AI provider you choose to use.";
+  "Where Vybe Money keeps your plan: in your browser, and in your account only if you sign in. What AI questions send, and what we never ask for.";
 
 
 
@@ -43,11 +43,11 @@ function Page() {
            Your plan stays private. <span className="italic text-terracotta">You control what leaves.</span>
         </h1>
         <p className="mt-6 text-lg text-ink-soft leading-relaxed">
-          Your plan is encrypted on this device. If you sign in, an encrypted copy can sync across your devices. We do not ask for bank logins or connect to an Account Aggregator. Coach questions are different: the text and numbers you choose to send go to our AI provider to generate an answer.
+          Your plan is saved in your browser. If you sign in, it is also saved to your account so it follows you across devices, kept private to your account. We do not ask for bank logins or connect to an Account Aggregator. AI questions are different: the text and numbers you choose to send go to an AI provider to generate an answer.
         </p>
 
         <div className="mt-10 grid gap-3 sm:grid-cols-3">
-          <Card label="On-device encryption" />
+          <Card label="Saved in your browser" />
           <Card label="No bank access" />
           <Card label="No Account Aggregator" />
         </div>
@@ -58,7 +58,7 @@ function Page() {
             href="https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage"
             target="_blank" rel="noopener noreferrer"
             className="underline text-sage"
-          >localStorage</a>, an isolated per-origin store no other website can read. When you sign in, an encrypted copy syncs to our backend so your plan follows you across devices — the payload is opaque bytes; we hold your email for your account, never your salary, savings or holdings. Vybe Coach is the one exception: when you choose to send a question, its text and any numbers you typed are sent to our AI provider to generate the answer.
+          >localStorage</a>, an isolated per-origin store no other website can read. When you sign in, your plan, a monthly snapshot of your key figures, your score history and your Ask conversations are also saved to our database (Lovable Cloud), where access rules let each account read only its own rows. It is not end-to-end encrypted, so the people who run the service can technically reach it; we look only to fix a problem you report or keep the service secure. AI questions (Coach, Ask, Rupi) send their text and any numbers you include to an AI provider to generate the answer.
         </div>
 
         <section className="mt-12">
@@ -72,26 +72,27 @@ function Page() {
             <div>
               <dt className="font-semibold text-ink">What we collect</dt>
               <dd className="mt-1 text-ink-soft leading-relaxed">
-                If you never sign in: nothing personal at all. If you sign in with Google: your
-                email address and display name, plus an encrypted blob of your plan that we cannot
-                read. If you check your Vybe Score: an anonymous score and age bracket, with no
-                identifier attached to it.
+                If you never sign in: nothing that identifies you, apart from what an AI question or
+                fare search sends to answer it. If you sign in: your email address (and name, with
+                Google), your plan, monthly snapshots, score history and Ask conversations. If you
+                check your Vybe Score: an anonymous score and age bracket, with no identifier
+                attached to it. The full list is in the privacy policy.
               </dd>
             </div>
             <div>
               <dt className="font-semibold text-ink">Why we collect it</dt>
               <dd className="mt-1 text-ink-soft leading-relaxed">
-                Your email exists so your account works across devices. The anonymous score exists
-                so we can tell you how you compare with others your age. That is the whole purpose,
-                and we do not use either for anything else.
+                Your account data exists so your plan works across devices. The anonymous score
+                exists so we can tell you how you compare with others your age. We do not use either
+                for anything else.
               </dd>
             </div>
             <div>
               <dt className="font-semibold text-ink">Data minimisation</dt>
               <dd className="mt-1 text-ink-soft leading-relaxed">
                 There is no phone number field. No PAN, no Aadhaar, no bank credential, no Account
-                Aggregator consent, no address. We ask for four numbers to produce a score and we do
-                not keep them.
+                Aggregator consent, no address. The score needs four numbers; if you are not signed
+                in, they stay in your browser.
               </dd>
             </div>
             <div>
@@ -99,7 +100,8 @@ function Page() {
               <dd className="mt-1 text-ink-soft leading-relaxed">
                 Signing in is the consent, and it is specific to running your account. Monthly
                 emails are a separate opt-in you switch on yourself, with one-click unsubscribe and
-                no sign-in required. Delete your account and the encrypted plan goes with it.
+                no sign-in required. "Delete everything saved to my account" on your account page
+                removes all of it.
               </dd>
             </div>
             <div>
@@ -118,7 +120,7 @@ function Page() {
 
         <div className="mt-10 text-sm text-ink-soft">
           Security disclosures: <a href="/.well-known/security.txt" className="underline text-sage">security.txt</a>.
-          Questions? <Link to="/about" className="underline text-sage">About & FAQ</Link>.
+          Full details: <Link to="/privacy" className="underline text-sage">privacy policy</Link>. Questions? <Link to="/contact" className="underline text-sage">Contact</Link>.
         </div>
       </article>
       <MarketingFooter />

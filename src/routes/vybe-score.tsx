@@ -111,7 +111,7 @@ function VybeScorePage() {
 
       <h2 className="font-display text-2xl mt-8">How your data stays yours</h2>
       <p className="text-ink-soft">
-        Your numbers are encrypted on this device before they're stored. We hold your email — never your salary, savings or holdings. Sign in only if you want your plan to follow you across devices and your score history to track over time; even then, only you can read your data.
+        Your numbers are saved in your browser. Sign in only if you want your plan to follow you across devices and your score history to track over time; then they are also saved to your account, kept private to you.
       </p>
     </CalcPage>
   );

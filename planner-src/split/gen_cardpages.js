@@ -4,7 +4,7 @@
 const fs = require('fs'), path = require('path');
 const [, , srcFile, outDir] = process.argv;
 const src = fs.readFileSync(srcFile, 'utf8');
-const { ENG, CARDS, CATS, CUR } = new Function('const VM_TODAY="2026-12-05";' + src + ';return {ENG,CARDS,CATS,CUR};')();
+const { ENG, CARDS, CATS, CUR, TG } = new Function('const VM_TODAY="2026-12-05";' + src + ';return {ENG,CARDS,CATS,CUR,TG};')();
 const st = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'suite', 'runtime.json'))).state;
 st.pv = {}; for (const c in CUR) st.pv[c] = CUR[c].simple; // the bank's own portal or catalogue value
 st.opts = {}; st.gates = Object.assign({}, st.gates); st.merchant = null;
@@ -56,12 +56,12 @@ for (const c of CARDS) {
   const top = rows.slice(0, 3).map(x => x.k.name.split(',')[0] + ' ' + pct(x.v)).join(', ');
   const title = `${c.name}: fees, rewards and who it suits | VybeMoney`;
   const desc = `${c.name} by ${c.bank}: annual fee ${fee.replace(' a year', '')}${c.waiver ? ', waived at ' + L(c.waiver) + ' spend' : ''}. Best value: ${top || 'see the planner'}. Checked ${c.checked ? dateTxt(c.checked) : 'Nov 2026'}.`;
-  const url = BASE + c.id + '.html';
+  const url = BASE + c.id; // OQ12 (Ankit, 12 Dec): addresses without .html; the file stays <id>.html and Netlify serves it at both
   const suits = rows.length ? `Suits you if much of your spending goes on ${andJoin(rows.slice(0, 3).map(x => catTxt(x.k)))}${c.waiver ? `, and you spend at least ${L(c.waiver)} a year so the fee is waived` : c.fee && !c.relWaived ? `, and what it earns there beats the ${R(c.fee)} fee` : ''}.${c.status === 'paused' ? ' It is closed to new applicants, so this matters only if you already hold it.' : ''}` : '';
   const sameBank = live.filter(x => x.bank === c.bank && x.id !== c.id).sort((a, b) => a.name.localeCompare(b.name)).slice(0, 6);
   const lead = rows[0] && rows[0].k.id;
   const alike = lead ? live.filter(x => x.id !== c.id && x.bank !== c.bank && x.status !== 'paused' && bestOf[x.id][0] && bestOf[x.id][0].k.id === lead).sort((a, b) => bestOf[b.id][0].v - bestOf[a.id][0].v).slice(0, 4) : [];
-  const lnk = x => `<li><a href="${BASE + x.id}.html">${esc(x.name)}</a></li>`;
+  const lnk = x => `<li><a href="${BASE + x.id}">${esc(x.name)}</a></li>`;
   const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Card planner', item: SITE + '/creditcardplanner/' },
     { '@type': 'ListItem', position: 2, name: 'All cards', item: SITE + BASE },
@@ -86,10 +86,61 @@ ${sameBank.length ? `<h2>More ${esc(c.bank)} cards</h2><ul class="list">${sameBa
 }
 list.sort((a, b) => a.bank.localeCompare(b.bank) || a.name.localeCompare(b.name));
 fs.writeFileSync(path.join(outDir, 'index.html'), page('Every card in the VybeMoney planner | Indian credit cards', `${list.length} Indian credit cards with fees, waivers, forex charges and best categories, from the same data as the VybeMoney card planner.`, BASE,
-  `<nav><a href="/creditcardplanner/">Card planner</a></nav><h1>Every card in the planner</h1><p class="bank">${list.length} cards, from the same data the planner uses.</p><ul class="list">${list.map(c => `<li><a href="${BASE + c.id}.html">${esc(c.name)}</a> <span class="small">${esc(c.bank)}</span></li>`).join('')}</ul>`));
+  `<nav><a href="/creditcardplanner/">Card planner</a></nav><h1>Every card in the planner</h1><p class="bank">${list.length} cards, from the same data the planner uses.</p><ul class="list">${list.map(c => `<li><a href="${BASE + c.id}">${esc(c.name)}</a> <span class="small">${esc(c.bank)}</span></li>`).join('')}</ul>`));
+
+// OQ27 (Ankit, 12 Dec): search pages, "best card for Swiggy" and "best card for a Dubai trip", from the same engine as the planner.
+// Each ranks cards on one ₹10,000 purchase (or ₹1 lakh abroad) at the bank's own point value; fees are not deducted on one purchase.
+(() => {
+  const BB = '/creditcardplanner/best/', bDir = path.join(outDir, '..', 'best'); fs.mkdirSync(bDir, { recursive: true });
+  const zero = Object.fromEntries(CATS.map(k => [k.id, 0]));
+  const val = (c, cat, mer, amt) => { const s = Object.assign({}, st, { spend: Object.assign({}, zero, { [cat]: amt }), oneOff: true, merchant: mer || '__unlisted', portalOk: false }); const b = ENG.spendPlan(s, { [cat]: c.id }).by[cat]; const v = b.lines.reduce((a, l) => a + l.val, 0); return { v, via: (b.lines.find(l => l.val > 0 && l.t && l.t.via) || {}).t ? b.lines.find(l => l.val > 0 && l.t && l.t.via).t.via : '' }; };
+  const pool = CARDS.filter(c => !c.directoryOnly && (c.status === 'open' || c.status === 'gated'));
+  const rank = (cat, mer, amt) => pool.map(c => { let b = val(c, cat, mer, amt); if (mer) for (const n in c.r) { if (n === cat || !(c.r[n] || []).some(r => r.m && r.m.includes(mer))) continue; const x = val(c, n, mer, amt); if (x.v > b.v) b = x; } return { c, ...b }; }).filter(x => x.v > 0).sort((a, b) => b.v - a.v);
+  const checked = pool.map(c => c.checked).filter(Boolean).sort().pop();
+  const M = [
+    ['swiggy', 'Swiggy', 'swiggy', 'swiggy', 'Swiggy food delivery and Instamart'],
+    ['zomato', 'Zomato', 'zomato', 'zomato', 'Zomato orders'],
+    ['amazon', 'Amazon', 'amazon', 'amazon', 'Amazon shopping'],
+    ['flipkart', 'Flipkart', 'flipkart', 'flipkart', 'Flipkart shopping'],
+    ['myntra', 'Myntra', 'flipkart', 'myntra', 'Myntra fashion orders'],
+    ['nykaa', 'Nykaa', 'online', 'nykaa', 'Nykaa beauty orders'],
+    ['bookmyshow', 'BookMyShow', 'online', 'bookmyshow', 'movie and event tickets on BookMyShow'],
+    ['irctc', 'IRCTC train tickets', 'rail', 'irctc', 'IRCTC train tickets'],
+    ['fuel', 'fuel', 'fuel', '', 'petrol and diesel at the pump'],
+    ['utilities', 'electricity and utility bills', 'utilities', '', 'electricity, gas and water bills'],
+  ];
+  const D = [['dubai', 'a Dubai trip', 'ae'], ['thailand', 'a Thailand trip', 'th'], ['singapore', 'a Singapore trip', 'sg'], ['uk', 'a UK trip', 'gb'], ['usa', 'a USA trip', 'us']];
+  const all = M.map(m => [m[0], 'Best credit card for ' + m[1]]).concat(D.map(d => [d[0], 'Best credit card for ' + d[1]]));
+  const more = cur => `<h2>More</h2><ul class="list">${all.filter(a => a[0] !== cur).map(a => `<li><a href="${BB + a[0]}">${esc(a[1])}</a></li>`).join('')}</ul>`;
+  const gl = c => c.status === 'gated' ? ' <span class="small">(needs a banking relationship or invite)</span>' : '';
+  const tbl = (rows, amt, head) => `<table><thead><tr><th>#</th><th>Card</th><th class="v">${esc(head)}</th></tr></thead><tbody>${rows.map((x, i) => `<tr><td>${i + 1}</td><td><a href="${BASE + x.c.id}">${esc(x.c.name)}</a>${gl(x.c)}${x.via ? `<br><span class="small">${esc(x.via)}</span>` : ''}</td><td class="v">${R(x.v)}<br><span class="small">${pct(x.v / amt)}</span></td></tr>`).join('')}</tbody></table>`;
+  const cta = `<a class="cta" href="/creditcardplanner/">Find the best cards for all your spending</a><p class="small">Free, no sign-in, never asks for card numbers.</p>`;
+  const nav = t => `<nav><a href="/creditcardplanner/">Card planner</a> › <a href="${BB}">Best card for…</a> › ${esc(t)}</nav>`;
+  const ldFor = (title, url, rows) => ({ '@context': 'https://schema.org', '@graph': [{ '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Card planner', item: SITE + '/creditcardplanner/' }, { '@type': 'ListItem', position: 2, name: 'Best card for…', item: SITE + BB }, { '@type': 'ListItem', position: 3, name: title, item: SITE + url }] }, { '@type': 'ItemList', name: title, itemListElement: rows.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.c.name, url: SITE + BASE + x.c.id })) }] });
+  for (const [slug, nm, cat, mer, what] of M) {
+    const rows = rank(cat, mer, 1e4).slice(0, 7); if (!rows.length) continue;
+    const url = BB + slug, title = `Best credit card for ${nm} in India (${new Date(checked + 'T00:00:00Z').toLocaleDateString('en-IN', { month: 'short', year: 'numeric', timeZone: 'UTC' })})`;
+    const desc = `${rows[0].c.name} leads for ${what}: ${R(rows[0].v)} back on ₹10,000 (${pct(rows[0].v / 1e4)}). The top ${rows.length} cards, ranked from banks' own terms.`;
+    const body = `${nav(nm)}<h1>Best credit cards for ${esc(nm)}</h1><p>Ranked by what one ₹10,000 purchase of ${esc(what)} earns on each card, at the bank's own redemption value, paying directly with the card. Buying a brand voucher on your bank's rewards site first can earn more on some cards; the planner's Pay tab shows those routes. Annual fees are not taken off here, because one purchase does not decide a fee; the planner does that across your whole spending.</p>${tbl(rows, 1e4, 'Back on ₹10,000')}<h2>Before you pay</h2><ul><li>Most of these rates have a monthly cap. If you spend more than ₹10,000 a month here, the planner shows when each cap runs out and which card should take over.</li><li>Rates come from each bank's own pages, last checked ${dateTxt(checked)}. Confirm on the bank's page before a large payment.</li><li>Some Apply links pay us a referral fee; that never changes this ranking.</li></ul>${cta}${more(slug)}`;
+    fs.writeFileSync(path.join(bDir, slug + '.html'), page(title + ' | VybeMoney', desc, url, body, ldFor(title, url, rows)));
+    urls.push(url); lastmod[url] = checked;
+  }
+  for (const [slug, nm, iso] of D) {
+    const g = (TG || []).find(x => x.id === iso); if (!g) continue;
+    const rows = rank('intl', '', 1e5).slice(0, 7); if (!rows.length) continue;
+    const url = BB + slug, title = `Best credit card for ${nm} from India`;
+    const desc = `${rows[0].c.name} gives the most on spending in ${g.n}: about ${R(rows[0].v)} net on ₹1 lakh after the card's own markup. Plus how to pay in ${g.cur}.`;
+    const body = `${nav(nm)}<h1>Best credit cards for ${esc(nm)}</h1><p>Ranked by what ₹1 lakh spent in ${esc(g.n)} (in ${esc(g.cur)}) leaves you with on each card: rewards at the bank's own value, minus the card's foreign currency markup with GST.</p>${tbl(rows, 1e5, 'Net on ₹1 lakh')}<h2>Paying in ${esc(g.n)}</h2><ul>${[g.pay, g.cash, g.tax, g.tip ? 'Tipping: ' + g.tip : ''].filter(Boolean).map(x => `<li>${esc(x)}</li>`).join('')}</ul><ul><li>Always pay in ${esc(g.cur)}, not rupees: when a shop or ATM offers to charge in rupees, the conversion rate is usually worse than the card's markup.</li><li>Card rates last checked ${dateTxt(checked)}. The planner's trip guide also covers visas, lounges and the best card for flights and hotels.</li></ul>${cta}${more(slug)}`;
+    fs.writeFileSync(path.join(bDir, slug + '.html'), page(title + ' | VybeMoney', desc, url, body, ldFor(title, url, rows)));
+    urls.push(url); lastmod[url] = checked;
+  }
+  fs.writeFileSync(path.join(bDir, 'index.html'), page('Best credit card for each spend and trip | VybeMoney', 'Which credit card earns most on Swiggy, Amazon, IRCTC, fuel, bills and trips abroad, from the same data as the VybeMoney card planner.', BB, `<nav><a href="/creditcardplanner/">Card planner</a></nav><h1>Best credit card for…</h1><ul class="list">${all.map(a => `<li><a href="${BB + a[0]}">${esc(a[1])}</a></li>`).join('')}</ul>${cta}`));
+  urls.push(BB); lastmod[BB] = checked;
+  console.log('best pages', all.length);
+})();
 urls.unshift(BASE);
 const lm = Object.values(lastmod).sort(); if (lm.length) lastmod[BASE] = lm[lm.length - 1];
 // the site's own /sitemap.xml lists these pages (src/data/card-pages.ts)
 const tsOut = process.argv[4];
-if (tsOut) fs.writeFileSync(tsOut, `// Generated by planner-src/split/gen_cardpages.js from the card planner's data. Do not edit by hand.\n// One static page per card at /creditcardplanner/card/<id>.html (listed in the sitemap).\nexport const CARD_PAGE_PATHS: string[] = ${JSON.stringify(urls, null, 1)};\n// Each page's card check date, for the sitemap's lastmod.\nexport const CARD_PAGE_LASTMOD: Record<string, string> = ${JSON.stringify(lastmod, null, 1)};\n`);
+if (tsOut) fs.writeFileSync(tsOut, `// Generated by planner-src/split/gen_cardpages.js from the card planner's data. Do not edit by hand.\n// One static page per card at /creditcardplanner/card/<id> (file <id>.html; listed in the sitemap).\nexport const CARD_PAGE_PATHS: string[] = ${JSON.stringify(urls, null, 1)};\n// Each page's card check date, for the sitemap's lastmod.\nexport const CARD_PAGE_LASTMOD: Record<string, string> = ${JSON.stringify(lastmod, null, 1)};\n`);
 console.log('card pages', list.length);

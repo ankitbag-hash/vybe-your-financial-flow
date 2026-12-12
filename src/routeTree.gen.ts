@@ -18,6 +18,7 @@ import { Route as BudgetPlannerRouteImport } from './routes/budget-planner'
 import { Route as CalculatorsRouteImport } from './routes/calculators'
 import { Route as CoachRouteImport } from './routes/coach'
 import { Route as ConsultationRouteImport } from './routes/consultation'
+import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CreditCardsRouteImport } from './routes/credit-cards'
 import { Route as CreditcardplannerRouteImport } from './routes/creditcardplanner'
 import { Route as DecideRouteImport } from './routes/decide'
@@ -31,6 +32,7 @@ import { Route as MethodologyRouteImport } from './routes/methodology'
 import { Route as NetWorthCalculatorRouteImport } from './routes/net-worth-calculator'
 import { Route as PlanRouteImport } from './routes/plan'
 import { Route as PlaybooksRouteImport } from './routes/playbooks'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as RetirementCalculatorRouteImport } from './routes/retirement-calculator'
 import { Route as ScoreHistoryRouteImport } from './routes/score-history'
@@ -38,6 +40,7 @@ import { Route as SipCalculatorRouteImport } from './routes/sip-calculator'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as StoryRouteImport } from './routes/story'
 import { Route as TaxPlannerRouteImport } from './routes/tax-planner'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as UnsubscribeRouteImport } from './routes/unsubscribe'
 import { Route as VybeScoreRouteImport } from './routes/vybe-score'
 import { Route as WhatIfRouteImport } from './routes/what-if'
@@ -100,6 +103,11 @@ const CoachRoute = CoachRouteImport.update({
 const ConsultationRoute = ConsultationRouteImport.update({
   id: '/consultation',
   path: '/consultation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CreditCardsRoute = CreditCardsRouteImport.update({
@@ -167,6 +175,11 @@ const PlaybooksRoute = PlaybooksRouteImport.update({
   path: '/playbooks',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
@@ -200,6 +213,11 @@ const StoryRoute = StoryRouteImport.update({
 const TaxPlannerRoute = TaxPlannerRouteImport.update({
   id: '/tax-planner',
   path: '/tax-planner',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const UnsubscribeRoute = UnsubscribeRouteImport.update({
@@ -314,6 +332,7 @@ export interface FileRoutesByFullPath {
   '/calculators': typeof CalculatorsRoute
   '/coach': typeof CoachRoute
   '/consultation': typeof ConsultationRoute
+  '/contact': typeof ContactRoute
   '/credit-cards': typeof CreditCardsRoute
   '/creditcardplanner': typeof CreditcardplannerRoute
   '/decide': typeof DecideRoute
@@ -327,6 +346,7 @@ export interface FileRoutesByFullPath {
   '/net-worth-calculator': typeof NetWorthCalculatorRoute
   '/plan': typeof PlanRoute
   '/playbooks': typeof PlaybooksRoute
+  '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/retirement-calculator': typeof RetirementCalculatorRoute
   '/score-history': typeof ScoreHistoryRoute
@@ -334,6 +354,7 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/story': typeof StoryRoute
   '/tax-planner': typeof TaxPlannerRoute
+  '/terms': typeof TermsRoute
   '/unsubscribe': typeof UnsubscribeRoute
   '/vybe-score': typeof VybeScoreRoute
   '/what-if': typeof WhatIfRoute
@@ -363,6 +384,7 @@ export interface FileRoutesByTo {
   '/calculators': typeof CalculatorsRoute
   '/coach': typeof CoachRoute
   '/consultation': typeof ConsultationRoute
+  '/contact': typeof ContactRoute
   '/credit-cards': typeof CreditCardsRoute
   '/creditcardplanner': typeof CreditcardplannerRoute
   '/decide': typeof DecideRoute
@@ -376,6 +398,7 @@ export interface FileRoutesByTo {
   '/net-worth-calculator': typeof NetWorthCalculatorRoute
   '/plan': typeof PlanRoute
   '/playbooks': typeof PlaybooksRoute
+  '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/retirement-calculator': typeof RetirementCalculatorRoute
   '/score-history': typeof ScoreHistoryRoute
@@ -383,6 +406,7 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/story': typeof StoryRoute
   '/tax-planner': typeof TaxPlannerRoute
+  '/terms': typeof TermsRoute
   '/unsubscribe': typeof UnsubscribeRoute
   '/vybe-score': typeof VybeScoreRoute
   '/what-if': typeof WhatIfRoute
@@ -414,6 +438,7 @@ export interface FileRoutesById {
   '/calculators': typeof CalculatorsRoute
   '/coach': typeof CoachRoute
   '/consultation': typeof ConsultationRoute
+  '/contact': typeof ContactRoute
   '/credit-cards': typeof CreditCardsRoute
   '/creditcardplanner': typeof CreditcardplannerRoute
   '/decide': typeof DecideRoute
@@ -427,6 +452,7 @@ export interface FileRoutesById {
   '/net-worth-calculator': typeof NetWorthCalculatorRoute
   '/plan': typeof PlanRoute
   '/playbooks': typeof PlaybooksRoute
+  '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/retirement-calculator': typeof RetirementCalculatorRoute
   '/score-history': typeof ScoreHistoryRoute
@@ -434,6 +460,7 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/story': typeof StoryRoute
   '/tax-planner': typeof TaxPlannerRoute
+  '/terms': typeof TermsRoute
   '/unsubscribe': typeof UnsubscribeRoute
   '/vybe-score': typeof VybeScoreRoute
   '/what-if': typeof WhatIfRoute
@@ -465,6 +492,7 @@ export interface FileRouteTypes {
     | '/calculators'
     | '/coach'
     | '/consultation'
+    | '/contact'
     | '/credit-cards'
     | '/creditcardplanner'
     | '/decide'
@@ -478,6 +506,7 @@ export interface FileRouteTypes {
     | '/net-worth-calculator'
     | '/plan'
     | '/playbooks'
+    | '/privacy'
     | '/reset-password'
     | '/retirement-calculator'
     | '/score-history'
@@ -485,6 +514,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/story'
     | '/tax-planner'
+    | '/terms'
     | '/unsubscribe'
     | '/vybe-score'
     | '/what-if'
@@ -514,6 +544,7 @@ export interface FileRouteTypes {
     | '/calculators'
     | '/coach'
     | '/consultation'
+    | '/contact'
     | '/credit-cards'
     | '/creditcardplanner'
     | '/decide'
@@ -527,6 +558,7 @@ export interface FileRouteTypes {
     | '/net-worth-calculator'
     | '/plan'
     | '/playbooks'
+    | '/privacy'
     | '/reset-password'
     | '/retirement-calculator'
     | '/score-history'
@@ -534,6 +566,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/story'
     | '/tax-planner'
+    | '/terms'
     | '/unsubscribe'
     | '/vybe-score'
     | '/what-if'
@@ -564,6 +597,7 @@ export interface FileRouteTypes {
     | '/calculators'
     | '/coach'
     | '/consultation'
+    | '/contact'
     | '/credit-cards'
     | '/creditcardplanner'
     | '/decide'
@@ -577,6 +611,7 @@ export interface FileRouteTypes {
     | '/net-worth-calculator'
     | '/plan'
     | '/playbooks'
+    | '/privacy'
     | '/reset-password'
     | '/retirement-calculator'
     | '/score-history'
@@ -584,6 +619,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/story'
     | '/tax-planner'
+    | '/terms'
     | '/unsubscribe'
     | '/vybe-score'
     | '/what-if'
@@ -615,6 +651,7 @@ export interface RootRouteChildren {
   CalculatorsRoute: typeof CalculatorsRoute
   CoachRoute: typeof CoachRoute
   ConsultationRoute: typeof ConsultationRoute
+  ContactRoute: typeof ContactRoute
   CreditCardsRoute: typeof CreditCardsRoute
   CreditcardplannerRoute: typeof CreditcardplannerRoute
   DecideRoute: typeof DecideRoute
@@ -628,6 +665,7 @@ export interface RootRouteChildren {
   NetWorthCalculatorRoute: typeof NetWorthCalculatorRoute
   PlanRoute: typeof PlanRoute
   PlaybooksRoute: typeof PlaybooksRoute
+  PrivacyRoute: typeof PrivacyRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   RetirementCalculatorRoute: typeof RetirementCalculatorRoute
   ScoreHistoryRoute: typeof ScoreHistoryRoute
@@ -635,6 +673,7 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   StoryRoute: typeof StoryRoute
   TaxPlannerRoute: typeof TaxPlannerRoute
+  TermsRoute: typeof TermsRoute
   UnsubscribeRoute: typeof UnsubscribeRoute
   VybeScoreRoute: typeof VybeScoreRoute
   WhatIfRoute: typeof WhatIfRoute
@@ -716,6 +755,13 @@ declare module '@tanstack/react-router' {
       path: '/consultation'
       fullPath: '/consultation'
       preLoaderRoute: typeof ConsultationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/credit-cards': {
@@ -809,6 +855,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PlaybooksRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/reset-password': {
       id: '/reset-password'
       path: '/reset-password'
@@ -856,6 +909,13 @@ declare module '@tanstack/react-router' {
       path: '/tax-planner'
       fullPath: '/tax-planner'
       preLoaderRoute: typeof TaxPlannerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/unsubscribe': {
@@ -1019,6 +1079,7 @@ const rootRouteChildren: RootRouteChildren = {
   CalculatorsRoute: CalculatorsRoute,
   CoachRoute: CoachRoute,
   ConsultationRoute: ConsultationRoute,
+  ContactRoute: ContactRoute,
   CreditCardsRoute: CreditCardsRoute,
   CreditcardplannerRoute: CreditcardplannerRoute,
   DecideRoute: DecideRoute,
@@ -1032,6 +1093,7 @@ const rootRouteChildren: RootRouteChildren = {
   NetWorthCalculatorRoute: NetWorthCalculatorRoute,
   PlanRoute: PlanRoute,
   PlaybooksRoute: PlaybooksRoute,
+  PrivacyRoute: PrivacyRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   RetirementCalculatorRoute: RetirementCalculatorRoute,
   ScoreHistoryRoute: ScoreHistoryRoute,
@@ -1039,6 +1101,7 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   StoryRoute: StoryRoute,
   TaxPlannerRoute: TaxPlannerRoute,
+  TermsRoute: TermsRoute,
   UnsubscribeRoute: UnsubscribeRoute,
   VybeScoreRoute: VybeScoreRoute,
   WhatIfRoute: WhatIfRoute,

@@ -37,7 +37,7 @@ const POINTS: { q: string; a: string }[] = [
   },
   {
     q: "Your numbers stay on your device.",
-    a: "The planner saves to your browser's local storage. If you sign in, it syncs encrypted so it follows you across devices — we see your email, never your figures.",
+    a: "The planner saves to your browser's local storage. If you sign in, it is also saved to your account so it follows you across devices. We never sell it, share it or use it to call you.",
   },
   {
     q: "We don't sell leads.",
@@ -74,7 +74,7 @@ function WhyPage() {
         </div>
 
         <p className="mt-10 text-ink-soft leading-relaxed">
-          If you want the technical detail — what's stored, where, and how it's encrypted — that's written out
+          If you want the technical detail — what's stored and where — that's written out
           in full on{" "}
           <Link to="/how-your-data-is-stored" className="text-sage underline underline-offset-4">
             how your data is stored

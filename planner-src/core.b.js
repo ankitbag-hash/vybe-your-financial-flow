@@ -8565,6 +8565,26 @@ CARDS.push({
   source: "https://webassets.rbl.bank.in/document/credit-cards/tnc-lumiere-credit-card.pdf", checked: "2026-12-08"
  });
 })();
+
+/* D17 (Ankit, 12 Dec 2026): OneCard. Earn from OneCard's reward terms as published by SBM Bank (one of its issuers):
+   1 point per ₹50 on regular purchases, 5X on the month's top two categories when spends span at least three.
+   Points are worth ₹0.10 (pay with points in the app). The 5X moves with your spending each month, so the planner
+   counts the base 0.2% and says what the 5X can add. */
+(() => {
+ const b = { r: .2, via: "1 point per ₹50 (0.2%); 5X on your top two categories each month is not counted" };
+ const cats = [ "amazon", "flipkart", "online", "electronics", "swiggy", "zomato", "dining", "grocery", "telecom", "offline", "medical", "transport", "subscriptions", "flights", "hotels", "rail", "jewel", "utilities", "insurance" ];
+ const r = {};
+ cats.forEach((c => { r[c] = [ Object.assign({}, b) ]; }));
+ r.intl = [ { r: .2, fx: 1, via: "1 point per ₹50 abroad; markup 1% + GST" } ];
+ CARDS.push({
+  id: "onecard", name: "OneCard", short: "OneCard", bank: "OneCard", cur: "cash", fee: 0, status: "open", a: "#2b2b2b", b: "#0a0a0a", fx: 1.18,
+  r: r,
+  intlSrc: "issuer",
+  perks: "Lifetime free metal card; 1% + GST markup abroad; 1% fuel surcharge waiver up to ₹400 a month; issued with partner banks (SBM, BOBCARD, Federal, South Indian, CSB, Indian Bank)",
+  notes: [ "1 reward point per ₹50 on regular purchases, worth ₹0.10 each: 0.2%. Points never expire and pay for purchases in the app.", "5X: when a month's spends span at least three categories, your top two categories earn 5 points per ₹50 (1%). Which two depends on your month, so the planner counts only the base 0.2%; on your two biggest categories it can be up to 0.8% more.", "Fuel, rent, education and government payments are assumed to earn nothing (the usual exclusions; the published terms do not list them).", "Low 1% + GST markup abroad makes it a cheap backup card for foreign spends." ],
+  source: "https://www.sbm.bank.in/pdf/notice-board/RP-details.pdf", checked: "2026-12-12"
+ });
+})();
 const DIRECTORY = [];
 
 (() => {

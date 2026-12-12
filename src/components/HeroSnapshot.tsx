@@ -340,7 +340,7 @@ export function HeroSnapshot() {
             </a>
           </div>
           <p className="mt-4 text-[11px] text-ink-soft">
-            🔒 Encrypted on your device — we see your email, never your numbers.
+            🔒 Saved in your browser. Sign in only if you want it on your other devices.
           </p>
         </div>
 

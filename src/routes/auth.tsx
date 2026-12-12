@@ -128,7 +128,7 @@ function AuthPage() {
             {isCardPlanner ? 'Sign in to save your card planner to your VybeMoney account and use it on any device.' : 'Sign in with Google to keep your plan on all your devices.'}
           </p>
           <p className="mt-2 text-xs text-ink-soft leading-relaxed max-w-sm mx-auto">
-            {isCardPlanner ? 'Your cards, spends, reminders, vouchers and settings are saved to your account, where only you can read them. We never ask for card numbers.' : "🔒 Your financial details are encrypted on this device before they're stored. We hold your email — never your numbers."}
+            {isCardPlanner ? 'Your cards, spends, reminders, vouchers and settings are saved to your account, where only you can read them. We never ask for card numbers.' : "🔒 Signing in saves your plan to your account so it follows you across devices. It is kept private to you, and we never ask for bank logins."}
           </p>
         </div>
 

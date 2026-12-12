@@ -65,13 +65,15 @@ function AccountPage() {
 
   async function wipeCloudData() {
     if (!userId) return;
-    if (!confirm("Delete all your cloud-synced planner data, including your card planner? This can't be undone.")) return;
-    const { error } = await supabase.from("planner_state").delete().eq("user_id", userId);
-    if (error) return toast.error(error.message);
-    const { error: cardError } = await supabase.from("card_planner_state").delete().eq("user_id", userId);
-    if (cardError) return toast.error(cardError.message);
+    if (!confirm("Delete everything saved to your account: your plan, card planner, monthly snapshots, score history, Ask chats and email settings? This can't be undone.")) return;
+    // 12 Dec (privacy page): remove every table that holds this person's data; each one allows owners to delete their own rows
+    const tables = ["planner_state", "card_planner_state", "monthly_financial_snapshots", "score_history", "ask_messages", "ask_threads", "digest_optins"] as const;
+    for (const t of tables) {
+      const { error } = await supabase.from(t).delete().eq("user_id", userId);
+      if (error) return toast.error(`Could not delete ${t.replace(/_/g, " ")}: ${error.message}`);
+    }
     resetAll();
-    toast.success("Cloud data cleared");
+    toast.success("Everything saved to your account is deleted. To close the sign-in itself, email contact@vybemoney.co.in.");
   }
 
   return (
@@ -135,7 +137,7 @@ function AccountPage() {
               onClick={wipeCloudData}
               className="rounded-lg border border-terracotta/40 text-terracotta px-4 py-2 text-sm hover:bg-terracotta/10 transition"
             >
-              Delete my planner data, including my card planner
+              Delete everything saved to my account
             </button>
           </div>
         </div>
