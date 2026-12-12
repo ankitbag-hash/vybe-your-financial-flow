@@ -10,7 +10,7 @@ const rs = t => +((/[−-]?₹([\d,]+)/.exec(t) || [, '0'])[1].replace(/,/g, '')
   const { CARDS } = new Function('const VM_TODAY="2027-03-01";' + src + ';return {CARDS};')();
   const m = CARDS.find(c => c.id === 'icicimmt'), r = CARDS.find(c => c.id === 'rupaycb');
   ok('MakeMyTrip ICICI: 0% forex, UPI 1%, myCash expiry stated', m.fx === 0 && m.upi === 1 && m.r.upi[0].r === 1 && /expires 2 years/.test(m.perks), JSON.stringify({ fx: m.fx, upi: m.upi, perks: m.perks }));
-  ok('RuPay Cashback: 0% forex still applies in March 2027 (offer assumed to continue)', r.fx === 0 && !r.dated, r.fx); }
+  ok('RuPay Cashback: 0% forex ends 31 Jan 2027 (E3, 12 Dec)', r.dated && r.dated[0].from === '2027-02-01' && r.dated[0].set.fx === 4.13, JSON.stringify(r.dated)); }
 (async () => {
   const b = await chromium.launch(); const errs = [];
   const fresh = async (st, vp) => { const c = await b.newContext({ viewport: vp || { width: 390, height: 844 } }); const p = await c.newPage(); p.on('pageerror', e => errs.push(e.message)); if (st) await p.addInitScript(`if(!sessionStorage.x){sessionStorage.x=1;localStorage.setItem('four-card-ledger.v1',${JSON.stringify(JSON.stringify(st))})}`); return { c, p }; };

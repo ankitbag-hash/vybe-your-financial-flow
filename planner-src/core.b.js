@@ -3004,6 +3004,14 @@ const CARDS = [ {
  a: "#4d2c6d",
  b: "#1a0f2a",
  fx: 0,
+ // E3 (Ankit, 12 Dec: "RuPay Cashback you can restrict"): the 0% offer ends on its stated date
+ dated: [ {
+  from: "2027-02-01",
+  set: {
+   fx: 4.13
+  },
+  why: "HSBC's 0% forex markup offer ends on 31 Jan 2027 (HSBC page, checked 4 Dec 2026); the usual 3.5% + GST is assumed after that."
+ } ],
  pools: {
   RC: {
    cap: 400,
@@ -6685,7 +6693,7 @@ CARDS.push({
  a: "#711c44",
  b: "#210e1a",
  fx: 4.13,
- r: Object.assign(base(2, "4 EDGE Reward Points per ₹200", [ "flights", "hotels", "amazon", "flipkart", "online", "electronics", "swiggy", "zomato", "dining", "grocery", "offline", "medical", "transport", "subscriptions", "telecom" ]), {
+ r: Object.assign(base(2, "4 EDGE Reward Points per ₹200", [ "flights", "hotels", "amazon", "flipkart", "online", "electronics", "swiggy", "zomato", "dining", "grocery", "offline", "medical", "transport", "subscriptions" ]), {
   intl: [ {
    r: 2,
    fx: 1,
@@ -8585,6 +8593,10 @@ CARDS.push({
   source: "https://www.sbm.bank.in/pdf/notice-board/RP-details.pdf", checked: "2026-12-12"
  });
 })();
+/* E5 (Ankit, 12 Dec): cards issued as Visa/Mastercard or RuPay earn on UPI only in the RuPay version. Their UPI rules need
+   the planner's "this card is RuPay" answer (opts.rupay_<id>); without it, no UPI rewards are counted. */
+const DUAL_NET = [ "millennia", "auixigo", "pixelplay", "pixelgo" ];
+DUAL_NET.forEach((id => { const c = CARDS.find((x => x.id === id)); c && (c.r.upi || []).forEach((r => { r.opt = "rupay_" + id; })); }));
 const DIRECTORY = [];
 
 (() => {
@@ -13099,6 +13111,19 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
     }
    }
   }
+  // 12 Dec (E9 invariant): a milestone the router chases can pull spend away from better cards and leave the set worse
+  // than without that card (Ixigo AU added to Regalia Gold + Amazon Pay). Also try each milestone card without its
+  // milestone push and keep the higher yearly result, so adding a card never lowers the plan.
+  if (n.length > 1 && r !== 0 && r !== 1) for (const p of n) {
+   if (!(CARDS[p].ms && CARDS[p].ms.length)) continue;
+   const keep = x => !(x.ci === p && x.bonus);
+   const q = N(e, a, a.T1.filter(keep), n, t, i, 1, r, o, z);
+   q.net > l.net + .5 && (l = q);
+   if (s) {
+    const q2 = N(e, a, a.T2.filter(keep), n, t, i, 2, r, o, z);
+    q2.net > l.net + .5 && (l = q2);
+   }
+  }
   return l.unc = IK < 0 ? 0 : 12 * Math.max(0, l.A.rem[IK]) * DEF, l;
  }
  const BN = (...x) => {
@@ -15703,3 +15728,6 @@ const TG_NET = [ [ "vinf", "Visa Infinite" ], [ "vsig", "Visa Signature" ], [ "v
   /each (?:calendar )?quarter with/.test(m.label || "") && /all four quarters/.test(m.label || "") && !m.q && (m.q = m.at / 4);
  }))));
 })();
+/* E8 (Ankit, 12 Dec): a card with no rule for spending abroad still charges its markup there, so a wallet of such cards
+   shows the same cost as any other (Kiwi alone used to show spends abroad as free). */
+CARDS.forEach((c => { !c.directoryOnly && c.r && !(c.r.intl && c.r.intl.length) && null != c.fx && (c.r.intl = [ { r: 0, fx: 1, via: "No rewards abroad; " + (+c.fx).toFixed(2).replace(/\.?0+$/, "") + "% markup with GST" } ]); }));

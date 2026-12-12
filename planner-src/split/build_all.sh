@@ -3,6 +3,8 @@
 set -e
 cd "$(dirname "$0")/.."
 node --check core.b.js && node --check ui.b.js && node --check split/boot.js
+# E9 (12 Dec): engine invariants and dated rules are a release gate
+node tests/invariants_tests.js > /tmp/invariants.log || { cat /tmp/invariants.log; echo "engine invariants failed"; exit 1; }
 node split/build.js
 npx terser out/engine.client.src.js -c passes=2 -m -o out/engine.client.js
 npx terser out/engine.full.js -c -m -o out/engine.full.min.js
@@ -10,7 +12,7 @@ npx terser ui.b.js -c -m -o out/ui.min.js
 npx terser split/boot.js -c -m -o out/boot.min.js
 python3 - <<'PY'
 import json,hashlib,os,datetime
-V='2026-12-12.1'
+V='2026-12-12.2'
 s=open('shell.html',encoding='utf8').read()
 boot=open('out/boot.min.js',encoding='utf8').read().strip()
 tags='<script id="core">/*CORE*/</script>\n<script>/*UI*/</script>'
