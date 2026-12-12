@@ -17,11 +17,12 @@ const C = id => CARDS.find(c => c.id === id);
   const f0 = val('tataneu', { flights: 20000 }), f1 = val('tataneu', { flights: 20000 }, { neupass: true });
   t('D4 NeuPass adds nothing on flights (Air India excluded)', Math.abs(f1 - f0) < 1, { f0, f1 });
   t('D4 switch is named as Ankit asked', C('tataneu').optSwitch && C('tataneu').optSwitch.t === 'NeuPass / Tata Neu Rewards membership active'); }
-// D5
+// D5 / D12: IDFC app travel bonus from the Rewards Gallery (lower of IDFC's two figures for Mayura)
 { const r = C('mayura').r.hotels[0], f = C('mayura').r.flights[0];
-  t('D5 Mayura hotels 55 points per ₹150 in the app, not 60', Math.abs(r.r - 55 / 1.5) < .01 && r.pt === 1, r);
-  t('D5 Mayura flights 35 points per ₹150 in the app', Math.abs(f.r - 35 / 1.5) < .01 && f.pt === 1, f);
-  t('D5 bonus pool capped at 15,000 a month', C('mayura').pools.MB.cap === 15000); }
+  t('D5 Mayura hotels 35 points per ₹150 in the app (30 bonus + 5), not 55 or 60', Math.abs(r.r - 35 / 1.5) < .01 && r.pt === 1, r);
+  t('D5 Mayura flights 20 points per ₹150 in the app', Math.abs(f.r - 20 / 1.5) < .01 && f.pt === 1, f);
+  t('D5 bonus pool capped at 15,000 a month', C('mayura').pools.APB.cap === 15000);
+  t('D12 app bonus on WOW!, WOW! Black, Ashva, Select, Wealth, Power+', ['idfcwow', 'wowblack', 'ashva', 'idfcselect', 'idfcwealth', 'powerplus'].every(id => C(id).r.hotels[0].pt === 1 && C(id).pools.APB)); }
 // D6
 { const e = val('liveplus', { electronics: 10000 }), a = val('liveplus', { amazon: 10000 });
   t('D6 Live+ electronics earns 10% within the ₹1,200 cap; Amazon stays 1.5%', e > a * 3, { e, a });
@@ -37,4 +38,13 @@ t('D7 old Swiggy HDFC is retired from lists', C('swiggy').retired === 1 && C('sw
 // D15 / D23
 t('D15 Sapphiro transport cap note', C('icicisapphiro').notes.some(n => /₹20,000 a month/.test(n)));
 t('D23 ICICI 15 Dec notes', ['emeralde', 'icicirubyx', 'icicicoral', 'epm'].every(id => C(id).notes.some(n => /15 Dec 2026/.test(n))));
+// E11: the category breakdown adds up to the card totals (two Report B style profiles: Ashva points, Tiger abroad)
+{ let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, ids = CARDS.filter(c => !c.directoryOnly && c.status === 'open').map(c => c.id);
+  for (let k = 0; k <= 325; k++) {
+    const sp = {}; CATS.forEach(c => sp[c.id] = rnd() < .35 ? Math.round(rnd() * 40000 / 500) * 500 : 0);
+    const held = []; const nh = Math.floor(rnd() * 5); for (let i = 0; i < nh; i++) held.push(ids[Math.floor(rnd() * ids.length)]);
+    if (k !== 4 && k !== 325) continue;
+    const s = Object.assign(JSON.parse(JSON.stringify(base)), { held: [...new Set(held)], spend: sp, gates: {}, mode: 'around', max: 4 });
+    const b = ENG.optimise(s).best, cs = b.cats.reduce((a, c) => a + c.value, 0), es = b.per.reduce((a, p) => a + p.earn, 0);
+    t('E11 categories add up to card earnings (profile ' + k + ')', Math.abs(cs - es) < 50, { cs: Math.round(cs), es: Math.round(es), ids: b.ids }); } }
 console.log(`${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

@@ -4112,16 +4112,17 @@
  }));
  // S10 (8 Dec): UPI on RuPay cards: best rate, and how much UPI spend the cap covers (from the card's own pool caps)
  const upiInfo = c => {
-  if (!c || !c.upi || c.directoryOnly) return null;
-  const rs = (ENG.rulesFor(c, "upi") || []).filter((e => e.r > 0)).sort(((e, t) => t.r - e.r)), b = rs[0];
+  // L18 (12 Dec): only cards whose terms carry a checked date show a UPI line, and points are shown in rupees
+  if (!c || !c.upi || c.directoryOnly || !c.checked) return null;
+  const rs = (ENG.rulesFor(c, "upi") || []).filter((e => e.r > 0)).sort(((e, t) => t.r - e.r)), b = rs[0], pv = "cash" === c.cur ? 1 : CUR[c.cur] && CUR[c.cur].simple || 1;
   if (!b) return { r: 0, t: "UPI: no rewards" };
   let cap = 1 / 0, sh = !1;
   Object.entries(b.p || {}).forEach((([k, v]) => {
    const P = c.pools && c.pools[k];
    P && P.cap && v > 0 && (cap = Math.min(cap, P.cap / v * 100), sh = sh || CATS.some((e => "upi" !== e.id && (ENG.rulesFor(c, e.id) || []).some((e => e.p && e.p[k])))));
   }));
-  const rt = +b.r.toFixed(2) + "%";
-  return { r: b.r, t: isFinite(cap) ? sh ? `UPI: ${rt} back; the monthly cap is shared with other spends` : `UPI: ${rt} back on up to ${s(cap)} a month` : `UPI: ${rt} back` };
+  const rt = +(b.r * pv).toFixed(2) + "%";
+  return { r: b.r * pv, cap: isFinite(cap) && !sh ? cap : 0, t: isFinite(cap) ? sh ? `UPI: ${rt} back; the monthly cap is shared with other spends` : `UPI: ${rt} back on up to ${s(cap)} a month` : `UPI: ${rt} back` };
  }, upiTag = c => {
   const i = upiInfo(c);
   return i ? `<small class="upi-t">${l(i.t)}</small>` : "";
@@ -4329,7 +4330,7 @@
    }))) : V.best.per.map((e => ({
     c: e.c,
     g: e.marg,
-    t: "Anchor" === e.role.role ? "Main card" : e.role.role
+    t: "Anchor" === e.role.role ? "Your main card" : e.role.role + " card"
    }))), a.length ? `<div class="sheet"><div class="between"><h2 class="h3">${k.held.length ? "Cards worth getting" : "Best cards for your spend"}</h2><span class="small">After fees, a year</span></div><p class="sub">Judged on your whole spend, after card fees and spending bonuses, ${l(se())}. ${a.some((e => xs(e.c))) ? "Some cards have an Apply link inside; we may earn a referral fee, and it never changes the ranking." : ""}</p><div class="opts" style="margin-top:12px">${a.map((e => `<button class="opt" type="button" data-card="${e.c.id}"><span>${D(e.c)}</span><span class="ot"><b>${l(e.c.name)}</b><small>${l(e.t)}; ${e.c.fee ? e.c.relWaived ? "fee waived for the relationship" : "fee ₹" + o(e.c.fee) + " + GST" : "no fee"}</small>${be(e.c)}</span><span class="ov"><b class="num">${n(e.g)}</b> <small>a year</small></span></button>`)).join("")}</div></div>` : "";
   }(3)}\n  ${y}\n  ${k.held.length ? "" : `<div class="sheet segs"><h2 class="h3">Start from someone like you</h2><div class="chips" style="margin-top:12px">${Xt.map((([e, t]) => `<button class="chip" type="button" data-seg="${e}">${l(t)}</button>`)).join("")}</div><p class="small" style="margin:8px 0 0">Fills in typical spends you can change.</p></div>`}\n  <div class="search" role="search">${M("search", "s-ic")}<input id="q" type="search" placeholder="Search cards, spends or airlines" autocomplete="off" spellcheck="false" aria-label="Search cards, spends and transfer partners" enterkeyhint="search"><div class="q-res" id="qRes" role="region" aria-label="Search results" aria-live="polite" hidden></div></div>\n  <div class="cats" role="group" aria-label="Spend categories">${b}</div>\n  <div class="sec-h"><h2>Easy ways to use points</h2><button class="more" type="button" data-go="travel" data-gosub="${$t() ? "fly" : "guide"}">See all</button></div>\n  <div class="feat">${g}</div>\n  <div class="sec-h"><h2>Live this month</h2><button class="more" type="button" data-go="pay" data-gosub="deals">All offers</button></div>\n  <div class="sheet"><div class="live">${$}</div></div>\n  ${x ? `<div class="sec-h"><h2>Coming up</h2><button class="more" type="button" data-go="plan" data-gosub="implement">What to do next</button></div><div class="sheet">${x}</div>` : ""}`, 
   t.insertAdjacentHTML("beforeend", `<details class="sheet faq"><summary><b>Common questions</b></summary>${ul.map((([e, t]) => `<div class="faq-q"><b>${l(e)}</b><p>${l(t)}</p></div>`)).join("")}</details>`), 
@@ -5550,7 +5551,7 @@
   if (V.local) return void (a.innerHTML = lastOk ? '<div class="sheet gc-wait" role="status"><h2 class="h3">Working out the best cards for you…</h2><p class="sub">This takes a few seconds. Your own cards are already on Home, Pay and My cards.</p></div>' : '<div class="sheet gc-wait" role="status"><h2 class="h3">The best cards could not be worked out just now</h2><p class="sub">Your own cards still work everywhere else. <button class="linkbtn" type="button" data-vm-retry>Try again</button></p></div>');
   if (!CATS.some((e => fe(e.id) > 0))) return void (a.innerHTML = `<div class="sheet gc-cold"><h2 class="h3">See the best cards for your spending</h2><p class="sub">Three quick questions: your cards, rough spending and how you use points. Rough numbers are fine.</p><button class="btn gc-cta" type="button" data-wizard>Find my best cards (about a minute)</button><details class="gc-quick"><summary>Or just pick a monthly spend</summary><p class="small" style="margin:8px 0 0">See the best cards for a typical mix at that level. Open-to-apply cards only.</p>${tierChips()}</details></div>`);
   t.per.forEach((e => {
-   e.label = e.yrSpend < 1 ? "Not needed" : "Anchor" === e.role.role ? "Main card" : e.role.role;
+   e.label = e.yrSpend < 1 ? "Not needed" : "Anchor" === e.role.role ? "Your main card" : e.role.role + " card";
   }));
   const o = t.per.slice().reverse().map(((e, t) => {
    const a = e.c, s = e.yrSpend > 0 ? i(e.yrSpend / 12) + " a month goes on this card" : "Not needed for your spending";
@@ -5629,12 +5630,12 @@
   }, B = e => `<div class="tbl-wrap" tabindex="0"><table class="tbl opt-t"><thead><tr><th>What to do</th><th>What you get</th><th class="r">Fee a year</th><th class="r">You gain a year</th><th class="r"><span class="vh">Action</span></th></tr></thead><tbody>${e.map(L).join("")}</tbody></table></div>`, R = `<div class="sheet" id="optSheet">\n    <h2 class="h3">Your options</h2>\n    <p class="sub">${C.held ? "Each change compared with the cards you have today, after fees." : "Compared with the cards above, after fees. Add the cards you have to see what to add, swap or drop."}</p>\n    ${C.moves.length ? B(C.moves) : C.held ? '<p class="empty">You don\'t need another card: no single add or swap gains more than ₹500 a year.</p>' : ""}\n    ${C.tops.length ? '<div class="h4 sp">Spend a little more to unlock a bonus</div>' + B(C.tops) : ""}\n    ${C.drops.length ? '<div class="h4 sp">Cards that cost more than they give</div>' + B(C.drops) : ""}\n    ${C.gated.length ? '<div class="h4 sp">Premium cards, if you qualify</div><p class="sub">These need a bank relationship or an invite. <button class="linkbtn" type="button" data-eligopen>Check if you may qualify</button></p>' + B(C.gated) : ""}\n  </div>`;
   let O = "";
   if (V.ret) {
-   const e = V.ret.p, t = `<div class="switch"><div class="t">I meet the ₹1 crore average annual HDFC Retail Liability Value test<small>HDFC’s FAQ defines this as average balances across savings, current and fixed-deposit accounts.</small></div><button class="tog" type="button" role="switch" data-hdfcrel aria-checked="${!!k.hdfcRel}" aria-label="I meet the ₹1 crore average annual HDFC Retail Liability Value test"></button></div>`;
+   const e = V.ret.p, t = `<div class="switch"><div class="t">I keep about ₹1 crore on average with HDFC<small>Savings, current and fixed deposits together, averaged over the year (HDFC calls this Retail Liability Value).</small></div><button class="tog" type="button" role="switch" data-hdfcrel aria-checked="${!!k.hdfcRel}" aria-label="I keep about ₹1 crore on average with HDFC"></button></div>`;
    let a;
-   if (k.hdfcRel) a = '<p class="p">You marked that you meet the ₹1 crore average annual Retail Liability Value test. This clears the relationship-value route described in HDFC’s Oct 2025 FAQ. Confirm your current eligibility with HDFC.</p>'; else {
+   if (k.hdfcRel) a = '<p class="p">You said you keep about ₹1 crore on average with HDFC, which HDFC accepts in place of the spend test (Oct 2025 FAQ). Check with HDFC that this still applies to you.</p>'; else {
     const t = e.moves.slice(0, 5).map(((e, t) => `${X(e.cat)} (${s(e.amt)}${t ? "" : " a month"})`));
     e.moves.length > 5 && t.push(`${e.moves.length - 5} smaller ${e.moves.length - 5 == 1 ? "category" : "categories"}`), 
-    a = `<p class="p">HDFC’s Oct 2025 FAQ describes continued-use criteria of ₹18 lakh on Infinia including add-ons, or ₹1 crore average annual Retail Liability Value, measured January–December. The routing above estimates ${i(e.have)} a year through Infinia, ${i(e.target - e.have)} short. Check the bank’s current communication for your card.</p>` + (e.feasible ? `<p class="p">Cheapest fix: move ${l(ee(t))} to Infinia. That costs ${s(e.cost)} a year ${A}, so this stack makes ${s(e.net)} with the card kept.${V.ret.win ? ` On that basis ${l(V.ret.win.a.cards.map((e => e.short)).join(" + "))} edges ahead at ${s(V.ret.win.pnet)}.` : ""}</p>` : `<p class="p">Even with every eligible rupee it reaches ${i(e.newHave)} a year. Keeping it needs more eligible Infinia spend or the ₹1 crore average annual Retail Liability Value test; otherwise weigh a downgrade against what Infinia adds.</p>`) + '<p class="small" style="margin:8px 0 0">Spend since 1 April counts; your HDFC statement shows the year-to-date total.</p>';
+    a = `<p class="p">To keep Infinia, HDFC’s Oct 2025 FAQ asks for ₹18 lakh a year of spend on it (add-on cards count), or about ₹1 crore kept with HDFC on average, counted January to December. The routing above estimates ${i(e.have)} a year through Infinia, ${i(e.target - e.have)} short. Check the bank’s current communication for your card.</p>` + (e.feasible ? `<p class="p">Cheapest fix: move ${l(ee(t))} to Infinia. That costs ${s(e.cost)} a year ${A}, so this stack makes ${s(e.net)} with the card kept.${V.ret.win ? ` On that basis ${l(V.ret.win.a.cards.map((e => e.short)).join(" + "))} edges ahead at ${s(V.ret.win.pnet)}.` : ""}</p>` : `<p class="p">Even with every eligible rupee it reaches ${i(e.newHave)} a year. Keeping it needs more eligible Infinia spend or the ₹1 crore average annual Retail Liability Value test; otherwise weigh a downgrade against what Infinia adds.</p>`) + '<p class="small" style="margin:8px 0 0">Spend since 1 April counts; your HDFC statement shows the year-to-date total.</p>';
    }
    O = `<div class="sheet"><div class="between"><h2 class="h3">Infinia continued use: calendar year</h2>${k.hdfcRel ? '<span class="tag good">Marked covered</span>' : `<span class="tag warn">${i(e.target - e.have)} short</span>`}</div>${a}<div style="margin-top:8px">${t}</div></div>`;
   }
@@ -5646,7 +5647,7 @@
      id: t.id,
      amt: t.list.filter((t => t.c.id === e.c.id)).reduce(((e, t) => e + t.amt), 0)
     }))).filter((e => e.amt >= 1)).sort(((e, t) => t.amt - e.amt)).slice(0, 4);
-    r = `${"Anchor" === e.role.role ? "Main card" : e.role.role}. Carries ${a.map((e => X(e.id) + " " + s(e.amt))).join(", ")}${a.length ? " a month" : ""}. Earns ${s(e.earn)}${e.ms.value > 1 ? " plus " + s(e.ms.value) + " in bonuses (" + e.ms.hit.map(vmMsLbl).join("; ") + ")" : ""} on ${i(e.yrSpend)}${e.fee ? ", fee " + s(e.fee) : ""}.${!k.held.includes(e.c.id) && e.yrSpend < 6e3 && e.earn > 0 ? " Gets under ₹6,000 a year of your spend here, so it is counted at ₹0: not worth a new card for that." : ""}`;
+    r = `${"Anchor" === e.role.role ? "Your main card" : e.role.role + " card"}. Carries ${a.map((e => X(e.id) + " " + s(e.amt))).join(", ")}${a.length ? " a month" : ""}. Earns ${s(e.earn)}${e.ms.value > 1 ? " plus " + s(e.ms.value) + " in bonuses (" + e.ms.hit.map(vmMsLbl).join("; ") + ")" : ""} on ${i(e.yrSpend)}${e.fee ? ", fee " + s(e.fee) : ""}.${!k.held.includes(e.c.id) && e.yrSpend < 6e3 && e.earn > 0 ? " Gets under ₹6,000 a year of your spend here, so it is counted at ₹0: not worth a new card for that." : ""}`;
    }
    return `<li><span class="dot s${e.slot}" aria-hidden="true"></span><div><b>${gLink(e.c)}</b> ${a ? '<span class="tag good">You hold it</span>' : '<span class="tag ink">New</span>' + As(e.c)}<div class="what">${l(r)}</div></div><div class="num ${e.marg >= 0 ? "pos" : "neg"}" title="Net value with the card minus without it">${n(e.marg)}</div></li>`;
   })).join(""), _ = Object.fromEntries(t.per.map((e => [ e.c.id, e.slot ]))), P = t.cats.filter((e => e.spend > 0)).sort(((e, t) => t.value - e.value)).map((e => {
@@ -5664,7 +5665,7 @@
        // R1 (8 Dec): the verdict first: what your cards earn today, then what this set adds
        const N = k.held.filter((e => u[e] && !u[e].directoryOnly)).length, g = t.net - V.current.net;
        return `<p class="verdict-l">Your ${N} ${1 === N ? "card today earns" : "cards today earn"} <b class="num">${s(V.current.net)}</b> a year after fees.${g >= 500 ? ` This set earns <b class="num pos">${s(g)}</b> more:` : " This is already about the best set:"}</p>`;
-      })() : ""}<div class="big num" id="bigNum" aria-live="polite">${s(t.net)}</div>\n      <div class="cap">${"scratch" === k.mode || !k.held.length ? "If you were starting today" : "Best with the cards you have"}: up to ${k.max} cards, after fees and GST, in a typical year from year 2${V.current && k.held.length && "scratch" === k.mode ? `<br>Your cards today: <b class="num">${s(V.current.net)}</b> a year` : ""}</div>\n      ${Hs()}\n      ${c}\n    </div>\n    <div class="wallet" id="fan" role="list" aria-label="Recommended cards, main card in front">${o}</div><p class="small fan-note" style="text-align:center;margin:6px 0 0">Each card shows what it adds on top of the others, so these do not add up to the total.</p>${(() => {
+      })() : ""}<div class="big num" id="bigNum" aria-live="polite">${s(t.net)}</div>\n      <div class="cap">${"scratch" === k.mode || !k.held.length ? "If you were starting today" : "Best with the cards you have"}: what up to ${k.max} cards would earn you each year after the first, once fees are paid${V.current && k.held.length && "scratch" === k.mode ? `<br>Your cards today: <b class="num">${s(V.current.net)}</b> a year` : ""}</div>\n      ${Hs()}\n      ${c}\n    </div>\n    <div class="wallet" id="fan" role="list" aria-label="Recommended cards, main card in front">${o}</div><p class="small fan-note" style="text-align:center;margin:6px 0 0">Each card shows what it adds on top of the others, so these do not add up to the total.</p>${(() => {
       // R1 (8 Dec, owner note): Apply and More details next to each suggested card
       const nw = t.per.filter((e => !k.held.includes(e.c.id) && (e.yrSpend > 0 || e.marg > 0)));
       return nw.length ? `<div class="sugg" role="list" aria-label="Cards to get">${nw.map((e => {
@@ -8341,6 +8342,32 @@
   return s;
  }
  // L19 (Ankit, 12 Dec): 2 to 7 cards; no longer up to 10
+ // L18 (12 Dec): card names in Get a card and Home open the card's guide, and the first mention carries a short UPI badge
+ const vmLinkCards = root => {
+  if (!root) return;
+  const by = new Map, seen = new Set;
+  CARDS.forEach((c => { by.set(c.name, c), by.set(c.short, c); }));
+  root.querySelectorAll("b").forEach((el => {
+   if (el.children.length || el.closest("[data-card],a,button,svg,.vh,label,summary")) return;
+   const c = by.get(el.textContent.trim());
+   if (!c || c.directoryOnly) return;
+   const i = !seen.has(c.id) && "open" === c.status ? upiInfo(c) : null;
+   seen.add(c.id), el.innerHTML = `<button class="linkbtn cardln" type="button" data-card="${c.id}" aria-label="${l(c.name)}: open card guide">${l(el.textContent.trim())}</button>` + (i && i.r > 0 ? ` <small class="upi-b">UPI ${+i.r.toFixed(2)}%${i.cap ? " up to " + s(i.cap) + "/mo" : ""}</small>` : "");
+  }));
+ };
+ setTimeout((() => {
+  [ "#v-plan", "#v-home" ].forEach((sel => {
+   const v = e(sel);
+   if (!v || !window.MutationObserver) return;
+   let q = 0;
+   new MutationObserver((() => { q || (q = requestAnimationFrame((() => { q = 0, vmLinkCards(v); }))); })).observe(v, { childList: !0, subtree: !0 });
+   vmLinkCards(v);
+  }));
+ }), 0);
+ document.addEventListener("click", (ev => {
+  const b = ev.target.closest && ev.target.closest("button.cardln[data-card]");
+  b && (ev.preventDefault(), ev.stopPropagation(), Es(b.dataset.card));
+ }), !0);
  function vmMaxOpts() {
   return [ 2, 3, 4, 5, 6, 7 ];
  }

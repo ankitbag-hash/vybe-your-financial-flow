@@ -1239,6 +1239,7 @@ const CARDS = [ {
  fee: 1e4,
  waiver: 75e4,
  cycleCap: 15e4,
+ checked: "2026-12-12",
  status: "gated",
  gate: "business",
  poolMin: {
@@ -3337,6 +3338,7 @@ const CARDS = [ {
  bank: "Federal",
  cur: "scapia",
  fee: 0,
+ checked: "2026-12-12",
  status: "open",
  upi: 1,
  a: "#2a4e5f",
@@ -4095,6 +4097,7 @@ const CARDS = [ {
  cur: "cash",
  fee: 500,
  waiver: 2e5,
+ checked: "2026-12-12",
  status: "open",
  a: "#27488a",
  b: "#0b1424",
@@ -4490,6 +4493,7 @@ const CARDS = [ {
  bank: "Amex",
  cur: "amexPT",
  fee: 5e3,
+ checked: "2026-12-12",
  status: "paused",
  a: "#6d727c",
  b: "#2a2d33",
@@ -4594,7 +4598,7 @@ const CARDS = [ {
   label: "₹20,000 Taj voucher at ₹7L (valued at ₹15,000)"
  } ],
  perks: "Closed to new applicants; lounge visits need ₹70,000 of spend in Jul–Sep to unlock Oct–Dec, then ₹1 lakh a quarter from Oct–Dec onwards",
- notes: [ "From 10 Sep 2026 the ₹1.9L milestone pays nothing and ₹7L pays only the Taj voucher.", "From 15 Nov 2026 this card's points stay on this card (Amex's change covers Platinum Travel, MRCC, SmartEarn and Platinum Reserve).", "Fuel, insurance, utilities paid directly, cash and merchant EMIs earn nothing." ]
+ notes: [ "Since 10 Sep 2026: nothing at ₹1.9 lakh, 10,000 points at ₹4 lakh and a ₹20,000 Taj voucher at ₹7 lakh.", "From 10 Sep 2026 the ₹1.9L milestone pays nothing and ₹7L pays only the Taj voucher.", "From 15 Nov 2026 this card's points stay on this card (Amex's change covers Platinum Travel, MRCC, SmartEarn and Platinum Reserve).", "Fuel, insurance, utilities paid directly, cash and merchant EMIs earn nothing." ]
 }, {
  source: "https://www.americanexpress.com/in/credit-cards/",
  id: "amexplat",
@@ -4725,6 +4729,7 @@ const CARDS = [ {
  cur: "amexMRCC",
  fee: 4500,
  waiver: 15e4,
+ checked: "2026-12-12",
  status: "paused",
  a: "#2f5f8a",
  b: "#0f2236",
@@ -4757,6 +4762,7 @@ const CARDS = [ {
  bank: "Amex",
  cur: "amex",
  fee: 4500,
+ checked: "2026-12-12",
  status: "paused",
  a: "#8a6a2a",
  b: "#3a2a0e",
@@ -4846,7 +4852,7 @@ const CARDS = [ {
   label: "1,000 bonus points a month for 6 spends of ₹1,000"
  } ],
  perks: "Closed to new applicants; the Gold Collection turns 18,000 points into a ₹9,000 Taj voucher",
- notes: [ "Fuel (since 12 Jun 2025), insurance and cash earn nothing.", "Amex's 15 Nov 2026 points change covers Credit Cards only; Gold is a Charge Card, so its points keep pooling." ]
+ notes: [ "First-year fee ₹1,000 + GST, then ₹4,500; 5,000 points at the first renewal when the fee is paid (Amex India page, checked 12 Dec 2026).", "Fuel (since 12 Jun 2025), insurance and cash earn nothing.", "Amex's 15 Nov 2026 points change covers Credit Cards only; Gold is a Charge Card, so its points keep pooling." ]
 }, {
  source: "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards",
  id: "marquee",
@@ -4970,12 +4976,6 @@ const CARDS = [ {
  cur: "idfc",
  fee: 5999,
  status: "open",
- pools: {
-  MB: {
-   cap: 15e3,
-   label: "App travel bonus points, 15,000 a month (IDFC sources say 15,000 or 25,000; the planner uses the smaller)"
-  }
- },
  a: "#5a1f2f",
  b: "#1d0a10",
  fx: 0,
@@ -4994,30 +4994,6 @@ const CARDS = [ {
    } ];
   })), e;
  })(), {
-  hotels: [ {
-   r: 36.6667,
-   pt: 1,
-   p: {
-    MB: 33.3333
-   },
-   via: "50 bonus points per ₹150 on top of 5 base when booked in the IDFC app (Travel & Shop); points worth ₹0.50 there; bonus capped at 15,000 a month"
-  }, {
-   r: 10 / 3,
-   tier: 1,
-   via: "5 points per ₹150 up to ₹20,000 a cycle, 10 above"
-  } ],
-  flights: [ {
-   r: 23.3333,
-   pt: 1,
-   p: {
-    MB: 20.0
-   },
-   via: "30 bonus points per ₹150 on top of 5 base when booked in the IDFC app (Travel & Shop); points worth ₹0.50 there; bonus capped at 15,000 a month"
-  }, {
-   r: 10 / 3,
-   tier: 1,
-   via: "5 points per ₹150 up to ₹20,000 a cycle, 10 above"
-  } ],
   rent: [ {
    r: 2,
    via: "3X: 3 points per ₹150"
@@ -5058,7 +5034,7 @@ const CARDS = [ {
   label: "7,500 more at ₹15L"
  } ],
  perks: "Zero forex markup; IDFC dropped its planned cut and moved all its cards to 0% forex in September 2026",
- notes: [ "Points are worth ₹0.50 on travel booked in the IDFC app and ₹0.25 otherwise; no airline transfers.", "Hotels booked in the IDFC app earn 50 bonus points per ₹150 and flights 30, on top of the base points (IDFC product page). The planner does not use the 60-per-₹150 figure some sites quote. IDFC pages give the monthly bonus cap as 15,000 or 25,000 points; the planner uses 15,000. 4,000 points come when the joining fee is paid.", "Nothing is earned on spend above the credit limit in a cycle (from 18 Jun 2026).", "IDFC FIRST cancelled its plan to stop points on foreign spend; all its cards keep earning abroad at 0% markup (bank release, 18 Sep 2026).", "IDFC's page lists 15,000 points at ₹15 lakh; it is unclear whether that includes the 7,500 at ₹8 lakh. The planner counts the smaller reading (7,500 more)." ]
+ notes: [ "Points are worth ₹0.50 on travel booked in the IDFC app and ₹0.25 otherwise; no airline transfers.", "IDFC's own pages disagree on the app travel bonus: the Mayura product page says 50 bonus points per ₹150 on hotels and 30 on flights; IDFC's Rewards Gallery travel page says 30 on hotels and 15 on flights. The planner uses the lower Rewards Gallery figures, never the 60 per ₹150 some sites quote. The monthly bonus cap is given as 15,000 or 25,000; the planner uses 15,000. 4,000 points come when the joining fee is paid.", "Nothing is earned on spend above the credit limit in a cycle (from 18 Jun 2026).", "IDFC FIRST cancelled its plan to stop points on foreign spend; all its cards keep earning abroad at 0% markup (bank release, 18 Sep 2026).", "IDFC's page lists 15,000 points at ₹15 lakh; it is unclear whether that includes the 7,500 at ₹8 lakh. The planner counts the smaller reading (7,500 more)." ]
 } ];
 
 CARDS.push({
@@ -6900,6 +6876,7 @@ CARDS.push({
  bank: "Axis",
  cur: "axisBP",
  fee: 1e5,
+ checked: "2026-12-12",
  status: "gated",
  gate: "axisBurgPvt",
  a: "#4a3c2a",
@@ -7376,6 +7353,7 @@ CARDS.push({
  bank: "AU",
  cur: "auPts",
  fee: 0,
+ checked: "2026-12-12",
  status: "open",
  upi: 1,
  a: "#2b587e",
@@ -8172,6 +8150,7 @@ CARDS.push({
  cur: "equitas",
  fee: 5e3,
  waiver: 48e4,
+ checked: "2026-12-12",
  status: "open",
  a: "#1c1c22",
  b: "#08080a",
@@ -8224,7 +8203,7 @@ CARDS.push({
   } ]
  }),
  perks: "Tiers by average monthly spend over 3 months (Silver ₹20,000, Gold ₹40,000, Platinum ₹60,000, Diamond ₹1 lakh); Diamond adds 0% forex, three ₹250 movie and three ₹500 Amazon vouchers and unlimited golf; 2 domestic and 1 international lounge visit a quarter",
- notes: [ "Since November 2026 a point is worth ₹0.50 on flights, hotels, vouchers and products at every tier, and ₹0.30 as cashback; Diamond no longer doubles it. Full value (₹1) is left only on Apple (Imagine), Tanishq, Taj, M&S and The Body Shop e-vouchers and the 1:1 Air India transfer. Equitas says transfers to 10+ airlines and hotels go live in March 2027.", "Rent, wallet loads, EMI, fuel, government and education earn nothing. Some sources list 10% on education fees; the bank's fee page does not, so it is not counted.", "The fee is waived on ₹4.8 lakh of spend in a card year (one bank page says ₹4 lakh)." ]
+ notes: [ "Points move 1:1 to Air India Maharaja Club (₹99 fee per transfer; the other partners are not live yet). Diamond tier no longer gets a higher redemption value (Equitas, late 2026).", "Since November 2026 a point is worth ₹0.50 on flights, hotels, vouchers and products at every tier, and ₹0.30 as cashback; Diamond no longer doubles it. Full value (₹1) is left only on Apple (Imagine), Tanishq, Taj, M&S and The Body Shop e-vouchers and the 1:1 Air India transfer. Equitas says transfers to 10+ airlines and hotels go live in March 2027.", "Rent, wallet loads, EMI, fuel, government and education earn nothing. Some sources list 10% on education fees; the bank's fee page does not, so it is not counted.", "The fee is waived on ₹4.8 lakh of spend in a card year (one bank page says ₹4 lakh)." ]
 }, {
  id: "eterna",
  name: "BOB Eterna (BOBCARD)",
@@ -11895,12 +11874,25 @@ const ABROAD_CASH = [ {
   fuel: 1
  }
 }, {
+ id: "upi",
+ name: "UPI on a credit card",
+ hint: "Scan-and-pay with a RuPay credit card",
+ cats: {
+  upi: 1
+ }
+}, {
+ id: "rent",
+ name: "Rent",
+ hint: "Only if you pay it by card",
+ cats: {
+  rent: 1
+ }
+}, {
  id: "other",
  name: "Other purchases",
- hint: "Shops, card machines, UPI QR",
+ hint: "Shops and card machines",
  cats: {
-  offline: .6,
-  upi: .4
+  offline: 1
  }
 } ], BUCKET_OF = {};
 
@@ -13028,7 +13020,7 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
   for (const o of n) {
    const n = CARDS[o];
    let s = a.ce[o] - a.cb[o], p = 1;
-   if (n.progressiveCashback && a.progS[o] > 0 && (s += l(n, a.progS[o]) - a.progS[o] * c(e, n) / 100), 
+   if (n.progressiveCashback && a.progS[o] > 0 && (s += (l(n, a.progS[o]) - a.progS[o] * c(e, n) / 100) * PVF(e, n)), 
    n.tier && a.tierS[o] > 0) {
     p = Math.min(a.tierS[o], n.tier.at) / a.tierS[o];
     const ex = a.tierV[o] * (1 - p), bp = Math.max(0, a.tierS[o] - n.tier.at) * (n.tier.hi - n.tier.lo) / 100, cf = n.tier.cap && bp > n.tier.cap ? n.tier.cap / bp : 1;
@@ -13490,6 +13482,8 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
    cfg: a
   };
  }
+ // E11: the progressive-rate helper and point value, reachable where local names shadow them
+ const cAvg = (e, a) => c(e, a), PVF = (e, a) => i(e, a);
  function O(a, n, t, i) {
   t = U(t);
   const r = B(a, n, t, i, !0, 4, !0, !0);
@@ -13503,10 +13497,12 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
   r.per.forEach((e => {
    o[e.ci] = e.lowShare;
   }));
-  const s = e.map((() => [])), c = {};
+  const s = e.map((() => [])), c = {}, ST = a;
   r.A.out.forEach((({tr: e, amt: a}) => {
    let n = e.val - e.bonus - (2 === r.scen && e.tier ? e.tierD : 0);
-   e.tier && (n += e.tierD * (1 - (o[e.ci] ?? 1))), e.t.prog && e.c.progressiveCashback && r.A.progS[e.ci] > 0 && (n = l(e.c, r.A.progS[e.ci]) / r.A.progS[e.ci]), 
+   // E11 (12 Dec): a tiered (progressive) rate is in points, so it is valued at the points setting and loses the
+   // forex markup, exactly as in the card's own total; before, points cards showed points as rupees
+   e.tier && (n += e.tierD * (1 - (o[e.ci] ?? 1))), e.t.prog && e.c.progressiveCashback && r.A.progS[e.ci] > 0 && (n += (l(e.c, r.A.progS[e.ci]) / r.A.progS[e.ci] - cAvg(ST, e.c) / 100) * PVF(ST, e.c)), 
    s[e.cat].push({
     ci: e.ci,
     c: e.c,
@@ -13550,14 +13546,14 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
   };
  }
  const D = {
-  flights: "Travel portal",
-  hotels: "Travel portal",
+  flights: "Flights",
+  hotels: "Hotels",
   rail: "Rail",
-  intl: "Forex",
+  intl: "Abroad",
   amazon: "Shopping",
   flipkart: "Shopping",
   online: "Shopping",
-  electronics: "Big-ticket",
+  electronics: "Big-buy",
   swiggy: "Food",
   zomato: "Food",
   dining: "Dining",
@@ -13568,7 +13564,7 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
   education: "Education",
   fuel: "Fuel",
   upi: "UPI",
-  offline: "Base spend",
+  offline: "Everyday",
   govt: "Tax and GST"
  };
  function F(a, n) {
@@ -14064,6 +14060,20 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
  }, VOUCHER_AT.bookmyshow || {});
 })();
 
+/* D5/D12 (12 Dec): IDFC FIRST app travel bonus, from IDFC's Rewards Gallery travel page (idfcfirst.bank.in/rewards-gallery/travel-rewards):
+   bonus points on flights and hotels booked in the IDFC app, on top of the card's own points. Where IDFC pages disagree (Mayura) the lower figure is used. */
+(() => {
+ const APP = { mayura: [ 15, 30, 150 ], wowblack: [ 15, 25, 150 ], ashva: [ 15, 30, 150 ], idfcwow: [ 10, 20, 200 ], idfcselect: [ 20, 40, 200 ], idfcwealth: [ 20, 40, 200 ], powerplus: [ 20, 40, 150 ] };
+ CARDS.forEach((c => {
+  const a = APP[c.id];
+  if (!a) return;
+  c.pools = c.pools || {}, c.pools.APB = { cap: 15e3, label: "IDFC app travel bonus, 15,000 points a month" + ("mayura" === c.id ? " (IDFC gives 15,000 or 25,000; the smaller is used)" : " (cap assumed)") };
+  [ [ "flights", a[0] ], [ "hotels", a[1] ] ].forEach((([cat, b]) => {
+   const L = c.r[cat] = (c.r[cat] || (c.r.offline || []).slice()), base = L.find((x => !x.pt && +x.r > 0)), br = b / a[2] * 100, br0 = base ? base.prog ? 10 / 3 : +base.r : 0;
+   L.unshift({ r: br0 + br, pt: 1, p: { APB: br }, round: a[2], via: b + " bonus points per ₹" + a[2] + " on top of the card's points when booked in the IDFC app (Rewards Gallery); bonus up to 15,000 points a month" });
+  }));
+ }));
+})();
 /* Brand-only rates (one shop's bonus) count on part of a broad spend type, not all of it,
    because few people move all their online, grocery or appliance spend to one shop. */
 (() => {
