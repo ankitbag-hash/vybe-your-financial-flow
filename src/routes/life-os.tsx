@@ -187,6 +187,7 @@ function LifeOS() {
       <section className="mx-auto max-w-6xl px-6 py-6 grid gap-6 md:grid-cols-2">
         <VaultCard title="Emergency contact" hint="Name + phone your family should call first.">
           <textarea
+            aria-label="Emergency contact"
             className="w-full min-h-[80px] rounded-xl border border-ink/15 bg-transparent p-3 text-sm"
             value={v.emergencyContact}
             onChange={(e) => setV({ ...v, emergencyContact: e.target.value })}

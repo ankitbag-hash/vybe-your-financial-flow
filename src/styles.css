@@ -592,6 +592,8 @@ input[type="range"].vybe.on-ink::-moz-range-thumb {
 .signature-line path { fill:none; stroke:currentColor; stroke-width:1.5; vector-effect:non-scaling-stroke; }
 .signature-line circle { fill:currentColor; }
 .signature-line text { fill:currentColor; font:600 10px var(--font-sans); font-variant-numeric:tabular-nums; }
+/* 12 Dec (pre-launch audit): on phones and tablets the stretched line and its "80" cut through the headline and buttons */
+@media (max-width:1023px) { .signature-line { display:none; } }
 .signature-path { stroke-dasharray:500; stroke-dashoffset:500; animation:signature-draw 1.4s var(--ease-out) forwards; }
 @keyframes signature-draw { to { stroke-dashoffset:0; } }
 .home-hide-amounts .home-amount { filter:blur(7px); user-select:none; }

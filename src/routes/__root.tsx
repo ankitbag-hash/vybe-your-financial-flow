@@ -22,6 +22,7 @@ import { useCloudSync } from "@/hooks/use-cloud-sync";
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
+      <meta name="robots" content="noindex" />
       <div className="max-w-md text-center">
         <h1 className="text-7xl font-bold text-foreground">404</h1>
         <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
@@ -129,11 +130,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           name: "Vybe Money",
           url: "https://vybemoney.co.in",
           inLanguage: "en-IN",
-          potentialAction: {
-            "@type": "SearchAction",
-            target: "https://vybemoney.co.in/?q={search_term_string}",
-            "query-input": "required name=search_term_string",
-          },
         }),
       },
     ];
@@ -188,7 +184,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         },
 
         { property: "og:type", content: "website" },
-        { property: "og:url", content: "https://vybemoney.co.in" },
+        // 12 Dec (pre-launch audit): a default share picture for every page that does not set its own (16 pages had none,
+        // so WhatsApp and LinkedIn showed a bare link). The root og:url is gone: it made every such page share as the homepage.
+        { property: "og:image", content: "https://vybemoney.co.in/og.jpg" },
+        { property: "og:image:width", content: "1200" },
+        { property: "og:image:height", content: "640" },
+        { name: "twitter:image", content: "https://vybemoney.co.in/og.jpg" },
         { name: "twitter:card", content: "summary_large_image" },
         { name: "twitter:title", content: "Vybe Money — Personal Finance Planner for India" },
         {

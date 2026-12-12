@@ -138,7 +138,7 @@ export function MarketingNav() {
 
   return (
     <header className={`site-masthead sticky top-0 z-40 bg-cream ${scrolled ? "is-scrolled" : ""}`}>
-      <div className="page-wrap grid min-h-16 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 px-4 sm:px-6">
+      <div className="page-wrap grid min-h-16 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 lg:gap-y-0 sm:px-6">
         <div className="col-span-2 flex min-w-0 items-center gap-2 pt-2 lg:col-span-1 lg:pt-0">
           <Link to="/" className="font-display text-[26px] leading-none text-ink" aria-label="Vybe Money home">
             vybe<span className="text-sage">.</span>

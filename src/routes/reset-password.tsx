@@ -64,8 +64,10 @@ function ResetPasswordPage() {
             </p>
           )}
           <div>
-            <label className="text-xs font-medium text-ink-soft">New password</label>
+            <label htmlFor="new-password" className="text-xs font-medium text-ink-soft">New password</label>
             <input
+              id="new-password"
+              autoComplete="new-password"
               type="password"
               required
               minLength={6}

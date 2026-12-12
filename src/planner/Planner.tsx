@@ -287,6 +287,7 @@ export function Slider({
       </div>
       <input
         type="range"
+        aria-label={label}
         className={`vybe ${tone === "terracotta" ? "terracotta" : ""}`}
         min={min}
         max={max}

@@ -38,7 +38,7 @@ export function SipComparator() {
             <div className="mt-2 relative">
               <span className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-soft">₹</span>
               <input
-                type="text" inputMode="numeric"
+                type="text" inputMode="numeric" aria-label={`${c.label}, monthly amount in rupees`}
                 value={c.value ? c.value.toLocaleString("en-IN") : ""}
                 onChange={(e) => c.set(Math.min(10_000_000, Number(e.target.value.replace(/[^\d]/g, "")) || 0))}
                 className="w-full rounded-lg border border-line bg-cream pl-7 pr-3 py-2 text-base tabular-nums focus:outline-none focus:border-sage/60"
@@ -53,11 +53,11 @@ export function SipComparator() {
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
         <div>
           <div className="flex justify-between text-xs text-ink-soft"><span>Years</span><span className="font-mono tabular-nums">{years}</span></div>
-          <input type="range" min={1} max={40} value={years} onChange={(e) => setYears(Number(e.target.value))} className="w-full accent-sage mt-1" />
+          <input type="range" aria-label="Years" min={1} max={40} value={years} onChange={(e) => setYears(Number(e.target.value))} className="w-full accent-sage mt-1" />
         </div>
         <div>
           <div className="flex justify-between text-xs text-ink-soft"><span>Expected return</span><span className="font-mono tabular-nums">{rate}%</span></div>
-          <input type="range" min={4} max={18} value={rate} onChange={(e) => setRate(Number(e.target.value))} className="w-full accent-sage mt-1" />
+          <input type="range" aria-label="Expected return, % a year" min={4} max={18} value={rate} onChange={(e) => setRate(Number(e.target.value))} className="w-full accent-sage mt-1" />
         </div>
       </div>
 

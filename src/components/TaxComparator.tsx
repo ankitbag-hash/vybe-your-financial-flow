@@ -66,7 +66,7 @@ export function TaxComparator() {
           <div className="mt-2 relative">
             <span className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-soft">₹</span>
             <input
-              type="text" inputMode="numeric"
+              type="text" inputMode="numeric" aria-label="Gross salary a year, in rupees"
               value={gross ? gross.toLocaleString("en-IN") : ""}
               onChange={(e) => setGross(Math.min(100_000_000, Number(e.target.value.replace(/[^\d]/g, "")) || 0))}
               className="w-full rounded-lg border border-line bg-cream pl-7 pr-3 py-2 text-base tabular-nums focus:outline-none focus:border-sage/60"
@@ -78,7 +78,7 @@ export function TaxComparator() {
           <div className="mt-2 relative">
             <span className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-soft">₹</span>
             <input
-              type="text" inputMode="numeric"
+              type="text" inputMode="numeric" aria-label="Old-regime deductions a year, in rupees"
               value={ded ? ded.toLocaleString("en-IN") : ""}
               onChange={(e) => setDed(Math.min(5_000_000, Number(e.target.value.replace(/[^\d]/g, "")) || 0))}
               className="w-full rounded-lg border border-line bg-cream pl-7 pr-3 py-2 text-base tabular-nums focus:outline-none focus:border-sage/60"

@@ -107,7 +107,7 @@ function WhatIfPage() {
           <NumberField label="Target retirement age" value={retAge} onChange={setRetAge} min={35} max={70} />
           <div>
             <label className="text-xs text-ink-soft">Expected equity return: {(equityReturn * 100).toFixed(0)}%</label>
-            <input type="range" min={7} max={14} value={equityReturn * 100} onChange={(e) => setEquityReturn(Number(e.target.value) / 100)} className="w-full accent-sage" />
+            <input type="range" aria-label="Expected equity return, % a year" min={7} max={14} value={equityReturn * 100} onChange={(e) => setEquityReturn(Number(e.target.value) / 100)} className="w-full accent-sage" />
           </div>
         </div>
 
@@ -230,6 +230,7 @@ function NumberField({
       <div className="mt-1 flex gap-2 items-center">
         <input
           type="number"
+          aria-label={label}
           value={value}
           min={min}
           max={max}
@@ -239,6 +240,7 @@ function NumberField({
         />
         <input
           type="range"
+          aria-label={label}
           min={min}
           max={max}
           step={step}

@@ -132,7 +132,7 @@ export function PlanBuilder() {
             <span className="text-xs text-ink-soft">Years</span>
             <span className="num text-3xl text-ink">{years}</span>
           </div>
-          <input type="range" min={1} max={30} value={years} onChange={(e) => setYears(Number(e.target.value))} className="w-full accent-terracotta mt-1" />
+          <input type="range" aria-label="Years" min={1} max={30} value={years} onChange={(e) => setYears(Number(e.target.value))} className="w-full accent-terracotta mt-1" />
           <div className="flex justify-between text-[10px] font-mono text-ink-soft">
             <span>1 yr</span><span>30 yr</span>
           </div>
@@ -151,6 +151,7 @@ export function PlanBuilder() {
             <input
               type="text"
               inputMode="numeric"
+              aria-label="Amount you could invest each month, in rupees"
               value={monthly ? monthly.toLocaleString("en-IN") : ""}
               onChange={(e) => setMonthly(Math.min(10_000_000, Number(e.target.value.replace(/[^\d]/g, "")) || 0))}
               placeholder="10,000"
