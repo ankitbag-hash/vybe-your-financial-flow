@@ -80,7 +80,8 @@ export function DigestOptIn({ onInk = false }: { onInk?: boolean }) {
     return (
       <p className={`text-sm ${muted} leading-relaxed`}>
         Want a nudge on the 1st of each month? Sign in once and switch it on. One email a month,
-        containing no financial figures at all — just a reminder and a link back here.
+        with nothing about your money in it — a reminder, a link back here and, if you use the card planner,
+        any rule changes to cards you hold.
       </p>
     );
   }
@@ -99,8 +100,8 @@ export function DigestOptIn({ onInk = false }: { onInk?: boolean }) {
           Email me on the 1st of each month to re-check my score
           {email ? <span className={muted}> · {email}</span> : null}
           <span className={`block text-[12px] ${muted} mt-1`}>
-            One email a month. It contains no rupee amounts, no score and no financial figures —
-            only a reminder and a link. One click to stop, no sign-in needed.
+            One email a month. It contains nothing about your money (no score, balances or spending) —
+            a reminder, a link, and any rule changes to cards you hold in the card planner. One click to stop, no sign-in needed.
           </span>
         </span>
       </label>

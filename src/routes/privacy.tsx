@@ -52,7 +52,7 @@ function Page() {
           <li>one snapshot a month of your score, total assets, loans, income, living costs, EMIs and SIPs, to show your trend;</li>
           <li>your Vybe Score history;</li>
           <li>your Ask conversations, so you can come back to them;</li>
-          <li>whether you asked for the monthly email.</li>
+          <li>whether you asked for the monthly email. If you did and you saved a card plan to your account, the monthly email job reads which cards that plan holds (card names only) to list bank rule changes for those cards. It reads nothing else from the plan.</li>
         </Ul>
         <p>This is stored in our database (Lovable Cloud), with access rules that let each account read and change only its own data. It is not end-to-end encrypted: like most web services, the people who run it can technically reach stored data. We look at it only to fix a problem you report or to keep the service secure.</p>
       </LegalSection>

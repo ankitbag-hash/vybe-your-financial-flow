@@ -51,7 +51,7 @@ export const Route = createFileRoute("/api/public/hooks/monthly-digest")({
 
         const { data, error } = await supabaseAdmin
           .from("digest_optins")
-          .select("email, unsubscribe_token")
+          .select("email, unsubscribe_token, user_id")
           .eq("active", true)
           .limit(BATCH);
 
@@ -78,11 +78,27 @@ export const Route = createFileRoute("/api/public/hooks/monthly-digest")({
           );
         }
 
+        // OQ22 (12 Dec): add rule changes to cards each person holds in the card planner (last month and the next six weeks)
+        const heldBy = new Map<string, string[]>();
+        try {
+          const ids = recipients.map((r: any) => r.user_id).filter(Boolean);
+          if (ids.length) {
+            const { data: plans } = await (supabaseAdmin as any).from("card_planner_state").select("user_id, held:data->held").in("user_id", ids);
+            for (const p of plans || []) { const h = p?.held; if (Array.isArray(h)) heldBy.set(p.user_id, h.filter((x: unknown) => typeof x === "string").slice(0, 20)); }
+          }
+        } catch (e) { console.error("digest: card plans unavailable", e); }
+        const now = Date.now(), from = new Date(now - 31 * 86400e3).toISOString().slice(0, 10), to = new Date(now + 45 * 86400e3).toISOString().slice(0, 10);
+        const { cardChangesFor } = await import("@/server/card-planner/planner.server");
+
         let sent = 0;
         for (const r of recipients) {
+          let cardChanges: { d: string; t: string }[] = [];
+          const held = heldBy.get((r as any).user_id);
+          if (held && held.length) { try { cardChanges = await cardChangesFor(held, from, to); } catch { cardChanges = []; } }
           const { subject, html, text } = renderMoneyDateDigest({
             ctaUrl: `${SITE}/vybe-score`,
             unsubscribeUrl: `${SITE}/unsubscribe?token=${r.unsubscribe_token}`,
+            cardChanges,
           });
           try {
             const res = await fetch("https://api.resend.com/emails", {

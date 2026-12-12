@@ -212,6 +212,24 @@ async function getEngine(db: Db | null) {
   eng = { version: d.version, ENG };
   return ENG;
 }
+// OQ22 (Ankit, 12 Dec): rule changes for the cards someone holds, for the monthly email. A change in the planner's
+// CHANGES list belongs to a held card when it is from the same bank and names the card, or names none of that bank's cards.
+export async function cardChangesFor(held: string[], fromISO: string, toISO: string): Promise<{ d: string; t: string }[]> {
+  const d = await getDataset(null);
+  const data = hydrate(JSON.parse(d.text));
+  const cards = (data.CARDS || []).filter((c: any) => held.includes(c.id));
+  const out: { d: string; t: string }[] = [];
+  for (const ch of data.CHANGES || []) {
+    if (!ch || ch.d < fromISO || ch.d > toISO) continue;
+    const t = String(ch.t || "");
+    const named = (c: any) => [c.short, c.name].filter(Boolean).flatMap((n: string) => [n, n.replace(c.bank, "").trim()]).some((n: string) => n.length > 3 && t.includes(n));
+    // a change that names none of the bank's cards is about all of them
+    const bankWide = !(data.CARDS || []).some((c: any) => c.bank === ch.bank && named(c));
+    const mine = cards.some((c: any) => c.bank === ch.bank && (bankWide || named(c)));
+    if (mine && !out.some((o) => o.t === t)) out.push({ d: ch.d, t });
+  }
+  return out.sort((a, b) => a.d.localeCompare(b.d)).slice(0, 8);
+}
 // build-time use only (split/gen_seed.mjs): the engine as loaded from the bundled data set
 export function getEngineForSeed() { return getEngine(null); }
 
