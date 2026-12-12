@@ -16,7 +16,7 @@ const rs = t => +((/[−-]?₹([\d,]+)/.exec(t) || [, '0'])[1].replace(/,/g, '')
   const fresh = async (st, vp) => { const c = await b.newContext({ viewport: vp || { width: 390, height: 844 } }); const p = await c.newPage(); p.on('pageerror', e => errs.push(e.message)); if (st) await p.addInitScript(`if(!sessionStorage.x){sessionStorage.x=1;localStorage.setItem('four-card-ledger.v1',${JSON.stringify(JSON.stringify(st))})}`); return { c, p }; };
   // N2: Get a card leads with the same (higher) figure as Home
   { const { c, p } = await fresh(ST);
-    await p.goto(BASE + '/creditcardplanner/#home'); await p.waitForTimeout(6000);
+    await p.goto(BASE + '/creditcardplanner/#home'); await p.waitForTimeout(6000); await p.waitForFunction(() => /Earn\s+₹[\d,]+\s+more/.test(document.body.innerText), null, { timeout: 8000 }).catch(() => 0);
     const home = await p.evaluate(() => { const m = /Earn\s+(₹[\d,]+)\s+more/.exec(document.body.innerText); return m ? m[1] : ''; });
     await p.goto(BASE + '/creditcardplanner/#plan'); await p.waitForTimeout(3000);
     const gc = await p.evaluate(() => [...document.querySelectorAll('.pill.up')].map(x => x.innerText));
