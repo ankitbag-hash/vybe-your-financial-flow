@@ -43,7 +43,7 @@ export function fullScoreBand(score: number) {
 const RATING_TONE: Record<Rating, string> = {
   excellent: "text-sage",
   good: "text-sage",
-  okay: "text-butter",
+  okay: "text-[#7d5410]", // MS10: butter is a fill colour; as text on white it was 1.26:1
   weak: "text-terracotta",
   critical: "text-terracotta",
 };

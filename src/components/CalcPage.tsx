@@ -139,7 +139,7 @@ export function CalcPage({
           <Link
             to="/vybe-score"
             onClick={() => track("score_funnel_click", { from: "calculator" })}
-             className="mt-5 inline-flex min-h-11 items-center justify-center rounded-[10px] bg-jade text-inkwell font-semibold text-sm px-6 py-3.5"
+             className="mt-5 inline-flex min-h-11 items-center justify-center rounded-[10px] bg-jade text-white font-semibold text-sm px-6 py-3.5"
           >
             Check my score →
           </Link>

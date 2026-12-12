@@ -609,3 +609,8 @@ input[type="range"].vybe.on-ink::-moz-range-thumb {
   .home-editorial h3 { line-height: 1.2; }
   .home-editorial section > div.py-14 { padding-top: 3rem; padding-bottom: 3rem; }
 }
+
+/* MS10 (12 Dec 2026): terracotta and the accent terracotta are too light to read as small text (3.4-4.45:1).
+   Where they are TEXT, use a deeper shade (5-6:1 on cream, beige and white); fills, borders and rings keep the brand colour.
+   Unlayered on purpose so it wins over the generated utilities. */
+.text-terracotta, .text-accent-terracotta { color: #a8432c; }

@@ -74,7 +74,7 @@ export function MoneyDatePanel() {
             whileTap={{ scale: 0.98 }}
             type="button"
             onClick={() => setOpen(true)}
-            className="rounded-[10px] bg-jade text-inkwell text-sm font-semibold px-6 py-3.5"
+            className="rounded-[10px] bg-jade text-white text-sm font-semibold px-6 py-3.5"
           >
             Start this month's money date
           </motion.button>
@@ -136,7 +136,7 @@ export function MoneyDatePanel() {
                 setOpen(false);
                 track("money_date_completed", { cadence: state.cadence });
               }}
-              className="rounded-[10px] bg-jade text-inkwell text-sm font-semibold px-6 py-3.5"
+              className="rounded-[10px] bg-jade text-white text-sm font-semibold px-6 py-3.5"
             >
               Save and see the change
             </motion.button>
