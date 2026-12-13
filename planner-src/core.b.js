@@ -13955,10 +13955,12 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
   "amazon" === a && "bizblack" === e && (n.m = [ "amazon", "amazonpay" ]), n.fee = +(4.2 * (1 - n.r / 100)).toFixed(2), 
   n.via += ", less the ~4.2% voucher fee");
  }))))));
- // Infinia: Amazon Pay gift cards earn no SmartBuy bonus.
- R("infinia", "online").forEach((e => {
-  e.pt && !e.m && /^Brand vouchers on SmartBuy/.test(e.via) && (e.mnot = (e.mnot || []).concat("amazonpay"));
- }));
+ // Amazon Pay gift cards earn no SmartBuy bonus on any HDFC card (P5, 13 Dec: was Infinia only), and an Amazon
+ // Shopping voucher cannot load Amazon Pay balance, so neither route applies to "Amazon Pay balance or gift card".
+ CARDS.forEach((c => Object.values(c.r || {}).forEach((a => (a || []).forEach((e => {
+  e && e.pt && ("HDFC" === c.bank && !e.m && /^(Brand )?vouchers on SmartBuy/i.test(e.via || "") || /Amazon Shopping voucher/.test(e.via || "")) && ((e.mnot || []).includes("amazonpay") || (e.mnot = (e.mnot || []).concat("amazonpay"))),
+  e && e.m && /Amazon Shopping voucher/.test(e.via || "") && (e.m = e.m.filter((x => "amazonpay" !== x)));
+ }))))));
  // ICICI iShop: Amazon and Flipkart vouchers carry a 3.5% + GST card fee; Blinkit and BigBasket vouchers earn 6X up to ₹12,000 a month.
  [ "epm", "timesblack" ].forEach((e => Object.values(C(e) ? C(e).r : {}).forEach((a => (a || []).forEach((a => {
   /less the 2\.5% card processing fee/.test(a.via || "") && (a.fee = 4.13, a.via = a.via.replace("less the 2.5% card processing fee", "less the 3.5% + GST card fee")), 
