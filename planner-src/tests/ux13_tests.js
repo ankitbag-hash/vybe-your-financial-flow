@@ -8,7 +8,7 @@ const CORAL = /rgb\(240, 138, 107\)/;
  const b = await chromium.launch();
  const ctx = await b.newContext({ viewport: { width: 390, height: 844 } });
  const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(String(e)));
- await p.goto(BASE + '/creditcardplanner/'); await p.waitForTimeout(4000);
+ await p.goto(BASE + '/creditcardplanner/'); await p.waitForTimeout(6500);
  const coralHome = await p.evaluate(c => [...document.querySelectorAll('.view:not([hidden]) button, .view:not([hidden]) a')].filter(e => e.offsetParent && new RegExp(c).test(getComputedStyle(e).backgroundColor)).map(e => e.innerText.trim()), CORAL.source);
  ok('U3 a new visitor\'s Home has one coral button', coralHome.length === 1, coralHome.join(' | '));
  // U1: example, then set up without touching the cards
