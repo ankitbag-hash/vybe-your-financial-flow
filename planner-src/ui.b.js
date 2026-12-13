@@ -1547,9 +1547,22 @@
   if (!t) return;
   k.proSeen || (k.proSeen = 1, S());
   const PI = { guide: "coin", transfer: "transfer", fly: "flights", stay: "hotels", cancel: "close", compare: "compare", cguide: "info", cats: "chart", deals: "tag", lounge: "lounge", country: "intl", cover: "shield", benefits: "shield", accelerate: "star", tricks: "gift", settings: "coin", alltools: "search" }, a = ([e, t, a, s]) => e ? `<button type="button" class="pro-t" data-go="${e}" data-gosub="${t}">${M(PI[t] || "chev", "pro-ic")}<span><b>${l(a)}</b><small>${l(s)}</small></span></button>` : `<button type="button" class="pro-t" ${"settings" === t ? "data-settings-pv" : "data-alltools"}>${M(PI[t] || "chev", "pro-ic")}<span><b>${l(a)}</b><small>${l(s)}</small></span></button>`, n = e => "pg-" + e.replace(/\W/g, ""), i = (e, t) => `<section class="pro-g" aria-labelledby="${n(e)}"><h2 id="${n(e)}">${l(e)}</h2>${t}</section>`, r = LIVE.filter(ae).slice(0, 4);
-  t.innerHTML = `<div class="vhd"><div class="vhd-t"><p class="kick">All tools</p><h1 class="title" id="t-pro">Everything in the planner</h1></div><div class="vhd-r"><span class="modeslot"></span><button class="avatar" type="button" data-settings aria-label="Settings: account, settings and shortcuts"></button></div></div>\n    ${ct.map((([e, t]) => i(e, `<div class="pro-tiles">${t.map(a).join("")}</div>`))).join("")}\n    ${Zt()}\n    ${r.length ? i("Bank news this month", `<div class="sheet"><div class="live">${r.map((e => `<div><b>${l(e.t)}</b><span class="tag">${l(e.tag)}</span><small>${l(e.when)}. ${l(e.d)}</small></div>`)).join("")}</div></div>`) : ""}\n    <details class="sheet faq"><summary><b>Common questions</b></summary>${ul.map((([e, t]) => `<div class="faq-q"><b>${l(e)}</b><p>${l(t)}</p></div>`)).join("")}</details>`, 
+  t.innerHTML = `<div class="vhd"><div class="vhd-t"><p class="kick">All tools</p><h1 class="title" id="t-pro">Everything in the planner</h1></div><div class="vhd-r"><span class="modeslot"></span><button class="avatar" type="button" data-settings aria-label="Settings: account, settings and shortcuts"></button></div></div>\n    <div class="pro-find"><label class="vh" for="proQ">Find a tool</label><input class="inp" id="proQ" type="search" autocomplete="off" placeholder="Find a tool: lounge, insurance, fee waiver, transfer…"><p class="small" id="proQn" hidden></p></div>\n    ${ct.map((([e, t]) => i(e, `<div class="pro-tiles">${t.map(a).join("")}</div>`))).join("")}\n    ${Zt()}\n    ${r.length ? i("Bank news this month", `<div class="sheet"><div class="live">${r.map((e => `<div><b>${l(e.t)}</b><span class="tag">${l(e.tag)}</span><small>${l(e.when)}. ${l(e.d)}</small></div>`)).join("")}</div></div>`) : ""}\n    <details class="sheet faq"><summary><b>Common questions</b></summary>${ul.map((([e, t]) => `<div class="faq-q"><b>${l(e)}</b><p>${l(t)}</p></div>`)).join("")}</details>`, 
   Fa(t), zt();
  }
+ // Playbook (13 Dec): All tools gets a filter box; it hides tools and groups that don't match, as you type
+ document.addEventListener("input", (ev => {
+  if (!ev.target || "proQ" !== ev.target.id) return;
+  const q = ev.target.value.trim().toLowerCase(), v = document.getElementById("v-pro");
+  if (!v) return;
+  let n = 0;
+  v.querySelectorAll(".pro-g").forEach((g => {
+   let any = 0;
+   g.querySelectorAll(".pro-t").forEach((b => { const hit = !q || b.textContent.toLowerCase().includes(q); b.hidden = !hit, hit && (any = 1, n++); })), g.querySelector(".pro-t") ? g.hidden = !any : g.hidden = !!q;
+  }));
+  const c = document.getElementById("proQn");
+  c && (c.hidden = !q, c.textContent = n ? n + (1 === n ? " tool" : " tools") + " match" : "No tool matches. Try Ask Rupi.");
+ }));
  function pt() {
   "pro" === tt && dt(), "home" !== tt || !K.home && e("#v-home").childElementCount || Aa(), 
   "cards" !== tt || !K.cards && e("#v-cards").childElementCount || ts(), "spends" !== tt || !K.spends && e("#v-spends").childElementCount || (e("#v-spends").contains(document.activeElement) && e("#spSum") ? (gs(), K.spends = !1) : ys()), Xe[tt] && (Qe[k.sub[tt]] || [ k.sub[tt] ]).forEach(mt), 
@@ -3657,6 +3670,7 @@
   // the same saving as the Flights section shows (children at about 85% of an adult fare there too)
   const pc = !!T && T.cab === (biz ? "biz" : "eco"), save = T ? T.V.net : 0, withPts = pc ? tot - save : 0;
   ctyS.flyT = T, ctyS.bud = {
+   ins: ins,
    tot: tot,
    withPts: T && save > 0 && pc ? withPts : 0,
    nts: nts,
@@ -3783,7 +3797,7 @@
   const out = e("#ctyOut"), b = out && out.querySelector("[data-ctyall]");
   if (!b) return;
   const open = [ ...out.querySelectorAll(".sheet.shc") ].every((sh => sh.classList.contains("open")));
-  b.textContent = open ? "↕️ Close all" : "↕️ Open all", b.setAttribute("aria-pressed", String(open));
+  b.textContent = open ? "Close all sections" : "Open all sections", b.setAttribute("aria-pressed", String(open));
  }
  document.addEventListener("click", (t => {
   const b = t.target.closest("[data-ctyall]");
@@ -3821,23 +3835,31 @@
   return `<details class="acc"><summary><span>📚 Sources for ${l(C.n)}</span></summary><div class="body small"><ul class="tp-h" style="margin-top:0">${items}</ul><p style="margin:8px 0 0;color:var(--ink-3)">Checked ${dt}. Visa rules, fares and fees change; confirm on the official site before you book or pay.</p></div></details>`;
  }
  const CTY_POP = [ [ "ae", "Dubai" ], [ "th", "Thailand" ], [ "sg", "Singapore" ], [ "id", "Bali" ], [ "jp", "Japan" ], [ "vn", "Vietnam" ], [ "gb", "UK" ], [ "fr", "France" ], [ "ch", "Switzerland" ] ];
+ // Playbook (13 Dec): the trip summary says whether the cards you hold carry travel insurance (COVER, the same list as
+ // Travel insurance on your cards), and that it usually applies only when the trip is paid with that card
+ function ctyInsTile(t, b) {
+  const held = k.held.filter((i => u[i] && !u[i].directoryOnly));
+  if (!held.length) return "";
+  const cv = COVER.filter((([id]) => held.includes(id)));
+  return cv.length ? t("🛡️", "Travel insurance", l(cv.map((([id]) => u[id].short)).join(", ")), "Usually only when the ticket is paid with that card; check the medical cover abroad", '<button class="linkbtn" type="button" data-go="travel" data-gosub="cover">See the cover</button>') : t("🛡️", "Travel insurance", "Check your card's cover", b && b.ins > 0 ? `Many cards include some; see the benefits page. If yours doesn't, a policy is about ₹${o(Math.round(b.ins))}` : "Many cards include some; see the benefits page, or buy a policy");
+ }
  function ctySum(C, S, V, who) {
   const vs = ctyVisa(C, S), b = ctyS.bud, cd = ctyS.card, ch = ctyS.cash, fl = ctyS.flyT || ctyS.fly, lng = k.held.filter((i => u[i] && !u[i].directoryOnly && ol[i] && !/^none/i.test(ol[i].intl || "none"))).map((i => u[i].short));
   const t = (em, lab, val, sub, act) => `<li><span class="cty-ti-e" aria-hidden="true">${em}</span><span class="cty-ti-l">${lab}</span><b class="cty-ti-v">${val}</b>${sub ? `<span class="cty-ti-s">${sub}</span>` : ""}${act || ""}</li>`;
   const addC = '<button class="linkbtn" type="button" data-go="cards">Add my cards</button>';
   const flV = fl ? fl.V ? fl.V.net > 0 ? "Save " + rsS(fl.V.net) : "Pay cash" : "Points cover it" : ctyS.noPts ? "Add your points" : "Pay cash";
   const flS = fl ? `${l(AW_PROG[fl.op.prog][0])}, ${"eco" === fl.cab ? "economy" : "business"}` : ctyS.noPts ? "To see the awards you can book" : ctyS.noAw ? "No award chart reaches here" : "Your points don't cover it yet";
-  const tiles = [ t("🛂", "Visa", l(vs[0]), null != C.vf ? C.vf ? `About ₹${o(C.vf)} a person` : "No fee in the usual case" : ""), b ? t("💰", "Trip budget", "₹" + o(b.tot), `${b.nts} nights, ${l(b.sty.toLowerCase())}${b.withPts ? ` · about ₹${o(ctyR(b.withPts))} with points` : ""}`) : "", t("💳", "Card to swipe", cd ? l(cd.c.short) : ctyS.cards ? "None modelled" : "Add your cards", cd ? `Returns ${rsS(cd.net)} on ₹${o(+S.spend)}` : ctyS.cards ? "Your cards don't model foreign spends" : "To see which one wins abroad", cd || ctyS.cards ? "" : addC), ch ? t("🏧", "Cash", l(ch.o.name), `About ₹${o(Math.round(ch.total))} in fees on ₹${o(ctyS.cashAmt)}${{ idfc: !k.held.some((i => u[i] && "IDFC FIRST" === u[i].bank)), scapia: !k.held.includes("scapia"), niyo: !0 }[ch.o.id] ? ". Not one of your cards: get one before you travel" : ""}`) : "", t("✈️", "Flights on points", flV, flS, ctyS.noPts ? '<button class="linkbtn" type="button" data-go="travel" data-gosub="points">Add my points</button>' : ""), t("🛋️", "Lounges abroad", lng.length ? `${lng.length} of your cards` : k.held.length ? "None on your cards" : "Add your cards", lng.length ? l(lng.slice(0, 3).join(", ")) : "") ].join("");
+  const tiles = [ t("🛂", "Visa", l(vs[0]), null != C.vf ? C.vf ? `About ₹${o(C.vf)} a person` : "No fee in the usual case" : ""), b ? t("💰", "Trip budget", "₹" + o(b.tot), `${b.nts} nights, ${l(b.sty.toLowerCase())}${b.withPts ? ` · about ₹${o(ctyR(b.withPts))} with points` : ""}`) : "", t("💳", "Card to swipe", cd ? l(cd.c.short) : ctyS.cards ? "None modelled" : "Add your cards", cd ? `Returns ${rsS(cd.net)} on ₹${o(+S.spend)}` : ctyS.cards ? "Your cards don't model foreign spends" : "To see which one wins abroad", cd || ctyS.cards ? "" : addC), ctyInsTile(t, b), ch ? t("🏧", "Cash", l(ch.o.name), `About ₹${o(Math.round(ch.total))} in fees on ₹${o(ctyS.cashAmt)}${{ idfc: !k.held.some((i => u[i] && "IDFC FIRST" === u[i].bank)), scapia: !k.held.includes("scapia"), niyo: !0 }[ch.o.id] ? ". Not one of your cards: get one before you travel" : ""}`) : "", t("✈️", "Flights on points", flV, flS, ctyS.noPts ? '<button class="linkbtn" type="button" data-go="travel" data-gosub="points">Add my points</button>' : ""), t("🛋️", "Lounges abroad", lng.length ? `${lng.length} of your cards` : k.held.length ? "None on your cards" : "Add your cards", lng.length ? l(lng.slice(0, 3).join(", ")) : "") ].join("");
   const today = (new Date).toLocaleDateString("en-IN", {
    day: "numeric",
    month: "short",
    year: "numeric"
   });
-  return `<section class="cty-sum" aria-label="Trip at a glance"><div class="cty-sum-h"><h2 class="h3"><span class="cty-flag" aria-hidden="true">${ctyFlag(C.id)}</span><span>${l(C.n)} in ${l(ctyMon[S.m - 1])}</span></h2><span class="tp-v ${V[1]}">${l(V[0])}</span></div>
+  return `<section class="cty-sum" aria-label="Trip at a glance"><div class="cty-sum-h"><h2 class="h3"><span class="cty-iso" aria-hidden="true">${l(String(C.id).toUpperCase())}</span><span>${l(C.n)} in ${l(ctyMon[S.m - 1])}</span></h2><span class="tp-v ${V[1]}">${l(V[0])}</span></div>
   <p class="pr-only small cty-sum-who">${l(who)} · from ${l(awCity(S.from))} · VybeMoney trip guide · vybemoney.co.in/creditcardplanner · ${l(today)}</p>
   <ul class="cty-tiles">${tiles}</ul>
   <p class="small cty-sum-rule" data-noclamp><span aria-hidden="true">💡</span> Always pay in the local currency. If a card machine or ATM offers rupees, say no: that conversion costs 3–8% extra.</p>
-  <div class="cty-act"><button class="btn sm" type="button" data-ctypdf>🖨️ Save as PDF</button><button class="btn sm ghost" type="button" data-ctyshare>📤 Share</button><button class="btn sm ghost" type="button" data-ctysave="${C.id}" aria-pressed="${(k.trips || []).includes(C.id)}">${(k.trips || []).includes(C.id) ? "Saved" : "Save trip"}</button><a class="btn sm ghost" href="https://wa.me/?text=${encodeURIComponent(C.n + " trip plan for Indian travellers: visa, budget, best card and points " + location.origin + location.pathname + "?utm_source=whatsapp&utm_medium=share&utm_campaign=trip#country." + C.id)}" target="_blank" rel="noopener noreferrer" data-ctywa>Share this trip plan on WhatsApp</a><button class="btn sm ghost" type="button" data-ctyall aria-pressed="false">↕️ Open all</button></div></section>`;
+  <div class="cty-act"><a class="btn sm" href="https://wa.me/?text=${encodeURIComponent(C.n + " trip plan for Indian travellers: visa, budget, best card and points " + location.origin + location.pathname + "?utm_source=whatsapp&utm_medium=share&utm_campaign=trip#country." + C.id)}" target="_blank" rel="noopener noreferrer" data-ctywa>Share on WhatsApp</a><button class="btn sm ghost" type="button" data-ctypdf>Save as PDF</button><details class="cty-more"><summary class="btn sm ghost" aria-label="More trip actions">More</summary><div class="cty-more-m"><button class="btn sm ghost" type="button" data-ctysave="${C.id}" aria-pressed="${(k.trips || []).includes(C.id)}">${(k.trips || []).includes(C.id) ? "Saved" : "Save trip"}</button><button class="btn sm ghost" type="button" data-ctyshare>Share link</button><button class="btn sm ghost" type="button" data-ctyall aria-pressed="false">Open all sections</button></div></details></div></section>`;
  }
  function ctyRender() {
   const out = e("#ctyOut");
@@ -6423,7 +6445,7 @@
      return t ? s(t * lo) + (hi > lo + .001 ? "–" + s(t * hi) : "") : "₹" + hi.toFixed(2) + " a point";
     };
     return `<div class="pk-kinds" role="tablist" aria-label="Ways to use these points">${kinds.map((x => `<button type="button" role="tab" class="pk-k" data-ptkind="${x}" aria-selected="${x === ksel}" style="--ci:${Tn[x][2]}">${l(Tn[x][0])}${x === best ? " (best)" : ""}<small>${rng(x)}</small></button>`)).join("")}</div>
-      <ul class="bests" style="margin-top:8px">${a.filter((o => In(o) === ksel)).map(((e, n) => `<li><span class="ic">${N(Tn[In(e)][1], Tn[In(e)][2])}</span><span style="min-width:0"><b style="font-weight:600;font-size:16px;display:block">${l(e.t)}${e === a[0] ? ' <span class="tag ink">Best value</span>' : ""}</b><small>${e.r ? "Ratio " + l(e.r) + ". " : ""}${e.e ? "Business ₹" + e.v.toFixed(2) + ", economy ₹" + e.e.toFixed(2) + " a point" : "₹" + e.v.toFixed(2) + " a point"}${e.n ? ". " + l(e.n) : ""}</small></span><span class="v">${t ? s(t * e.v) : "–"}${e.e && t ? `<small style="display:block;font-weight:400">economy ${s(t * e.e)}</small>` : ""}</span></li>`)).join("")}</ul>
+      <ul class="bests" style="margin-top:8px">${a.filter((o => In(o) === ksel)).map(((e, n) => `<li><span class="ic">${N(Tn[In(e)][1], Tn[In(e)][2])}</span><span style="min-width:0"><b style="font-weight:600;font-size:16px;display:block">${l(e.t)}${e === a[0] ? ' <span class="tag ink">Best value</span>' : ""}</b><span class="pv-bar${e.v >= .8 ? " hi" : e.v >= .4 ? " mid" : " lo"}" style="--w:${Math.max(4, Math.round(100 * e.v / Math.max(.01, (a[0] || e).v)))}%" aria-hidden="true"></span><small>${e.r ? "Ratio " + l(e.r) + ". " : ""}${e.e ? "Business ₹" + e.v.toFixed(2) + ", economy ₹" + e.e.toFixed(2) + " a point" : "₹" + e.v.toFixed(2) + " a point"}${e.n ? ". " + l(e.n) : ""}</small></span><span class="v">${t ? s(t * e.v) : "–"}${e.e && t ? `<small style="display:block;font-weight:400">economy ${s(t * e.e)}</small>` : ""}</span></li>`)).join("")}</ul>
       <p class="small" style="margin:8px 0 0">Steps for each in <button class="linkbtn" type="button" data-go="travel" data-gosub="guide">Ways to use points</button> in Travel. Transfers usually cannot be undone.</p>`;
    })()}</div>`;
   })), r = PROGRAMS.map((e => {

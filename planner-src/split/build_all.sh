@@ -13,7 +13,7 @@ npx terser ui.b.js -c -m -o out/ui.min.js
 npx terser split/boot.js -c -m -o out/boot.min.js
 python3 - <<'PY'
 import json,hashlib,os,datetime
-V='2026-12-13.12'
+V='2026-12-13.13'
 s=open('shell.html',encoding='utf8').read()
 boot=open('out/boot.min.js',encoding='utf8').read().strip()
 tags='<script id="core">/*CORE*/</script>\n<script>/*UI*/</script>'
