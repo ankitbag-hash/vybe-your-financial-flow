@@ -13,7 +13,7 @@ export function CreditCardPlannerHighlight() {
       <ul className="planner-benefits">
         <li><CreditCard aria-hidden="true" /><span>Best card for every spend, after caps and fees</span></li>
         <li><Plane aria-hidden="true" /><span>Points value, transfers, lounges and milestones in one place</span></li>
-        <li><ShieldCheck aria-hidden="true" /><span>Private by design: everything stays in your browser, no sign-in</span></li>
+        <li><ShieldCheck aria-hidden="true" /><span>No sign-in. Your plan is saved on your device; to work out your cards, only your spends, cards and eligibility answers go to our server, and are not saved there</span></li>
       </ul>
       <Button asChild className="planner-open">
         <a href="/creditcardplanner/">Open the planner <ArrowRight aria-hidden="true" /></a>

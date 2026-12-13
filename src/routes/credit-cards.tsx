@@ -16,7 +16,7 @@ const SITE = "https://vybemoney.co.in";
 const PATH = "/credit-cards";
 const PLANNER = "/creditcardplanner/";
 const TITLE = "Best Credit Cards in India by How You Spend (2026) · VybeMoney";
-const DESC = `${SHORTLIST_COUNT} Indian credit cards grouped by spend: online shopping, food delivery, UPI, fuel, travel, spending abroad and premium. Fee, waiver, forex markup and the catch for each, from the bank's own terms.`;
+const DESC = `${SHORTLIST_COUNT} Indian credit cards grouped by how you spend, with the fee, waiver, forex markup and the catch for each, from the bank's own terms.`;
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const dateLabel = (iso: string | null) => {

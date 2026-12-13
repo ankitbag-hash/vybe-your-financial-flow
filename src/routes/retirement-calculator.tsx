@@ -4,7 +4,7 @@ import { CalcPage, calcSchemas, ogImageMeta, SITE } from "@/components/CalcPage"
 const PATH = "/retirement-calculator";
 const NAME = "Retirement Calculator — Vybe Money";
 const DESC =
-  "Retirement calculator for India. Estimate the corpus you need to retire, the SIP required to reach it and the earliest retirement age based on your income, expenses and investments.";
+  "Retirement calculator for India: the corpus you need, the SIP to reach it and the earliest age you can retire, from your income, expenses and savings.";
 
 export const Route = createFileRoute("/retirement-calculator")({
   head: () => ({

@@ -34,7 +34,8 @@ function Page() {
 
       <LegalSection title="Features that send data to our servers">
         <Ul>
-          <li><b>Card planner, best cards:</b> your monthly spends, the cards you hold and your plan settings go to our server to work out the best cards. The server sends back the answer and does not save them.</li>
+          <li><b>Card planner, best cards:</b> your monthly spends, the cards you hold, your plan settings and your eligibility answers (work type, income band, city and credit-score band, if you gave them) go to our server to work out the best cards. The server sends back the answer, keeps recent answers briefly in its memory so a repeat request is fast, and does not save them to a database.</li>
+          <li><b>Apply links:</b> many Apply buttons go through our referral partner EarnKaro (CashKaro) on the way to the bank's page. The partner sees that you clicked and sets its own tracking cookies; we never pass it your spends, cards or answers.</li>
           <li><b>Rupi, the card planner assistant:</b> your question, monthly spends, card names and points setting go to our server and an AI service (Google Gemini, with Groq as a backup). Card numbers, card endings, OTPs, CVVs and PINs are removed first.</li>
           <li><b>Money coach:</b> your question and any numbers you include go to an AI model (Google Gemini) through Lovable's AI gateway.</li>
           <li><b>Ask about your dashboard:</b> your question and a summary of your dashboard figures go to an AI model (OpenAI) through Lovable's AI gateway.</li>

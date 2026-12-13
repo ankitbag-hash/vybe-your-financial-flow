@@ -196,30 +196,31 @@ const CATS = [ {
  young: {
   short: "Young pro · ₹85k",
   label: "Young professional, about ₹85k a month",
+  // audit 13 Dec (#9): travel was 26% of this profile; now about 8%, closer to a young earner. Total stays ₹85k.
   s: {
-   flights: 1e4,
-   hotels: 12e3,
+   flights: 4e3,
+   hotels: 2500,
    intl: 0,
-   amazon: 8e3,
+   amazon: 9e3,
    flipkart: 4e3,
-   online: 0,
-   electronics: 0,
+   online: 4e3,
+   electronics: 2e3,
    samsung: 0,
    samsungStore: 0,
    swiggy: 5e3,
    zomato: 4e3,
-   dining: 7500,
-   grocery: 6e3,
-   utilities: 3e3,
+   dining: 8e3,
+   grocery: 9e3,
+   utilities: 4e3,
    telecom: 1e3,
    insurance: 2500,
    ppInsurance: 0,
    ppUtilities: 0,
    education: 0,
    fuel: 4500,
-   upi: 12500,
+   upi: 6e3,
    phonepe: 0,
-   offline: 5e3,
+   offline: 15500,
    govt: 0,
    medical: 0
   }
@@ -6377,7 +6378,7 @@ CARDS.push({
  }),
  perks: "Up to 10% back on AC train tickets booked on IRCTC; 4 railway lounge visits a year",
  notes: [ "Points are worth ₹1 only against IRCTC tickets; as statement credit they are worth ₹0.25.", "Fuel, rent, government, wallet loads and cash earn nothing. No spend-based fee waiver was found." , "From 1 Dec 2026 SBI Card charges 1% on any single transport payment over ₹30,000 (MCC 4111, 4784, 4131), and 1% on all fuel in a billing cycle once fuel tops ₹50,000." ],
- source: "https://www.sbicard.com/en/personal/credit-cards/irctc-rupay-sbi-card.html"
+ source: "https://www.sbicard.com/en/personal/credit-cards/travel/irctc-rupay-sbi-card.page"
 }, {
  id: "phonepepurple",
  name: "PhonePe SBI Card PURPLE",
@@ -7713,7 +7714,7 @@ CARDS.push({
  } ],
  perks: "₹9,999 + GST fee, waived at ₹12 lakh; 40,000 welcome points; unlimited international lounges through DreamFolks and 4 domestic a quarter; BookMyShow tickets worth ₹1,000 a month",
  notes: [ "The vouchers are most of the value: at about ₹2 lakh a month the card returns about 3% if you use the Tata CLiQ, Taj and Apple vouchers; below ₹1 lakh a month it is about 1%.", "The ₹1,500 monthly voucher needs ₹1 lakh in each month. With your usual month repeated, that means ₹12 lakh a year; a lumpy month can still earn one, which the plan does not count.", "SBI's FAQ lists the Taj voucher as ₹8,000 at ₹8 lakh while other pages say ₹10,000 at ₹10 lakh; confirm with SBI.", "No points on fuel, utilities (telecom included, to be safe), insurance, education, government payments, rent or wallet loads. The 40,000 welcome points are not counted." , "From 1 Dec 2026 SBI Card charges 1% on any single transport payment over ₹30,000 (MCC 4111, 4784, 4131), and 1% on all fuel in a billing cycle once fuel tops ₹50,000." ],
- source: "https://www.sbicard.com/en/personal/credit-cards/lifestyle/aurum.page"
+ source: "https://www.sbicard.com/en/personal/credit-cards/lifestyle/aurum-card.page"
 }, {
  id: "pioneerheritage",
  name: "IndusInd Pioneer Heritage Metal",

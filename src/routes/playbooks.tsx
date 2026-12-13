@@ -6,12 +6,12 @@ import { useState } from "react";
 const SITE = "https://vybemoney.co.in";
 const PATH = "/playbooks";
 const DESC =
-  "Life-stage money playbooks for India — Student, First Job, DINK, New Parent, Mid-career, Pre-retire. What to do this year, the SIPs to run, the insurance to buy, the tax moves to make.";
+  "Money playbooks for each life stage in India, from first job to pre-retirement: what to do this year, which SIPs to run, the cover to buy and tax moves.";
 
 export const Route = createFileRoute("/playbooks")({
   head: () => ({
     meta: [
-      { title: "Money Playbooks by Life Stage — Student, First Job, Parent, Pre-Retire · Vybe Money" },
+      { title: "Money Playbooks by Life Stage in India | Vybe Money" },
       { name: "description", content: DESC },
       { property: "og:title", content: "Life-stage Money Playbooks · Vybe Money" },
       { property: "og:description", content: DESC },

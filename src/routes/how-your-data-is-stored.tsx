@@ -72,8 +72,10 @@ function Page() {
             <div>
               <dt className="font-semibold text-ink">What we collect</dt>
               <dd className="mt-1 text-ink-soft leading-relaxed">
-                If you never sign in: nothing that identifies you, apart from what an AI question or
-                fare search sends to answer it. If you sign in: your email address (and name, with
+                If you never sign in: nothing that identifies you. To answer, the card planner sends
+                your spends, cards and eligibility answers (work type, income band, city, credit-score
+                band) to our server, and an AI question or fare search sends what it needs; none of it
+                is saved to a database. If you sign in: your email address (and name, with
                 Google), your plan, monthly snapshots, score history and Ask conversations. If you
                 check your Vybe Score: an anonymous score and age bracket, with no identifier
                 attached to it. The full list is in the privacy policy.

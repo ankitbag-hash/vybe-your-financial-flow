@@ -167,7 +167,7 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "Does Vybe Money store my data?",
-    a: "If you don't sign in, your plan stays in your browser. If you sign in, your plan is also saved to your VybeMoney account so it follows you across devices; it is kept private to your account, and we never sell or share it. The privacy policy lists exactly what is saved. You can export a JSON backup at any time.",
+    a: "If you don't sign in, your plan is saved in your browser. Some answers need our server: the card planner sends your spends, cards and eligibility answers (work type, income band, city, credit-score band) to work out your best cards, and does not save them. If you sign in, your plan is also saved to your VybeMoney account so it follows you across devices; it is kept private to your account, and we never sell or share it. The privacy policy lists exactly what is saved. You can export a JSON backup at any time.",
   },
   {
     q: "Which tax regime does the tax planner support?",
@@ -187,7 +187,7 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "Do you offer 1:1 consultations?",
-    a: "Yes. A 15-minute private money consultation is available at an introductory price of ₹199. Book from the consultation page — payment is handled by Razorpay and a Google Meet link is shared within 24 hours.",
+    a: "Yes. A 15-minute private money consultation is available at an introductory price of ₹199. It covers credit cards, tax regime arithmetic, budgeting and loans; it does not recommend mutual funds, stocks or other investment products. Book from the consultation page — payment is handled by Razorpay and a Google Meet link is shared within 24 hours.",
   },
 ];
 

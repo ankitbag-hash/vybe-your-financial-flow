@@ -13,7 +13,7 @@ export const Route = createFileRoute("/consultation")({
       {
         name: "description",
         content:
-          "Book a 15-minute private money consultation with Vybe Money. SIP, tax, retirement, credit cards or portfolio — one focused conversation, ₹199 introductory price.",
+          "Book a 15-minute private money conversation with Vybe Money: credit cards, tax regime arithmetic, budgeting, loan prepayment or rent vs buy. ₹199 introductory price.",
       },
       { property: "og:title", content: "1:1 Money Consultation — ₹199 · Vybe Money" },
       {
@@ -63,9 +63,9 @@ function ConsultationPage() {
           15 minutes. One focused money conversation.
         </h1>
         <p className="mt-5 text-lg text-ink-soft leading-relaxed max-w-2xl">
-          Bring one real question — a SIP restructure, tax regime choice, credit card confusion, a
-          retirement gap, a rent-vs-buy call. Get a clear, private, unbiased opinion from someone
-          who has spent years thinking about Indian personal finance.
+          Bring one real question: which credit cards fit your spending, old vs new tax regime
+          arithmetic, a monthly budget that holds, prepaying a home loan, a rent-vs-buy call. Get a
+          clear, private, unbiased walk-through of the numbers.
         </p>
 
         <div className="mt-10 rounded-3xl border border-line bg-white p-8 shadow-[0_20px_60px_-30px_rgba(20,32,26,0.25)]">
@@ -119,9 +119,9 @@ function ConsultationPage() {
           <h2 className="font-display text-2xl">Who this is for</h2>
           <div className="mt-4 grid sm:grid-cols-3 gap-3 text-sm text-ink-soft">
             {[
-              { t: "Career start", d: "First salary, first SIP, first tax return." },
-              { t: "Mid-career", d: "Home loan vs SIP, tax regime, insurance gaps." },
-              { t: "Near retirement", d: "Corpus check, withdrawal plan, safety net." },
+              { t: "Career start", d: "First salary, first credit card, first tax return." },
+              { t: "Mid-career", d: "Home loan prepayment, tax regime, a card set that pays you back." },
+              { t: "Running a household", d: "A budget for two, an emergency fund, bills on autopay." },
             ].map((c) => (
               <div key={c.t} className="rounded-2xl border border-line bg-cream-2 p-4">
                 <div className="font-semibold text-ink">{c.t}</div>
@@ -132,8 +132,9 @@ function ConsultationPage() {
         </section>
 
         <p className="mt-10 text-xs text-ink-soft">
-          Vybe Money is a planning aid, not a SEBI-registered investment advisor. Consultations are
-          educational and personalised opinions — not regulated investment advice.
+          Vybe Money is not a SEBI-registered investment adviser, so these calls cover cards, tax
+          arithmetic, budgeting and loans only. We don't recommend mutual funds, stocks, SIPs,
+          insurance policies or any other investment product, and won't review a portfolio.
         </p>
       </main>
       <MarketingFooter />

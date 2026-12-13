@@ -3,7 +3,7 @@ import { useMemo, useState, type ReactNode } from "react";
 import { CalcPage, calcSchemas, ogImageMeta, SITE } from "@/components/CalcPage";
 
 const PATH = "/decide";
-const NAME = "Money Decisions, Side by Side — Buy vs Rent, Prepay vs Invest | Vybe Money";
+const NAME = "Buy vs Rent, Prepay vs Invest: Money Decisions | Vybe Money";
 const DESC =
   "Compare money decisions side by side: buy vs rent, prepay vs invest, loan costs, emergency funds, and investment trade-offs under stated assumptions.";
 

@@ -6,7 +6,7 @@ const PROMISES = [
   { icon: Timer, text: "Your number in 60 seconds" },
   { icon: ShieldCheck, text: "No sign-up, no bank login" },
   { icon: PhoneOff, text: "Nobody here will ever call you" },
-  { icon: Laptop, text: "Signed-out numbers stay on this device" },
+  { icon: Laptop, text: "Signed out, your plan is saved on this device" },
   { icon: Cloud, text: "Account sync is optional and private to you" },
 ];
 

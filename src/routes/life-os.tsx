@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 
 const SITE = "https://vybemoney.co.in";
 const PATH = "/life-os";
-const TITLE = "Financial Life OS — Vault, Nominees & Important Dates | Vybe Money";
+const TITLE = "Financial Life OS: Vault, Nominees, Dates | Vybe Money";
 const DESC =
   "Your private Financial Life OS: on-device vault for accounts, insurance, nominees, important dates and documents. Nothing leaves your browser — export a JSON backup anytime.";
 

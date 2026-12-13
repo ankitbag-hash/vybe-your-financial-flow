@@ -4,7 +4,7 @@ import { Check } from "lucide-react";
 
 const INCLUDES = [
   "A 15-minute private call.",
-  "One honest look at your numbers.",
+  "Cards, tax arithmetic, budgeting or loans: one honest look.",
   "A next-step you can actually do this week.",
 ];
 

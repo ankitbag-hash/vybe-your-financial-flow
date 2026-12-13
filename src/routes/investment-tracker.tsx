@@ -9,7 +9,7 @@ const DESC =
 export const Route = createFileRoute("/investment-tracker")({
   head: () => ({
     meta: [
-      { title: "Investment & Portfolio Tracker India — XIRR, Allocation, Returns" },
+      { title: "Investment & Portfolio Tracker India: XIRR and Returns" },
       { name: "description", content: DESC },
       { property: "og:title", content: "Portfolio Tracker India — XIRR & Allocation | Vybe Money" },
       { property: "og:description", content: DESC },

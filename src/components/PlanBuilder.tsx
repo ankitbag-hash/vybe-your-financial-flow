@@ -254,7 +254,7 @@ function PlanSummary({
       </div>
 
       <div className="mt-6 rounded-xl bg-cream border border-line p-4 text-sm text-ink-soft leading-relaxed">
-        Want a 15-minute review of this plan with the CFO who built Vybe?{" "}
+        Want 15 minutes on your cards, tax regime or budget with the person who built Vybe?{" "}
         <Link to="/consultation" className="underline text-sage font-medium">Book a call →</Link>
       </div>
 

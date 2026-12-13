@@ -5,7 +5,7 @@ import { EXAMPLE_PROFILE, EXAMPLE_RESULTS, formatExampleInr } from "@/lib/exampl
 const PATH = "/vybe-score";
 const NAME = "Vybe Score — Your Financial Health in One Number";
 const DESC =
-  "The Vybe Score rates your money health from 0 to 100, blending seven benchmarks: savings rate, SIP rate, emergency fund, debt load, retirement readiness, equity mix and life cover. Free, private and on-device.";
+  "A free 0 to 100 money health score from seven checks: savings rate, SIPs, emergency fund, debt, retirement readiness, equity mix and life cover.";
 
 export const Route = createFileRoute("/vybe-score")({
   head: () => ({

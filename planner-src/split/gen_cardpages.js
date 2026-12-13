@@ -4,7 +4,7 @@
 const fs = require('fs'), path = require('path');
 const [, , srcFile, outDir] = process.argv;
 const src = fs.readFileSync(srcFile, 'utf8');
-const { ENG, CARDS, CATS, CUR, TG } = new Function('const VM_TODAY="2026-12-05";' + src + ';return {ENG,CARDS,CATS,CUR,TG};')();
+const { ENG, CARDS, CATS, CUR, TG, REF } = new Function('const VM_TODAY="' + new Date().toISOString().slice(0, 10) + '";' + src + ';return {ENG,CARDS,CATS,CUR,TG,REF};')();
 const st = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'suite', 'runtime.json'))).state;
 st.pv = {}; for (const c in CUR) st.pv[c] = CUR[c].simple; // the bank's own portal or catalogue value
 st.opts = {}; st.gates = Object.assign({}, st.gates); st.merchant = null;
@@ -25,7 +25,7 @@ a{color:var(--gold);text-underline-offset:2px}h1{font:600 clamp(28px,7vw,40px)/1
 table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;color:var(--ink3);font-weight:600}td.v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 ul{padding-left:20px}li{margin:4px 0;color:var(--ink2)}.small{font-size:14px;color:var(--ink3)}.cta{display:inline-block;margin-top:20px;padding:12px 18px;border-radius:14px;background:var(--gold);color:var(--bg);text-decoration:none;font-weight:600}
 nav{font-size:14px}.list{columns:2 240px;padding:0;list-style:none}.list li{break-inside:avoid;margin:0 0 6px}`;
-const page = (title, desc, url, body, ld) => `<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${SITE + url}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${SITE + url}"><meta property="og:type" content="article"><meta property="og:site_name" content="VybeMoney"><meta property="og:image" content="${SITE}/creditcardplanner/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="VybeMoney credit card planner"><meta name="twitter:card" content="summary_large_image"><style>${css}</style>${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>` : ""}</head><body><main>${body}</main></body></html>\n`;
+const page = (title, desc, url, body, ld) => `<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${SITE + url}"><script defer src="/creditcardplanner/analytics.js" data-measurement-id="G-544148577"></script><script defer src="/creditcardplanner/pages.js"></script><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${SITE + url}"><meta property="og:type" content="article"><meta property="og:site_name" content="VybeMoney"><meta property="og:image" content="${SITE}/creditcardplanner/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="VybeMoney credit card planner"><meta name="twitter:card" content="summary_large_image"><style>${css}</style>${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>` : ""}</head><body><main>${body}</main></body></html>\n`;
 fs.mkdirSync(outDir, { recursive: true });
 const urls = [], list = [], lastmod = {};
 // 10 Dec (audit, SEO): "Who it suits", links to the same bank's cards and to cards that lead the same spend, and a breadcrumb.
@@ -54,10 +54,19 @@ for (const c of CARDS) {
   const w = c.wel;
   const wv = w ? (+w.v || 0) + (w.pts ? w.pts * (pv ? pv.simple : 1) : 0) : 0;
   const top = rows.slice(0, 3).map(x => x.k.name.split(',')[0] + ' ' + pct(x.v)).join(', ');
-  const title = `${c.name}: fees, rewards and who it suits | VybeMoney`;
-  const desc = `${c.name} by ${c.bank}: annual fee ${fee.replace(' a year', '')}${c.waiver ? ', waived at ' + L(c.waiver) + ' spend' : ''}. Best value: ${top || 'see the planner'}. Checked ${c.checked ? dateTxt(c.checked) : 'Nov 2026'}.`;
+  // SEO (13 Dec): titles within about 60 characters and descriptions within about 158, so search results show them whole
+  const t1 = `${c.name}: fees, rewards and who it suits | VybeMoney`, t2 = `${c.name}: fees and rewards | VybeMoney`;
+  const title = t1.length <= 62 ? t1 : t2.length <= 62 ? t2 : `${c.name} | VybeMoney`;
+  const who = c.name.toLowerCase().startsWith(String(c.bank).toLowerCase()) ? c.name : `${c.name} by ${c.bank}`;
+  const mk = n => `${who}: annual fee ${fee.replace(' a year', '')}${c.waiver ? ', waived at ' + L(c.waiver) + ' spend' : ''}. Best value: ${rows.slice(0, n).map(x => x.k.name.split(',')[0] + ' ' + pct(x.v)).join(', ') || 'see the planner'}. Checked ${c.checked ? dateTxt(c.checked) : 'Nov 2026'}.`;
+  let desc = mk(3); for (let n = 2; desc.length > 158 && n >= 1; n--) desc = mk(n);
+  desc.length > 158 && (desc = mk(1).replace(/\. Checked [^.]*\.$/, '.'));
   const url = BASE + c.id; // OQ12 (Ankit, 12 Dec): addresses without .html; the file stays <id>.html and Netlify serves it at both
-  const suits = rows.length ? `Suits you if much of your spending goes on ${andJoin(rows.slice(0, 3).map(x => catTxt(x.k)))}${c.waiver ? `, and you spend at least ${L(c.waiver)} a year so the fee is waived` : c.fee && !c.relWaived ? `, and what it earns there beats the ${R(c.fee)} fee` : ''}.${c.status === 'paused' ? ' It is closed to new applicants, so this matters only if you already hold it.' : ''}` : '';
+  // audit 13 Dec (#12): "Who it suits" names only spends where the card beats its own everyday rate, not travel-portal
+  // or one-shop bonuses, so a flat-rate card is described as one
+  const baseR = (rows.find(x => x.k.id === 'offline') || rows[rows.length - 1] || { v: 0 }).v, strong = rows.filter(x => !x.r.pt && !(x.r.m && x.r.m.length) && x.v > baseR * 1.25 + 1e-9);
+  const tail = `${c.waiver ? `, and you spend at least ${L(c.waiver)} a year so the fee is waived` : c.fee && !c.relWaived ? `, and what it earns there beats the ${R(c.fee)} fee` : ''}.${c.status === 'paused' ? ' It is closed to new applicants, so this matters only if you already hold it.' : ''}`;
+  const suits = !rows.length ? '' : strong.length ? `Suits you if much of your spending goes on ${andJoin(strong.slice(0, 3).map(x => catTxt(x.k)))}${tail}` : `Suits you if you want one simple card: it earns about ${pct(baseR)} on most spends${baseR < .01 ? ', so it is mainly for its other benefits' : ''}${tail}`;
   const sameBank = live.filter(x => x.bank === c.bank && x.id !== c.id).sort((a, b) => a.name.localeCompare(b.name)).slice(0, 6);
   const lead = rows[0] && rows[0].k.id;
   const alike = lead ? live.filter(x => x.id !== c.id && x.bank !== c.bank && x.status !== 'paused' && bestOf[x.id][0] && bestOf[x.id][0].k.id === lead).sort((a, b) => bestOf[b.id][0].v - bestOf[a.id][0].v).slice(0, 4) : [];
@@ -78,7 +87,8 @@ ${(c.ms || []).length ? `<h2>Milestones</h2><ul>${c.ms.map(m => `<li>${esc(m.lab
 ${c.perks ? `<h2>Good to know</h2><p>${esc(c.perks)}</p>` : ''}
 ${(c.notes || []).length ? `<ul>${c.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
 <p class="small">${c.source ? `Source: <a href="${esc(c.source)}" rel="noopener">the issuer's page or terms</a>${c.checked ? ', checked on ' + dateTxt(c.checked) : ''}. ` : ''}Terms change often; confirm with ${esc(c.bank)} before you apply. Partner links elsewhere on VybeMoney never change a ranking. <a href="mailto:contact@vybemoney.co.in?subject=${encodeURIComponent('Wrong figure: ' + c.name)}">Spotted a wrong figure? Tell us</a>.</p>
-<a class="cta" href="/creditcardplanner/">See what it earns on your spends</a>
+${c.status === 'open' && REF[c.id] ? `<p><a class="cta" href="${esc(REF[c.id])}" rel="sponsored noopener" target="_blank" data-apply="${c.id}">Apply on ${esc(c.bank)}'s site</a></p><p class="small">Goes through our referral partner EarnKaro (CashKaro), which may pay us a fee. It never changes a ranking.</p>` : ''}
+<p><a class="cta ghost" href="/creditcardplanner/" data-try="${c.id}">See what it earns on your spends</a></p>
 ${alike.length ? `<h2>Other cards that lead on ${esc(catTxt(rows[0].k))}</h2><ul class="list">${alike.map(lnk).join('')}</ul>` : ''}
 ${sameBank.length ? `<h2>More ${esc(c.bank)} cards</h2><ul class="list">${sameBank.map(lnk).join('')}</ul>` : ''}`;
   fs.writeFileSync(path.join(outDir, c.id + '.html'), page(title, desc, url, body, ld));
