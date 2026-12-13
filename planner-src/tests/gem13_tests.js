@@ -33,10 +33,12 @@ const ctxWith = async (b, extra, vp = { width: 360, height: 800 }) => { const c 
  // held 3 cards, no hand-picked size: Get a card looks at 4
  c = await ctxWith(b, { held: ['amazonpay', 'regalia', 'flipkartaxis'], onb: true, maxSet: 0, max: 3, mode: 'around', bal: { hdfcRG: 8500 } }); p = await c.newPage(); p.on('pageerror', e => errs.push(String(e)));
  await p.goto(P + '#plan'); await p.waitForTimeout(9000);
- const pl = await p.evaluate(() => ({ max: (document.querySelector('#v-plan [data-max][aria-pressed="true"]') || {}).textContent, verdict: (document.querySelector('#v-plan .verdict-l') || {}).innerText || '', big: (document.getElementById('bigNum') || {}).innerText || '', pills: [...document.querySelectorAll('#v-plan .gc-o .gc-g')].length }));
+ const pl = await p.evaluate(() => ({ max: (document.querySelector('#v-plan [data-max][aria-pressed="true"]') || {}).textContent, verdict: (document.querySelector('#v-plan .verdict-l') || {}).innerText || '', big: (document.getElementById('bigNum') || {}).innerText || '', pills: Math.max(0, ...[...document.querySelectorAll('#v-plan .gc-o')].map(o => o.querySelectorAll('.gc-g').length)), add: ((document.querySelector('#v-plan .gc-o[data-mode=around] .gc-g') || {}).textContent || '').replace(/[^\d]/g, ''), band: ((document.getElementById('planBandN') || {}).textContent || '').replace(/a year.*$/, '').replace(/[^\d]/g, '') }));
  ok('Get a card defaults to held + 1 (4)', pl.max === '4', JSON.stringify(pl));
  ok('verdict no longer repeats the gain figure', !/earns ₹[\d,]+ more/.test(pl.verdict), pl.verdict);
- ok('at most one gain figure on the mode buttons', pl.pills <= 1, pl.pills);
+ // 14 Dec (Ankit): each mode button carries its own gain; Add to my cards shows the band's best-move figure
+ ok('at most one gain figure on each mode button', pl.pills <= 1, pl.pills);
+ ok('Add to my cards shows the same gain as the band', !pl.add || pl.add === pl.band, pl.add + ' vs ' + pl.band);
  // points pills carry bars
  await p.goto(P + '#points'); await p.waitForTimeout(3500);
  const pb = await p.evaluate(() => { const k = [...document.querySelectorAll('#ptsOut .pk-k')]; return { kinds: k.length, bars: k.filter(e => e.querySelector('.pv-bar')).length, w: k.map(e => (e.querySelector('.pv-bar') || { style: { getPropertyValue: () => '' } }).style.getPropertyValue('--w')).join(',') }; });

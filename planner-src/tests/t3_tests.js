@@ -36,7 +36,7 @@ const R = []; const ok = (id, c, d = '') => { R.push(!!c); console.log((c ? 'PAS
  ok('S12 merchants are squares, chips stay pills', ['12px', '16px'].includes(sh.mt) && /999/.test(sh.chip), JSON.stringify(sh));
  ok('S13 one icon line width', sh.sw === '1.75px' || sh.sw === '1.75', sh.sw);
  await go('#home');
- await p.locator('.hx-share').click(); await p.waitForTimeout(300);
+ await p.locator('#v-home [data-cheat]').click(); await p.waitForTimeout(400);
  ok('Cheat sheet link is tagged', /creditcardplanner\/\?(cards=[a-z0-9,]+&)?utm_source=cheatsheet&utm_medium=share/.test(await p.locator('#csTxt').innerText()));
  ok('No page errors', !errs.length, errs.join(' | '));
  const html = await (await p.request.get(BASE + '/creditcardplanner/')).text();

@@ -48,7 +48,7 @@ const CORAL = /rgb\(240, 138, 107\)/;
  // U9 + U8: Pay answer
  await q.evaluate(() => { location.hash = '#pay'; }); await q.waitForTimeout(1500);
  await q.fill('#mer-q', 'Swiggy'); await q.locator('#mer-q').press('Enter'); await q.waitForTimeout(1200);
- const pay = await q.evaluate(() => ({ src: (document.querySelector('#merOut .pay-src') || {}).innerText || '', share: !!document.querySelector('#merOut [data-paytip]'), msg: (document.querySelector('#merOut [data-paytip]') || { dataset: {} }).dataset.paytip || '' }));
+ const pay = await q.evaluate(() => ({ src: (document.querySelector('#merOut .pay-src') || {}).textContent || '', share: !!document.querySelector('#merOut [data-paytip]'), msg: (document.querySelector('#merOut [data-paytip]') || { dataset: {} }).dataset.paytip || '' }));
  ok('U9 the Pay answer says where its rule comes from', /Checked on .+'s page|Rules from/.test(pay.src), pay.src);
  ok('U8 the Pay answer can be sent on, with no personal data beyond the shop, amount and card', pay.share && /vybemoney\.co\.in\/creditcardplanner/.test(pay.msg) && !/@|\d{10}/.test(pay.msg), pay.msg);
  ok('no page errors', !errs.length, errs.join(' | '));
