@@ -15852,6 +15852,45 @@ const TG_NET = [ [ "vinf", "Visa Infinite" ], [ "vsig", "Visa Signature" ], [ "v
   /each (?:calendar )?quarter with/.test(m.label || "") && /all four quarters/.test(m.label || "") && !m.q && (m.q = m.at / 4);
  }))));
 })();
+/* 13 Dec data batch (Ankit: "changes going effective in Jan or Feb are ok to be considered from now"). Each is in the
+   numbers from today and listed in CHANGES with its source; a source that is not the bank's own site is labelled on card pages. */
+(() => {
+ const C = id => CARDS.find((c => c.id === id)), note = (id, t, drop) => { const c = C(id); c && (c.notes = (c.notes || []).filter((n => !drop || !drop.test(n))).concat(t)); };
+ // RBL (RBL FAQ "Utility and Rental Benefits", effective 1 Dec 2026): rent (MCC 6513) and utilities (MCC 4900) earn at
+ // each card's own rate, count toward milestones, lounge spend and the fee waiver, and the 1% fee on them is gone.
+ const RBLS = "https://webassets.rbl.bank.in/document/credit-cards/faqs-rewards-reinstatement-1126.pdf";
+ [ "rblxtra", "rblsafari" ].forEach((id => {
+  const c = C(id); if (!c) return;
+  const base = (c.r.offline || [])[0];
+  base && [ "rent", "utilities" ].forEach((k => { c.r[k] = [ Object.assign({}, base, { via: base.via.replace(/ on other spends/, "") + " (rent and utilities earn again since 1 Dec 2026)" }, "rent" === k ? { fee: 1.18 } : {}) ]; }));
+  // rent goes through a rent platform, whose fee of about 1% + GST is taken off (same as every other card's rent rule)
+  c.r.rent && (c.r.rent[0].via += "; plus about 1% + GST platform fee (NoBroker Pay; CRED, PhonePe and Paytm stopped card rent under RBI rules)");
+  c.notes = (c.notes || []).map((n => n.replace(/utilities, insurance, railways, rent, /, "insurance, railways, ").replace(/Fuel, utilities, insurance, railways, rent, wallet loads/, "Fuel, insurance, railways, wallet loads")));
+  c.notes.push("Since 1 Dec 2026 rent and utility payments earn points, count toward milestones, lounge spend and the fee waiver, and RBL no longer charges 1% on them (RBL FAQ). Platform fees on rent apps still apply.");
+ }));
+ { const c = C("rblsafarilite"); c && ([ "rent", "utilities" ].forEach((k => { c.r[k] = [ { r: 0, prog: 1, via: "Earns nothing, but counts toward the milestones and lounge spend since 1 Dec 2026" } ]; })), c.notes = (c.notes || []).map((n => n.replace("fuel, utilities, insurance, railways, rent, wallets and misc. are excluded", "fuel, insurance, railways, wallets and misc. are excluded; rent and utilities count toward milestones since 1 Dec 2026")))); }
+ CHANGES.unshift({ d: "2026-12-01", bank: "RBL", t: "Rent and utility payments earn points or cashback again, count toward milestones, lounge spend and fee waivers, and the 1% fee on them ends.", src: RBLS });
+ // BOBCARD (notice "Revision to Product Features, Benefits and Charges", effective 5 Jan 2027; as reported by Card Insider)
+ const BOBS = "https://cardinsider.com/blog/bobcard-credit-card-changes-january-2027/";
+ { const c = C("eterna"); if (c) { c.ms = (c.ms || []).map((m => 5e5 === m.at && 2e4 === m.pts ? Object.assign({}, m, { at: 8e5, label: "20,000 bonus points at ₹8L of spend in a card year (about ₹5,000; ₹5L until 4 Jan 2027)" }) : m));
+   note("eterna", "From 5 Jan 2027: the 20,000-point milestone needs ₹8 lakh a year (was ₹5 lakh); cashback redemption costs ₹99 + GST each time and needs 2,000 points; purchases turned into EMI earn nothing; rupee payments abroad carry a 2% + GST conversion fee."); } }
+ note("energie", "From 5 Jan 2027: points are worked out on each whole ₹150 (rounded down), cashback redemption costs ₹99 + GST and needs 2,000 points, and EMI purchases earn nothing.");
+ note("bobetihad", "From 5 Jan 2027: purchases turned into EMI earn nothing, and card replacement costs ₹2,500.");
+ note("bobcashback", "From 5 Jan 2027: purchases turned into EMI earn nothing; rupee payments abroad carry a 3.5% + GST conversion fee.");
+ CHANGES.unshift({ d: "2027-01-05", bank: "BOBCARD", t: "Eterna: the 20,000-point milestone needs ₹8 lakh a year (was ₹5 lakh).", src: BOBS });
+ CHANGES.unshift({ d: "2027-01-05", bank: "BOBCARD", t: "Most BOBCARD cards: ₹99 + GST each time points are taken as statement credit (minimum 2,000 points), no points on purchases turned into EMI, points on whole ₹100 only, and a 1–3.5% fee on rupee payments abroad.", src: BOBS, cards: [ "eterna", "energie", "bobetihad" ] });
+ // Kotak (Kotak MITC, schedule of charges): from 10 Jan 2027, ₹99 per redemption, 1% on rail and on toll above ₹25,000 a
+ // statement cycle each. Not on White Reserve, Private, Solitaire, Infinite, Signature (and no redemption fee on Zepto).
+ const KOS = "https://www.kotak.bank.in/content/dam/Kotak/files/english-rcas.pdf";
+ [ "kotakairplus", "kotakcbplus", "kotakcbprime" ].forEach((id => note(id, "From 10 Jan 2027 each reward redemption costs ₹99 + GST (so redeem in fewer, larger lots), and railway or toll spends above ₹25,000 in a statement cycle carry a 1% fee (Kotak MITC).")));
+ CHANGES.unshift({ d: "2027-01-10", bank: "Kotak", t: "₹99 + GST per reward redemption; 1% fee on railway spends and on toll spends above ₹25,000 each in a statement cycle. Not on Kotak's invite-only premium cards.", src: KOS, cards: [ "kotakairplus", "kotakcbplus", "kotakcbprime" ] });
+ // ICICI (notice "Upcoming changes in ICICI Bank Credit Card Feature & Charges"; as reported): 15 Dec 2026
+ CHANGES.unshift({ d: "2026-12-15", bank: "ICICI", t: "Complimentary air accident cover ends on Rubyx, Sapphiro, Emeralde Private and Diamant; CFAR cancellation cover ends on Emeralde Private Metal and Times Black; the INOX benefit ends on Rubyx, Coral and others. Card replacement costs ₹300 + GST from 11 Dec.", src: "https://upstox.com/news/personal-finance/latest-updates/6-key-icici-bank-credit-card-changes-from-nov-25-dec-11-and-dec-15-2026-check-affected-cards/article-203326/" });
+ [ "epm", "timesblack" ].forEach((id => note(id, "Complimentary Cancellation For Any Reason (CFAR) cover ends on 15 Dec 2026.")));
+ // IndusInd Avios (as reported by Card Insider): meet-and-greet ends 31 Dec 2026; 6,000 Avios at ₹4 lakh from the next anniversary (already counted)
+ CHANGES.unshift({ d: "2026-12-31", bank: "IndusInd", t: "Avios Visa Infinite: airport meet-and-greet ends; a new 6,000-Avios milestone at ₹4 lakh a year starts from each card's next anniversary.", src: "https://cardinsider.com/blog/indusind-avios-credit-card-changes-2026/" });
+ CHANGES.sort(((a, b) => b.d.localeCompare(a.d)));
+})();
 /* E8 (Ankit, 12 Dec): a card with no rule for spending abroad still charges its markup there, so a wallet of such cards
    shows the same cost as any other (Kiwi alone used to show spends abroad as free). */
 CARDS.forEach((c => { !c.directoryOnly && c.r && !(c.r.intl && c.r.intl.length) && null != c.fx && (c.r.intl = [ { r: 0, fx: 1, via: "No rewards abroad; " + (+c.fx).toFixed(2).replace(/\.?0+$/, "") + "% markup with GST" } ]); }));

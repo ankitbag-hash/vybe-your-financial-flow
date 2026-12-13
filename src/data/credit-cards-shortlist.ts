@@ -243,7 +243,9 @@ export const SHORTLIST: ShortlistGroup[] = [
     "status": null,
     "pick": "15 fuel points per ₹100 at IndianOil, about 7.5% back.",
     "catch": "Other spends earn 2 points per ₹100, so it is a fuel-only card.",
-    "soon": [],
+    "soon": [
+     "From 1 Dec 2026: Rent and utility payments earn points or cashback again, count toward milestones, lounge spend and fee waivers, and the 1% fee on them ends."
+    ],
     "source": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/indianoil-rbl-bank-xtra-credit-card",
     "checked": "2026-12-05",
     "colors": [
@@ -428,7 +430,9 @@ export const SHORTLIST: ShortlistGroup[] = [
     "status": "By invitation or bank relationship",
     "pick": "Up to 12X on hotels through ICICI iShop and unlimited lounges.",
     "catch": "Several iShop vouchers dropped to 1X, and some card-paid vouchers carry a 2.5% fee.",
-    "soon": [],
+    "soon": [
+     "From 15 Dec 2026: Complimentary air accident cover ends on Rubyx, Sapphiro, Emeralde Private and Diamant; CFAR cancellation cover ends on Emeralde Private Metal and Times Black; the INOX benefit ends on Rubyx, Coral and others. Card replacement costs ₹300 + GST from 11 Dec."
+    ],
     "source": "https://www.icici.bank.in/personal-banking/cards/credit-card/emeralde-private-metal-credit-card",
     "checked": "2026-12-05",
     "colors": [

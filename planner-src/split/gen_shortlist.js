@@ -24,6 +24,7 @@ const CN = c => [c.short, c.name].filter(Boolean).map(x => x.split(/[ (]+/).find
 function soonOf(c) {
   const same = CARDS.filter(x => x.bank === c.bank);
   return (CHANGES || []).filter(x => x.bank === c.bank && x.d >= addDays(today, -30) && x.d <= addDays(today, 60) && !/to this date/i.test(x.t)).filter(x => {
+    if (Array.isArray(x.cards)) return x.cards.includes(c.id); // a change that lists its cards applies to exactly those
     const named = same.filter(o => CN(o).some(w => new RegExp('\\b' + w + '\\b', 'i').test(x.t)));
     return !named.length || named.some(o => o.id === c.id);
   }).map(x => /^From /.test(x.t) ? x.t : `From ${new Date(x.d + 'T00:00:00Z').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })}: ${x.t}`);

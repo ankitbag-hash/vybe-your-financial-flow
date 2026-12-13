@@ -9,9 +9,10 @@ const { ENG, CARDS, CATS, CUR, TG, REF, PRESETS, CHANGES } = new Function('const
 // each with its own source; where that source is not the bank's own site it says who reported it.
 const GENW = /^(card|credit|bank|select|the|signature|platinum|world)$/i;
 const CNW = c => [c.short, c.name].filter(Boolean).map(x => x.split(/[ (]+/).find(w => w.length > 3 && !GENW.test(w) && w.toLowerCase() !== String(c.bank).toLowerCase())).filter(Boolean);
-const BANKHOST = /(axis\.bank|axisbank|sbicard|hdfc|hsbc|americanexpress|idfcfirst|federal\.bank|federalbank|bobcard|icici|kotak|rblbank|indusind|yes\.bank|yesbank|au\.bank|aubank|sc\.com|gokiwi|scapia)/i;
+const BANKHOST = /(axis\.bank|axisbank|sbicard|hdfc|hsbc|americanexpress|idfcfirst|federal\.bank|federalbank|bobcard|icici|kotak|rblbank|rbl\.bank|indusind|yes\.bank|yesbank|au\.bank|aubank|sc\.com|gokiwi|scapia)/i;
 const dayN = (d, n) => new Date(Date.parse(d + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10), TODAY = new Date(Date.now() + 198e5).toISOString().slice(0, 10);
 const changesFor = c => (CHANGES || []).filter(x => x.bank === c.bank && x.d >= dayN(TODAY, -45) && x.d <= dayN(TODAY, 180)).filter(x => {
+  if (Array.isArray(x.cards)) return x.cards.includes(c.id); // a change that lists its cards applies to exactly those
   const named = CARDS.filter(o => o.bank === c.bank && CNW(o).some(w => new RegExp('\\b' + w + '\\b', 'i').test(x.t)));
   return !named.length || named.some(o => o.id === c.id);
 }).sort((a, b) => a.d.localeCompare(b.d));
