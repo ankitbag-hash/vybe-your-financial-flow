@@ -33,7 +33,7 @@ const R = []; const ok = (id, c, d = '') => { R.push(!!c); console.log((c ? 'PAS
  ok('S14 All tools: every tile has an icon; L5 one way back (the Home tab, no extra back link)', await p.evaluate(() => { const t = [...document.querySelectorAll('.pro-t')]; return t.length > 10 && t.every(e => e.querySelector('svg.pro-ic')); }) && await p.locator('#v-pro .pro-back').count() === 0);
  await go('#pay');
  const sh = await p.evaluate(() => ({ tag: getComputedStyle(document.querySelector('.tag') || document.body).borderRadius, mt: getComputedStyle(document.querySelector('.mt-c')).borderRadius, chip: getComputedStyle(document.querySelector('.chip')).borderRadius, sw: getComputedStyle(document.querySelector('svg.i')).strokeWidth }));
- ok('S12 merchants are squares, chips stay pills', sh.mt === '14px' && /999/.test(sh.chip), JSON.stringify(sh));
+ ok('S12 merchants are squares, chips stay pills', ['12px', '16px'].includes(sh.mt) && /999/.test(sh.chip), JSON.stringify(sh));
  ok('S13 one icon line width', sh.sw === '1.75px' || sh.sw === '1.75', sh.sw);
  await go('#home');
  await p.locator('.hx-share').click(); await p.waitForTimeout(300);

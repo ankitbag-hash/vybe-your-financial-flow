@@ -3744,7 +3744,7 @@
    title: C.n + " trip guide",
    text: txt,
    url: url
-  }).catch((() => {})) : navigator.clipboard ? navigator.clipboard.writeText(url).then((() => done("✅ Link copied")), (() => done(url))) : done(url);
+  }).catch((() => {})) : navigator.clipboard ? navigator.clipboard.writeText(url).then((() => done("Link copied")), (() => done(url))) : done(url);
  }));
  function ctyAllLab() {
   const out = e("#ctyOut"), b = out && out.querySelector("[data-ctyall]");
@@ -5327,7 +5327,7 @@
    });
   })), d.sort(((e, t) => t.v - e.v));
   const p = a.fee ? a.relWaived ? "Waived" : "₹" + o(a.fee) + " + GST" : "None", h = a.relWaived ? "For the relationship" : a.waiver ? i(a.waiver) + " a year" : a.fee ? "No spend waiver" : "Not needed", b = "cash" === a.cur ? "Cashback" : "₹" + c.toFixed(2) + " a point", f = null != a.fx ? a.fx ? a.fx.toFixed(2).replace(/\.?0+$/, "") + "%" : "None" : "Not stated";
-  e("#cardIn").innerHTML = gt("cardT", a.name, l(a.bank) + " " + be(a)) + `<div class="cd-art">${D(a)}</div>${CG_IDS.includes(t) ? `<p style="margin:8px 0 0"><button class="btn ghost" type="button" data-cgopen="${t}">Read the full guide</button></p>` : ""}\n    <div class="switch" style="border-top:0"><div class="t">In my wallet<small>${"paused" === a.status ? "Closed to new applicants; counts only if you already hold it." : "Counts it in every answer."}</small></div><button class="tog" type="button" role="switch" data-holdtog="${t}" aria-checked="${k.held.includes(t)}" aria-label="In my wallet"></button></div>\n    <div class="facts"><div><small>Annual fee</small><b>${l(p)}</b></div><div><small>Fee waiver</small><b>${l(h)}</b></div><div><small>Value</small><b>${l(b)}</b></div><div><small>Extra charge abroad</small><b>${l(f)}</b></div></div>${a.upi ? `<p class="cd-upi">${l((upiInfo(a) || {}).t || "")}</p>` : ""}${cdFee(t)}${fyFacts(a)}\n    ${k.held.includes(t) && a.fee && !a.relWaived ? `<div class="switch"><div class="t">I pay no annual fee on this card<small>Tick if your bank made it lifetime free, so its fee is not counted.</small></div><button class="tog" type="button" role="switch" aria-checked="${!!k.ltf[t]}" data-ltf-card="${t}" aria-label="Lifetime free for me"></button></div>` : ""}\n    ${a.optSwitch ? `<div class="switch"><div class="t">${l(a.optSwitch.t)}<small>${l(a.optSwitch.d)}</small></div><button class="tog" type="button" role="switch" aria-checked="${!(!k.opts || !k.opts[a.optSwitch.k])}" data-optcard="${a.optSwitch.k}" aria-label="${l(a.optSwitch.t)}"></button></div>` : ""}\n    <p class="opts-h">Where it pays most</p>\n    <ul class="bests">${d.slice(0, 6).map((e => `<li><span class="ic">${M(e.cat.id)}</span><span style="min-width:0"><b style="font-weight:600;font-size:14px">${l(e.cat.name)}</b><small>${l(e.t.via)}</small></span><span class="v">${r(e.v)}</span></li>`)).join("") || '<li><span></span><span class="small">No category stands out at your point values.</span><span></span></li>'}</ul>\n    ${a.perks ? `<p class="opts-h">Good to know</p><p class="p" style="margin-top:0">${l(a.perks)}</p>` : ""}\n     ${(a.notes || []).length ? `<ul class="srcs">${a.notes.map((e => `<li>${l(e)}</li>`)).join("")}</ul>` : ""}\n     ${Ls(a)}${V && k.held.includes(t) && !a.directoryOnly ? js(k.held.filter((e => e !== t)), k.held, t, null, "Show the math", 1) : ""}\n     <p style="margin:12px 0 0"><button class="btn ghost sm" type="button" data-cmpdlg="${t}">${(k.cmp || []).includes(t) ? "In comparison: open it" : "Compare with other cards"}</button></p>\n     ${k.held.includes(t) || Ls(a).includes("applyBtn") ? "" : Ss(a)}\n     ${s ? `<p class="small" style="margin-top:16px"><a href="${l(s)}" target="_blank" rel="noopener noreferrer">${l(n)}</a></p>` : ""}`, 
+  e("#cardIn").innerHTML = gt("cardT", a.name, l(a.bank) + " " + be(a)) + `<div class="cd-art">${D(a)}</div>${CG_IDS.includes(t) ? `<p style="margin:8px 0 0"><button class="btn ghost" type="button" data-cgopen="${t}">Read the full guide</button></p>` : ""}\n    <div class="switch" style="border-top:0"><div class="t">In my wallet<small>${"paused" === a.status ? "Closed to new applicants; counts only if you already hold it." : "Counts it in every answer."}</small></div><button class="tog" type="button" role="switch" data-holdtog="${t}" aria-checked="${k.held.includes(t)}" aria-label="In my wallet"></button></div>\n    <div class="facts"><div><small>Annual fee</small><b>${l(p)}</b></div><div><small>Fee waiver</small><b>${l(h)}</b></div><div><small>Value</small><b>${l(b)}</b></div><div><small>Extra charge abroad</small><b>${l(f)}</b></div></div>${a.upi ? `<p class="cd-upi">${l((upiInfo(a) || {}).t || "")}</p>` : ""}${cdFee(t)}${fyFacts(a)}\n    ${k.held.includes(t) && a.fee && !a.relWaived ? `<div class="switch"><div class="t">I pay no annual fee on this card<small>Tick if your bank made it lifetime free, so its fee is not counted.</small></div><button class="tog" type="button" role="switch" aria-checked="${!!k.ltf[t]}" data-ltf-card="${t}" aria-label="Lifetime free for me"></button></div>` : ""}\n    ${a.optSwitch ? `<div class="switch"><div class="t">${l(a.optSwitch.t)}<small>${l(a.optSwitch.d)}</small></div><button class="tog" type="button" role="switch" aria-checked="${!(!k.opts || !k.opts[a.optSwitch.k])}" data-optcard="${a.optSwitch.k}" aria-label="${l(a.optSwitch.t)}"></button></div>` : ""}\n    <p class="opts-h">Where it pays most</p>\n    <ul class="bests">${d.slice(0, 6).map((e => `<li><span class="ic">${M(e.cat.id)}</span><span style="min-width:0"><b style="font-weight:600;font-size:16px">${l(e.cat.name)}</b><small>${l(e.t.via)}</small></span><span class="v">${r(e.v)}</span></li>`)).join("") || '<li><span></span><span class="small">No category stands out at your point values.</span><span></span></li>'}</ul>\n    ${a.perks ? `<p class="opts-h">Good to know</p><p class="p" style="margin-top:0">${l(a.perks)}</p>` : ""}\n     ${(a.notes || []).length ? `<ul class="srcs">${a.notes.map((e => `<li>${l(e)}</li>`)).join("")}</ul>` : ""}\n     ${Ls(a)}${V && k.held.includes(t) && !a.directoryOnly ? js(k.held.filter((e => e !== t)), k.held, t, null, "Show the math", 1) : ""}\n     <p style="margin:12px 0 0"><button class="btn ghost sm" type="button" data-cmpdlg="${t}">${(k.cmp || []).includes(t) ? "In comparison: open it" : "Compare with other cards"}</button></p>\n     ${k.held.includes(t) || Ls(a).includes("applyBtn") ? "" : Ss(a)}\n     ${s ? `<p class="small" style="margin-top:16px"><a href="${l(s)}" target="_blank" rel="noopener noreferrer">${l(n)}</a></p>` : ""}`, 
   vt("cardDlg");
  }
  const Cs = new Map;
@@ -6329,7 +6329,7 @@
      return t ? s(t * lo) + (hi > lo + .001 ? "–" + s(t * hi) : "") : "₹" + hi.toFixed(2) + " a point";
     };
     return `<div class="pk-kinds" role="tablist" aria-label="Ways to use these points">${kinds.map((x => `<button type="button" role="tab" class="pk-k" data-ptkind="${x}" aria-selected="${x === ksel}" style="--ci:${Tn[x][2]}">${l(Tn[x][0])}${x === best ? " (best)" : ""}<small>${rng(x)}</small></button>`)).join("")}</div>
-      <ul class="bests" style="margin-top:8px">${a.filter((o => In(o) === ksel)).map(((e, n) => `<li><span class="ic">${N(Tn[In(e)][1], Tn[In(e)][2])}</span><span style="min-width:0"><b style="font-weight:600;font-size:14px;display:block">${l(e.t)}${e === a[0] ? ' <span class="tag ink">Best value</span>' : ""}</b><small>${e.r ? "Ratio " + l(e.r) + ". " : ""}${e.e ? "Business ₹" + e.v.toFixed(2) + ", economy ₹" + e.e.toFixed(2) + " a point" : "₹" + e.v.toFixed(2) + " a point"}${e.n ? ". " + l(e.n) : ""}</small></span><span class="v">${t ? s(t * e.v) : "–"}${e.e && t ? `<small style="display:block;font-weight:400">economy ${s(t * e.e)}</small>` : ""}</span></li>`)).join("")}</ul>
+      <ul class="bests" style="margin-top:8px">${a.filter((o => In(o) === ksel)).map(((e, n) => `<li><span class="ic">${N(Tn[In(e)][1], Tn[In(e)][2])}</span><span style="min-width:0"><b style="font-weight:600;font-size:16px;display:block">${l(e.t)}${e === a[0] ? ' <span class="tag ink">Best value</span>' : ""}</b><small>${e.r ? "Ratio " + l(e.r) + ". " : ""}${e.e ? "Business ₹" + e.v.toFixed(2) + ", economy ₹" + e.e.toFixed(2) + " a point" : "₹" + e.v.toFixed(2) + " a point"}${e.n ? ". " + l(e.n) : ""}</small></span><span class="v">${t ? s(t * e.v) : "–"}${e.e && t ? `<small style="display:block;font-weight:400">economy ${s(t * e.e)}</small>` : ""}</span></li>`)).join("")}</ul>
       <p class="small" style="margin:8px 0 0">Steps for each in <button class="linkbtn" type="button" data-go="travel" data-gosub="guide">Ways to use points</button> in Travel. Transfers usually cannot be undone.</p>`;
    })()}</div>`;
   })), r = PROGRAMS.map((e => {
@@ -7706,6 +7706,39 @@
  window.VM_OFF = new Set;
  const vmFlags = () => vmFlags.p || (vmFlags.p = fetch("assist.json", { cache: "no-store" }).then((e => e.ok ? e.json() : null)).then((e => (e && Array.isArray(e.off) && e.off.forEach((x => window.VM_OFF.add(String(x)))), document.documentElement.classList.toggle("vm-norupi", window.VM_OFF.has("rupi")), e))).catch((() => null)));
  setTimeout(vmFlags, 1200);
+ // V7 (13 Dec): from 1100 px wide, a side panel beside every tab except Home keeps your cards and totals in view
+ const vmSideH = () => {
+  const e = k.held.filter((x => u[x] && !u[x].directoryOnly));
+  if (k.sample) return `<p class="h3">Example data</p><p class="small">These are sample cards, not yours.</p><button class="btn sm" type="button" data-sample-exit>Use my cards</button>`;
+  if (!e.length) return `<p class="h3">Your cards</p><p class="small">Add the cards you hold and every tab shows which one to use.</p><button class="btn sm" type="button" data-go="cards">Add my cards</button>`;
+  const cur = V && V.current ? V.current.net : 0, n = Kt();
+  return `<p class="h3">Your cards</p><ul class="vs-l">${e.map((x => `<li><button class="cardln" type="button" data-card="${x}">${l(u[x].short || u[x].name)}</button></li>`)).join("")}</ul>${cur ? `<p class="vs-k">They earn</p><p class="vs-v num">${s(cur)}<small> a year after fees</small></p>` : ""}${n && n.gap > 500 ? `<p class="vs-k">A better set adds</p><p class="vs-v vs-good num">+${s(n.gap)}<small> a year</small></p><button class="btn sm ghost" type="button" data-go="plan" data-gosub="build">See which cards</button>` : ""}<p class="vs-ed"><button class="linkbtn" type="button" data-go="cards">Edit my cards</button></p>`;
+ };
+ (() => {
+  const mq = matchMedia("(min-width:1100px)");
+  let side = null, last = "", q = 0;
+  // tabs with a Sections column carry the panel under their sections; the others get it as a second column
+  const draw = () => {
+   if (q = 0, !side) return;
+   const m = document.getElementById("main"), v = m && m.querySelector(".view:not([hidden])"), nav0 = v && "v-home" !== v.id ? v.querySelector("nav.sidenav") : null, nav = nav0 && "none" !== getComputedStyle(nav0).display ? nav0 : null, home = !v || "v-home" === v.id;
+   nav ? side.parentElement !== nav && nav.appendChild(side) : side.parentElement !== m && m.appendChild(side);
+   document.documentElement.classList.toggle("vm-side-col", !nav && !home), side.hidden = home;
+   const h = vmSideH();
+   h !== last && (side.innerHTML = last = h);
+  }, soon = () => { q || (q = requestAnimationFrame(draw)); };
+  const on = () => {
+   const m = document.getElementById("main");
+   if (!m) return;
+   if (mq.matches && !side) side = document.createElement("aside"), side.id = "vmSide", side.className = "vm-side", side.setAttribute("aria-label", "Your cards and totals"), m.appendChild(side), soon();
+   else !mq.matches && side && (side.remove(), side = null, last = "", document.documentElement.classList.remove("vm-side-col"));
+  };
+  setTimeout((() => {
+   on(), mq.addEventListener && mq.addEventListener("change", on);
+   const m = document.getElementById("main");
+   m && new MutationObserver((r => { r.some((x => !side || !side.contains(x.target))) && soon(); })).observe(m, { childList: !0, subtree: !0, attributes: !0, attributeFilter: [ "hidden" ] });
+   window.addEventListener("hashchange", soon);
+  }), 0);
+ })();
  async function br() {
   if (null !== di.ai) return di.ai;
   di.ai = !1;
@@ -9852,7 +9885,7 @@
   const t = gn(), a = DESTS.find((e => e.id === k.fly.dest)) || DESTS[0], s = (a.opts.find((e => e.lo)) || a.opts[0], 
   14e4), n = a.opts.map((e => {
    const a = PROGS[e.prog], n = a.feeds.filter((e => t.includes(e.cur))), i = e.hi ? n.map((t => `<li>${l(t.how)}: <b class="num">${o(Math.ceil(e.hi * t.a / t.b))}</b> of your points for the top of the range</li>`)).join("") : n.map((e => `<li>${l(e.how)}</li>`)).join(""), r = e.lo ? `<div class="rng"><div class="rbar"><i style="left:${(e.lo / s * 100).toFixed(2)}%;width:${Math.max(1.2, (e.hi - e.lo) / s * 100).toFixed(2)}%"></i></div><div class="scale num"><span>0</span><span>35k</span><span>70k</span><span>105k</span><span>140k</span></div></div>` : '<div class="rng"><div class="rbar"><i class="est" style="left:0;width:100%"></i></div><div class="small" style="margin-top:4px">Dynamic pricing: check the live price</div></div>';
-   return `<div class="sheet"><div class="between" style="flex-wrap:wrap;align-items:flex-start"><div><div class="h4">${l(a.name)}</div><div class="small">${l(e.cabin)}</div></div><div class="ratio num">${e.lo ? e.lo === e.hi ? o(e.lo) : o(e.lo) + "–" + o(e.hi) : "Dynamic"} <span class="small" style="font-family:var(--sans)">${l(a.unit)} one-way</span></div></div>${r}<div class="h4" style="margin-top:12px;font-size:14px">From your points</div><ul class="small" style="margin:8px 0 0;padding-left:20px;color:var(--ink-2)">${i || "<li>None of your cards feeds this programme directly.</li>"}</ul></div>`;
+   return `<div class="sheet"><div class="between" style="flex-wrap:wrap;align-items:flex-start"><div><div class="h4">${l(a.name)}</div><div class="small">${l(e.cabin)}</div></div><div class="ratio num">${e.lo ? e.lo === e.hi ? o(e.lo) : o(e.lo) + "–" + o(e.hi) : "Dynamic"} <span class="small" style="font-family:var(--sans)">${l(a.unit)} one-way</span></div></div>${r}<div class="h4" style="margin-top:12px;font-size:16px">From your points</div><ul class="small" style="margin:8px 0 0;padding-left:20px;color:var(--ink-2)">${i || "<li>None of your cards feeds this programme directly.</li>"}</ul></div>`;
   })).join(""), i = +k.fly.fare || 0, c = +k.fly.tax || 0, d = vl(a), p = ENG.market(k, "flights", 6).find((e => k.held.includes(e.c.id) || V.best.cards.includes(e.c))), u = [ ...new Set(a.opts.map((e => e.prog))) ].map((e => {
    const t = PROGS[e];
    return `<details class="acc"><summary>Book with ${l(t.name)}</summary><div class="body"><ol class="steps">${t.steps.map((e => `<li><div><b>${l(e[0])}</b><p>${l(e[1])}</p></div></li>`)).join("")}</ol></div></details>`;
@@ -9861,7 +9894,7 @@
  }
  function gl() {
   const e = gn(), t = k.stay, a = (+t.rate || 0) * (+t.nights || 0), n = +t.ppv || 2, i = Math.ceil(a / n), c = ENG.market(k, "hotels", 8).find((e => k.held.includes(e.c.id) || V.best.cards.includes(e.c))), d = c ? a * c.val : 0;
-  return `<div class="two" style="margin-top:16px">\n      <div><div class="small">Accor points needed</div><div class="num" style="font-family:var(--display);font-size:38px;line-height:1.1;color:var(--gold-2)">${o(i)}</div>\n        <dl class="kv" style="margin-top:8px"><dt>From HSBC (1:1)</dt><dd>${o(i)}</dd><dt>From HDFC (2:1)</dt><dd>${o(2 * i)}</dd><dt>Stay value</dt><dd>${s(a)}</dd></dl></div>\n      <div><div class="small">Pay cash instead and earn</div><div class="num" style="font-family:var(--display);font-size:38px;line-height:1.1;color:var(--gold-2)">${s(d)}</div>\n        <p class="small" style="margin:8px 0 0">${c ? `on ${l(c.c.short)}${k.held.includes(c.c.id) ? "" : " (in your suggested set; you don't hold it yet)"}, ${l(c.t.via)} (${r(c.val)}), within its monthly pool` : "No hotel portal card in your stack"}</p></div>\n    </div>\n    <p class="note">${e.includes("hsbc") ? `Burning HSBC points here yields ₹${n.toFixed(2)} each. Keep them for Qsuites only if that plan beats it: business class to Europe usually lands at ₹2.5–4 a point.` : "You hold no HSBC card, so each Accor point costs 2 HDFC points: about ₹1 a point. Pay cash through a portal unless you are short of cash."}${a && d > .3 * a ? " Paying cash through the portal returns more than 30% here, often the better deal when the portal price matches the direct rate." : ""}</p>`;
+  return `<div class="two" style="margin-top:16px">\n      <div><div class="small">Accor points needed</div><div class="num" style="font-family:var(--display);font-size:30px;line-height:1.1;color:var(--gold-2)">${o(i)}</div>\n        <dl class="kv" style="margin-top:8px"><dt>From HSBC (1:1)</dt><dd>${o(i)}</dd><dt>From HDFC (2:1)</dt><dd>${o(2 * i)}</dd><dt>Stay value</dt><dd>${s(a)}</dd></dl></div>\n      <div><div class="small">Pay cash instead and earn</div><div class="num" style="font-family:var(--display);font-size:30px;line-height:1.1;color:var(--gold-2)">${s(d)}</div>\n        <p class="small" style="margin:8px 0 0">${c ? `on ${l(c.c.short)}${k.held.includes(c.c.id) ? "" : " (in your suggested set; you don't hold it yet)"}, ${l(c.t.via)} (${r(c.val)}), within its monthly pool` : "No hotel portal card in your stack"}</p></div>\n    </div>\n    <p class="note">${e.includes("hsbc") ? `Burning HSBC points here yields ₹${n.toFixed(2)} each. Keep them for Qsuites only if that plan beats it: business class to Europe usually lands at ₹2.5–4 a point.` : "You hold no HSBC card, so each Accor point costs 2 HDFC points: about ₹1 a point. Pay cash through a portal unless you are short of cash."}${a && d > .3 * a ? " Paying cash through the portal returns more than 30% here, often the better deal when the portal price matches the direct rate." : ""}</p>`;
  }
  function $l() {
   const e = k.stay, t = k.pv.hsbc, a = +e.mpts > 0 ? (+e.mcash || 0) / +e.mpts : 0, hs = gn().includes("hsbc");
@@ -11168,8 +11201,75 @@
    else list = Array.from(v.querySelectorAll(".wsw a")).filter((b => null !== b.offsetParent)), cur = list.findIndex((b => "page" === b.getAttribute("aria-current")));
    if (list.length < 2 || cur < 0) return;
    const nx = cur + (dx < 0 ? 1 : -1);
-   nx < 0 || nx >= list.length || (list[nx].click(), list[nx].scrollIntoView && list[nx].scrollIntoView({ block: "nearest", inline: "nearest" }));
+   nx < 0 || nx >= list.length || (list[nx].click(), list[nx].scrollIntoView && list[nx].scrollIntoView({ block: "nearest", inline: "nearest" }), navSlide(dx < 0 ? 1 : -1));
   }), { passive: !0 });
+  // ---- 13 Dec navigation polish (NV4-NV8). Phones only, and every movement is skipped under reduced motion. ----
+  const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // NV7: after a swipe changes the section, the new page slides in from the side the finger moved to
+  function navSlide(dir) {
+   if (calm()) return;
+   requestAnimationFrame((() => {
+    const vv = document.querySelector("#main .view:not([hidden])");
+    vv && vv.animate && vv.animate([ { transform: `translateX(${28 * dir}px)`, opacity: .35 }, { transform: "none", opacity: 1 } ], { duration: 220, easing: "cubic-bezier(.2,.8,.2,1)" });
+   }));
+  }
+  const tb = document.getElementById("tabbar"), bar = tb && tb.closest(".tabbar");
+  if (tb && bar) {
+   // NV5: one highlight that slides from the old tab to the new one, and a small lift of the new icon
+   const ind = document.createElement("span");
+   ind.className = "tb-ind", ind.setAttribute("aria-hidden", "true"), tb.prepend(ind), tb.classList.add("tb-sl");
+   let last = null;
+   const place = anim => {
+    const a = tb.querySelector('a[aria-current="page"]'), svg = a && a.querySelector("svg");
+    if (!svg || !narrow()) return void (ind.style.opacity = "0");
+    const r = svg.getBoundingClientRect(), o = tb.getBoundingClientRect();
+    ind.style.transition = anim && !calm() ? "" : "none", ind.style.opacity = "1", ind.style.width = r.width + 16 + "px", ind.style.height = r.height + 8 + "px", ind.style.transform = `translate(${r.left - o.left - 8}px,${r.top - o.top - 4}px)`;
+    a !== last && last && anim && !calm() && svg.animate && svg.animate([ { transform: "translateY(0) scale(1)" }, { transform: "translateY(-3px) scale(1.12)" }, { transform: "none" } ], { duration: 280, easing: "ease-out" }), last = a;
+   };
+   new MutationObserver((() => place(!0))).observe(tb, { subtree: !0, attributes: !0, attributeFilter: [ "aria-current" ] });
+   window.addEventListener("resize", (() => place(!1))), setTimeout((() => place(!1)), 50);
+   // NV8: a light tick on Android when a tab is tapped (iPhones ignore this)
+   tb.addEventListener("click", (e => {
+    const a = e.target.closest("a[data-tab]");
+    a && "page" !== a.getAttribute("aria-current") && !calm() && navigator.vibrate && narrow() && navigator.vibrate(8);
+   }));
+   // NV4: the tab bar steps aside while scrolling down and comes back on any scroll up, at the top, or near the end
+   let lastY = window.scrollY, acc = 0;
+   window.addEventListener("scroll", (() => {
+    const y = window.scrollY, d = y - lastY;
+    if (lastY = y, !narrow() || document.querySelector("dialog[open]") || document.activeElement && /^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName)) return void bar.classList.remove("tb-hide");
+    acc = d > 0 == acc > 0 ? acc + d : d;
+    const end = y + innerHeight > document.documentElement.scrollHeight - 80;
+    y < 120 || end || acc < -24 ? bar.classList.remove("tb-hide") : acc > 40 && bar.classList.add("tb-hide");
+   }), { passive: !0 });
+   // NV6: hold a tab for half a second to jump straight to one of its sections
+   let hold = null, held = !1;
+   const menu = document.createElement("div");
+   menu.className = "tb-menu", menu.setAttribute("role", "menu"), menu.hidden = !0, document.body.appendChild(menu);
+   const closeMenu = () => { menu.hidden = !0, menu.innerHTML = ""; };
+   tb.addEventListener("touchstart", (e => {
+    const a = e.target.closest("a[data-tab]");
+    held = !1, clearTimeout(hold), a && narrow() && (hold = setTimeout((() => {
+     held = !0;
+     const tab = a.dataset.tab;
+     "page" !== a.getAttribute("aria-current") && (location.hash = tab);
+     setTimeout((() => {
+      const v = document.querySelector(`#main .view[data-view="${tab}"]`), btns = v ? Array.from(v.querySelectorAll(".subnav > button")).filter((b => b.textContent.trim() && !b.classList.contains("sn-arr"))) : [];
+      if (btns.length < 2) return;
+      menu.innerHTML = `<p class="tb-mh">${l(a.textContent.trim())}</p>` + btns.map(((b, i) => `<button type="button" role="menuitem" data-tbi="${i}">${l(b.textContent.trim())}</button>`)).join("");
+      menu.hidden = !1, menu.onclick = ev => { const x = ev.target.closest("[data-tbi]"); x && btns[+x.dataset.tbi].click(), closeMenu(); };
+      track("tab_hold", { surface: tab }), navigator.vibrate && !calm() && navigator.vibrate(12);
+      const f = menu.querySelector("button"); f && f.focus();
+     }), 260);
+    }), 500));
+   }), { passive: !0 });
+   const cancel = () => clearTimeout(hold);
+   tb.addEventListener("touchmove", cancel, { passive: !0 }), tb.addEventListener("touchend", cancel), tb.addEventListener("touchcancel", cancel);
+   tb.addEventListener("click", (e => { held && (e.preventDefault(), held = !1); }), !0);
+   tb.addEventListener("contextmenu", (e => e.preventDefault()));
+   document.addEventListener("pointerdown", (e => { menu.hidden || menu.contains(e.target) || closeMenu(); }), !0);
+   document.addEventListener("keydown", (e => { "Escape" !== e.key || menu.hidden || closeMenu(); }));
+  }
  })();
  // end 29 Nov navigation
 
