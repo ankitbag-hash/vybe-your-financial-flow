@@ -14,7 +14,7 @@ const order = () => [...document.querySelectorAll('#v-home .hm-m > *, #v-home > 
   const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(String(e)));
   await p.goto(BASE + '/creditcardplanner/#home'); await p.waitForTimeout(6000);
   const o = (await p.evaluate(order)).join(' > ');
-  ok(w + ' returning Home: lookup right under the total, then which card for what, then next step', /^hx > hm-pay > hm-use > hx-next > hx-nx > hm-trip > hx-all > hx-share$/.test(o), o);
+  ok(w + ' returning Home: lookup right under the total, then which card for what, then next step', /^hx > hm-pay > hm-use > hx-nx > hm-trip > hx-all > hx-share$/.test(o), o);
   ok(w + ' returning Home: lookup heading', await p.evaluate(() => /Which card should I use\?/.test(document.querySelector('.hm-pay').innerText)));
   ok(w + ' returning: no page errors', !errs.length, errs.join(' | ')); await ctx.close();
   const c2 = await b.newContext({ viewport: { width: w, height: 844 } }); const q = await c2.newPage(); const e2 = []; q.on('pageerror', e => e2.push(String(e)));

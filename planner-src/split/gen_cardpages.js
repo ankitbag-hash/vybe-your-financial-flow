@@ -15,7 +15,7 @@ const L = v => v >= 1e5 ? '₹' + (v / 1e5).toFixed(v % 1e5 ? 1 : 0).replace(/\.
 const pct = v => (v * 100).toFixed(v * 100 >= 10 ? 0 : v * 100 >= 1 ? 1 : 2).replace(/\.0+$/, '') + '%';
 const dateTxt = d => d ? new Date(d + 'T00:00:00Z').toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : '';
 const img = fs.existsSync(path.join(__dirname, '..', 'lovable', 'public', 'creditcardplanner', 'cards')) ? new Set(fs.readdirSync(path.join(__dirname, '..', 'lovable', 'public', 'creditcardplanner', 'cards'))) : new Set();
-const css = `@font-face{font-family:'Anek Latin';font-weight:400 700;font-display:swap;src:url(/creditcardplanner/fonts/anek-latin.woff2) format('woff2')}@font-face{font-family:'Fraunces';font-weight:500 600;font-display:swap;src:url(/creditcardplanner/fonts/fraunces-latin.woff2) format('woff2')}
+const css = `@font-face{font-family:'Anek Latin';font-weight:400 700;font-display:swap;src:url(/creditcardplanner/fonts/anek-latin.woff2) format('woff2')}
 :root{--bg:#F3F0EA;--panel:#fff;--ink:#1C1814;--ink2:#4A433A;--ink3:#6B6357;--line:rgba(40,32,20,.12);--gold:#7A5A1F;color-scheme:light}
 @media (prefers-color-scheme:dark){:root{--bg:#0B0A0F;--panel:#17151D;--ink:#F4EEE3;--ink2:#CEC5B6;--ink3:#9A9184;--line:rgba(244,238,227,.12);--gold:#EFD8A6;color-scheme:dark}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Anek Latin',system-ui,sans-serif}main{max-width:720px;margin:0 auto;padding:24px 18px 48px}

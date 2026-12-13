@@ -143,7 +143,6 @@ export function MarketingNav() {
           <Link to="/" className="font-display text-[26px] leading-none text-ink" aria-label="Vybe Money home">
             vybe<span className="text-sage">.</span>
           </Link>
-          <span className="whitespace-nowrap rounded-full border border-line px-2 py-1 font-sans text-[10px] leading-tight text-ink-soft">Beta · work in progress</span>
         </div>
 
          <nav className="hidden items-center justify-center gap-2 lg:flex" aria-label="Main">

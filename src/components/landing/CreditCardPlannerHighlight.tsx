@@ -5,7 +5,7 @@ import "./CreditCardPlannerHighlight.css";
 export function CreditCardPlannerHighlight() {
   return (
     <section className="card-planner-highlight" aria-labelledby="card-planner-heading">
-      <span className="planner-pill">New · Beta</span>
+      <span className="planner-pill">New</span>
       <h2 id="card-planner-heading">Credit Card Planner</h2>
       <p className="planner-description">
         Pick the cards you hold and what you spend. See which card earns the most on every rupee, what your points are really worth, and how to turn them into flights and hotel stays.

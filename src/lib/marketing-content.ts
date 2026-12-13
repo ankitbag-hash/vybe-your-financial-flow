@@ -187,7 +187,7 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "Do you offer 1:1 consultations?",
-    a: "Yes. A 15-minute private money consultation is available at an introductory price of ₹199. It covers credit cards, tax regime arithmetic, budgeting and loans; it does not recommend mutual funds, stocks or other investment products. Book from the consultation page — payment is handled by Razorpay and a Google Meet link is shared within 24 hours.",
+    a: "Yes. A 15-minute private money consultation costs ₹199. It covers credit cards, tax regime arithmetic, budgeting and loans; it does not recommend mutual funds, stocks or other investment products. Book from the consultation page — payment is handled by Razorpay and a Google Meet link is shared within 24 hours.",
   },
 ];
 

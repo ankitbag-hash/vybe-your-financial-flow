@@ -103,14 +103,15 @@ function AboutPage() {
         {/* Consultation */}
         <div id="consult" className="mt-12 rounded-3xl border border-sage/30 bg-gradient-to-br from-sage/10 to-butter/20 p-6 sm:p-8">
           <div className="text-[11px] font-mono uppercase tracking-widest text-sage">
-            1:1 · limited-period offer
+            1:1 · ₹199 call
           </div>
           <h2 className="mt-2 font-display text-2xl sm:text-3xl">
             Stuck on one money decision? Book a 15-min call.
           </h2>
           <p className="mt-3 text-ink-soft max-w-xl">
-            SIP restructure, tax regime, credit card confusion, retirement gap — one clear opinion,
-            no product pitch. <strong>₹199</strong> introductory (regular ₹1,999).
+            Credit cards, tax regime arithmetic, budgeting or a loan decision: one clear walk-through
+            of your numbers, no product pitch. <strong>₹199</strong>. We don't advise on mutual funds,
+            stocks or other investments.
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
             <Link

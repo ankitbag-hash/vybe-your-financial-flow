@@ -1342,7 +1342,7 @@
   let b = document.getElementById("exBar");
   const on = !!k.sample && "home" !== tt;
   if (!on) return void (b && b.remove());
-  b || (document.body.insertAdjacentHTML("beforeend", '<div class="ex-bar" id="exBar" role="status"><span>Example: sample cards and spending, not yours.</span><button class="hx-lnk" type="button" data-sample-exit>Clear the example</button></div>'));
+  b || (document.body.insertAdjacentHTML("beforeend", '<div class="ex-bar" id="exBar" role="status"><span>Example data, not yours</span><button class="hx-lnk" type="button" data-sample-exit aria-label="Clear the example">Clear</button></div>'));
  }
  // 9 Dec navigation fixes: tap the current tab to go to the top (then to its first section); each tab and
  // sub-tab keeps its scroll position; tabs replace each other in history, so Back from a tab returns to Home
@@ -1902,6 +1902,13 @@
    const m = e.scrollWidth - e.clientWidth;
    e.classList.toggle("sn-l", e.scrollLeft > 4), e.classList.toggle("sn-r", m > 4 && e.scrollLeft < m - 4);
   };
+  // EX7 (13 Dec): on phones a small arrow sits at the right edge while more sections are off screen; a tap scrolls on
+  if (!e.querySelector(".sn-arr")) {
+   e.insertAdjacentHTML("beforeend", '<button type="button" class="sn-arr" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>');
+   e.querySelector(".sn-arr").addEventListener("click", (t => {
+    t.stopPropagation(), e.scrollBy({ left: .6 * e.clientWidth, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+   }));
+  }
   e._sn || (e._sn = 1, e.addEventListener("scroll", f, {
    passive: !0
   }));
@@ -3351,11 +3358,12 @@
    return K.travel = !0, K.country = !0, "travel" === tt && (V ? pt() : ue()), !0;
   }), (() => (trP = null, !1)))), trP;
  }
- setTimeout((() => {
-  "function" == typeof requestIdleCallback ? requestIdleCallback((() => ensureTravel()), {
-   timeout: 4e3
-  }) : ensureTravel();
- }), 5e3);
+ // S3 (13 Dec): no idle prefetch. The travel data (about 77 KB gz) loads when Travel opens, or a moment earlier when a
+ // finger or pointer lands on a link to it, so Home and Pay never pay for it.
+ ["pointerdown", "pointerover", "focusin"].forEach((ev => document.addEventListener(ev, (t => {
+  const a = t.target && t.target.closest && t.target.closest('[href*="#travel"],[data-go="travel"],[data-tab="travel"],[data-view-btn="travel"]');
+  a && ensureTravel();
+ }), { passive: !0 })));
  function ctyState() {
   const d = new Date;
   return k.ctry && "object" == typeof k.ctry || (k.ctry = {}), !TG.length || TG.some((c => c.id === k.ctry.c)) || (k.ctry.c = ""), (+k.ctry.m >= 1 && +k.ctry.m <= 12) || (k.ctry.m = (d.getMonth() + 2) % 12 || 12),
@@ -4224,10 +4232,12 @@
    })).join("")}<li class="brk-t"><span>Total after fees</span><b class="num">${s(o)}</b></li></ul>
     <p class="small brk-note">Bonuses are spend milestones and renewal benefits. Points counted ${l(se())}. Spend past a card's monthly cap moves to your next best card. <button class="linkbtn" type="button" data-info="method">How it's worked out</button></p>`;
    const cta = k.sample || !e.length ? `<button class="btn hx-cta" type="button" data-wizard>Set up my cards</button>` : "", nb = n && n.gap > 500 ? `<button class="sheet hx-next" type="button" data-go="plan" data-gosub="build" data-hmbest><span class="hx-next-t"><span class="hx-next-k">Your next step</span><b>Earn ${s(n.gap)} more a year</b><span class="hx-next-s">with a better set of cards. See which ones</span></span><span class="hx-go" aria-hidden="true">›</span></button>` : "";
-   const mv = V && V.opts && V.opts.moves && V.opts.moves[0], nx3 = k.sample ? "" : `<details class="sheet hx-nx"><summary><span class="h3">Your next 3 moves</span></summary><ol class="wz-tl hx-nx-l"><li><b>Today</b><span>Open Pay before you pay. It tells you which card to use at each shop. <button class="linkbtn" type="button" data-go="pay" data-gosub="merchant">Open Pay</button></span></li>${mv && mv.g > 500 ? `<li><b>This month</b><span>${l("swap" === mv.kind ? "Replace " + mv.h.short + " with " + mv.c.short : "Get the " + mv.c.short + " card")}: about +${s(mv.g)} a year. <button class="linkbtn" type="button" data-go="plan" data-gosub="build">See the plan</button></span></li>` : ""}<li><b>Any time</b><span>Change your cards or spending in My cards. Your plan updates straight away. <button class="linkbtn" type="button" data-go="cards">Open My cards</button></span></li></ol></details>`;
+   // L22 (13 Dec): "Your next step" and "Your next 3 moves" are one open card. The gain is the Get a card figure (N2),
+   // with the first move named when there is one.
+   const mv = V && V.opts && V.opts.moves && V.opts.moves[0], mvT = mv && mv.g > 500 ? l("swap" === mv.kind ? "Replace " + mv.h.short + " with " + mv.c.short : "Get the " + mv.c.short + " card") : "", nx3 = k.sample ? "" : `<section class="sheet hx-nx" aria-labelledby="hxNxT"><h2 class="h3" id="hxNxT">Your next steps</h2><ol class="wz-tl hx-nx-l">${nb ? `<li class="hx-nx-gain"><b>This month</b><span><strong>Earn ${s(n.gap)} more a year</strong> with a better set of cards${mvT ? ". Start here: " + mvT : ""}. <button class="linkbtn" type="button" data-go="plan" data-gosub="build" data-hmbest>See which ones</button></span></li>` : mvT ? `<li><b>This month</b><span>${mvT}: about +${s(mv.g)} a year. <button class="linkbtn" type="button" data-go="plan" data-gosub="build">See the plan</button></span></li>` : ""}<li><b>Today</b><span>Open Pay before you pay. It tells you which card to use at each shop. <button class="linkbtn" type="button" data-go="pay" data-gosub="merchant">Open Pay</button></span></li><li><b>Any time</b><span>Change your cards or spending in My cards. Your plan updates straight away. <button class="linkbtn" type="button" data-go="cards">Open My cards</button></span></li></ol></section>`;
   // 10 Dec (report H): one quiet link to the rest of VybeMoney, only once a real plan is in (never in the example)
   const vbx = k.sample || !e.length ? "" : `<p class="small hm-vbx">Cards sorted. For the rest of your money (savings, SIPs, insurance), <a href="/vybe-score?utm_source=planner&utm_medium=home" data-vbx>get your free Vybe Score</a> on VybeMoney in about two minutes.</p>`;
-  hmNx = hmProg() + hmNudge() + vmInst() + vmSync() + nb + nx3 + vbx; // R2 (8 Dec): next step and next moves now sit under "Which card for what"
+  hmNx = hmProg() + hmNudge() + vmInst() + vmSync() + nx3 + vbx; // R2 (8 Dec): next step and next moves now sit under "Which card for what"
   return `<section class="hx" aria-labelledby="hmValT">${ta()}<div class="hx-in"><h2 class="hx-k" id="hmValT">${t ? "Your cards earn you" : k.sample ? "Example: the right cards could earn" : "The right cards could earn you"}</h2>\n    <p class="hx-big num" aria-live="polite"><span class="hm-num" data-to="${Math.round(o)}">${s(o)}</span> <small>a year</small></p>\n    <p class="hx-plain">${k.sample ? "These are sample numbers, not yours. <button class=\"hx-lnk\" type=\"button\" data-sample-exit>Clear the example</button> · " : (e.length ? e.length + (1 === e.length ? " card" : " cards") + " · " : "") + (a > 0 ? s(a) + " a month · " : "") + (d > 0 ? "about " + Math.max(1, Math.round(100 * d)) + "% back, " : "") + "after fees. "}<button class="hx-lnk" type="button" data-hxbrk aria-expanded="false" aria-controls="hxBrk">How it adds up</button>${k.sample ? "" : ' · <a class="hx-lnk" href="#spends">Edit spending</a>'}</p>\n    ${k.sample ? '<p class="hx-ex">Example: a young professional spending ₹85,000 a month</p>' : ""}
     <p class="hx-pv">Points valued ${{ portal: "as vouchers or cashback", accor: "for flights and hotels", both: "for business-class flights", custom: "your way" }[Fe()] || "as vouchers or cashback"}${vmCashAlt(i)}. <button class="hx-lnk" type="button" data-ptsopen>Change</button></p></div>\n    ${i.cards.length ? `<div class="hx-strip" aria-hidden="true">${i.cards.slice(0, 6).map((e => D(e))).join("")}</div>` : ""}</section>\n  ${cta}\n  <div class="hm"><div class="hm-m"><section class="sheet hx-brk" id="hxBrk" hidden><h2 class="h3">What each card gives you</h2>${p}</section>`;
   }()}\n    ${ma("Which card should I use?")}\n    ${function(e) {
@@ -5676,7 +5686,8 @@
     e.moves.length > 5 && t.push(`${e.moves.length - 5} smaller ${e.moves.length - 5 == 1 ? "category" : "categories"}`), 
     a = `<p class="p">To keep Infinia, HDFC’s Oct 2025 FAQ asks for ₹18 lakh a year of spend on it (add-on cards count), or about ₹1 crore kept with HDFC on average, counted January to December. The routing above estimates ${i(e.have)} a year through Infinia, ${i(e.target - e.have)} short. Check the bank’s current communication for your card.</p>` + (e.feasible ? `<p class="p">Cheapest fix: move ${l(ee(t))} to Infinia. That costs ${s(e.cost)} a year ${A}, so this stack makes ${s(e.net)} with the card kept.${V.ret.win ? ` On that basis ${l(V.ret.win.a.cards.map((e => e.short)).join(" + "))} edges ahead at ${s(V.ret.win.pnet)}.` : ""}</p>` : `<p class="p">Even with every eligible rupee it reaches ${i(e.newHave)} a year. Keeping it needs more eligible Infinia spend or the ₹1 crore average annual Retail Liability Value test; otherwise weigh a downgrade against what Infinia adds.</p>`) + '<p class="small" style="margin:8px 0 0">Spend since 1 April counts; your HDFC statement shows the year-to-date total.</p>';
    }
-   O = `<div class="sheet"><div class="between"><h2 class="h3">Infinia continued use: calendar year</h2>${k.hdfcRel ? '<span class="tag good">Marked covered</span>' : `<span class="tag warn">${i(e.target - e.have)} short</span>`}</div>${a}<div style="margin-top:8px">${t}</div></div>`;
+   // L24 (13 Dec): the renewal check folds away; its summary keeps the one fact that matters (covered or short by how much)
+   O = `<details class="sheet ren-d"><summary class="between"><h2 class="h3">Infinia renewal check</h2>${k.hdfcRel ? '<span class="tag good">Marked covered</span>' : `<span class="tag warn">${i(e.target - e.have)} short</span>`}</summary>${a}<div style="margin-top:8px">${t}</div></details>`;
   }
   const F = t.per.map((e => {
    const a = k.held.includes(e.c.id);
@@ -8597,7 +8608,7 @@
    } : null;
    return Wr.size > 400 && Wr.clear(), Wr.set(n, o), o;
   }(e) : null, n = MER_GROUP[e] || "shop";
-  return `<button class="mt" type="button" data-mer-key="${e}"><span class="mt-c g-${n}" aria-hidden="true">${l(qr(a))}</span>${s ? `<span class="mt-b">${s.mine ? "" : "up to "}${(100 * s.pct).toFixed(s.pct < .1 ? 1 : 0)}%</span>` : ""}<span class="mt-n">${l(Gr(a)).replace(/\b[A-Za-z]{9,}\b/g, (w => w.replace(/([a-z])(?=[A-Z])/g, "$1\u00ad")))}</span><span class="mt-g">${l(zr[n])}</span></button>`;
+  return `<button class="mt" type="button" data-mer-key="${e}"><span class="mt-c g-${n}" aria-hidden="true">${M(a[3])}</span>${s ? `<span class="mt-b">${s.mine ? "" : "up to "}${(100 * s.pct).toFixed(s.pct < .1 ? 1 : 0)}%</span>` : ""}<span class="mt-n">${l(Gr(a)).replace(/\b[A-Za-z]{9,}\b/g, (w => w.replace(/([a-z])(?=[A-Z])/g, "$1\u00ad")))}</span><span class="mt-g">${l(zr[n])}</span></button>`;
  };
  let azCache = "";
  // S6 (8 Dec): the A to Z list is built only when opened, and can be filtered
@@ -8620,7 +8631,7 @@
   let r = "";
   const o = a.map((e => {
    const t = e[1][0].toUpperCase().replace(/[^A-Z]/, "#"), a = t !== r ? `<li class="az-h" aria-hidden="true">${t}</li>` : "";
-   return r = t, `${a}<li data-find="${l(e[1].toLowerCase())}"><button type="button" data-mer-key="${e[0]}"><span class="mt-c sm g-${MER_GROUP[e[0]] || "shop"}" aria-hidden="true">${l(qr(e))}</span><span><b>${l(e[1])}</b><small>${l(h[e[3]].name)}</small></span>${M("chev")}</button></li>`;
+   return r = t, `${a}<li data-find="${l(e[1].toLowerCase())}"><button type="button" data-mer-key="${e[0]}"><span class="mt-c sm g-${MER_GROUP[e[0]] || "shop"}" aria-hidden="true">${M(e[3])}</span><span><b>${l(e[1])}</b><small>${l(h[e[3]].name)}</small></span>${M("chev")}</button></li>`;
   })).join("");
   azCache = o;
   return `<div class="sheet mer-br">\n    <div class="chips scroll" role="group" aria-label="Merchant groups">${MER_GROUPS.map((([e, a]) => `<button class="chip" type="button" data-mer-grp="${e}" aria-pressed="${e === t}">${l(a)}</button>`)).join("")}</div>\n    <p class="mer-h">Popular${"all" === t ? "" : " in " + l(zr[t].toLowerCase())}</p>\n    <p class="small" style="margin:2px 0 0">${k.held.length ? "Best return with your cards" : "Best return with cards you could get"} on ${s(+e.amt > 0 ? +e.amt : 1e4)}, including vouchers and portals.</p>\n    <div class="mtg">${n.map((e => Yr(e, !0))).join("")}</div>\n    ${i.length ? `<p class="mer-h">Recent</p><div class="chips" style="margin-top:8px">${i.map((e => `<button class="chip" type="button" data-mer-key="${e}">${l(Or[e][1].replace(/\s*\(.*\)$/, ""))}</button>`)).join("")}</div>` : ""}\n    <details class="acc az" id="merAz" ${"all" !== t ? "open" : ""}><summary>All ${"all" === t ? "" : l(zr[t].toLowerCase()) + " "}merchants, A to Z (${a.length})</summary><input class="inp az-q" id="azQ" type="search" autocomplete="off" placeholder="Filter this list" aria-label="Filter all merchants"><ul class="azl" id="azL">${"all" !== t ? o : ""}</ul></details>\n  </div>`;

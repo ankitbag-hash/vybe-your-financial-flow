@@ -9,16 +9,16 @@ const CONTACT_EMAIL = "contact@vybemoney.co.in";
 export const Route = createFileRoute("/consultation")({
   head: () => ({
     meta: [
-      { title: "1:1 Money Consultation — ₹199 (limited offer) · Vybe Money" },
+      { title: "1:1 Money Consultation, ₹199 · Vybe Money" },
       {
         name: "description",
         content:
-          "Book a 15-minute private money conversation with Vybe Money: credit cards, tax regime arithmetic, budgeting, loan prepayment or rent vs buy. ₹199 introductory price.",
+          "Book a 15-minute private money conversation with Vybe Money: credit cards, tax regime arithmetic, budgeting, loan prepayment or rent vs buy. ₹199.",
       },
       { property: "og:title", content: "1:1 Money Consultation — ₹199 · Vybe Money" },
       {
         property: "og:description",
-        content: "15 minutes, one focused money conversation. Book for ₹199 introductory.",
+        content: "15 minutes, one focused money conversation about cards, tax, budgets or loans. ₹199.",
       },
       { property: "og:type", content: "product" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -40,7 +40,6 @@ export const Route = createFileRoute("/consultation")({
             priceCurrency: "INR",
             url: `${SITE}/consultation`,
             availability: "https://schema.org/InStock",
-            priceValidUntil: "2026-12-31",
           },
         }),
       },
@@ -57,7 +56,7 @@ function ConsultationPage() {
       <main className="max-w-3xl mx-auto px-4 sm:px-6 pt-10 pb-16">
         <div className="inline-flex items-center gap-2 rounded border border-terracotta/40 bg-terracotta/10 px-3 py-1 text-[11px] uppercase tracking-widest text-terracotta font-mono">
           <span className="w-1.5 h-1.5 rounded-full bg-terracotta" />
-          Limited-period introductory offer
+          ₹199 · 15-minute call
         </div>
         <h1 className="mt-5 font-display text-4xl sm:text-5xl leading-tight text-balance">
           15 minutes. One focused money conversation.
@@ -72,7 +71,7 @@ function ConsultationPage() {
           <div className="flex flex-wrap items-baseline gap-3">
             <div className="font-display text-5xl text-sage">₹199</div>
             <div className="text-ink-soft text-sm font-mono uppercase tracking-widest">
-              Introductory
+              Per call
             </div>
           </div>
           <div className="mt-2 text-xs font-mono text-ink-soft uppercase tracking-widest">
