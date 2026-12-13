@@ -45,7 +45,7 @@ const EMO = /\p{Extended_Pictographic}/u;
  ok('no match says so and points to Ask Rupi', none[0] === 0 && /Ask Rupi/.test(none[1]), none.join(' / '));
  // points value bars
  await q.goto(BASE + '/creditcardplanner/#points'); await q.waitForTimeout(3500);
- const bars = await q.evaluate(() => [...document.querySelectorAll('#ptsOut .pv-bar')].map(e => e.style.getPropertyValue('--w')));
+ const bars = await q.evaluate(() => [...document.querySelectorAll('#ptsOut .bests .pv-bar')].map(e => e.style.getPropertyValue('--w')));
  ok('ways to use points carry value bars', bars.length >= 1 && bars[0] === '100%', bars.slice(0, 5).join(','));
  ok('no page errors', !errs.length, errs.join(' | '));
  await b.close();

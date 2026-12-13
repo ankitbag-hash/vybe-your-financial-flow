@@ -6,10 +6,10 @@ import { toast } from "sonner";
 export const Route = createFileRoute("/reset-password")({
   head: () => ({
     meta: [
-      { title: "Reset password — Vybe Money" },
-      { name: "description", content: "Choose a new password for your private Vybe Money account." },
-      { property: "og:title", content: "Reset password — Vybe Money" },
-      { property: "og:description", content: "Choose a new password for your Vybe Money account." },
+      { title: "Reset password — VybeMoney" },
+      { name: "description", content: "Choose a new password for your private VybeMoney account." },
+      { property: "og:title", content: "Reset password — VybeMoney" },
+      { property: "og:description", content: "Choose a new password for your VybeMoney account." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "robots", content: "noindex, nofollow" },

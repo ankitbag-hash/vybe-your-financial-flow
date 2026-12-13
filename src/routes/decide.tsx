@@ -3,7 +3,7 @@ import { useMemo, useState, type ReactNode } from "react";
 import { CalcPage, calcSchemas, ogImageMeta, SITE } from "@/components/CalcPage";
 
 const PATH = "/decide";
-const NAME = "Buy vs Rent, Prepay vs Invest: Money Decisions | Vybe Money";
+const NAME = "Buy vs Rent, Prepay vs Invest: Money Decisions | VybeMoney";
 const DESC =
   "Compare money decisions side by side: buy vs rent, prepay vs invest, loan costs, emergency funds, and investment trade-offs under stated assumptions.";
 
@@ -12,12 +12,12 @@ export const Route = createFileRoute("/decide")({
     meta: [
       { title: NAME },
       { name: "description", content: DESC },
-      { property: "og:title", content: "Money Decision Engine | Vybe Money" },
+      { property: "og:title", content: "Money Decision Engine | VybeMoney" },
       { property: "og:description", content: DESC },
       { property: "og:type", content: "website" },
       { property: "og:url", content: `${SITE}${PATH}` },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Money Decision Engine | Vybe Money" },
+      { name: "twitter:title", content: "Money Decision Engine | VybeMoney" },
       { name: "twitter:description", content: DESC },
       ...ogImageMeta(),
     ],

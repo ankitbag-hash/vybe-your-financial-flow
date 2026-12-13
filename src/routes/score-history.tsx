@@ -10,13 +10,13 @@ import { canonical } from "@/lib/site";
 export const Route = createFileRoute("/score-history")({
   head: () => ({
     meta: [
-      { title: "Your score history — Vybe Money" },
+      { title: "Your score history — VybeMoney" },
       {
         name: "description",
         content:
           "Every Vybe Score you have checked, month by month. The movement matters more than the number.",
       },
-      { property: "og:title", content: "Your score history — Vybe Money" },
+      { property: "og:title", content: "Your score history — VybeMoney" },
       {
         property: "og:description",
         content: "Every Vybe Score you have checked, month by month.",

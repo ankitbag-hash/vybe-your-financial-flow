@@ -2,8 +2,8 @@ import { Surface } from "@/components/Surface";
 import { FAQS } from "@/lib/marketing-content";
 
 const HOME_FAQ_KEYS = new Set([
-  "What is Vybe Money?",
-  "Does Vybe Money store my data?",
+  "What is VybeMoney?",
+  "Does VybeMoney store my data?",
   "Is this financial advice?",
   "Is VybeMoney the same as 'Vibe Money'?",
 ]);

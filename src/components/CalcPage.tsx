@@ -191,7 +191,7 @@ export function calcSchemas(opts: {
         operatingSystem: "Web",
         description: opts.description,
         offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
-        isPartOf: { "@type": "WebSite", url: SITE, name: "Vybe Money" },
+        isPartOf: { "@type": "WebSite", url: SITE, name: "VybeMoney" },
       }),
     },
     {
@@ -247,7 +247,7 @@ export function ogImageMeta() {
     { property: "og:image", content: OG_IMAGE },
     { property: "og:image:width", content: "1200" },
     { property: "og:image:height", content: "640" },
-    { property: "og:image:alt", content: "Vybe Money — personal finance planner for India" },
+    { property: "og:image:alt", content: "VybeMoney — personal finance planner for India" },
     { name: "twitter:image", content: OG_IMAGE },
   ];
 }

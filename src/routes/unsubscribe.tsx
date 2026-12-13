@@ -13,9 +13,9 @@ export const Route = createFileRoute("/unsubscribe")({
   validateSearch: (s: Record<string, unknown>) => ({ token: String(s['token'] ?? "") }),
   head: () => ({
     meta: [
-      { title: "Unsubscribe — Vybe Money" },
-      { name: "description", content: "Stop the monthly Vybe Money re-check reminder." },
-      { property: "og:title", content: "Unsubscribe — Vybe Money" },
+      { title: "Unsubscribe — VybeMoney" },
+      { name: "description", content: "Stop the monthly VybeMoney re-check reminder." },
+      { property: "og:title", content: "Unsubscribe — VybeMoney" },
       { property: "og:description", content: "Stop the monthly re-check reminder." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -67,7 +67,7 @@ function UnsubscribePage() {
           to="/"
           className="mt-8 inline-flex rounded-full border border-line px-6 py-3 text-sm text-ink"
         >
-          Back to Vybe Money
+          Back to VybeMoney
         </Link>
       </main>
       <MarketingFooter />

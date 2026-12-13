@@ -5,16 +5,16 @@ import { MarketingFooter } from "@/components/MarketingFooter";
 const SITE = "https://vybemoney.co.in";
 const PATH = "/how-your-data-is-stored";
 const DESC =
-  "Where Vybe Money keeps your plan: in your browser, and in your account only if you sign in. What AI questions send, and what we never ask for.";
+  "Where VybeMoney keeps your plan: in your browser, and in your account only if you sign in. What AI questions send, and what we never ask for.";
 
 
 
 export const Route = createFileRoute("/how-your-data-is-stored")({
   head: () => ({
     meta: [
-      { title: "How your data is stored — Vybe Money" },
+      { title: "How your data is stored — VybeMoney" },
       { name: "description", content: DESC },
-      { property: "og:title", content: "How your data is stored — Vybe Money" },
+      { property: "og:title", content: "How your data is stored — VybeMoney" },
       { property: "og:description", content: DESC },
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary_large_image" },

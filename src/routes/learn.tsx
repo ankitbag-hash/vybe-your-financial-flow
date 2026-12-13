@@ -8,13 +8,13 @@ const SITE = "https://vybemoney.co.in";
 export const Route = createFileRoute("/learn")({
   head: () => ({
     meta: [
-      { title: "Money, Explained — plain-English personal finance | Vybe Money" },
+      { title: "Money, Explained — plain-English personal finance | VybeMoney" },
       {
         name: "description",
         content:
           "Two-minute reads that turn Indian personal finance jargon into decisions. SIP vs lump sum, new vs old tax regime, the 4% rule and more.",
       },
-      { property: "og:title", content: "Money, Explained — Vybe Money" },
+      { property: "og:title", content: "Money, Explained — VybeMoney" },
       { property: "og:description", content: "Weekly two-minute reads on Indian personal finance." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

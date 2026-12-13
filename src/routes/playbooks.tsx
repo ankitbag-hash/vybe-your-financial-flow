@@ -11,9 +11,9 @@ const DESC =
 export const Route = createFileRoute("/playbooks")({
   head: () => ({
     meta: [
-      { title: "Money Playbooks by Life Stage in India | Vybe Money" },
+      { title: "Money Playbooks by Life Stage in India | VybeMoney" },
       { name: "description", content: DESC },
-      { property: "og:title", content: "Life-stage Money Playbooks · Vybe Money" },
+      { property: "og:title", content: "Life-stage Money Playbooks · VybeMoney" },
       { property: "og:description", content: DESC },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

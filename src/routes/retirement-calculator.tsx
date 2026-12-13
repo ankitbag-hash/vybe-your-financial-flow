@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { CalcPage, calcSchemas, ogImageMeta, SITE } from "@/components/CalcPage";
 
 const PATH = "/retirement-calculator";
-const NAME = "Retirement Calculator — Vybe Money";
+const NAME = "Retirement Calculator — VybeMoney";
 const DESC =
   "Retirement calculator for India: the corpus you need, the SIP to reach it and the earliest age you can retire, from your income, expenses and savings.";
 
@@ -11,12 +11,12 @@ export const Route = createFileRoute("/retirement-calculator")({
     meta: [
       { title: "Retirement Calculator India — Corpus, SIP & Age to Retire" },
       { name: "description", content: DESC },
-      { property: "og:title", content: "Retirement Calculator India — Corpus & SIP | Vybe Money" },
+      { property: "og:title", content: "Retirement Calculator India — Corpus & SIP | VybeMoney" },
       { property: "og:description", content: DESC },
       { property: "og:type", content: "website" },
       { property: "og:url", content: `${SITE}${PATH}` },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Retirement Calculator India | Vybe Money" },
+      { name: "twitter:title", content: "Retirement Calculator India | VybeMoney" },
       { name: "twitter:description", content: DESC },
       ...ogImageMeta(),
     ],
@@ -47,7 +47,7 @@ function RetireCalc() {
     <CalcPage
       eyebrow="Retirement Calculator · India"
       title="Retire when you want. Not when you're forced."
-      intro="Enter your age, current expenses and portfolio. Vybe Money projects the inflation-adjusted corpus you'll need, the monthly SIP required to reach it, and the earliest age at which your projected corpus crosses your target."
+      intro="Enter your age, current expenses and portfolio. VybeMoney projects the inflation-adjusted corpus you'll need, the monthly SIP required to reach it, and the earliest age at which your projected corpus crosses your target."
       plannerTab="plan"
       cta="Open the retirement planner"
       related={[
@@ -64,17 +64,17 @@ function RetireCalc() {
 
       <h2 className="font-display text-2xl mt-8">Required monthly SIP</h2>
       <p className="text-ink-soft">
-        Once the target corpus is set, the required monthly SIP is derived from the standard SIP future-value formula solved for the payment. Vybe Money adjusts this for your existing corpus (which keeps compounding on its own) and your expected annual step-up. Most Indian professionals discover they need a lower SIP than they feared — as long as they start early and increase contributions with each raise.
+        Once the target corpus is set, the required monthly SIP is derived from the standard SIP future-value formula solved for the payment. VybeMoney adjusts this for your existing corpus (which keeps compounding on its own) and your expected annual step-up. Most Indian professionals discover they need a lower SIP than they feared — as long as they start early and increase contributions with each raise.
       </p>
 
       <h2 className="font-display text-2xl mt-8">Inflation is the silent tax</h2>
       <p className="text-ink-soft">
-        At 6% inflation, ₹1L today buys what only ₹31,000 will buy in 20 years. This is why every calculation in Vybe Money models inflation explicitly and shows numbers in both today's and future rupees. It's also why "safe" investments like FDs, whose post-tax returns often trail inflation, are dangerous for long horizons.
+        At 6% inflation, ₹1L today buys what only ₹31,000 will buy in 20 years. This is why every calculation in VybeMoney models inflation explicitly and shows numbers in both today's and future rupees. It's also why "safe" investments like FDs, whose post-tax returns often trail inflation, are dangerous for long horizons.
       </p>
 
       <h2 className="font-display text-2xl mt-8">One planner, not seven</h2>
       <p className="text-ink-soft">
-        Retirement isn't a standalone number — it depends on your tax regime, your EPF/NPS contributions, your health-cover premium, and how much of your income actually reaches your investment account. Vybe Money's retirement planner reads all of these from the connected home dashboard so you plan with real numbers, not clean ones.
+        Retirement isn't a standalone number — it depends on your tax regime, your EPF/NPS contributions, your health-cover premium, and how much of your income actually reaches your investment account. VybeMoney's retirement planner reads all of these from the connected home dashboard so you plan with real numbers, not clean ones.
       </p>
     </CalcPage>
   );

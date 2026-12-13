@@ -27,13 +27,13 @@ const CALCS: {
 export const Route = createFileRoute("/calculators")({
   head: () => ({
     meta: [
-      { title: "Calculators · Vybe Money — SIP, FIRE, Tax, Retirement" },
+      { title: "Calculators · VybeMoney — SIP, FIRE, Tax, Retirement" },
       {
         name: "description",
         content:
-          "Every Vybe Money calculator in one place — SIP, FIRE, retirement, net worth, budget, tax (FY 25-26 & 26-27), credit cards, and your Vybe Score.",
+          "Every VybeMoney calculator in one place — SIP, FIRE, retirement, net worth, budget, tax (FY 25-26 & 26-27), credit cards, and your Vybe Score.",
       },
-      { property: "og:title", content: "Calculators · Vybe Money" },
+      { property: "og:title", content: "Calculators · VybeMoney" },
       { property: "og:description", content: "SIP, FIRE, tax, retirement — every calculator in one place." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -46,7 +46,7 @@ export const Route = createFileRoute("/calculators")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "CollectionPage",
-          name: "Vybe Money Calculators",
+          name: "VybeMoney Calculators",
           url: `${SITE}/calculators`,
           hasPart: CALCS.map((c) => ({
             "@type": "WebApplication",

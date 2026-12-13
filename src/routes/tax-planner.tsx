@@ -4,7 +4,7 @@ import { TaxComparator } from "@/components/TaxComparator";
 
 
 const PATH = "/tax-planner";
-const NAME = "Income Tax Planner (FY 2025-26) — Vybe Money";
+const NAME = "Income Tax Planner (FY 2025-26) — VybeMoney";
 const DESC =
   "Free income tax calculator for India, FY 2025-26. Compare new vs old regime with 80C, 80D, HRA, NPS (80CCD-1B and 80CCD-2), surcharge with marginal relief, and cess.";
 
@@ -13,12 +13,12 @@ export const Route = createFileRoute("/tax-planner")({
     meta: [
       { title: "Income Tax Calculator India FY 2025-26 — New vs Old Regime" },
       { name: "description", content: DESC },
-      { property: "og:title", content: "Income Tax Calculator FY 2025-26 | Vybe Money" },
+      { property: "og:title", content: "Income Tax Calculator FY 2025-26 | VybeMoney" },
       { property: "og:description", content: DESC },
       { property: "og:type", content: "website" },
       { property: "og:url", content: `${SITE}${PATH}` },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Income Tax Calculator FY 2025-26 India | Vybe Money" },
+      { name: "twitter:title", content: "Income Tax Calculator FY 2025-26 India | VybeMoney" },
       { name: "twitter:description", content: DESC },
       ...ogImageMeta(),
     ],
@@ -49,7 +49,7 @@ function TaxCalc() {
     <CalcPage
       eyebrow="Income Tax Planner · FY 2025-26"
       title="New vs old regime, side by side — in seconds."
-      intro="Enter your gross salary, other income, 80C, 80D, HRA and NPS. Vybe Money computes your tax under both the new and old regimes for FY 2025-26, including 87A rebate, surcharge with marginal relief and 4% cess."
+      intro="Enter your gross salary, other income, 80C, 80D, HRA and NPS. VybeMoney computes your tax under both the new and old regimes for FY 2025-26, including 87A rebate, surcharge with marginal relief and 4% cess."
       plannerTab="plan"
       cta="Open the tax planner"
       interactive={<TaxComparator />}
@@ -68,12 +68,12 @@ function TaxCalc() {
 
       <h2 className="font-display text-2xl mt-8">Old regime still wins for many</h2>
       <p className="text-ink-soft">
-        If you claim 80C (₹1.5L), 80D (up to ₹75K), 80CCD-1B (₹50K NPS), HRA exemption and home loan interest, the old regime often produces lower tax at ₹15–25L salary. Vybe Money's calculator runs both regimes in parallel and highlights the one that saves you more — no manual switching required.
+        If you claim 80C (₹1.5L), 80D (up to ₹75K), 80CCD-1B (₹50K NPS), HRA exemption and home loan interest, the old regime often produces lower tax at ₹15–25L salary. VybeMoney's calculator runs both regimes in parallel and highlights the one that saves you more — no manual switching required.
       </p>
 
       <h2 className="font-display text-2xl mt-8">Surcharge and marginal relief</h2>
       <p className="text-ink-soft">
-        Surcharge kicks in at ₹50L taxable income (10%), ₹1Cr (15%), ₹2Cr (25%) and, under the old regime only, ₹5Cr (37%). Marginal relief ensures your total tax cannot exceed the income above the threshold. Vybe Money applies this correctly so you don't over-plan for a "jump" that isn't actually there.
+        Surcharge kicks in at ₹50L taxable income (10%), ₹1Cr (15%), ₹2Cr (25%) and, under the old regime only, ₹5Cr (37%). Marginal relief ensures your total tax cannot exceed the income above the threshold. VybeMoney applies this correctly so you don't over-plan for a "jump" that isn't actually there.
       </p>
 
       <h2 className="font-display text-2xl mt-8">Capital gains (post-July 2024)</h2>

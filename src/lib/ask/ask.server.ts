@@ -11,7 +11,7 @@ import {
 const MODEL = "openai/gpt-6-astra";
 const GATEWAY = "https://ai.gateway.lovable.dev/v1";
 
-const SYSTEM = `You explain a person's own Vybe Money dashboard in plain, warm, everyday English for an Indian reader.
+const SYSTEM = `You explain a person's own VybeMoney dashboard in plain, warm, everyday English for an Indian reader.
 Rules:
 - Use only the dashboard figures provided below. Never invent history, benchmarks or numbers. If something isn't in the data, say so.
 - Use ₹ with lakh/crore. Short paragraphs or a few bullets. Under 200 words unless asked for more.

@@ -986,8 +986,15 @@
    console.error("plan", x);
   }
  }));
+ // Gemini check (13 Dec, Ankit approved): Get a card looks one card past what you hold. Until "Up to" is picked by hand,
+ // the set size is the cards you hold plus one (2 to 7), so "Add to my cards" can always add a card.
+ const vmAutoMax = () => {
+  if (k.maxSet || "scratch" === k.mode) return;
+  const n = k.held.filter((id => u[id] && !u[id].directoryOnly)).length;
+  n && (k.max = Math.max(2, Math.min(7, n + 1)));
+ };
  function ue(e, quiet) {
-  vmAutoGates(), e && ueCbs.push(e);
+  vmAutoMax(), vmAutoGates(), e && ueCbs.push(e);
   const t = ++pe, a = JSON.parse(JSON.stringify(k)), fk = fKey(a), hit = fk && fGet(fk), 
   // speed (6 Dec): a spend change re-scores the last ranking straight away; the server's fresh search then refines it in place
   prov = !hit && !quiet && !!lastF && !!V && lastFIn === fIn(a);
@@ -1374,9 +1381,15 @@
  function exSync() {
   let b = document.getElementById("exBar");
   const on = !!k.sample && "home" !== tt;
-  if (!on) return void (b && b.remove());
-  b || (document.body.insertAdjacentHTML("beforeend", '<div class="ex-bar" id="exBar" role="status"><span>Example data, not yours</span><button class="hx-lnk" type="button" data-sample-exit aria-label="Clear the example">Clear</button></div>'));
+  // Gemini check (13 Dec): the notice no longer floats over content; it sits in the page, under the view's sticky bars
+  const v = on && document.getElementById("v-" + tt);
+  if (b && (!v || b.parentElement !== v)) b.remove(), b = null;
+  if (!on || !v || b) return;
+  const at = v.querySelector(":scope > .wherebar") || v.querySelector(":scope > .subnav") || v.querySelector(":scope > .vhd");
+  const h = '<div class="ex-bar" id="exBar" role="status"><span>You are looking at example data, not yours</span><button class="hx-lnk" type="button" data-sample-exit aria-label="Clear the example">Clear</button></div>';
+  at ? at.insertAdjacentHTML("afterend", h) : v.insertAdjacentHTML("afterbegin", h);
  }
+ (() => { let q = 0; const mo = new MutationObserver((() => { q || (q = requestAnimationFrame((() => { q = 0, k.sample && exSync(), vmShared && shSync(); }))); })); const go = () => { const a = document.querySelector(".app") || document.body; mo.observe(a, { childList: !0, subtree: !0 }); }; "loading" === document.readyState ? document.addEventListener("DOMContentLoaded", go) : go(); })();
  // 9 Dec navigation fixes: tap the current tab to go to the top (then to its first section); each tab and
  // sub-tab keeps its scroll position; tabs replace each other in history, so Back from a tab returns to Home
  // (and Back from Home leaves the site); an open sheet gets its own history entry, so Back closes it first.
@@ -1462,7 +1475,7 @@
  function ot(a, s) {
   s = s || {}, Ve.includes(a) || (a = "home");
   const n = tt;
-  if (n !== a && (at[n] = at[n + "/" + (k.sub[n] || "")] = window.scrollY), tt = a, setTimeout(exSync, 0), is && "cards" === n && "cards" !== a && (is = !1, 
+  if (n !== a && (at[n] = at[n + "/" + (k.sub[n] || "")] = window.scrollY), tt = a, setTimeout((() => { exSync(), shSync(); }), 0), is && "cards" === n && "cards" !== a && (is = !1, 
   ue()), t(".view").forEach((e => {
    e.hidden = e.dataset.view !== a;
   })), n !== a && !s.boot && !s.vt && !d()) {
@@ -1828,11 +1841,23 @@
   a.innerHTML = `<span class="tb-brand">${Ht}</span>` + t.map((e, a) => [e, a]).map((([[e, t, a], n]) => `<a href="#${e}" data-tab="${e}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${Ct[a]}"/></svg><i class="tb-dot" aria-hidden="true"></i><span>${"Best cards" === t ? '<i class="tl">Best cards</i><i class="ts">Best</i>' : "Spending" === t ? '<i class="tl">Spending</i><i class="ts">Spends</i>' : l(t)}</span></a>`)).join("") + "" + [].map((([e, t, a]) => `<a href="#${e}" data-tab="${e}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${Ct[a]}"/></svg><i class="tb-dot" aria-hidden="true"></i><span>${"Best cards" === t ? '<i class="tl">Best cards</i><i class="ts">Best</i>' : "Spending" === t ? '<i class="tl">Spending</i><i class="ts">Spends</i>' : l(t)}</span></a>`)).join("") + `<span class="tb-foot"><button type="button" class="tb-x" data-ask>${M("chat")}<span>Ask ${ci}</span></button><button type="button" class="tb-x tb-al" data-alerts aria-label="Alerts">${M("bell")}<span>Alerts</span><span class="bell-n" hidden></span></button><button type="button" class="tb-x" data-settings-pv>${Oa}<span>Settings</span></button></span>`, 
   a.style.setProperty("--tabs", t.length), Ot.m = window.innerWidth < Tt, Ft();
  }
+ // 13 Dec (Ankit): the current-tab highlight slides to the tab you pick (none with reduced motion)
+ function tbInd() {
+  const w = e("#tabbar .tabbar-in") || e("#tabbar");
+  if (!w) return;
+  let i = w.querySelector(".tb-ind");
+  const c = w.querySelector('a[aria-current="page"]');
+  if (!c) return void (i && (i.style.opacity = "0"));
+  i || (i = document.createElement("span"), i.className = "tb-ind", i.setAttribute("aria-hidden", "true"), w.prepend(i));
+  const a = w.getBoundingClientRect(), r = c.getBoundingClientRect();
+  i.style.width = r.width + "px", i.style.height = r.height + "px", i.style.transform = `translate(${r.left - a.left - w.clientLeft}px,${r.top - a.top - w.clientTop}px)`, i.style.opacity = "1", w.classList.add("has-ind");
+ }
+ window.addEventListener("resize", (() => requestAnimationFrame(tbInd)));
  function Ft() {
   const e = Rt(tt);
   t("#tabbar a").forEach((t => {
    t.dataset.tab === e ? t.setAttribute("aria-current", "page") : t.removeAttribute("aria-current");
-  })), t(".propill").forEach((t => {
+  })), requestAnimationFrame(tbInd), t(".propill").forEach((t => {
    "pro" === e ? t.setAttribute("aria-current", "page") : t.removeAttribute("aria-current");
   }));
  }
@@ -4165,6 +4190,38 @@
   return `<p class="cd-fee">${v.tag ? `<span class="tag ${v.k}">${v.tag}</span> ` : ""}<span class="num">${l(v.t)}</span><small>On your spending: what you would lose without it, with its spend moved to your other cards.</small></p>`;
  };
  // S1 (8 Dec): card cheat sheet. Built on this device from the plan; it leaves only when the person sends, shares or saves it
+ // Card-set link (13 Dec, Ankit approved): only card IDs travel in the link, never spending or results. Opening it
+ // puts that set in a new visitor's planner; someone with cards of their own gets a choice, and nothing changes until they tap.
+ const vmCsIds = a => [ ...new Set((a || []).map((x => String(x).trim().toLowerCase())).filter((id => u[id] && !u[id].directoryOnly))) ].slice(0, 7),
+  vmSetUrl = (src = "cardset") => { const ids = vmCsIds(k.held); return "https://vybemoney.co.in/creditcardplanner/?" + (ids.length ? "cards=" + ids.join(",") + "&" : "") + "utm_source=" + src + "&utm_medium=share"; };
+ let vmShared = null;
+ try {
+  const q = new URLSearchParams(location.search).get("cards"), ids = q ? vmCsIds(q.split(",")) : [];
+  if (q) try { const p = new URLSearchParams(location.search); p.delete("cards"); history.replaceState(history.state, "", location.pathname + (p.toString() ? "?" + p : "") + location.hash); } catch (x) {}
+  if (ids.length) {
+   const mine = vmCsIds(k.held.filter((id => !k.sample || !SAMPLE_HELD.includes(id))));
+   mine.length ? mine.join() !== ids.join() && (vmShared = ids) : (k.sample && sampleOff(), k.held = ids, vmShared = ids, vmShared.applied = 1, S());
+   window.track && setTimeout((() => track("share_open", { surface: "cardset", mode: mine.length ? "has_cards" : "new" })), 1500);
+  }
+ } catch (x) {}
+ function shSync() {
+  let b = document.getElementById("shBar");
+  const v = vmShared && document.getElementById("v-" + tt);
+  if (b && (!v || b.parentElement !== v)) b.remove(), b = null;
+  if (!vmShared || !v || b) return;
+  const nm = vmShared.map((id => l(u[id].short))).join(" + "), at = v.querySelector(":scope > .wherebar") || v.querySelector(":scope > .subnav") || v.querySelector(":scope > .vhd");
+  const h = vmShared.undo ? `<div class="ex-bar sh-bar" id="shBar" role="status"><span>Switched to the shared set: <b>${nm}</b>.</span><span class="sh-a"><button class="hx-lnk" type="button" data-shundo>Undo</button><button class="hx-lnk" type="button" data-shx aria-label="Dismiss">Close</button></span></div>` : vmShared.applied ? `<div class="ex-bar sh-bar" id="shBar" role="status"><span>Cards from a shared link: <b>${nm}</b>. Add what you spend to see what they earn for you.</span><span class="sh-a"><button class="hx-lnk" type="button" data-go="spends">Add spending</button><button class="hx-lnk" type="button" data-shx aria-label="Dismiss">Close</button></span></div>` : `<div class="ex-bar sh-bar" id="shBar" role="status"><span>Someone shared a card set: <b>${nm}</b>.</span><span class="sh-a"><button class="hx-lnk" type="button" data-shuse>Use it in place of my cards</button><button class="hx-lnk" type="button" data-shx>Keep mine</button></span></div>`;
+  at ? at.insertAdjacentHTML("afterend", h) : v.insertAdjacentHTML("afterbegin", h);
+ }
+ document.addEventListener("click", (t => {
+  if (t.target.closest("[data-shx]")) return vmShared = null, void shSync();
+  if (t.target.closest("[data-shundo]") && vmShared && vmShared.undo) return k.held = vmShared.undo, vmShared = null, S(), ue(), void shSync();
+  if (t.target.closest("[data-shuse]") && vmShared) {
+   const prev = k.held.slice(), ids = vmShared.slice();
+   k.sample && sampleOff(), k.held = ids, vmShared = Object.assign(ids.slice(), { undo: prev }), S(), window.track && track("share_used", { surface: "cardset_apply" });
+   (x => x && x.remove())(document.getElementById("shBar")), ue(), shSync();
+  }
+ }));
  const CS_URL = "https://vybemoney.co.in/creditcardplanner/?utm_source=cheatsheet&utm_medium=share", csData = () => {
   const d = Di();
   if (!d || !d.useHeld || k.sample) return null;
@@ -4179,12 +4236,12 @@
   return lines.length ? { lines, net: V.current ? V.current.net : null } : null;
  }, csText = (d, amt) => {
   const pv = pvTxt("my way");
-  return [ "My credit card cheat sheet" ].concat(d.lines.map((e => "• " + e.cats.slice().sort(((e, t) => t.r - e.r)).slice(0, 5).map((e => e.n + " " + r(e.r) + (e.vi ? " (" + e.vi + ")" : ""))).join(", ") + " → " + e.c.short)), amt && null != d.net ? [ "These cards earn me " + s(d.net) + " a year after fees." ] : [], [ "Rates are what each card gives back on my spending, after caps, with points valued " + pv + ".", "Make yours free: " + CS_URL ]).join("\n");
+  return [ "My credit card cheat sheet" ].concat(d.lines.map((e => "• " + e.cats.slice().sort(((e, t) => t.r - e.r)).slice(0, 5).map((e => e.n + " " + r(e.r) + (e.vi ? " (" + e.vi + ")" : ""))).join(", ") + " → " + e.c.short)), amt && null != d.net ? [ "These cards earn me " + s(d.net) + " a year after fees." ] : [], [ "Rates are what each card gives back on my spending, after caps, with points valued " + pv + ".", "Try these cards on your own spending, free: " + vmSetUrl("cheatsheet") ]).join("\n");
  }, csOpen = () => {
   const d = csData();
   if (!d) return;
   const t = csText(d, !1);
-  e("#infoIn").innerHTML = gt("infoT", "Your card cheat sheet", "Which card to use for what. Keep it, or send it to a friend.") + `<pre class="cs-pre" id="csTxt">${l(t)}</pre>${null != d.net ? '<label class="cs-amt"><input type="checkbox" id="csAmt"> Include what my cards earn a year</label>' : ""}<div class="cs-acts"><a class="btn" id="csWa" href="https://wa.me/?text=${encodeURIComponent(t)}" target="_blank" rel="noopener noreferrer">Send on WhatsApp</a>${navigator.share ? '<button class="btn ghost" type="button" id="csShare">Share</button>' : ""}<button class="btn ghost" type="button" id="csCopy" data-copy="${l(t)}">Copy</button><button class="btn ghost" type="button" id="csImg">Save as image</button></div><p class="small cs-priv">Made on this device from your plan. It leaves only when you send, share or save it, and it never includes card numbers, your name or what you spend.</p>`, 
+  e("#infoIn").innerHTML = gt("infoT", "Your card cheat sheet", "Which card to use for what. Keep it, or send it to a friend.") + `<pre class="cs-pre" id="csTxt">${l(t)}</pre>${null != d.net ? '<label class="cs-amt"><input type="checkbox" id="csAmt"> Include what my cards earn a year</label>' : ""}<div class="cs-acts"><a class="btn" id="csWa" href="https://wa.me/?text=${encodeURIComponent(t)}" target="_blank" rel="noopener noreferrer">Send on WhatsApp</a>${navigator.share ? '<button class="btn ghost" type="button" id="csShare">Share</button>' : ""}<button class="btn ghost" type="button" id="csCopy" data-copy="${l(t)}">Copy</button><button class="btn ghost" type="button" id="csImg">Save as image</button><button class="btn ghost" type="button" id="csLink" data-copy="${l(vmSetUrl())}">Copy link to my cards</button></div><p class="small cs-priv">Made on this device from your plan. It leaves only when you send, share or save it, and it never includes card numbers, your name or what you spend.</p>`, 
   vt("infoDlg");
  }, csNow = () => {
   const d = csData(), a = e("#csAmt");
@@ -4213,13 +4270,17 @@
   }));
   cv.toBlob((e => {
    if (!e) return;
+   try {
+    const f = new File([ e ], "my-card-cheat-sheet.png", { type: "image/png" });
+    if (navigator.canShare && navigator.share && matchMedia("(pointer:coarse)").matches && navigator.canShare({ files: [ f ] })) return void navigator.share({ files: [ f ], text: "My credit card cheat sheet: " + vmSetUrl() }).catch((() => {}));
+   } catch (x) {}
    const t = URL.createObjectURL(e), a = document.createElement("a");
    a.href = t, a.download = "my-card-cheat-sheet.png", document.body.appendChild(a), a.click(), a.remove(), setTimeout((() => URL.revokeObjectURL(t)), 4e3);
   }), "image/png");
  };
  document.addEventListener("click", (t => {
   if (t.target.closest("[data-cheat]")) return window.track && track("cheat_open"), void csOpen();
-  (() => { const sb = t.target.closest("#csWa,#csShare,#csCopy,#csImg"); sb && window.track && track("share_used", { surface: sb.id.replace(/^cs/, "").toLowerCase() }); })();
+  (() => { const sb = t.target.closest("#csWa,#csShare,#csCopy,#csImg,#csLink"); sb && window.track && track("share_used", { surface: sb.id.replace(/^cs/, "").toLowerCase() }); })();
   if (t.target.closest("#csImg")) return void csImg();
   if (t.target.closest("#csShare")) {
    const e = csNow();
@@ -4292,10 +4353,13 @@
  }, hmNudge = () => {
   const p = feeCur();
   if (!p) return "";
-  const w = p.filter((e => e.fee > 0 && / short of /.test(e.feeNote || ""))).sort(((e, t) => t.fee - e.fee)).slice(0, 2);
+  const w = p.filter((e => e.fee > 0 && / short of /.test(e.feeNote || ""))).sort(((e, t) => t.fee - e.fee));
   // IR7 (Ankit, 12 Dec): fee-waiver progress as a bar, from the same plan figures
-  const sh = e => { const m = /₹([\d,]+)\s+short of/.exec(e.feeNote || ""); return m ? +m[1].replace(/,/g, "") : 0; };
-  return w.length ? `<ul class="sheet hm-ndg" aria-label="Fee waivers">${w.map((e => { const wv = +e.c.waiver || 0, g = sh(e), dn = Math.max(0, wv - g), pc = wv > 0 ? Math.min(100, Math.round(100 * dn / wv)) : 0; return `<li><div class="between"><b>${l(e.c.short)} fee waiver</b><small class="num">${wv > 0 ? s(dn) + " of " + s(wv) + " a year" : ""}</small></div>${wv > 0 ? `<span class="wv-bar" role="img" aria-label="${pc}% of the way"><i style="width:${pc}%"></i></span>` : ""}<small>${l(e.feeNote)} a year on your plan. Reaching it saves the ${s(e.fee)} fee. <button class="linkbtn" type="button" data-card="${e.c.id}">See the card</button></small></li>`; })).join("")}</ul>` : "";
+  const sh = e => { const m = /₹([\d,.]+)\s*(L|lakh|K|k|Cr)?\s+short of/.exec(e.feeNote || ""); return m ? +m[1].replace(/,/g, "") * ({ L: 1e5, lakh: 1e5, K: 1e3, k: 1e3, Cr: 1e7 }[m[2]] || 1) : 0; };
+  // 13 Dec (Ankit's phone): "₹8,00,000 of ₹8,00,000" with "₹8L short" came from reading "₹8L" as 8; lakh figures now parse,
+  // and a waiver only shows once some of the plan already goes on that card
+  const w2 = w.filter((e => { const wv = +e.c.waiver || 0; return wv > 0 && wv - sh(e) > 0; })).slice(0, 2);
+  return w2.length ? `<ul class="sheet hm-ndg" aria-label="Fee waivers">${w2.map((e => { const wv = +e.c.waiver || 0, g = sh(e), dn = Math.max(0, wv - g), pc = wv > 0 ? Math.min(100, Math.round(100 * dn / wv)) : 0; return `<li><div class="between"><b>${l(e.c.short)} fee waiver</b><small class="num">${wv > 0 ? s(dn) + " of " + s(wv) + " a year" : ""}</small></div>${wv > 0 ? `<span class="wv-bar" role="img" aria-label="${pc}% of the way"><i style="width:${pc}%"></i></span>` : ""}<small>${l(e.feeNote)} a year on your plan. Reaching it saves the ${s(e.fee)} fee. <button class="linkbtn" type="button" data-card="${e.c.id}">See the card</button></small></li>`; })).join("")}</ul>` : "";
  };
  // 10 Dec (audit): a quiet card on Home offering to add the planner to the home screen once two cards are in.
  // Inline and dismissible, never a pop-up; shown only where the browser can install it, or on an iPhone or iPad.
@@ -4326,7 +4390,8 @@
   return !k.held.filter((e => u[e])).length && ls() <= 0 && !k.sample ? (t.innerHTML = `${ta()}
     <section class="hm-intro" aria-labelledby="hmIntroT"><div class="hm-intro-t">
     <h1 class="sm-h" id="hmIntroT">Know which card to use, and which to get, from your real spending</h1>
-    <p class="sm-sub">You type in roughly what you spend each month; nothing connects to your bank. A free planner for 100+ Indian credit cards then counts reward caps, annual fees and what your points are really worth.</p><p class="hm-proof">Rules checked ${CHKR()}. Every card's terms link to the bank's own page, so you can check them yourself. Apply buttons may go through a referral partner.</p>
+    <p class="sm-sub" data-noclamp>Type roughly what you spend each month; nothing connects to your bank. Free, for 100+ Indian cards, counting caps, fees and what your points are worth.</p><p class="hm-proof" data-noclamp>Rules checked ${CHKR()}, each linked to the bank's own page. Apply buttons may use a referral partner.</p>
+    <div class="hero2-art hero2-m" aria-hidden="true">${[ "amazonpay", "millennia", "sbicb" ].filter((e => u[e])).map(((e, t) => `<span class="h2c" style="--i:${t}">${D(u[e])}</span>`)).join("")}</div>
     <div class="hm-cta-row"><button class="btn hm-cta" type="button" data-wizard>Set up my cards</button><button class="btn ghost hm-ex" type="button" data-wz-demo>See an example first</button></div>
     <p class="hm-cta-s">About a minute · No card numbers or bank logins · Saved on this device · Method designed by a Chartered Accountant</p>
     <ul class="hm-top3">${[ [ "tag", "Which card to pay with", "Type a shop and an amount; see the card that gives the most back.", 'data-go="pay" data-gosub="merchant"' ], [ "wallet", "What your cards earn", "Your yearly value after fees, and any card that costs more than it gives.", "data-wizard" ], [ "star", "Which card to get next", "Cards ranked on your own spending, after fees.", 'data-go="plan" data-gosub="build"' ] ].map((([e, a, n, i]) => `<li><button type="button" class="hm-t3" ${i}>${N(e, "var(--gold)")}<span><b>${l(a)}</b><small>${l(n)}</small></span><span class="hm-t3-go" aria-hidden="true">›</span></button></li>`)).join("")}</ul></div>
@@ -4621,7 +4686,7 @@
   passive: !0
  }), window.addEventListener("resize", c((() => La()), 200)), window.addEventListener("scroll", c((() => {
   const t = e("#toTop");
-  t && (t.hidden = window.scrollY < (t.classList.contains("sec") ? 260 : 1400));
+  t && (t.hidden = t.classList.contains("sec") || window.scrollY < 1400); // Gemini check (13 Dec): the sticky "where" bar already opens Sections, so no floating pill over text
  }), 120), {
   passive: !0
  }), document.addEventListener("click", (e => {
@@ -5855,10 +5920,10 @@
     bn.innerHTML = txt, bn.hidden = !txt || !!k.sample && !k.held.length;
    }
   }
-  a.innerHTML = `\n  ${k.held.length ? `<div class="gc-pick" role="radiogroup" aria-label="How to build your plan"><button type="button" class="gc-o" role="radio" data-mode="around" aria-checked="${"around" === k.mode}"><b>Add to my cards</b><small>Keep the ${k.held.length} you hold and see what to add</small>${(() => { const g = "around" === k.mode && V.current ? t.net - V.current.net : null; return null != g && g >= 500 ? `<em class="gc-g num">+${s(g)} a year</em>` : ""; })()}</button><button type="button" class="gc-o" role="radio" data-mode="scratch" aria-checked="${"scratch" === k.mode}"><b>If I were starting today</b><small>The best set from any cards, as if you had none</small>${(() => { const b = "scratch" === k.mode ? t : V.scratchBest, g = b && V.current ? b.net - V.current.net : null; return null != g && g >= 500 ? `<em class="gc-g num">+${s(g)} a year</em>` : ""; })()}</button></div>` : ""}${profLine()}\n  <div class="hero">\n    <div class="guil-slot"></div>\n    <div class="hero-ctrl top">\n      <div class="max-row"><span class="small">Up to</span><div class="seg" role="group" aria-label="Maximum cards in the set">${vmMaxOpts().map((e => `<button type="button" data-max="${e}" aria-pressed="${k.max === e}">${e}</button>`)).join("")}</div><span class="small">cards</span></div>\n    </div>\n    <div class="total">\n      ${k.held.length && V.current && "scratch" !== k.mode ? (() => {
+  a.innerHTML = `\n  ${k.held.length ? `<div class="gc-pick" role="radiogroup" aria-label="How to build your plan"><button type="button" class="gc-o" role="radio" data-mode="around" aria-checked="${"around" === k.mode}"><b>Add to my cards</b><small>Keep the ${k.held.length} you hold and see what to add</small></button><button type="button" class="gc-o" role="radio" data-mode="scratch" aria-checked="${"scratch" === k.mode}"><b>If I were starting today</b><small>The best set from any cards, as if you had none</small>${(() => { const b = "scratch" === k.mode ? null : V.scratchBest, g = b && V.current ? b.net - V.current.net : null; return null != g && g >= 500 ? `<em class="gc-g num">+${s(g)} a year</em>` : ""; })()}</button></div>` : ""}${profLine()}\n  <div class="hero">\n    <div class="guil-slot"></div>\n    <div class="hero-ctrl top">\n      <div class="max-row"><span class="small">Up to</span><div class="seg" role="group" aria-label="Maximum cards in the set">${vmMaxOpts().map((e => `<button type="button" data-max="${e}" aria-pressed="${k.max === e}">${e}</button>`)).join("")}</div><span class="small">cards</span></div>\n    </div>\n    <div class="total">\n      ${k.held.length && V.current && "scratch" !== k.mode ? (() => {
        // R1 (8 Dec): the verdict first: what your cards earn today, then what this set adds
        const N = k.held.filter((e => u[e] && !u[e].directoryOnly)).length, g = t.net - V.current.net;
-       return `<p class="verdict-l">Your ${N} ${1 === N ? "card today earns" : "cards today earn"} <b class="num">${s(V.current.net)}</b> a year after fees.${g >= 500 ? ` This set earns <b class="num pos">${s(g)}</b> more:` : ""}</p>`;
+       return `<p class="verdict-l">Your ${N} ${1 === N ? "card today earns" : "cards today earn"} <b class="num">${s(V.current.net)}</b> a year after fees.${g >= 500 ? " With this set:" : ""}</p>`;
       })() : ""}<div class="big num" id="bigNum" aria-live="polite">${s(t.net)}</div>\n      <div class="cap">${"scratch" === k.mode || !k.held.length ? "If you were starting today" : "Best with the cards you have"}: what up to ${k.max} cards would earn you each year after the first, once fees are paid${V.current && k.held.length && "scratch" === k.mode ? `<br>Your cards today: <b class="num">${s(V.current.net)}</b> a year` : ""}</div>\n      ${Hs()}\n      ${c}\n    </div>\n    <div class="wallet" id="fan" role="list" aria-label="Recommended cards, main card in front">${o}</div><p class="small fan-note" style="text-align:center;margin:6px 0 0">Each card shows what it adds on top of the others, so these do not add up to the total.</p>${(() => {
       // R1 (8 Dec, owner note): Apply and More details next to each suggested card
       const nw = t.per.filter((e => !k.held.includes(e.c.id) && (e.yrSpend > 0 || e.marg > 0)));
@@ -6444,7 +6509,7 @@
      const v = a.filter((o => In(o) === x)).map((o => o.v)), lo = Math.min(...v), hi = Math.max(...v);
      return t ? s(t * lo) + (hi > lo + .001 ? "–" + s(t * hi) : "") : "₹" + hi.toFixed(2) + " a point";
     };
-    return `<div class="pk-kinds" role="tablist" aria-label="Ways to use these points">${kinds.map((x => `<button type="button" role="tab" class="pk-k" data-ptkind="${x}" aria-selected="${x === ksel}" style="--ci:${Tn[x][2]}">${l(Tn[x][0])}${x === best ? " (best)" : ""}<small>${rng(x)}</small></button>`)).join("")}</div>
+    return `<div class="pk-kinds" role="tablist" aria-label="Ways to use these points">${kinds.map((x => `<button type="button" role="tab" class="pk-k" data-ptkind="${x}" aria-selected="${x === ksel}" style="--ci:${Tn[x][2]}">${l(Tn[x][0])}${x === best ? " (best)" : ""}<small>${rng(x)}</small>${(m => `<span class="pv-bar${m >= .8 ? " hi" : m >= .4 ? " mid" : " lo"}" style="--w:${Math.max(4, Math.round(100 * m / Math.max(.01, a[0] ? a[0].v : m)))}%" aria-hidden="true"></span>`)(Math.max(...a.filter((o => In(o) === x)).map((o => o.v))))}</button>`)).join("")}</div>
       <ul class="bests" style="margin-top:8px">${a.filter((o => In(o) === ksel)).map(((e, n) => `<li><span class="ic">${N(Tn[In(e)][1], Tn[In(e)][2])}</span><span style="min-width:0"><b style="font-weight:600;font-size:16px;display:block">${l(e.t)}${e === a[0] ? ' <span class="tag ink">Best value</span>' : ""}</b><span class="pv-bar${e.v >= .8 ? " hi" : e.v >= .4 ? " mid" : " lo"}" style="--w:${Math.max(4, Math.round(100 * e.v / Math.max(.01, (a[0] || e).v)))}%" aria-hidden="true"></span><small>${e.r ? "Ratio " + l(e.r) + ". " : ""}${e.e ? "Business ₹" + e.v.toFixed(2) + ", economy ₹" + e.e.toFixed(2) + " a point" : "₹" + e.v.toFixed(2) + " a point"}${e.n ? ". " + l(e.n) : ""}</small></span><span class="v">${t ? s(t * e.v) : "–"}${e.e && t ? `<small style="display:block;font-weight:400">economy ${s(t * e.e)}</small>` : ""}</span></li>`)).join("")}</ul>
       <p class="small" style="margin:8px 0 0">Steps for each in <button class="linkbtn" type="button" data-go="travel" data-gosub="guide">Ways to use points</button> in Travel. Transfers usually cannot be undone.</p>`;
    })()}</div>`;
@@ -9404,7 +9469,7 @@
  }));
  function Fo() {
   const e = k.live;
-  return `<div class="sheet" id="liveSheet">\n    <h2 class="h3">Live cash fares <span class="beta">Beta</span></h2>\n    <ul class="pts-b"><li>Search today's fares, then see what your card earns or whether points beat cash.</li><li><b>Beta:</b> prices come from third-party feeds and can differ from the airline's own site; some airlines (like SpiceJet) may be missing. Always check the final price on the booking page before you pay.</li></ul>\n    ${Co() ? "" : '<p class="note">Live fares run on vybemoney.co.in/creditcardplanner. This preview cannot reach the fare server, so searching is switched off here.</p>'}\n    <div class="chips scroll" role="group" aria-label="Popular routes" style="margin-top:12px">${LV_ROUTES.map((([a, b]) => `<button class="chip" type="button" data-lvr="${a}-${b}">${l((AP_CITY[a] || a) + " → " + (AP_CITY[b] || b))}</button>`)).join("")}</div>\n    <form id="liveForm" class="grid-inp" style="margin-top:12px" autocomplete="off">\n      <div><label class="lbl" for="lv-from">From <span class="lbl-h">city or code</span></label><input class="inp" id="lv-from" data-lv="from" list="lv-ap-from" maxlength="40" placeholder="Mumbai or BOM" value="${l(e.from)}"><datalist id="lv-ap-from"></datalist></div>\n      <div><label class="lbl" for="lv-to">To <span class="lbl-h">city or code</span></label><input class="inp" id="lv-to" data-lv="to" list="lv-ap-to" maxlength="40" placeholder="London or LHR" value="${l(e.to)}"><datalist id="lv-ap-to"></datalist></div>\n      <div><label class="lbl" for="lv-date">Departure</label><input class="inp" type="date" id="lv-date" data-lv="date" min="${Oo()}" value="${l(e.date)}"></div>\n      <div><label class="lbl" for="lv-ret">Return (optional)</label><input class="inp" type="date" id="lv-ret" data-lv="ret" min="${Oo()}" value="${l(e.ret)}"></div>\n      <div><label class="lbl" for="lv-cabin">Cabin</label><select class="inp" id="lv-cabin" data-lv="cabin">${[ [ "economy", "Economy" ], [ "premium_economy", "Premium economy" ], [ "business", "Business" ], [ "first", "First" ] ].map((([t, a]) => `<option value="${t}" ${e.cabin === t ? "selected" : ""}>${a}</option>`)).join("")}</select></div>\n      <div><label class="lbl" for="lv-ad">Adults</label><select class="inp" id="lv-ad" data-lv="adults">${[ 1, 2, 3, 4, 5, 6 ].map((t => `<option ${+e.adults === t ? "selected" : ""}>${t}</option>`)).join("")}</select></div>\n      ${[ "BOM", "NMI" ].includes(Lo(e.from)) || [ "BOM", "NMI" ].includes(Lo(e.to)) ? `<label class="small" style="grid-column:1/-1;display:flex;gap:8px;align-items:center"><input type="checkbox" data-lv-near ${!1 !== e.near ? "checked" : ""}> Include both Mumbai airports (BOM and Navi Mumbai NMI)</label>` : ""}\n      <div style="grid-column:1/-1"><button class="btn block" type="submit" ${Co() && !To.busy ? "" : "disabled"}>${To.busy ? "Searching…" : "Search live fares"}</button></div>\n    </form>\n    <div id="liveRes" aria-live="polite">${Jo()}</div>\n  </div>`;
+  return `<div class="sheet" id="liveSheet">\n    <h2 class="h3">Live cash fares</h2>\n    <ul class="pts-b"><li>Search today's fares, then see what your card earns or whether points beat cash.</li><li>Prices come from third-party feeds and can differ from the airline's own site; some airlines (like SpiceJet) may be missing. Always check the final price on the booking page before you pay.</li></ul>\n    ${Co() ? "" : '<p class="note">Live fares run on vybemoney.co.in/creditcardplanner. This preview cannot reach the fare server, so searching is switched off here.</p>'}\n    <div class="chips scroll" role="group" aria-label="Popular routes" style="margin-top:12px">${LV_ROUTES.map((([a, b]) => `<button class="chip" type="button" data-lvr="${a}-${b}">${l((AP_CITY[a] || a) + " → " + (AP_CITY[b] || b))}</button>`)).join("")}</div>\n    <form id="liveForm" class="grid-inp" style="margin-top:12px" autocomplete="off">\n      <div><label class="lbl" for="lv-from">From <span class="lbl-h">city or code</span></label><input class="inp" id="lv-from" data-lv="from" list="lv-ap-from" maxlength="40" placeholder="Mumbai or BOM" value="${l(e.from)}"><datalist id="lv-ap-from"></datalist></div>\n      <div><label class="lbl" for="lv-to">To <span class="lbl-h">city or code</span></label><input class="inp" id="lv-to" data-lv="to" list="lv-ap-to" maxlength="40" placeholder="London or LHR" value="${l(e.to)}"><datalist id="lv-ap-to"></datalist></div>\n      <div><label class="lbl" for="lv-date">Departure</label><input class="inp" type="date" id="lv-date" data-lv="date" min="${Oo()}" value="${l(e.date)}"></div>\n      <div><label class="lbl" for="lv-ret">Return (optional)</label><input class="inp" type="date" id="lv-ret" data-lv="ret" min="${Oo()}" value="${l(e.ret)}"></div>\n      <div><label class="lbl" for="lv-cabin">Cabin</label><select class="inp" id="lv-cabin" data-lv="cabin">${[ [ "economy", "Economy" ], [ "premium_economy", "Premium economy" ], [ "business", "Business" ], [ "first", "First" ] ].map((([t, a]) => `<option value="${t}" ${e.cabin === t ? "selected" : ""}>${a}</option>`)).join("")}</select></div>\n      <div><label class="lbl" for="lv-ad">Adults</label><select class="inp" id="lv-ad" data-lv="adults">${[ 1, 2, 3, 4, 5, 6 ].map((t => `<option ${+e.adults === t ? "selected" : ""}>${t}</option>`)).join("")}</select></div>\n      ${[ "BOM", "NMI" ].includes(Lo(e.from)) || [ "BOM", "NMI" ].includes(Lo(e.to)) ? `<label class="small" style="grid-column:1/-1;display:flex;gap:8px;align-items:center"><input type="checkbox" data-lv-near ${!1 !== e.near ? "checked" : ""}> Include both Mumbai airports (BOM and Navi Mumbai NMI)</label>` : ""}\n      <div style="grid-column:1/-1"><button class="btn block" type="submit" ${Co() && !To.busy ? "" : "disabled"}>${To.busy ? "Searching…" : "Search live fares"}</button></div>\n    </form>\n    <div id="liveRes" aria-live="polite">${Jo()}</div>\n  </div>`;
  }
  const _o = {
   view: "best",
@@ -10285,7 +10350,7 @@
   clearTimeout(wzPreT), wzPreT = setTimeout((() => {
    try {
     if (1.5 !== xl || "function" != typeof window.VM_SEARCH || ls() <= 0) return;
-    vmAutoGates();
+    vmAutoMax(), vmAutoGates();
     const a = JSON.parse(JSON.stringify(k)), fk = fKey(a);
     fk && fGet(fk) || window.VM_SEARCH(a, 1);
    } catch (x) {}

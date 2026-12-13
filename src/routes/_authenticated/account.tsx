@@ -8,10 +8,10 @@ import { PrivacyToggle } from "@/components/PrivacyToggle";
 export const Route = createFileRoute("/_authenticated/account")({
   head: () => ({
     meta: [
-      { title: "Your account — Vybe Money" },
-      { name: "description", content: "Manage your private Vybe Money account and saved plan." },
-      { property: "og:title", content: "Your account — Vybe Money" },
-      { property: "og:description", content: "Manage your private Vybe Money account and saved plan." },
+      { title: "Your account — VybeMoney" },
+      { name: "description", content: "Manage your private VybeMoney account and saved plan." },
+      { property: "og:title", content: "Your account — VybeMoney" },
+      { property: "og:description", content: "Manage your private VybeMoney account and saved plan." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "robots", content: "noindex, nofollow" },

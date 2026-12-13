@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 
 const SITE = "https://vybemoney.co.in";
 const PATH = "/life-os";
-const TITLE = "Financial Life OS: Vault, Nominees, Dates | Vybe Money";
+const TITLE = "Financial Life OS: Vault, Nominees, Dates | VybeMoney";
 const DESC =
   "Your private Financial Life OS: on-device vault for accounts, insurance, nominees, important dates and documents. Nothing leaves your browser — export a JSON backup anytime.";
 
@@ -270,7 +270,7 @@ function LifeOS() {
         <div className="rounded-2xl border border-ink/10 p-6 bg-ink/[0.02]">
           <h2 className="font-display text-2xl">Privacy — the honest version</h2>
           <p className="text-ink-soft mt-2 text-sm">
-            This vault is stored in your browser's localStorage on this device only. Clearing browser data or switching devices wipes it. Export a JSON backup and store it somewhere your executor can find. Vybe Money never sees these numbers.
+            This vault is stored in your browser's localStorage on this device only. Clearing browser data or switching devices wipes it. Export a JSON backup and store it somewhere your executor can find. VybeMoney never sees these numbers.
           </p>
         </div>
       </section>

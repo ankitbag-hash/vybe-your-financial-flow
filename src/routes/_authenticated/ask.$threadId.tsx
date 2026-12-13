@@ -4,8 +4,8 @@ import type { UIMessage } from "ai";
 import { supabase } from "@/integrations/supabase/client";
 import { AskChat, ThreadList } from "@/components/ask/AskChat";
 
-const TITLE = "Your dashboard question — Vybe Money";
-const DESC = "A private conversation explaining your Vybe Money charts and projections.";
+const TITLE = "Your dashboard question — VybeMoney";
+const DESC = "A private conversation explaining your VybeMoney charts and projections.";
 
 export const Route = createFileRoute("/_authenticated/ask/$threadId")({
   head: () => ({

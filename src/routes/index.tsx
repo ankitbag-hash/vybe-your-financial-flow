@@ -15,8 +15,8 @@ import { MoneyDashboard } from "@/components/landing/MoneyDashboard";
 const SITE = "https://vybemoney.co.in";
 
 const HOME_FAQ_KEYS = new Set([
-  "What is Vybe Money?",
-  "Does Vybe Money store my data?",
+  "What is VybeMoney?",
+  "Does VybeMoney store my data?",
   "Is this financial advice?",
   "Is VybeMoney the same as 'Vibe Money'?",
 ]);
@@ -25,7 +25,7 @@ const HOME_FAQS = FAQS.filter((f) => HOME_FAQ_KEYS.has(f.q));
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "How healthy is your money? — Vybe Money" },
+      { title: "How healthy is your money? — VybeMoney" },
       {
         name: "description",
         content:
@@ -42,7 +42,7 @@ export const Route = createFileRoute("/")({
       { property: "og:image", content: `${SITE}/og.jpg` },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "Vybe Money — personal finance planner for India" },
+      { property: "og:image:alt", content: "VybeMoney — personal finance planner for India" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "How healthy is your money? Find out in 60 seconds." },
       { name: "twitter:description", content: "A free money health score for India. No sign-up, no bank login." },
@@ -59,10 +59,10 @@ export const Route = createFileRoute("/")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "WebPage",
-          name: "Vybe Money — Personal Finance & Wealth Planner",
+          name: "VybeMoney — Personal Finance & Wealth Planner",
           url: `${SITE}/`,
           inLanguage: "en-IN",
-          isPartOf: { "@type": "WebSite", url: SITE, name: "Vybe Money" },
+          isPartOf: { "@type": "WebSite", url: SITE, name: "VybeMoney" },
         }),
       },
       {

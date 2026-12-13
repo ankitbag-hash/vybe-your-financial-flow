@@ -16,7 +16,7 @@ export const Route = createFileRoute("/s/$code")({
     const image = `${SITE}/api/public/og/${encodeURIComponent(params.code)}`;
     return {
       meta: [
-        { title: `${label} What's yours? — Vybe Money` },
+        { title: `${label} What's yours? — VybeMoney` },
         {
           name: "description",
           content: "Four questions, sixty seconds, one honest number. No sign-up, no phone number, no bank login.",

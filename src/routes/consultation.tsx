@@ -9,13 +9,13 @@ const CONTACT_EMAIL = "contact@vybemoney.co.in";
 export const Route = createFileRoute("/consultation")({
   head: () => ({
     meta: [
-      { title: "1:1 Money Consultation, ₹199 · Vybe Money" },
+      { title: "1:1 Money Consultation, ₹199 · VybeMoney" },
       {
         name: "description",
         content:
-          "Book a 15-minute private money conversation with Vybe Money: credit cards, tax regime arithmetic, budgeting, loan prepayment or rent vs buy. ₹199.",
+          "Book a 15-minute private money conversation with VybeMoney: credit cards, tax regime arithmetic, budgeting, loan prepayment or rent vs buy. ₹199.",
       },
-      { property: "og:title", content: "1:1 Money Consultation — ₹199 · Vybe Money" },
+      { property: "og:title", content: "1:1 Money Consultation — ₹199 · VybeMoney" },
       {
         property: "og:description",
         content: "15 minutes, one focused money conversation about cards, tax, budgets or loans. ₹199.",
@@ -32,7 +32,7 @@ export const Route = createFileRoute("/consultation")({
           "@context": "https://schema.org",
           "@type": "Service",
           serviceType: "Personal finance consultation",
-          provider: { "@type": "Organization", name: "Vybe Money", url: SITE },
+          provider: { "@type": "Organization", name: "VybeMoney", url: SITE },
           areaServed: "IN",
           offers: {
             "@type": "Offer",
@@ -131,7 +131,7 @@ function ConsultationPage() {
         </section>
 
         <p className="mt-10 text-xs text-ink-soft">
-          Vybe Money is not a SEBI-registered investment adviser, so these calls cover cards, tax
+          VybeMoney is not a SEBI-registered investment adviser, so these calls cover cards, tax
           arithmetic, budgeting and loans only. We don't recommend mutual funds, stocks, SIPs,
           insurance policies or any other investment product, and won't review a portfolio.
         </p>

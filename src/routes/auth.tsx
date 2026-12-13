@@ -13,12 +13,12 @@ export const Route = createFileRoute("/auth")({
   validateSearch: searchSchema,
   head: () => ({
     meta: [
-      { title: "Sign in — Vybe Money" },
+      { title: "Sign in — VybeMoney" },
       {
         name: "description",
-        content: "Sign in or create your Vybe Money account to sync your financial plan across devices.",
+        content: "Sign in or create your VybeMoney account to sync your financial plan across devices.",
       },
-      { property: "og:title", content: "Sign in — Vybe Money" },
+      { property: "og:title", content: "Sign in — VybeMoney" },
       { property: "og:description", content: "Sign in to sync your private financial plan across devices." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

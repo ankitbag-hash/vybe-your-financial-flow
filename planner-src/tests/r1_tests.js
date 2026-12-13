@@ -11,7 +11,7 @@ const R = []; const ok = (id, c, d = '') => { R.push(!!c); console.log((c ? 'PAS
  const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(String(e)));
  await p.goto(BASE + '/creditcardplanner/#plan'); await p.waitForTimeout(7000);
  const v = await p.evaluate(() => { const e = document.querySelector('.verdict-l'); return e ? e.textContent : ''; });
- ok('R1 verdict: your cards today, then what the set adds', /^Your 2 cards today earn ₹[\d,]+ a year after fees\. This set earns ₹[\d,]+ more:$/.test(v.trim()), v);
+ ok('R1 verdict: your cards today, then what the set adds', /^Your 2 cards today earn ₹[\d,]+ a year after fees\. With this set:$/.test(v.trim()), v);
  const sg = await p.evaluate(() => [...document.querySelectorAll('.sugg-i')].map(e => ({ t: e.querySelector('.sugg-t').innerText, apply: !!e.querySelector('a.btn'), more: !!e.querySelector('[data-card]'), guide: (e.querySelector('a.glink') || {}).getAttribute && e.querySelector('a.glink').getAttribute('href') })));
  ok('R1 each suggested card has More details', sg.length > 0 && sg.every(e => e.more), JSON.stringify(sg));
  ok('R1 suggested cards offer Apply or the bank\'s page where open', sg.some(e => e.apply), JSON.stringify(sg.map(e => e.apply)));

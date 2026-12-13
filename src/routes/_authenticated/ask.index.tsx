@@ -1,8 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ThreadList } from "@/components/ask/AskChat";
 
-const TITLE = "Ask about your dashboard — Vybe Money";
-const DESC = "Plain-language explanations of your own Vybe Money charts, score and projections.";
+const TITLE = "Ask about your dashboard — VybeMoney";
+const DESC = "Plain-language explanations of your own VybeMoney charts, score and projections.";
 
 export const Route = createFileRoute("/_authenticated/ask/")({
   head: () => ({

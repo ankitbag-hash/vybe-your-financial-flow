@@ -12,9 +12,9 @@ const DESC =
 export const Route = createFileRoute("/what-if")({
   head: () => ({
     meta: [
-      { title: "What-if Money Simulator — India · Vybe Money" },
+      { title: "What-if Money Simulator — India · VybeMoney" },
       { name: "description", content: DESC },
-      { property: "og:title", content: "What-if Simulator · Vybe Money" },
+      { property: "og:title", content: "What-if Simulator · VybeMoney" },
       { property: "og:description", content: DESC },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

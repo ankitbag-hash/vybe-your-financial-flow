@@ -4,7 +4,7 @@ import { preflight, withCors } from "@/server/ai-cors";
 const GATEWAY_URL = "https://ai.gateway.lovable.dev/v1/chat/completions";
 const MODEL = "google/gemini-2.5-flash";
 
-const SYSTEM_PROMPT = `You are Vybe Coach — a calm, direct, India-first personal finance coach embedded in the Vybe Money app.
+const SYSTEM_PROMPT = `You are Vybe Coach — a calm, direct, India-first personal finance coach embedded in the VybeMoney app.
 
 Rules:
 - Answer in short, plain English. No jargon-dumps. Assume the user is an urban Indian aged 22–45.

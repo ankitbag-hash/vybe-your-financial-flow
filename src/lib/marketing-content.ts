@@ -158,15 +158,15 @@ export const LESSONS: {
 
 export const FAQS: { q: string; a: string }[] = [
   {
-    q: "What is Vybe Money?",
-    a: "Vybe Money is a personal finance and wealth planner for India. It combines SIP, FIRE, retirement, tax and portfolio calculators into a single connected app. Your numbers are saved in your browser; sign in if you want your plan to follow you across devices.",
+    q: "What is VybeMoney?",
+    a: "VybeMoney is a personal finance and wealth planner for India. It combines SIP, FIRE, retirement, tax and portfolio calculators into a single connected app. Your numbers are saved in your browser; sign in if you want your plan to follow you across devices.",
   },
   {
     q: "How is the FIRE number calculated?",
-    a: "Financial Independence, Retire Early (FIRE) uses the 25× rule: your target amount is roughly 25 times your yearly expenses, based on a safe withdrawal rate of about 4%. Vybe Money adjusts this for Indian inflation, your current age and target retirement age.",
+    a: "Financial Independence, Retire Early (FIRE) uses the 25× rule: your target amount is roughly 25 times your yearly expenses, based on a safe withdrawal rate of about 4%. VybeMoney adjusts this for Indian inflation, your current age and target retirement age.",
   },
   {
-    q: "Does Vybe Money store my data?",
+    q: "Does VybeMoney store my data?",
     a: "If you don't sign in, your plan is saved in your browser. Some answers need our server: the card planner sends your spends, cards and eligibility answers (work type, income band, city, credit-score band) to work out your best cards, and does not save them. If you sign in, your plan is also saved to your VybeMoney account so it follows you across devices; it is kept private to your account, and we never sell or share it. The privacy policy lists exactly what is saved. You can export a JSON backup at any time.",
   },
   {
@@ -175,11 +175,11 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "Is this financial advice?",
-    a: "No. Vybe Money is a planning aid. The calculators use standard financial formulas (SIP FV, XIRR, EMI, FIRE, tax slabs) to help you think clearly about money. Please consult a SEBI-registered advisor for personalised advice.",
+    a: "No. VybeMoney is a planning aid. The calculators use standard financial formulas (SIP FV, XIRR, EMI, FIRE, tax slabs) to help you think clearly about money. Please consult a SEBI-registered advisor for personalised advice.",
   },
   {
     q: "Is VybeMoney the same as 'Vibe Money'?",
-    a: "Yes. The official spelling of our platform is VybeMoney (also written as Vybe Money), but many people search for it as 'Vibe Money', 'vibe money india' or 'vibe finance'. Same product, same team.",
+    a: "Yes. The official spelling of our platform is VybeMoney (also written as VybeMoney), but many people search for it as 'Vibe Money', 'vibe money india' or 'vibe finance'. Same product, same team.",
   },
   {
     q: "What is a SIP and how does the SIP calculator work?",

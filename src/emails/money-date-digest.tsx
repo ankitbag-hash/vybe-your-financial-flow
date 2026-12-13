@@ -45,7 +45,7 @@ export function renderMoneyDateDigest(input: MoneyDateDigestInput = {}): {
     `Open your plan: ${cta}`,
     ...(ch.length ? [``, `Changes to cards you hold:`, ...ch.map((c) => `- ${day(c.d)}: ${c.t}`), `Check the card planner for what they mean for you: https://vybemoney.co.in/creditcardplanner/`] : []),
     ``,
-    `— Vybe Money`,
+    `— VybeMoney`,
     `This email contains nothing about your money: no score, balances or spending.`,
     unsub ? `Stop these emails (one click, no sign-in): ${unsub}` : ``,
   ].join("\n");

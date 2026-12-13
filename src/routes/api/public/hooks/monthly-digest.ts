@@ -109,7 +109,7 @@ export const Route = createFileRoute("/api/public/hooks/monthly-digest")({
                 "Content-Type": "application/json",
               },
               body: JSON.stringify({
-                from: "Vybe Money <hello@vybemoney.co.in>",
+                from: "VybeMoney <hello@vybemoney.co.in>",
                 to: [r.email],
                 subject,
                 html,

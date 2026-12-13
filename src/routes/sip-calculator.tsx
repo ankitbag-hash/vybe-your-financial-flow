@@ -4,7 +4,7 @@ import { SipComparator } from "@/components/SipComparator";
 
 
 const PATH = "/sip-calculator";
-const NAME = "SIP Calculator — Vybe Money";
+const NAME = "SIP Calculator — VybeMoney";
 const DESC =
   "Free SIP calculator for India. Project mutual fund SIP future value with monthly compounding, annual step-up and blended expected returns.";
 
@@ -13,12 +13,12 @@ export const Route = createFileRoute("/sip-calculator")({
     meta: [
       { title: "SIP Calculator India — Monthly SIP Future Value with Step-Up" },
       { name: "description", content: DESC },
-      { property: "og:title", content: "SIP Calculator India — Future Value with Step-Up | Vybe Money" },
+      { property: "og:title", content: "SIP Calculator India — Future Value with Step-Up | VybeMoney" },
       { property: "og:description", content: DESC },
       { property: "og:type", content: "website" },
       { property: "og:url", content: `${SITE}${PATH}` },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "SIP Calculator India | Vybe Money" },
+      { name: "twitter:title", content: "SIP Calculator India | VybeMoney" },
       { name: "twitter:description", content: DESC },
       ...ogImageMeta(),
     ],
@@ -49,7 +49,7 @@ function SipCalc() {
     <CalcPage
       eyebrow="SIP Calculator · India"
       title="Turn a monthly SIP into a long-term wealth engine."
-      intro="Enter your monthly SIP, expected return and horizon. Vybe Money's SIP calculator uses accurate monthly compounding, supports annual step-up and blends returns across your actual mutual fund and ETF mix."
+      intro="Enter your monthly SIP, expected return and horizon. VybeMoney's SIP calculator uses accurate monthly compounding, supports annual step-up and blends returns across your actual mutual fund and ETF mix."
       plannerTab="invest"
       cta="Open the SIP planner"
       interactive={<SipComparator />}
@@ -63,7 +63,7 @@ function SipCalc() {
     >
       <h2 className="font-display text-2xl">How the SIP formula works</h2>
       <p className="text-ink-soft">
-        A Systematic Investment Plan (SIP) invests a fixed amount every month into mutual funds. The future value uses monthly compounding, not annual. Vybe Money uses the exact formula: <code>FV = P × [((1 + r)^n − 1) / r] × (1 + r)</code>, where <code>r</code> is the monthly return and <code>n</code> is the number of months. When you enable step-up, each year's monthly amount is scaled by (1 + step-up%).
+        A Systematic Investment Plan (SIP) invests a fixed amount every month into mutual funds. The future value uses monthly compounding, not annual. VybeMoney uses the exact formula: <code>FV = P × [((1 + r)^n − 1) / r] × (1 + r)</code>, where <code>r</code> is the monthly return and <code>n</code> is the number of months. When you enable step-up, each year's monthly amount is scaled by (1 + step-up%).
       </p>
 
       <h2 className="font-display text-2xl mt-8">Why step-up matters more than return chasing</h2>
@@ -73,12 +73,12 @@ function SipCalc() {
 
       <h2 className="font-display text-2xl mt-8">Realistic return assumptions</h2>
       <p className="text-ink-soft">
-        Vybe Money defaults to 12% for pure equity, 7% for debt and 8% for gold, and computes a blended return from your actual portfolio weights. These are long-run assumptions, not guarantees. Nifty 50 total returns have averaged roughly 11–13% CAGR over 15-year rolling windows; the last decade has been higher, the previous one lower. Plan with 12%, be delighted by 14%, be prepared for 9%.
+        VybeMoney defaults to 12% for pure equity, 7% for debt and 8% for gold, and computes a blended return from your actual portfolio weights. These are long-run assumptions, not guarantees. Nifty 50 total returns have averaged roughly 11–13% CAGR over 15-year rolling windows; the last decade has been higher, the previous one lower. Plan with 12%, be delighted by 14%, be prepared for 9%.
       </p>
 
       <h2 className="font-display text-2xl mt-8">Connected to the rest of your plan</h2>
       <p className="text-ink-soft">
-        Unlike a one-off calculator, the SIP planner inside Vybe Money is wired to your income, expenses and retirement goal. It shows the required SIP to reach a target corpus by a given date, and it flags when your SIP capacity (savings rate × monthly income) doesn't cover the required SIP. Fix it once, and everything downstream updates.
+        Unlike a one-off calculator, the SIP planner inside VybeMoney is wired to your income, expenses and retirement goal. It shows the required SIP to reach a target corpus by a given date, and it flags when your SIP capacity (savings rate × monthly income) doesn't cover the required SIP. Fix it once, and everything downstream updates.
       </p>
     </CalcPage>
   );

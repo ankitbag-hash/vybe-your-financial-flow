@@ -31,20 +31,20 @@ const ChapterModules = lazy(() =>
 export const Route = createFileRoute("/plan")({
   head: () => ({
     meta: [
-      { title: "Your five-chapter plan · Vybe Money" },
+      { title: "Your five-chapter plan · VybeMoney" },
       {
         name: "description",
         content:
-          "Net worth, money flow, SIPs, Vybe Score, taxes and cards — the full Vybe Money planner across five calm chapters.",
+          "Net worth, money flow, SIPs, Vybe Score, taxes and cards — the full VybeMoney planner across five calm chapters.",
       },
-      { property: "og:title", content: "Your five-chapter plan · Vybe Money" },
+      { property: "og:title", content: "Your five-chapter plan · VybeMoney" },
       {
         property: "og:description",
         content: "One private planner across five chapters — net worth, flow, SIPs, score, cards.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Your five-chapter plan · Vybe Money" },
+      { name: "twitter:title", content: "Your five-chapter plan · VybeMoney" },
       { name: "twitter:description", content: "One private planner across five chapters — net worth, flow, SIPs, score, cards." },
       { property: "og:url", content: `${SITE}/plan` },
     ],

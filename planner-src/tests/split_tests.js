@@ -32,7 +32,7 @@ ok('SPLIT-1b page under 330 KB', html.length < 330000, html.length); // 13 Dec: 
  ok('SPLIT-3d no page errors', !p.errs.length, p.errs.join(' | '));
  // N-10: Amazon Pay loses money abroad; with only these cards the spend row should say what it costs
  await p.context().close();
- { const s2 = JSON.parse(JSON.stringify(st)); s2.max = 2; s2.sub = Object.assign({}, s2.sub, { plan: 'route' }); p = await page(s2, { hash: 'plan' }); }
+ { const s2 = JSON.parse(JSON.stringify(st)); s2.max = 2; s2.maxSet = 1; s2.sub = Object.assign({}, s2.sub, { plan: 'route' }); p = await page(s2, { hash: 'plan' }); }
  const route = await p.evaluate(() => { const r = [...document.querySelectorAll('.ctl')].find(x => /abroad/i.test(x.innerText)); return r ? r.innerText : ''; });
  ok('N-10 a losing spend shows its cost', /[Cc]osts [\d.]+%, about ₹[\d,]+ a year/.test(route), (route.match(/.{60}costs [\d.]+%.{40}/) || [''])[0]);
  // F-25 footer separator

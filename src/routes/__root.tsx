@@ -91,7 +91,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "Organization",
-          name: "Vybe Money",
+          name: "VybeMoney",
           alternateName: ["VybeMoney", "Vibe Money", "Vybe", "vybemoney"],
           url: "https://vybemoney.co.in",
           logo: "https://vybemoney.co.in/icon-512.png",
@@ -107,7 +107,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "FinancialService",
-          name: "Vybe Money",
+          name: "VybeMoney",
           url: "https://vybemoney.co.in",
           logo: "https://vybemoney.co.in/icon-512.png",
           image: "https://vybemoney.co.in/og.jpg",
@@ -127,7 +127,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "WebSite",
-          name: "Vybe Money",
+          name: "VybeMoney",
           url: "https://vybemoney.co.in",
           inLanguage: "en-IN",
         }),
@@ -159,19 +159,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         { charSet: "utf-8" },
         { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
         { name: "theme-color", content: "#FDFCF7" },
-        { title: "Vybe Money — Personal Finance Planner for India" },
+        { title: "VybeMoney — Personal Finance Planner for India" },
         {
           name: "description",
           content:
             "Private personal finance planner for India. SIP, FIRE, retirement, tax, portfolio and net worth — all in one calm place.",
         },
-        { name: "author", content: "Vybe Money" },
+        { name: "author", content: "VybeMoney" },
         { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1" },
         
         // 13 Dec issue audit: keywords tag removed (search engines ignore it, and it listed unrelated terms on every page).
-        { property: "og:site_name", content: "Vybe Money" },
+        { property: "og:site_name", content: "VybeMoney" },
         { property: "og:locale", content: "en_IN" },
-        { property: "og:title", content: "Vybe Money — Personal Finance Planner for India" },
+        { property: "og:title", content: "VybeMoney — Personal Finance Planner for India" },
         {
           property: "og:description",
           content:

@@ -52,7 +52,7 @@ function Page() {
         <p>The ₹199 consultation is a 15-minute educational conversation, paid through Razorpay. It is not regulated investment advice.</p>
       </LegalSection>
       <LegalSection title="The service as it is">
-        <p>VybeMoney is in beta and is provided as it is, without guarantees that it will be available, error-free or suitable for a particular purpose. To the extent the law allows, we are not liable for losses arising from using it or relying on its figures, including rewards, fees or fares that turned out different.</p>
+        <p>VybeMoney is provided as it is, without guarantees that it will be available, error-free or suitable for a particular purpose. To the extent the law allows, we are not liable for losses arising from using it or relying on its figures, including rewards, fees or fares that turned out different.</p>
       </LegalSection>
       <LegalSection title="Changes and law">
         <p>We may update these terms; the date at the top shows the latest version. These terms are governed by the laws of India.</p>

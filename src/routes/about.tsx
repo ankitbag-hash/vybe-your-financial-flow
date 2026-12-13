@@ -8,13 +8,13 @@ const SITE = "https://vybemoney.co.in";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About — Vybe Money · personal finance planner for India" },
+      { title: "About — VybeMoney · personal finance planner for India" },
       {
         name: "description",
         content:
-          "About Vybe Money — a private personal finance and wealth planner for India. SIP, FIRE, retirement, tax, portfolio and 1:1 consultation.",
+          "About VybeMoney — a private personal finance and wealth planner for India. SIP, FIRE, retirement, tax, portfolio and 1:1 consultation.",
       },
-      { property: "og:title", content: "About — Vybe Money" },
+      { property: "og:title", content: "About — VybeMoney" },
       { property: "og:description", content: "A private personal finance planner for India." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -48,7 +48,7 @@ function AboutPage() {
         <p className="eyebrow text-sage">About Vybe</p>
         <h1 className="mt-3 font-display text-4xl sm:text-6xl leading-[1.05]">Personal finance, without the noise</h1>
         <p className="mt-4 text-ink-soft">
-          Managing money in India in 2026 is a strange mix of abundance and overwhelm. Salaries have gone up. So has the noise. There is a UPI app, a broking app, a mutual fund app, a credit-card tracker, a spreadsheet for tax and somewhere in there — a Google Doc titled <em>"goals.docx"</em> that hasn't been opened in months. Vybe Money is built to replace that entire stack with a single, calm home for your money.
+          Managing money in India in 2026 is a strange mix of abundance and overwhelm. Salaries have gone up. So has the noise. There is a UPI app, a broking app, a mutual fund app, a credit-card tracker, a spreadsheet for tax and somewhere in there — a Google Doc titled <em>"goals.docx"</em> that hasn't been opened in months. VybeMoney is built to replace that entire stack with a single, calm home for your money.
         </p>
         <p className="mt-3 text-ink-soft">
           The platform brings together seven tools people usually search for separately — a{" "}
@@ -64,7 +64,7 @@ function AboutPage() {
 
         <h2 className="mt-10 font-display text-2xl">Why a single, connected planner</h2>
         <p className="mt-3 text-ink-soft">
-          Most personal-finance tools solve one question. That's useful for a first pass — but real financial decisions are never isolated. Deciding whether to prepay a home loan or invest the same amount in a SIP depends on your tax bracket, your expected return, your existing corpus, your risk profile and your retirement horizon. Vybe Money treats these as one system, not seven.
+          Most personal-finance tools solve one question. That's useful for a first pass — but real financial decisions are never isolated. Deciding whether to prepay a home loan or invest the same amount in a SIP depends on your tax bracket, your expected return, your existing corpus, your risk profile and your retirement horizon. VybeMoney treats these as one system, not seven.
         </p>
         <p className="mt-3 text-ink-soft">
           The <strong>Home</strong> tab shows a live snapshot: net worth, savings rate and a financial health score. The <strong>Plan</strong> tab captures income, expenses, taxes, goals and retirement so the whole app agrees on your cash flow. <strong>Invest</strong> holds your portfolio — mutual funds, stocks, EPF, PPF, NPS, gold, real estate — with weighted returns and XIRR. <strong>Insights</strong> is home to your <Link to="/vybe-score" className="text-sage underline">Vybe Score</Link> and What-If scenarios. <strong>Cards</strong> keeps track of credit cards, annual fees, spending waivers and expiring documents.
@@ -72,7 +72,7 @@ function AboutPage() {
 
         <h2 className="mt-10 font-display text-2xl">Built for Indian personal finance</h2>
         <p className="mt-3 text-ink-soft">
-          Vybe Money is designed for the specifics of money in India. The tax planner supports FY 2025-26 & FY 2026-27 across both the new regime (with the ₹75,000 standard deduction and 87A rebate up to ₹12 lakh taxable income) and the old regime (with 80C, 80D, 80CCD-1B and HRA exemption). Surcharge is applied with marginal relief across the ₹50L, ₹1Cr, ₹2Cr and ₹5Cr thresholds, and 4% health and education cess is added on top. Capital gains follow the July 2024 changes: 12.5% LTCG on equity above ₹1.25L exemption and 20% STCG on equity.
+          VybeMoney is designed for the specifics of money in India. The tax planner supports FY 2025-26 & FY 2026-27 across both the new regime (with the ₹75,000 standard deduction and 87A rebate up to ₹12 lakh taxable income) and the old regime (with 80C, 80D, 80CCD-1B and HRA exemption). Surcharge is applied with marginal relief across the ₹50L, ₹1Cr, ₹2Cr and ₹5Cr thresholds, and 4% health and education cess is added on top. Capital gains follow the July 2024 changes: 12.5% LTCG on equity above ₹1.25L exemption and 20% STCG on equity.
         </p>
         <p className="mt-3 text-ink-soft">
           The SIP engine uses monthly compounding with optional annual step-up — a ₹15,000 monthly SIP at 12% CAGR with an 8% yearly step-up grows to roughly <strong>₹9.4 crore in 30 years</strong>, versus about ₹5.3 crore without the step-up. That single toggle is often worth more than years of trying to time the market.

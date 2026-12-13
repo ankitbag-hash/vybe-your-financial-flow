@@ -11,7 +11,7 @@ const DESC =
 export const Route = createFileRoute("/coach")({
   head: () => ({
     meta: [
-      { title: "Vybe Coach — AI Personal Finance Coach for India · Vybe Money" },
+      { title: "Vybe Coach — AI Personal Finance Coach for India · VybeMoney" },
       { name: "description", content: DESC },
       { property: "og:title", content: "Vybe Coach · India-first AI money coach" },
       { property: "og:description", content: DESC },
