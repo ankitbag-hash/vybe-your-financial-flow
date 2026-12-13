@@ -167,6 +167,7 @@
   jewelBrand: "unknown",
   prime: !0,
   hdfcRel: !1,
+  trips: [], // U6 (13 Dec): saved trip guides (country ids)
   icicinb: 0, // P4 (13 Dec): set when the visitor says they bank with ICICI (iShop NetBanking cashback)
   catX: "grocery",
   catF: "all",
@@ -306,6 +307,7 @@
   for (const a in e) void 0 !== t[a] && null !== t[a] && (e[a] && "object" == typeof e[a] && !Array.isArray(e[a]) ? e[a] = Object.assign(e[a], t[a]) : e[a] = t[a]);
   e.opts && e.opts.direct && (e.opts.direct = !1);
   e.held = [ ...new Set((Array.isArray(e.held) ? e.held : []).filter((e => u[e] && !u[e].directoryOnly))) ];
+  e.trips = (Array.isArray(e.trips) ? e.trips : []).filter((x => "string" == typeof x && /^[a-z0-9-]{2,20}$/.test(x))).slice(0, 8), e.icicinb = e.icicinb ? 1 : 0;
   if (e.elig && 2 !== e.elig.v) {
    // version 2 widened the income bands; "0" used to mean under ₹12 lakh
    "0" === e.elig.inc && (e.elig.inc = "");
@@ -1830,7 +1832,7 @@
   const e = window.innerWidth >= Tt;
   e !== _t && (_t = e, Ot(), Pt());
  }));
- const Ht = '<a class="brand" href="/" aria-label="Card planner, part of VybeMoney. Go to VybeMoney home"><img class="brand-ic" src="/icon-192.png" alt="" width="30" height="30" data-fb="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%2394702F%22/%3E%3Ctext x=%2232%22 y=%2244%22 font-family=%22Georgia,serif%22 font-size=%2236%22 text-anchor=%22middle%22 fill=%22%23FFF8E7%22%3Ev%3C/text%3E%3C/svg%3E"><b>vybe<i>.</i></b><small>Card planner · part of VybeMoney</small></a>';
+ const Ht = '<a class="brand" href="/" aria-label="vybe. Card planner, part of VybeMoney. Go to VybeMoney home"><img class="brand-ic" src="/icon-192.png" alt="" width="30" height="30" data-fb="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%2394702F%22/%3E%3Ctext x=%2232%22 y=%2244%22 font-family=%22Georgia,serif%22 font-size=%2236%22 text-anchor=%22middle%22 fill=%22%23FFF8E7%22%3Ev%3C/text%3E%3C/svg%3E"><b>vybe<i>.</i></b><small>Card planner · part of VybeMoney</small></a>';
  window.VM_UI_REFRESH = () => {
   try {
    zt();
@@ -3731,6 +3733,11 @@
  document.addEventListener("click", (t => {
   t.target.closest("[data-ctypdf]") && ctyPrint();
   t.target.closest("[data-ctywa]") && track("trip_share", { surface: "whatsapp" });
+  const sv = t.target.closest("[data-ctysave]");
+  if (sv) {
+   const id = sv.dataset.ctysave, L = (k.trips || []).filter((x => x !== id)), on = L.length === (k.trips || []).length;
+   k.trips = on ? [ id ].concat(L).slice(0, 8) : L, S(), sv.setAttribute("aria-pressed", String(on)), sv.textContent = on ? "Saved" : "Save trip", on && track("trip_save");
+  }
   if (t.target.closest("[data-noga]")) {
    // X11: opt out of Google Analytics on this browser; the anonymous feature counts (names only) still work
    try { localStorage.setItem("vm-noga", "1"); } catch (x) {}
@@ -3814,7 +3821,7 @@
   <p class="pr-only small cty-sum-who">${l(who)} · from ${l(awCity(S.from))} · VybeMoney trip guide · vybemoney.co.in/creditcardplanner · ${l(today)}</p>
   <ul class="cty-tiles">${tiles}</ul>
   <p class="small cty-sum-rule" data-noclamp><span aria-hidden="true">💡</span> Always pay in the local currency. If a card machine or ATM offers rupees, say no: that conversion costs 3–8% extra.</p>
-  <div class="cty-act"><button class="btn sm" type="button" data-ctypdf>🖨️ Save as PDF</button><button class="btn sm ghost" type="button" data-ctyshare>📤 Share</button><a class="btn sm ghost" href="https://wa.me/?text=${encodeURIComponent(C.n + " trip plan for Indian travellers: visa, budget, best card and points " + location.origin + location.pathname + "?utm_source=whatsapp&utm_medium=share&utm_campaign=trip#country." + C.id)}" target="_blank" rel="noopener noreferrer" data-ctywa>Share this trip plan on WhatsApp</a><button class="btn sm ghost" type="button" data-ctyall aria-pressed="false">↕️ Open all</button></div></section>`;
+  <div class="cty-act"><button class="btn sm" type="button" data-ctypdf>🖨️ Save as PDF</button><button class="btn sm ghost" type="button" data-ctyshare>📤 Share</button><button class="btn sm ghost" type="button" data-ctysave="${C.id}" aria-pressed="${(k.trips || []).includes(C.id)}">${(k.trips || []).includes(C.id) ? "Saved" : "Save trip"}</button><a class="btn sm ghost" href="https://wa.me/?text=${encodeURIComponent(C.n + " trip plan for Indian travellers: visa, budget, best card and points " + location.origin + location.pathname + "?utm_source=whatsapp&utm_medium=share&utm_campaign=trip#country." + C.id)}" target="_blank" rel="noopener noreferrer" data-ctywa>Share this trip plan on WhatsApp</a><button class="btn sm ghost" type="button" data-ctyall aria-pressed="false">↕️ Open all</button></div></section>`;
  }
  function ctyRender() {
   const out = e("#ctyOut");
@@ -3828,7 +3835,9 @@
   <label class="small">Adults<select class="inp" data-cty="pax">${[ 1, 2, 3, 4, 5, 6 ].map((n => `<option value="${n}" ${n === +S.pax ? "selected" : ""}>${n}</option>`)).join("")}</select></label>
   <label class="small">Children (2–11)<select class="inp" data-cty="kids">${[ 0, 1, 2, 3, 4 ].map((n => `<option value="${n}" ${n === +S.kids ? "selected" : ""}>${n}</option>`)).join("")}</select></label>
   <label class="small">Infants (under 2)<select class="inp" data-cty="inf">${[ 0, 1, 2 ].map((n => `<option value="${n}" ${n === +S.inf ? "selected" : ""}>${n}</option>`)).join("")}</select></label></div>`;
-  const pop = `<div class="chips cty-pop" role="group" aria-label="Popular destinations" style="margin-top:12px">${CTY_POP.filter((([i]) => TG.some((c => c.id === i)))).map((([i, n]) => `<button class="chip" type="button" data-ctyc="${i}" aria-pressed="${i === S.c}"><span aria-hidden="true">${ctyFlag(i)}</span> ${l(n)}</button>`)).join("")}</div>`;
+  // U6 (13 Dec): saved trips come first, so a trip you are planning is one tap away on every visit
+  const svd = (k.trips || []).map((i => TG.find((c => c.id === i)))).filter(Boolean), svH = svd.length ? `<div class="chips cty-saved" role="group" aria-label="Your saved trips" style="margin-top:12px"><span class="small" style="align-self:center">Saved:</span>${svd.map((c => `<button class="chip" type="button" data-ctyc="${c.id}" aria-pressed="${c.id === S.c}">${l(c.n)}</button>`)).join("")}</div>` : "";
+  const pop = svH + `<div class="chips cty-pop" role="group" aria-label="Popular destinations" style="margin-top:12px">${CTY_POP.filter((([i]) => TG.some((c => c.id === i)))).map((([i, n]) => `<button class="chip" type="button" data-ctyc="${i}" aria-pressed="${i === S.c}"><span aria-hidden="true">${ctyFlag(i)}</span> ${l(n)}</button>`)).join("")}</div>`;
   const form = C ? `<div class="sheet cty-trip" id="ctyForm">${ctyH("🧳", `${l(C.n)} · ${l(ctyMon[S.m - 1].slice(0, 3))} · ${l(who)} · from ${l(awCity(S.from))}`)}<details class="cty-edit"><summary>Change country, month or travellers</summary>${pop}${sel}</details></div>` : `<div class="sheet" id="ctyForm">${ctyH("🌍", "Trip guide by country")}<p class="small" style="margin-top:4px">Pick a country and month. The guide uses your cards and points to plan flights, hotels and spending, and gives a ready reckoner for visas, money, getting around and things to do.</p>${pop}${sel}</div>`;
   if (!C) return void (out.innerHTML = ctyNoEm(form + ctyIdeas(S)));
   const V = ctyVerdict(C, +S.m);
@@ -4211,8 +4220,17 @@
   const pace = V && V.current ? Object.fromEntries(V.current.per.map((e => [ e.c.id, e.cnt / 12 ]))) : {}, now = pn();
   const rows = k.held.map((e => u[e])).filter((e => e && !e.directoryOnly && e.fee && e.waiver && !e.relWaived && !k.ltf[e.id] && k.cy[e.id] && k.cy[e.id].m)).map((e => {
    const a = k.cy[e.id], r = hn(a.m), d = Math.round((r - now) / 864e5), left = Math.max(0, e.waiver - (+a.spent || 0)), p = pace[e.id] || 0, reach = (+a.spent || 0) + p * d / 30.4, ok = left <= 0 || reach >= e.waiver;
-   return { d, h: `<li><b>${l(e.short)}</b> renews ${l(dn(r))} (${d} days). ${left > 0 ? `${s(left)} left to spend for the fee waiver; ${ok ? "on track at your usual spend" : "short at your usual spend by about " + s(e.waiver - reach)}.` : "Fee waiver reached."}</li>` };
+   // U5 (13 Dec): one suggestion per renewal: keep, ask the bank to waive the fee, or close (by what the card adds after its fee)
+   const pp = V && V.current ? V.current.per.find((x => x.c.id === e.id)) : null, mg = pp ? "number" == typeof pp.marg ? pp.marg : pp.net : null;
+   const act = ok ? "Keep it: the fee should be waived." : null == mg ? "" : mg >= 300 ? "Keep it: it adds more than its fee." : mg > -100 ? "Ask the bank to waive the fee; if they will not, think about closing it." : "Ask for a fee waiver or a free version; otherwise close it before the fee posts.";
+   return { d, h: `<li><b>${l(e.short)}</b> renews ${l(dn(r))} (${d} days). ${left > 0 ? `${s(left)} left to spend for the fee waiver; ${ok ? "on track at your usual spend" : "short at your usual spend by about " + s(e.waiver - reach)}.` : "Fee waiver reached."}${act ? ` <span class="hm-act">${act}</span>` : ""}</li>` };
   })).sort(((e, t) => e.d - t.d)).slice(0, 3);
+  // AU10 (13 Dec): yearly spend bonuses (not the quarterly ones) for cards whose card year and spend so far are set
+  const msRows = k.held.map((e => u[e])).filter((e => e && !e.directoryOnly && (e.ms || []).length && k.cy[e.id] && k.cy[e.id].m && +k.cy[e.id].spent > 0)).map((e => {
+   const sp = +k.cy[e.id].spent, nx = e.ms.filter((m => !m.q && m.at > sp)).sort(((a, b) => a.at - b.at))[0];
+   return nx ? `<li><b>${l(e.short)}</b>: ${s(nx.at - sp)} more this card year for ${l(nx.label.split(/ at ₹| for each/)[0])}.</li>` : "";
+  })).filter(Boolean).slice(0, 2);
+  rows.push(...msRows.map((h => ({ d: 9e9, h }))));
   const unset = k.held.map((e => u[e])).filter((e => e && !e.directoryOnly && e.fee && e.waiver && !e.relWaived && !k.ltf[e.id] && !(k.cy[e.id] && k.cy[e.id].m)));
   const ch = Zt();
   if (!rows.length && !ch && !unset.length) return "";
@@ -5576,7 +5594,19 @@
   const v = ENG.pvOf(k, c);
   return v > 0 ? `<span class="pv-at">Each point counted at ${pvFmt(v)} (${l((x => /^Accor/.test(x) ? x : x.toLowerCase())(_e[Fe()] || ""))}). <button class="linkbtn" type="button" data-ptsopen>Change</button></span>` : "";
  };
- const Hs = () => `<p class="small valsw-x">Points counted ${{ portal: "as vouchers or cashback", accor: "for flights and hotels", both: "for business-class flights", custom: "at your own values" }[Fe()] || "as vouchers or cashback"}. <button class="linkbtn" type="button" data-ptsopen>Change</button></p>`;
+ // U3 (13 Dec): how much the answer leans on point values: the best set's total with every point worth 20% less and 20%
+ // more, and whether the runner-up would then win (runner-up = the best single swap the planner found)
+ const sensH = () => {
+  try {
+   if (!V || !V.best || !V.best.cards || !V.best.cards.length || k.sample) return "";
+   const ids = V.best.cards.map((e => e.id)), sc = f => { const pv = {}; for (const c in k.pv) pv[c] = (+k.pv[c] || 0) * f; return ENG.scorer(Object.assign({}, k, { pv: pv })); };
+   const lo = sc(.8), hi = sc(1.2), a = lo(ids), b = hi(ids);
+   if (!(b - a > 500)) return "";
+   const alt = (V.opts && V.opts.moves || []).find((m => "swap" === m.kind && m.h && m.c && ids.includes(m.h.id))), altIds = alt ? ids.map((x => x === alt.h.id ? alt.c.id : x)) : null, flip = altIds && lo(altIds) > a + 300 ? alt : null;
+   return `<p class="small sens">If points are worth 20% less or more: ${s(a)} to ${s(b)} a year.${flip ? ` At 20% less, swapping ${l(flip.h.short)} for ${l(flip.c.short)} would edge ahead.` : ""}</p>`;
+  } catch (x) { return ""; }
+ };
+ const Hs = () => `<p class="small valsw-x">Points counted ${{ portal: "as vouchers or cashback", accor: "for flights and hotels", both: "for business-class flights", custom: "at your own values" }[Fe()] || "as vouchers or cashback"}. <button class="linkbtn" type="button" data-ptsopen>Change</button></p>${sensH()}`;
  document.addEventListener("click", (e => {
   if (!e.target.closest("[data-scen-save]") || !V) return;
   const t = V.best, a = (k.held.length ? "With " + k.held.length + " card" + (1 === k.held.length ? "" : "s") : "Best stack") + " · " + i(ls()) + " a month";
@@ -5653,8 +5683,8 @@
   const o = t.per.slice().reverse().map(((e, t) => {
    const a = e.c, s = e.yrSpend > 0 ? i(e.yrSpend / 12) + " a month goes on this card" : "Not needed for your spending";
    // P3 (8 Dec): a bank's own card image keeps its logos clear: the card's role, name and monthly amount sit in a strip above it
-   if (CI.has(a.id)) return `<div class="cc-slot img" role="listitem" style="--z:${t + 1};--i:${t}"><button class="cc cc-i" type="button" data-front style="--ci:url(${CIU(a.id)});--slot:var(--s${e.slot})" aria-label="${l(a.name)}: ${l(e.label)}, ${l(s)}"><span class="cc-strip"><span class="sd" aria-hidden="true"></span><span class="cc-st-n">${l(e.label)} · ${l(a.short)}</span><span class="cc-st-v num">${e.yrSpend > 0 ? l(i(e.yrSpend / 12)) + " a month" : ""}</span></span><span class="cc-art" aria-hidden="true"></span></button></div>`;
-   return `<div class="cc-slot" role="listitem" style="--z:${t + 1};--i:${t}"><button class="cc${CI.has(a.id) ? " has-img" : ""}" type="button" data-front style="--a:${a.a};--b:${a.b};${CI.has(a.id) ? "--ci:url(" + CIU(a.id) + ");" : ""}--slot:var(--s${e.slot})" aria-label="${l(a.name)}: ${l(e.label)}, ${l(s)}"><span class="cc-top"><span class="cc-bank">${l(a.bank)}</span><span class="cc-role"><span class="sd" aria-hidden="true"></span>${l(e.label)}</span></span><span class="cc-name">${l(a.short)}</span>${I}<span class="cc-val num">${l(s)}</span></button></div>`;
+   if (CI.has(a.id)) return `<div class="cc-slot img" role="listitem" style="--z:${t + 1};--i:${t}"><button class="cc cc-i" type="button" data-front style="--ci:url(${CIU(a.id)});--slot:var(--s${e.slot})" aria-label="${l(e.label)} · ${l(a.short)}: ${l(a.name)}, ${l(s)}"><span class="cc-strip"><span class="sd" aria-hidden="true"></span><span class="cc-st-n">${l(e.label)} · ${l(a.short)}</span><span class="cc-st-v num">${e.yrSpend > 0 ? l(i(e.yrSpend / 12)) + " a month" : ""}</span></span><span class="cc-art" aria-hidden="true"></span></button></div>`;
+   return `<div class="cc-slot" role="listitem" style="--z:${t + 1};--i:${t}"><button class="cc${CI.has(a.id) ? " has-img" : ""}" type="button" data-front style="--a:${a.a};--b:${a.b};${CI.has(a.id) ? "--ci:url(" + CIU(a.id) + ");" : ""}--slot:var(--s${e.slot})" aria-label="${l(e.label)} · ${l(a.short)}: ${l(a.name)}, ${l(s)}"><span class="cc-top"><span class="cc-bank">${l(a.bank)}</span><span class="cc-role"><span class="sd" aria-hidden="true"></span>${l(e.label)}</span></span><span class="cc-name">${l(a.short)}</span>${I}<span class="cc-val num">${l(s)}</span></button></div>`;
   })).join("");
   let c = "";
   const p = Kt();
