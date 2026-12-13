@@ -706,6 +706,18 @@ details.ren-d>summary .h3{margin:0;flex:1}
  .vm-side .vs-ed{margin:10px 0}
  .vm-side .btn{width:100%}
 }
+.ap-catch{margin-top:4px}.ap-catch .ap-chk{display:block;color:var(--ink-3);font-size:13px;margin-top:2px}
+/* V6 (13 Dec): on phones "Winner by category" is a list (spend, winner, how much more than the next card) instead of a wide table */
+.cmp-wm{display:none}
+@media (max-width:599px){
+ .cmp-wm{display:block;list-style:none;margin:8px 0 0;padding:0}
+ .cmp-wm li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line-2)}
+ .cmp-wm li:first-child{border-top:0}
+ .cmp-wm-k small,.cmp-wm-v small{display:block;font-size:13px;color:var(--ink-3)}
+ .cmp-wm-v{text-align:right}
+ .cmp-wm-v small.pos{color:var(--good)}
+ .tbl-wrap:has(>.tbl.cmp){display:none}
+}
 /* S4 (13 Dec): each tab is at least a screen tall, so its footer never jumps down while the tab fills in */
 main>.view{min-height:calc(100svh - 40px)}
 /* NV4-NV6 (13 Dec) */
@@ -831,7 +843,7 @@ main>.view{min-height:calc(100svh - 40px)}
       <div class="stack" data-mod="accelerate" id="accOut" hidden></div>
       <div class="stack" data-mod="implement" id="impOut" hidden></div>
     </section>
-    <p class="foot" style="text-align:center;margin-top:22px">Rates, caps and transfer ratios checked <span data-chkr>Oct–Dec 2026</span> and change often; confirm on the bank's page before a large spend. A planning tool, not financial advice. Some Apply links pay us a referral fee; that never changes the ranking.<br><button class="linkbtn" type="button" data-info="privacy">Privacy</button> · <button class="linkbtn" type="button" data-info="terms">Terms</button> · <button class="linkbtn" type="button" data-info="method">How it works</button> · <button class="linkbtn" type="button" data-info="contact">Contact</button><span class="ib-sep"> · </span><button class="linkbtn" type="button" id="installBtn" hidden>Install as an app</button> · <a href="/creditcardplanner/card/">Every card's fees and rewards</a> · <a href="/">Part of VybeMoney</a></p>
+    <p class="foot" style="text-align:center;margin-top:22px">Rates, caps and transfer ratios checked <span data-chkr>Oct–Dec 2026</span> and change often; confirm on the bank's page before a large spend. A planning tool, not financial advice. Some Apply links pay us a referral fee; that never changes the ranking.<br><button class="linkbtn" type="button" data-info="privacy">Privacy</button> · <button class="linkbtn" type="button" data-info="terms">Terms</button> · <button class="linkbtn" type="button" data-info="method">How it works</button> · <button class="linkbtn" type="button" data-info="changes">What we changed</button> · <button class="linkbtn" type="button" data-info="contact">Contact</button><br><span class="ga-note">We count visits with Google Analytics; it never gets your cards or spends. <button class="linkbtn" type="button" data-noga>Turn it off</button></span><span class="ib-sep"> · </span><button class="linkbtn" type="button" id="installBtn" hidden>Install as an app</button> · <a href="/creditcardplanner/card/">Every card's fees and rewards</a> · <a href="/">Part of VybeMoney</a></p>
   </main>
 </div>
 

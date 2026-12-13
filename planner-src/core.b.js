@@ -36,7 +36,7 @@ const CATS = [ {
  id: "electronics",
  name: "Electronics, big-ticket",
  g: "Shopping",
- hint: "Croma, Apple, appliances"
+ hint: "Croma, Apple, appliances. One big buy a year: enter a twelfth of it"
 }, {
  id: "samsung",
  name: "Samsung eStore / Shop App",
@@ -1101,7 +1101,7 @@ const CARDS = [ {
   } ]
  }),
  perks: "Unlimited lounges for primary and add-on cards, golf, 2% + GST forex markup",
- notes: [ "A Myntra order with any gold or silver item loses the SmartBuy bonus for the whole order; Weekly Deals give only the instant discount and normal points.", "Amazon Pay vouchers lost the SmartBuy accelerator; with the ~4.13% voucher fee they now lose money.", "Retention test for FY 2026-27: ₹18 lakh of spend including add-ons, or ₹50 lakh relationship value with HDFC. This is separate from the ₹10 lakh fee waiver.", "Utilities are shown before any bill-level surcharge. HDFC’s fee depends on an individual bill crossing the threshold; a monthly total cannot establish the fee.", "Redemption limits: 1.5 lakh points a month to flights, hotels and miles; 12,500 points come back when the fee is paid." ],
+ notes: [ "A Myntra order with any gold or silver item loses the SmartBuy bonus for the whole order; Weekly Deals give only the instant discount and normal points.", "Amazon Pay vouchers lost the SmartBuy accelerator; with the voucher fee (about 4.13%, reported by cardholders; HDFC does not publish it) they now lose money.", "Retention test for FY 2026-27: ₹18 lakh of spend including add-ons, or ₹50 lakh relationship value with HDFC. This is separate from the ₹10 lakh fee waiver.", "Utilities are shown before any bill-level surcharge. HDFC’s fee depends on an individual bill crossing the threshold; a monthly total cannot establish the fee.", "Redemption limits: 1.5 lakh points a month to flights, hotels and miles; 12,500 points come back when the fee is paid." ],
  source: "https://www.hdfc.bank.in/credit-cards/infinia-credit-card"
 }, {
  id: "dcb",
@@ -2532,7 +2532,7 @@ const CARDS = [ {
   } ],
   zomato: [ {
    r: 18,
-   via: "Blinkit voucher on iShop, 6X",
+   via: "Blinkit voucher on iShop, 6X (monthly limit not confirmed by ICICI)",
    cap: 2e3,
    p: {
     IS: 15
@@ -2543,7 +2543,7 @@ const CARDS = [ {
   } ],
   grocery: [ {
    r: 18,
-   via: "BigBasket voucher on iShop, 6X",
+   via: "BigBasket voucher on iShop, 6X (monthly limit not confirmed by ICICI)",
    cap: 2e3,
    p: {
     IS: 15
@@ -2687,7 +2687,7 @@ const CARDS = [ {
   } ],
   zomato: [ {
    r: 12,
-   via: "Blinkit voucher on iShop, 6X",
+   via: "Blinkit voucher on iShop, 6X (monthly limit not confirmed by ICICI)",
    cap: 2e3,
    p: {
     IS: 10
@@ -2698,7 +2698,7 @@ const CARDS = [ {
   } ],
   grocery: [ {
    r: 12,
-   via: "BigBasket voucher on iShop, 6X",
+   via: "BigBasket voucher on iShop, 6X (monthly limit not confirmed by ICICI)",
    cap: 2e3,
    p: {
     IS: 10
@@ -3227,7 +3227,7 @@ const CARDS = [ {
   jewel: []
  }),
  perks: "Simple online cashback",
- notes: [ "Since 1 April 2026 the 5% stops at ₹2,000 a cycle (₹40,000 of online spend) and the 1% offline has its own ₹2,000 cap, so ₹4,000 a cycle at most; rent, utilities, insurance, fuel, wallet loads, education, railways, jewellery, gaming, tolls, government payments and EMI conversions earn nothing; the exclusions follow the merchant code, not how you pay." , "From 1 Dec 2026 SBI Card charges 1% on any single transport payment over ₹30,000 (MCC 4111, 4784, 4131), and 1% on all fuel in a billing cycle once fuel tops ₹50,000." ]
+ notes: [ "Since 1 April 2026 the 5% stops at ₹2,000 a cycle (₹40,000 of online spend) and the 1% offline has its own ₹2,000 cap, so ₹4,000 a cycle at most; rent, utilities, insurance, fuel, wallet loads, education, railways, jewellery, gaming, tolls, government payments and EMI conversions earn nothing; the exclusions follow the merchant code, not how you pay.", "Abroad: the planner counts only 1% on foreign spends, the card-machine rate. Online foreign merchants can earn the 5% online rate, so a trip with mostly online bookings in foreign currency may earn more than shown." , "From 1 Dec 2026 SBI Card charges 1% on any single transport payment over ₹30,000 (MCC 4111, 4784, 4131), and 1% on all fuel in a billing cycle once fuel tops ₹50,000." ]
 ,
  source: "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/ekit-tncs/cashback-tnc-ekit.pdf"
 }, {
@@ -6194,7 +6194,7 @@ CARDS.push({
   label: "Another at ₹2L of online spend"
  } ],
  perks: "₹2,000 travel e-vouchers at ₹1L and ₹2L of online spend; ₹500 Amazon voucher on paying the fee",
- notes: [ "The milestones count online spend only; the planner uses total card spend, so treat them as a best case.", "The 10X partner list and the 10,000-point cap on 5X come from SBI notices and a card tracker; SBI does not say whether 10X has its own cap. Fuel, rent, wallet loads, government and gaming earn nothing." , "From 1 Dec 2026 SBI Card charges 1% on any single transport payment over ₹30,000 (MCC 4111, 4784, 4131), and 1% on all fuel in a billing cycle once fuel tops ₹50,000." ],
+ notes: [ "The milestones count online spend only; the planner uses total card spend, so treat them as a best case.", "The 10X partner list and the 10,000-point cap on 5X come from SBI notices and a card tracker; SBI's newer rewards table says partner spends are not capped, which the planner follows; an older SimplyCLICK terms document caps 10X at 10,000 points a month, so heavy partner spenders should check their statement. Fuel, rent, wallet loads, government and gaming earn nothing." , "From 1 Dec 2026 SBI Card charges 1% on any single transport payment over ₹30,000 (MCC 4111, 4784, 4131), and 1% on all fuel in a billing cycle once fuel tops ₹50,000." ],
  source: "https://www.sbicard.com/en/personal/credit-cards/simplyclick-sbi-card.html"
 }, {
  id: "simplysave",
@@ -13998,7 +13998,7 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
   p: {
    SC: 2
   },
-  via: "NPS: 2 points per ₹100 inside the shared ₹1L a month special-category limit"
+  via: "NPS: 2 points per ₹100 inside the shared ₹1L a month special-category limit (from card trackers; not confirmed by HSBC)"
  } ]);
  // HSBC Premier dining and movie offers; EPM movie offer. The discount is counted as value, plus points on what you pay.
  add("premier", "dining", [ {

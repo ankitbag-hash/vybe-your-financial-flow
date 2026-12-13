@@ -4,6 +4,8 @@
   var script = document.currentScript;
   var measurementId = script && script.getAttribute('data-measurement-id');
   if (!measurementId || !/^G-[A-Z0-9]+$/.test(measurementId) || window.vybePlannerAnalyticsStarted) return;
+  // X11 (13 Dec): a visitor who turns analytics off (footer link) gets no Google tag at all on the planner or card pages
+  try { if (localStorage.getItem('vm-noga') === '1') { window['ga-disable-' + measurementId] = true; return; } } catch (_) { /* storage blocked: carry on */ }
   window.vybePlannerAnalyticsStarted = true;
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
