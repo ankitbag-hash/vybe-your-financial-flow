@@ -3337,6 +3337,7 @@ const CARDS = [ {
  name: "Scapia",
  short: "Scapia",
  bank: "Federal",
+ issuers: "Federal Bank, BOBCARD or Axis Bank", // 13 Dec issue audit: shown as the issuer on card pages and /credit-cards
  cur: "scapia",
  fee: 0,
  checked: "2026-12-12",

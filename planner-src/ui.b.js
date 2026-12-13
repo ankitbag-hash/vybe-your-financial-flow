@@ -701,7 +701,14 @@
    // first load and the server could not be reached: show the offline note, keep the page usable
    is = !1, document.body.classList.add("vm-offline");
    const n = document.getElementById("vmNet");
-   n && (n.dataset.msg = n.dataset.msg || "Could not reach VybeMoney's server, so your best cards are not worked out yet.", n.hidden = !1);
+   // 13 Dec issue audit (14): say what actually happened (slow, busy, server fault or no connection)
+   const why = window.VM_SEARCH_ERR || "", WHY = {
+    timeout: "Working out your best cards is taking longer than usual. Try again in a moment.",
+    busy: "Lots of visits from your network right now, so your best cards are not worked out yet. Try again in a minute.",
+    server: "VybeMoney's server had a problem working out your best cards. Try again in a moment."
+   };
+   why && window.track && track("plan_error", { mode: why });
+   n && (n.dataset.msg = WHY[why] || n.dataset.msg || "Could not reach VybeMoney's server, so your best cards are not worked out yet.", n.hidden = !1);
    if (!V) {
     // a first visit with no cards or spending needs no plan: show the start page rather than the bare shell
     if (!k.held.length && ls() <= 0) {
@@ -716,6 +723,7 @@
   const src = ce || lastF;
   is = !1, V = ce ? ENG.assemble(k, ce) : lastF ? ENG.assemble(k, lastF) : V, ce = null;
   V && (V.local = !!(src && src.local));
+  V && !window.__vmFN && (window.__vmFN = 1, window.__vmVital && window.__vmVital("first_number", performance.now()));
   document.body.classList.remove("vm-offline");
   {
    const n = document.getElementById("vmNet");
@@ -3834,6 +3842,13 @@
  function ctyRender() {
   const out = e("#ctyOut");
   if (!out) return;
+  // 13 Dec issue audit (6): until the guides arrive, say so instead of showing an empty country list
+  if (!TG.length && "function" == typeof window.VM_TRAVEL) {
+   const id = (location.hash.match(/^#country\.([a-z]+)/) || [])[1];
+   out.innerHTML = `<p class="sub" role="status" aria-live="polite" style="padding:12px 2px">Loading the ${id ? "trip" : "country"} guide…</p>`;
+   ensureTravel();
+   return;
+  }
   const S = ctyState(), C = TG.find((c => c.id === S.c)), grp = {};
   TG.forEach((c => (grp[c.r] = grp[c.r] || []).push(c))), ctyS = {};
   const who = `${+S.pax} ${1 === +S.pax ? "adult" : "adults"}${+S.kids ? ", " + S.kids + " " + (1 === +S.kids ? "child" : "children") : ""}${+S.inf ? ", " + S.inf + " " + (1 === +S.inf ? "infant" : "infants") : ""}`;
@@ -8666,14 +8681,15 @@
    });
    for (const l of [ "sb", "is", "sw" ]) {
     if (!r[l] || "is" === l && !r.is.x) continue;
-    // a voucher rule for another brand in the same category must not block the generic brand-voucher rule
-    const c = (e.r[t] || []).some((e => VPLAT[l].re.test(e.via || "") && (!e.m || e.m.includes(n)) && !(e.mnot || []).includes(n))), vl = r[l].lim > 0 && a > r[l].lim ? r[l].lim : 0;
+    // a voucher rule for another brand in the same category must not block the generic brand-voucher rule.
+    // Audit 13 Dec: only voucher routes count here; a SmartBuy/iShop hotel or flight booking route (10X/12X) is not a voucher
+    const isV = v => VPLAT[l].re.test(v || "") && /voucher/i.test(v || "") && !/^Pay direct/i.test(v || ""), c = (e.r[t] || []).some((e => isV(e.via) && (!e.m || e.m.includes(n)) && !(e.mnot || []).includes(n))), vl = r[l].lim > 0 && a > r[l].lim ? r[l].lim : 0;
     let d = null;
     (c ? [ t ] : [ t, "online" ]).forEach((t => {
      const cut = "online" === t && vl;
      let x = _r(n, t, cut || a, i, !0, [ e ])[0];
      const r = x.lines[0];
-     r && r.t.pt && VPLAT[l].re.test(r.t.via) && (cut && (x = Object.assign({}, x, {
+     r && r.t.pt && isV(r.t.via) && (cut && (x = Object.assign({}, x, {
       val: x.val + s.val * (a - cut) / a,
       pts: x.pts + s.pts * (a - cut) / a,
       lines: x.lines.concat([ {
@@ -8741,7 +8757,7 @@
    } : null;
    return Wr.size > 400 && Wr.clear(), Wr.set(n, o), o;
   }(e) : null, n = MER_GROUP[e] || "shop";
-  return `<button class="mt" type="button" data-mer-key="${e}"><span class="mt-c g-${n}" aria-hidden="true">${M(a[3])}</span>${s ? `<span class="mt-b">${s.mine ? "" : "up to "}${(100 * s.pct).toFixed(s.pct < .1 ? 1 : 0)}%</span>` : ""}<span class="mt-n">${l(Gr(a)).replace(/\b[A-Za-z]{9,}\b/g, (w => w.replace(/([a-z])(?=[A-Z])/g, "$1\u00ad")))}</span><span class="mt-g">${l(zr[n])}</span></button>`;
+  return `<button class="mt" type="button" data-mer-key="${e}"><span class="mt-c g-${n}" aria-hidden="true">${M(a[3])}</span>${s ? `<span class="mt-b">${s.mine ? "" : "up to "}${(100 * s.pct).toFixed(s.pct < .1 ? 1 : 0)}%</span>` : ""}<span class="mt-n">${l(Gr(a)).replace(/\b[A-Za-z]{9,}\b/g, (w => w.replace(/([a-z])(?=[A-Z])/g, "$1\u00ad")))}</span><span class="mt-g">${l(h[a[3]] ? h[a[3]].name : zr[n])}</span></button>`; // 13 Dec issue audit (15): the tile names the category Pay counts the merchant under
  };
  let azCache = "";
  // S6 (8 Dec): the A to Z list is built only when opened, and can be filtered
@@ -9242,6 +9258,19 @@
   })))}</div>\n    ${qt(r, 1 === r ? "option (airline transfers abroad)" : "options (airline transfers abroad)")}<p class="small" style="margin:12px 0 0">Values are typical for India in 2026 and depend on finding award space. Banks change ratios and fees; check the bank's page before a large transfer.</p>\n  </div>`;
  }
  const Eo = "/api/public/flight-fares";
+ // 13 Dec issue audit (4): real-visit speed, sent to Google Analytics as numbers only (no cards, spends or amounts):
+ // LCP, CLS (x1000), the slowest interaction (INP) and the time to the first plan number, with phone or wide screen.
+ // Skipped off vybemoney.co.in and when the visitor turned analytics off (gtag is then never loaded).
+ (() => {
+  try {
+   if (!/(^|\.)vybemoney\.co\.in$/.test(location.hostname) || !window.PerformanceObserver) return;
+   const send = window.__vmVital = (n, v) => { "function" == typeof window.gtag && isFinite(v) && window.gtag("event", "vm_vital", { metric_name: n, value: Math.round(v), device: innerWidth < 760 ? "phone" : "wide" }); };
+   let lcp = 0, cls = 0, inp = 0, sent = 0;
+   const ob = (t, f, o) => { try { new PerformanceObserver((l => l.getEntries().forEach(f))).observe(Object.assign({ type: t, buffered: !0 }, o || {})); } catch (x) {} };
+   ob("largest-contentful-paint", (e => { lcp = e.startTime; })), ob("layout-shift", (e => { e.hadRecentInput || (cls += e.value); })), ob("event", (e => { e.interactionId && (inp = Math.max(inp, e.duration)); }), { durationThreshold: 40 });
+   addEventListener("visibilitychange", (() => { "hidden" !== document.visibilityState || sent || (sent = 1, lcp && send("LCP", lcp), send("CLS", 1e3 * cls), inp && send("INP", inp)); }));
+  } catch (x) {}
+ })();
  // 10 Dec (report H): a health counter for script errors in the planner (the name only, once per visit; no message text)
  window.addEventListener("error", (() => { window.track && window.track("js_error"); })), window.addEventListener("unhandledrejection", (() => { window.track && window.track("js_reject"); }));
  // audit 13 Dec (#5): events may carry a few non-personal labels (which card, which screen, which mode), never amounts
@@ -11359,7 +11388,10 @@
     el.classList.add("tclamp");
     if (el.scrollHeight <= el.clientHeight + 2) return void el.classList.remove("tclamp");
     const b = document.createElement("button");
-    b.type = "button", b.className = "linkbtn tmore", b.textContent = "More", b.setAttribute("aria-expanded", "false");
+    // 13 Dec issue audit (7): each More button names what it opens, so a screen reader can tell them apart
+    const lead = (el.textContent || "").trim().replace(/\s+/g, " ").split(" ").slice(0, 6).join(" ").replace(/[,.;:]$/, "");
+    el.id || (el.id = "tc" + Math.random().toString(36).slice(2, 8));
+    b.type = "button", b.className = "linkbtn tmore", b.textContent = "More", b.dataset.lead = lead, b.setAttribute("aria-label", "More: " + lead + "…"), b.setAttribute("aria-controls", el.id), b.setAttribute("aria-expanded", "false");
     el.insertAdjacentElement("afterend", b);
    }));
   };
@@ -11397,7 +11429,7 @@
    const b = e.target.closest(".tmore");
    if (!b) return void go();
    const el = b.previousElementSibling, open = "false" === b.getAttribute("aria-expanded");
-   el && el.classList.toggle("tclamp", !open), b.setAttribute("aria-expanded", String(open)), b.textContent = open ? "Less" : "More";
+   el && el.classList.toggle("tclamp", !open), b.setAttribute("aria-expanded", String(open)), b.textContent = open ? "Less" : "More", b.dataset.lead && b.setAttribute("aria-label", (open ? "Less: " : "More: ") + b.dataset.lead + "…");
   })), go();
  })();
  // Phase 2 (F-91): someone who arrives through a shared link sees once what this site is

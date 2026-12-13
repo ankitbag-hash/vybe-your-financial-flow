@@ -52,10 +52,12 @@
           .finally(function () { clearTimeout(t); });
       });
     }
+    // 13 Dec issue audit (14): remember why a search failed, so the page can say "busy" or "slow" instead of "could not reach"
+    function why(r) { window.VM_SEARCH_ERR = r; return null; }
     return go(false).then(function (r) { return r.status === 401 ? go(true) : r; })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (j) { return j && j.f ? j.f : null; })
-      .catch(function () { return null; });
+      .then(function (r) { if (r.ok) return r.json(); return why(r.status === 429 ? "busy" : "server"); })
+      .then(function (j) { if (j && j.f) { window.VM_SEARCH_ERR = ""; return j.f; } return j === null ? null : why("server"); })
+      .catch(function (e) { return why(e && e.name === "AbortError" ? "timeout" : (typeof navigator !== "undefined" && navigator.onLine === false) ? "offline" : "network"); });
   };
   window.VM_EVENTS = true;
   window.VM_ACCOUNT_STATE = { signedIn: false };
@@ -121,6 +123,12 @@
     function go(force) { return getPass(force).then(function (p) { return fetch(API + "travel", { headers: { "x-vm-pass": p }, credentials: "same-origin" }); }); }
     return go(false).then(function (r) { return r.status === 401 ? go(true) : r; }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
   };
+  // 13 Dec issue audit (6): a shared trip link (#country.xx) starts fetching the guides at once, beside the runtime,
+  // instead of after the planner has started; the planner's first VM_TRAVEL call picks up this request
+  if (/^#(country\.|travel)/.test(location.hash || "")) {
+    var trEarly = window.VM_TRAVEL(), trFn = window.VM_TRAVEL;
+    window.VM_TRAVEL = function () { var p = trEarly; trEarly = null; return p ? p.then(function (d) { return d || trFn(); }) : trFn(); };
+  }
   function fetchCode() {
     return (pass ? load(false) : loadOne())
       .then(function (r) { return r.status === 401 ? load(true) : r; })

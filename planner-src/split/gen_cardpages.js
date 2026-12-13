@@ -4,7 +4,18 @@
 const fs = require('fs'), path = require('path');
 const [, , srcFile, outDir] = process.argv;
 const src = fs.readFileSync(srcFile, 'utf8');
-const { ENG, CARDS, CATS, CUR, TG, REF, PRESETS } = new Function('const VM_TODAY="' + new Date().toISOString().slice(0, 10) + '";' + src + ';return {ENG,CARDS,CATS,CUR,TG,REF,PRESETS};')();
+const { ENG, CARDS, CATS, CUR, TG, REF, PRESETS, CHANGES } = new Function('const VM_TODAY="' + new Date().toISOString().slice(0, 10) + '";' + src + ';return {ENG,CARDS,CATS,CUR,TG,REF,PRESETS,CHANGES};')();
+// 13 Dec issue audit (11): dated bank changes that name this card (or name no card of its bank) are shown on its page,
+// each with its own source; where that source is not the bank's own site it says who reported it.
+const GENW = /^(card|credit|bank|select|the|signature|platinum|world)$/i;
+const CNW = c => [c.short, c.name].filter(Boolean).map(x => x.split(/[ (]+/).find(w => w.length > 3 && !GENW.test(w) && w.toLowerCase() !== String(c.bank).toLowerCase())).filter(Boolean);
+const BANKHOST = /(axis\.bank|axisbank|sbicard|hdfc|hsbc|americanexpress|idfcfirst|federal\.bank|federalbank|bobcard|icici|kotak|rblbank|indusind|yes\.bank|yesbank|au\.bank|aubank|sc\.com|gokiwi|scapia)/i;
+const dayN = (d, n) => new Date(Date.parse(d + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10), TODAY = new Date(Date.now() + 198e5).toISOString().slice(0, 10);
+const changesFor = c => (CHANGES || []).filter(x => x.bank === c.bank && x.d >= dayN(TODAY, -45) && x.d <= dayN(TODAY, 180)).filter(x => {
+  const named = CARDS.filter(o => o.bank === c.bank && CNW(o).some(w => new RegExp('\\b' + w + '\\b', 'i').test(x.t)));
+  return !named.length || named.some(o => o.id === c.id);
+}).sort((a, b) => a.d.localeCompare(b.d));
+const srcTxt = u => { if (!u) return ''; let h = ''; try { h = new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } return BANKHOST.test(h) ? ` <a href="${esc(u)}" rel="noopener">Source for this change</a>.` : ` Reported by <a href="${esc(u)}" rel="noopener nofollow">${esc(h)}</a>, not yet on the bank's site.`; };
 const st = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'suite', 'runtime.json'))).state;
 st.pv = {}; for (const c in CUR) st.pv[c] = CUR[c].simple; // the bank's own portal or catalogue value
 st.opts = {}; st.gates = Object.assign({}, st.gates); st.merchant = null;
@@ -16,6 +27,7 @@ const pct = v => (v * 100).toFixed(v * 100 >= 10 ? 0 : v * 100 >= 1 ? 1 : 2).rep
 const dateTxt = d => d ? new Date(d + 'T00:00:00Z').toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : '';
 const img = fs.existsSync(path.join(__dirname, '..', 'lovable', 'public', 'creditcardplanner', 'cards')) ? new Set(fs.readdirSync(path.join(__dirname, '..', 'lovable', 'public', 'creditcardplanner', 'cards'))) : new Set();
 const css = `@font-face{font-family:'Anek Latin';font-weight:400 700;font-display:swap;src:url(/creditcardplanner/fonts/anek-latin.woff2) format('woff2')}
+@font-face{font-family:Fraunces;font-weight:400 700;font-display:swap;src:url(/creditcardplanner/fonts/fraunces-latin.woff2) format('woff2')}
 :root{--bg:#F3F0EA;--panel:#fff;--ink:#1C1814;--ink2:#4A433A;--ink3:#6B6357;--line:rgba(40,32,20,.12);--gold:#7A5A1F;color-scheme:light}
 @media (prefers-color-scheme:dark){:root{--bg:#0B0A0F;--panel:#17151D;--ink:#F4EEE3;--ink2:#CEC5B6;--ink3:#9A9184;--line:rgba(244,238,227,.12);--gold:#EFD8A6;color-scheme:dark}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Anek Latin',system-ui,sans-serif}main{max-width:720px;margin:0 auto;padding:24px 18px 48px}
@@ -24,8 +36,9 @@ a{color:var(--gold);text-underline-offset:2px}h1{font:600 clamp(28px,7vw,40px)/1
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0 0}.facts div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.facts small{display:block;color:var(--ink3);font-size:13px}.facts b{font-weight:600}
 table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;color:var(--ink3);font-weight:600}td.v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 ul{padding-left:20px}li{margin:4px 0;color:var(--ink2)}.small{font-size:14px;color:var(--ink3)}.cta{display:inline-block;margin-top:20px;padding:12px 18px;border-radius:14px;background:var(--gold);color:var(--bg);text-decoration:none;font-weight:600}
-nav{font-size:14px}.list{columns:2 240px;padding:0;list-style:none}.list li{break-inside:avoid;margin:0 0 6px}`;
-const page = (title, desc, url, body, ld) => `<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${SITE + url}"><script defer src="/creditcardplanner/analytics.js" data-measurement-id="G-544148577"></script><script defer src="/creditcardplanner/pages.js"></script><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${SITE + url}"><meta property="og:type" content="article"><meta property="og:site_name" content="VybeMoney"><meta property="og:image" content="${SITE}/creditcardplanner/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="VybeMoney credit card planner"><meta name="twitter:card" content="summary_large_image"><style>${css}</style>${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>` : ""}</head><body><main>${body}</main></body></html>\n`;
+nav{font-size:14px}.list{columns:2 240px;padding:0;list-style:none}.list li{break-inside:avoid;margin:0 0 6px}
+.pf{max-width:720px;margin:0 auto;padding:0 18px 40px;border-top:1px solid var(--line)}.pf p{margin-top:16px}.lk{font:inherit;color:var(--gold);background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:2px;cursor:pointer}`;
+const page = (title, desc, url, body, ld) => `<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${SITE + url}"><script defer src="/creditcardplanner/analytics.js" data-measurement-id="G-544148577"></script><script defer src="/creditcardplanner/pages.js"></script><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${SITE + url}"><meta property="og:type" content="article"><meta property="og:site_name" content="VybeMoney"><meta property="og:image" content="${SITE}/creditcardplanner/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="VybeMoney credit card planner"><meta name="twitter:card" content="summary_large_image"><style>${css}</style>${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>` : ""}</head><body><main>${body}</main><footer class="pf"><p class="small">We count visits with Google Analytics; it never gets your cards or spends. <button type="button" class="lk" data-noga>Turn it off</button> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · Part of <a href="/">VybeMoney</a></p></footer></body></html>\n`;
 fs.mkdirSync(outDir, { recursive: true });
 const urls = [], list = [], lastmod = {};
 // 10 Dec (audit, SEO): "Who it suits", links to the same bank's cards and to cards that lead the same spend, and a breadcrumb.
@@ -57,8 +70,8 @@ for (const c of CARDS) {
   // SEO (13 Dec): titles within about 60 characters and descriptions within about 158, so search results show them whole
   const t1 = `${c.name}: fees, rewards and who it suits | VybeMoney`, t2 = `${c.name}: fees and rewards | VybeMoney`;
   const title = t1.length <= 62 ? t1 : t2.length <= 62 ? t2 : `${c.name} | VybeMoney`;
-  const who = c.name.toLowerCase().startsWith(String(c.bank).toLowerCase()) ? c.name : `${c.name} by ${c.bank}`;
-  const mk = n => `${who}: annual fee ${fee.replace(' a year', '')}${c.waiver ? ', waived at ' + L(c.waiver) + ' spend' : ''}. Best value: ${rows.slice(0, n).map(x => x.k.name.split(',')[0] + ' ' + pct(x.v)).join(', ') || 'see the planner'}. Checked ${c.checked ? dateTxt(c.checked) : 'Nov 2026'}.`;
+  const who = c.name.toLowerCase().startsWith(String(c.bank).toLowerCase()) ? c.name : `${c.name} by ${c.issuers || c.bank}`;
+  const mk = n => `${who}: annual fee ${fee.replace(' a year', '')}${c.waiver ? ', waived at ' + L(c.waiver) + ' spend' : ''}. Top rates before caps: ${rows.slice(0, n).map(x => x.k.name.split(',')[0] + ' ' + pct(x.v)).join(', ') || 'see the planner'}. Checked ${c.checked ? dateTxt(c.checked) : 'Nov 2026'}.`;
   let desc = mk(3); for (let n = 2; desc.length > 158 && n >= 1; n--) desc = mk(n);
   desc.length > 158 && (desc = mk(1).replace(/\. Checked [^.]*\.$/, '.'));
   const url = BASE + c.id; // OQ12 (Ankit, 12 Dec): addresses without .html; the file stays <id>.html and Netlify serves it at both
@@ -91,7 +104,7 @@ for (const c of CARDS) {
   const ld = [ldCrumb, ldCard, ldFaq];
   if (c.checked) lastmod[url] = String(c.checked).slice(0, 10);
   const body = `<nav><a href="/creditcardplanner/">Card planner</a> · <a href="${BASE}">All cards</a></nav>
-<h1>${esc(c.name)}</h1><p class="bank">${esc(c.bank)}${c.status === 'paused' ? ' · closed to new applicants' : ''}</p>
+<h1>${esc(c.name)}</h1><p class="bank">${esc(c.issuers || c.bank)}${c.status === 'paused' ? ' · closed to new applicants' : ''}</p>
 ${img.has(c.id + '.webp') ? `<img class="art" src="/creditcardplanner/cards/${c.id}.webp?v=${({ sbicb: 3, liveplus: 3, travelone: 3 })[c.id] || 2}" alt="${esc(c.name)} card" width="340" height="214" loading="eager" fetchpriority="high" decoding="async">` : ''}
 <div class="facts"><div><small>Annual fee</small><b>${esc(fee)}</b></div><div><small>Fee waiver</small><b>${c.relWaived ? 'Relationship' : c.waiver ? esc(L(c.waiver)) + ' spend a year' : c.fee ? 'No spend waiver' : 'Not needed'}</b></div><div><small>Points worth</small><b>${pv ? '₹' + pv.simple.toFixed(2) + ' each' : 'Cashback'}</b></div><div><small>Charge on spends abroad</small><b>${esc(fx)}</b></div></div>
 ${suits ? `<h2>Who it suits</h2><p>${esc(suits)}</p>` : ''}
@@ -100,9 +113,10 @@ ${suits ? `<h2>Who it suits</h2><p>${esc(suits)}</p>` : ''}
 ${example}
 ${ptsTxt}
 ${(c.ms || []).length ? `<h2>Milestones</h2><ul>${c.ms.map(m => `<li>${esc(m.label)}</li>`).join('')}</ul>` : ''}
+${(ch => ch.length ? `<h2>Recent and coming changes</h2><ul>${ch.map(x => `<li><b>${dateTxt(x.d)}${x.d > TODAY ? ' (coming)' : ''}:</b> ${esc(x.t)}${srcTxt(x.src)}</li>`).join('')}</ul>` : '')(changesFor(c))}
 ${c.perks ? `<h2>Good to know</h2><p>${esc(c.perks)}</p>` : ''}
 ${(c.notes || []).length ? `<ul>${c.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
-<p class="small">${c.source ? `Source: <a href="${esc(c.source)}" rel="noopener">the issuer's page or terms</a>${c.checked ? ', checked on ' + dateTxt(c.checked) : ''}. ` : ''}Terms change often; confirm with ${esc(c.bank)} before you apply. Partner links elsewhere on VybeMoney never change a ranking. <a href="mailto:contact@vybemoney.co.in?subject=${encodeURIComponent('Wrong figure: ' + c.name)}">Spotted a wrong figure? Tell us</a>.</p>
+<p class="small">${c.source ? `Source: <a href="${esc(c.source)}" rel="noopener">the issuer's page or terms</a>${c.checked ? ', checked on ' + dateTxt(c.checked) : ''}. ` : ''}Terms change often; confirm with ${esc(c.issuers ? c.issuers.replace(/ or /, ' or ') : c.bank)} before you apply. Partner links elsewhere on VybeMoney never change a ranking. <a href="mailto:contact@vybemoney.co.in?subject=${encodeURIComponent('Wrong figure: ' + c.name)}">Spotted a wrong figure? Tell us</a>.</p>
 ${c.status === 'open' && REF[c.id] ? `<p><a class="cta" href="${esc(REF[c.id])}" rel="sponsored noopener" target="_blank" data-apply="${c.id}">Apply on ${esc(c.bank)}'s site</a></p><p class="small">Goes through our referral partner EarnKaro (CashKaro), which may pay us a fee. It never changes a ranking.</p>` : ''}
 <p><a class="cta ghost" href="/creditcardplanner/#try.${c.id}" data-try="${c.id}">See what it earns on your spends</a></p>
 ${faqH}
@@ -113,7 +127,19 @@ ${sameBank.length ? `<h2>More ${esc(c.bank)} cards</h2><ul class="list">${sameBa
 }
 list.sort((a, b) => a.bank.localeCompare(b.bank) || a.name.localeCompare(b.name));
 fs.writeFileSync(path.join(outDir, 'index.html'), page('Every card in the VybeMoney planner | Indian credit cards', `${list.length} Indian credit cards with fees, waivers, forex charges and best categories, from the same data as the VybeMoney card planner.`, BASE,
-  `<nav><a href="/creditcardplanner/">Card planner</a></nav><h1>Every card in the planner</h1><p class="bank">${list.length} cards, from the same data the planner uses.</p><ul class="list">${list.map(c => `<li><a href="${BASE + c.id}">${esc(c.name)}</a> <span class="small">${esc(c.bank)}</span></li>`).join('')}</ul>`));
+  // 13 Dec issue audit (13): 112 cards in one list was hard to scan; jump links by bank and by annual fee, no script needed
+  (() => {
+    const slug = x => String(x).toLowerCase().replace(/[^a-z0-9]+/g, '-');
+    const banks = [...new Set(list.map(c => c.bank))];
+    const band = c => !(c.fee > 0) ? 'free' : c.fee <= 1000 ? 'low' : c.fee <= 5000 ? 'mid' : 'high';
+    const BANDS = [['free', 'Lifetime free'], ['low', 'Up to ₹1,000'], ['mid', '₹1,001 to ₹5,000'], ['high', 'Above ₹5,000']];
+    const li = c => `<li><a href="${BASE + c.id}">${esc(c.name)}</a> <span class="small">${esc(c.issuers || c.bank)}</span></li>`;
+    return `<nav><a href="/creditcardplanner/">Card planner</a> · <a href="/credit-cards">Best cards by how you spend</a> · <a href="/creditcardplanner/best/">Best card for a brand or trip</a></nav><h1>Every card in the planner</h1><p class="bank">${list.length} cards, from the same data the planner uses.</p>
+<p class="small">By bank: ${banks.map(b => `<a href="#bank-${slug(b)}">${esc(b)}</a>`).join(' · ')}</p>
+<p class="small">By annual fee (before GST): ${BANDS.map(([k, t]) => `<a href="#fee-${k}">${t}</a>`).join(' · ')}</p>
+${banks.map(b => `<h2 id="bank-${slug(b)}">${esc(b)}</h2><ul class="list">${list.filter(c => c.bank === b).map(li).join('')}</ul>`).join('\n')}
+<h2>By annual fee</h2>${BANDS.map(([k, t]) => `<h3 id="fee-${k}">${t}</h3><ul class="list">${list.filter(c => band(c) === k).map(li).join('')}</ul>`).join('\n')}`;
+  })()));
 
 // OQ27 (Ankit, 12 Dec): search pages, "best card for Swiggy" and "best card for a Dubai trip", from the same engine as the planner.
 // Each ranks cards on one ₹10,000 purchase (or ₹1 lakh abroad) at the bank's own point value; fees are not deducted on one purchase.
@@ -142,7 +168,8 @@ fs.writeFileSync(path.join(outDir, 'index.html'), page('Every card in the VybeMo
   const gl = c => c.status === 'gated' ? ' <span class="small">(needs a banking relationship or invite)</span>' : '';
   const tbl = (rows, amt, head) => `<table><thead><tr><th>#</th><th>Card</th><th class="v">${esc(head)}</th></tr></thead><tbody>${rows.map((x, i) => `<tr><td>${i + 1}</td><td><a href="${BASE + x.c.id}">${esc(x.c.name)}</a>${gl(x.c)}${x.via ? `<br><span class="small">${esc(x.via)}</span>` : ''}</td><td class="v">${R(x.v)}<br><span class="small">${pct(x.v / amt)}</span></td></tr>`).join('')}</tbody></table>`;
   const cta = `<a class="cta" href="/creditcardplanner/">Find the best cards for all your spending</a><p class="small">Free, no sign-in, never asks for card numbers.</p>`;
-  const nav = t => `<nav><a href="/creditcardplanner/">Card planner</a> › <a href="${BB}">Best card for…</a> › ${esc(t)}</nav>`;
+  // 13 Dec issue audit (13): /credit-cards is the hub for "best credit card" searches; each best page sits under it
+  const nav = t => `<nav><a href="/credit-cards">Best credit cards</a> › <a href="${BB}">Best card for…</a> › ${esc(t)}</nav>`;
   const ldFor = (title, url, rows) => ({ '@context': 'https://schema.org', '@graph': [{ '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Card planner', item: SITE + '/creditcardplanner/' }, { '@type': 'ListItem', position: 2, name: 'Best card for…', item: SITE + BB }, { '@type': 'ListItem', position: 3, name: title, item: SITE + url }] }, { '@type': 'ItemList', name: title, itemListElement: rows.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.c.name, url: SITE + BASE + x.c.id })) }] });
   for (const [slug, nm, cat, mer, what] of M) {
     const rows = rank(cat, mer, 1e4).slice(0, 7); if (!rows.length) continue;
@@ -161,7 +188,7 @@ fs.writeFileSync(path.join(outDir, 'index.html'), page('Every card in the VybeMo
     fs.writeFileSync(path.join(bDir, slug + '.html'), page(title + ' | VybeMoney', desc, url, body, ldFor(title, url, rows)));
     urls.push(url); lastmod[url] = checked;
   }
-  fs.writeFileSync(path.join(bDir, 'index.html'), page('Best credit card for each spend and trip | VybeMoney', 'Which credit card earns most on Swiggy, Amazon, IRCTC, fuel, bills and trips abroad, from the same data as the VybeMoney card planner.', BB, `<nav><a href="/creditcardplanner/">Card planner</a></nav><h1>Best credit card for…</h1><ul class="list">${all.map(a => `<li><a href="${BB + a[0]}">${esc(a[1])}</a></li>`).join('')}</ul>${cta}`));
+  fs.writeFileSync(path.join(bDir, 'index.html'), page('Best credit card for each spend and trip | VybeMoney', 'Which credit card earns most on Swiggy, Amazon, IRCTC, fuel, bills and trips abroad, from the same data as the VybeMoney card planner.', BB, `<nav><a href="/credit-cards">Best credit cards</a> · <a href="/creditcardplanner/">Card planner</a></nav><h1>Best credit card for…</h1><p class="bank">One brand or one trip at a time. For the best cards overall by how you spend, see <a href="/credit-cards">Best credit cards in India</a>.</p><ul class="list">${all.map(a => `<li><a href="${BB + a[0]}">${esc(a[1])}</a></li>`).join('')}</ul>${cta}`));
   urls.push(BB); lastmod[BB] = checked;
   console.log('best pages', all.length);
 })();

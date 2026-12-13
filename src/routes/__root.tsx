@@ -168,11 +168,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         { name: "author", content: "Vybe Money" },
         { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1" },
         
-        {
-          name: "keywords",
-          content:
-            "vybe money, vybemoney, vibe money, wealth planner india, financial planner india, personal finance india, sip calculator, fire calculator, retirement calculator, tax planner, portfolio tracker, net worth tracker, budget planner",
-        },
+        // 13 Dec issue audit: keywords tag removed (search engines ignore it, and it listed unrelated terms on every page).
         { property: "og:site_name", content: "Vybe Money" },
         { property: "og:locale", content: "en_IN" },
         { property: "og:title", content: "Vybe Money — Personal Finance Planner for India" },
@@ -190,13 +186,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         { property: "og:image:height", content: "640" },
         { name: "twitter:image", content: "https://vybemoney.co.in/og.jpg" },
         { name: "twitter:card", content: "summary_large_image" },
-        { name: "twitter:title", content: "Vybe Money — Personal Finance Planner for India" },
-        {
-          name: "twitter:description",
-          content:
-            "SIP, FIRE, retirement, tax and net worth in one calm, private planner for India.",
-        },
-
+        // 13 Dec issue audit: no site-wide twitter:title/description. X falls back to each page's own og:title and
+        // og:description; the site-wide ones made /credit-cards and others share on X under the homepage title.
       ],
       links: [
         { rel: "stylesheet", href: appCss },

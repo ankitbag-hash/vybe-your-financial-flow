@@ -132,6 +132,11 @@ function CardRow({ c }: { c: ShortlistCard }) {
             <span className="font-medium text-ink">The catch: </span>
             {c.catch}
           </p>
+          {c.soon.map((t) => (
+            <p key={t} className="mt-2 text-sm leading-relaxed text-terracotta">
+              {t}
+            </p>
+          ))}
           <p className="mt-3 text-xs text-ink-soft">
             {cardPage(c.id) && (
               <>
@@ -198,8 +203,10 @@ function CreditCardsPage() {
           <h2 id="how-h" className="font-display text-2xl">How this list works</h2>
           <div className="mt-3 space-y-3 leading-relaxed text-ink-soft">
             <p>
-              The fee, waiver, forex markup and catch for every card come from the same data the planner uses, built from each
-              bank's product page and terms. Where sources disagree, we use the more conservative figure.
+              The fee, waiver and forex markup for every card come straight from the data the planner uses, built from each
+              bank's product page and terms. The one-line pick and catch are written from that data, and every figure in them is
+              checked against it each time the site is built. A dated change due in the next two months is shown under the card.
+              Where sources disagree, we use the more conservative figure.
             </p>
             <p>
               A card that pays well on paper can lose to a cheaper one once caps and fees are counted, and the best card for you
@@ -217,6 +224,13 @@ function CreditCardsPage() {
               Looking for a card not listed here?{" "}
               <a className="underline decoration-line underline-offset-2 hover:text-ink" href="/creditcardplanner/card/">
                 See the fees and rewards of every card in the planner
+              </a>
+              .
+            </p>
+            <p>
+              For one brand or one trip (Swiggy, Amazon, IRCTC, fuel, Dubai, Europe and more), see{" "}
+              <a className="underline decoration-line underline-offset-2 hover:text-ink" href="/creditcardplanner/best/">
+                the best card for each spend and trip
               </a>
               .
             </p>
