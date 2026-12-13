@@ -147,6 +147,10 @@ export const Route = createFileRoute("/api/public/flight-fares")({
           b = JSON.parse(raw);
         } catch { return json({ error: "Bad request" }, 400); }
         const action = b && b.action;
+        // X10 (13 Dec): VM_OFF=fares in the host's environment pauses every fare lookup (events still count)
+        if (action !== "event" && String(process.env.VM_OFF || "").split(",").map((x) => x.trim()).includes("fares")) {
+          return json({ error: "Live fares are paused for a short while." }, 503);
+        }
 
         if (action === "event") {
           const name = String(b.name || "").slice(0, 32);

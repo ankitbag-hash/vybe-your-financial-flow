@@ -142,12 +142,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     });
 
     if (gaId) {
-      scripts.push(
-        { src: `https://www.googletagmanager.com/gtag/js?id=${gaId}`, async: true },
-        {
-          children: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${gaId}',{anonymize_ip:true});`,
-        },
-      );
+      // MS9 (13 Dec): Google's 156 KB tag loads 2.5 s after the page has loaded, so it never competes with the page on a
+      // slow connection. The queue starts at once, so the page view is still counted when the tag arrives.
+      scripts.push({
+        children: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${gaId}',{anonymize_ip:true});(function(){function l(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${gaId}';document.head.appendChild(s);}function t(){setTimeout(l,2500);}if(document.readyState==='complete')t();else window.addEventListener('load',t);})();`,
+      });
     }
     if (gtmId) {
       scripts.push({

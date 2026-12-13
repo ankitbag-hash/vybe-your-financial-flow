@@ -5,7 +5,12 @@ import plannerHtml from "../../public/creditcardplanner/index.html?raw";
 export const Route = createFileRoute("/creditcardplanner")({
   server: {
     handlers: {
-      GET: async () => {
+      GET: async ({ request }) => {
+        // X5 (13 Dec): the Lovable publish address cannot reach the planner's server, so send visitors to the real site.
+        const here = new URL(request.url);
+        if (here.hostname === 'vybe-your-financial-flow.lovable.app') {
+          return new Response(null, { status: 301, headers: { Location: `https://vybemoney.co.in/creditcardplanner/${here.search}${here.hash}`, 'Cache-Control': 'public, max-age=3600' } });
+        }
         const { sbPublic } = await import('@/server/card-planner/planner.server');
         const supabaseUrl = sbPublic()?.url || process.env['SUPABASE_URL'];
         const supabaseAddress = supabaseUrl ? new URL(supabaseUrl) : null;

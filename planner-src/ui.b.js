@@ -844,7 +844,9 @@
    }) : go();
   }), 1500);
  }
- let pe = 0;
+ let pe = 0, wzFin = 1;
+ // AN2 (13 Dec): note when a visitor's headline figure moves by ₹1,000 or more since they last saw it (no amount sent)
+ const hlSeen = v => { try { const r = Math.round(v / 1e3), p = localStorage.getItem("vm-hl"); null !== p && +p !== r && window.track && track("headline_changed", { surface: r > +p ? "up" : "down" }), localStorage.setItem("vm-hl", String(r)); } catch (e) {} };
  let lastF = null, lastFIn = "";
  // the plan inputs other than monthly spends; when only spends change, the last ranking can be re-scored at once
  const fIn = a => {
@@ -1312,6 +1314,16 @@
     sub: "country"
    };
   }
+  if (/^try\.[a-z0-9]+$/.test(e)) {
+   // EX9 (13 Dec): a card page's "See what it earns" link opens Get a card with that card's sheet open, ready to add
+   const t = e.split(".")[1];
+   return u[t] && !u[t].directoryOnly && setTimeout((() => {
+    try { history.replaceState(history.state, "", location.pathname + location.search + "#plan"); } catch (x) {}
+    track("card_page_try", { card_id: t }), Es(t);
+   }), 900), {
+    t: "plan"
+   };
+  }
   if (/^compare\.[a-z0-9.]+$/.test(e)) {
    const t = e.split(".").slice(1).filter((e => u[e] && !u[e].directoryOnly)).slice(0, 3);
    return t.length && (k.cmp = t), {
@@ -1436,7 +1448,7 @@
    const t = e("#v-" + a);
    t && (t.classList.remove("enter"), t.offsetWidth, t.classList.add("enter"));
   }
-  if ("travel" === a && ensureTravel(), Ft(), e("#app").classList.toggle("wide", "travel" === a || "plan" === a || "pay" === a), 
+  if (window.track && a && track("tab_view", { surface: a }), "travel" === a && ensureTravel(), Ft(), e("#app").classList.toggle("wide", "travel" === a || "plan" === a || "pay" === a), 
   Xe[a] && lt(a, k.sub[a], !0), pt(), Pt(), zt(), n !== a && !s.boot) {
    const t = e("#v-" + a + " h1");
    t && (t.setAttribute("tabindex", "-1"), setTimeout((() => t.focus({
@@ -2031,7 +2043,9 @@
   }(), t.target.closest("#toTop") && !e("#toTop").classList.contains("sec") && window.scrollTo({
    top: 0,
    behavior: d() ? "auto" : "smooth"
-  }), (() => { const ap = t.target.closest('a[rel~="sponsored"]'); if (!ap) return; const id = Object.keys(REF).find((x => REF[x] === ap.getAttribute("href"))) || "other", vw = ap.closest(".view"); track("apply", { card_id: id, surface: vw ? vw.id.replace(/^v-/, "") : "sheet", mode: k.mode }); })(), t.target.closest('[data-go="plan"][data-gosub="compare"]') && track("compare");
+  }), (() => { const ap = t.target.closest('a[rel~="sponsored"]'); if (!ap) return; const id = Object.keys(REF).find((x => REF[x] === ap.getAttribute("href"))) || "other", vw = ap.closest(".view");
+   // X10: with apply links switched off, the button opens the bank's own page for that card instead
+   if (window.VM_OFF.has("apply") && u[id] && u[id].source) { t.preventDefault(); window.open(u[id].source, "_blank", "noopener"); } track("apply", { card_id: id, surface: vw ? vw.id.replace(/^v-/, "") : "sheet", mode: k.mode }); })(), t.target.closest('[data-go="plan"][data-gosub="compare"]') && track("compare");
  }));
  const ta = () => {
   const e = (k.name || "").trim();
@@ -2059,7 +2073,7 @@
    !d.has(t) && p.length < 3 && (d.add(t), p.push(e));
   })), c.forEach((e => {
    p.length < 3 && !p.includes(e) && p.push(e);
-  })), !p.length) return `<div class="qwin none"><b>${n.mine ? "None of your cards earns here" : "No card earns here"}</b><span>${l(TIPS[n.cat] || "Rent, fuel, wallets and tax are often excluded.")}</span></div>`;
+  })), !p.length) return window.track && track("pay_no_result", { surface: n.mine ? "mine" : "all" }), `<div class="qwin none"><b>${n.mine ? "None of your cards earns here" : "No card earns here"}</b><span>${l(TIPS[n.cat] || "Rent, fuel, wallets and tax are often excluded.")}</span></div>`;
   let h = "";
   if (i.length) {
    const e = Ur(n.m, n.cat, t, CARDS.filter((e => !k.held.includes(e.id) && "open" === e.status && ENG.eligible(k, e))))[0];
@@ -3713,6 +3727,7 @@
  }
  document.addEventListener("click", (t => {
   t.target.closest("[data-ctypdf]") && ctyPrint();
+  t.target.closest("[data-ctywa]") && track("trip_share", { surface: "whatsapp" });
  }));
  document.addEventListener("click", (t => {
   const b = t.target.closest("[data-ctyshare]");
@@ -3789,7 +3804,7 @@
   <p class="pr-only small cty-sum-who">${l(who)} · from ${l(awCity(S.from))} · VybeMoney trip guide · vybemoney.co.in/creditcardplanner · ${l(today)}</p>
   <ul class="cty-tiles">${tiles}</ul>
   <p class="small cty-sum-rule" data-noclamp><span aria-hidden="true">💡</span> Always pay in the local currency. If a card machine or ATM offers rupees, say no: that conversion costs 3–8% extra.</p>
-  <div class="cty-act"><button class="btn sm" type="button" data-ctypdf>🖨️ Save as PDF</button><button class="btn sm ghost" type="button" data-ctyshare>📤 Share</button><button class="btn sm ghost" type="button" data-ctyall aria-pressed="false">↕️ Open all</button></div></section>`;
+  <div class="cty-act"><button class="btn sm" type="button" data-ctypdf>🖨️ Save as PDF</button><button class="btn sm ghost" type="button" data-ctyshare>📤 Share</button><a class="btn sm ghost" href="https://wa.me/?text=${encodeURIComponent(C.n + " trip plan for Indian travellers: visa, budget, best card and points " + location.origin + location.pathname + "?utm_source=whatsapp&utm_medium=share&utm_campaign=trip#country." + C.id)}" target="_blank" rel="noopener noreferrer" data-ctywa>Share this trip plan on WhatsApp</a><button class="btn sm ghost" type="button" data-ctyall aria-pressed="false">↕️ Open all</button></div></section>`;
  }
  function ctyRender() {
   const out = e("#ctyOut");
@@ -4179,6 +4194,19 @@
   const it = [ [ none ? "Cards: none yet" : "Add the cards you have", hasC || none, 'data-go="cards"' ], [ "Add your monthly spending", ls() > 0, 'data-go="spends"' ], [ "Choose how you use your points", !!(k.useChosen || k.pvTouched || "portal" !== k.use), "data-ptsopen" ], [ "Check which card to use before you pay", !!k.payChecked, 'data-go="pay"' ] ].concat(none ? [] : [ [ "Add a bill date or your point balances", bal || dates, 'data-go="travel" data-gosub="' + (bal ? "track" : "points") + '"' ] ]);
   const d = it.filter((e => e[1])).length, nx = it.find((e => !e[1]));
   return nx ? `<section class="sheet hm-cl" aria-label="Get set up"><details><summary><span class="hm-cl-h"><b>Get set up · ${d} of ${it.length}</b><small>Next: ${l(nx[0])}</small></span><span class="hm-cl-bar" aria-hidden="true"><i style="width:${Math.round(100 * d / it.length)}%"></i></span></summary><ul class="hm-cl-l">${it.map((([e, t, a]) => `<li${t ? ' class="done"' : ""}><button type="button" ${a}><span class="hm-cl-k" aria-hidden="true">${t ? "✓" : ""}</span>${l(e)}<span class="vh">${t ? ", done" : ", not done yet"}</span></button></li>`)).join("")}</ul></details></section>` : "";
+ }, hmMonth = () => {
+  // EX10 (13 Dec): "This month" on Home for returning visitors: card-year countdowns for cards whose year is set
+  // (spend left for the fee waiver at the planner's own pace for that card) and rule changes for the banks they hold.
+  if (k.sample || !k.held.some((e => u[e]))) return "";
+  const pace = V && V.current ? Object.fromEntries(V.current.per.map((e => [ e.c.id, e.cnt / 12 ]))) : {}, now = pn();
+  const rows = k.held.map((e => u[e])).filter((e => e && !e.directoryOnly && e.fee && e.waiver && !e.relWaived && !k.ltf[e.id] && k.cy[e.id] && k.cy[e.id].m)).map((e => {
+   const a = k.cy[e.id], r = hn(a.m), d = Math.round((r - now) / 864e5), left = Math.max(0, e.waiver - (+a.spent || 0)), p = pace[e.id] || 0, reach = (+a.spent || 0) + p * d / 30.4, ok = left <= 0 || reach >= e.waiver;
+   return { d, h: `<li><b>${l(e.short)}</b> renews ${l(dn(r))} (${d} days). ${left > 0 ? `${s(left)} left to spend for the fee waiver; ${ok ? "on track at your usual spend" : "short at your usual spend by about " + s(e.waiver - reach)}.` : "Fee waiver reached."}</li>` };
+  })).sort(((e, t) => e.d - t.d)).slice(0, 3);
+  const unset = k.held.map((e => u[e])).filter((e => e && !e.directoryOnly && e.fee && e.waiver && !e.relWaived && !k.ltf[e.id] && !(k.cy[e.id] && k.cy[e.id].m)));
+  const ch = Zt();
+  if (!rows.length && !ch && !unset.length) return "";
+  return `<section class="sheet hm-month" aria-labelledby="hmMoT"><h2 class="h3" id="hmMoT">This month</h2>${rows.length ? `<ul class="pts-b">${rows.map((e => e.h)).join("")}</ul>` : ""}${unset.length ? `<p class="small" style="margin:6px 0 0">${l(unset.slice(0, 2).map((e => e.short)).join(" and "))}: set the card year to count down to the fee waiver. <button class="linkbtn" type="button" data-go="plan" data-gosub="accelerate">Set it</button></p>` : ""}${ch}</section>`;
  }, hmNudge = () => {
   const p = feeCur();
   if (!p) return "";
@@ -4237,7 +4265,8 @@
    const mv = V && V.opts && V.opts.moves && V.opts.moves[0], mvT = mv && mv.g > 500 ? l("swap" === mv.kind ? "Replace " + mv.h.short + " with " + mv.c.short : "Get the " + mv.c.short + " card") : "", nx3 = k.sample ? "" : `<section class="sheet hx-nx" aria-labelledby="hxNxT"><h2 class="h3" id="hxNxT">Your next steps</h2><ol class="wz-tl hx-nx-l">${nb ? `<li class="hx-nx-gain"><b>This month</b><span><strong>Earn ${s(n.gap)} more a year</strong> with a better set of cards${mvT ? ". Start here: " + mvT : ""}. <button class="linkbtn" type="button" data-go="plan" data-gosub="build" data-hmbest>See which ones</button></span></li>` : mvT ? `<li><b>This month</b><span>${mvT}: about +${s(mv.g)} a year. <button class="linkbtn" type="button" data-go="plan" data-gosub="build">See the plan</button></span></li>` : ""}<li><b>Today</b><span>Open Pay before you pay. It tells you which card to use at each shop. <button class="linkbtn" type="button" data-go="pay" data-gosub="merchant">Open Pay</button></span></li><li><b>Any time</b><span>Change your cards or spending in My cards. Your plan updates straight away. <button class="linkbtn" type="button" data-go="cards">Open My cards</button></span></li></ol></section>`;
   // 10 Dec (report H): one quiet link to the rest of VybeMoney, only once a real plan is in (never in the example)
   const vbx = k.sample || !e.length ? "" : `<p class="small hm-vbx">Cards sorted. For the rest of your money (savings, SIPs, insurance), <a href="/vybe-score?utm_source=planner&utm_medium=home" data-vbx>get your free Vybe Score</a> on VybeMoney in about two minutes.</p>`;
-  hmNx = hmProg() + hmNudge() + vmInst() + vmSync() + nx3 + vbx; // R2 (8 Dec): next step and next moves now sit under "Which card for what"
+  hmNx = hmProg() + hmMonth() + hmNudge() + vmInst() + vmSync() + nx3 + vbx;
+  k.sample || !e.length || hlSeen(o); // R2 (8 Dec): next step and next moves now sit under "Which card for what"
   return `<section class="hx" aria-labelledby="hmValT">${ta()}<div class="hx-in"><h2 class="hx-k" id="hmValT">${t ? "Your cards earn you" : k.sample ? "Example: the right cards could earn" : "The right cards could earn you"}</h2>\n    <p class="hx-big num" aria-live="polite"><span class="hm-num" data-to="${Math.round(o)}">${s(o)}</span> <small>a year</small></p>\n    <p class="hx-plain">${k.sample ? "These are sample numbers, not yours. <button class=\"hx-lnk\" type=\"button\" data-sample-exit>Clear the example</button> · " : (e.length ? e.length + (1 === e.length ? " card" : " cards") + " · " : "") + (a > 0 ? s(a) + " a month · " : "") + (d > 0 ? "about " + Math.max(1, Math.round(100 * d)) + "% back, " : "") + "after fees. "}<button class="hx-lnk" type="button" data-hxbrk aria-expanded="false" aria-controls="hxBrk">How it adds up</button>${k.sample ? "" : ' · <a class="hx-lnk" href="#spends">Edit spending</a>'}</p>\n    ${k.sample ? '<p class="hx-ex">Example: a young professional spending ₹85,000 a month</p>' : ""}
     <p class="hx-pv">Points valued ${{ portal: "as vouchers or cashback", accor: "for flights and hotels", both: "for business-class flights", custom: "your way" }[Fe()] || "as vouchers or cashback"}${vmCashAlt(i)}. <button class="hx-lnk" type="button" data-ptsopen>Change</button></p></div>\n    ${i.cards.length ? `<div class="hx-strip" aria-hidden="true">${i.cards.slice(0, 6).map((e => D(e))).join("")}</div>` : ""}</section>\n  ${cta}\n  <div class="hm"><div class="hm-m"><section class="sheet hx-brk" id="hxBrk" hidden><h2 class="h3">What each card gives you</h2>${p}</section>`;
   }()}\n    ${ma("Which card should I use?")}\n    ${function(e) {
@@ -7672,9 +7701,15 @@
    saved: !ri(t) && fe(r) > 0
   }) : s.length ? hi(s, s0.miss) : /\b(get|add|apply|new card|better card|recommend|upgrade|swap|good|earn)\b/.test(t) ? bi(!1) : /\b(point|redeem|transfer|miles|lounge)/.test(t) ? '<p>Your points and how to use them are under Use my points.</p><div class="chips" style="margin-top:8px"><button class="chip" type="button" data-go="travel" data-gosub="points" data-close>My points</button><button class="chip" type="button" data-go="travel" data-gosub="guide" data-close>Ways to use points</button></div>' : "<p>I'm not sure I understood that.</p>" + rr();
  }
+ // X10 (13 Dec): kill switches. assist.json's "off" list ("rupi", "fares", "apply") is read once a visit, with no cache,
+ // so one edited file turns a feature off for everyone within a minute of the deploy.
+ window.VM_OFF = new Set;
+ const vmFlags = () => vmFlags.p || (vmFlags.p = fetch("assist.json", { cache: "no-store" }).then((e => e.ok ? e.json() : null)).then((e => (e && Array.isArray(e.off) && e.off.forEach((x => window.VM_OFF.add(String(x)))), document.documentElement.classList.toggle("vm-norupi", window.VM_OFF.has("rupi")), e))).catch((() => null)));
+ setTimeout(vmFlags, 1200);
  async function br() {
   if (null !== di.ai) return di.ai;
   di.ai = !1;
+  if (await vmFlags(), window.VM_OFF.has("rupi")) return di.ai;
   try {
    const e = await fetch("assist.json", {
     cache: "no-store"
@@ -8136,12 +8171,12 @@
         categories: CATS.map((e => [ e.id, e.name ]))
        })
       });
-      if (429 === t.status) return ui("bot", "<p>The free AI is busy right now, so here is what the planner itself can tell you:</p>" + mr(e)), 
+      if (429 === t.status) return track("rupi_error", { surface: "busy" }), ui("bot", "<p>The free AI is busy right now, so here is what the planner itself can tell you:</p>" + mr(e)), 
       !0;
       if (!t.ok) throw new Error("http " + t.status);
       s = await t.json();
      } catch (a) {
-      return !!t && (ui("bot", "<p>The AI is slow right now. Here is what the planner says:</p>" + mr(e)), 
+      return track("rupi_error", { surface: t ? "http" : "network" }), !!t && (ui("bot", "<p>The AI is slow right now. Here is what the planner says:</p>" + mr(e)), 
       !0);
      } finally {
       clearTimeout(i);
@@ -9117,9 +9152,12 @@
    if (!/(^|\.)vybemoney\.co\.in$/.test(location.hostname) || !window.VM_EVENTS) return;
    const P = {};
    p && [ "card_id", "surface", "mode", "rank" ].forEach((k => { const v = null == p[k] ? "" : String(p[k]); /^[A-Za-z0-9_-]{1,40}$/.test(v) && (P[k] = v); }));
-   const t = "vm-ev-" + e + (P.card_id ? ":" + P.card_id : "");
-   if (sessionStorage.getItem(t)) return;
-   sessionStorage.setItem(t, "1");
+   // AN2 (13 Dec): repeats count. A few names stay once a visit; the rest go to Google Analytics every time (up to 30 a
+   // visit per name), while the database beacon still sends each name once a visit.
+   const t = "vm-ev-" + e + (P.card_id ? ":" + P.card_id : ""), once = /^(first_visit|orient_seen|setup_start|results_seen|js_error|js_reject|example)$/.test(e), c = +sessionStorage.getItem(t) || 0;
+   if (c && once || c >= 30) return;
+   sessionStorage.setItem(t, String(c + 1));
+   if (c) return void ("function" == typeof window.gtag && window.gtag("event", "vm_" + String(e).slice(0, 32), P));
    const a = JSON.stringify({
     action: "event",
     name: String(e).slice(0, 32)
@@ -9141,7 +9179,7 @@
  }, Io = new Map;
  async function jo(e) {
   let t;
-  e && "search" === e.action && track("fare_search");
+  if (e && "search" === e.action && track("fare_search"), await vmFlags(), window.VM_OFF.has("fares")) throw new Error("Live fares are paused for a short while. The trip guide still shows typical fares and points prices.");
   const a = "function" == typeof AbortController ? new AbortController : null, s = a ? setTimeout((() => a.abort()), 25e3) : 0;
   try {
    t = await fetch(Eo, {
@@ -10050,7 +10088,7 @@
   S(), Cl(), wzOneNote = "";
  }
  function El(t, noIntro) {
-  xl = t || 0, 0 === xl && !k.onb && !k.held.length && !noIntro && (xl = -1), track("setup_start"), e("#wizIn").innerHTML = Ml(), e("#wizIn").classList.toggle("wz-p", -1 === xl), vt("wizDlg");
+  xl = t || 0, 0 === xl && !k.onb && !k.held.length && !noIntro && (xl = -1), track("setup_start"), wzFin = 0, e("#wizIn").innerHTML = Ml(), e("#wizIn").classList.toggle("wz-p", -1 === xl), vt("wizDlg");
  }
  // AUD1 (12 Dec): while someone is on the points step, the plan search for their current answers starts in the
  // background, so "Show my plan" usually finds it already worked out (or well under way) instead of starting from zero
@@ -10107,7 +10145,7 @@
   requestAnimationFrame(go);
  }
  function Tl() {
-  track("setup_done"), k.onb = !0, yt(e("#wizDlg")), k.coach || setTimeout((() => Ir()), 1600), 
+  track("setup_done"), wzFin = 1, k.onb = !0, yt(e("#wizDlg")), k.coach || setTimeout((() => Ir()), 1600), 
   Ae.clear(), Me = "", Ee();
   for (const e in K) K[e] = !0;
   K.home = K.spends = !0, S(), ue((() => nt("home", null, {
@@ -10253,6 +10291,7 @@
     }
    }
   })), e("#wizDlg").addEventListener("close", (() => {
+   wzFin || track("wizard_abandoned_step", { surface: "step_" + String(xl).replace("-", "intro") }), wzFin = 1;
    k.onb || (k.onb = !0, S());
   }));
  }
@@ -10873,7 +10912,7 @@
    if (c) return void El(+c.dataset.wizardStep);
    if (a.target.closest("[data-wz-demo]")) return void ps("Example", (() => {
     k.preset = "young", k.spend = Object.assign({}, PRESETS.young.s), k.sample = 1, sampleOn(), 
-    k.onb = !0, track("example"), Ae.clear(), Me = "", Ee();
+    k.onb = !0, track("example"), setTimeout((() => { V && V.best || track("example_timeout"); }), 8e3), Ae.clear(), Me = "", Ee();
     for (const e in K) K[e] = !0;
     S(), ue((() => nt("home", null, {
      top: !0

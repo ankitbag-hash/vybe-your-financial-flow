@@ -4,7 +4,7 @@
 const fs = require('fs'), path = require('path');
 const [, , srcFile, outDir] = process.argv;
 const src = fs.readFileSync(srcFile, 'utf8');
-const { ENG, CARDS, CATS, CUR, TG, REF } = new Function('const VM_TODAY="' + new Date().toISOString().slice(0, 10) + '";' + src + ';return {ENG,CARDS,CATS,CUR,TG,REF};')();
+const { ENG, CARDS, CATS, CUR, TG, REF, PRESETS } = new Function('const VM_TODAY="' + new Date().toISOString().slice(0, 10) + '";' + src + ';return {ENG,CARDS,CATS,CUR,TG,REF,PRESETS};')();
 const st = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'suite', 'runtime.json'))).state;
 st.pv = {}; for (const c in CUR) st.pv[c] = CUR[c].simple; // the bank's own portal or catalogue value
 st.opts = {}; st.gates = Object.assign({}, st.gates); st.merchant = null;
@@ -71,10 +71,24 @@ for (const c of CARDS) {
   const lead = rows[0] && rows[0].k.id;
   const alike = lead ? live.filter(x => x.id !== c.id && x.bank !== c.bank && x.status !== 'paused' && bestOf[x.id][0] && bestOf[x.id][0].k.id === lead).sort((a, b) => bestOf[b.id][0].v - bestOf[a.id][0].v).slice(0, 4) : [];
   const lnk = x => `<li><a href="${BASE + x.id}">${esc(x.name)}</a></li>`;
-  const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+  // SE1 (13 Dec): fuller pages. A worked example on the planner's own sample profile, the fee break-even, what a point is
+  // worth, and three plain questions (also as FAQ data). Every figure comes from the engine and the card record.
+  const yr = (() => { try { const s = Object.assign({}, st, { spend: Object.assign({}, PRESETS.young.s), portalOk: false }); const p = ENG.spendPlan(s, Object.fromEntries(CATS.map(k => [k.id, c.id]))); let m = 0; for (const k in p.by) m += p.by[k].lines.reduce((a, l) => a + l.val, 0); return 12 * m; } catch (e) { return 0; } })();
+  const feeY = c.relWaived ? 0 : 1.18 * (+c.fee || 0), waived = c.waiver && 12 * 85000 >= c.waiver, netY = yr - (waived ? 0 : feeY);
+  const be = feeY > 0 && baseR > 0 ? feeY / baseR / 12 : 0;
+  const example = yr > 0 ? `<h2>What it could earn</h2><p>On the planner's sample profile, a young professional spending ₹85,000 a month on everyday spends with no rent (groceries, food delivery, online shopping, flights and hotels, bills, fuel and UPI), putting everything on the ${esc(c.name)} would earn about <b>${R(yr)} a year</b> at ${esc(c.bank)}'s own point value${feeY > 0 ? (waived ? `. That spend also clears the ${L(c.waiver)} fee waiver, so the ${R(feeY)} fee (with GST) is not charged` : `, or about <b>${R(netY)}</b> after the ${R(feeY)} annual fee with GST`) : ''}. That is ${pct(yr / (12 * 85000))} of the spend. Most people do better splitting spends across two or three cards; the planner works out the mix for your own spending.</p>${be > 0 ? `<p>At its everyday rate of ${pct(baseR)}, the card needs about ${R(Math.round(be / 100) * 100)} a month of ordinary spend just to earn back its fee${c.waiver ? `, unless you reach the ${L(c.waiver)} waiver` : ''}.</p>` : ''}` : '';
+  const ptsTxt = pv ? `<h2>What a point is worth</h2><p>${esc(pv.label)} are valued here at ₹${pv.simple} each, the bank's own catalogue or portal value. ${pv.savvy && pv.savvy > pv.simple ? `Moved to airline or hotel partners they can be worth about ₹${pv.savvy}${pv.max && pv.max > pv.savvy ? ' and up to ₹' + pv.max + ' for premium-cabin flights' : ''}.` : ''} ${pv.how ? esc(String(pv.how).replace(/\.$/, '')) + '.' : ''}</p>` : '';
+  const faq = [[`What is the annual fee of the ${c.name}?`, `${fee}${c.waiver ? `, waived if you spend ${L(c.waiver)} or more in a card year` : ''}${jf && jf !== +c.fee ? `. The joining fee is ${R(jf)} + GST` : ''}.`],
+    [`What is the forex markup on the ${c.name}?`, fx === 'Not stated' ? `${c.bank} does not state it on the card's page; check the card's terms before you travel.` : fx === 'None' ? 'There is no forex markup on foreign-currency spends.' : `${fx} on foreign-currency spends.`],
+    rows.length ? [`Where does the ${c.name} earn the most?`, `${rows.slice(0, 3).map(x => catTxt(x.k) + ' at about ' + pct(x.v)).join('; ')}, valued at ${c.bank}'s own point value.`] : null].filter(Boolean);
+  const faqH = `<h2>Questions people ask</h2>${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}`;
+  const ldCard = { '@context': 'https://schema.org', '@type': 'CreditCard', name: c.name, url: SITE + url, provider: { '@type': 'BankOrCreditUnion', name: c.bank }, feesAndCommissionsSpecification: `Annual fee: ${fee}${c.waiver ? '; waived at ' + L(c.waiver) + ' spend a year' : ''}. Forex markup: ${fx}.`, ...(img.has(c.id + '.webp') ? { image: SITE + '/creditcardplanner/cards/' + c.id + '.webp' } : {}) };
+  const ldFaq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+  const ldCrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Card planner', item: SITE + '/creditcardplanner/' },
     { '@type': 'ListItem', position: 2, name: 'All cards', item: SITE + BASE },
     { '@type': 'ListItem', position: 3, name: c.name, item: SITE + url }] };
+  const ld = [ldCrumb, ldCard, ldFaq];
   if (c.checked) lastmod[url] = String(c.checked).slice(0, 10);
   const body = `<nav><a href="/creditcardplanner/">Card planner</a> · <a href="${BASE}">All cards</a></nav>
 <h1>${esc(c.name)}</h1><p class="bank">${esc(c.bank)}${c.status === 'paused' ? ' · closed to new applicants' : ''}</p>
@@ -83,12 +97,15 @@ ${img.has(c.id + '.webp') ? `<img class="art" src="/creditcardplanner/cards/${c.
 ${suits ? `<h2>Who it suits</h2><p>${esc(suits)}</p>` : ''}
 <h2>First year</h2><p>${jf ? 'Joining fee ' + R(jf) + ' + GST' + (c.fee && jf !== +c.fee ? ' (' + R(c.fee) + ' from the second year)' : '') + '.' : 'No joining fee.'} ${w ? 'Welcome: ' + esc(w.d) + (wv > 0 && !w.uc ? ', worth about ' + R(wv) + (w.pts ? ' at the bank’s own redemption value' : '') : '') + '.' : jf ? 'No welcome benefit recorded; check the bank’s current offer.' : ''}</p>
 <h2>Where it pays most</h2>${rows.length ? `<table><thead><tr><th>Spend</th><th>How it earns</th><th class="v">Back</th></tr></thead><tbody>${rows.slice(0, 8).map(x => `<tr><td>${esc(x.k.name)}</td><td>${esc(x.r.via || '')}</td><td class="v">${pct(x.v)}</td></tr>`).join('')}</tbody></table><p class="small">Value back per rupee at the bank's own portal or catalogue value, before caps and fees. Caps, exclusions and the fee change the real figure; the planner works them out for your spends.</p>` : '<p>No category earns at the default point value.</p>'}
+${example}
+${ptsTxt}
 ${(c.ms || []).length ? `<h2>Milestones</h2><ul>${c.ms.map(m => `<li>${esc(m.label)}</li>`).join('')}</ul>` : ''}
 ${c.perks ? `<h2>Good to know</h2><p>${esc(c.perks)}</p>` : ''}
 ${(c.notes || []).length ? `<ul>${c.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
 <p class="small">${c.source ? `Source: <a href="${esc(c.source)}" rel="noopener">the issuer's page or terms</a>${c.checked ? ', checked on ' + dateTxt(c.checked) : ''}. ` : ''}Terms change often; confirm with ${esc(c.bank)} before you apply. Partner links elsewhere on VybeMoney never change a ranking. <a href="mailto:contact@vybemoney.co.in?subject=${encodeURIComponent('Wrong figure: ' + c.name)}">Spotted a wrong figure? Tell us</a>.</p>
 ${c.status === 'open' && REF[c.id] ? `<p><a class="cta" href="${esc(REF[c.id])}" rel="sponsored noopener" target="_blank" data-apply="${c.id}">Apply on ${esc(c.bank)}'s site</a></p><p class="small">Goes through our referral partner EarnKaro (CashKaro), which may pay us a fee. It never changes a ranking.</p>` : ''}
-<p><a class="cta ghost" href="/creditcardplanner/" data-try="${c.id}">See what it earns on your spends</a></p>
+<p><a class="cta ghost" href="/creditcardplanner/#try.${c.id}" data-try="${c.id}">See what it earns on your spends</a></p>
+${faqH}
 ${alike.length ? `<h2>Other cards that lead on ${esc(catTxt(rows[0].k))}</h2><ul class="list">${alike.map(lnk).join('')}</ul>` : ''}
 ${sameBank.length ? `<h2>More ${esc(c.bank)} cards</h2><ul class="list">${sameBank.map(lnk).join('')}</ul>` : ''}`;
   fs.writeFileSync(path.join(outDir, c.id + '.html'), page(title, desc, url, body, ld));
