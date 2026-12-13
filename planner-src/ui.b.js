@@ -222,7 +222,7 @@
   use: "portal",
   pvTouched: 0,
   accorOff: !1,
-  accent: "",
+  accent: "emerald", // OQ21 (13 Dec): new visitors start on Emerald to match the main site; a saved choice (even Gold) is kept
   coach: 0,
   whyHide: 0,
   bal: {},
@@ -989,7 +989,15 @@
     de();
    } catch (x) {}
   }));
+  // AUD1/EX1 (13 Dec): the first search of a visit has nothing to show while the server works (2-5 s). A quick search
+  // (about a third of the time) answers first; the full search then refines the page in place, as a spend change does.
+  let full = !1;
+  !hit && !quiet && !lastF && "function" == typeof window.VM_SEARCH && window.VM_SEARCH(a, 0, 1).then((fs => {
+   !fs || full || t !== pe || lastF || (lastF = fs, lastFIn = fIn(a), ce = fs, document.body.classList.remove("busy"), document.body.classList.add("refining"), track("plan_fast"),
+   requestAnimationFrame((() => { try { t === pe && !full && de(); } catch (x) {} t === pe && ueFlush(); })));
+  })).catch((() => {}));
   (hit ? Promise.resolve(hit) : le(a)).then((s => {
+   full = !0;
    if (quiet && s && lastF && t === pe && JSON.stringify(s) === JSON.stringify(lastF)) {
     // a quiet refresh that changed nothing: keep the page as it is
     return !hit && fk && (fPut(fk, s), sPut(fSig(a), s)), document.body.classList.remove("busy", "refining"), void ueFlush();

@@ -325,7 +325,9 @@ export function seedKey(ENG: any, cfg: Record<string, unknown>): string {
   const dk = ENG && typeof ENG.datedKey === "function" ? ENG.datedKey() : "";
   return ds!.version + (dk ? "#" + dk : "") + "|" + stableJson(cfg);
 }
-export async function search(db: Db | null, cfg: Record<string, unknown>) {
+// AUD1 (13 Dec): a quick first pass for a visitor's first plan (about a third of the time; the full search follows)
+const FAST = { keep: 15, beam: 15, push: 4, refine: 0, iters: 1, evals: 10, hard: 3000, ms: 1500, top: 15 };
+export async function search(db: Db | null, cfg: Record<string, unknown>, fast = false) {
   const ENG = await getEngine(db);
   // results for fixed set-ups every new visitor sends (first load, the example), worked out at build time
   const sk = seedKey(ENG, cfg);
@@ -333,6 +335,15 @@ export async function search(db: Db | null, cfg: Record<string, unknown>) {
   if (seeded) return seeded;
   const key = h(sk, 32);
   if (cache.has(key)) { const v = cache.get(key); cache.delete(key); cache.set(key, v); return v; }
+  if (fast) {
+    const fk = "f:" + key;
+    if (cache.has(fk)) return cache.get(fk);
+    const fw = Object.assign({}, FAST);
+    const ff = ENG.search(Object.assign(JSON.parse(JSON.stringify(cfg)), { __w: fw }));
+    const fo: Record<string, unknown> = { sList: ff.sList, aList: ff.aList, fast: true };
+    cache.set(fk, fo);
+    return fo;
+  }
   const w = Object.assign({}, WIDE);
   const f = ENG.search(Object.assign(JSON.parse(JSON.stringify(cfg)), { __w: w }));
   const out: Record<string, unknown> = { sList: f.sList, aList: f.aList };

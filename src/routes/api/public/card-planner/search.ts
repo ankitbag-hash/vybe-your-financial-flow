@@ -19,7 +19,7 @@ export const Route = createFileRoute("/api/public/card-planner/search")({
           const db = await P.serverDb();
           if (!(await P.rateOk(db, "cp:q:" + P.ipKey(request), 3600, 900))) return P.json({ error: "Too many requests. Please try again later." }, 429);
           const t = Date.now();
-          const f = await P.search(db, cfg);
+          const f = await P.search(db, cfg, !!(body && body.fast));
           return P.json({ f, ms: Date.now() - t });
         } catch (e) {
           console.error("card-planner search", e);

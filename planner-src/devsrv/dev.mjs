@@ -52,7 +52,7 @@ async function handle(req, body) {
     let b; try { b = JSON.parse(body); } catch { return P.json({ error: "Bad request" }, 400); }
     const cfg = P.cleanCfg(b && b.cfg); if (!cfg) return P.json({ error: "Bad request" }, 400);
     if (!(await P.rateOk(mock, "cp:q:" + P.ipKey(R), 3600, 900))) return P.json({ error: "Too many requests" }, 429);
-    const t = Date.now(); const f = await P.search(mock, cfg);
+    const t = Date.now(); const f = await P.search(mock, cfg, !!(b && b.fast));
     return P.json({ f, ms: Date.now() - t });
   }
   if (u.pathname === "/api/public/flight-fares") return new Response(null, { status: 204 });

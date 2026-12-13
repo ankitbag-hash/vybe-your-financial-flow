@@ -39,8 +39,9 @@
   }
   // a search asked for early (while the planner itself downloads), kept for the planner's first identical request
   var early = {};
-  window.VM_SEARCH = function (cfg, pre) {
-    var body = JSON.stringify({ cfg: pick(cfg) });
+  // fast (13 Dec): a quick first answer; the full search follows and refines it
+  window.VM_SEARCH = function (cfg, pre, fast) {
+    var body = JSON.stringify(fast ? { cfg: pick(cfg), fast: 1 } : { cfg: pick(cfg) });
     if (!pre && early[body]) { var q = early[body]; delete early[body]; return q; }
     if (pre) return (early[body] = window.VM_SEARCH(cfg));
     function go(force) {
