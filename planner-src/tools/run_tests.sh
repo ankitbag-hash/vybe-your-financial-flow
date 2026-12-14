@@ -5,8 +5,8 @@
 # Against the live site instead: BASE=https://vybemoney.co.in node tests/cal14_tests.js
 cd "$(dirname "$0")/.." || exit 1
 ENGINE="invariants_tests dec12c_tests golden_releaseA golden_releaseB golden_releaseC golden_releaseD golden_releaseE golden_releaseF golden_releaseF1 golden_releaseF2 golden_releaseH2 golden_releaseH3 golden_releaseOQ2"
-QUICK="run_ui_tests split_tests cal14_tests gem13_tests"
-BROWSER="run_ui_tests dec12_tests dec12b_tests t3_tests r2_tests rh_tests r1_tests account_tests acc_reload_tests seed_tests split_tests t1_tests aud13_tests ux13_tests pb13_tests gem13_tests cal14_tests"
+QUICK="run_ui_tests split_tests cal14_tests gem13_tests prem14_tests"
+BROWSER="run_ui_tests dec12_tests dec12b_tests t3_tests r2_tests rh_tests r1_tests account_tests acc_reload_tests seed_tests split_tests t1_tests aud13_tests ux13_tests pb13_tests gem13_tests cal14_tests prem14_tests"
 case "$1" in
   quick) set -- $ENGINE $QUICK ;;
   all|"") set -- $ENGINE $BROWSER ;;

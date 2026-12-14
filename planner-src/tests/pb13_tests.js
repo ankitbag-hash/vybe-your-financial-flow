@@ -26,7 +26,7 @@ const EMO = /\p{Extended_Pictographic}/u;
  const g = await q.evaluate(() => { const o = document.getElementById('ctyOut'); if (!o) return null; const act = o.querySelector('.cty-act'); return { txt: o.innerText, iso: (o.querySelector('.cty-iso') || {}).textContent, first: act && act.firstElementChild && act.firstElementChild.textContent.trim(), firstCoral: act && act.firstElementChild && !act.firstElementChild.classList.contains('ghost'), vis: act ? [...act.children].filter(e => e.offsetParent).map(e => e.textContent.trim().split('\n')[0]) : [], ins: /Travel insurance/.test(o.innerText) && /Usually only when the ticket|Check your card/i.test(o.innerText), flag: !!o.querySelector('.cty-flag') }; });
  ok('trip guide renders', !!g, g ? g.txt.slice(0, 80) : 'no #ctyOut');
  if (g) {
-  ok('trip guide has no emoji', !EMO.test(g.txt), (g.txt.match(EMO) || [])[0]);
+  ok('trip guide shows colour emoji again (Ankit, 14 Dec)', EMO.test(g.txt), (g.txt.match(EMO) || [])[0]);
   ok('country shows an ISO badge, not a flag', g.iso === 'AE' && !g.flag, g.iso);
   ok('WhatsApp share is the first, solid button', /WhatsApp/.test(g.first || '') && g.firstCoral, g.first);
   ok('action bar shows three items: WhatsApp, PDF, More', g.vis.length === 3 && /PDF/.test(g.vis[1]) && /More/.test(g.vis[2]), g.vis.join(' | '));

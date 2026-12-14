@@ -83,9 +83,9 @@ const ctxWith = async (b, o, vp = { width: 390, height: 844 }) => { const st = O
   await go('#fly', 2000);
   ok('Flights: no "beta" wording', await p.evaluate(() => !/\bbeta\b/i.test(document.querySelector('#v-travel').innerText)));
   await go('#country.sg', 3500);
-  const cty = await p.evaluate(() => { const li = [...document.querySelectorAll('.cty-tiles li')]; const lg = li.find(e => /Lounges abroad/.test(e.textContent)); return { empty: li.filter(e => !e.querySelector('.cty-ti-v') || !e.querySelector('.cty-ti-v').textContent.trim()).length, icon: lg ? (lg.querySelector('svg path') || {}).getAttribute?.('d') || '' : '', stripe: getComputedStyle(document.querySelector('.cty-sum'), '::before').display }; });
+  const cty = await p.evaluate(() => { const li = [...document.querySelectorAll('.cty-tiles li')]; const lg = li.find(e => /Lounges abroad/.test(e.textContent)); return { empty: li.filter(e => !e.querySelector('.cty-ti-v') || !e.querySelector('.cty-ti-v').textContent.trim()).length, icon: lg ? (lg.querySelector('.cty-ti-e') || {}).textContent || '' : '', stripe: getComputedStyle(document.querySelector('.cty-sum'), '::before').display }; });
   ok('Trip guide: no empty tile', cty.empty === 0, cty.empty);
-  ok('Trip guide: lounges use the seat icon, not the car', /^M7 4\.5 8\.5 12H17/.test(cty.icon), cty.icon.slice(0, 40));
+  ok('Trip guide: lounges show the sofa emoji (colour emoji back, 14 Dec .16)', /🛋/.test(cty.icon), cty.icon.slice(0, 40));
   ok('Trip guide: no coloured top stripe', cty.stripe === 'none', cty.stripe);
   // Menu
   await p.evaluate(() => [...document.querySelectorAll('[data-settings]')].find(e => e.offsetParent).click()); await p.waitForTimeout(800);

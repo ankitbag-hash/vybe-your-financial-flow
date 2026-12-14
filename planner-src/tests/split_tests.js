@@ -6,7 +6,7 @@ const R = []; const ok = (id, c, d = '') => { R.push({ id, pass: !!c, detail: St
 (async () => {
  const html = fs.readFileSync('out/index.html', 'utf8');
  ok('SPLIT-1 page has no card data or engine', !/const CARDS|CARDS\s*=\s*\[|const ENG|ENG\s*=\s*\(|"infinia"|progressiveCashback/.test(html), html.length + ' bytes');
-ok('SPLIT-1b page under 346 KB', html.length < 346000, html.length); // 14 Dec (.15): +14 KB raw (about 2 KB gzipped) for launch screen B and the calmer screens' styles; 13 Dec: +6 KB raw for nav polish, side panel and buttons; 9 Dec: +19 KB raw (about 1 KB gzipped) for the phone type scale
+ok('SPLIT-1b page under 352 KB', html.length < 352000, html.length); // 14 Dec (.16): +4 KB raw for the premium first-visit Home and trip guide emoji tiles; 14 Dec (.15): +14 KB raw (about 2 KB gzipped) for launch screen B and the calmer screens' styles; 13 Dec: +6 KB raw for nav polish, side panel and buttons; 9 Dec: +19 KB raw (about 1 KB gzipped) for the phone type scale
  // route checks
  const f = (u, o) => fetch(BASE + u, o);
  ok('SPLIT-2 runtime without pass is refused', (await f('/api/public/card-planner/runtime', { headers: { origin: BASE } })).status === 401);
