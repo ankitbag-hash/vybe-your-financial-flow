@@ -16,13 +16,19 @@ GitHub repo  ankitbag-hash/vybe-your-financial-flow   (branch main = what is liv
    ├── every push to main ──► Netlify builds and publishes vybemoney.co.in   (costs one Netlify build credit)
    │
    └── also syncs both ways with Lovable (project "Your Financial Vybe")
-          Lovable's own copy lives at vybe-your-financial-flow.lovable.app. It is a backup address only:
-          its planner page forwards visitors to vybemoney.co.in, and its planner server calls answer
-          "Use vybemoney.co.in" (status 421). Nobody uses it.
+          Lovable publishes its own copy at vybe-your-financial-flow.lovable.app, but only when you press
+          Publish in Lovable. That host is in live use: it runs Rupi (the planner's chat, via
+          public/creditcardplanner/assist.json), Coach and Ask (src/lib/ai-host.ts) and the monthly email
+          hook, because the AI gateway key and the Lovable Cloud database live there. Its planner page
+          forwards visitors to vybemoney.co.in, and its planner data routes answer "Use vybemoney.co.in" (421).
 ```
 
 - **Hosting:** Netlify, site id `4b373c52-7dbd-4fb0-ade6-cb02f745e487`, team on the Pro plan. Build command `bun run build`, output `dist` (see `netlify.toml`).
-- **Database and sign-in:** Supabase (managed through Lovable Cloud). Never delete the Supabase project.
+- **Databases:** two Supabase projects. Never delete either.
+  - Lovable Cloud's Supabase (managed in Lovable): sign-in accounts, signed-in users' saved plans (`card_planner_state`, `planner_state`), Ask threads, score history, email opt-ins, and the monthly email job (1st of the month, 08:30 IST).
+  - The owner's own Supabase (Mumbai, reached by Netlify through `VM_SHARED_DB_URL` and `VM_SHARED_DB_KEY`): the live card data (`card_planner_data`, the active version plus 4 recent ones), rate limits and usage counts. If it is unreachable, the server falls back to the card data built into the site.
+- **AI:** Rupi uses Google Gemini, with Groq or Claude as backups. Coach and Ask use the Lovable AI gateway. Other services: Ignav (live fares), Travelpayouts (booking links), Resend (monthly email; its domain is not verified yet), Google Analytics 4, Google Workspace (mail), Google Search Console.
+- **A picture of all of this:** the whiteboard "VybeMoney system map" in the owner's Claude account.
 - **Domain:** vybemoney.co.in at GoDaddy. Email runs on Google Workspace. Do not touch DNS or MX records without the owner's yes.
 
 ## 2. What is in the repo
