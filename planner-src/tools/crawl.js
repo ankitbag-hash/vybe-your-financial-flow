@@ -1,4 +1,4 @@
-const { chromium } = require(require.resolve('playwright', { paths: ['/home/claude/b'] }));
+const { chromium } = require('playwright');
 const U=process.env.U||'http://localhost:8790/creditcardplanner/';
 const WIDTHS=(process.env.WS||'320,390').split(',').map(Number);
 const WAL={held:['infinia','premier','epm','amexmrcc','tataneu','marriott','travelone','amexplat','swiggyornge','timesblack','amazonpay','idfcselect','myzone'],use:'accor',spend:{dining:20000,flights:40000,hotels:30000,online:50000,offline:60000,grocery:20000,utilities:10000,fuel:5000,upi:7000,insurance:10250,rent:30000,intl:15000},bal:{hdfc:150000,hsbc:40000}};

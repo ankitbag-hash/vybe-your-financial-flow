@@ -1,4 +1,4 @@
-const { chromium } = require(require.resolve('playwright', { paths: ['/home/claude/b'] }));
+const { chromium } = require('playwright');
 const U=process.env.U||'http://localhost:8790/creditcardplanner/';
 const THEME=process.env.TH||'light', OUT='/tmp/da/'+THEME+'/';
 require('fs').mkdirSync(OUT,{recursive:true});

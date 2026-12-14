@@ -27,22 +27,26 @@ Edit the files here, rebuild, then copy the built files into the app. Do not edi
 | `tools/` | Tap-through crawl, onboarding walk-through, screenshot and card-image scripts |
 | `PRODUCT.md` | Product notes |
 
-## Build and test (as used so far)
+## Set up, build and test
 
-The scripts assume the working copy is at `/home/claude/b`, with `acorn`, `js-beautify` and `playwright` installed in `node_modules`.
+The full guide for any AI tool or developer is `../docs/AI-HANDOVER.md`. Run these commands from the repo root:
 
-1. `bash split/build_all.sh`
-2. `bash tools/restart.sh` (local server on port 8790)
-3. `PORT=8790 SRCFILE=ui.b.js node tests/run_ui_tests.js creditcardplanner/ /tmp/x.json`
-4. `node tests/split_tests.js`, `node tests/account_tests.js`, `node tests/engine_fixed.js`, `node tests/golden_releaseA.js`, `node tests/golden_releaseB.js`, `node tests/golden_releaseC.js`, `node tests/golden_releaseD.js`, `node tests/golden_releaseE.js`, `node tests/golden_releaseF.js`, `node tests/golden_releaseF2.js`, `node tests/golden_releaseH2.js` (first-year view: joining fee and welcome benefit), `node tests/golden_releaseH3.js` (usual payment size, quarterly milestones)
-   Before/after: `node tests/diff_profiles.js <old core.b.js> core.b.js 400` (every move over ₹100 a year must trace to an intended change)
-5. Data: export `out/dataset.json` `data` to a file, then `python3 tests/test_data.py <file>`
-6. `WS=390 node tools/crawl.js` should report no PAGE errors
+1. `bash planner-src/tools/setup.sh`: one time. It installs terser, acorn and playwright, downloads the test browser, and links `planner-src/lovable` to the repo root so the build writes straight into the app.
+2. Edit `core.b.js`, `ui.b.js` or `shell.html`. When card data changes, bump `V=` in `split/build_all.sh`.
+3. `bash planner-src/tools/build.sh`: builds everything and fixes the boot-script hash in the CSP (`tools/csp_fix.py`). `FULL=1` also redraws `og.jpg`.
+4. `bash planner-src/tools/run_tests.sh quick` (about 10 minutes) or `... all` (about 40). It must end with ALL PASSED.
+5. `bash planner-src/tools/restart.sh` starts the local server at http://127.0.0.1:8790/creditcardplanner/. For phone screenshots with a 13-card test wallet, run `cd planner-src && node tools/shots.js dark /tmp/v 390 home cards`.
+6. Extra checks:
+   - Before/after: `node tests/diff_profiles.js <old core.b.js> core.b.js 400`. Every move over ₹100 a year must trace back to an intended change.
+   - Data: export `out/dataset.json`'s `data` to a file, then run `python3 tests/test_data.py <file>`.
+   - Crawl: `WS=390 node tools/crawl.js` (with the server running) should report no PAGE errors.
+   - Live: `BASE=https://vybemoney.co.in node tests/cal14_tests.js`.
+
+`audit/runtime.json` holds the synthetic starting state the tests load. It contains no real person's data.
 
 ## Release flow
 
-Build, then copy the built files listed above into the app (Lovable commits them to this repo), and Netlify publishes the new commit to vybemoney.co.in.
-If the boot script changes, update its CSP hash in `public/_headers` and `src/routes/creditcardplanner.ts`.
+Commit the source and the generated files together, then push to `main`, ideally through a pull request. Netlify publishes the commit to vybemoney.co.in, and Lovable syncs it. Check https://vybemoney.co.in/creditcardplanner/version.json for the new version. To undo, open Netlify → Deploys → last good deploy → Publish deploy.
 
 ## Rules kept so far
 

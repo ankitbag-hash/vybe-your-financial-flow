@@ -20,3 +20,25 @@
 - Resolve assistant provider configuration inside the request handler and return the answering model ID, so Worker secrets load correctly and response timing can be attributed without logging chats.
 - Every new public table or function must state its grants explicitly; anon and authenticated never get TRUNCATE, TRIGGER or REFERENCES.
 - Standalone planner tracking uses its own external analytics script and public Measurement ID tag; preserve this tag across owner releases and allow Google hosts in both planner CSP definitions because React-root tracking never runs on this document.
+
+## Read before changing anything (any AI tool or developer)
+
+The full guide is `docs/AI-HANDOVER.md`. Read it first. The essentials:
+
+- **Two products in one repo.** The main site is a React (TanStack Start) app in `src/`. The credit card planner (vybemoney.co.in/creditcardplanner/) is not React: its source is `planner-src/core.b.js` (card data and engine), `planner-src/ui.b.js` (screens) and `planner-src/shell.html` (page and CSS).
+- **Never hand-edit the planner's generated files:** `public/creditcardplanner/index.html`, `public/creditcardplanner/version.json`, `public/creditcardplanner/card/*.html`, `src/server/card-planner/bundle.server.ts`, `dataset-seed.server.ts`, `search-seed.server.ts`, `src/data/credit-cards-shortlist.ts`, `src/data/card-pages.ts`. Edit `planner-src/` and rebuild.
+- **Planner workflow:** `bash planner-src/tools/setup.sh` (once), edit the source, bump `V=` in `planner-src/split/build_all.sh` when card data changes, `bash planner-src/tools/build.sh`, `bash planner-src/tools/run_tests.sh quick` (must print ALL PASSED), `npx tsc --noEmit -p .`, then commit the source and generated files together.
+- **The build updates the CSP hash** of the planner's boot script (`tools/csp_fix.py`). Without it, the live planner page goes blank.
+- **Every push to `main` costs a Netlify build credit.** Work on a branch, open a pull request, and merge once. Never force-push. Put `[skip netlify]` in commit messages that change only documentation.
+- **Owner's rules** (section 3 of the guide):
+  - rankings never follow referral payouts;
+  - card images only from issuers' sites;
+  - referral links are the owner's own;
+  - brand "VybeMoney", no "Beta";
+  - plum and coral chrome, with green, amber and red only for money meaning;
+  - calm screens with folds, but never fold away a voucher or portal step;
+  - no auto-opening pop-ups;
+  - keep the Google Analytics tag;
+  - no secrets in code or chats;
+  - DNS, MX, Supabase and sign-in changes need the owner's yes.
+- **Undo:** Netlify → Deploys → last good deploy → Publish deploy.

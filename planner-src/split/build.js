@@ -1,5 +1,5 @@
 const fs=require('fs');const {enc}=require('./tag.js');
-const acorn=require('/home/claude/b/node_modules/acorn');
+const acorn=require('acorn');
 const src=fs.readFileSync('core.b.js','utf8');const ast=acorn.parse(src,{ecmaVersion:2022});
 const names=[],fns=[];let eng=null;
 for(const n of ast.body){if(n.type==='VariableDeclaration')for(const d of n.declarations){if(d.id.name==='ENG')eng=src.slice(d.init.start,d.init.end);else names.push(d.id.name);}else if(n.type==='FunctionDeclaration')fns.push(src.slice(n.start,n.end));}

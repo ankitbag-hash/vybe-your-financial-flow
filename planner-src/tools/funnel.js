@@ -1,4 +1,4 @@
-const { chromium } = require(require.resolve('playwright', { paths: ['/home/claude/b'] }));
+const { chromium } = require('playwright');
 const U=process.env.U||'http://localhost:8790/creditcardplanner/';
 (async()=>{const b=await chromium.launch();
 for(const scheme of (process.env.SC||'dark,light').split(',')){

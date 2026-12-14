@@ -1,6 +1,6 @@
 // Splits core.b.js into (1) a JSON dataset of every top-level data constant, as it stands after the bundle has run,
 // and (2) the code: helper functions plus the ENG engine. node split/snapshot.js
-const acorn=require('/home/claude/b/node_modules/acorn');const fs=require('fs');
+const acorn=require('acorn');const fs=require('fs');
 const src=fs.readFileSync('core.b.js','utf8');const ast=acorn.parse(src,{ecmaVersion:2022});
 const dataNames=[],fnSrc=[];let engSrc=null;
 for(const n of ast.body){

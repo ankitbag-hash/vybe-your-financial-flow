@@ -1,6 +1,7 @@
 import sys, json
 from PIL import Image, ImageDraw
-OUT='/home/claude/b/lovable/public/creditcardplanner/cards/'
+import os
+OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','lovable','public','creditcardplanner','cards')+os.sep
 def finish(im, cid, rot=0, round_=True, maxw=640):
     im=im.convert('RGBA')
     if rot: im=im.rotate(rot, expand=True, resample=Image.BICUBIC)

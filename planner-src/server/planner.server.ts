@@ -36,6 +36,17 @@ export const ipKey = (req: Request) => h(clientIp(req) + "|" + (process.env.ASSI
 export const json = (body: unknown, status = 200, extra: Record<string, string> = {}) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": "no-store", ...extra } });
 
+// 14 Dec: Lovable's own copy of the site (*.lovable.app, *.lovableproject.com) cannot run the planner engine, and its
+// page already sends visitors to vybemoney.co.in. Planner calls that reach it get a plain "use the real site" answer
+// instead of trying and failing with a 503, which set off Lovable's error monitor. Visitors are not affected.
+export const REAL_PLANNER = "https://vybemoney.co.in/creditcardplanner/";
+export function elsewhere(req: Request): Response | null {
+  let host = "";
+  try { host = new URL(req.url).hostname; } catch { return null; }
+  if (!/\.(lovable\.app|lovableproject\.com)$/.test(host)) return null;
+  return json({ error: "Use vybemoney.co.in", use: REAL_PLANNER }, 421, { "cache-control": "public, max-age=3600" });
+}
+
 // ---------- visitor pass (HMAC, 30 minutes, tied to the browser's user agent) ----------
 // CARD_PLANNER_PASS_SECRET is set in the host's environment settings (Netlify), never in code.
 function passKey(): Buffer {
@@ -65,8 +76,30 @@ export function checkPass(req: Request): string | null {
 
 // ---------- server database (optional: null when the host has no Supabase variables) ----------
 let warned = false;
+let shared: Db | null = null;
 export async function serverDb(): Promise<Db | null> {
   try {
+    // 11 Dec (OQ24): on Netlify, shared server state (rate limits, usage counts, card data) lives in the owner's own
+    // Supabase project, under its own key names so sign-in and saved plans stay on the main database.
+    const surl = process.env.VM_SHARED_DB_URL, skey = process.env.VM_SHARED_DB_KEY;
+    if (surl && skey) {
+      if (!shared) {
+        const { createClient } = await import("@supabase/supabase-js");
+        shared = createClient(surl, skey, {
+          auth: { persistSession: false, autoRefreshToken: false },
+          global: {
+            fetch: (input: any, init?: any) => {
+              const h = new Headers(init?.headers);
+              h.set("apikey", skey);
+              // new-style secret keys are not bearer tokens
+              if (skey.startsWith("sb_secret_") && h.get("Authorization") === `Bearer ${skey}`) h.delete("Authorization");
+              return fetch(input, { ...init, headers: h });
+            },
+          },
+        }) as unknown as Db;
+      }
+      return shared;
+    }
     if (process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY) {
       const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
       return supabaseAdmin as unknown as Db;
@@ -134,7 +167,13 @@ async function getDataset(db: Db | null): Promise<{ version: string; set: Datase
         // to the database. This build's bundled copy answers at once; the write and activation run in the background.
         const seed = JSON.parse(DATASET_SEED) as Dataset;
         row = { version: DATASET_VERSION, dataset: seed };
-        if (!seeding) {
+        // 11 Dec: on Netlify a function stops when its reply is sent, so a background activation can be cut off after the
+        // write. If this build's data set is already stored, activating it is one small call: do it now.
+        const { data: have } = await db.from("card_planner_data").select("version").eq("version", DATASET_VERSION).maybeSingle();
+        if (have) {
+          const { error: ea } = await db.rpc("card_planner_data_activate", { p_version: DATASET_VERSION });
+          if (ea) console.error("card-planner dataset activate", ea.message);
+        } else if (!seeding) {
           const sha = createHash("sha256").update(DATASET_SEED).digest("hex");
           seeding = (async () => {
             const { error: e1 } = await db.from("card_planner_data").upsert({ version: DATASET_VERSION, dataset: seed, sha256: sha, active: false, note: "build " + BUILD_ID }, { onConflict: "version" });
@@ -184,6 +223,24 @@ async function getEngine(db: Db | null) {
   eng = { version: d.version, ENG };
   return ENG;
 }
+// OQ22 (Ankit, 12 Dec): rule changes for the cards someone holds, for the monthly email. A change in the planner's
+// CHANGES list belongs to a held card when it is from the same bank and names the card, or names none of that bank's cards.
+export async function cardChangesFor(held: string[], fromISO: string, toISO: string): Promise<{ d: string; t: string }[]> {
+  const d = await getDataset(null);
+  const data = hydrate(JSON.parse(d.text));
+  const cards = (data.CARDS || []).filter((c: any) => held.includes(c.id));
+  const out: { d: string; t: string }[] = [];
+  for (const ch of data.CHANGES || []) {
+    if (!ch || ch.d < fromISO || ch.d > toISO) continue;
+    const t = String(ch.t || "");
+    const named = (c: any) => [c.short, c.name].filter(Boolean).flatMap((n: string) => [n, n.replace(c.bank, "").trim()]).some((n: string) => n.length > 3 && t.includes(n));
+    // a change that names none of the bank's cards is about all of them
+    const bankWide = !(data.CARDS || []).some((c: any) => c.bank === ch.bank && named(c));
+    const mine = cards.some((c: any) => c.bank === ch.bank && (bankWide || named(c)));
+    if (mine && !out.some((o) => o.t === t)) out.push({ d: ch.d, t });
+  }
+  return out.sort((a, b) => a.d.localeCompare(b.d)).slice(0, 8);
+}
 // build-time use only (split/gen_seed.mjs): the engine as loaded from the bundled data set
 export function getEngineForSeed() { return getEngine(null); }
 
@@ -224,7 +281,10 @@ const KEYS = ["elig", "feeCap", "gates", "held", "inc", "jewelBrand", "ltf", "ma
 // On 60 sampled profiles even 60 scorings matched an unlimited search (the first pass does most of the work), and the
 // live server is 3-4x slower than a laptop, so the budget stays small. "hard" is only a safety net and is not cached.
 // Release G: beam 120 → 60 is about 15% faster and matched beam 120 on 180 sampled profiles (beam 40 did not).
-const WIDE = { keep: 60, beam: 60, push: 12, refine: 2, iters: 2, evals: 60, hard: 10000, top: 60 };
+// ms: search time budget on the server (8 Dec): heavy set-ups (many cards held, up to 8 cards) took over 20 s and timed out in browsers
+// AUD1 (12 Dec): refining stops at 3 s (was 6 s). On 21 profiles with the budget scaled to a laptop, the answers were
+// identical to the 6 s budget; the first pass does nearly all the work.
+const WIDE = { keep: 60, beam: 60, push: 12, refine: 2, iters: 2, evals: 60, hard: 7000, ms: 3000, top: 60 };
 const cache = new Map<string, unknown>();
 // Every value is rebuilt from known shapes: primitives, or flat maps of primitives with plain keys.
 // Unknown keys, prototype keys, long strings and nested objects are dropped.
@@ -276,7 +336,9 @@ export function seedKey(ENG: any, cfg: Record<string, unknown>): string {
   const dk = ENG && typeof ENG.datedKey === "function" ? ENG.datedKey() : "";
   return ds!.version + (dk ? "#" + dk : "") + "|" + stableJson(cfg);
 }
-export async function search(db: Db | null, cfg: Record<string, unknown>) {
+// AUD1 (13 Dec): a quick first pass for a visitor's first plan (about a third of the time; the full search follows)
+const FAST = { keep: 15, beam: 15, push: 4, refine: 0, iters: 1, evals: 10, hard: 3000, ms: 1500, top: 15 };
+export async function search(db: Db | null, cfg: Record<string, unknown>, fast = false) {
   const ENG = await getEngine(db);
   // results for fixed set-ups every new visitor sends (first load, the example), worked out at build time
   const sk = seedKey(ENG, cfg);
@@ -284,6 +346,15 @@ export async function search(db: Db | null, cfg: Record<string, unknown>) {
   if (seeded) return seeded;
   const key = h(sk, 32);
   if (cache.has(key)) { const v = cache.get(key); cache.delete(key); cache.set(key, v); return v; }
+  if (fast) {
+    const fk = "f:" + key;
+    if (cache.has(fk)) return cache.get(fk);
+    const fw = Object.assign({}, FAST);
+    const ff = ENG.search(Object.assign(JSON.parse(JSON.stringify(cfg)), { __w: fw }));
+    const fo: Record<string, unknown> = { sList: ff.sList, aList: ff.aList, fast: true };
+    cache.set(fk, fo);
+    return fo;
+  }
   const w = Object.assign({}, WIDE);
   const f = ENG.search(Object.assign(JSON.parse(JSON.stringify(cfg)), { __w: w }));
   const out: Record<string, unknown> = { sList: f.sList, aList: f.aList };

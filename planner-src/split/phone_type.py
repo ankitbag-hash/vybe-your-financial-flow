@@ -2,8 +2,8 @@
 """Phones only: a smaller type scale, generated from every font-size in shell.html.
 Re-run after CSS changes: python3 split/phone_type.py  (replaces <style id="phone-type">).
 Inputs keep 16px so iPhones do not zoom when a field is tapped."""
-import re, sys
-P = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/b/shell.html'
+import os, re, sys
+P = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'shell.html')
 src = open(P, encoding='utf8').read()
 src = re.sub(r'<style id="phone-type">.*?</style>\n?', '', src, flags=re.S)
 PHONE = 412  # OnePlus 12 and most Android phones in CSS pixels

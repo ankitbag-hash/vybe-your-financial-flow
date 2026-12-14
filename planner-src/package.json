@@ -1,0 +1,18 @@
+{
+  "name": "vybemoney-card-planner-src",
+  "private": true,
+  "description": "Source, build and tests of the VybeMoney credit card planner. See README.md and ../docs/AI-HANDOVER.md.",
+  "scripts": {
+    "setup": "bash tools/setup.sh",
+    "build": "bash tools/build.sh",
+    "build:full": "FULL=1 bash tools/build.sh",
+    "dev": "bash tools/restart.sh",
+    "test": "bash tools/run_tests.sh quick",
+    "test:all": "bash tools/run_tests.sh all"
+  },
+  "dependencies": {
+    "acorn": "^8.15.0",
+    "playwright": "1.63.0",
+    "terser": "^5.51.4"
+  }
+}
