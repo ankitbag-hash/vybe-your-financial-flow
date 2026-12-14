@@ -7,6 +7,7 @@ export const Route = createFileRoute("/api/public/card-planner/search")({
     handlers: {
       POST: async ({ request }) => {
         const P = await import("@/server/card-planner/planner.server");
+        const away = P.elsewhere(request); if (away) return away;
         if (!P.originOk(request)) return P.json({ error: "Not allowed" }, 403);
         try {
           if (!P.checkPass(request)) return P.json({ error: "Pass expired" }, 401);

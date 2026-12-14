@@ -14,7 +14,8 @@ const ctxWith = async (b, o, vp = { width: 390, height: 844 }) => { const st = O
   await p.addInitScript(() => { window.__op = 0; const f = () => { const s = document.getElementById('vmSplash'); s && (window.__op = Math.max(window.__op, +getComputedStyle(s).opacity)); window.__stop || requestAnimationFrame(f); }; requestAnimationFrame(f); });
   await p.goto(P); await p.waitForTimeout(4000);
   const sp = await p.evaluate(() => ({ op: window.__op, there: !!document.getElementById('vmSplash') }));
-  ok('launch screen: a fast start never shows it, and it is removed', sp.op < .05 && !sp.there, JSON.stringify(sp));
+  // a cold start over the network can pass 250 ms (then it shows while loading); a local start never does
+  ok('launch screen: removed once the planner draws; a fast local start never shows it', !sp.there && (!/127\.0\.0\.1/.test(BASE) || sp.op < .05), JSON.stringify(sp));
   const shell = await (await c.request.get(P)).text();
   ok('launch screen: card fan with a flight arc, the mark above the fan, no minimum time', /class="vs-mk"[\s\S]*class="vs-sky"[\s\S]*class="vs-fan"/.test(shell) && (shell.match(/class="vs-c"/g) || []).length === 3 && /vsIn \.2s ease \.25s/.test(shell));
   const lh = await p.evaluate(() => { const t = [...document.querySelectorAll('.hm-cta-s')].find(e => e.offsetParent); const bar = document.querySelector('.tabbar'); return t && bar ? [Math.round(t.getBoundingClientRect().bottom), Math.round(bar.getBoundingClientRect().top)] : null; });

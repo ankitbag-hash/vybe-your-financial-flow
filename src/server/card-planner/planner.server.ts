@@ -36,6 +36,17 @@ export const ipKey = (req: Request) => h(clientIp(req) + "|" + (process.env.ASSI
 export const json = (body: unknown, status = 200, extra: Record<string, string> = {}) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": "no-store", ...extra } });
 
+// 14 Dec: Lovable's own copy of the site (*.lovable.app, *.lovableproject.com) cannot run the planner engine, and its
+// page already sends visitors to vybemoney.co.in. Planner calls that reach it get a plain "use the real site" answer
+// instead of trying and failing with a 503, which set off Lovable's error monitor. Visitors are not affected.
+export const REAL_PLANNER = "https://vybemoney.co.in/creditcardplanner/";
+export function elsewhere(req: Request): Response | null {
+  let host = "";
+  try { host = new URL(req.url).hostname; } catch { return null; }
+  if (!/\.(lovable\.app|lovableproject\.com)$/.test(host)) return null;
+  return json({ error: "Use vybemoney.co.in", use: REAL_PLANNER }, 421, { "cache-control": "public, max-age=3600" });
+}
+
 // ---------- visitor pass (HMAC, 30 minutes, tied to the browser's user agent) ----------
 // CARD_PLANNER_PASS_SECRET is set in the host's environment settings (Netlify), never in code.
 function passKey(): Buffer {
