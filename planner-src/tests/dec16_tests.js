@@ -44,7 +44,7 @@ const R = []; const ok = (id, c, d = '') => { R.push(!!c); console.log((c ? 'PAS
       cur: !!document.querySelector('.cty-mon li.cur'), body: document.getElementById('ctyOut').innerText,
       groups: [...document.querySelectorAll('select[data-cty="c"] optgroup')].map(x => x.label)
     }));
-    ok('Tanzania: the visa tile adds the entry insurance (₹8,400 in all)', /₹3,900 entry insurance/.test(g.tile) && /₹8,400 in all/.test(g.tile), g.tile);
+    ok('Tanzania: the visa tile adds the entry insurance', /₹4,500 a person \+ ₹3,900 entry insurance/.test(g.tile), g.tile);
     ok("Tanzania: Don't miss names the one-policy insurance and yellow fever", /one policy covers the mainland and Zanzibar/.test(g.al) && /12 hours or more/.test(g.al), g.al);
     ok('Tanzania: visa notes say 12 hours or more, not more than 12', /12 hours or more/.test(g.body) && !/more than 12 hours/.test(g.body));
     ok('month strip: 12 months with this month marked', g.mon === 12 && g.cur);

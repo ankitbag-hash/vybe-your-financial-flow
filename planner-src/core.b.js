@@ -11480,14 +11480,14 @@ VPLAT.sb = {
 
 const ABROAD_CASH = [ {
  id: "idfc",
- name: "IDFC FIRST credit card at an ATM",
+ name: "IDFC FIRST Mayura or Power+ at an ATM",
  per: 199,
  gst: 1,
  pct: 0,
  min: 0,
  mark: 0,
  int: 0,
- note: "₹199 + GST a withdrawal. IDFC says Mayura (up to 45 days) and FIRST Power+ (until the due date) charge no interest on cash withdrawals; its other pages differ, so on any other IDFC FIRST card check your card's terms and assume interest from the day you withdraw. IDFC FIRST removed forex markup on all its credit cards in September 2026; it has not said in writing whether that covers ATM cash, so check before you rely on it.",
+ note: "₹199 + GST a withdrawal. No interest: Mayura for up to 45 days, FIRST Power+ until the due date. Other IDFC FIRST cards: check the terms; assume interest from day one. Zero forex markup since September 2026; IDFC has not said whether it covers ATM cash.",
  src: "https://www.idfcfirst.bank.in/finfirst-blogs/credit-card/credit-card-cash-withdrawal-concept"
 }, {
  id: "niyo",
@@ -12477,6 +12477,10 @@ const AWARD_CHANGE = [ [ "Air India", "Maharaja Club", /Maharaja/, "25% of the p
  AT: "Royal Air Maroc",
  FJ: "Fiji Airways"
 }, AVIOS_SRC = "https://www.qatarairways.com/", AIRPORT_NAMES = {
+ JRO: "Kilimanjaro",
+ ZNZ: "Zanzibar",
+ DAR: "Dar es Salaam",
+ KTI: "Phnom Penh",
  YVR: "Vancouver",
  YYZ: "Toronto",
  FRA: "Frankfurt",
