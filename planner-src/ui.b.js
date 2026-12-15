@@ -3669,7 +3669,7 @@
  function ctyWhere(C, S) {
   if (!C.cities) return "";
   const P = ctyPlan(C, S), n = P.reduce(((s, p) => s + p[1]), 0);
-  return `<div class="sheet">${ctyH("🗺️", `Where to go in ${l(C.n)}`)}<ul class="tp-h" style="margin-top:8px">${C.cities.map((([n, w]) => `<li><b>${l(n)}</b>: ${l(w)}</li>`)).join("")}</ul>${ctyH("🗓️", `A ${n}-night plan`, 1)}<ol class="tp-s" style="margin-top:4px">${P.map((([c, m]) => `<li><b>${l(c)}</b>: ${m} ${1 === m ? "night" : "nights"}</li>`)).join("")}</ol><p class="small" style="margin:4px 0 0;color:var(--ink-3)">A starting split at a relaxed pace, about two nights or more a stop. Change the nights in Trip budget to resize it${C.cities.length > P.length ? `; more nights add ${l(C.cities.slice(P.length).map((c => c[0])).join(", "))}` : ""}.</p>${ctyH("🚆", "Getting between cities", 1)}<p class="small" style="margin-top:4px">${l(C.dom)}</p></div>`;
+  return `<div class="sheet">${ctyH("🗺️", `Where to go in ${l(C.n)}`)}<ul class="tp-h" style="margin-top:8px">${C.cities.map((([n, w]) => `<li><b>${l(n)}</b>: ${l(w)}</li>`)).join("")}</ul>${ctyH("🗓️", `A ${n}-night plan`, 1)}<ol class="tp-s" style="margin-top:4px">${P.map((([c, m]) => `<li><b>${l(c)}</b>: ${m} ${1 === m ? "night" : "nights"}</li>`)).join("")}</ol><p class="small" style="margin:4px 0 0;color:var(--ink-3)">A starting split at a relaxed pace, about two nights or more a stop. Change the nights at the top to resize it${C.cities.length > P.length ? `; more nights add ${l(C.cities.slice(P.length).map((c => c[0])).join(", "))}` : ""}.</p>${ctyH("🚆", "Getting between cities", 1)}<p class="small" style="margin-top:4px">${l(C.dom)}</p></div>`;
  }
  function ctyLocal(C) {
   if (!C.lang) return "";
@@ -3697,6 +3697,17 @@
   ${ctyH("💡", "Tips", 1)}<ul class="tp-h" style="margin-top:4px"><li>Install the eSIM at home on Wi-Fi and switch it on when you land; most plans start counting days when they first connect.</li><li>Keep your Indian SIM in the phone with data roaming off, so bank OTPs still reach you. Ask your operator what incoming SMS cost while roaming.</li><li>Free plans are small: 1 GB lasts a day or two of maps and messaging, not video. Download offline maps before you go.</li><li>Your phone must be unlocked and support eSIM. Most phones from the last few years do.</li></ul>
   <p class="small" style="margin:8px 0 0;color:var(--ink-3)">${tpConf("Medium")} Offer terms checked on Visa's, Travelgoogoo's and the Visa forex SIM pages on 13 Dec 2026. Providers change plans and country lists without notice; check in the app before you travel.</p></div>`;
  }
+ // 16 Dec (Ankit: more on money): what the trip's flights, hotel and spending abroad earn back on the cards you hold, each
+ // paid with your best card for it, before monthly caps (the forex markup is already a line of its own)
+ function ctyEarn(fly, hotel, daily) {
+  const cards = k.held.map((i => u[i])).filter((c => c && !c.directoryOnly && CARDS.includes(c)));
+  if (!cards.length) return null;
+  // value of one trip-sized spend on one card's best rule, with its bonus points capped at the card's monthly pool cap
+  const val = (c, r, cat, amt) => { const v = ENG.trancheVal(k, c, Object.assign({}, r, { fx: 0 })); if (!(v > 0) || !(+r.r > 0)) return v * amt; const pt = v * 100 / +r.r, P = r.p || {}; let bonus = 0, cap = 0; for (const q in P) bonus += +P[q] || 0, cap += c.pools && c.pools[q] && c.pools[q].cap ? +c.pools[q].cap : Infinity; return ((+r.r - bonus) * amt / 100 + Math.min(bonus * amt / 100, cap)) * pt; };
+  const best = (cat, amt) => { let b = null; cards.forEach((c => { try { ENG.rulesFor(c, cat).forEach((r => { if (!ENG.ruleEligible(k, r, cat) || r.opt || r.mo) return; const back = val(c, r, cat, amt); back > 0 && (!b || back > b.back) && (b = { c: c, r: r, back: back }); })); } catch (x) {} })); return b; };
+  const P = [ [ "flights", fly ], [ "hotels", hotel ], [ "intl", daily ] ].map((([cat, amt]) => { const b = amt > 0 ? best(cat, amt) : null; return b ? { cat: cat, c: b.c, pt: !!b.r.pt, v: b.back / amt, amt: amt, back: b.back } : null; })).filter(Boolean);
+  return P.length ? { P: P, tot: P.reduce(((s, p) => s + p.back), 0) } : null;
+ }
  function ctyBudget(C, S) {
   if (!C.c) return "";
   const st = CTY_STY[S.sty] || CTY_STY.mid, nts = +S.nts || C.days || 5, days = nts + 1, pax = +S.pax, kids = +S.kids || 0, inf = +S.inf || 0, ppl = pax + kids + inf, 
@@ -3715,8 +3726,8 @@
    sty: st[0]
   };
   const line = (a, b, c) => `<tr><td>${a}${c ? `<div class="small" style="color:var(--ink-3)">${c}</div>` : ""}</td><td class="r num">₹${o(Math.round(b))}</td></tr>`;
-  return `<div class="sheet" id="ctyBud">${ctyH("💰", "Trip budget")}<p class="small" style="margin-top:4px">A rough all-in cost for ${who} from ${l(awCity(S.from))}. Change the length, style and travellers above to see how it moves.</p>
-  <div class="tp-where"><label class="small">Nights<select class="inp" data-ctyb="nts">${[ 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 18, 21 ].map((n => `<option value="${n}" ${n === nts ? "selected" : ""}>${n}</option>`)).join("")}</select></label><label class="small">Style<select class="inp" data-ctyb="sty">${Object.keys(CTY_STY).map((s => `<option value="${s}" ${CTY_STY[s] === st ? "selected" : ""}>${CTY_STY[s][0]}</option>`)).join("")}</select></label></div><p class="pr-only small"><b>${nts} nights · ${l(st[0])}</b></p>
+  return `<div class="sheet" id="ctyBud">${ctyH("💰", "Trip budget")}<p class="small" style="margin-top:4px">A rough all-in cost for ${who} from ${l(awCity(S.from))}. Change the nights, style and travellers at the top to see how it moves.</p>
+  <p class="small" style="margin:8px 0 0"><b>${nts} nights · ${l(st[0])}</b> <button class="linkbtn no-print" type="button" data-ctylen>Change</button></p>
   <p class="small" style="margin:8px 0 0;color:var(--ink-3)">${l(st[3])}.</p>
   <div class="tbl-wrap" tabindex="0" style="margin-top:8px"><table class="tbl"><tbody>
   ${f ? line(`Flights, ${biz ? "business" : "economy"} return`, fly, `₹${o(fare1)} an adult ${f.s ? "(sampled fare)" : "(distance estimate)"}${kids ? "; a child seat about 85% of that" : ""}${inf ? "; an infant on your lap about 10% plus taxes" : ""}`) : ""}
@@ -3730,6 +3741,7 @@
   ${line("Buffer (10%)", buf, "Fare swings, tips, small extras")}
   <tr><td><b>Total</b><div class="small" style="color:var(--ink-3)">₹${o(ctyR(tot / ppl))} a head${kids + inf ? " (children and infants cost less than adults)" : ""}</div></td><td class="r num"><b>₹${o(tot)}</b></td></tr>
   </tbody></table></div>
+  ${(E => E && E.tot >= 100 ? `<p class="note small" style="margin-top:12px"><b>Paid with your cards, this trip earns about ₹${o(ctyR(E.tot))} back</b> (${E.P.map((p => `${l(p.c.short)} for ${{ flights: "flights", hotels: "the hotel", intl: "spending there" }[p.cat]}${p.pt ? " booked on its bank's travel portal" : ""}, about ${(100 * p.v).toFixed(1).replace(/\.0$/, "")}%`)).join("; ")}), so it costs you about <b>₹${o(ctyR(tot - E.tot))}</b>. At each bank's own point value, within one month's bonus caps; the forex markup is already in the table.</p>` : "")(ctyEarn(fly, hotel, daily + xt))}
   ${T && save > 0 ? `<p class="note small" style="margin-top:12px">Your points can book the flights instead (${l(AW_PROG[T.op.prog][0])}, ${"eco" === T.cab ? "economy" : "business"}), saving about <b>₹${o(Math.round(save))}</b> against the cash fare after taxes${pc ? `, which brings this trip to about <b>₹${o(ctyR(withPts))}</b>` : ""}. Details under Flights below.</p>` : ""}
   <p class="small" style="margin:8px 0 0;color:var(--ink-3)">${tpConf("Low")} Estimates for planning, not quotes. Hotel and daily costs are typical figures for the style you pick${C.peak.includes(+S.m) ? `; ${l(ctyMon[S.m - 1])} is peak season, and the hotel rate already includes about 30% for it` : ""}. Check live prices before you book.</p></div>`;
  }
@@ -3751,9 +3763,33 @@
   const m = LNG_PROG.find((([r]) => r.test(t || "")));
   return m ? m[1] : "";
  }
+ // 16 Dec (Ankit): the main airports' Priority Pass lounges, restaurants, sleep pods and spas (C.pp, from Priority Pass's
+ // directory), and what each of the user's cards gets there. A card's lounge programme comes from its lounge text or,
+ // where that names none, from the bank's own card page (LNG_CARD).
+ const LNG_SAY = {
+  "Priority Pass": "can use the lounges listed here. Restaurants, sleep pods and spas take one visit each where your membership includes them; some bank memberships are lounge-only, so check the outlet in the Priority Pass app first",
+  LoungeKey: "LoungeKey opens many of the same lounges as Priority Pass, but not the restaurants; search the airport in the LoungeKey app",
+  DragonPass: "DragonPass has its own list, which overlaps with many of these lounges; search the airport in the DragonPass app",
+  "Diners Club": "uses the Diners Club lounge list (Diners Travel Tool app), not Priority Pass; many of the same independent lounges accept it",
+  DreamFolks: "uses DreamFolks, whose list abroad is smaller; check the airport in the DreamFolks app",
+  "IDFC FIRST": "uses IDFC FIRST's own lounge list; check the airport in the IDFC FIRST app"
+ };
+ const ppH = h => h ? "24h" === h ? "open 24 hours" : h.replace("-", "–") : "";
+ function ctyPPList(code, o) {
+  const G = [ [ "L", "🛋️", "Lounges" ], [ "E", "🍽️", "Restaurants that take Priority Pass" ], [ "R", "😴", "Sleep pods and rest rooms" ], [ "S", "💆", "Spas" ], [ "O", "🎮", "Other" ] ].filter((([g]) => (o[g] || []).length));
+  if (!G.length) return `<p class="small" style="margin:6px 0 0">Priority Pass lists no lounge at ${l(awCity(code))} (${code}).</p>`;
+  return G.map((([g, em, t]) => `<p class="small" style="margin:8px 0 2px"><span aria-hidden="true">${em}</span> <b>${t}</b></p><ul class="tp-h cty-pp">${o[g].map((([n, w, h]) => `<li><b>${l(n)}</b> · ${l(w)}${h ? " · " + l(ppH(h)) : ""}</li>`)).join("")}</ul>`)).join("");
+ }
  function ctyAirport(C) {
-  const ap = (C.ap || []).map((a => awCity(a) + " (" + a + ")")).join(", "), mine = k.held.map((i => u[i] && ol[i] && !/^none/i.test(ol[i].intl || "none") ? [ u[i].short, ol[i].intl ] : null)).filter(Boolean);
-  return `<div class="sheet">${ctyH("🛫", "At the airport")}<p class="small" style="margin-top:8px">${C.apt ? l(C.apt) : `${l(ap)}: open the Priority Pass, LoungeKey or DragonPass app (whichever your card uses) and search the airport code. It lists the lounges, restaurants, spas and sleep rooms your membership covers there, with hours and time limits.`}</p>${mine.length ? `<p class="small" style="margin:8px 0 0"><b>Your cards abroad:</b> ${mine.map((([n, t]) => `${l(n)}: ${l(t)}`)).join("; ")}.</p>` : '<p class="small" style="margin:8px 0 0">None of your cards lists free lounge visits abroad.</p>'}${C.noPP && mine.some((([, t]) => /priority pass/i.test(t))) ? '<p class="note small" style="margin-top:8px">Your Priority Pass visits do not work at this airport now; plan on another lounge programme, a paid lounge or the free quiet areas.</p>' : ""}<p class="small" style="margin:8px 0 0">Lounges on the way back count too: use a visit at the departure airport here, not only in India. Children under 2 usually enter free; older children often use a visit or pay a guest fee.</p><div class="chips" style="margin-top:8px"><button class="chip" type="button" data-go="travel" data-gosub="lounge">How lounge programmes work</button></div></div>`;
+  const ap = (C.ap || []).map((a => awCity(a) + " (" + a + ")")).join(", "), mine = k.held.map((i => u[i] && ol[i] && !/^none/i.test(ol[i].intl || "none") ? [ u[i].short, ol[i].intl, lngProgOf(ol[i].intl) || LNG_CARD[i] || "" ] : null)).filter(Boolean);
+  const pp = C.pp || {}, codes = Object.keys(pp), how = /\s*Open the Priority Pass, LoungeKey or DragonPass app[^]*$/;
+  const note = C.apt ? codes.length ? C.apt.replace(how, "").replace(/^[^:]+:\s*$/, "") : C.apt : codes.length ? "" : `${ap}: open the Priority Pass, LoungeKey or DragonPass app (whichever your card uses) and search the airport code. It lists the lounges, restaurants, spas and sleep rooms your membership covers there, with hours and time limits.`;
+  const curated = !!C.apt && !how.test(C.apt);
+  const lists = codes.map((c => `<p class="small" style="margin:12px 0 0"><b>${l(awCity(c))} (${c})</b></p>${ctyPPList(c, pp[c])}`)).join("");
+  const ppMine = mine.some((x => "Priority Pass" === x[2])), rest = codes.map((c => (pp[c].R || [])[0] && [ c, pp[c].R[0] ])).filter(Boolean)[0], eat = codes.map((c => (pp[c].E || [])[0] && [ c, pp[c].E[0] ])).filter(Boolean)[0];
+  const tips = ppMine ? [ rest ? `Long wait or a night flight? ${rest[1][0]} at ${awCity(rest[0])} (${rest[1][1]}) gives you a bed or room for one visit.` : "", eat ? `Short on time? ${eat[1][0]} at ${awCity(eat[0])} (${eat[1][1]}) gives a meal credit for one visit, if your membership covers restaurants.` : "" ].filter(Boolean) : [];
+  const cards = mine.length ? `<ul class="tp-h" style="margin-top:6px" data-noclamp>${mine.map((([n, t, p]) => `<li><b>${l(n)}</b> (${l(t.replace(/\s*\(([^)]*)\)/, ", $1"))}${p && !new RegExp(p, "i").test(t) ? ", " + l(p) : ""}): ${l(p && LNG_SAY[p] ? (/^(LoungeKey|DragonPass)/.test(LNG_SAY[p]) ? "" : "it ") + LNG_SAY[p] : "check the lounge list in your bank's or lounge programme's app")}.</li>`)).join("")}</ul>${tips.length ? `<p class="small" style="margin:6px 0 0" data-noclamp><b>Good picks here:</b> ${l(tips.join(" "))}</p>` : ""}` : '<p class="small" style="margin:6px 0 0">None of your cards lists free lounge visits abroad. Without one you pay at the door; the Priority Pass app shows the walk-in price for each lounge.</p>';
+  return `<div class="sheet">${ctyH("🛫", "At the airport")}${note ? `<p class="small" style="margin-top:8px">${l(note)}</p>` : ""}${ctyH("💳", "Your cards' lounge access", 1)}${cards}${C.noPP && mine.some((x => "Priority Pass" === x[2])) ? '<p class="note small" style="margin-top:8px">Your Priority Pass visits do not work at this airport now; plan on another lounge programme, a paid lounge or the free quiet areas.</p>' : ""}${codes.length ? curated ? `<details class="acc"><summary><span>All Priority Pass lounges, restaurants and pods here</span></summary><div class="body">${lists}</div></details>` : `${ctyH("🛋️", "Priority Pass at the airport", 1)}${lists}` : ""}${codes.length ? `<p class="small" style="margin:8px 0 0;color:var(--ink-3)">${tpConf("Medium")} From Priority Pass's own directory, 16 Dec 2026. Lounges, hours and what a visit includes change often; check the app before you go.</p>` : ""}<p class="small" style="margin:8px 0 0">Lounges on the way back count too: use a visit at the departure airport here, not only in India. Children under 2 usually enter free; older children often use a visit or pay a guest fee.</p><div class="chips" style="margin-top:8px"><button class="chip" type="button" data-go="travel" data-gosub="lounge">How lounge programmes work</button></div></div>`;
  }
  // Booking links per country (C.ref = { sim, taxi, hotel, visa, act }: each [label, url]). None are set yet; any added later are referral links and say so.
  const CTY_REF_K = [ [ "visa", "Visa" ], [ "sim", "SIM or eSIM" ], [ "taxi", "Airport taxi" ], [ "hotel", "Hotels" ], [ "act", "Tours and tickets" ] ];
@@ -3894,6 +3930,11 @@
   <div class="cty-act"><a class="btn sm" href="https://wa.me/?text=${encodeURIComponent(C.n + " trip plan for Indian travellers: visa, budget, best card and points " + location.origin + location.pathname + "?utm_source=whatsapp&utm_medium=share&utm_campaign=trip#country." + C.id)}" target="_blank" rel="noopener noreferrer" data-ctywa>Share on WhatsApp</a><button class="btn sm ghost" type="button" data-ctypdf>Save as PDF</button><details class="cty-more"><summary class="btn sm ghost" aria-label="More trip actions">More</summary><div class="cty-more-m"><button class="btn sm ghost" type="button" data-ctysave="${C.id}" aria-pressed="${(k.trips || []).includes(C.id)}">${(k.trips || []).includes(C.id) ? "Saved" : "Save trip"}</button><button class="btn sm ghost" type="button" data-ctyshare>Share link</button><button class="btn sm ghost" type="button" data-ctyall aria-pressed="false">Open all sections</button></div></details></div></section>`;
  }
  // 16 Dec (trip-guide review: "best time to visit"): the whole year at a glance, from the same best, peak and avoid months
+ // 16 Dec (Ankit): trip length and style sit at the top; each country starts at its suggested length, which the user can change
+ function ctyLen(C, S) {
+  const sug = C.days || 5, nts = +S.nts || sug, st = S.sty in CTY_STY ? S.sty : "mid", opts = [ ...new Set([ 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 18, 21, sug, nts ]) ].sort(((a, b) => a - b));
+  return `<div class="tp-where cty-len"><label class="small">Nights<select class="inp" data-ctyb="nts">${opts.map((n => `<option value="${n}" ${n === nts ? "selected" : ""}>${n}${n === sug ? " (suggested)" : ""}</option>`)).join("")}</select></label><label class="small">Style<select class="inp" data-ctyb="sty">${Object.keys(CTY_STY).map((s => `<option value="${s}" ${s === st ? "selected" : ""}>${CTY_STY[s][0]}</option>`)).join("")}</select></label></div><p class="small cty-len-n" style="margin:4px 0 0;color:var(--ink-3)">${l(CTY_STY[st][3])}. ${nts === sug ? `${sug} nights is a relaxed length for ${l(C.n)}.` : `Suggested for ${l(C.n)}: ${sug} nights.`}</p>`;
+ }
  function ctyMonths(C, cur) {
   const kind = m => (C.avoid || []).includes(m) ? [ "av", "Best avoided" ] : (C.peak || []).includes(m) ? [ "pk", "Good but busy and dearer" ] : (C.best || []).includes(m) ? [ "ok", "Good time" ] : [ "md", "Fine" ];
   return `<div class="cty-yr"><p class="small" style="margin:12px 0 6px"><b>Through the year</b></p><ol class="cty-mon">${ctyMon.map(((n, i) => { const [c, t] = kind(i + 1); return `<li class="${c}${i + 1 === cur ? " cur" : ""}" title="${l(n)}: ${t}"><span>${l(n.slice(0, 3))}</span><span class="vh">: ${t}</span></li>`; })).join("")}</ol><p class="small cty-mon-k" aria-hidden="true"><span class="ok">Good</span><span class="pk">Busy, dearer</span><span class="md">Fine</span><span class="av">Avoid</span></p></div>`;
@@ -3920,7 +3961,7 @@
   // U6 (13 Dec): saved trips come first, so a trip you are planning is one tap away on every visit
   const svd = (k.trips || []).map((i => TG.find((c => c.id === i)))).filter(Boolean), svH = svd.length ? `<div class="chips cty-saved" role="group" aria-label="Your saved trips" style="margin-top:12px"><span class="small" style="align-self:center">Saved:</span>${svd.map((c => `<button class="chip" type="button" data-ctyc="${c.id}" aria-pressed="${c.id === S.c}">${l(c.n)}</button>`)).join("")}</div>` : "";
   const pop = svH + `<div class="chips cty-pop" role="group" aria-label="Popular destinations" style="margin-top:12px">${CTY_POP.filter((([i]) => TG.some((c => c.id === i)))).map((([i, n]) => `<button class="chip" type="button" data-ctyc="${i}" aria-pressed="${i === S.c}"><span aria-hidden="true">${ctyFlag(i)}</span> ${l(n)}</button>`)).join("")}</div>`;
-  const form = C ? `<div class="sheet cty-trip" id="ctyForm">${ctyH("🧳", `${l(C.n)} · ${l(ctyMon[S.m - 1].slice(0, 3))} · ${l(who)} · from ${l(awCity(S.from))}`)}<details class="cty-edit"><summary>Change country, month or travellers</summary>${pop}${sel}</details></div>` : `<div class="sheet" id="ctyForm">${ctyH("🌍", "Trip guide by country")}<p class="small" style="margin-top:4px">Pick a country and month. The guide uses your cards and points to plan flights, hotels and spending, and gives a ready reckoner for visas, money, getting around and things to do.</p>${pop}${sel}</div>`;
+  const form = C ? `<div class="sheet cty-trip" id="ctyForm">${ctyH("🧳", `${l(C.n)} · ${l(ctyMon[S.m - 1].slice(0, 3))} · ${l(who)} · from ${l(awCity(S.from))}`)}${ctyLen(C, S)}<details class="cty-edit"><summary>Change country, month or travellers</summary>${pop}${sel}</details></div>` : `<div class="sheet" id="ctyForm">${ctyH("🌍", "Trip guide by country")}<p class="small" style="margin-top:4px">Pick a country and month. The guide uses your cards and points to plan flights, hotels and spending, and gives a ready reckoner for visas, money, getting around and things to do.</p>${pop}${sel}</div>`;
   if (!C) return void (out.innerHTML = ctyNoEm(form + ctyIdeas(S)));
   const V = ctyVerdict(C, +S.m);
   const body = `${ctyWhere(C, S)}${ctyLocal(C)}${ctyEsim(C)}${(() => {
@@ -3943,6 +3984,11 @@
   S[f] = "c" === f || "from" === f ? a.value : +a.value, "c" === f && (S.nts = 0), x(), ctyRender(), "c" === f && S.c && e("#ctyOut").scrollIntoView({
    block: "start"
   });
+ }));
+ document.addEventListener("click", (t => {
+  if (!t.target.closest("[data-ctylen]")) return;
+  const s = e("#ctyForm [data-ctyb=nts]");
+  s && (s.scrollIntoView({ block: "center" }), s.focus());
  }));
  document.addEventListener("click", (t => {
   const a = t.target.closest("[data-ctyc]");
