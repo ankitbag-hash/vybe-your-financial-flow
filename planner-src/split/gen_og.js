@@ -17,15 +17,15 @@ const html = `<!doctype html><html><head><meta charset="utf-8"><style>
 background:radial-gradient(120% 90% at 88% 0%,#5B2847 0%,rgba(0,0,0,0) 58%),linear-gradient(#33172C 0%,#1F0E1A 72%)}
 .w{position:absolute;left:72px;top:58px;font-size:34px;font-weight:800;letter-spacing:-.5px}.w i{color:#F08A6B;font-style:normal}.w span{font-size:22px;font-weight:500;color:#d9c5d1;margin-left:12px;letter-spacing:0}
 .col{position:absolute;left:72px;top:136px;width:620px;display:flex;flex-direction:column;gap:22px}
-h1{font-size:62px;line-height:1.04;font-weight:800;letter-spacing:-1.5px}
+h1{font-size:84px;line-height:.98;font-weight:800;letter-spacing:-3px}
 p.s{font-size:25px;line-height:1.35;color:#eadbe4}
 p.t{font-size:20px;color:#cdb6c4;margin-top:-6px}
 .u{position:absolute;left:72px;bottom:52px;background:#F08A6B;color:#2A0E06;font-weight:700;font-size:22px;padding:12px 22px;border-radius:12px}
 img{position:absolute;width:330px;border-radius:16px;box-shadow:0 24px 50px rgba(0,0,0,.45)}
 </style></head><body>
-<div class="w">vybe<i>.</i><span>Card planner</span></div>
-<div class="col"><h1>Know which card to use, and which to get</h1>
-<p class="s">Free for ${n} Indian credit cards, with reward caps, fees and milestones counted from your own spends.</p>
+<div class="w">VybeMoney<span>Card planner</span></div>
+<div class="col"><h1>Right card.<br>Every spend.</h1>
+<p class="s">Which card to use, and which to get, for 100+ Indian credit cards. Free.</p>
 <p class="t">Rules checked ${chk} · No bank login · No card numbers</p></div>
 <div class="u">vybemoney.co.in/creditcardplanner</div>
 <img src="${cards[0]}" style="left:740px;top:150px;transform:rotate(-9deg)">

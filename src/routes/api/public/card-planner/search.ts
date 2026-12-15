@@ -5,6 +5,8 @@ import { createFileRoute } from "@tanstack/react-router";
 export const Route = createFileRoute("/api/public/card-planner/search")({
   server: {
     handlers: {
+      // 15 Dec audit (L3): a plain visit gets a clear 405, not the site's HTML page
+      GET: async () => new Response(JSON.stringify({ error: "Use POST" }), { status: 405, headers: { Allow: "POST", "Content-Type": "application/json", "Cache-Control": "no-store" } }),
       POST: async ({ request }) => {
         const P = await import("@/server/card-planner/planner.server");
         const away = P.elsewhere(request); if (away) return away;

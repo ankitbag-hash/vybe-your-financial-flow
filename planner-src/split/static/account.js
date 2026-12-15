@@ -50,15 +50,18 @@
   function choose(cloudAt, mid) {
     // shown before the planner starts: the account copy and this browser's copy differ
     return new Promise(function (done) {
-      var d = document.createElement("div");
-      d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true"); d.setAttribute("aria-labelledby", "vmChT");
-      d.style.cssText = "position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:rgba(0,0,0,.55);padding:16px";
+      // 15 Dec (Google AI audit R4): a native modal dialog, so keyboard focus stays inside until a choice is made
+      var d = document.createElement("dialog");
+      d.setAttribute("aria-labelledby", "vmChT");
+      d.style.cssText = "position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:rgba(0,0,0,.55);padding:16px;border:0;margin:0;width:100%;height:100%;max-width:none;max-height:none";
+      d.addEventListener("cancel", function (e) { e.preventDefault(); });
       d.innerHTML = '<div style="max-width:420px;width:100%;background:var(--panel,#fff);color:var(--ink,#111);border:1px solid var(--line-2,#ddd);border-radius:16px;padding:20px">' +
         '<h2 id="vmChT" style="margin:0 0 8px;font-size:18px">Which plan do you want to use?</h2>' +
         '<p style="margin:0 0 16px;font-size:14px;line-height:1.5">' + (mid ? "Your plan was changed on another device" + (cloudAt ? " (saved " + esc(when(cloudAt)) + ")" : "") + " after this browser last saved, and this browser has changes too." : "Your VybeMoney account has a saved plan" + (cloudAt ? " (saved " + esc(when(cloudAt)) + ")" : "") + ", and this browser has a different one.") + " The one you don't pick is replaced.</p>" +
         '<div style="display:grid;gap:8px"><button type="button" class="btn" data-pick="cloud">Use my saved plan</button><button type="button" class="btn ghost" data-pick="local">Keep this browser\'s plan</button></div></div>';
-      d.addEventListener("click", function (e) { var b = e.target.closest("[data-pick]"); if (b) { d.remove(); done(b.getAttribute("data-pick")); } });
+      d.addEventListener("click", function (e) { var b = e.target.closest("[data-pick]"); if (b) { try { d.close(); } catch (x) {} d.remove(); done(b.getAttribute("data-pick")); } });
       document.body.appendChild(d);
+      try { d.showModal(); } catch (x) { d.setAttribute("open", ""); }
       var first = d.querySelector("[data-pick]"); first && first.focus();
     });
   }

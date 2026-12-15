@@ -27,7 +27,8 @@ const ctxWith = async (b, extra, vp = { width: 360, height: 800 }) => { const c 
  // Pay tabs fit
  await p.goto(P + '#pay'); await p.waitForTimeout(2500);
  const pt = await p.evaluate(() => { const bs = [...document.querySelectorAll('#v-pay .subnav button[data-sub]')].filter(e => e.getBoundingClientRect().width > 0), o = bs.find(e => e.dataset.sub === 'deals'), r = o.getBoundingClientRect(), ar = document.querySelector('#v-pay .sn-arr'), a = ar && ar.offsetParent !== null && getComputedStyle(ar).display !== 'none' ? ar.getBoundingClientRect() : null; return { labels: bs.map(e => e.innerText.trim()).join('|'), right: Math.round(r.right), arrow: a ? Math.round(a.left) : null }; });
- ok('Pay tabs read Shops, Big spend, Trip, Offers', /^Shops\|Big spend\|Trip\|/.test(pt.labels), pt.labels);
+ // 15 Dec (audit H1): Trip costs moved to the trip guide's link; Pay keeps three tabs
+ ok('Pay tabs read Shops, Big spend, Offers', /^Shops\|Big spend\|Offers$/.test(pt.labels), pt.labels);
  ok('Offers tab is fully visible at 360 px', pt.right <= 360 && (pt.arrow === null || pt.right <= pt.arrow), JSON.stringify(pt));
  await c.close();
  // held 3 cards, no hand-picked size: Get a card looks at 4
@@ -38,7 +39,8 @@ const ctxWith = async (b, extra, vp = { width: 360, height: 800 }) => { const c 
  ok('verdict no longer repeats the gain figure', !/earns ₹[\d,]+ more/.test(pl.verdict), pl.verdict);
  // 14 Dec (Ankit): each mode button carries its own gain; Add to my cards shows the band's best-move figure
  ok('at most one gain figure on each mode button', pl.pills <= 1, pl.pills);
- ok('Add to my cards shows the same gain as the band', !pl.add || pl.add === pl.band, pl.add + ' vs ' + pl.band);
+ // 15 Dec (Ankit): the band shows the highest gain on offer, so it is never below the Add to my cards figure
+ ok('band shows the highest gain (at least Add to my cards)', !pl.add || +pl.band >= +pl.add, pl.add + ' vs ' + pl.band);
  // points pills carry bars
  await p.goto(P + '#points'); await p.waitForTimeout(3500);
  const pb = await p.evaluate(() => { const k = [...document.querySelectorAll('#ptsOut .pk-k')]; return { kinds: k.length, bars: k.filter(e => e.querySelector('.pv-bar')).length, w: k.map(e => (e.querySelector('.pv-bar') || { style: { getPropertyValue: () => '' } }).style.getPropertyValue('--w')).join(',') }; });

@@ -11,7 +11,7 @@ const session = { access_token: jwt, token_type: 'bearer', expires_in: 3600, exp
  const b = await chromium.launch();
  async function page(local, cloudRow) {
   const ctx = await b.newContext(); const p = await ctx.newPage(); p.errs = []; p.ups = []; p.cloud = cloudRow;
-  p.on('pageerror', e => p.errs.push(String(e))); p.on('console', m => { if (/Content Security Policy|Refused to/.test(m.text())) p.errs.push('CSP ' + m.text().slice(0, 150)); });
+  p.on('pageerror', e => p.errs.push(String(e))); p.on('console', m => { if (/Content Security Policy|Refused to/.test(m.text()) && !/doubleclick\.net/.test(m.text()) /* 15 Dec: the main site's GA property asks for Google signals; the planner's CSP refuses that on purpose */) p.errs.push('CSP ' + m.text().slice(0, 150)); });
   await ctx.addInitScript(([k, s, l]) => { if (!sessionStorage.x) { sessionStorage.x = 1; if (s) localStorage.setItem(k, JSON.stringify(s)); if (l) localStorage.setItem('four-card-ledger.v1', JSON.stringify(l)); } }, [SBK, local.session ? session : null, local.state]);
   await p.route('https://example-test.supabase.co/**', async r => {
    const req = r.request(), u = req.url(), acc = req.headers()['accept'] || '';
@@ -70,7 +70,7 @@ const session = { access_token: jwt, token_type: 'bearer', expires_in: 3600, exp
  const nUp = p.ups.length;
  const other = JSON.parse(JSON.stringify(mine)); other.held = ['infinia']; p.cloud = { data: other, updated_at: '2026-12-06T09:00:00Z' };
  await p.evaluate(() => { const k = JSON.parse(localStorage.getItem('four-card-ledger.v1')); k.spend.dining = 4321; localStorage.setItem('four-card-ledger.v1', JSON.stringify(k)); }); await p.waitForTimeout(5500);
- const asked2 = await p.evaluate(() => !!document.querySelector('[data-pick="cloud"]') && /another device/.test(document.querySelector('[role=dialog]').innerText));
+ const asked2 = await p.evaluate(() => !!document.querySelector('[data-pick="cloud"]') && /another device/.test(document.querySelector('dialog[open],[role=dialog]').innerText));
  ok('ACC-9 another device saved meanwhile: asks before replacing it', asked2 && p.ups.length === nUp, 'uploads ' + (p.ups.length - nUp));
  if (asked2) { await p.click('[data-pick="local"]'); await p.waitForTimeout(5500); }
  ok('ACC-9b keeping this browser saves it once the user picks', p.ups.length > nUp && p.ups[p.ups.length - 1].data.spend.dining === 4321, 'uploads ' + (p.ups.length - nUp));

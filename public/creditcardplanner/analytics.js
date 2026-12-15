@@ -4,13 +4,19 @@
   var script = document.currentScript;
   var measurementId = script && script.getAttribute('data-measurement-id');
   if (!measurementId || !/^G-[A-Z0-9]+$/.test(measurementId) || window.vybePlannerAnalyticsStarted) return;
-  // X11 (13 Dec): a visitor who turns analytics off (footer link) gets no Google tag at all on the planner or card pages
-  try { if (localStorage.getItem('vm-noga') === '1') { window['ga-disable-' + measurementId] = true; return; } } catch (_) { /* storage blocked: carry on */ }
+  // 15 Dec (Ankit): analytics is always on; the footer opt-out was removed. An old opt-out flag is cleared.
+  try { localStorage.removeItem('vm-noga'); } catch (_) { /* storage blocked: carry on */ }
+  // A second property (the main site's) gets the same page views, so both sites can be read in one place while the
+  // planner's own property keeps its history.
+  var also = script.getAttribute('data-also');
+  if (!also || !/^G-[A-Z0-9]+$/.test(also)) also = '';
   window.vybePlannerAnalyticsStarted = true;
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
   gtag('set', 'developer_id.dZjgwMW', true);
+  // no Google signals or ad features on either property (the planner's CSP allows only Google Analytics hosts)
+  gtag('set', { allow_google_signals: false, allow_ad_personalization_signals: false });
   gtag('js', new Date());
   var referrer = '';
   try {
@@ -28,13 +34,15 @@
     });
     if (out.length) keep = '?' + out.join('&');
   } catch (_) { /* no campaign tags */ }
-  gtag('config', measurementId, {
+  var cfg = {
     page_location: window.location.origin + window.location.pathname + keep,
     page_referrer: referrer,
     page_title: 'Credit Card Planner · VybeMoney',
     allow_google_signals: false,
     allow_ad_personalization_signals: false
-  });
+  };
+  gtag('config', measurementId, cfg);
+  if (also) gtag('config', also, cfg);
   // GA4 enhanced measurement handles history navigation; do not duplicate page views.
   // Speed: Google's 155 KB tag loads only after the page has loaded and the planner has had time to start, so it
   // never competes with the planner on a slow connection. Events queued before then are sent when it arrives.

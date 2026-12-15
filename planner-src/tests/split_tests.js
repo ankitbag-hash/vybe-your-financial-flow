@@ -6,7 +6,7 @@ const R = []; const ok = (id, c, d = '') => { R.push({ id, pass: !!c, detail: St
 (async () => {
  const html = fs.readFileSync('out/index.html', 'utf8');
  ok('SPLIT-1 page has no card data or engine', !/const CARDS|CARDS\s*=\s*\[|const ENG|ENG\s*=\s*\(|"infinia"|progressiveCashback/.test(html), html.length + ' bytes');
-ok('SPLIT-1b page under 352 KB', html.length < 352000, html.length); // 14 Dec (.16): +4 KB raw for the premium first-visit Home and trip guide emoji tiles; 14 Dec (.15): +14 KB raw (about 2 KB gzipped) for launch screen B and the calmer screens' styles; 13 Dec: +6 KB raw for nav polish, side panel and buttons; 9 Dec: +19 KB raw (about 1 KB gzipped) for the phone type scale
+ok('SPLIT-1b page under 356 KB', html.length < 356000, html.length); // 15 Dec (.1 of 15 Dec): +3 KB audit fixes; 14 Dec (.16): +4 KB raw for the premium first-visit Home and trip guide emoji tiles; 14 Dec (.15): +14 KB raw (about 2 KB gzipped) for launch screen B and the calmer screens' styles; 13 Dec: +6 KB raw for nav polish, side panel and buttons; 9 Dec: +19 KB raw (about 1 KB gzipped) for the phone type scale
  // route checks
  const f = (u, o) => fetch(BASE + u, o);
  ok('SPLIT-2 runtime without pass is refused', (await f('/api/public/card-planner/runtime', { headers: { origin: BASE } })).status === 401);
@@ -21,7 +21,7 @@ ok('SPLIT-1b page under 352 KB', html.length < 352000, html.length); // 14 Dec (
  ok('SPLIT-2f search returns ranked sets', sr.status === 200 && sj.f && sj.f.sList.length > 0, sj.ms + ' ms');
  const b = await chromium.launch();
  const page = async (state, opts = {}) => { const ctx = await b.newContext({ viewport: { width: opts.w || 1280, height: 900 } }); await ctx.addInitScript(s => { if (!localStorage.getItem('test-seeded')) { localStorage.setItem('four-card-ledger.v1', JSON.stringify(s)); localStorage.setItem('test-seeded', '1'); } }, state);
-  const p = await ctx.newPage(); p.errs = []; p.on('pageerror', e => p.errs.push(String(e))); p.on('console', m => { if (/Content Security Policy|Refused to/.test(m.text())) p.errs.push('CSP: ' + m.text().slice(0, 160)); }); p.searches = 0; p.on('request', r => { if (r.url().includes('/card-planner/search')) p.searches++; });
+  const p = await ctx.newPage(); p.errs = []; p.on('pageerror', e => p.errs.push(String(e))); p.on('console', m => { if (/Content Security Policy|Refused to/.test(m.text()) && !/doubleclick\.net/.test(m.text()) /* 15 Dec: the main site's GA property asks for Google signals; the planner's CSP refuses that on purpose */) p.errs.push('CSP: ' + m.text().slice(0, 160)); }); p.searches = 0; p.on('request', r => { if (r.url().includes('/card-planner/search')) p.searches++; });
   if (opts.block) await p.route('**/card-planner/search', r => r.abort());
   await p.goto(BASE + '/creditcardplanner/' + (opts.hash ? '#' + opts.hash : '')); await p.waitForTimeout(opts.wait || 3500); return p; };
  const st = JSON.parse(JSON.stringify(base)); st.held = ['millennia', 'amazonpay']; st.mode = 'around'; Object.assign(st.spend, { amazon: 12000, dining: 6000, intl: 20000 });
