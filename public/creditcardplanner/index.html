@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script defer src="/creditcardplanner/analytics.js" data-measurement-id="G-544148577" data-also="G-PP0NP10JL2"></script>
-<meta name="vm-build" content="1231720c9df0-2026-12-15.1">
+<meta name="vm-build" content="3d935d8f7469-2026-12-16.1">
 <meta name="vm-shell" content="2">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>:root{padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
@@ -1132,6 +1132,18 @@ html[data-ux] #v-home .hm-cta-row.hp-cta{margin-top:20px}}
 
 @media (prefers-color-scheme:light){:root:not([data-mode=dark]) .gc-o[aria-checked=true] .gc-g{color:#0F6B4F}}
 :root[data-theme=light] .gc-o[aria-checked=true] .gc-g,:root[data-mode=light] .gc-o[aria-checked=true] .gc-g{color:#0F6B4F}
+
+/* 16 Dec: trip guide Don't-miss list and the month strip (existing tokens only) */
+.cty-al{margin-top:12px}.cty-al ul{margin:6px 0 0;padding-left:20px}.cty-al li{margin:4px 0}
+.cty-mon{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px}
+.cty-mon li{text-align:center;font-size:13px;line-height:1;padding:9px 0;border-radius:8px;border:1px solid var(--line);background:var(--panel-2);color:var(--ink-2)}
+.cty-mon li.ok{background:var(--gold-soft);border-color:var(--gold-line);color:var(--ink);font-weight:600}
+.cty-mon li.pk{background:repeating-linear-gradient(45deg,var(--gold-soft) 0 4px,transparent 4px 8px);border-color:var(--gold-line);color:var(--ink)}
+.cty-mon li.av{background:var(--bg-2);color:var(--ink-3);text-decoration:line-through;text-decoration-color:var(--ink-4)}
+.cty-mon li.cur{outline:2px solid var(--gold);outline-offset:1px}
+.cty-mon-k{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}.cty-mon-k span{font-size:13px;line-height:1;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--panel-2);color:var(--ink-2)}
+.cty-mon-k .ok{background:var(--gold-soft);border-color:var(--gold-line);color:var(--ink);font-weight:600}.cty-mon-k .pk{background:repeating-linear-gradient(45deg,var(--gold-soft) 0 4px,transparent 4px 8px);border-color:var(--gold-line);color:var(--ink)}.cty-mon-k .av{background:var(--bg-2);color:var(--ink-3);text-decoration:line-through;text-decoration-color:var(--ink-4)}
+@media (max-width:420px){.cty-mon li{font-size:11px;padding:8px 0}}
 </style>
 </body>
 </html>

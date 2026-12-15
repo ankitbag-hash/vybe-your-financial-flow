@@ -4,7 +4,7 @@
 const fs = require('fs'), path = require('path');
 const [, , srcFile, outDir] = process.argv;
 const src = fs.readFileSync(srcFile, 'utf8');
-const { ENG, CARDS, CATS, CUR, TG, REF, PRESETS, CHANGES } = new Function('const VM_TODAY="' + new Date().toISOString().slice(0, 10) + '";' + src + ';return {ENG,CARDS,CATS,CUR,TG,REF,PRESETS,CHANGES};')();
+const { ENG, CARDS, CATS, CUR, TG, REF, PRESETS, CHANGES, XFER } = new Function('const VM_TODAY="' + new Date().toISOString().slice(0, 10) + '";' + src + ';return {ENG,CARDS,CATS,CUR,TG,REF,PRESETS,CHANGES,XFER};')();
 // 13 Dec issue audit (11): dated bank changes that name this card (or name no card of its bank) are shown on its page,
 // each with its own source; where that source is not the bank's own site it says who reported it.
 const GENW = /^(card|credit|bank|select|the|signature|platinum|world)$/i;
@@ -38,7 +38,7 @@ a{color:var(--gold);text-underline-offset:2px}h1{font:600 clamp(28px,7vw,40px)/1
 table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;color:var(--ink3);font-weight:600}td.v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 ul{padding-left:20px}li{margin:4px 0;color:var(--ink2)}.small{font-size:14px;color:var(--ink3)}.cta{display:inline-block;margin-top:20px;padding:12px 18px;border-radius:14px;background:var(--gold);color:var(--bg);text-decoration:none;font-weight:600}
 nav{font-size:14px}.list{columns:2 240px;padding:0;list-style:none}.list li{break-inside:avoid;margin:0 0 6px}
-.pf{max-width:720px;margin:0 auto;padding:0 18px 40px;border-top:1px solid var(--line)}.pf p{margin-top:16px}.lk{font:inherit;color:var(--gold);background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:2px;cursor:pointer}`;
+details summary{cursor:pointer;color:var(--gold);margin:4px 0 8px}.pf{max-width:720px;margin:0 auto;padding:0 18px 40px;border-top:1px solid var(--line)}.pf p{margin-top:16px}.lk{font:inherit;color:var(--gold);background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:2px;cursor:pointer}`;
 const page = (title, desc, url, body, ld) => `<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${SITE + url}"><script defer src="/creditcardplanner/analytics.js" data-measurement-id="G-544148577" data-also="G-PP0NP10JL2"></script><script defer src="/creditcardplanner/pages.js"></script><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${SITE + url}"><meta property="og:type" content="article"><meta property="og:site_name" content="VybeMoney"><meta property="og:image" content="${SITE}/creditcardplanner/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="VybeMoney credit card planner"><meta name="twitter:card" content="summary_large_image"><style>${css}</style>${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>` : ""}</head><body><main>${body}</main><footer class="pf"><p class="small">We count visits with Google Analytics; it never gets your cards or spends. · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · Part of <a href="/">VybeMoney</a></p></footer></body></html>\n`;
 fs.mkdirSync(outDir, { recursive: true });
 const urls = [], list = [], lastmod = {};
@@ -80,11 +80,43 @@ for (const c of CARDS) {
   // or one-shop bonuses, so a flat-rate card is described as one
   const baseR = (rows.find(x => x.k.id === 'offline') || rows[rows.length - 1] || { v: 0 }).v, strong = rows.filter(x => !x.r.pt && !(x.r.m && x.r.m.length) && x.v > baseR * 1.25 + 1e-9);
   const tail = `${c.waiver ? `, and you spend at least ${L(c.waiver)} a year so the fee is waived` : c.fee && !c.relWaived ? `, and what it earns there beats the ${R(c.fee)} fee` : ''}.${c.status === 'paused' ? ' It is closed to new applicants, so this matters only if you already hold it.' : ''}`;
-  const suits = !rows.length ? '' : strong.length ? `Suits you if much of your spending goes on ${andJoin(strong.slice(0, 3).map(x => catTxt(x.k)))}${tail}` : `Suits you if you want one simple card: it earns about ${pct(baseR)} on most spends${baseR < .01 ? ', so it is mainly for its other benefits' : ''}${tail}`;
+  const xferC = pv && pv.savvy >= 1.5 * pv.simple;
+  const suits = !rows.length ? '' : !strong.length && xferC ? `Suits you if you book flights and hotels and will move points to airline or hotel partners, where a point is worth about ₹${pv.savvy} instead of ₹${pv.simple}${tail}` : strong.length ? `Suits you if much of your spending goes on ${andJoin(strong.slice(0, 3).map(x => catTxt(x.k)))}${tail}` : `Suits you if you want one simple card: it earns about ${pct(baseR)} on most spends${baseR < .01 ? ', so it is mainly for its other benefits' : ''}${tail}`;
   const sameBank = live.filter(x => x.bank === c.bank && x.id !== c.id).sort((a, b) => a.name.localeCompare(b.name)).slice(0, 6);
   const lead = rows[0] && rows[0].k.id;
   const alike = lead ? live.filter(x => x.id !== c.id && x.bank !== c.bank && x.status !== 'paused' && bestOf[x.id][0] && bestOf[x.id][0].k.id === lead).sort((a, b) => bestOf[b.id][0].v - bestOf[a.id][0].v).slice(0, 4) : [];
   const lnk = x => `<li><a href="${BASE + x.id}">${esc(x.name)}</a></li>`;
+  // 16 Dec (Ankit: "user should understand all these easily, simple words"): a 30-second summary, one earn table with the
+  // bank's value and the partner value side by side, a worked example in rupees, the full partner list and a short
+  // watch-out list. Nothing below it is removed; these sit above the detail.
+  const pS = pv ? pv.simple : 1, pB = pv && pv.savvy > pv.simple ? pv.savvy : 0, isPts = !!pv;
+  const RS = v => v >= 100 ? R(v) : '₹' + (Math.round(v * 100) / 100).toFixed(2).replace(/\.00$/, '').replace(/(\.\d)0$/, '$1');
+  const ptsN = v => { const n = v * 100 / pS; return (Math.round(n * 100) / 100).toString(); };
+  const viaS = r => String(r.via || '').split(/;|, similar to/)[0].trim();
+  const rowsP = []; CATS.forEach(k => { const cand = []; ENG.rulesFor(c, k.id).forEach(r => { if (!ENG.ruleEligible(st, r, k.id) || r.opt || r.mo) return; const v = ENG.trancheVal(st, c, Object.assign({}, r, { fx: 0 })); v > 0 && !/assumes about/.test(r.via || '') && cand.push({ v, r }); }); cand.sort((a, b) => b.v - a.v); if (!cand.length) return; rowsP.push({ k, ...cand[0] }); const d = cand[0].r.pt && cand.find(x => !x.r.pt); d && d.v < cand[0].v - 1e-9 && rowsP.push({ k, ...d }); });
+  rowsP.sort((a, b) => b.v - a.v);
+  const grp = []; rowsP.forEach(x => { const key = Math.round(x.v * 1e5) + '|' + viaS(x.r); const g = grp.find(y => y.key === key); g ? g.ks.push(x.k) : grp.push({ key, v: x.v, r: x.r, ks: [x.k] }); });
+  const gLow = g => g.ks.length === 1 ? catTxt(g.ks[0]) : gName(g) === 'Most other spends' ? 'everyday spends' : BRAND.has(g.ks[0].id) ? gName(g) : gName(g).charAt(0).toLowerCase() + gName(g).slice(1);
+  const gName = g => { const n = g.ks.map(k => k.name.split(',')[0]); return n.length > 3 ? (g.ks.some(k => k.id === 'offline') ? 'Most other spends' : n.slice(0, 2).join(', ') + ' and ' + (n.length - 2) + ' more') : andJoin(n); };
+  const earnT = grp.length ? `<h2>On every ₹100 you spend</h2><table><thead><tr><th>Where</th><th class="v">You get</th>${isPts ? `<th class="v">Worth at ${esc(c.bank)}</th>${pB ? '<th class="v">Worth moved to partners</th>' : ''}` : ''}</tr></thead><tbody>${(gb => grp.slice(0, 6).concat(gb && grp.indexOf(gb) >= 6 ? [gb] : grp.slice(6, 7)))(grp.find(g => g.ks.some(k => k.id === 'offline'))).map(g => `<tr><td>${esc(gName(g))}<br><span class="small">${esc(viaS(g.r))}</span></td><td class="v">${isPts ? ptsN(g.v) + ' points' : RS(g.v * 100) + ' back'}</td>${isPts ? `<td class="v">${RS(g.v * 100)}</td>${pB ? `<td class="v">${RS(g.v * 100 / pS * pB)}</td>` : ''}` : ''}</tr>`).join('')}</tbody></table><p class="small">Before monthly caps. ${isPts ? `1 point = ₹${pS} at ${esc(c.bank)}'s own catalogue or portal${pB ? `, or about ₹${pB} when moved to airline or hotel partners` : ''}.` : 'Cashback is paid into the card account.'}</p>` : '';
+  const g0 = grp[0], amt0 = g0 && g0.ks.some(k => ['flights', 'hotels', 'intl'].includes(k.id)) ? 50000 : 10000;
+  const exT = g0 ? `<h2>An example</h2><p>Spend ${R(amt0)} on ${esc(gLow(g0))}${viaS(g0.r) ? ` (${esc(viaS(g0.r))})` : ''}: ${isPts ? `you earn ${Math.round(g0.v * amt0 / pS).toLocaleString('en-IN')} points, worth about ${R(g0.v * amt0)} at ${esc(c.bank)}'s own value${pB ? ` or about ${R(g0.v * amt0 / pS * pB)} moved to partners` : ''}` : `you get about ${R(g0.v * amt0)} back`}. Monthly caps can lower this on large amounts.</p>` : '';
+  const vI = Math.max(0, ...rowsP.filter(x => x.k.id === 'intl').map(x => x.v)), fxN = c.fx == null ? null : +c.fx / 100;
+  const abroad = c.r && c.r.intl && fxN != null ? (() => { const keep = vI - fxN, keepB = pB && vI > 0 ? vI / pS * pB - fxN : null; const w = n => (n >= 0 ? 'keep about ' : 'lose about ') + pct(Math.abs(n)); return `Abroad: you earn ${vI > 0 ? 'about ' + pct(vI) : 'nothing'}${pB && vI > 0 ? ` (${pct(vI / pS * pB)} moved to partners)` : ''}${fxN ? ` but pay a ${pct(fxN)} charge with GST, so you ${w(keep)}${keepB != null ? ` (${w(keepB)} with partners)` : ''}` : ' with no forex charge'}.`; })() : '';
+  const xf = Object.values(XFER || {}).find(x => (x.cards || []).includes(c.id));
+  const pList = xf ? (() => { const r = q => `${q.a}:${q.b}`; const H = xf.partners.filter(q => q.al === 'Hotel'), A = xf.partners.filter(q => q.al !== 'Hotel'); const one = q => `${esc(q.p)} ${r(q)}`; return `<h2>Where you can move points</h2>${H.length ? `<p><b>Hotels:</b> ${H.map(one).join(', ')}.</p>` : ''}${A.length ? `<p><b>Airlines:</b> ${A.map(one).join(', ')}.</p>` : ''}<p class="small">1:1 means 1 card point becomes 1 partner point; 2:1 means 2 card points become 1. ${xf.how ? 'How: ' + esc(xf.how) + '. ' : ''}${xf.time ? 'Time: ' + esc(xf.time) + '. ' : ''}A move cannot be undone, so check the award you want is available first.</p>`; })() : '';
+  const capL = Object.values(c.pools || {}).map(q => q.label).filter(Boolean);
+  const msTxt = m => m.pts && isPts ? `${m.label} (about ${R(m.pts * pS)} at ${c.bank}'s value${pB ? `, ${R(m.pts * pB)} with partners` : ''})` : m.label;
+  const quick = [
+    c.relWaived ? 'No annual fee while you keep the banking relationship.' : c.fee ? `Costs ${R(1.18 * c.fee)} a year with GST${c.waiver ? `; the fee is waived if you spend ${L(c.waiver)} in a card year` : ''}.` : 'No annual fee.',
+    isPts ? `You earn ${esc(pv.label)}: 1 point = ₹${pS} at ${esc(c.bank)}'s own catalogue${pB ? `, or about ₹${pB} moved to airline or hotel partners` : ''}.` : 'You earn cashback, paid into the card account.',
+    grp.length ? `Best on ${esc(andJoin(grp.slice(0, 2).map(g => `${gLow(g)} (${pct(g.v)}${pB ? `, or ${pct(g.v / pS * pB)} with partners` : ''})`)))}.` : '',
+    (c.ms || []).length ? 'Bonus: ' + esc(c.ms.map(msTxt).join('; ')) + '.' : ''
+  ].filter(Boolean);
+  const quickH = `<h2>In 30 seconds</h2><ul>${quick.map(x => `<li>${x}</li>`).join('')}</ul>`;
+  const watch = [abroad, ...capL.map(x => 'Monthly cap: ' + x + '.'), xf ? 'Moving points to a partner cannot be undone.' : ''].filter(Boolean);
+  const watchH = watch.length ? `<h2>Watch out</h2><ul>${watch.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
+
   // SE1 (13 Dec): fuller pages. A worked example on the planner's own sample profile, the fee break-even, what a point is
   // worth, and three plain questions (also as FAQ data). Every figure comes from the engine and the card record.
   const yr = (() => { try { const s = Object.assign({}, st, { spend: Object.assign({}, PRESETS.young.s), portalOk: false }); const p = ENG.spendPlan(s, Object.fromEntries(CATS.map(k => [k.id, c.id]))); let m = 0; for (const k in p.by) m += p.by[k].lines.reduce((a, l) => a + l.val, 0); return 12 * m; } catch (e) { return 0; } })();
@@ -107,13 +139,18 @@ for (const c of CARDS) {
   const body = `<nav><a href="/creditcardplanner/">Card planner</a> · <a href="${BASE}">All cards</a></nav>
 <h1>${esc(c.name)}</h1><p class="bank">${esc(c.issuers || c.bank)}${c.status === 'paused' ? ' · closed to new applicants' : ''}</p>
 ${img.has(c.id + '.webp') ? `<img class="art" src="/creditcardplanner/cards/${c.id}.webp?v=${({ sbicb: 3, liveplus: 3, travelone: 3, premier: 3, rupaycb: 3, hsbcplat: 3 })[c.id] || 2}" alt="${esc(c.name)} card" width="340" height="214" loading="eager" fetchpriority="high" decoding="async">` : ''}
-<div class="facts"><div><small>Annual fee</small><b>${esc(fee)}</b></div><div><small>Fee waiver</small><b>${c.relWaived ? 'Relationship' : c.waiver ? esc(L(c.waiver)) + ' spend a year' : c.fee ? 'No spend waiver' : 'Not needed'}</b></div><div><small>Points worth</small><b>${pv ? '₹' + pv.simple.toFixed(2) + ' each' : 'Cashback'}</b></div><div><small>Charge on spends abroad</small><b>${esc(fx)}</b></div></div>
+<div class="facts"><div><small>Annual fee</small><b>${esc(fee)}</b></div><div><small>Fee waiver</small><b>${c.relWaived ? 'Relationship' : c.waiver ? esc(L(c.waiver)) + ' spend a year' : c.fee ? 'No spend waiver' : 'Not needed'}</b></div><div><small>Points worth</small><b>${pv ? '₹' + pv.simple.toFixed(2) + ' each' + (pv.savvy > pv.simple ? `, about ₹${pv.savvy} with partners` : '') : 'Cashback'}</b></div><div><small>Charge on spends abroad</small><b>${esc(fx)}</b></div></div>
+${quickH}
 ${suits ? `<h2>Who it suits</h2><p>${esc(suits)}</p>` : ''}
 <h2>First year</h2><p>${jf ? 'Joining fee ' + R(jf) + ' + GST' + (c.fee && jf !== +c.fee ? ' (' + R(c.fee) + ' from the second year)' : '') + '.' : 'No joining fee.'} ${w ? 'Welcome: ' + esc(w.d) + (wv > 0 && !w.uc ? ', worth about ' + R(wv) + (w.pts ? ' at the bank’s own redemption value' : '') : '') + '.' : jf ? 'No welcome benefit recorded; check the bank’s current offer.' : ''}</p>
-<h2>Where it pays most</h2>${rows.length ? `<table><thead><tr><th>Spend</th><th>How it earns</th><th class="v">Back</th></tr></thead><tbody>${rows.slice(0, 8).map(x => `<tr><td>${esc(x.k.name)}</td><td>${esc(x.r.via || '')}</td><td class="v">${pct(x.v)}</td></tr>`).join('')}</tbody></table><p class="small">Value back per rupee at the bank's own portal or catalogue value, before caps and fees. Caps, exclusions and the fee change the real figure; the planner works them out for your spends.</p>` : '<p>No category earns at the default point value.</p>'}
+${earnT}
+${exT}
+${watchH}
+<h2>Where it pays most</h2>${rows.length ? `<details><summary>Every spend, in detail</summary><table><thead><tr><th>Spend</th><th>How it earns</th><th class="v">Back</th></tr></thead><tbody>${rows.slice(0, 8).map(x => `<tr><td>${esc(x.k.name)}</td><td>${esc(x.r.via || '')}</td><td class="v">${pct(x.v)}</td></tr>`).join('')}</tbody></table></details><p class="small">Value back per rupee at the bank's own portal or catalogue value, before caps and fees. Caps, exclusions and the fee change the real figure; the planner works them out for your spends.</p>` : '<p>No category earns at the default point value.</p>'}
 ${example}
 ${ptsTxt}
-${(c.ms || []).length ? `<h2>Milestones</h2><ul>${c.ms.map(m => `<li>${esc(m.label)}</li>`).join('')}</ul>` : ''}
+${pList}
+${(c.ms || []).length ? `<h2>Milestones</h2><ul>${c.ms.map(m => `<li>${esc(msTxt(m))}</li>`).join('')}</ul>${c.msSrc ? `<p class="small"><a href="${esc(c.msSrc)}" rel="noopener">Milestone terms</a></p>` : ''}` : ''}
 ${(ch => ch.length ? `<h2>Recent and coming changes</h2><ul>${ch.map(x => `<li><b>${dateTxt(x.d)}${x.d > TODAY ? ' (coming)' : ''}:</b> ${esc(x.t)}${srcTxt(x.src)}</li>`).join('')}</ul>` : '')(changesFor(c))}
 ${c.perks ? `<h2>Good to know</h2><p>${esc(c.perks)}</p>` : ''}
 ${(c.notes || []).length ? `<ul>${c.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
