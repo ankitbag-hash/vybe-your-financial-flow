@@ -3831,26 +3831,35 @@
  // Referral payouts never change any ranking or recommendation; every block that shows them says so.
  // Cuelinks (publisher cid 330288): live now for campaigns open to vybemoney.co.in; CL() wraps the merchant page.
  const CL = u => "https://linksredirect.com/?cid=330288&source=linkkit&url=" + encodeURIComponent(u);
+ // 17 Dec (Ankit: "best commission rates"): each partner uses the network that pays most, and each line lists
+ // partners from the highest payout down. EarnKaro (bitli.in) on 17 Dec: Expedia and Hotels.com up to 7.7%, Trip.com up
+ // to 7%, Agoda up to 6%, Booking.com 4%, MakeMyTrip hotels Rs 140, Air India up to Rs 325. Cuelinks (CL): Pelago 4.8-9.6%,
+ // Klook 3.6%, 12Go 24%, DiscoverCars 36.75%, Cleartrip flights Rs 67.50, eSIMs 5-14%, Rail Europe, ItaliaRail.
  const TRIP_PARTNERS = [
-  { id: "mmt", n: "MakeMyTrip", k: [ "hotel" ], g: "all", url: CL("https://www.makemytrip.com/hotels") },
-  { id: "cleartrip", n: "Cleartrip", k: [ "fly", "hotel" ], g: "all", url: CL("https://www.cleartrip.com/") },
-  { id: "goibibo", n: "Goibibo", k: [ "hotel" ], g: "all", url: CL("https://www.goibibo.com/hotels") },
+  { id: "airindia", n: "Air India", k: [ "fly" ], g: "all", url: "https://bitli.in/87s33jM" },
+  { id: "expedia", n: "Expedia", k: [ "hotel" ], g: "all", url: "https://bitli.in/WYy6wy7" },
+  { id: "hotelscom", n: "Hotels.com", k: [ "hotel" ], g: "all", url: "https://bitli.in/NvjUgcb" },
+  { id: "tripcom", n: "Trip.com", k: [ "hotel", "fly" ], g: "all", url: "https://bitli.in/1zum1IF" },
+  { id: "agoda", n: "Agoda", k: [ "hotel" ], g: "all", url: "https://bitli.in/2I1bdUZ" },
+  { id: "booking", n: "Booking.com", k: [ "hotel" ], g: "all", url: "https://bitli.in/0t6gobV" },
+  { id: "mmt", n: "MakeMyTrip", k: [ "hotel" ], g: "all", url: "https://bitli.in/74e3f3q" },
+  { id: "cleartrip", n: "Cleartrip", k: [ "fly" ], g: "all", url: CL("https://www.cleartrip.com/") },
+  { id: "goibibo", n: "Goibibo", k: [ "hotel" ], g: "all", url: "" },
   { id: "yatra", n: "Yatra", k: [ "fly", "hotel" ], g: "all", url: "" },
-  { id: "tripcom", n: "Trip.com", k: [ "fly", "hotel" ], g: "all", url: CL("https://www.trip.com/") },
   { id: "kiwi", n: "Kiwi.com", k: [ "fly" ], g: "all", url: "" },
+  { id: "pelago", n: "Pelago", k: [ "act" ], g: [ "sea", "ea", "me", "sa", "oc", "eu" ], url: CL("https://www.pelago.com/") },
   { id: "klook", n: "Klook", k: [ "act" ], g: [ "sea", "ea", "me", "sa", "oc", "eu", "na" ], url: CL("https://www.klook.com/en-IN/") },
-  { id: "pelago", n: "Pelago", k: [ "act" ], g: [ "sea", "ea", "me", "sa", "oc" ], url: "" },
   { id: "hellotickets", n: "Hellotickets", k: [ "act" ], g: [ "eu", "na", "me", "naf" ], url: "" },
+  { id: "sakura", n: "Sakura Mobile", k: [ "sim" ], g: "all", c: [ "jp" ], url: CL("https://www.sakuramobile.jp/") },
+  { id: "airzlink", n: "AirZlink", k: [ "sim" ], g: "all", c: [ "au", "ca", "de", "es", "fr", "gb", "hk", "it", "ph", "th", "tw" ], url: CL("https://www.airzlink.com/") },
+  { id: "ninjawifi", n: "Ninja WiFi", k: [ "sim" ], g: "all", c: [ "jp" ], url: CL("https://www.ninjawifi.com/") },
   { id: "yesim", n: "Yesim", k: [ "sim" ], g: "all", url: "" },
   { id: "etravelsim", n: "eTravelSim", k: [ "sim" ], g: "all", url: "" },
-  { id: "airzlink", n: "AirZlink", k: [ "sim" ], g: "all", c: [ "au", "ca", "de", "es", "fr", "gb", "hk", "it", "ph", "th", "tw" ], url: CL("https://www.airzlink.com/") },
-  { id: "sakura", n: "Sakura Mobile", k: [ "sim" ], g: "all", c: [ "jp" ], url: CL("https://www.sakuramobile.jp/") },
-  { id: "ninjawifi", n: "Ninja WiFi", k: [ "sim" ], g: "all", c: [ "jp" ], url: CL("https://www.ninjawifi.com/") },
   { id: "discovercars", n: "DiscoverCars", k: [ "car" ], g: "all", url: CL("https://www.discovercars.com") },
   { id: "12go", n: "12Go", k: [ "move" ], g: "all", c: [ "th", "vn", "kh", "id", "ph", "my" ], url: CL("https://12go.asia/en") },
-  { id: "omio", n: "Omio", k: [ "move" ], g: [ "eu" ], url: "" },
-  { id: "raileurope", n: "Rail Europe", k: [ "move" ], g: [ "eu" ], url: CL("https://www.raileurope.com") },
   { id: "italiarail", n: "ItaliaRail", k: [ "move" ], g: "all", c: [ "it" ], url: CL("https://www.italiarail.com/") },
+  { id: "raileurope", n: "Rail Europe", k: [ "move" ], g: [ "eu" ], url: CL("https://www.raileurope.com") },
+  { id: "omio", n: "Omio", k: [ "move" ], g: [ "eu" ], url: "" },
   { id: "bookaway", n: "Bookaway", k: [ "move" ], g: [ "sea", "sa", "naf", "eu", "na", "oc" ], url: "" }
  ];
  // vCommission partners (TRIP_PARTNERS above): only those with a tracking link, only where they serve the region
