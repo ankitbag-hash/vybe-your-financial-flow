@@ -4793,7 +4793,7 @@
   if (innerWidth < 1280 || "home" === tt) return s && (s.hidden = !0), void a.classList.remove("has-side");
   s || (s = document.createElement("nav"), s.className = "sidenav", s.setAttribute("aria-label", "On this page"), 
   a.appendChild(s)), s.hidden = !1, a.classList.add("has-side");
-  const n = a.classList.contains("in-pro") ? [] : t(".subnav button[data-sub]", a).filter((e => !We.has(e.dataset.sub))), i = Ma(a).slice(0, 14).map((e => `<a href="#${tt}" data-jump="${e.id}">${l(Ea(e, 200)).replace(/^(.{0,58}\S)\s.*$/s, (m, a) => m.length > 60 ? a.replace(/[,;:]$/, "") + "…" : m)}</a>`)).join(""), r = n.length ? `<p class="sn-h">Sections</p>${n.map((e => `<button type="button" data-sub="${e.dataset.sub}" aria-pressed="${e.getAttribute("aria-pressed")}">${l(e.textContent)}</button>${"true" === e.getAttribute("aria-pressed") && i ? `<div class="sn-in">${i}</div>` : ""}`)).join("")}` : i ? `<p class="sn-h">On this page</p><div class="sn-in">${i}</div>` : "";
+  const n = a.classList.contains("in-pro") ? [] : t(".subnav button[data-sub]", a).filter((e => !We.has(e.dataset.sub))), i = Ma(a).slice(0, 14).map((e => `<a href="#${tt}" data-jump="${e.id}">${l(((t => t.length > 34 && /^.{8,}?(: | \(| — )/.test(t) ? t.replace(/^(.{8,}?)(: | \(| — ).*$/s, "$1") : t))(Ea(e, 200))).replace(/^(.{0,58}\S)\s.*$/s, (m, a) => m.length > 60 ? a.replace(/[,;:]$/, "") + "…" : m)}</a>`)).join(""), r = n.length ? `<p class="sn-h">Sections</p>${n.map((e => `<button type="button" data-sub="${e.dataset.sub}" aria-pressed="${e.getAttribute("aria-pressed")}">${l(e.textContent)}</button>${"true" === e.getAttribute("aria-pressed") && i ? `<div class="sn-in">${i}</div>` : ""}`)).join("")}` : i ? `<p class="sn-h">On this page</p><div class="sn-in">${i}</div>` : "";
   s.innerHTML !== r && (s.innerHTML = r), s.hidden = !r, a.classList.toggle("has-side", !!r), 
   Ba();
  }
@@ -11780,5 +11780,53 @@
   if (!ev.target.closest || !ev.target.closest("[data-orient]")) return;
   const o = document.getElementById("vmOrient");
   o && o.remove(), k.orient = 1, S();
+ }));
+})();
+
+// 17 Dec (Ankit: premium motion and shine). Card pictures tilt toward a mouse pointer with a glare, the main button catches
+// the light once after Home opens, and an accordion's content settles in when someone opens it. Nothing runs for people who
+// ask for reduced motion, and on touch screens only the button light and the accordion run.
+(() => {
+ "use strict";
+ if ("undefined" == typeof window || !window.matchMedia || !document.addEventListener) return;
+ const fine = matchMedia("(hover: hover) and (pointer: fine)"), still = matchMedia("(prefers-reduced-motion: reduce)"), SEL = ".hp-fan .art, .hp-trio .art, .hx-strip .art";
+ let cur = null, raf = 0, px = 0, py = 0;
+ const reset = el => {
+  el.classList.remove("lx-tilt");
+  [ "--lx-rx", "--lx-ry", "--lx-gx", "--lx-gy" ].forEach((p => el.style.removeProperty(p)));
+ };
+ document.addEventListener("pointermove", (ev => {
+  if (!fine.matches || still.matches || "mouse" !== ev.pointerType) return;
+  const el = ev.target && ev.target.closest ? ev.target.closest(SEL) : null;
+  if (el !== cur && (cur && reset(cur), cur = el), !el) return;
+  px = ev.clientX, py = ev.clientY, raf || (raf = requestAnimationFrame((() => {
+   if (raf = 0, !cur || !cur.isConnected) return void (cur = null);
+   const r = cur.getBoundingClientRect();
+   if (!r.width || !r.height) return;
+   const x = Math.min(1, Math.max(0, (px - r.left) / r.width)), y = Math.min(1, Math.max(0, (py - r.top) / r.height));
+   cur.style.setProperty("--lx-rx", (8 * (.5 - y)).toFixed(2) + "deg"), cur.style.setProperty("--lx-ry", (10 * (x - .5)).toFixed(2) + "deg"),
+   cur.style.setProperty("--lx-gx", (100 * x).toFixed(1) + "%"), cur.style.setProperty("--lx-gy", (100 * y).toFixed(1) + "%"), cur.classList.add("lx-tilt");
+  })));
+ }), {
+  passive: !0
+ }), document.documentElement.addEventListener("mouseleave", (() => {
+  cur && reset(cur), cur = null;
+ }));
+ // The first filled button on Home catches the light once, after the cards have fanned out
+ let shone = 0;
+ const shine = () => {
+  if (shone || still.matches) return;
+  const b = document.querySelector("#v-home:not([hidden]) .hm-cta, #v-home:not([hidden]) .hx-cta");
+  b && null !== b.offsetParent && (shone = 1, b.classList.add("lx-shine"), setTimeout((() => b.classList.remove("lx-shine")), 2600));
+ };
+ [ 1200, 2400, 4200 ].forEach((t => setTimeout(shine, t)));
+ // Accordion content settles in on open (a click on its summary only, so a re-drawn page never flickers)
+ document.addEventListener("click", (ev => {
+  const s = ev.target && ev.target.closest ? ev.target.closest("details > summary") : null;
+  if (!s || still.matches) return;
+  const d = s.parentElement;
+  setTimeout((() => {
+   d.open && (d.classList.add("lx-open"), setTimeout((() => d.classList.remove("lx-open")), 450));
+  }), 0);
  }));
 })();
