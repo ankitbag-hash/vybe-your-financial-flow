@@ -3826,8 +3826,39 @@
  }
  // Booking links per country (C.ref = { sim, taxi, hotel, visa, act }: each [label, url]). None are set yet; any added later are referral links and say so.
  const CTY_REF_K = [ [ "visa", "Visa" ], [ "sim", "SIM or eSIM" ], [ "taxi", "Airport taxi" ], [ "hotel", "Hotels" ], [ "act", "Tours and tickets" ] ];
+ // 17 Dec 2026: booking partners for the trip guides (vCommission). url stays "" until vCommission approves the
+ // campaign and gives the tracking link; a partner without a url never shows. g = TG regions ("all" = everywhere).
+ // Referral payouts never change any ranking or recommendation; every block that shows them says so.
+ const TRIP_PARTNERS = [
+  { id: "mmt", n: "MakeMyTrip", k: [ "fly", "hotel" ], g: "all", url: "" },
+  { id: "cleartrip", n: "Cleartrip", k: [ "fly", "hotel" ], g: "all", url: "" },
+  { id: "goibibo", n: "Goibibo", k: [ "fly", "hotel" ], g: "all", url: "" },
+  { id: "yatra", n: "Yatra", k: [ "fly", "hotel" ], g: "all", url: "" },
+  { id: "tripcom", n: "Trip.com", k: [ "fly", "hotel" ], g: "all", url: "" },
+  { id: "kiwi", n: "Kiwi.com", k: [ "fly" ], g: "all", url: "" },
+  { id: "klook", n: "Klook", k: [ "act" ], g: [ "sea", "ea", "me", "sa", "oc", "eu", "na" ], url: "" },
+  { id: "pelago", n: "Pelago", k: [ "act" ], g: [ "sea", "ea", "me", "sa", "oc" ], url: "" },
+  { id: "hellotickets", n: "Hellotickets", k: [ "act" ], g: [ "eu", "na", "me", "naf" ], url: "" },
+  { id: "yesim", n: "Yesim", k: [ "sim" ], g: "all", url: "" },
+  { id: "etravelsim", n: "eTravelSim", k: [ "sim" ], g: "all", url: "" },
+  { id: "discovercars", n: "DiscoverCars", k: [ "car" ], g: "all", url: "" },
+  { id: "omio", n: "Omio", k: [ "move" ], g: [ "eu" ], url: "" },
+  { id: "raileurope", n: "Rail Europe", k: [ "move" ], g: [ "eu" ], url: "" },
+  { id: "bookaway", n: "Bookaway", k: [ "move" ], g: [ "sea", "sa", "naf", "eu", "na", "oc" ], url: "" }
+ ];
+ // vCommission partners (TRIP_PARTNERS above): only those with a tracking link, only where they serve the region
+ const CTY_BK = { fly: [ "✈️", "Flights" ], hotel: [ "🏨", "Hotels" ], act: [ "🎟️", "Tours and tickets" ], sim: [ "📶", "eSIM" ], car: [ "🚗", "Car hire" ], move: [ "🚆", "Trains and buses" ] };
+ const ctyPart = (C, kk) => TRIP_PARTNERS.filter((p => /^https:\/\//.test(p.url || "") && p.k.includes(kk) && ("all" === p.g || p.g.includes(C.r))));
+ const ctyPLinks = ps => ps.map((p => `<a href="${l(p.url)}" target="_blank" rel="sponsored noopener noreferrer">${l(p.n)}</a>`)).join(" · ");
+ // one short line inside a section: "Book flights: MakeMyTrip · Cleartrip (referral links)"
+ function ctyBook(C, kk, label) {
+  const ps = ctyPart(C, kk);
+  return ps.length ? `<p class="small cty-bk no-print" style="margin:8px 0 0"><b>${l(label)}:</b> ${ctyPLinks(ps)} <span style="color:var(--ink-3)">(referral links)</span></p>` : "";
+ }
  function ctyRefs(C) {
   const r = C.ref || {}, items = CTY_REF_K.filter((([kk]) => r[kk] && /^https:\/\//.test(r[kk][1])));
+  const rows = Object.keys(CTY_BK).map((kk => [ kk, ctyPart(C, kk) ])).filter((([, ps]) => ps.length));
+  if (rows.length) return `<div class="sheet no-print">${ctyH("🎟️", "Book for this trip")}<ul class="tp-h small" style="margin-top:8px">${rows.map((([kk, ps]) => `<li>${CTY_BK[kk][0]} <b>${CTY_BK[kk][1]}:</b> ${ctyPLinks(ps)}</li>`)).join("")}${items.map((([kk, t]) => `<li><b>${l(t)}:</b> <a href="${l(r[kk][1])}" target="_blank" rel="sponsored noopener noreferrer">${l(r[kk][0])}</a></li>`)).join("")}</ul><p class="small" style="margin:8px 0 0;color:var(--ink-3)">Referral links: VybeMoney may earn a fee if you book. It never changes what this guide recommends.</p></div>`;
   return items.length ? `<div class="sheet no-print">${ctyH("🎟️", "Book for this trip")}<div class="chips" style="margin-top:8px">${items.map((([kk, t]) => `<a class="chip" href="${l(r[kk][1])}" target="_blank" rel="sponsored noopener noreferrer">${l(t)}: ${l(r[kk][0])}</a>`)).join("")}</div><p class="small" style="margin:8px 0 0;color:var(--ink-3)">Referral links: VybeMoney may earn a fee if you book. It never changes what this guide recommends.</p></div>` : "";
  }
  const CTY_DISC = "General information compiled from official and published sources on the dates shown, not travel, visa, legal, medical or financial advice. Visa rules, fees, prices, lounge access, card benefits and restaurant details change often: confirm with the official source, your bank and the provider before you book or pay. Costs are estimates for planning. VybeMoney is not responsible for third-party services.";
@@ -4009,10 +4040,12 @@
   const form = C ? `<div class="sheet cty-trip" id="ctyForm">${ctyH("🧳", "Your trip")}${sel.replace('<div class="tp-where">', '<div class="tp-where cty-in">').replace(/<\/div>$/, "")}${ctyLen(C, S)}</div>${ctyLenNote(C, S)}${svH}</div>` : `<div class="sheet" id="ctyForm">${ctyH("🌍", "Trip guide by country")}<p class="small" style="margin-top:4px">Pick a country and month. The guide uses your cards and points to plan flights, hotels and spending, and gives a ready reckoner for visas, money, getting around and things to do.</p>${pop}${sel}</div>`;
   if (!C) return void (out.innerHTML = ctyNoEm(form + ctyIdeas(S)));
   const V = ctyVerdict(C, +S.m);
-  const body = `${ctyWhere(C, S)}${ctyLocal(C)}${ctyEsim(C)}${(() => {
-   const fl = ctyFly(C, S);
+  // 17 Dec: partner booking links sit in the section they belong to (none show until a tracking link is set)
+  const bk = (h, x) => x ? h.replace(/<\/div>\s*$/, x + "</div>") : h;
+  const body = `${bk(ctyWhere(C, S), ctyBook(C, "act", "Tours and tickets") + ctyBook(C, "move", "Trains and buses") + ctyBook(C, "car", "Car hire"))}${ctyLocal(C)}${bk(ctyEsim(C), ctyBook(C, "sim", "Paid eSIM"))}${(() => {
+   const fl = bk(ctyFly(C, S), ctyBook(C, "fly", "Book flights"));
    return ctyBudget(C, S) + fl;
-  })()}${ctyHotel(C, S)}${ctyPay(C, S)}
+  })()}${bk(ctyHotel(C, S), ctyBook(C, "hotel", "Book hotels"))}${ctyPay(C, S)}
   ${C.cities ? "" : `<div class="sheet">${ctyH("🎡", "Things to do")}<div class="small" style="margin-top:8px">${ctyList(C.act)}</div>${ctyH("💡", "Local tips", 1)}<div class="small" style="margin-top:4px">${ctyB(C.tips, 60)}</div></div>`}
   ${ctyIndia(C)}${ctyAirport(C)}${ctyRefs(C)}${ctyBefore(C, S)}${ctySrc(C)}
   <p class="cty-disc" data-noclamp>${l(CTY_DISC)}</p>`;
