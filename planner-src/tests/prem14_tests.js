@@ -24,7 +24,8 @@ const R = []; const ok = (id, c, d = '') => { R.push(!!c); console.log((c ? 'PAS
     ok(`${w}: one filled button, one quiet link`, m.fill === 1 && m.btns === 2, JSON.stringify(m));
     ok(`${w}: the main button is on the first screen, above the tab bar`, m.ctaBot <= m.barTop, JSON.stringify([m.ctaBot, m.barTop]));
     ok(`${w}: no text under 13px in the hero`, m.tiny === 0, m.tiny);
-    ok(`${w}: one idea per section, each with a short heading`, m.secs.length === 3 && m.secs.every(s => s.h === 1 && s.w <= 5), JSON.stringify(m.secs));
+    // 18 Dec: a fourth section, the card score before setup, comes first
+    ok(`${w}: one idea per section, each with a short heading`, m.secs.length === 4 && m.secs.every(s => s.h === 1 && s.w <= 5), JSON.stringify(m.secs));
     await c.close();
   }
   // trip guide: colour emoji in the section headings

@@ -43,7 +43,7 @@
   window.VM_SEARCH = function (cfg, pre, fast) {
     var body = JSON.stringify(fast ? { cfg: pick(cfg), fast: 1 } : { cfg: pick(cfg) });
     if (!pre && early[body]) { var q = early[body]; delete early[body]; return q; }
-    if (pre) return (early[body] = window.VM_SEARCH(cfg));
+    if (pre) return (early[body] = window.VM_SEARCH(cfg, 0, fast));
     function go(force) {
       return getPass(force).then(function (p) {
         var ctl = typeof AbortController === "function" ? new AbortController() : null;
@@ -221,7 +221,8 @@
     accP.then(function () {
       try {
         var s = JSON.parse(localStorage.getItem("four-card-ledger.v1") || "null");
-        if (s && s.held && s.spend) window.VM_SEARCH(s, 1);
+        // 18 Dec: the quick search too, so the planner can show the server's best cards in about a second
+        if (s && s.held && s.spend) { window.VM_SEARCH(s, 1); window.VM_SEARCH(s, 1, 1); }
       } catch (e) {}
     });
     return Promise.all([codeP, accP]).then(function (r) {

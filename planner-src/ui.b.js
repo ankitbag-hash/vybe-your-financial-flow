@@ -2417,6 +2417,105 @@
   }), 40);
  }
  const i2 = e => e >= 1e5 ? "₹" + +(e / 1e5).toFixed(1) + " lakh" : s(e);
+ // 18 Dec (engagement, Ankit approved "Build"): a card score before setup. 76% of visitors left without starting setup, and the
+ // example was the most used action, so people want to see value before typing. Tap the cards you hold and a monthly card
+ // spend; the server's quick search scores them on the typical mix for that budget (the "In a hurry?" mix), shown as an
+ // estimate. "Make it exact" keeps those cards, fills the typical amounts and opens the spends step, so setup starts half
+ // done. Nothing is saved until then. Only the score can be shared, never amounts or cards.
+ let qsPick = [], qsTier = 5e4, qsSeq = 0, qsW = 0;
+ // the most held everyday cards first, then the premium ones people in this audience hold (all with the bank's own card picture)
+ const QS_IDS = () => [ "amazonpay", "flipkartaxis", "simplyclick", "millennia", "tataneu", "swiggyblck", "ace", "icicicoral", "regalia", "infinia", "magnus", "atlas" ].filter((x => u[x] && !u[x].directoryOnly && CI.has(x) && !VERT.has(x))).slice(0, 12);
+ const QS_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+ function vmQS() {
+  const ids = QS_IDS();
+  if (ids.length < 3) return "";
+  qsPick = qsPick.filter((x => ids.includes(x)));
+  return `<section class="hp-s hp-qs" id="hpQs" aria-labelledby="hpQsT"><h2 class="hp-h2" id="hpQsT">What's your card score?</h2><p class="hp-p">Tap the cards you have. See in seconds how much of their possible value you get.</p>
+    <div class="qs-g" role="group" aria-label="Cards you have">${ids.map((x => `<button type="button" class="qs-c" data-qs="${x}" aria-pressed="${qsPick.includes(x)}"><span class="art img" style="--a:${u[x].a};--b:${u[x].b}" aria-hidden="true"><img src="${CIU(x)}" alt="" loading="lazy" decoding="async" width="640" height="404"></span><span class="qs-cn">${l(u[x].short)}</span></button>`)).join("")}</div>
+    <p class="qs-more">Card not here? <button class="linkbtn" type="button" data-qsmore>Add it in setup</button></p>
+    <p class="qs-l" id="qsTierL">About how much goes on your cards each month?</p><div class="chips qs-t" role="group" aria-labelledby="qsTierL">${TIERS.map((t => `<button class="chip" type="button" data-qst="${t[0]}" aria-pressed="${t[0] === qsTier}">${t[1]}</button>`)).join("")}</div>
+    <button class="btn ghost hp-go qs-go" type="button" data-qsgo>Get my card score</button><div id="qsOut" aria-live="polite"></div></section>`;
+ }
+ // the score card, drawn once from the quick answer and updated in place when the full search answers
+ const qsCalc = (cfg, f) => {
+  const A = ENG.assemble(cfg, f), cur = A.current ? A.current.net : 0, best = Math.max(A.best ? A.best.net : 0, A.scratchBest ? A.scratchBest.net : -Infinity);
+  return best > 0 ? { cur: Math.max(0, cur), best: best, pct: Math.max(0, Math.min(100, Math.round(100 * Math.max(0, cur) / best))), gap: Math.max(0, best - cur) } : null;
+ };
+ const qsGap = r => r.gap > 500 ? `You could earn about <b>${s(r.gap)}</b> more a year.` : "Your cards already suit this spending well.";
+ function qsFill(o, r) {
+  const ring = o.querySelector(".qs-r .hx-ring");
+  ring && (ring.style.setProperty("--p", r.pct), ring.querySelector("b").textContent = r.pct);
+  const set = (q, v) => { const x = o.querySelector(q); x && (x.innerHTML = v); };
+  set(".qs-pct", `Card score ${r.pct}/100`), set(".qs-cur", s(r.cur) + " a year"), set(".qs-best", s(r.best) + " a year"), set(".qs-gap", qsGap(r));
+  const b = o.querySelector(".qs-r [data-brag]");
+  b && (b.dataset.brag = r.pct);
+ }
+ async function qsRun() {
+  const o = e("#qsOut");
+  if (!o) return;
+  if (!qsPick.length) return void (o.innerHTML = '<p class="small qs-msg">Tap at least one card you have.</p>');
+  const my = ++qsSeq, go = e("[data-qsgo]"), wait = (p => Promise.race([ p, new Promise((r => setTimeout((() => r(null)), 21e3))) ]).catch((() => null)));
+  go && (go.disabled = !0, go.textContent = "Working it out…"), o.innerHTML = "", track("score_quick", { surface: "n" + qsPick.length });
+  try {
+   const {T: T, spend: sp} = tierSpend(qsTier), cfg = Object.assign(JSON.parse(JSON.stringify(k)), {
+    held: qsPick.slice(),
+    spend: sp,
+    mode: "around",
+    max: Math.max(2, Math.min(7, qsPick.length + 1)),
+    sample: 0,
+    stays: {}
+   });
+   if ("function" != typeof window.VM_SEARCH) throw 0;
+   // the quick search answers in a second or two; the full one (a few seconds more) checks more card sets and can only
+   // find a better best set, so the score can go down a little, never up
+   const fullP = wait(window.VM_SEARCH(JSON.parse(JSON.stringify(cfg)))), f = await wait(window.VM_SEARCH(JSON.parse(JSON.stringify(cfg)), 0, 1)) || await fullP;
+   if (my !== qsSeq) return;
+   if (!f) return void (o.innerHTML = '<p class="small qs-msg">Could not reach the planner server. Check your connection and try again.</p>');
+   const r = qsCalc(cfg, f);
+   if (!r) return void (o.innerHTML = '<p class="small qs-msg">No clear answer at this spend. Set up your cards for a proper one.</p>');
+   const pend = !!f.fast;
+   o.innerHTML = `<div class="qs-r"><div class="qs-r-h"><span class="hx-ring" style="--p:${r.pct}" aria-hidden="true"><b>${r.pct}</b></span><p><b class="qs-pct">Card score ${r.pct}/100</b><small>An estimate for ${T[1]} a month of typical spending</small></p></div>
+    <dl class="qs-kv"><dt>Your cards earn about</dt><dd class="qs-cur">${s(r.cur)} a year</dd><dt>The best set for this spending</dt><dd class="qs-best">${s(r.best)} a year</dd></dl>
+    <p class="qs-gap">${qsGap(r)}</p>${pend ? '<p class="qs-chk" role="status">Checking more card sets…</p>' : ""}
+    <div class="qs-acts"><button class="btn hm-cta qs-fix" type="button" data-qsfix>Make it exact</button><button class="hx-share" type="button" data-brag="${r.pct}" aria-label="Share your card score">${QS_SVG}<span>Share</span></button></div>
+    <p class="qs-n">Make it exact keeps these cards and fills in typical amounts for you to change. About a minute.</p></div>`;
+   const rc = o.querySelector(".qs-r");
+   rc && rc.scrollIntoView && innerWidth < 760 && rc.getBoundingClientRect().bottom > innerHeight && rc.scrollIntoView({ behavior: vmRM() ? "auto" : "smooth", block: "nearest" });
+   pend && fullP.then((f2 => {
+    if (my !== qsSeq) return;
+    const c = o.querySelector(".qs-chk"), r2 = f2 && qsCalc(cfg, f2);
+    r2 && qsFill(o, r2), c && c.remove();
+   }));
+  } catch (x) {
+   my === qsSeq && (o.innerHTML = '<p class="small qs-msg">Could not work that out. Set up your cards instead.</p>');
+  } finally {
+   my === qsSeq && go && (go.disabled = !1, go.textContent = "Get my card score");
+  }
+ }
+ function qsKeep(withSpend) {
+  const h = qsPick.filter((x => u[x]));
+  h.length && (k.held = [ ...new Set(k.held.concat(h)) ]), withSpend && (k.spend = Object.assign({}, tierSpend(qsTier).spend), k.preset = null), qsW = 1, S();
+ }
+ document.addEventListener("click", (ev => {
+  const g = ev.target && ev.target.closest ? ev.target : null;
+  if (!g) return;
+  const c = g.closest("[data-qs]");
+  if (c) {
+   const id = c.dataset.qs, on = !qsPick.includes(id);
+   qsPick = on ? qsPick.concat(id) : qsPick.filter((x => x !== id)), c.setAttribute("aria-pressed", String(on));
+   const m = e("#qsOut .qs-msg");
+   return void (m && on && m.remove());
+  }
+  const tb = g.closest("[data-qst]");
+  if (tb) return qsTier = +tb.dataset.qst, void t("[data-qst]").forEach((b => b.setAttribute("aria-pressed", String(+b.dataset.qst === qsTier))));
+  if (g.closest("[data-qsgo]")) return void qsRun();
+  if (g.closest("[data-qsfix]")) return track("score_exact"), qsKeep(1), void El(1);
+  if (g.closest("[data-qsmore]")) return qsKeep(0), void El(0, 1);
+  if (g.closest("[data-qsjump]")) {
+   const q = e("#hpQs");
+   q && q.scrollIntoView({ behavior: vmRM() ? "auto" : "smooth", block: "start" });
+  }
+ }));
  function sweetFeeds(e, t) {
   const a = {};
   return (PROGS[e] ? PROGS[e].feeds : []).forEach((e => {
@@ -4566,12 +4665,12 @@
   const t = e("#v-home");
   return !k.held.filter((e => u[e])).length && ls() <= 0 && !k.sample ? (t.innerHTML = `${ta()}
     <section class="hm-intro hp-hero" aria-labelledby="hmIntroT"><div class="hp-hero-t">
-    ${/[?&]utm_source=share\b/.test(location.search) ? '<p class="hp-ref">A friend shared their card score. See yours in about a minute.</p>' : ""}<h1 class="sm-h hp-h1" id="hmIntroT">Right card. Every spend.</h1>
+    ${/[?&]utm_source=share\b/.test(location.search) ? '<p class="hp-ref">A friend shared their card score. <button class="linkbtn" type="button" data-qsjump>See yours in seconds</button></p>' : ""}<h1 class="sm-h hp-h1" id="hmIntroT">Right card. Every spend.</h1>
     <p class="sm-sub hp-sub" data-noclamp>Which card to use, and which to get, for 100+ Indian credit cards.</p>
     <div class="hero2-art hero2-m hp-fan" aria-hidden="true">${[ "amazonpay", "millennia", "simplyclick" ].filter((e => u[e])).map(((e, t) => `<span class="h2c" style="--i:${t}">${D(u[e])}</span>`)).join("")}</div>
     <div class="hm-cta-row hp-cta"><button class="btn hm-cta" type="button" data-wizard>Set up my cards</button><button class="hm-ex hp-ex" type="button" data-wz-demo>See an example</button></div>
     <p class="hm-cta-s hp-cta-s">Free · About a minute · No bank login</p></div></section>
-    <div class="hm-cold2 hp-flow">
+    <div class="hm-cold2 hp-flow">${vmQS()}
     <section class="hp-s hp-s-pay" aria-labelledby="hpPayT"><h2 class="hp-h2" id="hpPayT">Paying right now?</h2><p class="hp-p">Type the shop and the amount. See the card that pays you most.</p>${ma("Which card to pay with")}</section>
     <section class="hp-s hp-s-next" aria-labelledby="hpNextT"><h2 class="hp-h2" id="hpNextT">Your best next card</h2><p class="hp-p">Every card ranked on your own spending, after fees.</p><div class="hp-trio" aria-hidden="true">${[ "regalia", "infinia", "epm" ].filter((e => u[e])).map(((e, t) => `<span class="hp-tc" style="--i:${t}">${D(u[e])}</span>`)).join("")}</div><button class="btn ghost hp-go" type="button" data-go="plan" data-gosub="build">Find my next card</button></section>
     <section class="hp-s hp-s-trip" aria-labelledby="hpTripT"><h2 class="hp-h2" id="hpTripT">Planning a trip abroad?</h2><p class="hp-p">Visas, Indian food, lounges and the card to swipe, country by country.</p><div class="chips hp-chips">${VM_TRIP.map((([id, n]) => `<button class="chip" type="button" data-go="travel" data-gosub="country" data-hmcty="${id}">${l(n)}</button>`)).join("")}</div><button class="linkbtn hp-all" type="button" data-go="travel" data-gosub="country">All countries</button></section></div>
@@ -10740,9 +10839,17 @@
     }
    }
   })), e("#wizDlg").addEventListener("close", (() => {
+   // 18 Dec: setup opened from the card score and closed before the end still shows a plan for the cards and amounts it filled in
+   const qsAb = qsW && !wzFin;
+   qsW = 0;
    wzFin || track("wizard_abandoned_step", { surface: "step_" + String(xl).replace("-", "intro") }), wzFin = 1;
    wzExHeld && k.sample && !k.held.length && (sampleOn(), Ae.clear(), S()), wzExHeld = 0;
    k.onb || (k.onb = !0, S());
+   if (qsAb) {
+    Ae.clear(), Me = "", Ee();
+    for (const x in K) K[x] = !0;
+    S(), ue((() => nt("home", null, { top: !0 })));
+   }
   }));
  }
  function jl() {
@@ -11445,13 +11552,24 @@
   };
   // speed (6 Dec): no welcome splash; the planner shows as soon as it is ready
   i = !0, requestAnimationFrame((() => setTimeout((async () => {
-   Ee(), vmAutoGates(), S(), document.querySelectorAll("[data-chkr]").forEach((x => x.textContent = CHKR()));
+   // 18 Dec: the set size is settled before the first search (as every later update does), so the start-up searches
+   // ask for the same set-up the planner then keeps
+   Ee(), vmAutoMax(), vmAutoGates(), S(), document.querySelectorAll("[data-chkr]").forEach((x => x.textContent = CHKR()));
    const t = JSON.parse(JSON.stringify(k));
-   let stale = !1, localBoot = null;
+   let stale = !1, localBoot = null, bootFast = null, bootFull = null, fastFirst = null;
+   // 10 Dec: a result is reused only from this exact build; a result kept from an earlier release is never shown
+   const fk = fKey(t), hit = fk && fGet(fk), sk = !hit && fSig(t), QK = [ "elig", "feeCap", "gates", "held", "inc", "jewelBrand", "ltf", "max", "merchant", "opts", "prime", "pump", "pv", "spend", "stays", "mode", "val", "hdfcRel" ], qk = a => JSON.stringify(QK.map((x => a[x]))), same = () => qk(k) === qk(t);
    {
-    // 10 Dec: a result is reused only from this exact build; a result kept from an earlier release is never shown
-    const fk = fKey(t), hit = fk && fGet(fk), sk = !hit && fSig(t);
-    if (hit) ce = hit, sPut(fSig(t), hit); else if (localBoot = localF(t)) ce = localBoot; else ce = await le(t), ce && fk && (fPut(fk, ce), sPut(sk, ce));
+    // speed (18 Dec): the server's full search takes 4-9 s for a set-up it has not seen (measured live), and after each
+    // release no result is kept, so the score and better cards waited that long. The quick search (about a quarter of the
+    // time; it found the same best set as the full one on 30 of 30 sampled profiles) now runs beside it, and whichever
+    // answers first is shown; the full answer then refines the page in place.
+    !hit && (k.held.length || ls() > 0) && "function" == typeof window.VM_SEARCH && (bootFast = Promise.race([ window.VM_SEARCH(t, 0, 1), new Promise((r => setTimeout((() => r(null)), 21e3))) ]).catch((() => null)));
+    if (hit) ce = hit, sPut(fSig(t), hit); else if (localBoot = localF(t)) ce = localBoot; else if (bootFast) {
+     bootFull = le(t);
+     const w = await Promise.race([ bootFull.then((s => s ? { s: s, full: 1 } : bootFast.then((f => ({ s: f }))))), bootFast.then((f => f ? { s: f } : bootFull.then((s => ({ s: s, full: 1 }))))) ]);
+     ce = w.s, w.full || !ce ? (bootFull = null, w.full && ce && fk && (fPut(fk, ce), sPut(sk, ce))) : (fastFirst = ce, track("plan_fast"));
+    } else ce = await le(t), ce && fk && (fPut(fk, ce), sPut(sk, ce));
     ce && (lastF = ce, lastFIn = fIn(t));
    }
    try {
@@ -11471,6 +11589,35 @@
     p && (p.textContent = "Working out your best cards…"), document.body.classList.add("refining"), setTimeout((() => ue((() => {
      p && (p.textContent = "Updating your plan…");
     }), !0)), 30);
+    // the quick answer replaces the on-device estimate as soon as it lands (unless the full one, or a change, came first)
+    bootFast && bootFast.then((fs => {
+     if (!fs || lastF !== localBoot || !same()) return;
+     lastF = ce = fs, lastFIn = fIn(t), p && (p.textContent = "Finishing your plan…"), track("plan_fast");
+     requestAnimationFrame((() => {
+      try {
+       lastF === fs && de();
+      } catch (x) {
+       console.error("plan", x);
+      }
+     }));
+    }));
+   }
+   if (fastFirst && bootFull) {
+    const p = e(".busy-pill .bp-t");
+    p && (p.textContent = "Finishing your plan…"), document.body.classList.add("refining");
+    bootFull.then((s => {
+     if (lastF !== fastFirst) return;
+     if (!s || !same()) return void document.body.classList.remove("refining");
+     lastOk = !0, lastF = ce = s, lastFIn = fIn(t), fk && (fPut(fk, s), sPut(sk, s));
+     requestAnimationFrame((() => {
+      try {
+       lastF === s && de();
+      } catch (x) {
+       console.error("plan", x);
+      }
+      lastF === s && document.body.classList.remove("refining");
+     }));
+    }));
    }
    const a = e("#bootMsg");
    a && a.remove(), n = !0, i && r(), Wn(), setTimeout(Zn, 1500);
