@@ -11772,6 +11772,7 @@ const ABROAD_CASH = [ {
  idfcwow: "https://bitli.in/fWaeiAn",
  rblxtra: "https://bitli.in/MUrV6W3",
  rblsafari: "https://bitli.in/lv5r04g",
+ bobetihad: "https://linksredirect.com/?cid=330288&source=linkkit&url=https%3A%2F%2Fetihadguest.bobcard.in%2F",
  scapia: "https://bitli.in/Vi4S48c",
  kiwi: "https://bitli.in/87lAC5E",
  eterna: "https://bitli.in/qnx5Uv0",

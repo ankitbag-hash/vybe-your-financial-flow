@@ -3829,26 +3829,33 @@
  // 17 Dec 2026: booking partners for the trip guides (vCommission). url stays "" until vCommission approves the
  // campaign and gives the tracking link; a partner without a url never shows. g = TG regions ("all" = everywhere).
  // Referral payouts never change any ranking or recommendation; every block that shows them says so.
+ // Cuelinks (publisher cid 330288): live now for campaigns open to vybemoney.co.in; CL() wraps the merchant page.
+ const CL = u => "https://linksredirect.com/?cid=330288&source=linkkit&url=" + encodeURIComponent(u);
  const TRIP_PARTNERS = [
-  { id: "mmt", n: "MakeMyTrip", k: [ "fly", "hotel" ], g: "all", url: "" },
-  { id: "cleartrip", n: "Cleartrip", k: [ "fly", "hotel" ], g: "all", url: "" },
-  { id: "goibibo", n: "Goibibo", k: [ "fly", "hotel" ], g: "all", url: "" },
+  { id: "mmt", n: "MakeMyTrip", k: [ "hotel" ], g: "all", url: CL("https://www.makemytrip.com/hotels") },
+  { id: "cleartrip", n: "Cleartrip", k: [ "fly", "hotel" ], g: "all", url: CL("https://www.cleartrip.com/") },
+  { id: "goibibo", n: "Goibibo", k: [ "hotel" ], g: "all", url: CL("https://www.goibibo.com/hotels") },
   { id: "yatra", n: "Yatra", k: [ "fly", "hotel" ], g: "all", url: "" },
-  { id: "tripcom", n: "Trip.com", k: [ "fly", "hotel" ], g: "all", url: "" },
+  { id: "tripcom", n: "Trip.com", k: [ "fly", "hotel" ], g: "all", url: CL("https://www.trip.com/") },
   { id: "kiwi", n: "Kiwi.com", k: [ "fly" ], g: "all", url: "" },
-  { id: "klook", n: "Klook", k: [ "act" ], g: [ "sea", "ea", "me", "sa", "oc", "eu", "na" ], url: "" },
+  { id: "klook", n: "Klook", k: [ "act" ], g: [ "sea", "ea", "me", "sa", "oc", "eu", "na" ], url: CL("https://www.klook.com/en-IN/") },
   { id: "pelago", n: "Pelago", k: [ "act" ], g: [ "sea", "ea", "me", "sa", "oc" ], url: "" },
   { id: "hellotickets", n: "Hellotickets", k: [ "act" ], g: [ "eu", "na", "me", "naf" ], url: "" },
   { id: "yesim", n: "Yesim", k: [ "sim" ], g: "all", url: "" },
   { id: "etravelsim", n: "eTravelSim", k: [ "sim" ], g: "all", url: "" },
-  { id: "discovercars", n: "DiscoverCars", k: [ "car" ], g: "all", url: "" },
+  { id: "airzlink", n: "AirZlink", k: [ "sim" ], g: "all", c: [ "au", "ca", "de", "es", "fr", "gb", "hk", "it", "ph", "th", "tw" ], url: CL("https://www.airzlink.com/") },
+  { id: "sakura", n: "Sakura Mobile", k: [ "sim" ], g: "all", c: [ "jp" ], url: CL("https://www.sakuramobile.jp/") },
+  { id: "ninjawifi", n: "Ninja WiFi", k: [ "sim" ], g: "all", c: [ "jp" ], url: CL("https://www.ninjawifi.com/") },
+  { id: "discovercars", n: "DiscoverCars", k: [ "car" ], g: "all", url: CL("https://www.discovercars.com") },
+  { id: "12go", n: "12Go", k: [ "move" ], g: "all", c: [ "th", "vn", "kh", "id", "ph", "my" ], url: CL("https://12go.asia/en") },
   { id: "omio", n: "Omio", k: [ "move" ], g: [ "eu" ], url: "" },
-  { id: "raileurope", n: "Rail Europe", k: [ "move" ], g: [ "eu" ], url: "" },
+  { id: "raileurope", n: "Rail Europe", k: [ "move" ], g: [ "eu" ], url: CL("https://www.raileurope.com") },
+  { id: "italiarail", n: "ItaliaRail", k: [ "move" ], g: "all", c: [ "it" ], url: CL("https://www.italiarail.com/") },
   { id: "bookaway", n: "Bookaway", k: [ "move" ], g: [ "sea", "sa", "naf", "eu", "na", "oc" ], url: "" }
  ];
  // vCommission partners (TRIP_PARTNERS above): only those with a tracking link, only where they serve the region
- const CTY_BK = { fly: [ "✈️", "Flights" ], hotel: [ "🏨", "Hotels" ], act: [ "🎟️", "Tours and tickets" ], sim: [ "📶", "eSIM" ], car: [ "🚗", "Car hire" ], move: [ "🚆", "Trains and buses" ] };
- const ctyPart = (C, kk) => TRIP_PARTNERS.filter((p => /^https:\/\//.test(p.url || "") && p.k.includes(kk) && ("all" === p.g || p.g.includes(C.r))));
+ const CTY_BK = { fly: [ "✈️", "Flights" ], hotel: [ "🏨", "Hotels" ], act: [ "🎟️", "Tours and tickets" ], sim: [ "📶", "eSIM and Wi-Fi" ], car: [ "🚗", "Car hire" ], move: [ "🚆", "Trains and buses" ] };
+ const ctyPart = (C, kk) => TRIP_PARTNERS.filter((p => /^https:\/\//.test(p.url || "") && p.k.includes(kk) && ("all" === p.g || p.g.includes(C.r)) && (!p.c || p.c.includes(C.id))));
  const ctyPLinks = ps => ps.map((p => `<a href="${l(p.url)}" target="_blank" rel="sponsored noopener noreferrer">${l(p.n)}</a>`)).join(" · ");
  // one short line inside a section: "Book flights: MakeMyTrip · Cleartrip (referral links)"
  function ctyBook(C, kk, label) {
@@ -5604,7 +5611,7 @@
   const steps = "business" === e.gate ? [ "Apply through " + e.bank + "'s business banking with your GST registration and business tax returns.", "A current account with " + e.bank + " usually helps." ] : inv ? [ "There is no public application form. " + e.bank + " offers it to customers who meet its criteria.", "Ask your relationship manager or branch to put you forward, or call the bank and ask to be considered.", "Meeting the criteria makes an offer likely, not certain." ] : [ "Open or upgrade to " + (g.label || "the bank's premium banking") + ", then ask for the card.", "Your relationship manager can usually issue it once the balance or salary rule is met." ];
   return `<div class="applyBox howGet"><p><b>How to get this card</b></p>${need ? `<p class="small">${l(need)}</p>` : ""}<ul class="small">${steps.map((x => `<li>${l(x)}</li>`)).join("")}</ul><p class="small">Figures change, so check with ${l(e.bank)} before you rely on them.</p></div>`;
  }
- const xs = e => !(!(e && REF[e.id] && /^https:\/\/bitli\.in\/[A-Za-z0-9]+$/.test(REF[e.id]) && "paused" !== e.status) || e.directoryOnly), Ss = e => xs(e) ? `<div class="applyBox"><a class="btn applyBtn" href="${l(REF[e.id])}" target="_blank" rel="sponsored noopener noreferrer">Apply for ${l(e.short || e.name)}</a><p class="small">Opens ${l(e.bank)}'s application through a partner link. ${l(REF_NOTE)}</p></div>` : howGet(e), As = e => xs(e) && !k.held.includes(e.id) ? ` <a class="applink" href="${l(REF[e.id])}" target="_blank" rel="sponsored noopener noreferrer" aria-label="Apply for ${l(e.name)} (opens ${l(e.bank)} through a partner link)">Apply</a>` : "";
+ const xs = e => !(!(e && REF[e.id] && /^https:\/\/(bitli\.in\/[A-Za-z0-9]+|linksredirect\.com\/\?cid=330288&source=linkkit&url=https%3A%2F%2F[\w.%-]+)$/.test(REF[e.id]) && "paused" !== e.status) || e.directoryOnly), Ss = e => xs(e) ? `<div class="applyBox"><a class="btn applyBtn" href="${l(REF[e.id])}" target="_blank" rel="sponsored noopener noreferrer">Apply for ${l(e.short || e.name)}</a><p class="small">Opens ${l(e.bank)}'s application through a partner link. ${l(REF_NOTE)}</p></div>` : howGet(e), As = e => xs(e) && !k.held.includes(e.id) ? ` <a class="applink" href="${l(REF[e.id])}" target="_blank" rel="sponsored noopener noreferrer" aria-label="Apply for ${l(e.name)} (opens ${l(e.bank)} through a partner link)">Apply</a>` : "";
  let Ms = null;
  // first-year facts for the card sheet: joining fee and welcome benefit (Release H2)
  function fyFacts(a) {
