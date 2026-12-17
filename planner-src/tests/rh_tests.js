@@ -82,7 +82,7 @@ const OVL = () => { const out = []; document.querySelectorAll('.ctl-b').forEach(
     const { c, p } = await fresh({ v: 8, held: ['infinia', 'sbicb'], spend: SP, onb: true });
     await p.goto(BASE + '/creditcardplanner/#home'); await p.waitForTimeout(4500);
     const f = await p.evaluate(() => (document.querySelector('.foot') || {}).innerText || '');
-    ok('Footer: referral-fee disclosure on every page', /referral fee; that never changes the ranking/.test(f), f.slice(0, 200));
+    ok('Footer: partner-link disclosure on every page', /Some links are partner links/.test(f), f.slice(0, 200)); // 18 Dec: one short disclosure (Ankit: fewer referral lines)
     const v = await p.evaluate(() => { const a = document.querySelector('[data-vbx]'); return a ? a.getAttribute('href') : ''; });
     ok('Home: one link to the Vybe Score once a plan is in', /^\/vybe-score\?utm_source=planner/.test(v), v);
     await c.close();

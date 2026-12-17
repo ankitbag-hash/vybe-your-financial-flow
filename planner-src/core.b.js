@@ -11780,7 +11780,7 @@ const ABROAD_CASH = [ {
  swiggyornge: "https://bitli.in/sjmndWC",
  sbimiles: "https://bitli.in/0S204Mq",
  hsbcplat: "https://bitli.in/G1nN0rZ"
-}, REF_NOTE = "We may earn a referral fee if you apply through this link. It never changes the ranking.", CHANGES = [ {"d": "2026-12-01", "bank": "SBI", "t": "From 1 Dec 2026 SBI Card charges 1% on any single transport payment over ₹30,000 (MCC 4111, 4784, 4131), and 1% on all fuel in a billing cycle once fuel tops ₹50,000.", "src": "https://www.sbicard.com/en/most-important-terms-and-conditions.page"}, {
+}, REF_NOTE = "Apply links are partner links.", CHANGES = [ {"d": "2026-12-01", "bank": "SBI", "t": "From 1 Dec 2026 SBI Card charges 1% on any single transport payment over ₹30,000 (MCC 4111, 4784, 4131), and 1% on all fuel in a billing cycle once fuel tops ₹50,000.", "src": "https://www.sbicard.com/en/most-important-terms-and-conditions.page"}, {
  d: "2027-03-31",
  bank: "HDFC",
  t: "SmartBuy pays 10X (10% on other HDFC cards) on Adani One duty free from 1 Sep 2026 to this date.",
