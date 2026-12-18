@@ -6,6 +6,37 @@ export { ApiError } from "./lovable-api";
 
 setTokenProvider(getAccessToken);
 
+export interface FindBestCardsInput {
+  /**
+   * @maxItems 40
+   */
+  heldCardIds: string[];
+}
+export interface FindBestCardsOutput {
+  hasSpends: boolean;
+  keepingYours: {
+    cardIds: string[];
+    yearlyValueRupees: number;
+  } | null;
+  startingFresh: {
+    cardIds: string[];
+    yearlyValueRupees: number;
+  } | null;
+}
+export function findBestCards(input: FindBestCardsInput): Promise<FindBestCardsOutput> {
+  return api.post<FindBestCardsOutput>(`/api/public/planner-best-cards`, input);
+}
+
+export interface GetPlannerPlanOutput {
+  hasPlan: boolean;
+  heldCardIds: string[];
+  hasSpends: boolean;
+  savedAt: string | null;
+}
+export function getPlannerPlan(): Promise<GetPlannerPlanOutput> {
+  return api.get<GetPlannerPlanOutput>(`/api/public/planner-plan`);
+}
+
 export interface ListPlannerCardsOutput {
   dataVersion: string;
   cards: {

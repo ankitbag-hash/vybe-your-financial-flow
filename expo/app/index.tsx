@@ -12,6 +12,7 @@ import { useToast } from "@/components/ui/Toast";
 import { feeLine, formatRupees, useCatalogue, type PlannerCard } from "@/lib/catalogue";
 import { tick } from "@/lib/haptics";
 import { readable } from "@/lib/layout";
+import { useSavedPlan } from "@/lib/plan";
 import { symbolProps } from "@/lib/symbols";
 import { space, useThemeColors } from "@/lib/theme";
 import { removeCard, restoreCard, useHeldCards } from "@/lib/wallet";
@@ -23,6 +24,7 @@ export default function MyCardsScreen() {
   const toast = useToast();
   const held = useHeldCards();
   const catalogue = useCatalogue();
+  const { plan } = useSavedPlan();
 
   const byId = new Map(catalogue.cards.map((card) => [card.id, card]));
   const mine = held.map((id) => byId.get(id)).filter((card): card is PlannerCard => !!card);
@@ -49,7 +51,12 @@ export default function MyCardsScreen() {
           contentStyle: { backgroundColor: c.background },
         }}
       />
-      <HeaderActions actions={[{ icon: "plus", label: "Add a card", onPress: add }]} />
+      <HeaderActions
+        actions={[
+          { icon: "person.circle", label: plan === "signed-out" ? "Sign in" : "Account", onPress: () => router.push("/account") },
+          { icon: "plus", label: "Add a card", onPress: add },
+        ]}
+      />
       {catalogue.status === "loading" ? (
         <CardRowsSkeleton />
       ) : catalogue.status === "failed" ? (
@@ -73,6 +80,13 @@ export default function MyCardsScreen() {
             ) : undefined
           }
           ItemSeparatorComponent={Separator}
+          ListFooterComponent={
+            mine.length > 0 ? (
+              <Button onPress={() => router.push("/best")} className="mt-group min-h-[52px]">
+                See my best cards
+              </Button>
+            ) : undefined
+          }
           renderItem={({ item }) => (
             <View className="min-h-[76px] flex-row items-center gap-item py-stack">
               <CardFace card={item} width={96} />
