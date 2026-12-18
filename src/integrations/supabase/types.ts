@@ -377,6 +377,7 @@ export type Database = {
         Returns: undefined
       }
       card_planner_event_hit: { Args: { p_name: string }; Returns: undefined }
+      digest_hook_ok: { Args: { p_token: string }; Returns: boolean }
       digest_unsubscribe: { Args: { _token: string }; Returns: boolean }
       score_checks_this_week: {
         Args: Record<PropertyKey, never>
