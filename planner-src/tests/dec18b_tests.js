@@ -7,11 +7,13 @@ const R = []; const ok = (id, c, d = '') => { R.push(!!c); console.log((c ? 'PAS
 const b64 = s => Buffer.from(s, 'utf8').toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const msg = (id, from, subj, html, date) => ({ id, internalDate: String(Date.parse(date + 'T10:00:00+05:30')), payload: { mimeType: 'text/html', headers: [{ name: 'From', value: from }, { name: 'Subject', value: subj }], body: { data: b64(html) } } });
 const MSGS = {
-  m1: msg('m1', 'HDFC Bank <emailstatements.cards@hdfcbank.net>', 'Your HDFC Bank Credit Card Statement for December 2026', '<html><head><style>p{}</style></head><body><img src="https://tracker.example/p.gif"><p>Dear Customer, your statement for the HDFC Bank Credit Card ending 1234 is ready.</p><table><tr><td>Payment Due Date</td><td>Total Amount Due</td><td>Minimum Amount Due</td></tr><tr><td>05/01/2027</td><td>Rs. 12,345.67</td><td>Rs. 620.00</td></tr></table></body></html>', '2026-12-10'),
+  m1: msg('m1', 'HDFC Bank <emailstatements.cards@hdfcbank.net>', 'Your HDFC Bank Credit Card Statement for December 2026', '<html><head><style>p{}</style></head><body><img src="https://tracker.example/p.gif"><p>Dear Customer, your statement for the HDFC Bank Credit Card ending 1234 is ready.</p><table><tr><td><table><tr><td>Credit Limit</td><td>Available Credit Limit</td></tr><tr><td>5,00,000.00</td><td>4,80,000.00</td></tr></table></td></tr><tr><td><table><tr><td>Statement Date</td><td>Payment Due Date</td><td>Total Dues</td><td>Minimum Amount Due</td></tr><tr><td>10/12/2026</td><td>05/01/2027</td><td>Rs. 12,345.67</td><td>Rs. 620.00</td></tr></table></td></tr></table><p>To avoid a late fee of Rs. 1,300, pay by the due date.</p></body></html>', '2026-12-10'),
   m2: msg('m2', 'ICICI Bank <credit_cards@icicibank.com>', 'ICICI Bank Credit Card XX5678 Statement', '<p>ICICI Bank Credit Card XX5678. Total Amount Due: INR 8,420.00 Minimum Amount Due: INR 430.00 Payment Due Date: 07-Jan-2027</p>', '2026-12-12'),
   m3: msg('m3', 'HDFC Bank <alerts@hdfcbank.net>', 'Payment received on your credit card', '<p>Payment of Rs. 12,345.67 has been received towards your HDFC Bank Credit Card ending 1234 on 15-12-2026.</p>', '2026-12-15'),
   m4: msg('m4', 'Axis Bank <cc.statements@axisbank.com>', 'Your Axis Bank Credit Card statement', '<p>Your Axis Bank Credit Card XX1111 statement is attached as a password protected PDF.</p>', '2026-12-11'),
   m6: msg('m6', 'HDFC Bank <alerts@hdfcbank.net>', 'Important: your credit card statement due date', '<pre>' + ('*'.repeat(400) + '\n').repeat(5) + ' XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX end ' + 'x*'.repeat(3000) + ' ' + '-'.repeat(500) + '</pre>', '2026-12-01'),
+  m7: msg('m7', 'Axis Bank <cc.statements@axisbank.com>', 'Axis Bank Credit Card Statement - December 2026', '<p>Card No. 4567XXXXXXXX9999</p><table><tr><td>Credit Limit</td><td>₹ 3,00,000</td></tr><tr><td>Total Payment Due</td><td>₹ 3,210.50</td></tr><tr><td>Minimum Payment Due</td><td>₹ 160.00</td></tr><tr><td>Payment Due Date</td><td>02/01/2027</td></tr></table>', '2026-12-08'),
+  m8: msg('m8', 'HDFC Bank <emailstatements.cards@hdfcbank.net>', 'Your Tata Neu Infinity HDFC Bank Credit Card Statement', '<p>Credit Card ending 4321</p><table><tr><td><b>Total Amount Due:</b> Rs 2,000.00</td></tr><tr><td><b>Minimum Amount Due:</b> Rs 100.00</td></tr><tr><td><b>Payment Due Date:</b> 28 Dec 2026</td></tr></table>', '2026-12-06'),
   m5: msg('m5', 'HDFC Bank <estatement@hdfcbank.net>', 'Your savings account statement', '<p>Your savings account statement for November is attached.</p>', '2026-12-02')
 };
 (async () => {
@@ -22,7 +24,7 @@ const MSGS = {
     if (st) await c.addInitScript(s => { if (!sessionStorage.x) { sessionStorage.x = 1; localStorage.setItem('four-card-ledger.v1', JSON.stringify(s)); } }, st);
     const p = await c.newPage(); p.on('pageerror', e => errs.push(e.message)); if (process.env.DBG) { p.on('console', m => console.log('  console', m.type(), m.text().slice(0, 160))); p.on('framenavigated', f => f === p.mainFrame() && console.log('  nav', f.url())); } return [c, p];
   };
-  const state = () => Object.assign(JSON.parse(JSON.stringify(st0)), { held: ['infinia', 'amazonpay'], onb: true, bills: { infinia: { l4: '1234' } } });
+  const state = () => Object.assign(JSON.parse(JSON.stringify(st0)), { held: ['infinia', 'amazonpay', 'tataneu'], onb: true, bills: { infinia: { l4: '1234' } } });
   if (LOCAL) {
     // 1. the parser on its own
     {
@@ -35,6 +37,18 @@ const MSGS = {
         c: T.fields('Total Amount Due Rs. 1,200.00 Cr'),
         d: T.fields('Minimum Amount Due ₹500 Total Amount Due ₹9,999 Due by January 9, 2027'),
         l: [T.last4('card ending 4321'), T.last4('Card XX1234 statement'), T.last4('Card No. 5241XXXXXXXX9876'), T.last4('no card here 2027')] }; });
+      const r2 = await p.evaluate(() => { const T = window.VMG._t; return {
+        e: T.fields('Statement Date 10/12/2026 Credit Limit Rs 5,00,000 Payment Due Date 05/01/2027 Total Amount Due Rs 1,000.00 Minimum Amount Due Rs 50.00'),
+        f: T.fields('Statement Date Payment Due Date Total Dues Minimum Amount Due 10/12/2026 05/01/2027 Rs. 12,345.67 Rs. 620.00'),
+        g: T.fields('To avoid a late fee, pay the Total Amount Due of Rs 4,500.00 soon.'),
+        h: T.tables('<table><tr><td>Statement Date</td><td>Payment Due Date</td><td>Total Dues</td><td>Minimum Amount Due</td></tr><tr><td>10/12/2026</td><td>05/01/2027</td><td>Rs. 12,345.67</td><td>Rs. 620.00</td></tr></table>'),
+        i: T.tables('<table><tr><td>Credit Limit</td><td>₹ 3,00,000</td></tr><tr><td>Total Payment Due</td><td>₹ 3,210.50</td></tr><tr><td>Minimum Payment Due</td><td>₹ 160</td></tr><tr><td>Payment Due Date</td><td>02/01/2027</td></tr></table>'),
+        j: T.tables('<table><tr><td><b>Total Amount Due:</b> Rs 999.00</td></tr></table>'),
+        k: T.parse({ id: 'z', internalDate: String(Date.parse('2026-12-10T10:00:00+05:30')), payload: { mimeType: 'text/plain', headers: [{ name: 'From', value: 'x@hdfcbank.net' }, { name: 'Subject', value: 'Credit Card Statement' }], body: { data: btoa('Credit Card ending 1234. Total Amount Due Rs 100.00 Minimum Amount Due Rs 500.00 Payment Due Date 05/06/2027').replace(/\+/g, '-').replace(/\//g, '_') } } }) }; });
+      ok('statement date and credit limit are never taken for the due figures (in a line and in a labels row)', r2.e.due === '2027-01-05' && r2.e.total === 1000 && r2.e.min === 50 && r2.f.due === '2027-01-05' && r2.f.total === 12345.67 && r2.f.min === 620, JSON.stringify([r2.e, r2.f]));
+      ok('a value right after its label belongs to it, even with other labels earlier in the sentence', r2.g.total === 4500, JSON.stringify(r2.g));
+      ok('tables read like a person: value below the label, beside it, or in the same cell', r2.h.due === '2027-01-05' && r2.h.total === 12345.67 && r2.h.min === 620 && r2.i.total === 3210.5 && r2.i.min === 160 && r2.i.due === '2027-01-02' && r2.j.total === 999, JSON.stringify([r2.h, r2.i, r2.j]));
+      ok('figures that cannot be right are left out and marked: minimum above the total, due date months away', r2.k && r2.k.min === undefined && r2.k.due === null && r2.k.chk.join() === 'min,due' && r2.k.total === 100, JSON.stringify(r2.k));
       ok('statement table (labels row, then values row) reads total, minimum and due date', r.a.total === 12345.67 && r.a.min === 620 && r.a.due === '2027-01-05', JSON.stringify(r.a));
       ok('inline labels read; month names in dates', r.b.total === 8420 && r.b.min === 430 && r.b.due === '2027-01-07', JSON.stringify(r.b));
       ok('a credit balance counts as nothing due; minimum before total and "Month d, yyyy" dates', r.c.total === 0 && r.d.min === 500 && r.d.total === 9999 && r.d.due === '2027-01-09', JSON.stringify([r.c, r.d]));
@@ -67,17 +81,24 @@ const MSGS = {
       await p.waitForSelector('.gm-l .gm-i', { timeout: 25000 }); await p.waitForTimeout(400);
       ok('Google is asked for read-only Gmail only, coming back to gauth.html, with a state check', seen.auth && seen.auth.scope === 'https://www.googleapis.com/auth/gmail.readonly' && seen.auth.response_type === 'token' && /\/creditcardplanner\/gauth\.html$/.test(seen.auth.redirect_uri) && (seen.auth.state || '').length >= 32 && /apps\.googleusercontent\.com$/.test(seen.auth.client_id), JSON.stringify(seen.auth));
       const rows = await p.$$eval('.gm-l .gm-i', a => a.map(e => e.textContent.replace(/\s+/g, ' ').trim()));
-      ok('two card statements found and matched to the cards held', rows.length === 2 && rows.some(t => /Infinia/.test(t) && /••1234/.test(t)) && rows.some(t => /Amazon Pay/.test(t) && /••5678/.test(t)), JSON.stringify(rows));
+      ok('every card statement found; matched by last 4 digits or by the only card from that bank', rows.length === 4 && rows.some(t => /Infinia/.test(t) && /••1234/.test(t)) && rows.some(t => /Amazon Pay/.test(t) && /••5678/.test(t)) && rows.some(t => /^Axis card/.test(t) && /••9999/.test(t) && /Amount due ₹3,211/.test(t) && /2 Jan/.test(t)), JSON.stringify(rows));
+      const pk = await p.$$eval('select[data-gm-l4] option', a => a.map(o => o.textContent));
+      ok('two cards from one bank: asks which card ••4321 is, offering only the card not yet linked', pk.join('|') === 'Choose|Tata Neu Infinity HDFC', pk.join('|'));
+      const evt = await p.$$eval('.gm-l .gm-i', a => (a.find(e => /••1234/.test(e.textContent)) || a[0]).querySelector('.gm-ev').textContent);
+      ok('each card shows what was read and from which email', /What was read/.test(evt) && /Total Dues → Rs\. 12,345\.67/.test(evt) && /Minimum Amount Due → Rs\. 620\.00/.test(evt) && /Payment Due Date → 05\/01\/2027/.test(evt) && /HDFC Bank Credit Card Statement/.test(evt), evt);
+      await p.selectOption('select[data-gm-l4="4321"]', 'tataneu'); await p.waitForTimeout(400);
+      const rows2 = await p.$$eval('.gm-l .gm-i', a => a.map(e => e.textContent.replace(/\s+/g, ' ').trim()));
+      ok('choosing the card links its digits and the bill moves to it', rows2.some(t => /Tata Neu Infinity HDFC/.test(t) && /••4321/.test(t) && /Amount due ₹2,000/.test(t) && /28 Dec/.test(t)) && await p.evaluate(() => JSON.parse(localStorage.getItem('four-card-ledger.v1')).bills.tataneu.l4 === '4321'), rows2.join(' | '));
       ok('HDFC: the payment email marks the bill paid', rows.some(t => /Infinia/.test(t) && /Paid ₹12,346/.test(t) && /5 Jan/.test(t)), rows.join(' | '));
       ok('ICICI: amount due, minimum and due date', rows.some(t => /Amazon Pay/.test(t) && /Amount due ₹8,420/.test(t) && /minimum ₹430/.test(t) && /7 Jan/.test(t)), rows.join(' | '));
-      ok('the PDF-only statement is counted, the savings statement ignored', /2 statement emails have the amounts only in the PDF/.test(await p.$eval('#gmBox', e => e.textContent)));
-      ok('Gmail reached only with the token; access handed back afterwards', seen.calls >= 7 && !seen.bad && /token=TT-synthetic/.test(seen.revoke), JSON.stringify(seen));
+      ok('the PDF-only statements are counted, the savings statement ignored', /2 statement emails have the amounts only in the PDF/.test(await p.$eval('#gmBox', e => e.textContent)));
+      ok('Gmail reached only with the token; access handed back afterwards', seen.calls >= 9 && !seen.bad && /token=TT-synthetic/.test(seen.revoke), JSON.stringify(seen));
       const store = await p.evaluate(() => ({ g: localStorage.getItem('vm_gbills') || '', k: localStorage.getItem('four-card-ledger.v1') || '', tok: sessionStorage.getItem('vm_gtok') || localStorage.getItem('vm_gtok') || localStorage.getItem('vm_gstate'), url: location.href }));
       ok('amounts kept in this browser apart from the planner data an account saves; token and address bar clean', /8420/.test(store.g) && !/8420|12345/.test(store.k) && !store.tok && !/access_token/.test(store.url), store.url);
       ok('nothing from the emails sent to VybeMoney', !leaks.length, leaks.join(' '));
       await p.click('#gmBox [data-gm-due]'); await p.waitForTimeout(500);
       const due = await p.evaluate(() => JSON.parse(localStorage.getItem('four-card-ledger.v1')).bills);
-      ok('"Use these due dates for reminders" sets each card\'s due day', due.infinia.due === 5 && due.amazonpay.due === 7 && due.infinia.l4 === '1234', JSON.stringify(due));
+      ok('"Use these due dates for reminders" sets each card\'s due day', due.infinia.due === 5 && due.amazonpay.due === 7 && due.tataneu.due === 28 && due.infinia.l4 === '1234', JSON.stringify(due));
       await p.click('#gmBox [data-gm-forget]'); await p.waitForTimeout(300);
       ok('"Remove from this browser" clears the amounts', await p.evaluate(() => !localStorage.getItem('vm_gbills') && !!document.querySelector('#gmBox [data-gm-go]')));
       await c.close();
@@ -94,12 +115,35 @@ const MSGS = {
       const t2 = await c.newPage(); t2.on('pageerror', e => errs.push(e.message));
       await t2.goto(BASE + '/creditcardplanner/gauth.html#access_token=TT-synthetic&token_type=Bearer&expires_in=3599&state=' + st);
       await t2.waitForSelector('.gm-l .gm-i', { timeout: 25000 });
-      ok('Google in a separate tab (installed app on a phone): the state still checks out and the read works', (await t2.$$('.gm-l .gm-i')).length === 2 && await t2.evaluate(() => !localStorage.getItem('vm_gtok') && !localStorage.getItem('vm_gstate')));
+      ok('Google in a separate tab (installed app on a phone): the state still checks out and the read works', (await t2.$$('.gm-l .gm-i')).length === 4 && await t2.evaluate(() => !localStorage.getItem('vm_gtok') && !localStorage.getItem('vm_gstate')));
       await p.goto(P + '#track'); await p.waitForSelector('#gmBox .gm-l', { timeout: 20000 });
-      ok('the app window shows the result too', (await p.$$('.gm-l .gm-i')).length === 2);
+      ok('the app window shows the result too', (await p.$$('.gm-l .gm-i')).length === 4);
       const t3 = await c.newPage(); await t3.goto(BASE + '/creditcardplanner/gauth.html#access_token=x&state=forged');
       await t3.goto(P + '?gtest=1#track'); await t3.waitForSelector('#gmBox .gm-err', { timeout: 20000 });
       ok('a token with a state that was never issued is refused, with a code', /code: nostate|code: state/.test(await t3.$eval('#gmBox .gm-err', e => e.textContent)), await t3.$eval('#gmBox .gm-err', e => e.textContent));
+      await c.close();
+    }
+    // 2c. a read cut short (app closed) continues where it stopped, without reading any email twice
+    {
+      const [c, p] = await page(state());
+      const hits = {}; let slowMode = true;
+      await c.route('https://accounts.google.com/**', r => { const u = new URL(r.request().url()); return r.fulfill({ status: 302, headers: { location: BASE + '/creditcardplanner/gauth.html#access_token=TT-synthetic&token_type=Bearer&expires_in=3599&state=' + u.searchParams.get('state') } }); });
+      await c.route('https://gmail.googleapis.com/**', async r => {
+        const u = new URL(r.request().url()), m = /\/messages\/([^/?]+)/.exec(u.pathname), id = m && decodeURIComponent(m[1]);
+        if (id) { hits[id] = (hits[id] || 0) + 1; if (slowMode && Object.keys(MSGS).indexOf(id) >= 6) await new Promise(z => setTimeout(z, 8000)); }
+        return r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(id ? MSGS[id] : { messages: Object.keys(MSGS).map(x => ({ id: x })) }) }).catch(() => {});
+      });
+      await c.route('https://oauth2.googleapis.com/**', r => r.fulfill({ status: 200, body: '' }));
+      await p.goto(P + '?gtest=1#track'); await p.waitForSelector('#gmBox [data-gm-go]', { timeout: 20000 });
+      await p.click('#gmBox [data-gm-go]');
+      await p.waitForFunction(() => { try { return JSON.parse(localStorage.getItem('vm_gprog')).done >= 6; } catch (e) { return false; } }, null, { timeout: 25000 });
+      await p.close(); slowMode = false;
+      const p2 = await c.newPage(); p2.on('pageerror', e => errs.push(e.message));
+      await p2.goto(P + '?gtest=1#track'); await p2.waitForSelector('#gmBox .gm-cont', { timeout: 20000 });
+      const pausedTxt = await p2.$eval('#gmBox .gm-cont', e => e.textContent);
+      await p2.click('#gmBox .gm-cont [data-gm-go]'); await p2.waitForSelector('.gm-l .gm-i', { timeout: 25000 });
+      const twice = Object.keys(hits).filter(id => Object.keys(MSGS).indexOf(id) < 6 && hits[id] > 1);
+      ok('a read cut short shows "Read paused at 6 of 8" and Continue finishes it without reading any email twice', /Read paused at 6 of 8/.test(pausedTxt) && (await p2.$$('.gm-l .gm-i')).length === 4 && !twice.length && await p2.evaluate(() => !localStorage.getItem('vm_gprog')), pausedTxt + ' twice:' + twice.join());
       await c.close();
     }
     // 3. declining at Google

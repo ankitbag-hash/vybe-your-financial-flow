@@ -7106,8 +7106,9 @@
   gmCard = (it, cs) => {
    const byL4 = it.l4 && cs.find((c => (k.bills[c.id] || {}).l4 === it.l4));
    if (byL4) return byL4;
-   const same = cs.filter((c => c.c && c.c.bank === it.bank));
-   return 1 === same.length ? same[0] : null;
+   // Only one card from this bank, and not linked to other digits: it must be that one. Otherwise the person picks.
+   const same = cs.filter((c => c.c && c.c.bank === it.bank)), o = same[0], ol = o && (k.bills[o.id] || {}).l4;
+   return 1 === same.length && !(ol && it.l4 && ol !== it.l4) ? o : null;
   };
  let gmBusy = 0, gmErr = "", gmProg = null;
  function gmRe(all) {
@@ -7117,21 +7118,32 @@
    if (el) { const w = document.createElement("div"); w.innerHTML = gmBox(); el.replaceWith(...w.childNodes); }
   } catch (x) {}
  }
+ // 18 Dec (.8, Ankit: "ok if it takes time… but it should be accurate"): every matching email is read, however long that
+ // takes. Progress is saved every few emails (message ids and the figures read, never email text), so if the app is closed or
+ // the phone sleeps, "Continue reading" picks up where it stopped. A read stops only when Gmail has not answered for 3 minutes.
+ const GM_PROG = "vm_gprog",
+  gmProgGet = () => { try { const v = JSON.parse(localStorage.getItem(GM_PROG) || "null"); if (v && Array.isArray(v.ids) && Date.now() - (v.at || 0) < 2 * 864e5) return v; v && localStorage.removeItem(GM_PROG); } catch (x) {} return null; },
+  gmProgPut = v => { try { v ? localStorage.setItem(GM_PROG, JSON.stringify(Object.assign({}, v, { at: Date.now() }))) : localStorage.removeItem(GM_PROG); } catch (x) {} };
  function gmRead(tok) {
   gmBusy = 1, gmErr = "", gmProg = null, gmRe();
-  let G = null, done = 0;
-  // A read that has not finished in 2 minutes stops with a message instead of leaving "Reading your Gmail…" up for ever.
-  const slow = new Promise(((res, rej) => setTimeout((() => rej(Object.assign(new Error("slow"), { slow: 1 }))), 12e4)));
-  Promise.race([ gmLoad().then((g => (G = g).read(tok, ((a, b) => {
-   gmProg = [ a, b ];
-   const el = document.getElementById("gmProg");
-   el && b && (el.textContent = `Checked ${a} of ${b} emails from card issuers…`);
-  })))), slow ]).then((r => {
-   gmPut({ at: (new Date).toISOString(), items: r.items || [], n: r.n || 0, miss: r.miss || 0 }), track("gmail_read");
+  let G = null, done = 0, lastMove = Date.now(), stallT = null;
+  const stall = new Promise(((res, rej) => { stallT = setInterval((() => { Date.now() - lastMove > 18e4 && rej(Object.assign(new Error("slow"), { slow: 1 })); }), 15e3); }));
+  const resume = gmProgGet();
+  Promise.race([ gmLoad().then((g => (G = g).read(tok, {
+   resume: resume,
+   prog: (a, b) => {
+    lastMove = Date.now(), gmProg = [ a, b ];
+    const el = document.getElementById("gmProg");
+    el && b && (el.textContent = `Checked ${a} of ${b} emails from card issuers…`);
+   },
+   save: st => gmProgPut(st)
+  }))), stall ]).then((r => {
+   gmPut({ at: (new Date).toISOString(), items: r.items || [], n: r.n || 0, miss: r.miss || 0, errs: r.errs || 0 }), gmProgPut(null), track("gmail_read");
   })).catch((x => {
-   gmErr = x && x.auth ? "Google did not let the planner read your emails. Try again, and tick the box that allows reading." : x && x.slow ? "Gmail took too long to answer, so the read stopped. Try again." : "Could not read your Gmail just now. Check your connection and try again.";
+   const p = gmProgGet();
+   gmErr = x && x.auth ? "Google did not let the planner read your emails. Try again, and tick the box that allows reading." : (x && x.slow ? "Gmail stopped answering, so the read paused." : "The connection dropped, so the read paused.") + (p ? ` ${p.done} of ${p.ids.length} emails are done; Continue picks up from there.` : " Try again.");
    track(x && x.auth ? "gmail_fail_auth" : x && x.slow ? "gmail_fail_slow" : "gmail_fail_read");
-  })).finally((() => { done || (done = 1, G && G.revoke(tok), gmBusy = 0, gmRe()); }));
+  })).finally((() => { clearInterval(stallT), done || (done = 1, G && G.revoke(tok), gmBusy = 0, gmRe()); }));
  }
  function gmBoot() {
   if (!gmOn() || gmBusy) return;
@@ -7153,25 +7165,37 @@
  document.addEventListener("visibilitychange", (() => { document.hidden || (gmBoot(), gmRe()); }));
  function gmBox() {
   if (!gmOn()) return "";
-  const g = gmGet(), cs = On(), err = gmErr ? `<p class="small gm-err" role="alert">${l(gmErr)}</p>` : "";
-  if (gmBusy) return `<div class="gm" id="gmBox" aria-live="polite"><p class="gm-h"><b>Reading your Gmail…</b></p><p class="small" id="gmProg">${gmProg && gmProg[1] ? `Checked ${gmProg[0]} of ${gmProg[1]} emails from card issuers…` : "Looking for card statement and payment emails from the last 3 months."}</p></div>`;
-  if (!g) return `<div class="gm" id="gmBox"><p class="gm-h"><b>Fill in amounts and due dates from Gmail</b></p><p class="small">Reads your card statement and payment emails, then shows what each card owes and when.</p><ul class="small gm-why"><li>Read-only. Access goes back to Google as soon as the read ends</li><li>Read in this browser: the emails and amounts are not sent to VybeMoney</li><li>Only emails from card issuers, last 3 months</li></ul><button class="btn sm ghost" type="button" data-gm-go>Read from Gmail</button>${GM_PUBLIC ? "" : '<p class="small gm-beta">Early access: works for invited Google accounts while Google reviews the app.</p>'}${err}</div>`;
+  const g = gmGet(), cs = On(), pr = gmProgGet(), err = gmErr ? `<p class="small gm-err" role="alert">${l(gmErr)}</p>` : "";
+  if (gmBusy) return `<div class="gm" id="gmBox" aria-live="polite"><p class="gm-h"><b>Reading your Gmail…</b></p><p class="small" id="gmProg">${gmProg && gmProg[1] ? `Checked ${gmProg[0]} of ${gmProg[1]} emails from card issuers…` : "Finding card statement and payment emails from the last 4 months…"}</p><p class="small gm-beta">Every email is read, so this can take a few minutes. You can use the rest of the planner meanwhile. If you leave the app, tap Continue when you're back and it picks up where it stopped.</p></div>`;
+  const cont = pr ? `<p class="small gm-cont"><b>Read paused at ${pr.done} of ${pr.ids.length} emails.</b> <button class="btn sm ghost" type="button" data-gm-go>Continue reading</button></p>` : "";
+  if (!g) return `<div class="gm" id="gmBox"><p class="gm-h"><b>Fill in amounts and due dates from Gmail</b></p><p class="small">Reads your card statement and payment emails, then shows what each card owes and when.</p><ul class="small gm-why"><li>Read-only. Access goes back to Google as soon as the read ends</li><li>Read in this browser: the emails and amounts are not sent to VybeMoney</li><li>Only emails from card issuers, last 4 months</li></ul>${cont || '<button class="btn sm ghost" type="button" data-gm-go>Read from Gmail</button>'}${GM_PUBLIC ? "" : '<p class="small gm-beta">Early access: works for invited Google accounts while Google reviews the app.</p>'}${err}</div>`;
   let setDue = 0;
+  const lab = { total: "Amount due", min: "Minimum", due: "Due date" };
   const rows = g.items.map((it => {
-   const c = gmCard(it, cs), dd = gmDate(it.due), n = dd ? Nn(dd) : null;
+   const c = gmCard(it, cs), dd = gmDate(it.due), n = dd ? Nn(dd) : null, same = cs.filter((x => x.c && x.c.bank === it.bank && !(k.bills[x.id] || {}).l4));
    c && dd && (k.bills[c.id] || {}).due !== dd.getDate() && (setDue = 1);
    const st = it.paid ? `<span class="tag good">Paid ${s(it.paid)}</span>` : it.part ? `<span class="tag warn">Paid ${s(it.part)} so far</span>` : 0 === it.total ? '<span class="tag good">Nothing due</span>' : "";
    const amt = [ null != it.total && it.total > 0 ? "Amount due <b class=\"num\">" + s(it.total) + "</b>" : "", null != it.min && it.total !== 0 ? "minimum " + s(it.min) : "" ].filter(Boolean).join(" · ");
-   return `<li class="gm-i"><div class="gm-n"><b>${l(c ? c.name : it.bank + " card")}</b>${it.l4 ? ` <span class="tag">••${l(it.l4)}</span>` : ""}<small>${amt || "No amount in the email"}</small></div><div class="gm-d">${dd ? `<b>${l(Dn(dd))}</b><small>${it.paid || 0 === it.total ? "due date" : n < 0 ? "was due" : 0 === n ? "due today" : "due in " + n + " day" + (1 === n ? "" : "s")}</small>` : "<small>No due date found</small>"}${st}</div></li>`;
+   const pick = !c && it.l4 && same.length ? `<label class="gm-pick small">Which card is ••${l(it.l4)}? <select data-gm-l4="${l(it.l4)}"><option value="">Choose</option>${same.map((x => `<option value="${l(x.id)}">${l(x.name)}</option>`)).join("")}</select></label>` : "";
+   const sd = gmDate(it.sd), ev = it.ev || {};
+   const evl = Object.keys(lab).filter((x => ev[x])).map((x => `<li>${l(ev[x])}</li>`)).join("");
+   const evh = `<details class="gm-ev small"><summary>What was read</summary><p>From the ${l(it.bank)} email of ${sd ? l(Dn(sd)) : "recently"}${it.subj ? `: “${l(it.subj)}”` : ""}</p>${evl ? `<ul>${evl}</ul>` : ""}${it.chk ? `<p class="gm-err">Left out because it could not be right: ${it.chk.map((x => "min" === x ? "a minimum above the amount due" : "a due date far from the statement date")).join(", ")}. Check the bank's statement.</p>` : ""}</details>`;
+   return `<li class="gm-i"><div class="gm-n"><b>${l(c ? c.name : it.bank + " card")}</b>${it.l4 ? ` <span class="tag">••${l(it.l4)}</span>` : ""}${it.chk ? ' <span class="tag warn">Check this</span>' : ""}<small>${amt || "No amount in the email"}</small>${pick}${evh}</div><div class="gm-d">${dd ? `<b>${l(Dn(dd))}</b><small>${it.paid || 0 === it.total ? "due date" : n < 0 ? "was due" : 0 === n ? "due today" : "due in " + n + " day" + (1 === n ? "" : "s")}</small>` : "<small>No due date found</small>"}${st}</div></li>`;
   })).join("");
   const at = gmDate((g.at || "").slice(0, 10));
-  return `<div class="gm" id="gmBox"><div class="between"><p class="gm-h"><b>From your Gmail</b></p><span class="small">${at ? "Read " + l(Dn(at)) : ""}</span></div>${rows ? `<ul class="gm-l">${rows}</ul>` : `<p class="small">No card statements found in the last 3 months${g.n ? ` (${g.n} emails checked)` : ""}.</p>`}${g.miss ? `<p class="small">${g.miss} statement email${1 === g.miss ? " has" : "s have"} the amounts only in the PDF, which the planner does not open.</p>` : ""}<p class="small gm-acts">${setDue ? '<button class="linkbtn" type="button" data-gm-due>Use these due dates for reminders</button> · ' : ""}<button class="linkbtn" type="button" data-gm-go>Read again</button> · <button class="linkbtn" type="button" data-gm-forget>Remove from this browser</button></p>${err}</div>`;
+  return `<div class="gm" id="gmBox"><div class="between"><p class="gm-h"><b>From your Gmail</b></p><span class="small">${at ? "Read " + l(Dn(at)) : ""}${g.n ? ` · ${g.n} emails` : ""}</span></div>${cont}${rows ? `<ul class="gm-l">${rows}</ul>` : `<p class="small">No card statements found in the last 4 months${g.n ? ` (${g.n} emails checked)` : ""}.</p>`}${g.miss ? `<p class="small">${g.miss} statement email${1 === g.miss ? " has" : "s have"} the amounts only in the PDF, which the planner does not open.</p>` : ""}${g.errs ? `<p class="small">${g.errs} email${1 === g.errs ? "" : "s"} could not be opened after three tries. Read again to include ${1 === g.errs ? "it" : "them"}.</p>` : ""}<p class="small gm-acts">${setDue ? '<button class="linkbtn" type="button" data-gm-due>Use these due dates for reminders</button> · ' : ""}<button class="linkbtn" type="button" data-gm-go>Read again</button> · <button class="linkbtn" type="button" data-gm-forget>Remove from this browser</button></p>${err}</div>`;
  }
+ document.addEventListener("change", (ev => {
+  const sel = ev.target.closest && ev.target.closest("select[data-gm-l4]");
+  if (!sel || !sel.value) return;
+  // Linking a statement's last 4 digits to one of the person's cards (a fact about the card, not an amount).
+  (k.bills[sel.value] = k.bills[sel.value] || {}).l4 = sel.getAttribute("data-gm-l4"), S(), gmRe(1), vbToast("Linked. This card's bills will match from now on");
+ }));
  document.addEventListener("click", (ev => {
   const b = ev.target.closest && ev.target.closest("[data-gm-go],[data-gm-forget],[data-gm-due]");
   if (!b) return;
   if (b.hasAttribute("data-gm-go")) return gmErr = "", track("gmail_connect"), void gmLoad().then((G => G.auth(GCID))).catch((() => { gmErr = "Could not start. Check your connection and try again.", gmRe(); }));
-  if (b.hasAttribute("data-gm-forget")) return gmPut(null), void gmRe();
+  if (b.hasAttribute("data-gm-forget")) return gmPut(null), gmProgPut(null), void gmRe();
   const g = gmGet(), cs = On();
   g && g.items.forEach((it => { const c = gmCard(it, cs), dd = gmDate(it.due); c && dd && ((k.bills[c.id] = k.bills[c.id] || {}).due = dd.getDate()); })), S(), Wn(), K.home = !0, gmRe(1), vbToast("Due dates set. Reminders will use them");
  }));
