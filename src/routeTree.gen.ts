@@ -56,6 +56,8 @@ import { Route as ApiPublicDigestUnsubscribeRouteImport } from './routes/api/pub
 import { Route as ApiPublicFlightFaresRouteImport } from './routes/api/public/flight-fares'
 import { Route as ApiPublicPlannerBestCardsRouteImport } from './routes/api/public/planner-best-cards'
 import { Route as ApiPublicPlannerCardsRouteImport } from './routes/api/public/planner-cards'
+import { Route as ApiPublicPlannerHomeRouteImport } from './routes/api/public/planner-home'
+import { Route as ApiPublicPlannerPayRouteImport } from './routes/api/public/planner-pay'
 import { Route as ApiPublicPlannerPlanRouteImport } from './routes/api/public/planner-plan'
 import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
 import { Route as ApiPublicCardPlannerRuntimeRouteImport } from './routes/api/public/card-planner/runtime'
@@ -302,6 +304,16 @@ const ApiPublicPlannerCardsRoute = ApiPublicPlannerCardsRouteImport.update({
   path: '/api/public/planner-cards',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicPlannerHomeRoute = ApiPublicPlannerHomeRouteImport.update({
+  id: '/api/public/planner-home',
+  path: '/api/public/planner-home',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicPlannerPayRoute = ApiPublicPlannerPayRouteImport.update({
+  id: '/api/public/planner-pay',
+  path: '/api/public/planner-pay',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicPlannerPlanRoute = ApiPublicPlannerPlanRouteImport.update({
   id: '/api/public/planner-plan',
   path: '/api/public/planner-plan',
@@ -394,6 +406,8 @@ export interface FileRoutesByFullPath {
   '/api/public/flight-fares': typeof ApiPublicFlightFaresRoute
   '/api/public/planner-best-cards': typeof ApiPublicPlannerBestCardsRoute
   '/api/public/planner-cards': typeof ApiPublicPlannerCardsRoute
+  '/api/public/planner-home': typeof ApiPublicPlannerHomeRoute
+  '/api/public/planner-pay': typeof ApiPublicPlannerPayRoute
   '/api/public/planner-plan': typeof ApiPublicPlannerPlanRoute
   '/api/public/version': typeof ApiPublicVersionRoute
   '/ask/': typeof AuthenticatedAskIndexRoute
@@ -450,6 +464,8 @@ export interface FileRoutesByTo {
   '/api/public/flight-fares': typeof ApiPublicFlightFaresRoute
   '/api/public/planner-best-cards': typeof ApiPublicPlannerBestCardsRoute
   '/api/public/planner-cards': typeof ApiPublicPlannerCardsRoute
+  '/api/public/planner-home': typeof ApiPublicPlannerHomeRoute
+  '/api/public/planner-pay': typeof ApiPublicPlannerPayRoute
   '/api/public/planner-plan': typeof ApiPublicPlannerPlanRoute
   '/api/public/version': typeof ApiPublicVersionRoute
   '/ask': typeof AuthenticatedAskIndexRoute
@@ -508,6 +524,8 @@ export interface FileRoutesById {
   '/api/public/flight-fares': typeof ApiPublicFlightFaresRoute
   '/api/public/planner-best-cards': typeof ApiPublicPlannerBestCardsRoute
   '/api/public/planner-cards': typeof ApiPublicPlannerCardsRoute
+  '/api/public/planner-home': typeof ApiPublicPlannerHomeRoute
+  '/api/public/planner-pay': typeof ApiPublicPlannerPayRoute
   '/api/public/planner-plan': typeof ApiPublicPlannerPlanRoute
   '/api/public/version': typeof ApiPublicVersionRoute
   '/_authenticated/ask/': typeof AuthenticatedAskIndexRoute
@@ -566,6 +584,8 @@ export interface FileRouteTypes {
     | '/api/public/flight-fares'
     | '/api/public/planner-best-cards'
     | '/api/public/planner-cards'
+    | '/api/public/planner-home'
+    | '/api/public/planner-pay'
     | '/api/public/planner-plan'
     | '/api/public/version'
     | '/ask/'
@@ -622,6 +642,8 @@ export interface FileRouteTypes {
     | '/api/public/flight-fares'
     | '/api/public/planner-best-cards'
     | '/api/public/planner-cards'
+    | '/api/public/planner-home'
+    | '/api/public/planner-pay'
     | '/api/public/planner-plan'
     | '/api/public/version'
     | '/ask'
@@ -679,6 +701,8 @@ export interface FileRouteTypes {
     | '/api/public/flight-fares'
     | '/api/public/planner-best-cards'
     | '/api/public/planner-cards'
+    | '/api/public/planner-home'
+    | '/api/public/planner-pay'
     | '/api/public/planner-plan'
     | '/api/public/version'
     | '/_authenticated/ask/'
@@ -735,6 +759,8 @@ export interface RootRouteChildren {
   ApiPublicFlightFaresRoute: typeof ApiPublicFlightFaresRoute
   ApiPublicPlannerBestCardsRoute: typeof ApiPublicPlannerBestCardsRoute
   ApiPublicPlannerCardsRoute: typeof ApiPublicPlannerCardsRoute
+  ApiPublicPlannerHomeRoute: typeof ApiPublicPlannerHomeRoute
+  ApiPublicPlannerPayRoute: typeof ApiPublicPlannerPayRoute
   ApiPublicPlannerPlanRoute: typeof ApiPublicPlannerPlanRoute
   ApiPublicVersionRoute: typeof ApiPublicVersionRoute
   ApiPublicCardPlannerRuntimeRoute: typeof ApiPublicCardPlannerRuntimeRoute
@@ -1076,6 +1102,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicPlannerCardsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/planner-home': {
+      id: '/api/public/planner-home'
+      path: '/api/public/planner-home'
+      fullPath: '/api/public/planner-home'
+      preLoaderRoute: typeof ApiPublicPlannerHomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/planner-pay': {
+      id: '/api/public/planner-pay'
+      path: '/api/public/planner-pay'
+      fullPath: '/api/public/planner-pay'
+      preLoaderRoute: typeof ApiPublicPlannerPayRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/planner-plan': {
       id: '/api/public/planner-plan'
       path: '/api/public/planner-plan'
@@ -1195,6 +1235,8 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicFlightFaresRoute: ApiPublicFlightFaresRoute,
   ApiPublicPlannerBestCardsRoute: ApiPublicPlannerBestCardsRoute,
   ApiPublicPlannerCardsRoute: ApiPublicPlannerCardsRoute,
+  ApiPublicPlannerHomeRoute: ApiPublicPlannerHomeRoute,
+  ApiPublicPlannerPayRoute: ApiPublicPlannerPayRoute,
   ApiPublicPlannerPlanRoute: ApiPublicPlannerPlanRoute,
   ApiPublicVersionRoute: ApiPublicVersionRoute,
   ApiPublicCardPlannerRuntimeRoute: ApiPublicCardPlannerRuntimeRoute,

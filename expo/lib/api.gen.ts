@@ -27,6 +27,47 @@ export function findBestCards(input: FindBestCardsInput): Promise<FindBestCardsO
   return api.post<FindBestCardsOutput>(`/api/public/planner-best-cards`, input);
 }
 
+export interface FindCardToPayInput {
+  /**
+   * @maxItems 40
+   */
+  heldCardIds: string[];
+  categoryId: string;
+  amountRupees: number;
+}
+export interface FindCardToPayOutput {
+  cards: {
+    cardId: string;
+    valueRupees: number;
+    how: string;
+  }[];
+}
+export function findCardToPay(input: FindCardToPayInput): Promise<FindCardToPayOutput> {
+  return api.post<FindCardToPayOutput>(`/api/public/planner-pay`, input);
+}
+
+export interface GetPlannerHomeInput {
+  /**
+   * @maxItems 40
+   */
+  heldCardIds: string[];
+}
+export interface GetPlannerHomeOutput {
+  hasSpends: boolean;
+  yearlyValueRupees: number | null;
+  uses: {
+    categoryId: string;
+    categoryName: string;
+    cardId: string;
+    monthlySpendRupees: number;
+    yearlyValueRupees: number;
+    how: string;
+  }[];
+}
+export function getPlannerHome(input: GetPlannerHomeInput): Promise<GetPlannerHomeOutput> {
+  return api.post<GetPlannerHomeOutput>(`/api/public/planner-home`, input);
+}
+
 export interface GetPlannerPlanOutput {
   hasPlan: boolean;
   heldCardIds: string[];
@@ -35,6 +76,24 @@ export interface GetPlannerPlanOutput {
 }
 export function getPlannerPlan(): Promise<GetPlannerPlanOutput> {
   return api.get<GetPlannerPlanOutput>(`/api/public/planner-plan`);
+}
+
+export interface ListPayPlacesOutput {
+  categories: {
+    id: string;
+    name: string;
+    group: string;
+  }[];
+  merchants: {
+    id: string;
+    name: string;
+    alsoCalled: string[];
+    categoryId: string;
+  }[];
+  popularMerchantIds: string[];
+}
+export function listPayPlaces(): Promise<ListPayPlacesOutput> {
+  return api.get<ListPayPlacesOutput>(`/api/public/planner-pay`);
 }
 
 export interface ListPlannerCardsOutput {

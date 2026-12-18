@@ -96,6 +96,160 @@
       }
     },
     {
+      "name": "findCardToPay",
+      "method": "POST",
+      "path": "/api/public/planner-pay",
+      "file": "src/routes/api/public/planner-pay.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "heldCardIds": {
+            "maxItems": 40,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9]{1,39}$"
+            }
+          },
+          "categoryId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_]{1,40}$"
+          },
+          "amountRupees": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5000000
+          }
+        },
+        "required": [
+          "heldCardIds",
+          "categoryId",
+          "amountRupees"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "cards": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "cardId": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9]{1,39}$"
+                },
+                "valueRupees": {
+                  "type": "number"
+                },
+                "how": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "cardId",
+                "valueRupees",
+                "how"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "cards"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "getPlannerHome",
+      "method": "POST",
+      "path": "/api/public/planner-home",
+      "file": "src/routes/api/public/planner-home.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "heldCardIds": {
+            "maxItems": 40,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9]{1,39}$"
+            }
+          }
+        },
+        "required": [
+          "heldCardIds"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "hasSpends": {
+            "type": "boolean"
+          },
+          "yearlyValueRupees": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "uses": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "categoryId": {
+                  "type": "string"
+                },
+                "categoryName": {
+                  "type": "string"
+                },
+                "cardId": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9]{1,39}$"
+                },
+                "monthlySpendRupees": {
+                  "type": "number"
+                },
+                "yearlyValueRupees": {
+                  "type": "number"
+                },
+                "how": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "categoryId",
+                "categoryName",
+                "cardId",
+                "monthlySpendRupees",
+                "yearlyValueRupees",
+                "how"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "hasSpends",
+          "yearlyValueRupees",
+          "uses"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "getPlannerPlan",
       "method": "GET",
       "path": "/api/public/planner-plan",
@@ -137,6 +291,85 @@
           "heldCardIds",
           "hasSpends",
           "savedAt"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listPayPlaces",
+      "method": "GET",
+      "path": "/api/public/planner-pay",
+      "file": "src/routes/api/public/planner-pay.ts",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "categories": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "group": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "group"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "merchants": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "alsoCalled": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "categoryId": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "alsoCalled",
+                "categoryId"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "popularMerchantIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "categories",
+          "merchants",
+          "popularMerchantIds"
         ],
         "additionalProperties": false
       }
@@ -274,8 +507,9 @@
     "src/integrations/supabase/client.server.ts": "sha256:f3b4c85383ade973fa5f5cb21e913beda4ac0d7205c536c53bc58e7f831dc580",
     "src/lib/api-auth.server.ts": "sha256:d021271dc0a50f3a082f494753c2dd8256bb6a0cfd2b501dc6c5830a55d4ea14",
     "src/lib/api-route.ts": "sha256:329612f84a59df70d8ffd91640bb35d99fb8adaab52d1a785ce5b2f804d4ad9c",
-    "src/lib/api-schemas/planner-plan.ts": "sha256:fb252d171ff98e1a6760a257a1ab5d42ca5dedfac17ceddb849aa79514744108",
-    "src/lib/planner-app.server.ts": "sha256:9d8bca28e1261f8579723c6a22514e4cc900ede9e5c889222bfb2adbc60356be",
+    "src/lib/api-schemas/planner-plan.ts": "sha256:ab3c993ac03a66daacc47f51a4ad27e65490b868b7684c0f4d7f41c20c9e863a",
+    "src/lib/planner-app.server.ts": "sha256:c863ae1c71fc2fe9234be09ef8808691d5965f5777f7b3b8216da130741f6899",
+    "src/lib/planner-forward.server.ts": "sha256:6f36acddc360b06e3acadb0e07cfd71938b07cfba6464ed21e5e63e1892b5f17",
     "src/lib/score-code.ts": "sha256:32199d30985c082992b7f434fe4715c1318b9edd7819af1a2458990ba8cefdac",
     "src/lib/score-quiz.ts": "sha256:ccba0b4f1abbf1a8333e2ecbb267c9f481798b743c5c3559d45f7c4b9a31aea3",
     "src/lib/supabase-auth-api.server.ts": "sha256:c86f204e028cd834405e3e73045f139f12f423650c89774eb2a4857ccac9904e",
@@ -290,6 +524,8 @@
     "src/routes/api/public/og.$code.ts": "sha256:273fcbaa0281c5136476a04c7318598fc16d54937a4c2c9d68b48cdb9a32bc09",
     "src/routes/api/public/planner-best-cards.ts": "sha256:f07ca8e23d7ab4d71f391c3cd61a01885964ebb1e1661d559c78f0d880f17f3b",
     "src/routes/api/public/planner-cards.ts": "sha256:1e762c44fff8ce67e425d6eabae479b8f064777923751ced43baaaacd7c160a1",
+    "src/routes/api/public/planner-home.ts": "sha256:577c0400441dfe7fb80ab1cd138a5a56df47373fb1ae9b315fdf5d9369bfd45f",
+    "src/routes/api/public/planner-pay.ts": "sha256:fbb2a063752763db199120289e5a4ad94d01fa3a00c5788c37f32c9a4d5b4455",
     "src/routes/api/public/planner-plan.ts": "sha256:b1f97fda6c6f66e1f0c662029dbfb5f32e1a137b52559f272330f781ec18e91e",
     "src/routes/api/public/version.ts": "sha256:a0e9680baf0700f6716d068920d21c470034b70aa4461ab38f1d02f25bf5c49b",
     "src/server/assistant-handler.ts": "sha256:58c94fd081313332adfbb4f2291d71faea6801d6bf0aaca26e738caf33de8b4b",

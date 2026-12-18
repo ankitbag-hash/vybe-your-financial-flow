@@ -29,3 +29,38 @@ describe("what the phone app reads from a saved card plan", () => {
     expect(await allPlannerCards(["regalia", "notacard"])).toBe(false);
   });
 });
+
+describe("Pay and Home answers for the phone app", () => {
+  it("lists shops only under kinds of spend the planner knows", async () => {
+    const { payPlaces } = await import("@/lib/planner-app.server");
+    const p = await payPlaces();
+    const cats = new Set(p.categories.map((c) => c.id));
+    expect(p.merchants.length).toBeGreaterThan(100);
+    expect(p.merchants.every((m) => cats.has(m.categoryId))).toBe(true);
+    expect(p.popularMerchantIds).toContain("swiggy");
+  });
+
+  it("ranks the held cards for one purchase, best first, and leaves out cards the planner does not know", async () => {
+    const { cardsToPayWith } = await import("@/lib/planner-app.server");
+    const out = await cardsToPayWith("user", null, ["sbicb", "infinia", "notacard"], "swiggy", 5000);
+    expect(out.cards.map((c) => c.cardId).sort()).toEqual(["infinia", "sbicb"]);
+    // SBI Cashback pays 5% online: ₹250 on ₹5,000
+    expect(out.cards.find((c) => c.cardId === "sbicb")?.valueRupees).toBe(250);
+    expect(out.cards[0]!.valueRupees).toBeGreaterThanOrEqual(out.cards[1]!.valueRupees);
+    expect(out.cards[0]!.how.length).toBeGreaterThan(0);
+  });
+
+  it("refuses a kind of spend the planner does not have", async () => {
+    const { cardsToPayWith, UnknownCategory } = await import("@/lib/planner-app.server");
+    await expect(cardsToPayWith("user", null, ["sbicb"], "nosuch", 100)).rejects.toBeInstanceOf(UnknownCategory);
+  });
+
+  it("gives Home no figures without spends, and one card per kind of spend with them", async () => {
+    const { homeFor } = await import("@/lib/planner-app.server");
+    expect(await homeFor("user", { spend: {} }, ["sbicb"])).toEqual({ hasSpends: false, yearlyValueRupees: null, uses: [] });
+    const out = await homeFor("user", { spend: { swiggy: 5000, offline: 20000 } }, ["sbicb", "infinia"]);
+    expect(out.uses.map((u) => u.categoryId).sort()).toEqual(["offline", "swiggy"]);
+    expect(out.uses.every((u) => ["sbicb", "infinia"].includes(u.cardId))).toBe(true);
+    expect(typeof out.yearlyValueRupees).toBe("number");
+  });
+});

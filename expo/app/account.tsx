@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { KeyboardAvoidingView, Platform, ScrollView, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { useTabBarClearance } from "@/components/floating-tab-bar";
 import { GoogleButton } from "@/components/GoogleButton";
 import { Panel } from "@/components/Panel";
 import { PlumHero } from "@/components/PlumHero";
@@ -24,7 +24,7 @@ const PLAN_LINE = {
 } as const;
 
 export default function AccountScreen() {
-  const clearance = useTabBarClearance();
+  const clearance = useSafeAreaInsets().bottom;
   const { plan, email, saveFailed, retry } = useSavedPlan();
   const [mail, setMail] = useState("");
   const [password, setPassword] = useState("");
@@ -62,8 +62,9 @@ export default function AccountScreen() {
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : "height"}>
       <View className="flex-1 bg-background">
         <PlumHero
+          back
           title={plan === "signed-out" ? "Sign in to VybeMoney" : "Your account"}
-          subtitle={plan === "signed-out" ? "Use the account you use on vybemoney.co.in to bring your saved cards here and get your best cards." : undefined}
+          subtitle={plan === "signed-out" ? "Use the account you use on vybemoney.co.in to bring your saved cards here and see which card to pay with." : undefined}
         />
         <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ ...readable, padding: space.margin, paddingBottom: clearance + space.group }}>
         {plan === "signed-out" ? (

@@ -4,9 +4,9 @@ import { ScrollView, View } from "react-native";
 
 import { CardFace } from "@/components/CardFace";
 import { useTabBarClearance } from "@/components/floating-tab-bar";
+import { Notice } from "@/components/Notice";
 import { Panel } from "@/components/Panel";
 import { PlumHero } from "@/components/PlumHero";
-import { Button } from "@/components/ui/Button";
 import { Text } from "@/components/ui/Text";
 import { ApiError, findBestCards, type FindBestCardsOutput } from "@/lib/api.gen";
 import { formatRupees, useCatalogue, type PlannerCard } from "@/lib/catalogue";
@@ -50,7 +50,7 @@ export default function BestCardsScreen() {
   let body;
   if (plan === "signed-out") {
     body = (
-      <Message
+      <Notice
         title="Sign in to see your best cards"
         text="Best-card answers use the spends in your saved VybeMoney plan, so they need your account."
         action="Sign in"
@@ -58,10 +58,10 @@ export default function BestCardsScreen() {
       />
     );
   } else if (plan === "failed") {
-    body = <Message title="Your saved plan could not be read" text="Check your connection and try again." action="Try again" onPress={retryPlan} />;
+    body = <Notice title="Your saved plan could not be read" text="Check your connection and try again." action="Try again" onPress={retryPlan} />;
   } else if (plan === "none" || plan === "no-spends" || (answer.status === "ready" && !answer.out.hasSpends)) {
     body = (
-      <Message
+      <Notice
         title="Add your spends first"
         text="Your saved plan has no monthly spends yet. Enter them in the planner at vybemoney.co.in/creditcardplanner, then come back here."
       />
@@ -69,10 +69,10 @@ export default function BestCardsScreen() {
   } else if (plan === "loading" || answer.status === "loading" || catalogue.status === "loading") {
     body = <Skeleton />;
   } else if (answer.status === "busy") {
-    body = <Message title="Too many tries just now" text="Please try again in a little while." action="Try again" onPress={again} />;
+    body = <Notice title="Too many tries just now" text="Please try again in a little while." action="Try again" onPress={again} />;
   } else if (answer.status !== "ready" || catalogue.status === "failed") {
     body = (
-      <Message
+      <Notice
         title="Your best cards could not be worked out"
         text="Check your connection and try again."
         action="Try again"
@@ -98,7 +98,7 @@ export default function BestCardsScreen() {
 
   return (
     <View className="flex-1 bg-background">
-      <PlumHero title="Your best cards" subtitle="The line-up that pays you most, on your own spending." />
+      <PlumHero title="Get a card" subtitle="The line-up that pays you most, on your own spending." />
       <ScrollView contentContainerStyle={{ ...readable, padding: space.margin, paddingBottom: clearance + space.group }}>{body}</ScrollView>
     </View>
   );
@@ -129,20 +129,6 @@ function LineupBlock({ title, lineup, byId, held }: { title: string; lineup: Lin
         );
       })}
     </Panel>
-  );
-}
-
-function Message({ title, text, action, onPress }: { title: string; text: string; action?: string; onPress?: () => void }) {
-  return (
-    <View className="gap-item pt-stack">
-      <Text className="text-[22px] font-bold leading-[28px] tracking-tight">{title}</Text>
-      <Text className="text-[17px] leading-[22px] text-muted-foreground">{text}</Text>
-      {action && onPress ? (
-        <Button onPress={onPress} className="mt-stack min-h-[52px]">
-          {action}
-        </Button>
-      ) : null}
-    </View>
   );
 }
 
