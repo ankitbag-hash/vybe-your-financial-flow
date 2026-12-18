@@ -1,9 +1,10 @@
-import { Stack, useRouter } from "expo-router";
 import { useState } from "react";
 import { KeyboardAvoidingView, Platform, ScrollView, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { useTabBarClearance } from "@/components/floating-tab-bar";
 import { GoogleButton } from "@/components/GoogleButton";
+import { Panel } from "@/components/Panel";
+import { PlumHero } from "@/components/PlumHero";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Text } from "@/components/ui/Text";
@@ -11,7 +12,7 @@ import { lovable, NativeSignInError } from "@/integrations/lovable";
 import { readable } from "@/lib/layout";
 import { useSavedPlan } from "@/lib/plan";
 import { signIn, signOut } from "@/lib/supabase-auth";
-import { space, useThemeColors } from "@/lib/theme";
+import { space } from "@/lib/theme";
 
 const PLAN_LINE = {
   loading: "Reading your saved plan…",
@@ -23,9 +24,7 @@ const PLAN_LINE = {
 } as const;
 
 export default function AccountScreen() {
-  const c = useThemeColors();
-  const insets = useSafeAreaInsets();
-  const router = useRouter();
+  const clearance = useTabBarClearance();
   const { plan, email, saveFailed, retry } = useSavedPlan();
   const [mail, setMail] = useState("");
   const [password, setPassword] = useState("");
@@ -61,27 +60,14 @@ export default function AccountScreen() {
 
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : "height"}>
-      <Stack.Screen
-        options={{
-          title: "Account",
-          headerShown: true,
-          headerShadowVisible: false,
-          headerBackTitle: "My cards",
-          headerStyle: Platform.OS === "web" ? { backgroundColor: c.background } : undefined,
-          contentStyle: { backgroundColor: c.background },
-        }}
-      />
-      <ScrollView
-        keyboardShouldPersistTaps="handled"
-        contentInsetAdjustmentBehavior="automatic"
-        contentContainerStyle={{ ...readable, paddingHorizontal: space.margin, paddingTop: space.inset, paddingBottom: insets.bottom + space.group }}
-      >
+      <View className="flex-1 bg-background">
+        <PlumHero
+          title={plan === "signed-out" ? "Sign in to VybeMoney" : "Your account"}
+          subtitle={plan === "signed-out" ? "Use the account you use on vybemoney.co.in to bring your saved cards here and get your best cards." : undefined}
+        />
+        <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ ...readable, padding: space.margin, paddingBottom: clearance + space.group }}>
         {plan === "signed-out" ? (
           <View className="gap-item">
-            <Text className="text-[22px] font-bold leading-[28px]">Sign in to VybeMoney</Text>
-            <Text className="pb-stack text-[17px] leading-[22px] text-muted-foreground">
-              Use the account you use on vybemoney.co.in to bring your saved cards here and get your best cards.
-            </Text>
             <GoogleButton onPress={withGoogle} disabled={busy} />
             <Input
               value={mail}
@@ -93,7 +79,7 @@ export default function AccountScreen() {
               autoComplete="email"
               autoCapitalize="none"
               autoCorrect={false}
-              className="mt-stack min-h-[52px]"
+              className="mt-stack min-h-[52px] bg-card"
             />
             <Input
               value={password}
@@ -105,7 +91,7 @@ export default function AccountScreen() {
               autoComplete="current-password"
               returnKeyType="go"
               onSubmitEditing={withEmail}
-              className="min-h-[52px]"
+              className="min-h-[52px] bg-card"
             />
             {problem ? <Text className="text-[15px] leading-[20px] text-destructive">{problem}</Text> : null}
             <Button onPress={withEmail} disabled={busy} className="min-h-[52px]">
@@ -117,26 +103,25 @@ export default function AccountScreen() {
           </View>
         ) : (
           <View className="gap-item">
-            <Text className="text-[15px] leading-[20px] text-muted-foreground">Signed in as</Text>
-            <Text className="text-[22px] font-bold leading-[28px]">{email ?? "Your VybeMoney account"}</Text>
-            <Text className="pb-stack text-[17px] leading-[22px] text-muted-foreground">
+            <Panel>
+              <Text className="text-[15px] leading-[20px] text-muted-foreground">Signed in as</Text>
+              <Text className="text-[20px] font-bold leading-[26px]">{email ?? "Your VybeMoney account"}</Text>
+            </Panel>
+            <Text className="pb-stack text-[17px] leading-[24px] text-muted-foreground">
               {saveFailed ? "Your latest card changes are on this phone but could not be saved to your account yet." : PLAN_LINE[plan]}
             </Text>
             {plan === "failed" || saveFailed ? (
               <Button onPress={retry} className="min-h-[52px]">
                 Try again
               </Button>
-            ) : (
-              <Button onPress={() => router.back()} className="min-h-[52px]">
-                Done
-              </Button>
-            )}
+            ) : null}
             <Button variant="tinted" onPress={() => void signOut()} className="min-h-[52px]">
               Sign out
             </Button>
           </View>
         )}
-      </ScrollView>
+        </ScrollView>
+      </View>
     </KeyboardAvoidingView>
   );
 }

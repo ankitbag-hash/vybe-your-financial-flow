@@ -24,7 +24,7 @@ export const Route = createFileRoute("/api/public/planner-cards")({
         name: "listPlannerCards",
         public: true,
         output: z.object({ dataVersion: z.string(), cards: z.array(PlannerCard) }),
-        handler: async ({ request }) => {
+        handler: async () => {
           const seed = await import("@/server/card-planner/dataset-seed.server");
           if (!cached || cached.version !== seed.DATASET_VERSION) {
             const parsed = JSON.parse(seed.DATASET_SEED) as { data: { CARDS?: Record<string, unknown>[] } };
@@ -42,7 +42,8 @@ export const Route = createFileRoute("/api/public/planner-cards")({
             }
             cached = { version: seed.DATASET_VERSION, rows };
           }
-          const base = (process.env["LOVABLE_SITE_URL"] ?? new URL(request.url).origin).replace(/\/$/, "");
+          // Card pictures come from the live site, which anyone can open: a preview address asks for a login a phone does not have.
+          const base = "https://vybemoney.co.in";
           return {
             dataVersion: cached.version,
             cards: cached.rows.map((r) => ({ ...r, imageUrl: `${base}/creditcardplanner/cards/${r.id}.webp?v=2` })),

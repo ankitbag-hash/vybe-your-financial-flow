@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Text, View } from "react-native";
 
 import type { PlannerCard } from "@/lib/catalogue";
-import { hairline, useThemeColors } from "@/lib/theme";
+import { fonts, hairline, useThemeColors } from "@/lib/theme";
 
 // The issuer's own card picture at its true 640:404 shape; a card without one shows its bank's name on plum.
 export function CardFace({ card, width }: { card: PlannerCard; width: number }) {
@@ -14,7 +14,7 @@ export function CardFace({ card, width }: { card: PlannerCard; width: number }) 
   if (missing) {
     return (
       <View style={[frame, { backgroundColor: c.secondary, alignItems: "center", justifyContent: "center", paddingHorizontal: 4 }]}>
-        <Text style={{ color: c.mutedForeground, fontSize: 13, fontWeight: "600", textAlign: "center" }}>{card.bank}</Text>
+        <Text style={{ color: c.mutedForeground, fontSize: 13, fontFamily: fonts.semibold, textAlign: "center" }}>{card.bank}</Text>
       </View>
     );
   }

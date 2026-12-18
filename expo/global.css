@@ -20,6 +20,8 @@
     --destructive-foreground: 255 255 255;
     --border: 230 221 226;
     --input: 239 230 235;
+    --cta: 240 138 107;
+    --cta-foreground: 42 14 6;
   }
 
   .dark:root {
@@ -37,6 +39,8 @@
     --destructive-foreground: 42 14 6;
     --border: 51 44 48;
     --input: 44 38 41;
+    --cta: 240 138 107;
+    --cta-foreground: 42 14 6;
   }
 }
 

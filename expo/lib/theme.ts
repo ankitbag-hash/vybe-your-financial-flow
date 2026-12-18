@@ -28,6 +28,8 @@ export const palette = {
     destructiveForeground: "#ffffff",
     border: "#e6dde2",
     input: "#efe6eb",
+    cta: "#f08a6b",
+    ctaForeground: "#2a0e06",
   },
   dark: {
     background: "#0f0c0e",
@@ -44,8 +46,49 @@ export const palette = {
     destructiveForeground: "#2a0e06",
     border: "#332c30",
     input: "#2c2629",
+    cta: "#f08a6b",
+    ctaForeground: "#2a0e06",
   },
 } as const;
+
+// The website planner's look: the plum band behind every screen title, the coral call, and the lift under white panels.
+export const brand = {
+  light: {
+    hero: ["#632a4c", "#3b1a2f", "#1e1219"],
+    cta: ["#fcc6b1", "#f59d7f", "#f08a6b", "#d9714f"],
+    onHero: "#ffffff",
+    onHeroMuted: "rgba(255,255,255,0.76)",
+    heroFill: "rgba(255,255,255,0.14)",
+    lift: "0 1px 2px rgba(46,18,38,0.06), 0 8px 20px rgba(46,18,38,0.07)",
+  },
+  dark: {
+    hero: ["#4e2139", "#2b1423", "#171014"],
+    cta: ["#fcc6b1", "#f59d7f", "#f08a6b", "#d9714f"],
+    onHero: "#ffffff",
+    onHeroMuted: "rgba(255,255,255,0.76)",
+    heroFill: "rgba(255,255,255,0.14)",
+    lift: "0 0 0 rgba(0,0,0,0)",
+  },
+} as const;
+
+// The website's typeface, one family per weight (a custom font has no synthetic bold on a phone).
+export const fonts = {
+  regular: "SchibstedGrotesk_400Regular",
+  medium: "SchibstedGrotesk_500Medium",
+  semibold: "SchibstedGrotesk_600SemiBold",
+  bold: "SchibstedGrotesk_700Bold",
+  extrabold: "SchibstedGrotesk_800ExtraBold",
+} as const;
+
+/** The font family for the weight a className asks for. */
+export function fontFor(className?: string): string {
+  const c = className ?? "";
+  if (c.includes("font-extrabold")) return fonts.extrabold;
+  if (c.includes("font-bold")) return fonts.bold;
+  if (c.includes("font-semibold")) return fonts.semibold;
+  if (c.includes("font-medium")) return fonts.medium;
+  return fonts.regular;
+}
 
 export type ColorScheme = keyof typeof palette;
 export type ThemeColors = (typeof palette)[ColorScheme];
@@ -57,6 +100,10 @@ export function useAppColorScheme(): ColorScheme {
 
 export function useThemeColors(): ThemeColors {
   return palette[useAppColorScheme()];
+}
+
+export function useBrand() {
+  return brand[useAppColorScheme()];
 }
 
 /**

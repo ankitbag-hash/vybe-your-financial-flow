@@ -1,5 +1,6 @@
 import { Text as RNText, type TextProps as RNTextProps } from "react-native";
 
+import { fontFor } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
 interface TextProps extends RNTextProps {
@@ -13,6 +14,8 @@ const variantStyles = {
   caption: "text-sm text-muted-foreground",
 };
 
-export function Text({ variant = "default", className, ...props }: TextProps) {
-  return <RNText className={cn(variantStyles[variant], className)} {...props} />;
+// The weight comes from the font family, so the class's own weight is reset: a doubled bold smears on a phone.
+export function Text({ variant = "default", className, style, ...props }: TextProps) {
+  const classes = cn(variantStyles[variant], className);
+  return <RNText className={classes} style={[style, { fontFamily: fontFor(classes), fontWeight: "normal" }]} {...props} />;
 }

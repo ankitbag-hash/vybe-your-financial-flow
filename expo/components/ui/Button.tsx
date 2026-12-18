@@ -1,5 +1,7 @@
-import { Pressable, type PressableProps } from "react-native";
+import { LinearGradient } from "expo-linear-gradient";
+import { Pressable, type PressableProps, StyleSheet } from "react-native";
 
+import { useBrand } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
 import { Text } from "./Text";
@@ -10,24 +12,31 @@ interface ButtonProps extends PressableProps {
   children: string;
 }
 
-const baseStyles = "min-h-[44px] items-center justify-center rounded-control px-4 py-3";
+const baseStyles = "min-h-[44px] items-center justify-center overflow-hidden rounded-control px-4 py-3";
 
-// Tinted pressed state stops at 18% in dark mode: the label falls under 4.5:1 on a card beyond that.
+// default is the website's coral call; tinted is its white secondary button.
 const variantStyles = {
-  default: "bg-primary active:bg-primary/90",
-  tinted: "bg-primary/15 active:bg-primary/20 dark:active:bg-primary/[0.18]",
+  default: "bg-cta active:opacity-90",
+  tinted: "border-hairline border-foreground/20 bg-card active:bg-secondary",
   ghost: "active:bg-secondary",
 };
 
 const textVariantStyles = {
-  default: "font-semibold text-primary-foreground",
-  tinted: "font-semibold text-primary",
+  default: "text-[17px] font-semibold text-cta-foreground",
+  tinted: "text-[17px] font-semibold text-foreground",
   ghost: "text-primary",
 };
 
-export function Button({ variant = "default", children, className, ...props }: ButtonProps) {
+export function Button({ variant = "default", children, className, disabled, ...props }: ButtonProps) {
+  const b = useBrand();
   return (
-    <Pressable accessibilityRole="button" className={cn(baseStyles, variantStyles[variant], className)} {...props}>
+    <Pressable
+      accessibilityRole="button"
+      disabled={disabled}
+      className={cn(baseStyles, variantStyles[variant], disabled && "opacity-60", className)}
+      {...props}
+    >
+      {variant === "default" ? <LinearGradient colors={b.cta} locations={[0, 0.34, 0.58, 1]} style={StyleSheet.absoluteFill} /> : null}
       <Text className={textVariantStyles[variant]}>{children}</Text>
     </Pressable>
   );

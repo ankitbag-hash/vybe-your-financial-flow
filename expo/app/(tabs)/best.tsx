@@ -1,24 +1,25 @@
-import { Stack, useRouter } from "expo-router";
+import { useRouter } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
-import { Platform, ScrollView, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { ScrollView, View } from "react-native";
 
 import { CardFace } from "@/components/CardFace";
+import { useTabBarClearance } from "@/components/floating-tab-bar";
+import { Panel } from "@/components/Panel";
+import { PlumHero } from "@/components/PlumHero";
 import { Button } from "@/components/ui/Button";
 import { Text } from "@/components/ui/Text";
 import { ApiError, findBestCards, type FindBestCardsOutput } from "@/lib/api.gen";
 import { formatRupees, useCatalogue, type PlannerCard } from "@/lib/catalogue";
 import { readable } from "@/lib/layout";
 import { useSavedPlan } from "@/lib/plan";
-import { space, useThemeColors } from "@/lib/theme";
+import { space } from "@/lib/theme";
 import { useHeldCards } from "@/lib/wallet";
 
 type Lineup = NonNullable<FindBestCardsOutput["startingFresh"]>;
 type Answer = { status: "loading" | "failed" | "busy" } | { status: "ready"; out: FindBestCardsOutput };
 
 export default function BestCardsScreen() {
-  const c = useThemeColors();
-  const insets = useSafeAreaInsets();
+  const clearance = useTabBarClearance();
   const router = useRouter();
   const held = useHeldCards();
   const catalogue = useCatalogue();
@@ -82,7 +83,7 @@ export default function BestCardsScreen() {
     const { keepingYours, startingFresh } = answer.out;
     const sameSet = !!keepingYours && !!startingFresh && [...keepingYours.cardIds].sort().join() === [...startingFresh.cardIds].sort().join();
     body = (
-      <View className="gap-group">
+      <View className="gap-margin">
         {keepingYours ? <LineupBlock title="Keeping your cards" lineup={keepingYours} byId={byId} held={held} /> : null}
         {startingFresh && !sameSet ? (
           <LineupBlock title={keepingYours ? "Starting fresh" : "Best cards for your spends"} lineup={startingFresh} byId={byId} held={held} />
@@ -96,32 +97,18 @@ export default function BestCardsScreen() {
   }
 
   return (
-    <>
-      <Stack.Screen
-        options={{
-          title: "Best cards",
-          headerShown: true,
-          headerShadowVisible: false,
-          headerBackTitle: "My cards",
-          headerStyle: Platform.OS === "web" ? { backgroundColor: c.background } : undefined,
-          contentStyle: { backgroundColor: c.background },
-        }}
-      />
-      <ScrollView
-        contentInsetAdjustmentBehavior="automatic"
-        contentContainerStyle={{ ...readable, paddingHorizontal: space.margin, paddingTop: space.inset, paddingBottom: insets.bottom + space.group }}
-      >
-        {body}
-      </ScrollView>
-    </>
+    <View className="flex-1 bg-background">
+      <PlumHero title="Your best cards" subtitle="The line-up that pays you most, on your own spending." />
+      <ScrollView contentContainerStyle={{ ...readable, padding: space.margin, paddingBottom: clearance + space.group }}>{body}</ScrollView>
+    </View>
   );
 }
 
 function LineupBlock({ title, lineup, byId, held }: { title: string; lineup: Lineup; byId: Map<string, PlannerCard>; held: readonly string[] }) {
   return (
-    <View>
-      <Text className="text-[15px] leading-[20px] text-muted-foreground">{title}</Text>
-      <Text className="text-[34px] font-bold leading-[41px]" style={{ fontVariant: ["tabular-nums"] }}>
+    <Panel>
+      <Text className="text-[15px] font-semibold leading-[20px] text-primary">{title}</Text>
+      <Text className="text-[40px] font-extrabold leading-[48px] tracking-tight">
         {formatRupees(lineup.yearlyValueRupees)}
       </Text>
       <Text className="pb-item text-[15px] leading-[20px] text-muted-foreground">Estimated value in a year with these cards</Text>
@@ -130,7 +117,7 @@ function LineupBlock({ title, lineup, byId, held }: { title: string; lineup: Lin
         if (!card) return null;
         return (
           <View key={id}>
-            {i > 0 ? <View className="ml-[108px] h-hairline bg-border" /> : null}
+            {i > 0 ? <View className="h-hairline bg-border" /> : null}
             <View className="min-h-[76px] flex-row items-center gap-item py-stack">
               <CardFace card={card} width={96} />
               <View className="flex-1">
@@ -141,14 +128,14 @@ function LineupBlock({ title, lineup, byId, held }: { title: string; lineup: Lin
           </View>
         );
       })}
-    </View>
+    </Panel>
   );
 }
 
 function Message({ title, text, action, onPress }: { title: string; text: string; action?: string; onPress?: () => void }) {
   return (
-    <View className="gap-item pt-group">
-      <Text className="text-[22px] font-bold leading-[28px]">{title}</Text>
+    <View className="gap-item pt-stack">
+      <Text className="text-[22px] font-bold leading-[28px] tracking-tight">{title}</Text>
       <Text className="text-[17px] leading-[22px] text-muted-foreground">{text}</Text>
       {action && onPress ? (
         <Button onPress={onPress} className="mt-stack min-h-[52px]">
