@@ -7244,7 +7244,7 @@
   const t = gmTok;
   gmTok = null, gmPend = null, t && gmLoad().then((G => G.revoke(t))).catch((() => {}));
  }
- function gmRead(tok, quiet) {
+ function gmRead(tok, quiet, until) {
   gmBusy = 1, gmErr = "", gmProg = null, gmRe();
   let G = null, done = 0, lastMove = Date.now(), stallT = null, keep = 0;
   const stall = new Promise(((res, rej) => { stallT = setInterval((() => { Date.now() - lastMove > 18e4 && rej(Object.assign(new Error("slow"), { slow: 1 })); }), 15e3); }));
@@ -7259,7 +7259,7 @@
     el && b && (el.textContent = `Checked ${a} of ${b} emails from card issuers…`);
    },
    save: st => gmProgPut(st)
-  }, inc)))), stall ]).then((r => {
+  }, inc, { until: until ? until - 6e4 : 0 })))), stall ]).then((r => {
    const recs = G.merge(old && old.recs, r.recs), c = G.combine(recs);
    gmPut({ at: (new Date).toISOString(), recs: recs, items: c.items, n: inc.after ? old.n || r.n || 0 : r.n || 0, nw: inc.after ? r.n || 0 : null, miss: c.miss, errs: r.errs || 0 }), gmProgPut(null);
    const cn = gmConn();
@@ -7269,9 +7269,10 @@
    const sg = stGet(), cut = new Date(Date.now() - GM_KEEP).toISOString().slice(0, 10), list = G.pdfs(recs).filter((p => !sg.done[p.mid] && (p.date || "") >= cut));
    if (list.length) return keep = 1, gmTok = tok, gmTokT = setTimeout(gmDrop, 45 * 6e4), gmPdfRun(list, null, quiet);
   })).catch((x => {
-   const p = gmProgGet();
-   gmErr = x && x.auth ? "Google did not let the planner read your emails. Try again, and tick the box that allows reading." : (x && x.slow ? "Gmail stopped answering, so the read paused." : "The connection dropped, so the read paused.") + (p ? ` ${p.done} of ${p.ids.length} emails are done; Continue picks up from there.` : " Try again.");
-   track(x && x.auth ? "gmail_fail_auth" : x && x.slow ? "gmail_fail_slow" : "gmail_fail_read");
+   const p = gmProgGet(), part = p && p.done > 0, done = p ? ` ${p.done} of ${p.ids.length} emails are done; tap Continue reading for the rest.` : " Tap Read again.";
+   // 18 Dec (.10): a stop part-way is said as what it is; "tick the box" only when Google refused from the start.
+   gmErr = x && x.exp ? "Google's access lasts an hour and ran out part-way." + done : x && x.quota ? "Gmail's limit for today was reached." + (p ? ` ${p.done} of ${p.ids.length} emails are done; tap Continue reading tomorrow.` : " Try again tomorrow.") : x && x.auth ? part ? "Google stopped the read part-way." + done : "Google did not let the planner read your emails. Try again, and tick the box that allows reading." : (x && x.slow ? "Gmail stopped answering, so the read paused." : "The connection dropped, so the read paused.") + (p ? ` ${p.done} of ${p.ids.length} emails are done; Continue picks up from there.` : " Try again.");
+   track(x && x.exp ? "gmail_fail_exp" : x && x.quota ? "gmail_fail_quota" : x && x.auth ? "gmail_fail_auth" + (x.code || "") : x && x.slow ? "gmail_fail_slow" : "gmail_fail_read");
   })).finally((() => { clearInterval(stallT), done || (done = 1, keep || G && G.revoke(tok), gmBusy = 0, gmAll()); }));
  }
  // Opens statement PDFs from the Gmail read. pws: passwords typed now (by bank); remembered ones are added.
@@ -7329,7 +7330,7 @@
    // The daily update asks Google for no screen; when Google needs the person (signed out, other account), the box offers the button.
    er.q ? (jput(GM_CONN, Object.assign(gmConn(), { need: 1 })), track("gmail_auto_" + c.replace(/[^a-z]/g, "").slice(0, 20))) : (gmErr = "denied" === c ? "You chose not to give access, so nothing was read." : `Google sign-in did not finish, so nothing was read. Try again. (code: ${c})`, track("gmail_fail_" + c.replace(/[^a-z]/g, "").slice(0, 20)));
   }
-  t && t.t && t.x > Date.now() ? gmRead(t.t, t.q) : er && setTimeout(gmRe, 600);
+  t && t.t && t.x > Date.now() ? gmRead(t.t, t.q, t.x) : er && setTimeout(gmRe, 600);
  }
  // Once a day, when the planner opens in a browser tab, Google is asked quietly for fresh access and new emails are read. Not in
  // the installed app (Google would open over it); there the box offers a one-tap update instead.
@@ -7361,7 +7362,7 @@
    const c = gmCard(it, cs), f = c && F[c.id] || {}, dd = gmDate(it.due), n = dd ? Nn(dd) : null, same = cs.filter((x => x.c && x.c.bank === it.bank && !(k.bills[x.id] || {}).l4));
    c && dd && (k.bills[c.id] || {}).due !== dd.getDate() && (setDue = 1);
    const st = it.paid ? `<span class="tag good">Paid ${s(it.paid)}</span>` : it.part ? `<span class="tag warn">Paid ${s(it.part)} so far</span>` : 0 === it.total ? '<span class="tag good">Nothing due</span>' : "";
-   const amt = [ null != it.total && it.total > 0 ? "Amount due <b class=\"num\">" + s(it.total) + "</b>" : "", null != it.min && it.total !== 0 ? "minimum " + s(it.min) : "" ].filter(Boolean).join(" · ");
+   const amt = 0 === it.total ? "Amount due <b class=\"num\">₹0</b>" : [ null != it.total && it.total > 0 ? "Amount due <b class=\"num\">" + s(it.total) + "</b>" : "", null != it.min ? "minimum " + s(it.min) : "" ].filter(Boolean).join(" · ");
    const lim = null != (f.limit || it.limit) ? `Limit ${i(f.limit || it.limit)}${null != f.used && f.limit ? ` · ${Math.round(100 * f.used / f.limit)}% used` : ""}` : "";
    const more = [ lim, null != (f.pts != null ? f.pts : it.pts) ? `${o(f.pts != null ? f.pts : it.pts)} points` : "", gmNetTxt(c ? f : it), c ? gmFee(c.id, f) : "" ].filter(Boolean);
    const gid = !c && gmGuess(it), cat = !c && !gid ? CARDS.filter((x => x.bank === it.bank && !x.directoryOnly && !x.retired && !k.held.includes(x.id))) : [];
@@ -7369,13 +7370,13 @@
    const sd = gmDate(it.sd), ev = it.ev || {};
    const evl = Object.keys(lab).filter((x => ev[x])).map((x => `<li>${l(ev[x])}</li>`)).join("");
    const hist = (it.hist || []).slice(1).filter((h => h.due || null != h.total)).map((h => `${h.due ? l(Dn(gmDate(h.due))) : "Earlier"}: ${null != h.total ? s(h.total) : "amount not read"}${h.paid ? " · paid" : h.part ? " · part-paid" : ""}`));
-   const evh = it.pdfOnly ? `<p class="small gm-m">From the statement PDF${sd ? " of " + l(Dn(sd)) : ""}</p>` : `<details class="gm-ev small"><summary>What was read</summary><p>From the ${l(it.bank)} email of ${sd ? l(Dn(sd)) : "recently"}${it.subj ? `: “${l(it.subj)}”` : ""}</p>${evl ? `<ul>${evl}</ul>` : ""}${hist.length ? `<p>Earlier bills: ${hist.join("; ")}</p>` : ""}${it.chk ? `<p class="gm-err">Left out because it could not be right: ${it.chk.map((x => "min" === x ? "a minimum above the amount due" : "a due date far from the statement date")).join(", ")}. Check the bank's statement.</p>` : ""}</details>`;
+   const evh = it.pdfOnly ? `<p class="small gm-m">From the statement PDF${sd ? " of " + l(Dn(sd)) : ""}</p>` : !evl && !hist.length && !it.chk ? `<p class="small gm-m">From the ${l(it.bank)} email of ${sd ? l(Dn(sd)) : "recently"}</p>` : `<details class="gm-ev small"><summary>What was read</summary><p>From the ${l(it.bank)} email of ${sd ? l(Dn(sd)) : "recently"}${it.subj ? `: “${l(it.subj)}”` : ""}</p>${evl ? `<ul>${evl}</ul>` : ""}${hist.length ? `<p>Earlier bills: ${hist.join("; ")}</p>` : ""}${it.chk ? `<p class="gm-err">Left out because it could not be right: ${it.chk.map((x => "min" === x ? "a minimum above the amount due" : "a due date far from the statement date")).join(", ")}. Check the bank's statement.</p>` : ""}</details>`;
    return `<li class="gm-i"><div class="gm-n"><b>${l(c ? c.name : it.bank + " card")}</b>${it.l4 ? ` <span class="tag">••${l(it.l4)}</span>` : ""}${it.chk ? ' <span class="tag warn">Check this</span>' : ""}<small>${amt || "No amount in the email"}</small>${more.length ? `<small class="gm-m">${more.map(l).join(" · ")}</small>` : ""}${pick}${evh}</div><div class="gm-d">${dd ? `<b>${l(Dn(dd))}</b><small>${it.paid || 0 === it.total ? "due date" : n < 0 ? "was due" : 0 === n ? "due today" : "due in " + n + " day" + (1 === n ? "" : "s")}</small>` : "<small>No due date found</small>"}${st}</div></li>`;
   })).join("");
   const at = g && gmDate((g.at || "").slice(0, 10)), auto = 0 !== cn.auto;
   const need = cn.need && auto ? `<p class="small gm-cont"><span>Today's update needs you to confirm with Google.</span> <button class="btn sm ghost" type="button" data-gm-go>Update from Gmail</button></p>` : "";
   if (!g) return `<div class="gm" id="gmBox"><div class="between"><p class="gm-h"><b>From your statements</b></p></div><ul class="gm-l">${rows}</ul>${pdf}<p class="small gm-acts"><button class="linkbtn" type="button" data-gm-go>Also read from Gmail</button> · <button class="linkbtn" type="button" data-gm-forget>Remove from this browser</button></p>${err}</div>`;
-  return `<div class="gm" id="gmBox"><div class="between"><p class="gm-h"><b>From your Gmail</b></p><span class="small">${at ? "Updated " + l(Dn(at)) : ""}${g.n ? ` · ${g.n} emails` : ""}</span></div>${cont}${need}${rows ? `<ul class="gm-l">${rows}</ul>` : `<p class="small">No card statements found in the last 3 months${g.n ? ` (${g.n} emails checked)` : ""}.</p>`}${g.miss ? `<p class="small">${g.miss} statement email${1 === g.miss ? " has" : "s have"} the amounts only in the PDF${gmPend ? "; open them below" : ""}.</p>` : ""}${g.errs ? `<p class="small">${g.errs} email${1 === g.errs ? "" : "s"} could not be opened after three tries. Read again to include ${1 === g.errs ? "it" : "them"}.</p>` : ""}${pdf}<label class="small gm-auto"><input type="checkbox" data-gm-auto ${auto ? "checked" : ""}> Update once a day when I open the planner</label><p class="small gm-acts">${setDue ? '<button class="linkbtn" type="button" data-gm-due>Use these dates for reminders</button> · ' : ""}<button class="linkbtn" type="button" data-gm-go>Read again</button> · <button class="linkbtn" type="button" data-gm-forget>Remove from this browser</button></p>${err}</div>`;
+  return `<div class="gm" id="gmBox"><div class="between"><p class="gm-h"><b>From your Gmail</b></p><span class="small">${at ? "Updated " + l(Dn(at)) : ""}${g.n ? ` · ${g.n} emails` : ""}</span></div>${cont}${err}${need}${rows ? `<ul class="gm-l">${rows}</ul>` : `<p class="small">No card statements found in the last 3 months${g.n ? ` (${g.n} emails checked)` : ""}.</p>`}${g.miss ? `<p class="small">${g.miss} statement email${1 === g.miss ? " has" : "s have"} the amounts only in the PDF${gmPend ? "; open them below" : ""}.</p>` : ""}${g.errs ? `<p class="small">${g.errs} email${1 === g.errs ? "" : "s"} could not be opened after three tries. Read again to include ${1 === g.errs ? "it" : "them"}.</p>` : ""}${pdf}<label class="small gm-auto"><input type="checkbox" data-gm-auto ${auto ? "checked" : ""}> Update once a day when I open the planner</label><p class="small gm-acts">${setDue ? '<button class="linkbtn" type="button" data-gm-due>Use these dates for reminders</button> · ' : ""}<button class="linkbtn" type="button" data-gm-go>Read again</button> · <button class="linkbtn" type="button" data-gm-forget>Remove from this browser</button></p></div>`;
  }
  // Statement PDFs: passwords asked here, typed into this browser only.
  // Charges found in statements, with what avoids the ones that can be avoided.

@@ -25,24 +25,34 @@
 
   function rnd() { var a = new Uint8Array(16); crypto.getRandomValues(a); return Array.prototype.map.call(a, function (x) { return ("0" + x.toString(16)).slice(-2); }).join(""); }
   function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  // 18 Dec (.10): Gmail answers 403 for its own speed limits too (rateLimitExceeded, userRateLimitExceeded), not only for a
+  // missing permission; Ankit's read stopped at 120 of 141 emails with "Google did not let the planner read". Speed limits and
+  // 429 (too many requests at once) are now waited out; 401 means the hour of access ran out.
+  var SLOW = /rateLimitExceeded|userRateLimitExceeded|backendError|concurrent/i, QUOTA = /dailyLimitExceeded|quotaExceeded/i;
   function rq1(tok, path) {
     var ac = typeof AbortController === "function" ? new AbortController() : null, tm = ac && setTimeout(function () { ac.abort(); }, 25000);
     return fetch("https://gmail.googleapis.com/gmail/v1/users/me/" + path, { headers: { Authorization: "Bearer " + tok }, cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer", signal: ac ? ac.signal : undefined })
       .then(function (r) {
         tm && clearTimeout(tm);
-        if (r.status === 401 || r.status === 403) { var e = new Error("auth"); e.auth = 1; throw e; }
-        if (!r.ok) { var e2 = new Error("http " + r.status); e2.retry = r.status === 429 || r.status >= 500; throw e2; }
-        return r.json();
-      }, function (e) { tm && clearTimeout(tm); var e3 = new Error("net"); e3.retry = 1; throw e3; });
+        if (r.ok) return r.json();
+        return r.text().catch(function () { return ""; }).then(function (body) {
+          var e = new Error("http " + r.status), ra = +r.headers.get("retry-after") || 0;
+          e.code = r.status;
+          if (r.status === 401) { e.auth = 1; e.exp = 1; }
+          else if (r.status === 403 && QUOTA.test(body)) e.quota = 1;
+          else if (r.status === 403 && !SLOW.test(body)) e.auth = 1;
+          else if (r.status === 403 || r.status === 429 || r.status >= 500) { e.retry = 1; e.wait = Math.min(60, ra) * 1000; }
+          throw e;
+        });
+      }, function () { tm && clearTimeout(tm); var e3 = new Error("net"); e3.retry = 1; throw e3; });
   }
-  // Each request is tried up to three times (network drops, Gmail's rate limit) before it counts as unread.
-  function rq(tok, path) {
+  // Each request is tried up to five times, waiting longer each time (and as long as Gmail asks), before it counts as unread.
+  var BACKOFF = [1500, 4000, 10000, 20000];
+  function rq(tok, path, n) {
+    n = n || 0;
     return rq1(tok, path).catch(function (e) {
-      if (e.auth || !e.retry) throw e;
-      return wait(1500).then(function () { return rq1(tok, path); }).catch(function (e2) {
-        if (e2.auth || !e2.retry) throw e2;
-        return wait(4000).then(function () { return rq1(tok, path); });
-      });
+      if (e.auth || e.quota || !e.retry || n >= BACKOFF.length) throw e;
+      return wait(Math.max(e.wait || 0, BACKOFF[n] + Math.random() * 500)).then(function () { return rq(tok, path, n + 1); });
     });
   }
   function b64(s) {
@@ -391,10 +401,12 @@
       return start.then(function (S) {
         function next() {
           try { o.prog && o.prog(S.done, S.ids.length); } catch (e) {}
-          var batch = S.ids.slice(S.done, S.done + 6);
+          var batch = S.ids.slice(S.done, S.done + 4);
           if (!batch.length) return Promise.resolve();
+          // Google's access lasts an hour: stop a minute before it ends, with progress saved, rather than fail part-way.
+          if (o.until && Date.now() > o.until) { var ex = new Error("expired"); ex.auth = 1; ex.exp = 1; return Promise.reject(ex); }
           return Promise.all(batch.map(function (id) {
-            return rq(tok, "messages/" + encodeURIComponent(id) + "?format=full").then(function (m) { m && !m.id && (m.id = id); return parse(m); }).catch(function (e) { if (e && e.auth) throw e; return { k: "err" }; });
+            return rq(tok, "messages/" + encodeURIComponent(id) + "?format=full").then(function (m) { m && !m.id && (m.id = id); return parse(m); }).catch(function (e) { if (e && (e.auth || e.quota)) throw e; return { k: "err" }; });
           })).then(function (rs) {
             rs.forEach(function (r) { if (r && r.k === "err") S.errs++; else if (r) S.recs.push(r); });
             S.done += batch.length;

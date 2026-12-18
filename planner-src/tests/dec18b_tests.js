@@ -130,20 +130,20 @@ const MSGS = {
       await c.route('https://accounts.google.com/**', r => { const u = new URL(r.request().url()); return r.fulfill({ status: 302, headers: { location: BASE + '/creditcardplanner/gauth.html#access_token=TT-synthetic&token_type=Bearer&expires_in=3599&state=' + u.searchParams.get('state') } }); });
       await c.route('https://gmail.googleapis.com/**', async r => {
         const u = new URL(r.request().url()), m = /\/messages\/([^/?]+)/.exec(u.pathname), id = m && decodeURIComponent(m[1]);
-        if (id) { hits[id] = (hits[id] || 0) + 1; if (slowMode && Object.keys(MSGS).indexOf(id) >= 6) await new Promise(z => setTimeout(z, 8000)); }
+        if (id) { hits[id] = (hits[id] || 0) + 1; if (slowMode && Object.keys(MSGS).indexOf(id) >= 4) await new Promise(z => setTimeout(z, 8000)); }
         return r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(id ? MSGS[id] : { messages: Object.keys(MSGS).map(x => ({ id: x })) }) }).catch(() => {});
       });
       await c.route('https://oauth2.googleapis.com/**', r => r.fulfill({ status: 200, body: '' }));
       await p.goto(P + '?gtest=1#cards'); await p.waitForSelector('#gmBox [data-gm-go]', { timeout: 20000 });
       await p.click('#gmBox [data-gm-go]');
-      await p.waitForFunction(() => { try { return JSON.parse(localStorage.getItem('vm_gprog')).done >= 6; } catch (e) { return false; } }, null, { timeout: 25000 });
+      await p.waitForFunction(() => { try { return JSON.parse(localStorage.getItem('vm_gprog')).done >= 4; } catch (e) { return false; } }, null, { timeout: 25000 });
       await p.close(); slowMode = false;
       const p2 = await c.newPage(); p2.on('pageerror', e => errs.push(e.message));
       await p2.goto(P + '?gtest=1#cards'); await p2.waitForSelector('#gmBox .gm-cont', { timeout: 20000 });
       const pausedTxt = await p2.$eval('#gmBox .gm-cont', e => e.textContent);
       await p2.click('#gmBox .gm-cont [data-gm-go]'); await p2.waitForSelector('.gm-l .gm-i', { timeout: 25000 });
-      const twice = Object.keys(hits).filter(id => Object.keys(MSGS).indexOf(id) < 6 && hits[id] > 1);
-      ok('a read cut short shows "Read paused at 6 of 8" and Continue finishes it without reading any email twice', /Read paused at 6 of 8/.test(pausedTxt) && (await p2.$$('.gm-l .gm-i')).length === 4 && !twice.length && await p2.evaluate(() => !localStorage.getItem('vm_gprog')), pausedTxt + ' twice:' + twice.join());
+      const twice = Object.keys(hits).filter(id => Object.keys(MSGS).indexOf(id) < 4 && hits[id] > 1);
+      ok('a read cut short shows "Read paused at 4 of 8" and Continue finishes it without reading any email twice', /Read paused at 4 of 8/.test(pausedTxt) && (await p2.$$('.gm-l .gm-i')).length === 4 && !twice.length && await p2.evaluate(() => !localStorage.getItem('vm_gprog')), pausedTxt + ' twice:' + twice.join());
       await c.close();
     }
     // 3. declining at Google

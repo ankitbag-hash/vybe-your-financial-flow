@@ -166,6 +166,38 @@ async function gmailMock(c, seen, list) {
     ok('and does not keep sending the person to Google', n === 1, n);
     await c.close();
   }
+  // E. 18 Dec (.10): Gmail's speed limit (403 userRateLimitExceeded) is waited out; access running out part-way says so
+  {
+    const [c, p] = await page(state(['infinia'], { infinia: { l4: '1234' } }));
+    let hit = 0;
+    await c.route('https://accounts.google.com/**', r => r.fulfill({ status: 302, headers: { location: TOKURL(new URL(r.request().url()).searchParams.get('state')) } }));
+    await c.route('https://gmail.googleapis.com/**', r => {
+      const u = new URL(r.request().url()), m = /\/messages\/([^/?]+)$/.exec(u.pathname);
+      if (m && m[1] === 'h0' && !hit++) return r.fulfill({ status: 403, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ error: { errors: [{ domain: 'usageLimits', reason: 'userRateLimitExceeded', message: 'User Rate Limit Exceeded' }], code: 403, message: 'User Rate Limit Exceeded' } }) });
+      return r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(m ? MSGS[m[1]] : /profile/.test(u.pathname) ? { emailAddress: 'x@example.com' } : { messages: ['h0', 'old', 'm9'].map(id => ({ id })) }) });
+    });
+    await c.route('https://oauth2.googleapis.com/**', r => r.fulfill({ status: 200, body: '' }));
+    await p.goto(P + '?gtest=1#cards'); await p.waitForSelector('#gmBox [data-gm-go]', { timeout: 20000 }); await p.click('#gmBox [data-gm-go]');
+    await p.waitForSelector('.gm-l .gm-i', { timeout: 40000 });
+    ok('Gmail\'s speed limit (403 userRateLimitExceeded) is waited out, not taken as "no permission"', hit === 2 && !(await p.$('#gmBox .gm-err')) && (await rowsOf(p)).some(t => /Infinia/.test(t) && /9,500/.test(t)), (await rowsOf(p)).join(' | '));
+    await c.close();
+  }
+  {
+    const [c, p] = await page(state(['infinia'], { infinia: { l4: '1234' } }));
+    const X = { x1: MSGS.h0, x2: MSGS.m9 };
+    await c.route('https://accounts.google.com/**', r => r.fulfill({ status: 302, headers: { location: TOKURL(new URL(r.request().url()).searchParams.get('state')) } }));
+    await c.route('https://gmail.googleapis.com/**', r => {
+      const u = new URL(r.request().url()), m = /\/messages\/([^/?]+)$/.exec(u.pathname);
+      if (m && X[m[1]]) return r.fulfill({ status: 401, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ error: { code: 401, message: 'Invalid Credentials' } }) });
+      return r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(m ? MSGS[m[1]] : /profile/.test(u.pathname) ? { emailAddress: 'x@example.com' } : { messages: ['h0', 'old', 'm9', 'h1', 'x1', 'x2'].map(id => ({ id })) }) });
+    });
+    await c.route('https://oauth2.googleapis.com/**', r => r.fulfill({ status: 200, body: '' }));
+    await p.goto(P + '?gtest=1#cards'); await p.waitForSelector('#gmBox [data-gm-go]', { timeout: 20000 }); await p.click('#gmBox [data-gm-go]');
+    await p.waitForSelector('#gmBox .gm-err', { timeout: 40000 });
+    const e = await p.$eval('#gmBox', x => x.textContent.replace(/\s+/g, ' '));
+    ok('access ending part-way says so, next to Continue reading, with how many are done', /Google's access lasts an hour and ran out part-way\. 4 of 6 emails are done; tap Continue reading for the rest/.test(e) && /Read paused at 4 of 6/.test(e) && !/tick the box/.test(e), e.slice(0, 300));
+    await c.close();
+  }
   // D. 3-month retention and bill history in the reader itself
   {
     const [c, p] = await page(null);
