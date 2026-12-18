@@ -7109,7 +7109,7 @@
    const same = cs.filter((c => c.c && c.c.bank === it.bank));
    return 1 === same.length ? same[0] : null;
   };
- let gmBusy = 0, gmErr = "";
+ let gmBusy = 0, gmErr = "", gmProg = null;
  function gmRe(all) {
   try {
    if (all && "travel" === tt && "track" === k.sub.travel) { const y = window.scrollY; return si(), void window.scrollTo(0, y); }
@@ -7118,13 +7118,20 @@
   } catch (x) {}
  }
  function gmRead(tok) {
-  gmBusy = 1, gmErr = "", gmRe();
-  let G = null;
-  gmLoad().then((g => (G = g).read(tok))).then((r => {
+  gmBusy = 1, gmErr = "", gmProg = null, gmRe();
+  let G = null, done = 0;
+  // A read that has not finished in 2 minutes stops with a message instead of leaving "Reading your Gmail…" up for ever.
+  const slow = new Promise(((res, rej) => setTimeout((() => rej(Object.assign(new Error("slow"), { slow: 1 }))), 12e4)));
+  Promise.race([ gmLoad().then((g => (G = g).read(tok, ((a, b) => {
+   gmProg = [ a, b ];
+   const el = document.getElementById("gmProg");
+   el && b && (el.textContent = `Checked ${a} of ${b} emails from card issuers…`);
+  })))), slow ]).then((r => {
    gmPut({ at: (new Date).toISOString(), items: r.items || [], n: r.n || 0, miss: r.miss || 0 }), track("gmail_read");
   })).catch((x => {
-   gmErr = x && x.auth ? "Google did not let the planner read your emails. Try again, and tick the box that allows reading." : "Could not read your Gmail just now. Check your connection and try again.";
-  })).finally((() => { G && G.revoke(tok), gmBusy = 0, gmRe(); }));
+   gmErr = x && x.auth ? "Google did not let the planner read your emails. Try again, and tick the box that allows reading." : x && x.slow ? "Gmail took too long to answer, so the read stopped. Try again." : "Could not read your Gmail just now. Check your connection and try again.";
+   track(x && x.auth ? "gmail_fail_auth" : x && x.slow ? "gmail_fail_slow" : "gmail_fail_read");
+  })).finally((() => { done || (done = 1, G && G.revoke(tok), gmBusy = 0, gmRe()); }));
  }
  function gmBoot() {
   if (!gmOn() || gmBusy) return;
@@ -7147,7 +7154,7 @@
  function gmBox() {
   if (!gmOn()) return "";
   const g = gmGet(), cs = On(), err = gmErr ? `<p class="small gm-err" role="alert">${l(gmErr)}</p>` : "";
-  if (gmBusy) return `<div class="gm" id="gmBox" aria-live="polite"><p class="gm-h"><b>Reading your Gmail…</b></p><p class="small">Looking for card statement and payment emails from the last 3 months.</p></div>`;
+  if (gmBusy) return `<div class="gm" id="gmBox" aria-live="polite"><p class="gm-h"><b>Reading your Gmail…</b></p><p class="small" id="gmProg">${gmProg && gmProg[1] ? `Checked ${gmProg[0]} of ${gmProg[1]} emails from card issuers…` : "Looking for card statement and payment emails from the last 3 months."}</p></div>`;
   if (!g) return `<div class="gm" id="gmBox"><p class="gm-h"><b>Fill in amounts and due dates from Gmail</b></p><p class="small">Reads your card statement and payment emails, then shows what each card owes and when.</p><ul class="small gm-why"><li>Read-only. Access goes back to Google as soon as the read ends</li><li>Read in this browser: the emails and amounts are not sent to VybeMoney</li><li>Only emails from card issuers, last 3 months</li></ul><button class="btn sm ghost" type="button" data-gm-go>Read from Gmail</button>${GM_PUBLIC ? "" : '<p class="small gm-beta">Early access: works for invited Google accounts while Google reviews the app.</p>'}${err}</div>`;
   let setDue = 0;
   const rows = g.items.map((it => {

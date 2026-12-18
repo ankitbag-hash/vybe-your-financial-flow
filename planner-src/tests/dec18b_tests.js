@@ -11,6 +11,7 @@ const MSGS = {
   m2: msg('m2', 'ICICI Bank <credit_cards@icicibank.com>', 'ICICI Bank Credit Card XX5678 Statement', '<p>ICICI Bank Credit Card XX5678. Total Amount Due: INR 8,420.00 Minimum Amount Due: INR 430.00 Payment Due Date: 07-Jan-2027</p>', '2026-12-12'),
   m3: msg('m3', 'HDFC Bank <alerts@hdfcbank.net>', 'Payment received on your credit card', '<p>Payment of Rs. 12,345.67 has been received towards your HDFC Bank Credit Card ending 1234 on 15-12-2026.</p>', '2026-12-15'),
   m4: msg('m4', 'Axis Bank <cc.statements@axisbank.com>', 'Your Axis Bank Credit Card statement', '<p>Your Axis Bank Credit Card XX1111 statement is attached as a password protected PDF.</p>', '2026-12-11'),
+  m6: msg('m6', 'HDFC Bank <alerts@hdfcbank.net>', 'Important: your credit card statement due date', '<pre>' + ('*'.repeat(400) + '\n').repeat(5) + ' XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX end ' + 'x*'.repeat(3000) + ' ' + '-'.repeat(500) + '</pre>', '2026-12-01'),
   m5: msg('m5', 'HDFC Bank <estatement@hdfcbank.net>', 'Your savings account statement', '<p>Your savings account statement for November is attached.</p>', '2026-12-02')
 };
 (async () => {
@@ -37,6 +38,12 @@ const MSGS = {
       ok('statement table (labels row, then values row) reads total, minimum and due date', r.a.total === 12345.67 && r.a.min === 620 && r.a.due === '2027-01-05', JSON.stringify(r.a));
       ok('inline labels read; month names in dates', r.b.total === 8420 && r.b.min === 430 && r.b.due === '2027-01-07', JSON.stringify(r.b));
       ok('a credit balance counts as nothing due; minimum before total and "Month d, yyyy" dates', r.c.total === 0 && r.d.min === 500 && r.d.total === 9999 && r.d.due === '2027-01-09', JSON.stringify([r.c, r.d]));
+      const sp = await p.evaluate(() => { const T = window.VMG._t, chars = 'xX*• -1234567890'; let worst = 0;
+        const tries = ['*'.repeat(20000), 'x'.repeat(20000) + ' end', ('XXXX ').repeat(4000), ('**** ').repeat(4000) + '12', 'x*'.repeat(10000), ('Total Amount Due ').repeat(2000), ('Rs. 1,').repeat(4000), ('12/').repeat(6000)];
+        for (let k = 0; k < 30; k++) { let r = ''; for (let i = 0; i < 8000; i++) r += chars[Math.floor(Math.random() * chars.length)]; tries.push(r); }
+        for (const x of tries) { const t0 = performance.now(); T.fields(x); T.last4(x); worst = Math.max(worst, performance.now() - t0); }
+        return Math.round(worst); });
+      ok('no email text can stall the reader: worst case under 300 ms on 20,000-character traps', sp < 300, sp + ' ms');
       ok('last 4 digits from "ending", masked and full-masked numbers only', r.l.join() === '4321,1234,9876,', r.l.join());
       await c.close();
     }
@@ -63,8 +70,8 @@ const MSGS = {
       ok('two card statements found and matched to the cards held', rows.length === 2 && rows.some(t => /Infinia/.test(t) && /••1234/.test(t)) && rows.some(t => /Amazon Pay/.test(t) && /••5678/.test(t)), JSON.stringify(rows));
       ok('HDFC: the payment email marks the bill paid', rows.some(t => /Infinia/.test(t) && /Paid ₹12,346/.test(t) && /5 Jan/.test(t)), rows.join(' | '));
       ok('ICICI: amount due, minimum and due date', rows.some(t => /Amazon Pay/.test(t) && /Amount due ₹8,420/.test(t) && /minimum ₹430/.test(t) && /7 Jan/.test(t)), rows.join(' | '));
-      ok('the PDF-only statement is counted, the savings statement ignored', /1 statement email has the amounts only in the PDF/.test(await p.$eval('#gmBox', e => e.textContent)));
-      ok('Gmail reached only with the token; access handed back afterwards', seen.calls >= 6 && !seen.bad && /token=TT-synthetic/.test(seen.revoke), JSON.stringify(seen));
+      ok('the PDF-only statement is counted, the savings statement ignored', /2 statement emails have the amounts only in the PDF/.test(await p.$eval('#gmBox', e => e.textContent)));
+      ok('Gmail reached only with the token; access handed back afterwards', seen.calls >= 7 && !seen.bad && /token=TT-synthetic/.test(seen.revoke), JSON.stringify(seen));
       const store = await p.evaluate(() => ({ g: localStorage.getItem('vm_gbills') || '', k: localStorage.getItem('four-card-ledger.v1') || '', tok: sessionStorage.getItem('vm_gtok') || localStorage.getItem('vm_gtok') || localStorage.getItem('vm_gstate'), url: location.href }));
       ok('amounts kept in this browser apart from the planner data an account saves; token and address bar clean', /8420/.test(store.g) && !/8420|12345/.test(store.k) && !store.tok && !/access_token/.test(store.url), store.url);
       ok('nothing from the emails sent to VybeMoney', !leaks.length, leaks.join(' '));

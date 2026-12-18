@@ -18,8 +18,10 @@
 
   function rnd() { var a = new Uint8Array(16); crypto.getRandomValues(a); return Array.prototype.map.call(a, function (x) { return ("0" + x.toString(16)).slice(-2); }).join(""); }
   function rq(tok, path) {
-    return fetch("https://gmail.googleapis.com/gmail/v1/users/me/" + path, { headers: { Authorization: "Bearer " + tok }, cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer" })
+    var ac = typeof AbortController === "function" ? new AbortController() : null, tm = ac && setTimeout(function () { ac.abort(); }, 20000);
+    return fetch("https://gmail.googleapis.com/gmail/v1/users/me/" + path, { headers: { Authorization: "Bearer " + tok }, cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer", signal: ac ? ac.signal : undefined })
       .then(function (r) {
+        tm && clearTimeout(tm);
         if (r.status === 401 || r.status === 403) { var e = new Error("auth"); e.auth = 1; throw e; }
         if (!r.ok) throw new Error("http " + r.status);
         return r.json();
@@ -86,8 +88,10 @@
     }
     return out;
   }
+  // 18 Dec (.7): every pattern here runs in time proportional to the text. The first version had a nested repeat that froze
+  // the page on a line of asterisks, which bank emails often have ("Reading your Gmail…" never ended on Ankit's phone).
   function last4(t) {
-    var m = /(?:[x*•]{2,}[\s-]?)+(\d{4})\b/i.exec(t) || /ending\s+(?:in\s+|with\s+)?(?:no\.?\s*)?[x*•]*\s*(\d{4})\b/i.exec(t) || /card\s+(?:no\.?|number)\s*[:\-]?\s*\d{4,6}[x*•]+(\d{4})\b/i.exec(t);
+    var m = /ending\s+(?:in\s+|with\s+)?(?:no\.?\s*)?[x*•]{0,16}\s?(\d{4})(?!\d)/i.exec(t) || /card\s+(?:no\.?|number)\s*[:\-]?\s*\d{4,6}[x*•]{2,12}(\d{4})(?!\d)/i.exec(t) || /[x*•]{2}[x*•\s-]{0,24}?(\d{4})(?!\d)/i.exec(t);
     return m ? m[1] : "";
   }
   var PAY = [
@@ -98,8 +102,8 @@
   function parse(msg) {
     var from = hdr(msg, "from"), subj = hdr(msg, "subject"), bank = (BANKS.find(function (b) { return b[1].test(from); }) || [])[0];
     if (!bank) return null;
-    var t = subj + " . " + textOf(msg), d = new Date(+msg.internalDate || Date.now()), date = iso(d.getFullYear(), d.getMonth() + 1, d.getDate());
-    if (!/credit\s*card|card\s+(?:ending|no|number|account|statement)|[x*•]{2,}\s?\d{4}/i.test(t)) return null;
+    var t = (subj + " . " + textOf(msg)).slice(0, 60000), d = new Date(+msg.internalDate || Date.now()), date = iso(d.getFullYear(), d.getMonth() + 1, d.getDate());
+    if (!/credit\s*card|card\s+(?:ending|no|number|account|statement)|[x*•]{2}\s?\d{4}/i.test(t)) return null;
     var f = fields(t), l4 = last4(t);
     if (f.total != null || (f.due && /statement|due/i.test(subj))) return { k: "st", bank: bank, l4: l4, date: date, ts: +msg.internalDate || 0, total: f.total, min: f.min, due: f.due || null };
     for (var i = 0; i < PAY.length; i++) { var m = PAY[i].exec(t); if (m) return { k: "pay", bank: bank, l4: l4, date: date, ts: +msg.internalDate || 0, amt: +m[1].replace(/,/g, "") }; }
@@ -144,10 +148,11 @@
         scope: "https://www.googleapis.com/auth/gmail.readonly", state: st, include_granted_scopes: "false"
       }).toString());
     },
-    read: function (tok) {
+    read: function (tok, prog) {
       return rq(tok, "messages?maxResults=60&q=" + encodeURIComponent(Q)).then(function (r) {
         var ids = (r.messages || []).map(function (m) { return m.id; }), out = [], i = 0;
         function next() {
+          try { prog && prog(Math.min(i, ids.length), ids.length); } catch (e) {}
           var batch = ids.slice(i, i + 6); i += 6;
           if (!batch.length) return Promise.resolve();
           return Promise.all(batch.map(function (id) {
