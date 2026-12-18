@@ -169,6 +169,7 @@
   hdfcRel: !1,
   trips: [], // U6 (13 Dec): saved trip guides (country ids)
   icicinb: 0, // P4 (13 Dec): set when the visitor says they bank with ICICI (iShop NetBanking cashback)
+  gmb: 0, // 18 Dec (.12): Gmail early access is on for this person; saved with the plan, so it follows their account to other devices
   catX: "grocery",
   catF: "all",
   catAll: !1,
@@ -7092,7 +7093,10 @@
  // can sign in, so the box shows only after opening the planner once with ?gmail=1 (?gmail=0 hides it again). GM_PUBLIC = 1 after verification.
  const GCID = "1095078797990-ijrthbg08u7dgevtounj8ugi4tva9j0f.apps.googleusercontent.com", GM_PUBLIC = 0, GM_KEY = "vm_gbills",
   gmTest = () => /^(127\.0\.0\.1|localhost)$/.test(location.hostname) && /[?&]gtest=1/.test(location.search),
-  gmB = (() => { try { const q = new URLSearchParams(location.search).get("gmail"); "1" === q ? localStorage.setItem("vm_gbeta", "1") : "0" === q && localStorage.removeItem("vm_gbeta"); return "1" === localStorage.getItem("vm_gbeta"); } catch (x) { return !1; } })(),
+  // 18 Dec (.12, Ankit: "Why is there no such option on desktop"): the early-access switch was kept only in the browser that
+  // opened ?gmail=1. It is now also saved with the plan, so signing in on another device shows the Gmail box there too.
+  // (The bills and statements read stay in the browser that read them.)
+  gmB = (() => { try { const q = new URLSearchParams(location.search).get("gmail"); "1" === q ? localStorage.setItem("vm_gbeta", "1") : "0" === q && (localStorage.removeItem("vm_gbeta"), k.gmb && (k.gmb = 0, S())); const on = "0" !== q && ("1" === localStorage.getItem("vm_gbeta") || 1 === k.gmb); on && (localStorage.setItem("vm_gbeta", "1"), 1 !== k.gmb && (k.gmb = 1, S())); return on; } catch (x) { return !1; } })(),
   gmOn = () => gmTest() || !!GCID && (!!GM_PUBLIC || gmB),
   gmGet = () => { try { const v = JSON.parse(localStorage.getItem(GM_KEY) || "null"); return v && Array.isArray(v.items) ? v : null; } catch (x) { return null; } },
   gmPut = v => { try { v ? localStorage.setItem(GM_KEY, JSON.stringify(v)) : localStorage.removeItem(GM_KEY); } catch (x) {} },
@@ -7281,7 +7285,7 @@
  // Opens statement PDFs from the Gmail read. typed: passwords typed now, by card (ck); remembered ones are added.
  // 18 Dec (.11): HSBC and HDFC lock each card's statement with its own password, so passwords are kept per card; a bank's
  // other passwords are tried too, since one password often opens all of a bank's cards (ICICI, IDFC FIRST).
- function gmPdfRun(list, typed, quiet) {
+ function gmPdfRun(list, typed, quiet, det) {
   const tok = gmTok;
   if (!tok || !list.length) return gmDrop(), Promise.resolve();
   gmPdfBusy = "Opening statement PDFs…", gmRe();
@@ -7289,8 +7293,12 @@
   typed = typed || {};
   return Promise.all([ gmLoad(), stLoad(), pwAll() ]).then((([g, v, saved]) => {
    G = g, V = v;
-   const ofBank = (o, b) => Object.keys(o).filter((x => x === b || x.split("|")[0] === b)).map((x => o[x])),
-    tries = p => [ ...new Set([ typed[p.ck], saved[p.ck], ...ofBank(typed, p.bank), ...ofBank(saved, p.bank) ].filter(Boolean)) ];
+   // The person's details (name letters, date of birth, HSBC's last 6 digits): typed now, else remembered on this device.
+   let sd = {};
+   try { sd = JSON.parse(saved["~det"] || "{}") || {}; } catch (x) {}
+   det = det && (det.n4 || det.dob || Object.keys(det.l6 || {}).length) ? Object.assign({}, sd, det, { l6: Object.assign({}, sd.l6, det.l6) }) : sd;
+   const hasDet = !!(det.n4 || det.dob), ofBank = (o, b) => Object.keys(o).filter((x => x === b || x.split("|")[0] === b)).map((x => o[x])),
+    tries = p => [ ...new Set([ typed[p.ck], saved[p.ck], ...ofBank(typed, p.bank), ...ofBank(saved, p.bank) ].filter(Boolean).concat(hasDet ? V.cands(det, p) : [])) ];
    const next = () => {
     if (i >= list.length) return;
     const p = list[i++], pws = tries(p);
@@ -7298,16 +7306,14 @@
     gmPdfBusy = `Opening statement ${i} of ${list.length}…`;
     const el = document.getElementById("gmPdfP");
     el && (el.textContent = gmPdfBusy);
-    // Passwords typed for other cards only: a PDF with nothing to try is not fetched again; it keeps asking.
-    if (!pws.length && Object.keys(typed).length) return need[p.ck] = p.hint || need[p.ck] || "", next();
-    let bytes = null, j = 0;
-    const go = () => V.read(bytes.slice(), pws[j] || "", { bank: p.bank, l4: p.l4, date: p.date, cn: p.cn }).catch((x => { if (x && "wrong" === x.pw && ++j < pws.length) return go(); throw x; }));
-    return G.att(tok, p.mid, p.aid).then((b => (bytes = b, go()))).then((st => { stAdd(st, p.mid, p.ck), ok++; }), (x => { x && "wrong" === x.pw ? typed[p.ck] ? wrong[p.ck] = 1 : need[p.ck] = p.hint || need[p.ck] || "" : x && "need" === x.pw ? need[p.ck] = p.hint || need[p.ck] || "" : bad++; })).then(next);
+    // Nothing to try for this PDF (passwords typed for other cards only): it is not fetched again; it keeps asking.
+    if (!pws.length && (Object.keys(typed).length || det.typed)) return need[p.ck] = p.hint || need[p.ck] || "", next();
+    return G.att(tok, p.mid, p.aid).then((b => V.read(b, pws.length ? [ "" ].concat(pws) : "", { bank: p.bank, l4: p.l4, date: p.date, cn: p.cn }))).then((st => { stAdd(st, p.mid, p.ck), ok++; }), (x => { x && "wrong" === x.pw ? typed[p.ck] || det.typed ? wrong[p.ck] = 1 : need[p.ck] = p.hint || need[p.ck] || "" : x && "need" === x.pw ? need[p.ck] = p.hint || need[p.ck] || "" : bad++; })).then(next);
    };
    return next();
   })).catch((() => { bad++; })).then((() => {
    const left = list.filter((p => !stGet().done[p.mid] && (need.hasOwnProperty(p.ck) || wrong[p.ck])));
-   gmPdfBusy = "", gmPdfMsg = [ ok ? `${ok} statement${1 === ok ? "" : "s"} opened: transactions, fees and points added.` : "", Object.keys(wrong).length ? `Wrong password for ${Object.keys(wrong).map(gmCkName).join(", ")}.` : "", bad ? `${bad} PDF${1 === bad ? "" : "s"} could not be read.` : "" ].filter(Boolean).join(" ");
+   gmPdfBusy = "", gmPdfMsg = [ ok ? `${ok} statement${1 === ok ? "" : "s"} opened: transactions, fees and points added.` : "", Object.keys(wrong).length ? `${det.typed && !Object.keys(typed).length ? "Your details did not open" : "The password did not open"} ${Object.keys(wrong).map(gmCkName).join(", ")}. Check them, or type that statement's password.` : "", bad ? `${bad} PDF${1 === bad ? "" : "s"} could not be read.` : "" ].filter(Boolean).join(" ");
    left.length ? (gmPend = { list: left, hints: Object.assign({}, need), wrong: wrong }, quiet && !ok && (gmPdfMsg = "")) : gmDrop();
    ok && track("stmt_read"), gmAll();
   }));
@@ -7335,19 +7341,22 @@
   return (c ? c.name : gmNm(p)) + (p.l4 ? " ••" + p.l4 : "");
  }
  // A PDF picked from the device (no Gmail needed): remembered passwords are tried first, then the person types one.
- function gmFileRun(pw, rem) {
+ function gmFileRun(pw, rem, d) {
   const f = gmFile;
   if (!f) return;
   gmPdfBusy = "Opening the statement…", gmRe();
   Promise.all([ stLoad(), pwAll() ]).then((([V, saved]) => {
-   const tries = [ pw || "" ].concat(pw ? [] : Object.values(saved));
-   let j = 0;
-   const go = () => V.read(f.bytes.slice(), tries[j], {}).catch((x => { if (x && x.pw && ++j < tries.length) return go(); throw x; }));
-   return go().then((st => {
+   // Remembered passwords, then passwords worked out from the person's details with every card ending the planner knows.
+   let sd = {};
+   try { sd = JSON.parse(saved["~det"] || "{}") || {}; } catch (x) {}
+   d && (sd = Object.assign({}, sd, d));
+   const g = gmGet(), l4s = [ ...new Set(Object.keys(k.bills).map((x => k.bills[x].l4)).concat(g ? g.items.map((x => x.l4)) : [])) ].filter(Boolean);
+   const tries = pw ? [ pw ] : [ "" ].concat(Object.keys(saved).filter((x => "~" !== x[0])).map((x => saved[x])), sd.n4 || sd.dob ? V.cands(sd, { l4s: l4s }) : []);
+   return V.read(f.bytes.slice(), tries, {}).then((st => {
     if (!st.bank || !st.txns.length && null == st.total) throw Object.assign(new Error("empty"), { bad: 1 });
     stAdd(st, null), rem && pw && st.bank && pwSave(st.bank, pw), gmFile = null, gmPdfMsg = `${st.bank} statement${st.sd ? " of " + Dn(gmDate(st.sd)) : ""} read: ${st.txns.length} transactions.`, track("stmt_file");
    }));
-  })).catch((x => { gmPdfMsg = x && "wrong" === x.pw ? pw ? "That password did not open it. Try again." : "" : x && "need" === x.pw ? "" : "This PDF could not be read as a card statement.", x && x.pw || (gmFile = null); })).then((() => { gmPdfBusy = "", gmAll(); }));
+  })).catch((x => { gmPdfMsg = x && "wrong" === x.pw ? pw ? "That password did not open it. Try again." : d ? "Your details did not open it. Check them, or type its password." : "" : x && "need" === x.pw ? "" : "This PDF could not be read as a card statement.", x && x.pw || (gmFile = null); })).then((() => { gmPdfBusy = "", gmAll(); }));
  }
  function gmBoot() {
   if (!gmOn() || gmBusy) return;
@@ -7521,14 +7530,18 @@
   const msg = gmPdfMsg ? `<p class="small gm-pmsg" role="status">${l(gmPdfMsg)}</p>` : "";
   const rem = `<label class="small gm-rem"><input type="checkbox" data-gm-rem> Remember on this device (locked with a key that never leaves this browser)</label>`;
   let ask = "";
+  // 18 Dec (.12): the details most banks build the statement password from, asked once for all the PDFs; each card's own
+  // password stays as a fallback.
+  const dOk = saved.includes("~det"), det = l6 => `<label class="gm-pw small">First 4 letters of your name, as printed on your card<input class="inp sm" autocomplete="off" spellcheck="false" autocapitalize="characters" maxlength="4" data-gm-n4${dOk ? ' placeholder="saved"' : ""}></label><label class="gm-pw small">Date of birth<input class="inp sm" type="date" autocomplete="off" data-gm-dob></label>${l6}${dOk ? '<p class="small gm-hint">Your details are saved on this device; leave these empty to use them.</p>' : ""}`;
   if (gmPend && gmTok) {
-   const cks = [ ...new Set(gmPend.list.map((p => p.ck))) ], shown = {};
-   ask = `<p class="small"><b>${gmPend.list.length} statement PDF${1 === gmPend.list.length ? "" : "s"} found.</b> Banks lock them with a password. Type it to read the transactions, fees and points; it is used only in this browser and never sent anywhere.${cks.length > 1 ? " One password often opens all of a bank's cards: fill one and the planner tries it on the others." : ""}</p>${cks.map((ck => {
+   const cks = [ ...new Set(gmPend.list.map((p => p.ck))) ], shown = {}, w = cks.some((ck => gmPend.wrong[ck]));
+   const l6 = cks.filter((ck => { const p = gmPend.list.find((x => x.ck === ck)); return "HSBC" === p.bank || /last\s+(?:six|6)\s+digits/i.test(gmPend.hints[ck] || ""); })).map((ck => `<label class="gm-pw small">Last 6 digits of your ${l(gmCkName(ck))} card<input class="inp sm" inputmode="numeric" autocomplete="off" maxlength="6" data-gm-l6="${l(ck)}"></label>`)).join("");
+   ask = `<p class="small"><b>${gmPend.list.length} statement PDF${1 === gmPend.list.length ? "" : "s"} found.</b> Banks lock them with a password made from your details. Enter these once and the planner works out each bank's password. They are used only in this browser and never sent anywhere.</p>${det(l6)}<details class="gm-own small"${w ? " open" : ""}><summary>Or type a statement's password</summary>${cks.map((ck => {
     const p = gmPend.list.find((x => x.ck === ck)), h = gmPend.hints[ck], hk = p.bank + "|" + h, hs = h && !shown[hk] && (shown[hk] = 1);
-    return `<label class="gm-pw small">${l(gmCkName(ck))} statement password${gmPend.wrong[ck] ? ' <span class="tag warn">Wrong, try again</span>' : ""}<input class="inp sm" type="password" autocomplete="off" spellcheck="false" data-gm-pw="${l(ck)}" maxlength="40"></label>${hs ? `<p class="small gm-hint">${l(p.bank)}'s email says: “${l(h)}”</p>` : ""}`;
-   })).join("")}${rem}<p class="gm-acts small"><button class="btn sm ghost" type="button" data-gm-open>Open statements</button> <button class="linkbtn" type="button" data-gm-skip>Not now</button></p>`;
-  } else if (gmFile) ask = `<p class="small"><b>${l(gmFile.name)}</b> needs its password.</p><label class="gm-pw small">Statement password<input class="inp sm" type="password" autocomplete="off" spellcheck="false" data-gm-fpw maxlength="40"></label>${rem}<p class="gm-acts small"><button class="btn sm ghost" type="button" data-gm-fopen>Open</button> <button class="linkbtn" type="button" data-gm-fx>Cancel</button></p>`;
-  return `<div class="gm-pdf">${ask}${msg}<p class="small gm-acts">${nS ? `${nS} statement${1 === nS ? "" : "s"} read, kept for 3 months · ` : ""}<label class="linkbtn gm-file">Add a statement PDF<input type="file" accept="application/pdf,.pdf" data-gm-file hidden></label>${saved.length ? ` · <button class="linkbtn" type="button" data-gm-pwx>Forget saved passwords (${l([ ...new Set(saved.map((x => x.split("|")[0]))) ].join(", "))})</button>` : ""}</p></div>`;
+    return `<label class="gm-pw small">${l(gmCkName(ck))} statement password${gmPend.wrong[ck] ? ' <span class="tag warn">Did not open, try again</span>' : ""}<input class="inp sm" type="password" autocomplete="off" spellcheck="false" data-gm-pw="${l(ck)}" maxlength="40"></label>${hs ? `<p class="small gm-hint">${l(p.bank)}'s email says: “${l(h)}”</p>` : ""}`;
+   })).join("")}</details>${rem}<p class="gm-acts small"><button class="btn sm ghost" type="button" data-gm-open>Open statements</button> <button class="linkbtn" type="button" data-gm-skip>Not now</button></p>`;
+  } else if (gmFile) ask = `<p class="small"><b>${l(gmFile.name)}</b> needs its password, or the details banks make it from.</p>${det("")}<label class="gm-pw small">Statement password<input class="inp sm" type="password" autocomplete="off" spellcheck="false" data-gm-fpw maxlength="40"></label>${rem}<p class="gm-acts small"><button class="btn sm ghost" type="button" data-gm-fopen>Open</button> <button class="linkbtn" type="button" data-gm-fx>Cancel</button></p>`;
+  return `<div class="gm-pdf">${ask}${msg}<p class="small gm-acts">${nS ? `${nS} statement${1 === nS ? "" : "s"} read, kept for 3 months · ` : ""}<label class="linkbtn gm-file">Add a statement PDF<input type="file" accept="application/pdf,.pdf" data-gm-file hidden></label>${saved.length ? ` · <button class="linkbtn" type="button" data-gm-pwx>Forget saved passwords (${l([ ...new Set(saved.map((x => "~det" === x ? "your details" : x.split("|")[0]))) ].join(", "))})</button>` : ""}</p></div>`;
  }
  document.addEventListener("change", (ev => {
   const t = ev.target;
@@ -7553,12 +7566,19 @@
   if (b.hasAttribute("data-gm-forget")) return gmPut(null), gmProgPut(null), jput(GM_ST, null), jput(GM_CONN, null), jput("vm_gnext", null), pwForget(), gmDrop(), gmFile = null, gmPdfMsg = "", gmAll(), void vbToast("Removed from this browser");
   if (b.hasAttribute("data-gm-open") || b.hasAttribute("data-gm-fopen")) {
    const box = b.closest(".gm-pdf"), rem = !!(box && box.querySelector("[data-gm-rem]:checked"));
-   if (b.hasAttribute("data-gm-fopen")) { const p = box.querySelector("[data-gm-fpw]"), v = p ? p.value : ""; return p && (p.value = ""), void (v && gmFileRun(v, rem)); }
+   // The details typed (name letters, date of birth, last 6 digits by card); with "Remember", kept locked with the passwords.
+   const det = { l6: {} }, n4 = box && box.querySelector("[data-gm-n4]"), dob = box && box.querySelector("[data-gm-dob]");
+   n4 && /[a-z]/i.test(n4.value) && (det.n4 = n4.value.replace(/[^A-Za-z]/g, "").slice(0, 4)), dob && /^\d{4}-\d{2}-\d{2}$/.test(dob.value) && (det.dob = dob.value);
+   box && box.querySelectorAll("[data-gm-l6]").forEach((p => { /^\d{6}$/.test(p.value.trim()) && (det.l6[p.getAttribute("data-gm-l6")] = p.value.trim()), p.value = ""; }));
+   n4 && (n4.value = ""), dob && (dob.value = "");
+   const hasD = !!(det.n4 || det.dob || Object.keys(det.l6).length), keepD = () => rem && hasD ? pwAll().then((sv => { let o = {}; try { o = JSON.parse(sv["~det"] || "{}") || {}; } catch (x) {} return pwSave("~det", JSON.stringify({ n4: det.n4 || o.n4 || "", dob: det.dob || o.dob || "", l6: Object.assign({}, o.l6, det.l6) })); })) : Promise.resolve();
+   hasD && (det.typed = 1);
+   if (b.hasAttribute("data-gm-fopen")) { const p = box.querySelector("[data-gm-fpw]"), v = p ? p.value : ""; return p && (p.value = ""), void ((v || hasD) && keepD().then((() => gmFileRun(v, rem, hasD ? det : null)))); }
    const typed = {};
    box && box.querySelectorAll("[data-gm-pw]").forEach((p => { p.value && (typed[p.getAttribute("data-gm-pw")] = p.value), p.value = ""; }));
-   if (!Object.keys(typed).length || !gmPend) return;
+   if (!Object.keys(typed).length && !hasD || !gmPend) return;
    const list = gmPend.list;
-   return gmPend = null, gmPdfMsg = "", void (rem ? Promise.all(Object.keys(typed).map((k => pwSave(k, typed[k])))) : Promise.resolve()).then((() => gmPdfRun(list, typed)));
+   return gmPend = null, gmPdfMsg = "", void (rem ? Promise.all(Object.keys(typed).map((k => pwSave(k, typed[k])))) : Promise.resolve()).then(keepD).then((() => gmPdfRun(list, typed, 0, hasD ? det : null)));
   }
   if (b.hasAttribute("data-gm-skip")) return gmDrop(), gmPdfMsg = "", void gmRe();
   if (b.hasAttribute("data-gm-fx")) return gmFile = null, gmPdfMsg = "", void gmRe();

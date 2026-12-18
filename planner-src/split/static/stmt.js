@@ -225,10 +225,19 @@
       charges: Object.keys(charges).map(function (k) { return charges[k]; })
     };
   }
+  // pw: one password, or a list tried in turn on the same opened file (18 Dec .12: passwords worked out from the person's
+  // details). The password that opened it is returned with the lines.
   function open(bytes, pw) {
+    var list = Array.isArray(pw) ? pw.filter(function (x, i) { return typeof x === "string" && pw.indexOf(x) === i; }) : [pw || ""];
+    list.length || list.push("");
     return pdfjs().then(function (P) {
-      var task = P.getDocument({ data: bytes, password: pw || "", isEvalSupported: false, disableFontFace: true, useSystemFonts: false, enableXfa: false, disableAutoFetch: true, stopAtErrors: false });
-      return task.promise.then(function (doc) { return linesOf(doc).then(function (ls) { try { doc.destroy(); } catch (e) {} return ls; }); }, function (e) {
+      var i = 0, tried = !!list[0];
+      var task = P.getDocument({ data: bytes, password: list[0], isEvalSupported: false, disableFontFace: true, useSystemFonts: false, enableXfa: false, disableAutoFetch: true, stopAtErrors: false });
+      if (list.length > 1) task.onPassword = function (update, code) {
+        if (++i < list.length) { list[i] && (tried = true); return update(list[i]); }
+        var x = new Error("pw"); x.name = "PasswordException"; x.code = tried ? 2 : code; throw x;
+      };
+      return task.promise.then(function (doc) { return linesOf(doc).then(function (ls) { try { doc.destroy(); } catch (e) {} return { ls: ls, pw: list[i] }; }); }, function (e) {
         try { task.destroy(); } catch (x) {}
         var err = new Error("pdf");
         if (e && e.name === "PasswordException") err.pw = e.code === 2 ? "wrong" : "need"; else err.bad = 1;
@@ -236,10 +245,47 @@
       });
     });
   }
+  // 18 Dec (.12, Ankit: "ask users about password combination data and the site should read the statements"): most banks build
+  // the statement password from the first 4 letters of the name, the date of birth and the card's last digits. The password
+  // is worked out from those details: the rule in the bank's own email first, then the bank's usual rules, then the other
+  // usual combinations. N = name letters, L4 / L6 = the card's last 4 / 6 digits.
+  var RULES = {
+    "HDFC": [["NU", "L4"], ["NU", "DDMM"], ["NL", "DDMM"]], "SBI": [["DDMMYYYY", "L4"], ["NU", "DDMM"]], "ICICI": [["NL", "DDMM"], ["NU", "DDMM"], ["DDMMYYYY"]],
+    "Axis": [["NU", "DDMM"], ["NU", "L4"]], "HSBC": [["DDMMYY", "L6"]], "IndusInd": [["NU", "DDMM"], ["NL", "DDMM"], ["DDMMYYYY"]], "IDFC FIRST": [["DDMM"], ["DDMMYYYY"]],
+    "Kotak": [["DDMMYYYY"]], "RBL": [["NU", "DDMMYY"], ["NU", "DDMM"]], "YES": [["NU", "DDMM"], ["DDMMYYYY"]], "Standard Chartered": [["DDMMYYYY"]]
+  };
+  var GEN = [["NU", "DDMM"], ["NL", "DDMM"], ["NU", "L4"], ["NL", "L4"], ["DDMMYYYY"], ["DDMMYYYY", "L4"], ["DDMMYY", "L6"], ["NU", "DDMMYYYY"], ["NL", "DDMMYYYY"], ["NU", "DDMMYY"], ["DDMM"], ["DDMMYY"],
+    ["NT", "DDMM"], ["DDMM", "L4"], ["DDMMYY", "L4"], ["L4", "DDMM"], ["NU", "YYYY"]];
+  function ruleOf(h) {
+    h = String(h || "").toLowerCase();
+    var at = function (re) { var m = re.exec(h); return m ? m.index : -1; };
+    var df = /dd\s*[\/-]?\s*mm\s*[\/-]?\s*yyyy/.test(h) ? "DDMMYYYY" : /dd\s*[\/-]?\s*mm\s*[\/-]?\s*yy\b/.test(h) ? "DDMMYY" : "DDMM";
+    var cs = /lower\s*case|small\s*(?:case|letters)/.test(h) ? "NL" : /upper\s*case|capital|\bcaps\b/.test(h) ? "NU" : "N";
+    var ps = [[at(/first\s+(?:four|4)\s+(?:letters|characters|alphabets)/), cs], [at(/date\s+of\s+birth|\bdob\b|\bddmm|dd\s*\/\s*mm|date\s+and\s+month/), df], [at(/last\s+(?:four|4)\s+digits/), "L4"], [at(/last\s+(?:six|6)\s+digits/), "L6"]];
+    var t = ps.filter(function (x) { return x[0] >= 0; }).sort(function (a, b) { return a[0] - b[0]; }).map(function (x) { return x[1]; });
+    return t.length ? [t] : [];
+  }
+  // det: { n4, dob: "YYYY-MM-DD", l6: { card: "123456" } }; p: { bank, l4, alt, ck, hint, l4s }. Returns passwords to try, best first.
+  function cands(det, p) {
+    det = det || {}; p = p || {};
+    var n = String(det.n4 || "").replace(/[^A-Za-z]/g, "").slice(0, 4), m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(det.dob || "");
+    var v = { NU: [n.toUpperCase()], NL: [n.toLowerCase()], NT: [n.charAt(0).toUpperCase() + n.slice(1).toLowerCase()], N: [n.toUpperCase(), n.toLowerCase()],
+      DDMM: m ? [m[3] + m[2]] : [], DDMMYY: m ? [m[3] + m[2] + m[1].slice(2)] : [], DDMMYYYY: m ? [m[3] + m[2] + m[1]] : [], YYYY: m ? [m[1]] : [],
+      L4: [p.l4].concat(p.alt || [], p.l4s || []).filter(function (x, i, a) { return /^\d{4}$/.test(x || "") && a.indexOf(x) === i; }), L6: (p.ck ? [(det.l6 || {})[p.ck] || ""] : Object.keys(det.l6 || {}).map(function (x) { return det.l6[x]; })).filter(function (x) { return /^\d{6}$/.test(x || ""); }) };
+    n.length < 2 && (v.NU = v.NL = v.NT = v.N = []);
+    var out = [];
+    ruleOf(p.hint).concat(RULES[p.bank] || [], GEN).forEach(function (t) {
+      var acc = [""];
+      t.forEach(function (k) { var nx = []; acc.forEach(function (a) { (v[k] || []).forEach(function (x) { x && nx.push(a + x); }); }); acc = nx; });
+      acc.forEach(function (x) { x && out.indexOf(x) < 0 && out.push(x); });
+    });
+    return out.slice(0, 80);
+  }
   window.VMS = {
     // bytes: Uint8Array of the PDF; pw: what the person typed. Resolves to the statement read; rejects with .pw = "need" | "wrong".
-    read: function (bytes, pw, ctx) { return open(bytes, pw).then(function (ls) { return parse(ls, ctx); }); },
+    read: function (bytes, pw, ctx) { return open(bytes, pw).then(function (o) { var st = parse(o.ls, ctx); st.pwUsed = o.pw; return st; }); },
+    cands: cands,
     labels: LABELS,
-    _t: { parse: parse, txnsOf: txnsOf, cat: cat, chg: chg, open: open }
+    _t: { parse: parse, txnsOf: txnsOf, cat: cat, chg: chg, open: open, ruleOf: ruleOf, cands: cands }
   };
 })();

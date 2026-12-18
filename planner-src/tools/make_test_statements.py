@@ -1,5 +1,6 @@
 # 18 Dec (.9): synthetic card statements for tests/dec18c_tests.js. Made-up people, numbers and passwords only.
-# python3 tools/make_test_statements.py  ->  tests/fixtures/hdfc_stmt.pdf (AES-256, password SYNT0101), icici_stmt.pdf (AES-128, ICIC0202)
+# python3 tools/make_test_statements.py  ->  tests/fixtures/hdfc_stmt.pdf (AES-256, password SYNT0101), icici_stmt.pdf (AES-128, ICIC0202),
+# hsbc_stmt.pdf (18 Dec .12: AES-256, date of birth 15/08/1990 as DDMMYY + the card's last 6 digits 246813 = 150890246813)
 import io, os
 from reportlab.lib.pagesizes import A4
 from reportlab.pdfgen import canvas
@@ -76,7 +77,18 @@ icici = [
   [(40, '30-Nov-2026'), (100, '1234567896'), (170, 'IRCTC WEB BOOKING NEW DELHI'), (420, '15'), (490, '1,543.01')],
   [(40, '04-Dec-2026'), (100, '1234567897'), (170, 'RAZORPAY SCHOOL FEES'), (490, '1,700.00')],
 ]
+hsbc = [
+  [(40, '#HSBC Credit Card Statement')],
+  [(40, 'Card Number XXXX XXXX XX24 6813'), (330, 'Statement Date 08/12/2026')],
+  [(40, 'Total Amount Due'), (200, '4,321.00'), (330, 'Minimum Amount Due'), (470, '216.05')],
+  [(40, 'Payment Due Date'), (200, '23/12/2026'), (330, 'Credit Limit'), (470, '3,00,000.00')],
+  [],
+  [(40, 'Date'), (170, 'Transaction Details'), (490, 'Amount')],
+  [(40, '20-Nov-2026'), (170, 'SWIGGY BANGALORE'), (490, '1,321.00')],
+  [(40, '25-Nov-2026'), (170, 'INDIGO AIRLINES'), (490, '3,000.00')],
+]
 os.makedirs(OUT, exist_ok=True)
 lock(pdf(hdfc), 'SYNT0101', 'AES-256', 'hdfc_stmt.pdf')
 lock(pdf(icici), 'ICIC0202', 'AES-128', 'icici_stmt.pdf')
+lock(pdf(hsbc), '150890246813', 'AES-256', 'hsbc_stmt.pdf')
 print('ok', sorted(os.listdir(OUT)))

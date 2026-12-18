@@ -58,7 +58,7 @@ async function mock(c, seen) {
   const state = (held, bills) => Object.assign(JSON.parse(JSON.stringify(st0)), { held, onb: true, bills: bills || {}, bal: {}, cnet: {}, ltf: {} });
   const page = async st => {
     const c = await b.newContext({ viewport: { width: 390, height: 844 } });
-    await c.addInitScript(s => { if (!sessionStorage.x) { sessionStorage.x = 1; localStorage.setItem('four-card-ledger.v1', JSON.stringify(s)); } }, st);
+    st && await c.addInitScript(s => { if (!sessionStorage.x) { sessionStorage.x = 1; localStorage.setItem('four-card-ledger.v1', JSON.stringify(s)); } }, st);
     const p = await c.newPage(); p.on('pageerror', e => errs.push(e.message));
     return [c, p];
   };
@@ -100,17 +100,17 @@ async function mock(c, seen) {
     await p.goto(P + '?gtest=1#cards'); await p.waitForSelector('#gmBox [data-gm-go]', { timeout: 20000 });
     ok('the box says it reads card emails from banks and bill-payment apps', /banks and bill-payment apps like CRED/.test(await boxT(p)));
     await p.click('#gmBox [data-gm-go]');
-    await p.waitForSelector('#gmBox [data-gm-pw]', { timeout: 30000 });
+    await p.waitForSelector('#gmBox [data-gm-n4]', { timeout: 30000 }); await p.evaluate(() => document.querySelectorAll('.gm-own').forEach(d => d.open = true));
     ok('the Gmail search covers the banks\' new addresses and bill-payment apps', /icici\.bank\.in/.test(seen.q[0]) && /idfcfirst\.bank\.in/.test(seen.q[0]) && /cred\.club/.test(seen.q[0]) && /savesage\.club/.test(seen.q[0]) && !/after:/.test(seen.q[0]), seen.q[0]);
     const rows = await rowsOf(p), box = await boxT(p);
     const r = re => rows.find(t => re.test(t)) || '';
     ok('every card: TravelOne paid, Premier, Infinia, Tata Neu (PDF only), Amex, ICICI — one row each', rows.length === 6 && /Amount due ₹312/.test(r(/TravelOne/)) && /Paid ₹312/.test(r(/TravelOne/)) && /Amount due ₹1,23,457/.test(r(/Premier/)) && /Amount due ₹41,250/.test(r(/Infinia/)) && /Amounts are in the statement PDF/.test(r(/Tata Neu/)) && /Nothing due/.test(r(/Platinum Travel|Plat Travel/)) && /Amount due ₹2,34,568/.test(r(/ICICI/)), JSON.stringify(rows));
-    ok('passwords asked per card, with the bank\'s own hint once', /3 statement PDFs found/.test(box) && !!(await p.$('[data-gm-pw="HSBC|2468"]')) && !!(await p.$('[data-gm-pw="HSBC|3579"]')) && !!(await p.$('[data-gm-pw^="HDFC|~"]')) && /One password often opens all of a bank's cards/.test(box) && (box.match(/HSBC's email says/g) || []).length === 1, box.slice(0, 700));
-    await p.fill('[data-gm-pw="HSBC|2468"]', 'SYNT0101'); await p.click('[data-gm-open]');
+    ok('passwords asked per card, with the bank\'s own hint once', /3 statement PDFs found/.test(box) && !!(await p.$('[data-gm-pw="HSBC|2468"]')) && !!(await p.$('[data-gm-pw="HSBC|3579"]')) && !!(await p.$('[data-gm-pw^="HDFC|~"]')) && /works out each bank's password/.test(box) && !!(await p.$('[data-gm-l6="HSBC|2468"]')) && !!(await p.$('[data-gm-l6="HSBC|3579"]')) && !(await p.$('[data-gm-l6^="HDFC"]')) && (box.match(/HSBC's email says/g) || []).length === 1, box.slice(0, 700));
+    await p.evaluate(() => document.querySelectorAll('.gm-own').forEach(d => d.open = true)); await p.fill('[data-gm-pw="HSBC|2468"]', 'SYNT0101'); await p.click('[data-gm-open]');
     await p.waitForFunction(() => /1 statement opened/.test((document.querySelector('#gmBox') || {}).textContent || ''), null, { timeout: 25000 });
     const box2 = await boxT(p);
     ok('one card\'s password opens that card only; the others still ask (and are not called wrong)', !(await p.$('[data-gm-pw="HSBC|2468"]')) && !!(await p.$('[data-gm-pw="HSBC|3579"]')) && !/Wrong/.test(box2), box2.slice(0, 500));
-    await p.fill('[data-gm-pw="HSBC|3579"]', 'ICIC0202'); await p.fill('[data-gm-pw^="HDFC|~"]', 'SYNT0101'); await p.check('[data-gm-rem]'); await p.click('[data-gm-open]');
+    await p.evaluate(() => document.querySelectorAll('.gm-own').forEach(d => d.open = true)); await p.fill('[data-gm-pw="HSBC|3579"]', 'ICIC0202'); await p.evaluate(() => document.querySelectorAll('.gm-own').forEach(d => d.open = true)); await p.fill('[data-gm-pw^="HDFC|~"]', 'SYNT0101'); await p.check('[data-gm-rem]'); await p.click('[data-gm-open]');
     await p.waitForFunction(() => /2 statements opened/.test((document.querySelector('#gmBox') || {}).textContent || ''), null, { timeout: 25000 });
     const L = await p.evaluate(() => ({ st: JSON.parse(localStorage.getItem('vm_gstmt') || '{}'), pw: Object.keys(JSON.parse(localStorage.getItem('vm_gpw') || '{}')) }));
     ok('statements kept per card; remembered passwords per card, never as text', Object.keys(L.st.cards || {}).length === 3 && L.pw.includes('HSBC|3579') && L.pw.some(k => /^HDFC\|/.test(k)) && !(await p.evaluate(() => Object.values(localStorage).some(v => /SYNT0101|ICIC0202/.test(v)))), JSON.stringify({ cards: Object.keys(L.st.cards || {}), pw: L.pw }));
@@ -129,17 +129,72 @@ async function mock(c, seen) {
     const seen = {};
     await mock(c, seen);
     await p.goto(P + '?gtest=1#cards'); await p.waitForSelector('#gmBox [data-gm-go]', { timeout: 20000 });
-    await p.click('#gmBox [data-gm-go]'); await p.waitForSelector('#gmBox [data-gm-pw]', { timeout: 30000 });
+    await p.click('#gmBox [data-gm-go]'); await p.waitForSelector('#gmBox [data-gm-n4]', { timeout: 30000 }); await p.evaluate(() => document.querySelectorAll('.gm-own').forEach(d => d.open = true));
     await p.click('[data-gm-skip]'); await p.waitForTimeout(500);
     const box = await boxT(p);
     ok('"Not now" hands Google\'s access back; the box offers to open the PDFs later', seen.revoke >= 1 && /3 statement PDFs are not opened yet/.test(box) && !!(await p.$('[data-gm-pdfgo]')), box.slice(0, 500));
     const q0 = seen.q.length, m0 = seen.msgs;
-    await p.click('[data-gm-pdfgo]'); await p.waitForSelector('#gmBox [data-gm-pw]', { timeout: 30000 });
+    await p.click('[data-gm-pdfgo]'); await p.waitForSelector('#gmBox [data-gm-n4]', { timeout: 30000 }); await p.evaluate(() => document.querySelectorAll('.gm-own').forEach(d => d.open = true));
     ok('"Open statement PDFs" asks Google again and fetches only the PDFs: no email read again', seen.auth === 2 && seen.q.length === q0 && seen.msgs === m0 && /3 statement PDFs found/.test(await boxT(p)), JSON.stringify({ auth: seen.auth, q: seen.q.length - q0, m: seen.msgs - m0 }));
-    await p.fill('[data-gm-pw^="HDFC|~"]', 'SYNT0101'); await p.click('[data-gm-open]');
+    await p.evaluate(() => document.querySelectorAll('.gm-own').forEach(d => d.open = true)); await p.fill('[data-gm-pw^="HDFC|~"]', 'SYNT0101'); await p.click('[data-gm-open]');
     await p.waitForFunction(() => /1 statement opened/.test((document.querySelector('#gmBox') || {}).textContent || ''), null, { timeout: 25000 });
     ok('the PDF opens and its card shows the statement', /Tata Neu/.test((await rowsOf(p)).join(' ')), (await rowsOf(p)).join(' | '));
     await c.close();
+  }
+  // D. (.12) the statement password worked out from the person's details
+  {
+    const [c, p] = await page(null);
+    await p.goto(P + '?gtest=1'); await p.waitForFunction(() => document.querySelector('meta[name="vm-build"]'));
+    await p.addScriptTag({ url: '/creditcardplanner/gmail.js' }); await p.addScriptTag({ url: '/creditcardplanner/stmt.js' });
+    const r = await p.evaluate(() => { const V = window.VMS._t, det = { n4: 'Test', dob: '1990-08-15', l6: { 'HSBC|6813': '246813' } };
+      return { hs: V.ruleOf("Your password is a combination of your date of birth (in DDMMYY format) followed by the last 6 digits of the primary credit card number"),
+        ic: V.ruleOf("First 4 letters of your name on the card + Date of Birth in DDMM format (Enter all letters in lowercase)"), id: V.ruleOf("The password is your date of birth in DD/MM format"),
+        c1: V.cands(det, { bank: 'HSBC', ck: 'HSBC|6813', l4: '6813', hint: 'date of birth (in DDMMYY format) followed by the last 6 digits' }).slice(0, 2),
+        c2: V.cands(det, { bank: 'ICICI', ck: 'ICICI|5678', l4: '5678', hint: 'First 4 letters of your name + Date of Birth in DDMM format (all letters in lowercase)' })[0],
+        c3: V.cands(det, { bank: 'HDFC', ck: 'HDFC|0101', l4: '0101' }).slice(0, 2), n: V.cands(det, { bank: 'Axis', l4: '1111' }).length, none: V.cands({}, { bank: 'HDFC', l4: '1234' }).length }; });
+    ok('the bank\'s own rule is read from its email: HSBC, ICICI (lower case), IDFC FIRST', r.hs[0].join() === 'DDMMYY,L6' && r.ic[0].join() === 'NL,DDMM' && r.id[0].join() === 'DDMM', JSON.stringify([r.hs, r.ic, r.id]));
+    ok('passwords worked out, the email\'s rule first: HSBC 150890246813, ICICI test1508, HDFC TEST0101 then TEST1508', r.c1[0] === '150890246813' && r.c2 === 'test1508' && r.c3.join() === 'TEST0101,TEST1508' && r.n > 5 && r.n <= 80 && r.none === 0, JSON.stringify(r));
+    await c.close();
+  }
+  {
+    const st = state(['travelone'], { travelone: { l4: '6813' } });
+    const [c, p] = await page(st);
+    const seen = {}, leaks = [];
+    const M2 = { hs9: msg('hs9', HSBC, 'Your HSBC Credit Card statement (HSBC TRAVELONE CREDIT CARD)', '<p>HSBC TravelOne Credit Card ending with 6813.</p><p>Your password is a combination of your date of birth (in DDMMYY format) followed by the last 6 digits of the primary credit card number.</p>', day(-10), '20261208.pdf') };
+    await c.route('https://accounts.google.com/**', r => r.fulfill({ status: 302, headers: { location: TOKURL(new URL(r.request().url()).searchParams.get('state')) } }));
+    await c.route('https://gmail.googleapis.com/**', r => { const u = new URL(r.request().url()), a = /\/attachments\//.test(u.pathname), m = /\/messages\/([^/?]+)$/.exec(u.pathname);
+      const PH = fs.readFileSync(__dirname + '/fixtures/hsbc_stmt.pdf'), body = a ? { size: PH.length, data: b64b(PH) } : /\/profile$/.test(u.pathname) ? { emailAddress: 'test.user@example.com' } : m ? M2[decodeURIComponent(m[1])] : { messages: [{ id: 'hs9' }] };
+      return r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(body) }); });
+    await c.route('https://oauth2.googleapis.com/**', r => r.fulfill({ status: 200, body: '' }));
+    p.on('request', q => { if (q.url().startsWith(BASE) && /246813|1990-08-15|150890/.test(q.url() + ' ' + (q.postData() || ''))) leaks.push(q.url()); });
+    await p.goto(P + '?gtest=1#cards'); await p.waitForSelector('#gmBox [data-gm-go]', { timeout: 20000 });
+    await p.click('#gmBox [data-gm-go]'); await p.waitForSelector('#gmBox [data-gm-n4]', { timeout: 30000 });
+    const box = await boxT(p);
+    ok('the PDF box asks for name letters and date of birth once, and the HSBC card\'s last 6 digits', /First 4 letters of your name/.test(box) && /Date of birth/.test(box) && /Last 6 digits of your HSBC TravelOne ••6813 card/.test(box), box.slice(0, 600));
+    await p.fill('[data-gm-n4]', 'Test'); await p.fill('[data-gm-dob]', '1990-08-15'); await p.fill('[data-gm-l6="HSBC|6813"]', '246813'); await p.check('[data-gm-rem]'); await p.click('[data-gm-open]');
+    await p.waitForFunction(() => /1 statement opened/.test((document.querySelector('#gmBox') || {}).textContent || ''), null, { timeout: 25000 });
+    const L = await p.evaluate(() => Object.fromEntries(Object.keys(localStorage).map(k => [k, localStorage.getItem(k)])));
+    ok('the statement opens with the password worked out (date of birth + last 6 digits); no password typed', /4,321|4321/.test(L.vm_gstmt || '') && /Forget saved passwords \(your details\)/.test(await boxT(p)), (await boxT(p)).slice(-300));
+    ok('the details are kept only locked on this device and never sent anywhere', !Object.values(L).some(v => /246813|1990-08-15|150890|"Test"|TEST/.test(v)) && /~det/.test(L.vm_gpw || '') && !leaks.length, Object.keys(L).join(',') + ' ' + leaks.join(' '));
+    // A PDF from the device opens with the remembered details, without asking
+    await p.setInputFiles('[data-gm-file]', __dirname + '/fixtures/hsbc_stmt.pdf');
+    await p.waitForFunction(() => { const t = (document.querySelector('#gmBox') || {}).textContent || ''; return !/Opening the statement/.test(t) && /read: 2 transactions|needs its password/.test(t); }, null, { timeout: 25000 });
+    ok('a statement PDF from the device opens with the remembered details', /HSBC statement of 8 Dec read: 2 transactions/.test(await boxT(p)), (await boxT(p)).slice(-300));
+    await c.close();
+  }
+  // E. (.12) Gmail early access follows the account: a plan saved with it on shows the box on another device
+  {
+    const st = Object.assign(state(['infinia']), { gmb: 1 });
+    const [c, p] = await page(st);
+    await p.goto(P + '#cards'); await p.waitForSelector('#v-cards', { timeout: 20000 }); await p.waitForTimeout(800);
+    ok('signed in on another device: the Gmail box shows without ?gmail=1', !!(await p.$('#gmBox [data-gm-go]')));
+    await c.close();
+    const [c2, p2] = await page(state(['infinia']));
+    await p2.goto(P + '?gmail=1#cards'); await p2.waitForSelector('#gmBox', { timeout: 20000 }); await p2.waitForTimeout(800);
+    ok('?gmail=1 saves the switch with the plan (so it syncs to the account)', await p2.evaluate(() => JSON.parse(localStorage.getItem('four-card-ledger.v1')).gmb === 1));
+    await p2.goto(P + '?gmail=0#cards'); await p2.waitForTimeout(1500);
+    ok('?gmail=0 turns it off again, on the plan too', await p2.evaluate(() => JSON.parse(localStorage.getItem('four-card-ledger.v1')).gmb === 0 && !document.querySelector('#gmBox')));
+    await c2.close();
   }
   ok('no page errors', !errs.length, errs.join(' | '));
   await b.close();
