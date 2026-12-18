@@ -1,0 +1,1 @@
+pdfjs-dist 6.5.438 (legacy build), Apache-2.0, from npm; .mjs renamed .js so every host serves them as JavaScript. Loaded only when someone opens a statement PDF.

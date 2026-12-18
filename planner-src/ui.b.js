@@ -3516,7 +3516,7 @@
   <p class="small" style="margin:8px 0 0">The network decides which Visa or Mastercard travel perks you get and where the card is accepted abroad. Points you enter here are the same balances as on My points.</p>
   <ul class="roles cd-l" style="margin-top:8px">${h.map((i => {
    const c = u[i], cur = c.cur, n = cnetOf(i);
-   return `<li style="grid-template-columns:minmax(0,1fr)"><div><b>${l(c.short)}</b><div class="cd-g"><label class="small">Network and variant<select class="inp sm" data-cnet="${i}"><option value="">Not sure</option>${TG_NET.map((([v, t]) => `<option value="${v}" ${v === n ? "selected" : ""}>${l(t)}</option>`)).join("")}</select></label>${CUR[cur] ? `<label class="small">${l(CUR[cur].label)}<span class="money"><span aria-hidden="true">#</span><input inputmode="numeric" data-cpts="${l(cur)}" value="${+k.bal[cur] ? o(+k.bal[cur]) : ""}" placeholder="0" aria-label="${l(CUR[cur].label)} balance"></span></label>` : ""}</div></div></li>`;
+   return `<li style="grid-template-columns:minmax(0,1fr)"><div><b>${l(c.short)}</b><div class="cd-g"><label class="small">Network and variant<select class="inp sm" data-cnet="${i}"><option value="">Not sure</option>${TG_NET.map((([v, t]) => `<option value="${v}" ${v === n ? "selected" : ""}>${l(t)}</option>`)).join("")}</select>${gmNetSugg(i)}</label>${CUR[cur] ? `<label class="small">${l(CUR[cur].label)}<span class="money"><span aria-hidden="true">#</span><input inputmode="numeric" data-cpts="${l(cur)}" value="${+k.bal[cur] ? o(+k.bal[cur]) : ""}" placeholder="0" aria-label="${l(CUR[cur].label)} balance"></span></label>` : ""}</div></div></li>`;
   })).join("")}</ul></details>`;
  }
  document.addEventListener("change", (t => {
@@ -5248,7 +5248,7 @@
    }));
   }
   const c = "bank" === r ? null : p.filter((e => !e.directoryOnly && (!e.retired || k.held.includes(e.id)))).slice().sort("value" === r ? (e, t) => (o[t.id] || 0) - (o[e.id] || 0) : (e, t) => (e.fee || 0) - (t.fee || 0) || e.name.localeCompare(t.name)), d = c ? `<div class="cgroup" data-bank="*"><h2 class="bank-h">${"value" === r ? "Best for your spend first (each card on its own, after fees)" : "Lowest annual fee first"}</h2><div class="ctiles">${c.map((e => `<div class="ctile${e.directoryOnly ? " catalogue-only" : ""}" data-tags="${cl(e)}" data-find="${l((e.name + " " + e.short + " " + e.bank).toLowerCase())}"><button class="tg" type="button" ${e.directoryOnly ? 'disabled aria-disabled="true"' : `data-held="${e.id}" aria-pressed="${k.held.includes(e.id)}"`} aria-label="${l(e.name)}${e.directoryOnly ? ", catalogue listing only, not scored" : ""}">${D(e, e.directoryOnly ? "Not scored" : "paused" === e.status ? "Closed" : "")}</button><span class="ck" aria-hidden="true">${M("check")}</span><div class="meta"><div><b>${l(e.short)}</b>${"paused" === e.status ? '<span class="tag warn">Closed to new applicants</span>' : ""}<small>${l(Va(e))}</small>${upiTag(e)}${o ? `<small class="tv num">${n(o[e.id] || 0)} a year on your spend</small>` : ""}</div><button class="info" type="button" data-card="${e.id}" aria-label="About ${l(e.name)}">${M("info")}</button></div>${e.directoryOnly ? "" : `<button class="cmpk" type="button" data-cmpadd="${e.id}" aria-pressed="${(k.cmp || []).includes(e.id)}">Compare</button>`}</div>`)).join("")}</div></div>` : Da().map((e => `<div class="cgroup" data-bank="${l(e)}"><h2 class="bank-h">${l(e)}</h2><div class="ctiles">${Ha(e).map((e => `<div class="ctile${e.directoryOnly ? " catalogue-only" : ""}" data-tags="${cl(e)}" data-find="${l((e.name + " " + e.short + " " + e.bank).toLowerCase())}"><button class="tg" type="button" ${e.directoryOnly ? 'disabled aria-disabled="true"' : `data-held="${e.id}" aria-pressed="${k.held.includes(e.id)}"`} aria-label="${l(e.name)}${e.directoryOnly ? ", catalogue listing only, not scored" : ""}">${D(e, e.directoryOnly ? "Not scored" : "paused" === e.status ? "Closed" : "")}</button><span class="ck" aria-hidden="true">${M("check")}</span><div class="meta"><div><b>${l(e.short)}</b>${"paused" === e.status ? '<span class="tag warn">Closed to new applicants</span>' : ""}<small>${l(Va(e))}</small>${upiTag(e)}</div><button class="info" type="button" data-card="${e.id}" aria-label="About ${l(e.name)}">${M("info")}</button></div>${e.directoryOnly ? "" : `<button class="cmpk" type="button" data-cmpadd="${e.id}" aria-pressed="${(k.cmp || []).includes(e.id)}">Compare</button>`}</div>`)).join("")}</div></div>`)).join("");
-  t.innerHTML = `\n  <div class="vhd">\n    <div class="vhd-t"><h1 class="title" id="t-cards">Which cards do you have?</h1><p class="lede">${k.held.length ? k.held.length + (1 === k.held.length ? " card" : " cards") + " in your wallet. Add or remove below." : "Tap the cards you hold."}</p></div>\n    <div class="vhd-r"><span class="modeslot"></span><button class="avatar" type="button" data-settings aria-label="Settings: account, settings and shortcuts"></button></div>\n  </div>\n  <div class="wallet-strip${k.held.length ? "" : " empty"}" id="wStrip" aria-label="Your wallet">${qa()}</div>${wFee()}\n  ${function() {
+  t.innerHTML = `\n  <div class="vhd">\n    <div class="vhd-t"><h1 class="title" id="t-cards">Which cards do you have?</h1><p class="lede">${k.held.length ? k.held.length + (1 === k.held.length ? " card" : " cards") + " in your wallet. Add or remove below." : "Tap the cards you hold."}</p></div>\n    <div class="vhd-r"><span class="modeslot"></span><button class="avatar" type="button" data-settings aria-label="Settings: account, settings and shortcuts"></button></div>\n  </div>\n  <div class="wallet-strip${k.held.length ? "" : " empty"}" id="wStrip" aria-label="Your wallet">${qa()}</div>${gmSec()}${wFee()}\n  ${function() {
    const e = k.held.map((e => u[e])).filter((e => e && !e.directoryOnly && e.fee && !e.relWaived));
    return e.length ? `<details class="sheet ltf-s"><summary class="ltf-sum">Any of these lifetime free?</summary><p class="sub" style="margin:8px 0">Tap a card to leave its fee out.</p>\n    <div class="chips">${e.map((e => `<button class="chip ltf-c" type="button" role="switch" data-ltf-card="${e.id}" aria-checked="${!!k.ltf[e.id]}">${M("check")}${l(e.short)}<small>${k.ltf[e.id] ? "free" : s(1.18 * e.fee)}</small></button>`)).join("")}</div></details>` : "";
   }()}\n  <h2 class="h3 add-h">${k.held.length ? "Add a card" : "Find your cards"}</h2>\n  <div class="search">${M("search", "s-ic")}<input id="cardFind" type="search" placeholder="Find a card or bank" aria-label="Find a card or bank" autocomplete="off" spellcheck="false" value="${l(k.find || "")}"></div>\n  ${k.held.length || (k.find || "").trim() ? "" : `<div class="cgroup cpop" data-bank="*pop"><h2 class="bank-h">Popular cards</h2><div class="ctiles">${wzPop().slice(0, 8).map(cTile).join("")}</div></div>`}\n  <details class="cat-all" id="catAll" ${k.held.length && !(k.find || "").trim() ? "" : "open"}><summary>Browse all ${CARDS.length} cards by bank</summary>\n  <div class="chips scroll" role="group" aria-label="Filter by bank">${i}</div>\n  <div class="chips scroll" role="group" aria-label="Filter by what you want">${ll.map((([e, t]) => `<button class="chip" type="button" data-usef="${e}" aria-pressed="${k.useF === e}">${l(t)}</button>`)).join("")}</div>\n  <div class="between" style="flex-wrap:wrap;gap:8px"><label class="small" for="cSort">Sort cards</label><select class="inp sm" id="cSort" data-csort style="max-width:260px"><option value="bank" ${"bank" === r ? "selected" : ""}>By bank</option><option value="value" ${"value" === r ? "selected" : ""}>Best for my spend</option><option value="fee" ${"fee" === r ? "selected" : ""}>Lowest fee</option></select></div>\n  <div id="cardGroups">${d}</div>\n  <p class="empty" id="cardNone" hidden>No card matches that search.</p></details>\n  ${rpAsk()}${cdBox()}\n  ${k.held.some((x => u[x])) ? `<button class="sheet pk-more pk-go" type="button" data-go="travel" data-gosub="benefits"><b>What your cards include</b> <span class="small" style="font-weight:400">lounges, insurance and other benefits</span></button>` : ""}\n  ${ls() > 0 && (k.cmp || []).length >= 2 ? `<p style="margin:0"><button class="btn ghost sm" type="button" data-go="plan" data-gosub="compare" id="cmpGo">Compare ${k.cmp.length} cards</button></p>` : ""}\n  ${ls() <= 0 ? `<div class="dock" id="cDock"${k.held.length ? "" : " hidden"}><div class="dk"><b id="dkN">${l(Ga())}</b>Next, enter what you spend</div>${(k.cmp || []).length >= 2 ? `<button class="btn ghost sm" type="button" data-go="plan" data-gosub="compare" id="cmpGo">Compare ${k.cmp.length}</button>` : ""}${ls() <= 0 ? '<a class="btn sm" href="#spends">Next: spending</a>' : ""}</div>` : ""}\n  ${rightsBox()}`, 
@@ -5590,7 +5590,7 @@
    const t = fs(e.id);
    return { id: e.id, n: e.name, h: `<div class="sp" id="row-${e.id}"><div class="sp-top"><span class="sp-ic">${N(e.id, P(e.id))}</span><span class="sp-nmw"><label class="sp-nm" for="sp-${e.id}">${l(e.name)}${e.hint && e.hint.length <= 34 ? `<small>${l(e.hint)}</small>` : ""}</label>${e.hint && e.hint.length > 34 ? popI(e.hint, e.name) : ""}</span><div class="money"><span aria-hidden="true">₹</span><input id="sp-${e.id}" data-sp="${e.id}"${yr ? ' data-yr="1"' : ""} inputmode="numeric" autocomplete="off" value="${o(Math.round(fe(e.id) * (yr ? 12 : ke())))}" aria-invalid="${y.has(e.id)}" aria-describedby="out-${e.id}"></div></div><div class="sp-out${t.idle ? " idle" : ""}" id="out-${e.id}">${t.html}</div></div>` };
   })).reduce(((a, r) => (a[fe(r.id) > 0 ? 0 : 1].push(r), a)), [ [], [] ]);
-  t.innerHTML = `\n  <div class="vhd">\n    <div class="vhd-t"><h1 class="title" id="t-spends">What do you spend?</h1><p class="lede">Next to each spend: the best card ${k.held.length ? "you have" : "for it"}, and what it gives you in a year.</p><button class="btn sm ghost" type="button" data-ask style="margin-top:12px">${M("chat")} Tell Rupi your spends</button></div>\n    <div class="vhd-r"><span class="modeslot"></span><button class="avatar" type="button" data-settings aria-label="Settings: account, settings and shortcuts"></button></div>\n  </div>\n  <details class="sp-prof" ${ls() > 0 ? "" : "open"}><summary>Fill in a typical profile</summary>\n    <div class="chips-wrap"><div class="chips scroll" role="group" aria-label="Spend profiles" id="presetChips">${Object.entries(PRESETS).map((([e, t]) => `<button class="chip" type="button" data-preset="${e}" aria-pressed="${k.preset === e}" title="${l(t.label)}">${l(t.short || t.label)}</button>`)).join("")}</div><button class="chips-nav l" type="button" data-chscroll="-1" aria-label="Scroll profiles left">${M("chevR")}</button><button class="chips-nav r" type="button" data-chscroll="1" aria-label="Scroll profiles right">${M("chevR")}</button></div>\n  </details>\n${k.held.length ? "" : '<p class="note">No cards yet, so these use a suggested set of cards. <a href="#cards">Add your cards</a></p>'}\n  <div class="between sp-ctl" style="gap:12px">${Se()}${"quick" === k.spMode ? "" : '<button class="linkbtn" type="button" data-spmode="quick">Quick view</button>'}</div>\n  ${"y" === k.per ? '<p class="note warnish" role="status">You are entering yearly totals. Card caps work month by month, so the planner divides each total by 12. If a spend is lumpy (one big purchase, a yearly premium), keep monthly view and check that spend under <button class="linkbtn" type="button" data-go="pay" data-gosub="oneoff">Large purchase</button> instead. <button class="linkbtn" type="button" data-per="m">Switch back to monthly</button></p>' : ""}\n  ${"quick" === k.spMode ? function() {
+  t.innerHTML = `\n  <div class="vhd">\n    <div class="vhd-t"><h1 class="title" id="t-spends">What do you spend?</h1><p class="lede">Next to each spend: the best card ${k.held.length ? "you have" : "for it"}, and what it gives you in a year.</p><button class="btn sm ghost" type="button" data-ask style="margin-top:12px">${M("chat")} Tell Rupi your spends</button></div>\n    <div class="vhd-r"><span class="modeslot"></span><button class="avatar" type="button" data-settings aria-label="Settings: account, settings and shortcuts"></button></div>\n  </div>\n  ${stSpend()}\n  <details class="sp-prof" ${ls() > 0 ? "" : "open"}><summary>Fill in a typical profile</summary>\n    <div class="chips-wrap"><div class="chips scroll" role="group" aria-label="Spend profiles" id="presetChips">${Object.entries(PRESETS).map((([e, t]) => `<button class="chip" type="button" data-preset="${e}" aria-pressed="${k.preset === e}" title="${l(t.label)}">${l(t.short || t.label)}</button>`)).join("")}</div><button class="chips-nav l" type="button" data-chscroll="-1" aria-label="Scroll profiles left">${M("chevR")}</button><button class="chips-nav r" type="button" data-chscroll="1" aria-label="Scroll profiles right">${M("chevR")}</button></div>\n  </details>\n${k.held.length ? "" : '<p class="note">No cards yet, so these use a suggested set of cards. <a href="#cards">Add your cards</a></p>'}\n  <div class="between sp-ctl" style="gap:12px">${Se()}${"quick" === k.spMode ? "" : '<button class="linkbtn" type="button" data-spmode="quick">Quick view</button>'}</div>\n  ${"y" === k.per ? '<p class="note warnish" role="status">You are entering yearly totals. Card caps work month by month, so the planner divides each total by 12. If a spend is lumpy (one big purchase, a yearly premium), keep monthly view and check that spend under <button class="linkbtn" type="button" data-go="pay" data-gosub="oneoff">Large purchase</button> instead. <button class="linkbtn" type="button" data-per="m">Switch back to monthly</button></p>' : ""}\n  ${"quick" === k.spMode ? function() {
    const e = ge(), t = CATS.filter((e => !BUCKET_OF[e.id] && fe(e.id) > 0)).length;
    return `<div class="sheet quick">\n    <div class="between"><h2 class="h3">Roughly what do you spend?</h2><span class="small">${xe()}</span></div>\n    <p class="sub">Six groups are enough. Rough numbers are fine.</p>\n    <div class="qk-h" aria-hidden="true"><span>What you spend on</span><span>${"y" === k.per ? "Each year" : "Each month"}</span></div>\n    <div class="qk">${BUCKETS.map((e => `<label class="qk-r" for="bk-${e.id}"><span class="qk-n">${N(_[e.id], F[e.id])}<span><b>${l(e.name)}</b><small>${l(e.hint)}</small></span></span><span class="money"><span aria-hidden="true">₹</span><input id="bk-${e.id}" data-bk="${e.id}" inputmode="numeric" autocomplete="off" value="${o(Math.round(ve(e) * ke()))}"></span></label><div class="qk-o" id="qo-${e.id}">${we(e)}</div>`)).join("")}</div>\n    ${e > 0 ? `<p class="small" style="margin:12px 0 0">Also counted: ${s(e * ke())} ${xe()} in ${t} more ${1 === t ? "category" : "categories"} (like spends abroad or rent). <button class="linkbtn" type="button" data-spmode="detail">See them</button></p>` : ""}\n    <button class="btn ghost block" type="button" data-spmode="detail" style="margin-top:12px">Make it more accurate: set every category</button>\n  </div>`;
   }() : SPG.map((([g, L]) => `<p class="sgrp-k">${g === "m" ? "Every month" : "Once or a few times a year"}${g === "m" ? "" : "<small>Amounts a year</small>"}</p>` + L.filter((([, e]) => (x => x[0].length + x[1].length)(n(e, "y" === g)))).map((([h, e]) => {
@@ -6813,7 +6813,7 @@
    const t = +k.prog[e.id] || 0;
    return n += t * pgV(e), `<div class="prog"><span><b style="font-weight:600">${l(e.name)}</b><span class="small" style="display:block">${l(e.how)}</span></span><span style="text-align:right"><span class="money" style="max-width:140px;margin-left:auto"><input data-prog="${e.id}" inputmode="numeric" aria-label="${l(e.name)} balance" value="${o(t)}"></span><span class="small">${t ? "about " + s(t * e.v) : "₹" + e.v.toFixed(2) + " each"}</span></span></div>`;
   })).join("");
-  e("#ptsOut").innerHTML = ptsAddCard(a) + function() {
+  e("#ptsOut").innerHTML = gmPtsSugg() + ptsAddCard(a) + function() {
    const e = Vn().filter((e => [ "points", "bill", "ms", "voucher", "fee" ].includes(e.kind) && e.days <= 60)).slice(0, 3);
    if (!e.some((e => "bill" === e.kind))) {
     const t = On().map((e => ({
@@ -6926,8 +6926,8 @@
   const e = [];
   pn();
   On().forEach((t => {
-   const a = k.bills[t.id] || {}, n = Gn(t.id), r = t.short + (a.l4 ? " ••" + a.l4 : "");
-   if (n.due && !n.paid) {
+   const a = k.bills[t.id] || {}, n = Gn(t.id), r = t.short + (a.l4 ? " ••" + a.l4 : ""), gb = n.due ? gmBill(t.id, n.due) : null;
+   if (n.due && !n.paid && !(gb && gb.paid)) {
     const s = Nn(n.due);
     s <= 10 && e.push({
      key: "due|" + t.id + "|" + Hn(n.due),
@@ -6937,7 +6937,7 @@
      kind: "bill",
      id: t.id,
      title: `${r} bill due ${0 === s ? "today" : 1 === s ? "tomorrow" : "on " + Dn(n.due)}`,
-     detail: a.auto ? "Autopay is on; keep enough balance in the linked account." : "Pay the full statement amount to avoid interest and a late fee."
+     detail: (gb && gb.total > 0 ? `Amount due ${gmR(gb.total)}${gb.min ? ", minimum " + gmR(gb.min) : ""}${gb.part ? `; ${gmR(gb.part)} paid so far` : ""}. ` : "") + (a.auto ? "Autopay is on; keep enough balance in the linked account." : "Pay the full statement amount to avoid interest and a late fee.")
     });
    }
    if (a.st) {
@@ -7103,14 +7103,121 @@
    document.head.appendChild(sc);
   })),
   gmDate = d => { const x = d ? new Date(d + "T00:00:00") : null; return x && !isNaN(x) ? x : null; },
+  GM_GEN = /^(card|cards|credit|bank|the|and|of|with|by|select|signature|platinum|world|visa|mastercard|rupay|metal|edition|variant)$/,
+  gmWords = t => String(t || "").toLowerCase().split(/[^a-z0-9+]+/).filter(Boolean),
+  // Which card of the bank the words name: every distinctive word of a card's short name must appear; the closest name wins.
+  gmGuess = it => {
+   const txt = " " + gmWords((it.cn || "") + " " + (it.subj || "")).join(" ") + " ", bw = gmWords(it.bank);
+   if (txt.length < 6) return null;
+   let best = null, bs = 0, tie = 0;
+   CARDS.forEach((c => {
+    if (c.bank !== it.bank || c.directoryOnly) return;
+    const w = gmWords(c.short).filter((x => !GM_GEN.test(x) && !bw.includes(x)));
+    if (!w.length || !w.every((x => txt.includes(" " + x + " ")))) return;
+    const sc = 10 * w.length + gmWords(c.name).filter((x => !GM_GEN.test(x) && !bw.includes(x) && txt.includes(" " + x + " "))).length;
+    sc > bs ? (best = c, bs = sc, tie = 0) : sc === bs && (tie = 1);
+   }));
+   return best && !tie ? best.id : null;
+  },
   gmCard = (it, cs) => {
    const byL4 = it.l4 && cs.find((c => (k.bills[c.id] || {}).l4 === it.l4));
    if (byL4) return byL4;
+   // The email or statement names the card ("Tata Neu Infinity HDFC Bank Credit Card"): that card, if it is in the list.
+   const gid = gmGuess(it);
+   if (gid) return cs.find((c => c.id === gid && !((k.bills[c.id] || {}).l4 && it.l4 && k.bills[c.id].l4 !== it.l4))) || null;
    // Only one card from this bank, and not linked to other digits: it must be that one. Otherwise the person picks.
    const same = cs.filter((c => c.c && c.c.bank === it.bank)), o = same[0], ol = o && (k.bills[o.id] || {}).l4;
    return 1 === same.length && !(ol && it.l4 && ol !== it.l4) ? o : null;
   };
- let gmBusy = 0, gmErr = "", gmProg = null;
+ let gmBusy = 0, gmErr = "", gmProg = null, gmTok = null, gmTokT = 0, gmPend = null, gmPdfBusy = "", gmPdfMsg = "", gmFile = null;
+ // 18 Dec (.9, Ankit: "auto read every day… user don't need to login to Gmail every time… store info for last 3 months",
+ // plus limit, points, network, fees and transactions from the statement PDF with its password). Everything stays in this
+ // browser: the Gmail figures (vm_gbills), the statements read (vm_gstmt), the Gmail address used to ask Google for the right
+ // account (vm_gconn) and, only if the person ticks "Remember", statement passwords locked with a key that cannot leave this browser.
+ const GM_CONN = "vm_gconn", GM_ST = "vm_gstmt", GM_PW = "vm_gpw", GM_DAY = 20 * 36e5, GM_KEEP = 95 * 864e5,
+  jget = (key, d) => { try { const v = JSON.parse(localStorage.getItem(key) || "null"); return null == v ? d : v; } catch (x) { return d; } },
+  jput = (key, v) => { try { v ? localStorage.setItem(key, JSON.stringify(v)) : localStorage.removeItem(key); } catch (x) {} },
+  gmConn = () => jget(GM_CONN, {}),
+  stGet = () => { const v = jget(GM_ST, null); return v && v.cards ? v : { cards: {}, done: {} }; },
+  stLoad = () => gmLoad().then((() => window.VMS ? window.VMS : new Promise(((res, rej) => {
+   const sc = document.createElement("script");
+   sc.src = "/creditcardplanner/stmt.js?v=" + encodeURIComponent((document.querySelector('meta[name="vm-build"]') || {}).content || "1");
+   sc.onload = () => window.VMS ? res(window.VMS) : rej(new Error("load")); sc.onerror = () => rej(new Error("load"));
+   document.head.appendChild(sc);
+  })))),
+  b64e = u => btoa(String.fromCharCode.apply(null, Array.from(new Uint8Array(u)))),
+  b64d = t => Uint8Array.from(atob(t), (c => c.charCodeAt(0)));
+ // A statement read from a PDF joins its card's list; statements older than 3 months drop off (the newest is always kept).
+ function stAdd(st, mid) {
+  const sg = stGet(), key = st.bank + "|" + st.l4, c = sg.cards[key] = sg.cards[key] || { bank: st.bank, l4: st.l4, stmts: [] };
+  st.fam && (c.fam = st.fam), st.nv && (c.nv = st.nv), st.cn && (c.cn = st.cn);
+  const x = { sd: st.sd, due: st.due, total: st.total, min: st.min, prev: st.prev, pay: st.pay, pur: st.pur, fin: st.fin, limit: st.limit, avail: st.avail, pts: st.pts, txns: st.txns, rec: st.rec, charges: st.charges, at: Date.now() };
+  c.stmts = c.stmts.filter((y => !(y.sd && y.sd === x.sd))).concat([ x ]).sort(((a, b) => (b.sd || "") < (a.sd || "") ? -1 : 1));
+  const cut = new Date(Date.now() - GM_KEEP).toISOString().slice(0, 10);
+  c.stmts = c.stmts.filter(((y, i) => !i || !y.sd || y.sd >= cut)).slice(0, 6);
+  mid && (sg.done[mid] = Date.now());
+  for (const m in sg.done) Date.now() - sg.done[m] > GM_KEEP && delete sg.done[m];
+  jput(GM_ST, sg), gmFx = null;
+ }
+ // "Remember on this device": the password is locked (AES-GCM) with a key that this browser made and cannot export.
+ const pwKey = () => new Promise(((res, rej) => {
+  const rq = indexedDB.open("vm-keys", 1);
+  rq.onupgradeneeded = () => rq.result.createObjectStore("k"), rq.onerror = () => rej(rq.error);
+  rq.onsuccess = () => {
+   const db = rq.result, g = db.transaction("k").objectStore("k").get("pw");
+   g.onerror = () => rej(g.error), g.onsuccess = () => g.result ? res(g.result) : crypto.subtle.generateKey({ name: "AES-GCM", length: 256 }, !1, [ "encrypt", "decrypt" ]).then((key => {
+    const tx = db.transaction("k", "readwrite");
+    tx.objectStore("k").put(key, "pw"), tx.oncomplete = () => res(key), tx.onerror = () => rej(tx.error);
+   }), rej);
+  };
+ })),
+  pwSave = (bank, pw) => pwKey().then((key => {
+   const iv = crypto.getRandomValues(new Uint8Array(12));
+   return crypto.subtle.encrypt({ name: "AES-GCM", iv: iv }, key, new TextEncoder().encode(pw)).then((c => { const m = jget(GM_PW, {}); m[bank] = { iv: b64e(iv), c: b64e(c) }, jput(GM_PW, m); }));
+  })).catch((() => {})),
+  pwAll = () => {
+   const m = jget(GM_PW, {}), ks = Object.keys(m);
+   if (!ks.length) return Promise.resolve({});
+   const one = (key, b) => crypto.subtle.decrypt({ name: "AES-GCM", iv: b64d(m[b].iv) }, key, b64d(m[b].c)).then((p => [ b, new TextDecoder().decode(p) ]), (() => null));
+   return pwKey().then((key => Promise.all(ks.map((b => one(key, b)))))).then((r => Object.fromEntries(r.filter(Boolean)))).catch((() => ({})));
+  },
+  pwForget = () => { jput(GM_PW, null); try { indexedDB.deleteDatabase("vm-keys"); } catch (x) {} };
+ let gmFx = null, gmFxAt = 0;
+ // Every held card's figures from Gmail and its statements, by card id: the latest bill, limit, points, network, statements.
+ function gmFacts() {
+  if (gmFx && Date.now() - gmFxAt < 1500) return gmFx;
+  const out = {}, cs = On(), g = gmOn() ? gmGet() : null, sg = gmOn() ? stGet() : { cards: {} };
+  g && g.items.forEach((it => { const c = gmCard(it, cs); c && !(out[c.id] && out[c.id].it) && (out[c.id] = Object.assign(out[c.id] || {}, { it: it })); }));
+  Object.keys(sg.cards).forEach((key => { const sc = sg.cards[key], c = sc.stmts.length && gmCard({ bank: sc.bank, l4: sc.l4, cn: sc.cn }, cs); c && (out[c.id] = Object.assign(out[c.id] || {}, { sc: sc })); }));
+  for (const id in out) {
+   const f = out[id], it = f.it || {}, st = f.sc ? f.sc.stmts[0] : {};
+   f.l4 = it.l4 || f.sc && f.sc.l4 || (k.bills[id] || {}).l4 || "";
+   const sNew = st.sd && (!it.sd || st.sd >= it.sd);
+   f.limit = sNew && null != st.limit ? st.limit : null != it.limit ? it.limit : st.limit;
+   f.avail = sNew && null != st.avail ? st.avail : null != it.avail ? it.avail : st.avail;
+   f.total = null != it.total ? it.total : st.total, f.due = it.due || st.due, f.min = null != it.min ? it.min : st.min;
+   const sp = f.sc && f.sc.stmts.find((x => null != x.pts));
+   sp && (!it.ptsAt || sp.sd >= it.ptsAt) ? (f.pts = sp.pts, f.ptsAt = sp.sd) : null != it.pts && (f.pts = it.pts, f.ptsAt = it.ptsAt);
+   f.fam = f.sc && f.sc.fam || it.fam || "", f.nv = f.sc && f.sc.nv || it.nv || "";
+   f.used = f.limit > 0 ? null != f.avail ? Math.max(0, f.limit - f.avail) : null != f.total ? f.total : null : null;
+  }
+  return gmFx = out, gmFxAt = Date.now(), out;
+ }
+ const gmR = v => s(v), GM_FAM = { visa: "Visa", mc: "Mastercard", rupay: "RuPay", amex: "American Express", diners: "Diners Club" },
+  gmNetTxt = f => f.nv && ctyNets[f.nv] || GM_FAM[f.fam] || "";
+ // Fee: lifetime free from the card's terms, or what the statements read show.
+ function gmFee(id, f) {
+  const c = u[id];
+  if (!c) return "";
+  if (!c.fee) return "Lifetime free";
+  if (k.ltf[id]) return "Lifetime free (you marked it)";
+  const st = f && f.sc ? f.sc.stmts : [], ch = st.flatMap((x => (x.charges || []).filter((y => "annual" === y.k || "joining" === y.k))));
+  if (ch.length) {
+   const a = ch.reduce(((t, y) => t + y.amt), 0), r = ch.reduce(((t, y) => t + y.rev), 0), d = ch.map((y => y.last)).sort().pop(), dd = gmDate(d);
+   return r >= a - 1 ? `Annual fee ${s(a)} charged and reversed` : `Annual fee ${s(a)} charged${dd ? " " + Dn(dd) : ""}`;
+  }
+  return st.length ? `No annual fee in ${1 === st.length ? "the statement" : "the " + st.length + " statements"} read` : "";
+ }
  function gmRe(all) {
   try {
    if (all && "travel" === tt && "track" === k.sub.travel) { const y = window.scrollY; return si(), void window.scrollTo(0, y); }
@@ -7118,18 +7225,33 @@
    if (el) { const w = document.createElement("div"); w.innerHTML = gmBox(); el.replaceWith(...w.childNodes); }
   } catch (x) {}
  }
+ // New figures change other sections too: My cards, Spending, Home and My points are drawn again.
+ function gmAll() {
+  gmFx = null, K.cards = K.spends = K.home = !0;
+  try { pt(); } catch (x) {}
+  try { "travel" === tt && "points" === k.sub.travel && e("#ptsOut") && Ln(); } catch (x) {}
+  gmRe(1);
+ }
  // 18 Dec (.8, Ankit: "ok if it takes time… but it should be accurate"): every matching email is read, however long that
  // takes. Progress is saved every few emails (message ids and the figures read, never email text), so if the app is closed or
  // the phone sleeps, "Continue reading" picks up where it stopped. A read stops only when Gmail has not answered for 3 minutes.
  const GM_PROG = "vm_gprog",
   gmProgGet = () => { try { const v = JSON.parse(localStorage.getItem(GM_PROG) || "null"); if (v && Array.isArray(v.ids) && Date.now() - (v.at || 0) < 2 * 864e5) return v; v && localStorage.removeItem(GM_PROG); } catch (x) {} return null; },
   gmProgPut = v => { try { v ? localStorage.setItem(GM_PROG, JSON.stringify(Object.assign({}, v, { at: Date.now() }))) : localStorage.removeItem(GM_PROG); } catch (x) {} };
- function gmRead(tok) {
+ function gmDrop() {
+  // Access goes back to Google as soon as nothing more needs it (at most 45 minutes, while statement passwords are awaited).
+  clearTimeout(gmTokT);
+  const t = gmTok;
+  gmTok = null, gmPend = null, t && gmLoad().then((G => G.revoke(t))).catch((() => {}));
+ }
+ function gmRead(tok, quiet) {
   gmBusy = 1, gmErr = "", gmProg = null, gmRe();
-  let G = null, done = 0, lastMove = Date.now(), stallT = null;
+  let G = null, done = 0, lastMove = Date.now(), stallT = null, keep = 0;
   const stall = new Promise(((res, rej) => { stallT = setInterval((() => { Date.now() - lastMove > 18e4 && rej(Object.assign(new Error("slow"), { slow: 1 })); }), 15e3); }));
-  const resume = gmProgGet();
-  Promise.race([ gmLoad().then((g => (G = g).read(tok, {
+  const resume = gmProgGet(), old = gmGet(), conn = gmConn();
+  // The daily update reads only what arrived since the last read (with two days' overlap), skipping emails already read.
+  const inc = !resume && old && Array.isArray(old.recs) && old.recs.length && conn.at ? { after: conn.at - 2 * 864e5, skip: Object.fromEntries(old.recs.map((r => [ r.id, 1 ]))) } : {};
+  Promise.race([ gmLoad().then((g => (G = g).read(tok, Object.assign({
    resume: resume,
    prog: (a, b) => {
     lastMove = Date.now(), gmProg = [ a, b ];
@@ -7137,13 +7259,60 @@
     el && b && (el.textContent = `Checked ${a} of ${b} emails from card issuers…`);
    },
    save: st => gmProgPut(st)
-  }))), stall ]).then((r => {
-   gmPut({ at: (new Date).toISOString(), items: r.items || [], n: r.n || 0, miss: r.miss || 0, errs: r.errs || 0 }), gmProgPut(null), track("gmail_read");
+  }, inc)))), stall ]).then((r => {
+   const recs = G.merge(old && old.recs, r.recs), c = G.combine(recs);
+   gmPut({ at: (new Date).toISOString(), recs: recs, items: c.items, n: inc.after ? old.n || r.n || 0 : r.n || 0, nw: inc.after ? r.n || 0 : null, miss: c.miss, errs: r.errs || 0 }), gmProgPut(null);
+   const cn = gmConn();
+   jput(GM_CONN, Object.assign(cn, { at: Date.now(), need: 0, auto: 0 === cn.auto ? 0 : 1 })), track(quiet ? "gmail_auto" : "gmail_read");
+   cn.e || G.profile(tok).then((em => { em && jput(GM_CONN, Object.assign(gmConn(), { e: em })); })).catch((() => {}));
+   // Statement PDFs not read yet: opened straight away where a password was remembered, otherwise the box asks for it.
+   const sg = stGet(), cut = new Date(Date.now() - GM_KEEP).toISOString().slice(0, 10), list = G.pdfs(recs).filter((p => !sg.done[p.mid] && (p.date || "") >= cut));
+   if (list.length) return keep = 1, gmTok = tok, gmTokT = setTimeout(gmDrop, 45 * 6e4), gmPdfRun(list, null, quiet);
   })).catch((x => {
    const p = gmProgGet();
    gmErr = x && x.auth ? "Google did not let the planner read your emails. Try again, and tick the box that allows reading." : (x && x.slow ? "Gmail stopped answering, so the read paused." : "The connection dropped, so the read paused.") + (p ? ` ${p.done} of ${p.ids.length} emails are done; Continue picks up from there.` : " Try again.");
    track(x && x.auth ? "gmail_fail_auth" : x && x.slow ? "gmail_fail_slow" : "gmail_fail_read");
-  })).finally((() => { clearInterval(stallT), done || (done = 1, G && G.revoke(tok), gmBusy = 0, gmRe()); }));
+  })).finally((() => { clearInterval(stallT), done || (done = 1, keep || G && G.revoke(tok), gmBusy = 0, gmAll()); }));
+ }
+ // Opens statement PDFs from the Gmail read. pws: passwords typed now (by bank); remembered ones are added.
+ function gmPdfRun(list, typed, quiet) {
+  const tok = gmTok;
+  if (!tok || !list.length) return gmDrop(), Promise.resolve();
+  gmPdfBusy = "Opening statement PDFs…", gmRe();
+  let G = null, V = null, ok = 0, wrong = {}, need = {}, bad = 0, i = 0;
+  return Promise.all([ gmLoad(), stLoad(), pwAll() ]).then((([g, v, saved]) => {
+   G = g, V = v;
+   const pws = Object.assign({}, saved, typed || {});
+   const next = () => {
+    if (i >= list.length) return;
+    const p = list[i++], pw = pws[p.bank];
+    gmPdfBusy = `Opening statement ${i} of ${list.length}…`;
+    const el = document.getElementById("gmPdfP");
+    el && (el.textContent = gmPdfBusy);
+    return G.att(tok, p.mid, p.aid).then((bytes => V.read(bytes, pw || "", { bank: p.bank, l4: p.l4, date: p.date }))).then((st => { stAdd(st, p.mid), ok++; }), (x => { x && "wrong" === x.pw ? pw ? wrong[p.bank] = 1 : need[p.bank] = p.hint || need[p.bank] || "" : x && "need" === x.pw ? need[p.bank] = p.hint || need[p.bank] || "" : bad++; })).then(next);
+   };
+   return next();
+  })).catch((() => { bad++; })).then((() => {
+   const left = list.filter((p => !stGet().done[p.mid] && (need.hasOwnProperty(p.bank) || wrong[p.bank])));
+   gmPdfBusy = "", gmPdfMsg = [ ok ? `${ok} statement${1 === ok ? "" : "s"} opened: transactions, fees and points added.` : "", Object.keys(wrong).length ? `Wrong password for ${Object.keys(wrong).join(", ")}.` : "", bad ? `${bad} PDF${1 === bad ? "" : "s"} could not be read.` : "" ].filter(Boolean).join(" ");
+   left.length ? (gmPend = { list: left, hints: Object.assign({}, need), wrong: wrong }, quiet && !ok && (gmPdfMsg = "")) : gmDrop();
+   ok && track("stmt_read"), gmAll();
+  }));
+ }
+ // A PDF picked from the device (no Gmail needed): remembered passwords are tried first, then the person types one.
+ function gmFileRun(pw, rem) {
+  const f = gmFile;
+  if (!f) return;
+  gmPdfBusy = "Opening the statement…", gmRe();
+  Promise.all([ stLoad(), pwAll() ]).then((([V, saved]) => {
+   const tries = [ pw || "" ].concat(pw ? [] : Object.values(saved));
+   let j = 0;
+   const go = () => V.read(f.bytes.slice(), tries[j], {}).catch((x => { if (x && x.pw && ++j < tries.length) return go(); throw x; }));
+   return go().then((st => {
+    if (!st.bank || !st.txns.length && null == st.total) throw Object.assign(new Error("empty"), { bad: 1 });
+    stAdd(st, null), rem && pw && st.bank && pwSave(st.bank, pw), gmFile = null, gmPdfMsg = `${st.bank} statement${st.sd ? " of " + Dn(gmDate(st.sd)) : ""} read: ${st.txns.length} transactions.`, track("stmt_file");
+   }));
+  })).catch((x => { gmPdfMsg = x && "wrong" === x.pw ? pw ? "That password did not open it. Try again." : "" : x && "need" === x.pw ? "" : "This PDF could not be read as a card statement.", x && x.pw || (gmFile = null); })).then((() => { gmPdfBusy = "", gmAll(); }));
  }
  function gmBoot() {
   if (!gmOn() || gmBusy) return;
@@ -7157,49 +7326,205 @@
   if (er && !(Date.now() - (er.t || 0) < 6e5)) er = null;
   if (er) {
    const c = String(er.c || "failed");
-   gmErr = "denied" === c ? "You chose not to give access, so nothing was read." : `Google sign-in did not finish, so nothing was read. Try again. (code: ${c})`, track("gmail_fail_" + c.replace(/[^a-z]/g, "").slice(0, 20));
+   // The daily update asks Google for no screen; when Google needs the person (signed out, other account), the box offers the button.
+   er.q ? (jput(GM_CONN, Object.assign(gmConn(), { need: 1 })), track("gmail_auto_" + c.replace(/[^a-z]/g, "").slice(0, 20))) : (gmErr = "denied" === c ? "You chose not to give access, so nothing was read." : `Google sign-in did not finish, so nothing was read. Try again. (code: ${c})`, track("gmail_fail_" + c.replace(/[^a-z]/g, "").slice(0, 20)));
   }
-  t && t.t && t.x > Date.now() ? gmRead(t.t) : er && setTimeout(gmRe, 600);
+  t && t.t && t.x > Date.now() ? gmRead(t.t, t.q) : er && setTimeout(gmRe, 600);
  }
- window.addEventListener("storage", (e => { e.key === GM_KEY ? gmRe() : "vm_gtok" === e.key && e.newValue && setTimeout(gmBoot, 1500); }));
+ // Once a day, when the planner opens in a browser tab, Google is asked quietly for fresh access and new emails are read. Not in
+ // the installed app (Google would open over it); there the box offers a one-tap update instead.
+ function gmAuto() {
+  if (!gmOn() || gmBusy) return;
+  const c = gmConn();
+  if (!c.at || 0 === c.auto || !navigator.onLine || "visible" !== document.visibilityState || Date.now() - c.at < GM_DAY || c.try && Date.now() - c.try < GM_DAY) return;
+  if (window.matchMedia && matchMedia("(display-mode: standalone)").matches || navigator.standalone) return void (c.need || jput(GM_CONN, Object.assign(c, { need: 1 })));
+  jput(GM_CONN, Object.assign(c, { try: Date.now() })), gmLoad().then((G => G.auth(GCID, { quiet: 1, hint: c.e, ret: location.pathname + location.search + location.hash }))).catch((() => {}));
+ }
+ window.addEventListener("storage", (e => { e.key === GM_KEY || e.key === GM_ST ? (gmFx = null, gmRe()) : "vm_gtok" === e.key && e.newValue && setTimeout(gmBoot, 1500); }));
  document.addEventListener("visibilitychange", (() => { document.hidden || (gmBoot(), gmRe()); }));
+ const GM_CHG = { annual: 1, joining: 1, late: 1, interest: 1, forex: 1, cash: 1, overlimit: 1, other: 1 };
  function gmBox() {
   if (!gmOn()) return "";
-  const g = gmGet(), cs = On(), pr = gmProgGet(), err = gmErr ? `<p class="small gm-err" role="alert">${l(gmErr)}</p>` : "";
-  if (gmBusy) return `<div class="gm" id="gmBox" aria-live="polite"><p class="gm-h"><b>Reading your Gmail…</b></p><p class="small" id="gmProg">${gmProg && gmProg[1] ? `Checked ${gmProg[0]} of ${gmProg[1]} emails from card issuers…` : "Finding card statement and payment emails from the last 4 months…"}</p><p class="small gm-beta">Every email is read, so this can take a few minutes. You can use the rest of the planner meanwhile. If you leave the app, tap Continue when you're back and it picks up where it stopped.</p></div>`;
+  const g = gmGet(), cs = On(), pr = gmProgGet(), cn = gmConn(), F = gmFacts(), err = gmErr ? `<p class="small gm-err" role="alert">${l(gmErr)}</p>` : "";
+  if (gmBusy) return `<div class="gm" id="gmBox" aria-live="polite"><p class="gm-h"><b>Reading your Gmail…</b></p><p class="small" id="gmProg">${gmProg && gmProg[1] ? `Checked ${gmProg[0]} of ${gmProg[1]} emails from card issuers…` : g && g.recs ? "Looking for new card emails…" : "Finding card statement and payment emails from the last 3 months…"}</p><p class="small gm-beta">Every email is read, so the first read can take a few minutes. You can use the rest of the planner meanwhile. If you leave the app, tap Continue when you're back and it picks up where it stopped.</p></div>`;
   const cont = pr ? `<p class="small gm-cont"><b>Read paused at ${pr.done} of ${pr.ids.length} emails.</b> <button class="btn sm ghost" type="button" data-gm-go>Continue reading</button></p>` : "";
-  if (!g) return `<div class="gm" id="gmBox"><p class="gm-h"><b>Fill in amounts and due dates from Gmail</b></p><p class="small">Reads your card statement and payment emails, then shows what each card owes and when.</p><ul class="small gm-why"><li>Read-only. Access goes back to Google as soon as the read ends</li><li>Read in this browser: the emails and amounts are not sent to VybeMoney</li><li>Only emails from card issuers, last 4 months</li></ul>${cont || '<button class="btn sm ghost" type="button" data-gm-go>Read from Gmail</button>'}${GM_PUBLIC ? "" : '<p class="small gm-beta">Early access: works for invited Google accounts while Google reviews the app.</p>'}${err}</div>`;
+  const pdf = gmPdfBox(), sg = stGet(), seen = new Set((g ? g.items : []).map((it => it.bank + "|" + it.l4)));
+  // Cards known only from a statement PDF (no email read for them) are listed too.
+  const sItems = Object.keys(sg.cards).filter((key => !seen.has(key) && sg.cards[key].stmts.length)).map((key => {
+   const c = sg.cards[key], x = c.stmts[0];
+   return { bank: c.bank, l4: c.l4, cn: c.cn, total: x.total, min: x.min, due: x.due, sd: x.sd, limit: x.limit, avail: x.avail, pts: x.pts, ptsAt: x.sd, fam: c.fam, nv: c.nv, ev: {}, subj: "", pdfOnly: 1 };
+  }));
+  if (!g && !sItems.length) return `<div class="gm" id="gmBox"><p class="gm-h"><b>Fill in amounts and due dates from Gmail</b></p><p class="small">Reads your card statement and payment emails, then shows what each card owes, its limit, points and fees.</p><ul class="small gm-why"><li>Read-only. Access goes back to Google as soon as the read ends</li><li>Read in this browser: the emails, amounts and statements are not sent to VybeMoney</li><li>Only emails from card issuers, last 3 months; updated once a day when you open the planner</li></ul>${cont || '<button class="btn sm ghost" type="button" data-gm-go>Read from Gmail</button>'}${GM_PUBLIC ? "" : '<p class="small gm-beta">Early access: works for invited Google accounts while Google reviews the app.</p>'}${err}${pdf}</div>`;
   let setDue = 0;
-  const lab = { total: "Amount due", min: "Minimum", due: "Due date" };
-  const rows = g.items.map((it => {
-   const c = gmCard(it, cs), dd = gmDate(it.due), n = dd ? Nn(dd) : null, same = cs.filter((x => x.c && x.c.bank === it.bank && !(k.bills[x.id] || {}).l4));
+  const lab = { total: "Amount due", min: "Minimum", due: "Due date", limit: "Credit limit", avail: "Available", pts: "Points" };
+  const rows = (g ? g.items : []).concat(sItems).map((it => {
+   const c = gmCard(it, cs), f = c && F[c.id] || {}, dd = gmDate(it.due), n = dd ? Nn(dd) : null, same = cs.filter((x => x.c && x.c.bank === it.bank && !(k.bills[x.id] || {}).l4));
    c && dd && (k.bills[c.id] || {}).due !== dd.getDate() && (setDue = 1);
    const st = it.paid ? `<span class="tag good">Paid ${s(it.paid)}</span>` : it.part ? `<span class="tag warn">Paid ${s(it.part)} so far</span>` : 0 === it.total ? '<span class="tag good">Nothing due</span>' : "";
    const amt = [ null != it.total && it.total > 0 ? "Amount due <b class=\"num\">" + s(it.total) + "</b>" : "", null != it.min && it.total !== 0 ? "minimum " + s(it.min) : "" ].filter(Boolean).join(" · ");
-   const pick = !c && it.l4 && same.length ? `<label class="gm-pick small">Which card is ••${l(it.l4)}? <select data-gm-l4="${l(it.l4)}"><option value="">Choose</option>${same.map((x => `<option value="${l(x.id)}">${l(x.name)}</option>`)).join("")}</select></label>` : "";
+   const lim = null != (f.limit || it.limit) ? `Limit ${i(f.limit || it.limit)}${null != f.used && f.limit ? ` · ${Math.round(100 * f.used / f.limit)}% used` : ""}` : "";
+   const more = [ lim, null != (f.pts != null ? f.pts : it.pts) ? `${o(f.pts != null ? f.pts : it.pts)} points` : "", gmNetTxt(c ? f : it), c ? gmFee(c.id, f) : "" ].filter(Boolean);
+   const gid = !c && gmGuess(it), cat = !c && !gid ? CARDS.filter((x => x.bank === it.bank && !x.directoryOnly && !x.retired && !k.held.includes(x.id))) : [];
+   const pick = c ? "" : gid ? `<p class="gm-pick small"><span>${l(u[gid].name)} is not in your list.</span> <button class="btn sm ghost" type="button" data-gm-add="${l(gid)}:${l(it.l4 || "")}">Add it to my cards</button></p>` : `${it.l4 && same.length ? `<label class="gm-pick small">Which card is ••${l(it.l4)}? <select data-gm-l4="${l(it.l4)}"><option value="">Choose</option>${same.map((x => `<option value="${l(x.id)}">${l(x.name)}</option>`)).join("")}</select></label>` : ""}${cat.length ? `<label class="gm-pick small">${same.length && it.l4 ? "Or add it" : "Not in your list? Add it"}<select data-gm-addsel="${l(it.l4 || "")}"><option value="">Choose the card</option>${cat.map((x => `<option value="${l(x.id)}">${l(x.name)}</option>`)).join("")}</select></label>` : ""}`;
    const sd = gmDate(it.sd), ev = it.ev || {};
    const evl = Object.keys(lab).filter((x => ev[x])).map((x => `<li>${l(ev[x])}</li>`)).join("");
-   const evh = `<details class="gm-ev small"><summary>What was read</summary><p>From the ${l(it.bank)} email of ${sd ? l(Dn(sd)) : "recently"}${it.subj ? `: “${l(it.subj)}”` : ""}</p>${evl ? `<ul>${evl}</ul>` : ""}${it.chk ? `<p class="gm-err">Left out because it could not be right: ${it.chk.map((x => "min" === x ? "a minimum above the amount due" : "a due date far from the statement date")).join(", ")}. Check the bank's statement.</p>` : ""}</details>`;
-   return `<li class="gm-i"><div class="gm-n"><b>${l(c ? c.name : it.bank + " card")}</b>${it.l4 ? ` <span class="tag">••${l(it.l4)}</span>` : ""}${it.chk ? ' <span class="tag warn">Check this</span>' : ""}<small>${amt || "No amount in the email"}</small>${pick}${evh}</div><div class="gm-d">${dd ? `<b>${l(Dn(dd))}</b><small>${it.paid || 0 === it.total ? "due date" : n < 0 ? "was due" : 0 === n ? "due today" : "due in " + n + " day" + (1 === n ? "" : "s")}</small>` : "<small>No due date found</small>"}${st}</div></li>`;
+   const hist = (it.hist || []).slice(1).filter((h => h.due || null != h.total)).map((h => `${h.due ? l(Dn(gmDate(h.due))) : "Earlier"}: ${null != h.total ? s(h.total) : "amount not read"}${h.paid ? " · paid" : h.part ? " · part-paid" : ""}`));
+   const evh = it.pdfOnly ? `<p class="small gm-m">From the statement PDF${sd ? " of " + l(Dn(sd)) : ""}</p>` : `<details class="gm-ev small"><summary>What was read</summary><p>From the ${l(it.bank)} email of ${sd ? l(Dn(sd)) : "recently"}${it.subj ? `: “${l(it.subj)}”` : ""}</p>${evl ? `<ul>${evl}</ul>` : ""}${hist.length ? `<p>Earlier bills: ${hist.join("; ")}</p>` : ""}${it.chk ? `<p class="gm-err">Left out because it could not be right: ${it.chk.map((x => "min" === x ? "a minimum above the amount due" : "a due date far from the statement date")).join(", ")}. Check the bank's statement.</p>` : ""}</details>`;
+   return `<li class="gm-i"><div class="gm-n"><b>${l(c ? c.name : it.bank + " card")}</b>${it.l4 ? ` <span class="tag">••${l(it.l4)}</span>` : ""}${it.chk ? ' <span class="tag warn">Check this</span>' : ""}<small>${amt || "No amount in the email"}</small>${more.length ? `<small class="gm-m">${more.map(l).join(" · ")}</small>` : ""}${pick}${evh}</div><div class="gm-d">${dd ? `<b>${l(Dn(dd))}</b><small>${it.paid || 0 === it.total ? "due date" : n < 0 ? "was due" : 0 === n ? "due today" : "due in " + n + " day" + (1 === n ? "" : "s")}</small>` : "<small>No due date found</small>"}${st}</div></li>`;
   })).join("");
-  const at = gmDate((g.at || "").slice(0, 10));
-  return `<div class="gm" id="gmBox"><div class="between"><p class="gm-h"><b>From your Gmail</b></p><span class="small">${at ? "Read " + l(Dn(at)) : ""}${g.n ? ` · ${g.n} emails` : ""}</span></div>${cont}${rows ? `<ul class="gm-l">${rows}</ul>` : `<p class="small">No card statements found in the last 4 months${g.n ? ` (${g.n} emails checked)` : ""}.</p>`}${g.miss ? `<p class="small">${g.miss} statement email${1 === g.miss ? " has" : "s have"} the amounts only in the PDF, which the planner does not open.</p>` : ""}${g.errs ? `<p class="small">${g.errs} email${1 === g.errs ? "" : "s"} could not be opened after three tries. Read again to include ${1 === g.errs ? "it" : "them"}.</p>` : ""}<p class="small gm-acts">${setDue ? '<button class="linkbtn" type="button" data-gm-due>Use these due dates for reminders</button> · ' : ""}<button class="linkbtn" type="button" data-gm-go>Read again</button> · <button class="linkbtn" type="button" data-gm-forget>Remove from this browser</button></p>${err}</div>`;
+  const at = g && gmDate((g.at || "").slice(0, 10)), auto = 0 !== cn.auto;
+  const need = cn.need && auto ? `<p class="small gm-cont"><span>Today's update needs you to confirm with Google.</span> <button class="btn sm ghost" type="button" data-gm-go>Update from Gmail</button></p>` : "";
+  if (!g) return `<div class="gm" id="gmBox"><div class="between"><p class="gm-h"><b>From your statements</b></p></div><ul class="gm-l">${rows}</ul>${pdf}<p class="small gm-acts"><button class="linkbtn" type="button" data-gm-go>Also read from Gmail</button> · <button class="linkbtn" type="button" data-gm-forget>Remove from this browser</button></p>${err}</div>`;
+  return `<div class="gm" id="gmBox"><div class="between"><p class="gm-h"><b>From your Gmail</b></p><span class="small">${at ? "Updated " + l(Dn(at)) : ""}${g.n ? ` · ${g.n} emails` : ""}</span></div>${cont}${need}${rows ? `<ul class="gm-l">${rows}</ul>` : `<p class="small">No card statements found in the last 3 months${g.n ? ` (${g.n} emails checked)` : ""}.</p>`}${g.miss ? `<p class="small">${g.miss} statement email${1 === g.miss ? " has" : "s have"} the amounts only in the PDF${gmPend ? "; open them below" : ""}.</p>` : ""}${g.errs ? `<p class="small">${g.errs} email${1 === g.errs ? "" : "s"} could not be opened after three tries. Read again to include ${1 === g.errs ? "it" : "them"}.</p>` : ""}${pdf}<label class="small gm-auto"><input type="checkbox" data-gm-auto ${auto ? "checked" : ""}> Update once a day when I open the planner</label><p class="small gm-acts">${setDue ? '<button class="linkbtn" type="button" data-gm-due>Use these dates for reminders</button> · ' : ""}<button class="linkbtn" type="button" data-gm-go>Read again</button> · <button class="linkbtn" type="button" data-gm-forget>Remove from this browser</button></p>${err}</div>`;
+ }
+ // Statement PDFs: passwords asked here, typed into this browser only.
+ // Charges found in statements, with what avoids the ones that can be avoided.
+ const GM_CHL = { annual: "Annual fee", joining: "Joining fee", late: "Late payment fee", interest: "Interest (finance charges)", fuelsur: "Fuel surcharge", forex: "Forex markup", cash: "Cash withdrawal fee", overlimit: "Over-limit fee", emi: "EMI processing fee", redeem: "Points redemption fee", gst: "GST on charges", platform: "Platform or convenience fee", other: "Other bank charges" },
+  GM_TIP = { late: "Pay at least the minimum by the due date; set the due dates as reminders above.", interest: "Interest is charged when the full amount isn't paid. Paying the full amount stops it.", forex: "Abroad, a card with a low or zero forex markup saves this.", cash: "Cash from a credit card is charged a fee and interest from day one.", overlimit: "Keep spends under the limit, or ask the bank to turn over-limit off.", annual: "Check the card's fee waiver; some banks reverse the fee on request." };
+ // Spending from the statements read: by month, average a month by spend group, top places and charges.
+ function gmSpendData() {
+  if (!gmOn()) return null;
+  const sg = stGet(), cards = Object.keys(sg.cards).map((x => sg.cards[x])).filter((c => c.stmts.length));
+  if (!cards.length) return null;
+  const mon = {}, catAvg = {}, mer = {}, chg = {}, ok = [ 0, 0 ];
+  let nS = 0;
+  cards.forEach((c => {
+   const per = {};
+   c.stmts.forEach((st => {
+    nS++, st.rec && null != st.rec.ok && (ok[1]++, st.rec.ok && ok[0]++);
+    (st.txns || []).forEach((([d, t, a, cr, ct, cg]) => {
+     if (cg) { const x = chg[cg] = chg[cg] || { k: cg, amt: 0, rev: 0 }; return void (cr ? x.rev += a : x.amt += a); }
+     if (cr || !ct) return;
+     const m = d.slice(0, 7);
+     mon[m] = (mon[m] || 0) + a, per[ct] = (per[ct] || 0) + a;
+     const key = gmWords(t).filter((w => !/^\d+$/.test(w))).slice(0, 2).join(" ");
+     key && (mer[key] = mer[key] || { t: t.split(/\s+/).slice(0, 3).join(" "), a: 0, n: 0 }, mer[key].a += a, mer[key].n++);
+    }));
+   }));
+   for (const ct in per) catAvg[ct] = (catAvg[ct] || 0) + per[ct] / c.stmts.length;
+  }));
+  const held = cards.filter((c => gmCard({ bank: c.bank, l4: c.l4, cn: c.cn }, On()))).length;
+  return { cards: cards, held: held, nS: nS, mon: mon, catAvg: catAvg, mer: mer, chg: chg, ok: ok };
+ }
+ function stSpend() {
+  const D = gmSpendData();
+  if (!D) return "";
+  const months = Object.keys(D.mon).sort().slice(-4), mx = Math.max(1, ...months.map((m => D.mon[m])));
+  const mname = m => new Date(m + "-01T00:00:00").toLocaleDateString("en-IN", { month: "short", year: "numeric" });
+  const nm = id => (CATS.find((c => c.id === id)) || {}).name || id;
+  const cats = Object.keys(D.catAvg).filter((c => D.catAvg[c] >= 1)).sort(((a, b) => D.catAvg[b] - D.catAvg[a])).slice(0, 8);
+  const mers = Object.values(D.mer).sort(((a, b) => b.a - a.a)).slice(0, 5);
+  const ch = Object.values(D.chg).filter((x => x.amt > .5)).sort(((a, b) => b.amt - a.amt));
+  return `<section class="sheet st-sp" id="stSp" aria-labelledby="stSpT"><h2 class="h3" id="stSpT">From your card statements</h2><p class="sub">${D.nS} statement${1 === D.nS ? "" : "s"} from ${D.cards.length} card${1 === D.cards.length ? "" : "s"}. The first and last months can be part months.</p>
+  <div class="st-bars">${months.map((m => `<div class="st-bar"><span class="st-bm">${l(mname(m))}</span><span class="st-bt" aria-hidden="true"><i style="width:${(100 * D.mon[m] / mx).toFixed(1)}%"></i></span><b class="num">${s(D.mon[m])}</b></div>`)).join("")}</div>
+  ${cats.length ? `<table class="st-t"><caption class="small">A month, on average</caption><thead><tr><th scope="col">Spend</th><th scope="col">Statements</th><th scope="col">You entered</th></tr></thead><tbody>${cats.map((c => `<tr><th scope="row">${l(nm(c))}</th><td class="num">${s(D.catAvg[c])}</td><td class="num">${fe(c) > 0 ? s(fe(c)) : "–"}</td></tr>`)).join("")}</tbody></table>` : ""}
+  ${mers.length ? `<p class="small st-k"><b>Where most of it went</b></p><ul class="st-m small">${mers.map((m => `<li><span>${l(m.t)}</span><b class="num">${s(m.a)}</b>${m.n > 1 ? `<small>${m.n} times</small>` : ""}</li>`)).join("")}</ul>` : ""}
+  ${ch.length ? `<p class="small st-k"><b>Charges found</b></p><ul class="st-ch small">${ch.map((x => `<li><span>${l(GM_CHL[x.k] || x.k)}: <b class="num">${s(x.amt)}</b>${x.rev > .5 ? ` · ${s(x.rev)} reversed` : ""}</span>${GM_TIP[x.k] && x.amt - x.rev > .5 ? `<small>${l(GM_TIP[x.k])}</small>` : ""}</li>`)).join("")}</ul>` : '<p class="small st-k">No fees, interest or other bank charges in these statements.</p>'}
+  ${D.ok[1] ? `<p class="small">${D.ok[0] === D.ok[1] ? 1 === D.ok[1] ? "The statement adds up to the bank's own totals." : `All ${D.ok[1]} statements add up to the bank's own totals.` : `${D.ok[0]} of ${D.ok[1]} statements add up to the bank's own totals; the rest may have lines the planner could not read.`}</p>` : ""}
+  <p class="small gm-acts"><button class="btn sm ghost" type="button" data-gm-spend>Use these as my monthly spending</button></p><p class="small">Monthly spends only; travel, big buys and yearly bills stay as you entered them.${D.held < k.held.length ? ` Only cards with a statement read are counted (${D.held} of ${k.held.length}).` : ""}</p></section>`;
+ }
+ function gmUseSpend() {
+  const D = gmSpendData();
+  if (!D) return;
+  const prev = Object.assign({}, k.spend), ids = SPG[0][1].flatMap((g => g[1])), redo = () => { Ae.clear(), Me = "", Ee(), K.spends = K.cards = K.home = !0, S(), gmAll(); };
+  ids.forEach((id => { k.spend[id] = Math.round(D.catAvg[id] || 0); })), k.preset = null, redo(), track("stmt_spend");
+  vbToast("Monthly spending set from your statements", (() => { k.spend = prev, redo(); }));
+ }
+ // Points balances printed on statements, offered for My points.
+ function gmPtsSugg() {
+  if (!gmOn()) return "";
+  const F = gmFacts(), by = {};
+  for (const id in F) {
+   const f = F[id], c = u[id];
+   if (null == f.pts || !c || !CUR[c.cur]) continue;
+   const b = by[c.cur] = by[c.cur] || { v: 0, at: "", n: [] };
+   b.v += f.pts, (f.ptsAt || "") > b.at && (b.at = f.ptsAt), b.n.push(c.short);
+  }
+  const L2 = Object.keys(by).filter((cur => Math.round(+k.bal[cur] || 0) !== Math.round(by[cur].v)));
+  return L2.length ? `<div class="sheet gm-ptsug"><p class="small"><b>Balances on your statements</b></p>${L2.map((cur => `<p class="small">${l(CUR[cur].label)}: <b class="num">${o(by[cur].v)}</b>${by[cur].at ? ` on ${l(Dn(gmDate(by[cur].at)))}` : ""} (${l(by[cur].n.join(", "))}) <button class="linkbtn" type="button" data-gm-bal="${l(cur)}:${Math.round(by[cur].v)}">Use this balance</button></p>`)).join("")}</div>` : "";
+ }
+ // The network printed on the statement, offered next to "Network and variant".
+ function gmNetSugg(id) {
+  if (!gmOn()) return "";
+  const f = gmFacts()[id];
+  if (!f || !f.fam) return "";
+  const cur = cnetOf(id), fv = v => /^v/.test(v) ? "visa" : /^m/.test(v) ? "mc" : v, one = [ "rupay", "amex", "diners" ].includes(f.fam) ? f.fam : f.nv;
+  if (cur && fv(cur) === f.fam && (!f.nv || f.nv === cur)) return "";
+  return `<span class="small gm-net">Your statement shows ${l(f.nv ? ctyNets[f.nv] : GM_FAM[f.fam])}.${one ? ` <button class="linkbtn" type="button" data-gm-net="${l(id)}:${l(one)}">Use it</button>` : " Pick the variant printed on your card."}</span>`;
+ }
+ // A bill the Gmail read shows as paid, for the same due date.
+ function gmBill(id, due) {
+  const f = gmFacts()[id], it = f && f.it, d = it && gmDate(it.due);
+  return d && due && d.getFullYear() === due.getFullYear() && d.getMonth() === due.getMonth() && d.getDate() === due.getDate() ? it : null;
+ }
+ // A card found in Gmail joins the list (the person tapped Add), with its last 4 digits so its bills match from now on.
+ function gmAddCard(id, l4) {
+  if (!u[id] || u[id].directoryOnly) return;
+  /^\d{4}$/.test(l4 || "") && ((k.bills[id] = k.bills[id] || {}).l4 = l4);
+  k.held.includes(id) ? S() : ns(id), K.cards = K.spends = K.home = !0, gmAll();
+ }
+ // The Gmail box sits on My cards (18 Dec .9, Ankit: "move this section to cards section instead of travel").
+ function gmSec() {
+  return gmOn() ? `<section class="sheet gm-sec" aria-label="Your cards from Gmail">${gmBox()}</section>` : "";
+ }
+ function gmPdfBox() {
+  const sg = stGet(), nS = Object.keys(sg.cards).reduce(((t, c) => t + sg.cards[c].stmts.length), 0), saved = Object.keys(jget(GM_PW, {}));
+  if (gmPdfBusy) return `<div class="gm-pdf" aria-live="polite"><p class="small" id="gmPdfP"><b>${l(gmPdfBusy)}</b></p></div>`;
+  const msg = gmPdfMsg ? `<p class="small gm-pmsg" role="status">${l(gmPdfMsg)}</p>` : "";
+  const rem = `<label class="small gm-rem"><input type="checkbox" data-gm-rem> Remember on this device (locked with a key that never leaves this browser)</label>`;
+  let ask = "";
+  if (gmPend && gmTok) {
+   const banks = [ ...new Set(gmPend.list.map((p => p.bank))) ];
+   ask = `<p class="small"><b>${gmPend.list.length} statement PDF${1 === gmPend.list.length ? "" : "s"} found.</b> Banks lock them with a password. Type it to read the transactions, fees and points; it is used only in this browser and never sent anywhere.</p>${banks.map((b => `<label class="gm-pw small">${l(b)} statement password${gmPend.wrong[b] ? ' <span class="tag warn">Wrong, try again</span>' : ""}<input class="inp sm" type="password" autocomplete="off" spellcheck="false" data-gm-pw="${l(b)}" maxlength="40"></label>${gmPend.hints[b] ? `<p class="small gm-hint">${l(b)}'s email says: “${l(gmPend.hints[b])}”</p>` : ""}`)).join("")}${rem}<p class="gm-acts small"><button class="btn sm ghost" type="button" data-gm-open>Open statements</button> <button class="linkbtn" type="button" data-gm-skip>Not now</button></p>`;
+  } else if (gmFile) ask = `<p class="small"><b>${l(gmFile.name)}</b> needs its password.</p><label class="gm-pw small">Statement password<input class="inp sm" type="password" autocomplete="off" spellcheck="false" data-gm-fpw maxlength="40"></label>${rem}<p class="gm-acts small"><button class="btn sm ghost" type="button" data-gm-fopen>Open</button> <button class="linkbtn" type="button" data-gm-fx>Cancel</button></p>`;
+  return `<div class="gm-pdf">${ask}${msg}<p class="small gm-acts">${nS ? `${nS} statement${1 === nS ? "" : "s"} read, kept for 3 months · ` : ""}<label class="linkbtn gm-file">Add a statement PDF<input type="file" accept="application/pdf,.pdf" data-gm-file hidden></label>${saved.length ? ` · <button class="linkbtn" type="button" data-gm-pwx>Forget saved passwords (${l(saved.join(", "))})</button>` : ""}</p></div>`;
  }
  document.addEventListener("change", (ev => {
-  const sel = ev.target.closest && ev.target.closest("select[data-gm-l4]");
-  if (!sel || !sel.value) return;
-  // Linking a statement's last 4 digits to one of the person's cards (a fact about the card, not an amount).
-  (k.bills[sel.value] = k.bills[sel.value] || {}).l4 = sel.getAttribute("data-gm-l4"), S(), gmRe(1), vbToast("Linked. This card's bills will match from now on");
+  const t = ev.target;
+  if (t.closest && t.closest("select[data-gm-l4]")) {
+   if (!t.value) return;
+   // Linking a statement's last 4 digits to one of the person's cards (a fact about the card, not an amount).
+   return (k.bills[t.value] = k.bills[t.value] || {}).l4 = t.getAttribute("data-gm-l4"), S(), gmAll(), void vbToast("Linked. This card's bills will match from now on");
+  }
+  if (t.matches && t.matches("select[data-gm-addsel]")) return void (t.value && gmAddCard(t.value, t.getAttribute("data-gm-addsel")));
+  if (t.matches && t.matches("[data-gm-auto]")) return jput(GM_CONN, Object.assign(gmConn(), { auto: t.checked ? 1 : 0 })), void vbToast(t.checked ? "Your bills will update once a day" : "Daily update off");
+  if (t.matches && t.matches("[data-gm-file]") && t.files && t.files[0]) {
+   const f = t.files[0];
+   if (f.size > 15e6) return gmPdfMsg = "That file is too big for a card statement.", void gmRe();
+   f.arrayBuffer().then((b => { gmFile = { name: f.name.slice(0, 60), bytes: new Uint8Array(b) }, gmPdfMsg = "", gmFileRun("", !1); }));
+  }
  }));
  document.addEventListener("click", (ev => {
-  const b = ev.target.closest && ev.target.closest("[data-gm-go],[data-gm-forget],[data-gm-due]");
+  const b = ev.target.closest && ev.target.closest("[data-gm-go],[data-gm-forget],[data-gm-due],[data-gm-open],[data-gm-skip],[data-gm-fopen],[data-gm-fx],[data-gm-pwx],[data-gm-spend],[data-gm-bal],[data-gm-net],[data-gm-add]");
   if (!b) return;
-  if (b.hasAttribute("data-gm-go")) return gmErr = "", track("gmail_connect"), void gmLoad().then((G => G.auth(GCID))).catch((() => { gmErr = "Could not start. Check your connection and try again.", gmRe(); }));
-  if (b.hasAttribute("data-gm-forget")) return gmPut(null), gmProgPut(null), void gmRe();
+  if (b.hasAttribute("data-gm-go")) return gmErr = "", track("gmail_connect"), void gmLoad().then((G => G.auth(GCID, { hint: gmConn().e }))).catch((() => { gmErr = "Could not start. Check your connection and try again.", gmRe(); }));
+  if (b.hasAttribute("data-gm-forget")) return gmPut(null), gmProgPut(null), jput(GM_ST, null), jput(GM_CONN, null), pwForget(), gmDrop(), gmFile = null, gmPdfMsg = "", gmAll(), void vbToast("Removed from this browser");
+  if (b.hasAttribute("data-gm-open") || b.hasAttribute("data-gm-fopen")) {
+   const box = b.closest(".gm-pdf"), rem = !!(box && box.querySelector("[data-gm-rem]:checked"));
+   if (b.hasAttribute("data-gm-fopen")) { const p = box.querySelector("[data-gm-fpw]"), v = p ? p.value : ""; return p && (p.value = ""), void (v && gmFileRun(v, rem)); }
+   const typed = {};
+   box && box.querySelectorAll("[data-gm-pw]").forEach((p => { p.value && (typed[p.getAttribute("data-gm-pw")] = p.value), p.value = ""; }));
+   if (!Object.keys(typed).length || !gmPend) return;
+   const list = gmPend.list;
+   return gmPend = null, gmPdfMsg = "", void (rem ? Promise.all(Object.keys(typed).map((k => pwSave(k, typed[k])))) : Promise.resolve()).then((() => gmPdfRun(list, typed)));
+  }
+  if (b.hasAttribute("data-gm-skip")) return gmDrop(), gmPdfMsg = "", void gmRe();
+  if (b.hasAttribute("data-gm-fx")) return gmFile = null, gmPdfMsg = "", void gmRe();
+  if (b.hasAttribute("data-gm-pwx")) return pwForget(), gmRe(), void vbToast("Saved statement passwords forgotten");
+  if (b.hasAttribute("data-gm-spend")) return void gmUseSpend();
+  if (b.hasAttribute("data-gm-add")) return void gmAddCard(...b.getAttribute("data-gm-add").split(":"));
+  if (b.hasAttribute("data-gm-bal")) {
+   const [cur, v] = b.getAttribute("data-gm-bal").split(":"), prev = k.bal[cur];
+   return CUR[cur] && (k.bal[cur] = +v || 0, S(), gmAll(), vbToast(`${CUR[cur].label} set to ${o(+v || 0)}`, (() => { null == prev ? delete k.bal[cur] : k.bal[cur] = prev, S(), gmAll(); }))), void 0;
+  }
+  if (b.hasAttribute("data-gm-net")) {
+   const [id, v] = b.getAttribute("data-gm-net").split(":");
+   return u[id] && ctyNets[v] && (k.cnet = k.cnet || {}, k.cnet[id] = v, S(), K.country = !0, DUAL_NET.includes(id) && rpSync(1), gmAll(), vbToast(`${u[id].short}: ${ctyNets[v]}`)), void 0;
+  }
   const g = gmGet(), cs = On();
-  g && g.items.forEach((it => { const c = gmCard(it, cs), dd = gmDate(it.due); c && dd && ((k.bills[c.id] = k.bills[c.id] || {}).due = dd.getDate()); })), S(), Wn(), K.home = !0, gmRe(1), vbToast("Due dates set. Reminders will use them");
+  g && g.items.forEach((it => { const c = gmCard(it, cs), dd = gmDate(it.due), sd = gmDate(it.sd), bl = c && (k.bills[c.id] = k.bills[c.id] || {}); c && dd && (bl.due = dd.getDate()), c && sd && !bl.st && (bl.st = sd.getDate()); })), S(), Wn(), gmAll(), vbToast("Due dates set. Reminders will use them");
  }));
- setTimeout(gmBoot, 0);
+ setTimeout(gmBoot, 0), setTimeout(gmAuto, 400);
  function si() {
   const t = e("#trkrOut");
   if (!t) return;
@@ -7225,7 +7550,7 @@
    c: e,
    x: t
   }))))).slice(0, 6), x = ai.edit ? (k.vouch || []).find((e => e.id === ai.edit)) : null;
-  t.innerHTML = `${f}\n  ${moBox()}\n  <div class="sheet"><h2 class="h3">Card bills and dates</h2><p class="sub">Pick the statement and due day for each card (both are on your statement). Add the month the annual fee is charged to get a fee reminder; enter spend so far under <button class="linkbtn" type="button" data-go="pro" data-gosub="accelerate">More, Spending bonuses and fee waivers</button> to see how far you are from the waiver.</p>${gmBox()}\n    ${y || '<p class="empty">Add your cards on the Cards page, or add one below.</p>'}\n    <form class="xcard" id="xcardF" autocomplete="off"><label class="lbl" for="xcard-n">A card not in our list</label><div class="row"><input class="inp" id="xcard-n" maxlength="40" placeholder="e.g. Federal Scapia"><button class="btn sm ghost" type="submit">Add</button></div></form>\n    <p class="small" style="margin:12px 0 0">Only the last 4 digits, and only if you want them. Never the full card number. Bill dates and vouchers are saved only in this browser.</p>\n  </div>\n  <div class="sheet"><div class="between"><h2 class="h3">Vouchers, free nights and points</h2><span class="small">${(k.vouch || []).length} tracked</span></div>\n    <p class="sub">Track what you have and when it expires. No codes or PINs; keep those in the bank's app or email.</p>\n    <div class="seg" role="group" aria-label="Show" style="margin-top:12px">${[ [ "active", "Active" ], [ "soon", "Expiring soon" ], [ "used", "Used" ], [ "all", "All" ] ].map((([e, t]) => `<button type="button" data-v-f="${e}" aria-pressed="${g === e}">${t}</button>`)).join("")}</div>\n    ${$ ? `<ul class="vlist">${$}</ul>` : `<p class="empty">${(k.vouch || []).length ? "Nothing here." : "Nothing tracked yet. Add an item below, or paste your Excel sheet."}</p>`}\n    <details class="acc" ${x || !(k.vouch || []).length ? "open" : ""}><summary>${x ? "Edit item" : "Add an item"}</summary><div class="body">${function(e) {
+  t.innerHTML = `${f}\n  ${moBox()}\n  <div class="sheet"><h2 class="h3">Card bills and dates</h2><p class="sub">Pick the statement and due day for each card (both are on your statement). Add the month the annual fee is charged to get a fee reminder; enter spend so far under <button class="linkbtn" type="button" data-go="pro" data-gosub="accelerate">More, Spending bonuses and fee waivers</button> to see how far you are from the waiver.</p>${gmOn() ? '<p class="small gm-ptr">Bills, limits, points and statements read from Gmail are on <button class="linkbtn" type="button" data-go="cards">My cards</button>.</p>' : ""}\n    ${y || '<p class="empty">Add your cards on the Cards page, or add one below.</p>'}\n    <form class="xcard" id="xcardF" autocomplete="off"><label class="lbl" for="xcard-n">A card not in our list</label><div class="row"><input class="inp" id="xcard-n" maxlength="40" placeholder="e.g. Federal Scapia"><button class="btn sm ghost" type="submit">Add</button></div></form>\n    <p class="small" style="margin:12px 0 0">Only the last 4 digits, and only if you want them. Never the full card number. Bill dates and vouchers are saved only in this browser.</p>\n  </div>\n  <div class="sheet"><div class="between"><h2 class="h3">Vouchers, free nights and points</h2><span class="small">${(k.vouch || []).length} tracked</span></div>\n    <p class="sub">Track what you have and when it expires. No codes or PINs; keep those in the bank's app or email.</p>\n    <div class="seg" role="group" aria-label="Show" style="margin-top:12px">${[ [ "active", "Active" ], [ "soon", "Expiring soon" ], [ "used", "Used" ], [ "all", "All" ] ].map((([e, t]) => `<button type="button" data-v-f="${e}" aria-pressed="${g === e}">${t}</button>`)).join("")}</div>\n    ${$ ? `<ul class="vlist">${$}</ul>` : `<p class="empty">${(k.vouch || []).length ? "Nothing here." : "Nothing tracked yet. Add an item below, or paste your Excel sheet."}</p>`}\n    <details class="acc" ${x || !(k.vouch || []).length ? "open" : ""}><summary>${x ? "Edit item" : "Add an item"}</summary><div class="body">${function(e) {
    e = e || {
     card: "",
     item: "",

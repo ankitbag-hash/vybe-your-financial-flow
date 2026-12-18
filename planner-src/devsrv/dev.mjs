@@ -60,7 +60,7 @@ async function handle(req, body) {
   let f = u.pathname === "/creditcardplanner/" || u.pathname === "/creditcardplanner" || u.pathname === "/" ? "out/index.html" : null;
   if (u.pathname.startsWith("/creditcardplanner/") && !f) f = path.join("lovable/public", u.pathname);
   if (f && !fs.existsSync(f) && /\/creditcardplanner\/((card|best)\/[a-z0-9-]+|changes)$/.test(u.pathname)) f += ".html"; // like Netlify: /card/<id> serves <id>.html (OQ12)
-  if (f && fs.existsSync(f)) return new Response(fs.readFileSync(f), { headers: { ...(f.endsWith(".html") && process.env.CSP ? { "content-security-policy": fs.readFileSync("out/csp.txt", "utf8").trim() } : {}), "content-type": f.endsWith(".html") ? "text/html; charset=utf-8" : f.endsWith(".png") ? "image/png" : f.endsWith("manifest") ? "application/manifest+json" : "application/octet-stream" } });
+  if (f && fs.existsSync(f)) return new Response(fs.readFileSync(f), { headers: { ...(f.endsWith(".html") && process.env.CSP ? { "content-security-policy": fs.readFileSync("out/csp.txt", "utf8").trim() } : {}), "content-type": f.endsWith(".html") ? "text/html; charset=utf-8" : f.endsWith(".png") ? "image/png" : /\.m?js$/.test(f) ? "text/javascript; charset=utf-8" : f.endsWith(".json") ? "application/json" : f.endsWith("manifest") ? "application/manifest+json" : "application/octet-stream" } });
   return new Response("not found", { status: 404 });
 }
 http.createServer((req, res) => { let b = ""; req.on("data", (c) => b += c); req.on("end", async () => {

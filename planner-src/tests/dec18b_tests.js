@@ -13,7 +13,7 @@ const MSGS = {
   m4: msg('m4', 'Axis Bank <cc.statements@axisbank.com>', 'Your Axis Bank Credit Card statement', '<p>Your Axis Bank Credit Card XX1111 statement is attached as a password protected PDF.</p>', '2026-12-11'),
   m6: msg('m6', 'HDFC Bank <alerts@hdfcbank.net>', 'Important: your credit card statement due date', '<pre>' + ('*'.repeat(400) + '\n').repeat(5) + ' XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX end ' + 'x*'.repeat(3000) + ' ' + '-'.repeat(500) + '</pre>', '2026-12-01'),
   m7: msg('m7', 'Axis Bank <cc.statements@axisbank.com>', 'Axis Bank Credit Card Statement - December 2026', '<p>Card No. 4567XXXXXXXX9999</p><table><tr><td>Credit Limit</td><td>₹ 3,00,000</td></tr><tr><td>Total Payment Due</td><td>₹ 3,210.50</td></tr><tr><td>Minimum Payment Due</td><td>₹ 160.00</td></tr><tr><td>Payment Due Date</td><td>02/01/2027</td></tr></table>', '2026-12-08'),
-  m8: msg('m8', 'HDFC Bank <emailstatements.cards@hdfcbank.net>', 'Your Tata Neu Infinity HDFC Bank Credit Card Statement', '<p>Credit Card ending 4321</p><table><tr><td><b>Total Amount Due:</b> Rs 2,000.00</td></tr><tr><td><b>Minimum Amount Due:</b> Rs 100.00</td></tr><tr><td><b>Payment Due Date:</b> 28 Dec 2026</td></tr></table>', '2026-12-06'),
+  m8: msg('m8', 'HDFC Bank <emailstatements.cards@hdfcbank.net>', 'Your HDFC Bank Credit Card Statement', '<p>Credit Card ending 4321</p><table><tr><td><b>Total Amount Due:</b> Rs 2,000.00</td></tr><tr><td><b>Minimum Amount Due:</b> Rs 100.00</td></tr><tr><td><b>Payment Due Date:</b> 28 Dec 2026</td></tr></table>', '2026-12-06'),
   m5: msg('m5', 'HDFC Bank <estatement@hdfcbank.net>', 'Your savings account statement', '<p>Your savings account statement for November is attached.</p>', '2026-12-02')
 };
 (async () => {
@@ -74,7 +74,7 @@ const MSGS = {
       });
       await c.route('https://oauth2.googleapis.com/**', r => { seen.revoke = r.request().postData() || ''; return r.fulfill({ status: 200, body: '' }); });
       p.on('request', q => { if (q.url().startsWith(BASE) && /12,?345|8,?420/.test(q.postData() || '')) leaks.push(q.url()); });
-      await p.goto(P + '?gtest=1#track'); await p.waitForSelector('#gmBox [data-gm-go]', { timeout: 20000 });
+      await p.goto(P + '?gtest=1#cards'); await p.waitForSelector('#gmBox [data-gm-go]', { timeout: 20000 });
       const box = await p.$eval('#gmBox', e => e.textContent);
       ok('bills box offers "Read from Gmail" and says what happens to the data', /Read from Gmail/.test(box) && /Read-only/.test(box) && /not sent to VybeMoney/.test(box), box);
       await p.click('#gmBox [data-gm-go]');
@@ -110,16 +110,16 @@ const MSGS = {
       await c.route('https://accounts.google.com/**', r => { st = new URL(r.request().url()).searchParams.get('state'); return r.fulfill({ status: 200, contentType: 'text/html', body: '<p>Google</p>' }); });
       await c.route('https://gmail.googleapis.com/**', r => { const u = new URL(r.request().url()), m = /\/messages\/([^/?]+)/.exec(u.pathname); return r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(m ? MSGS[decodeURIComponent(m[1])] : { messages: Object.keys(MSGS).map(id => ({ id })) }) }); });
       await c.route('https://oauth2.googleapis.com/**', r => r.fulfill({ status: 200, body: '' }));
-      await p.goto(P + '?gmail=1#track'); await p.waitForSelector('#gmBox [data-gm-go]', { timeout: 20000 });
+      await p.goto(P + '?gmail=1#cards'); await p.waitForSelector('#gmBox [data-gm-go]', { timeout: 20000 });
       await p.click('#gmBox [data-gm-go]'); await p.waitForURL(/accounts\.google\.com/, { timeout: 15000 });
       const t2 = await c.newPage(); t2.on('pageerror', e => errs.push(e.message));
       await t2.goto(BASE + '/creditcardplanner/gauth.html#access_token=TT-synthetic&token_type=Bearer&expires_in=3599&state=' + st);
       await t2.waitForSelector('.gm-l .gm-i', { timeout: 25000 });
       ok('Google in a separate tab (installed app on a phone): the state still checks out and the read works', (await t2.$$('.gm-l .gm-i')).length === 4 && await t2.evaluate(() => !localStorage.getItem('vm_gtok') && !localStorage.getItem('vm_gstate')));
-      await p.goto(P + '#track'); await p.waitForSelector('#gmBox .gm-l', { timeout: 20000 });
+      await p.goto(P + '#cards'); await p.waitForSelector('#gmBox .gm-l', { timeout: 20000 });
       ok('the app window shows the result too', (await p.$$('.gm-l .gm-i')).length === 4);
       const t3 = await c.newPage(); await t3.goto(BASE + '/creditcardplanner/gauth.html#access_token=x&state=forged');
-      await t3.goto(P + '?gtest=1#track'); await t3.waitForSelector('#gmBox .gm-err', { timeout: 20000 });
+      await t3.goto(P + '?gtest=1#cards'); await t3.waitForSelector('#gmBox .gm-err', { timeout: 20000 });
       ok('a token with a state that was never issued is refused, with a code', /code: nostate|code: state/.test(await t3.$eval('#gmBox .gm-err', e => e.textContent)), await t3.$eval('#gmBox .gm-err', e => e.textContent));
       await c.close();
     }
@@ -134,12 +134,12 @@ const MSGS = {
         return r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(id ? MSGS[id] : { messages: Object.keys(MSGS).map(x => ({ id: x })) }) }).catch(() => {});
       });
       await c.route('https://oauth2.googleapis.com/**', r => r.fulfill({ status: 200, body: '' }));
-      await p.goto(P + '?gtest=1#track'); await p.waitForSelector('#gmBox [data-gm-go]', { timeout: 20000 });
+      await p.goto(P + '?gtest=1#cards'); await p.waitForSelector('#gmBox [data-gm-go]', { timeout: 20000 });
       await p.click('#gmBox [data-gm-go]');
       await p.waitForFunction(() => { try { return JSON.parse(localStorage.getItem('vm_gprog')).done >= 6; } catch (e) { return false; } }, null, { timeout: 25000 });
       await p.close(); slowMode = false;
       const p2 = await c.newPage(); p2.on('pageerror', e => errs.push(e.message));
-      await p2.goto(P + '?gtest=1#track'); await p2.waitForSelector('#gmBox .gm-cont', { timeout: 20000 });
+      await p2.goto(P + '?gtest=1#cards'); await p2.waitForSelector('#gmBox .gm-cont', { timeout: 20000 });
       const pausedTxt = await p2.$eval('#gmBox .gm-cont', e => e.textContent);
       await p2.click('#gmBox .gm-cont [data-gm-go]'); await p2.waitForSelector('.gm-l .gm-i', { timeout: 25000 });
       const twice = Object.keys(hits).filter(id => Object.keys(MSGS).indexOf(id) < 6 && hits[id] > 1);
@@ -151,7 +151,7 @@ const MSGS = {
       const [c, p] = await page(state());
       await c.route('https://accounts.google.com/**', r => { const u = new URL(r.request().url()); return r.fulfill({ status: 302, headers: { location: BASE + '/creditcardplanner/gauth.html#error=access_denied&state=' + u.searchParams.get('state') } }); });
       let hit = 0; await c.route('https://gmail.googleapis.com/**', r => { hit++; return r.abort(); });
-      await p.goto(P + '?gtest=1#track'); await p.waitForSelector('#gmBox [data-gm-go]', { timeout: 20000 });
+      await p.goto(P + '?gtest=1#cards'); await p.waitForSelector('#gmBox [data-gm-go]', { timeout: 20000 });
       await p.click('#gmBox [data-gm-go]'); await p.waitForSelector('#gmBox .gm-err', { timeout: 20000 });
       ok('declining at Google reads nothing and says so', !hit && /chose not to give access/.test(await p.$eval('#gmBox .gm-err', e => e.textContent)));
       await c.close();
@@ -159,9 +159,9 @@ const MSGS = {
     // 4. hidden until invited (testing mode at Google)
     {
       const [c, p] = await page(state());
-      await p.goto(P + '#track'); await p.waitForSelector('#xcardF', { timeout: 20000 });
+      await p.goto(P + '#cards'); await p.waitForSelector('#wStrip', { timeout: 20000 });
       const off = await p.evaluate(() => !document.querySelector('#gmBox'));
-      await p.goto(P + '?gmail=1#track'); await p.waitForSelector('#xcardF', { timeout: 20000 });
+      await p.goto(P + '?gmail=1#cards'); await p.waitForSelector('#wStrip', { timeout: 20000 });
       const on = await p.evaluate(() => /Early access/.test((document.querySelector('#gmBox') || {}).textContent || ''));
       ok('Gmail box hidden by default; ?gmail=1 shows it as early access', off && on, JSON.stringify({ off, on }));
       await c.close();
@@ -188,8 +188,8 @@ const MSGS = {
     ok('best index links the programme pages and the changes page', /for-avios/.test(ix) && /for-marriott-bonvoy/.test(ix) && /\/creditcardplanner\/changes/.test(ix));
     const ch = await p.goto(BASE + '/creditcardplanner/changes'); const ct = await p.evaluate(() => document.body.innerText);
     ok('changes page: dated, sourced, upcoming first', ch.status() === 200 && /Card and points changes/.test(ct) && /Coming up/.test(ct) && /Already in effect/.test(ct) && /Source:/.test(ct), ct.slice(0, 160));
-    const ga = await p.goto(BASE + '/creditcardplanner/gauth.html'); await p.waitForURL(/\/creditcardplanner\/(#track)?$/, { timeout: 15000 });
-    ok('gauth.html with no token goes straight back to the planner', ga.status() === 200 && /#track$/.test(p.url()), p.url());
+    const ga = await p.goto(BASE + '/creditcardplanner/gauth.html'); await p.waitForURL(/\/creditcardplanner\/(#cards)?$/, { timeout: 15000 });
+    ok('gauth.html with no token goes straight back to the planner (My cards)', ga.status() === 200 && /#cards$/.test(p.url()), p.url());
     await c.close();
   }
   ok('no page errors', !errs.length, errs.join(' | '));
