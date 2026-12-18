@@ -54,6 +54,8 @@ import { Route as AuthenticatedAskThreadIdRouteImport } from './routes/_authenti
 import { Route as ApiPublicAssistantRouteImport } from './routes/api/public/assistant'
 import { Route as ApiPublicDigestUnsubscribeRouteImport } from './routes/api/public/digest-unsubscribe'
 import { Route as ApiPublicFlightFaresRouteImport } from './routes/api/public/flight-fares'
+import { Route as ApiPublicPlannerCardsRouteImport } from './routes/api/public/planner-cards'
+import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
 import { Route as ApiPublicCardPlannerRuntimeRouteImport } from './routes/api/public/card-planner/runtime'
 import { Route as ApiPublicCardPlannerSearchRouteImport } from './routes/api/public/card-planner/search'
 import { Route as ApiPublicCardPlannerSessionRouteImport } from './routes/api/public/card-planner/session'
@@ -287,6 +289,16 @@ const ApiPublicFlightFaresRoute = ApiPublicFlightFaresRouteImport.update({
   path: '/api/public/flight-fares',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicPlannerCardsRoute = ApiPublicPlannerCardsRouteImport.update({
+  id: '/api/public/planner-cards',
+  path: '/api/public/planner-cards',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
+  id: '/api/public/version',
+  path: '/api/public/version',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicCardPlannerRuntimeRoute =
   ApiPublicCardPlannerRuntimeRouteImport.update({
     id: '/api/public/card-planner/runtime',
@@ -367,6 +379,8 @@ export interface FileRoutesByFullPath {
   '/api/public/assistant': typeof ApiPublicAssistantRoute
   '/api/public/digest-unsubscribe': typeof ApiPublicDigestUnsubscribeRoute
   '/api/public/flight-fares': typeof ApiPublicFlightFaresRoute
+  '/api/public/planner-cards': typeof ApiPublicPlannerCardsRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
   '/ask/': typeof AuthenticatedAskIndexRoute
   '/api/public/card-planner/runtime': typeof ApiPublicCardPlannerRuntimeRoute
   '/api/public/card-planner/search': typeof ApiPublicCardPlannerSearchRoute
@@ -419,6 +433,8 @@ export interface FileRoutesByTo {
   '/api/public/assistant': typeof ApiPublicAssistantRoute
   '/api/public/digest-unsubscribe': typeof ApiPublicDigestUnsubscribeRoute
   '/api/public/flight-fares': typeof ApiPublicFlightFaresRoute
+  '/api/public/planner-cards': typeof ApiPublicPlannerCardsRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
   '/ask': typeof AuthenticatedAskIndexRoute
   '/api/public/card-planner/runtime': typeof ApiPublicCardPlannerRuntimeRoute
   '/api/public/card-planner/search': typeof ApiPublicCardPlannerSearchRoute
@@ -473,6 +489,8 @@ export interface FileRoutesById {
   '/api/public/assistant': typeof ApiPublicAssistantRoute
   '/api/public/digest-unsubscribe': typeof ApiPublicDigestUnsubscribeRoute
   '/api/public/flight-fares': typeof ApiPublicFlightFaresRoute
+  '/api/public/planner-cards': typeof ApiPublicPlannerCardsRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
   '/_authenticated/ask/': typeof AuthenticatedAskIndexRoute
   '/api/public/card-planner/runtime': typeof ApiPublicCardPlannerRuntimeRoute
   '/api/public/card-planner/search': typeof ApiPublicCardPlannerSearchRoute
@@ -527,6 +545,8 @@ export interface FileRouteTypes {
     | '/api/public/assistant'
     | '/api/public/digest-unsubscribe'
     | '/api/public/flight-fares'
+    | '/api/public/planner-cards'
+    | '/api/public/version'
     | '/ask/'
     | '/api/public/card-planner/runtime'
     | '/api/public/card-planner/search'
@@ -579,6 +599,8 @@ export interface FileRouteTypes {
     | '/api/public/assistant'
     | '/api/public/digest-unsubscribe'
     | '/api/public/flight-fares'
+    | '/api/public/planner-cards'
+    | '/api/public/version'
     | '/ask'
     | '/api/public/card-planner/runtime'
     | '/api/public/card-planner/search'
@@ -632,6 +654,8 @@ export interface FileRouteTypes {
     | '/api/public/assistant'
     | '/api/public/digest-unsubscribe'
     | '/api/public/flight-fares'
+    | '/api/public/planner-cards'
+    | '/api/public/version'
     | '/_authenticated/ask/'
     | '/api/public/card-planner/runtime'
     | '/api/public/card-planner/search'
@@ -684,6 +708,8 @@ export interface RootRouteChildren {
   ApiPublicAssistantRoute: typeof ApiPublicAssistantRoute
   ApiPublicDigestUnsubscribeRoute: typeof ApiPublicDigestUnsubscribeRoute
   ApiPublicFlightFaresRoute: typeof ApiPublicFlightFaresRoute
+  ApiPublicPlannerCardsRoute: typeof ApiPublicPlannerCardsRoute
+  ApiPublicVersionRoute: typeof ApiPublicVersionRoute
   ApiPublicCardPlannerRuntimeRoute: typeof ApiPublicCardPlannerRuntimeRoute
   ApiPublicCardPlannerSearchRoute: typeof ApiPublicCardPlannerSearchRoute
   ApiPublicCardPlannerSessionRoute: typeof ApiPublicCardPlannerSessionRoute
@@ -1009,6 +1035,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicFlightFaresRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/planner-cards': {
+      id: '/api/public/planner-cards'
+      path: '/api/public/planner-cards'
+      fullPath: '/api/public/planner-cards'
+      preLoaderRoute: typeof ApiPublicPlannerCardsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/version': {
+      id: '/api/public/version'
+      path: '/api/public/version'
+      fullPath: '/api/public/version'
+      preLoaderRoute: typeof ApiPublicVersionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/card-planner/runtime': {
       id: '/api/public/card-planner/runtime'
       path: '/api/public/card-planner/runtime'
@@ -1112,6 +1152,8 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicAssistantRoute: ApiPublicAssistantRoute,
   ApiPublicDigestUnsubscribeRoute: ApiPublicDigestUnsubscribeRoute,
   ApiPublicFlightFaresRoute: ApiPublicFlightFaresRoute,
+  ApiPublicPlannerCardsRoute: ApiPublicPlannerCardsRoute,
+  ApiPublicVersionRoute: ApiPublicVersionRoute,
   ApiPublicCardPlannerRuntimeRoute: ApiPublicCardPlannerRuntimeRoute,
   ApiPublicCardPlannerSearchRoute: ApiPublicCardPlannerSearchRoute,
   ApiPublicCardPlannerSessionRoute: ApiPublicCardPlannerSessionRoute,

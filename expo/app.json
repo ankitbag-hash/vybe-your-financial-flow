@@ -1,13 +1,17 @@
 {
   "expo": {
-    "name": "Your Financial Vybe",
+    "name": "VybeMoney Cards",
     "slug": "pd37612c4226d45e4913b12f76c89a83d",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "scheme": "pd37612c4226d45e4913b12f76c89a83d",
-    "platforms": ["ios", "android", "web"],
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
     "ios": {
       "supportsTablet": false,
       "requireFullScreen": true,
@@ -24,7 +28,8 @@
       "expo-status-bar",
       "expo-web-browser",
       "expo-image",
-      "expo-font"
+      "expo-font",
+      "expo-secure-store"
     ],
     "android": {
       "package": "app.yourfinancialvybe.fb2s25"

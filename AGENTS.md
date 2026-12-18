@@ -20,6 +20,7 @@
 - Resolve assistant provider configuration inside the request handler and return the answering model ID, so Worker secrets load correctly and response timing can be attributed without logging chats.
 - Every new public table or function must state its grants explicitly; anon and authenticated never get TRUNCATE, TRIGGER or REFERENCES.
 - Standalone planner tracking uses its own external analytics script and public Measurement ID tag; preserve this tag across owner releases and allow Google hosts in both planner CSP definitions because React-root tracking never runs on this document.
+- The phone app lives in `expo/` and reaches data only through zod-declared operations under `src/routes/api/public/` (generated client `expo/lib/api.gen.ts`); the planner engine and earn-rate data never ship in the app bundle, because the owner does not want them copied.
 
 ## Read before changing anything (any AI tool or developer)
 

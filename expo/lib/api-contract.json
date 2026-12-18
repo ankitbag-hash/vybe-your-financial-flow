@@ -1,0 +1,87 @@
+{
+  "apiVersion": 1,
+  "unknownEnumValue": "__unknown__",
+  "operations": [
+    {
+      "name": "listPlannerCards",
+      "method": "GET",
+      "path": "/api/public/planner-cards",
+      "file": "src/routes/api/public/planner-cards.ts",
+      "public": true,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "dataVersion": {
+            "type": "string"
+          },
+          "cards": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "shortName": {
+                  "type": "string"
+                },
+                "bank": {
+                  "type": "string"
+                },
+                "yearlyFeeRupees": {
+                  "type": "number"
+                },
+                "imageUrl": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "shortName",
+                "bank",
+                "yearlyFeeRupees",
+                "imageUrl"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "dataVersion",
+          "cards"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "sources": {
+    "expo/lib/lovable-api-version.ts": "sha256:bbc28bb4d07a1e7199dd69f190bbfaac8cdd318c897aebaf1647153f5536ce16",
+    "src/emails/money-date-digest.tsx": "sha256:8f9f8eebf12c2dfc8db87273da691c03cc35246e46c45864541de6d77961c66d",
+    "src/integrations/supabase/client.server.ts": "sha256:f3b4c85383ade973fa5f5cb21e913beda4ac0d7205c536c53bc58e7f831dc580",
+    "src/lib/api-auth.server.ts": "sha256:d021271dc0a50f3a082f494753c2dd8256bb6a0cfd2b501dc6c5830a55d4ea14",
+    "src/lib/api-route.ts": "sha256:329612f84a59df70d8ffd91640bb35d99fb8adaab52d1a785ce5b2f804d4ad9c",
+    "src/lib/score-code.ts": "sha256:32199d30985c082992b7f434fe4715c1318b9edd7819af1a2458990ba8cefdac",
+    "src/lib/score-quiz.ts": "sha256:ccba0b4f1abbf1a8333e2ecbb267c9f481798b743c5c3559d45f7c4b9a31aea3",
+    "src/routes/api/public/assistant.ts": "sha256:519b577f0eb20acde0b470b3a8eb441e2904770d1009e8969e2ac2e7a2a7a927",
+    "src/routes/api/public/card-planner/runtime.ts": "sha256:c7b492d41645abd2bd2a1c98bde0d8485a77a7869599fb8ef96ac854632b9891",
+    "src/routes/api/public/card-planner/search.ts": "sha256:1ac0012b256b04b38de09e24fd6559f37cf386056b4cd561db4ec6ccb6e8fdac",
+    "src/routes/api/public/card-planner/session.ts": "sha256:308719d04eefd770d125375c2446199560c0a861284d0909db27cd90f83e1791",
+    "src/routes/api/public/card-planner/travel.ts": "sha256:82e4043dfacead095a5e4bf4fafec491f1ea828a9f3dfc2f91b448d056998f43",
+    "src/routes/api/public/digest-unsubscribe.ts": "sha256:7bcd8d790160a8d0e10073cfec3357ae010fc77e65ef15b743672693422faca0",
+    "src/routes/api/public/flight-fares.ts": "sha256:777ebdd290573193ee3f2fda4f2025616a30088f8d0d89c27c9088e374e90fc8",
+    "src/routes/api/public/hooks/monthly-digest.ts": "sha256:b4598c7ab1866766abcc25e450510b6848f6d42e415b06e8b22af04a6834a4f8",
+    "src/routes/api/public/og.$code.ts": "sha256:273fcbaa0281c5136476a04c7318598fc16d54937a4c2c9d68b48cdb9a32bc09",
+    "src/routes/api/public/planner-cards.ts": "sha256:e138ee4c5c3c20bbe697f2c1e508260ad973ca24e84eff569034da339a600f66",
+    "src/routes/api/public/version.ts": "sha256:a0e9680baf0700f6716d068920d21c470034b70aa4461ab38f1d02f25bf5c49b",
+    "src/server/assistant-handler.ts": "sha256:58c94fd081313332adfbb4f2291d71faea6801d6bf0aaca26e738caf33de8b4b",
+    "src/server/card-planner/dataset-seed.server.ts": "sha256:360dc311c9e1f168eef9c367cd7c33068ed26eb97c34e905ab3fe9f491d3d74b",
+    "src/server/card-planner/planner.server.ts": "sha256:cfd2f288feac674f951bd6867727293972289bcdc5459b4da775f75ce08f14d8"
+  }
+}
