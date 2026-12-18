@@ -13,7 +13,7 @@ npx terser ui.b.js -c -m -o out/ui.min.js
 npx terser split/boot.js -c -m -o out/boot.min.js
 python3 - <<'PY'
 import json,hashlib,os,datetime
-V='2026-12-18.4'
+V='2026-12-18.5'
 s=open('shell.html',encoding='utf8').read()
 boot=open('out/boot.min.js',encoding='utf8').read().strip()
 tags='<script id="core">/*CORE*/</script>\n<script>/*UI*/</script>'
@@ -49,6 +49,7 @@ cp lovable/src/server/card-planner/planner.server.ts server/planner.server.ts  #
 mkdir -p lovable/public/creditcardplanner/vendor
 cp split/static/account.js lovable/public/creditcardplanner/account.js
 cp split/static/pages.js lovable/public/creditcardplanner/pages.js
+cp split/static/gmail.js split/static/gauth.js split/static/gauth.html lovable/public/creditcardplanner/  # 18 Dec: Gmail read in the browser
 cp split/static/supabase.js lovable/public/creditcardplanner/vendor/supabase.js
 mkdir -p lovable/public/creditcardplanner/fonts && cp split/static/fonts/*.woff2 lovable/public/creditcardplanner/fonts/
 mkdir -p lovable/src/data && node split/gen_shortlist.js core.b.js split/shortlist.json lovable/src/data/credit-cards-shortlist.ts

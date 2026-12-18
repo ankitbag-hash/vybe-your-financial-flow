@@ -25,11 +25,22 @@ function Page() {
     <LegalPage
       kicker="Privacy"
       title="Privacy policy"
-      updated="12 December 2026"
+      updated="18 December 2026"
       intro={<p>VybeMoney (vybemoney.co.in) is a personal finance planner for India, including the credit card planner. This page says what we save, where it goes and what you can do about it. We never ask for bank logins, card numbers, PAN or Aadhaar, and we do not sell or share your data for marketing.</p>}
     >
       <LegalSection title="If you do not sign in">
         <p>Your plan, card planner, reminders and settings are saved in your browser's local storage on that device. They stay there until you clear them. We do not receive them, except for the features listed in the next section, which send only what they need to answer.</p>
+      </LegalSection>
+
+      <LegalSection title="Reading card emails from Gmail (optional, early access)">
+        <p>In the card planner's bill tracker you can choose "Read from Gmail". Your browser then asks Google for read-only access to your Gmail (the gmail.readonly permission) and, in your browser:</p>
+        <Ul>
+          <li>searches for statement and payment emails from card issuers from the last 3 months;</li>
+          <li>reads the amount due, minimum due, due date, payments and the card's last 4 digits from those emails;</li>
+          <li>keeps only those figures in your browser's local storage on that device, separate from the plan your account saves, until you choose "Remove from this browser" or clear your browser;</li>
+          <li>asks Google to cancel the access as soon as the read ends (access given this way lasts at most an hour in any case).</li>
+        </Ul>
+        <p>Your emails and the figures read from them are not sent to VybeMoney's servers, are not saved to your account, are not shared with anyone, and are not used for ads or to train AI models. Statement PDFs are not opened. You can also remove VybeMoney's access at any time in your Google Account's security settings. VybeMoney's use of information received from Google APIs follows the <a href="https://developers.google.com/terms/api-services-user-data-policy" className="underline text-sage" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
       </LegalSection>
 
       <LegalSection title="Features that send data to our servers">

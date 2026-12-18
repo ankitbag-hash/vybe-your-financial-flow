@@ -3357,6 +3357,19 @@
   const [vt, vc] = tpVerdict[V.v];
   return `<p class="small tp-val"><span class="tp-v ${vc}">${vt}</span> ${V.net >= 0 ? `Saves about <b>₹${o(Math.round(V.net))}</b>` : `Costs about <b>₹${o(Math.round(-V.net))}</b> more`} against the cheapest cash fare, after taxes: about <b>${tpRp(V.per)} a point</b>. Used the easy way (vouchers, the bank's travel portal or statement credit), the same points are worth about ${tpRp(V.ePer)} each, or ₹${o(Math.round(V.easy))} in all.${V.v === "weak" ? " The easy way is about as good here, so keep these points for a better trip." : ""} <span style="color:var(--ink-3)">Fare: ₹${o(V.f.rs)} a person one-way, cheapest on Google Flights for ${l(AW_FARE_DATE)}${V.f.near ? `, using ${l(awCity(V.f.at))} as a similar route` : ""}. Cheapest fares often exclude checked bags, so the real saving is usually higher.</span> ${tpConf(V.f.near ? "Low" : "Medium")}</p>`;
  }
+ // 18 Dec (Ankit: "add the features you suggested"): each programme's expiry, family pooling and who you can book for,
+ // from PROG_RULES (read on the programme's own site), plus links to check award seats and the route's cash fares.
+ const progRule = key => PROG_RULES.find((r => r.k === ("avios" === key ? "qatar" : key))) || null,
+  PROG_SITE = { airindia: "https://www.airindia.com/", krisflyer: "https://www.singaporeair.com/", qatar: "https://www.qatarairways.com/", avios: "https://www.qatarairways.com/", virgin: "https://www.virginatlantic.com/", asiamiles: "https://www.cathaypacific.com/", turkish: "https://www.turkishairlines.com/", aeroplan: "https://www.aircanada.com/", flyingblue: "https://www.flyingblue.com/", eva: "https://www.evaair.com/" },
+  prList = r => `<ul class="pr-l"><li><b>Expiry</b> ${l(r.e)}</li>${r.p ? `<li><b>Family</b> ${l(r.p)}</li>` : ""}${r.o ? `<li><b>Book for others</b> ${l(r.o)}</li>` : ""}</ul><p class="small pr-s">${r.s.map(((x, i) => `<a href="${l(x)}" target="_blank" rel="noopener noreferrer">${0 === i ? "Programme rules" : "More"}</a>`)).join(" · ")} · checked Dec 2026</p>`,
+  xfRules = X => {
+   const rs = PROG_RULES.filter((r => (X.partners || []).some((p => String(p.p).indexOf(r.m) >= 0))));
+   return rs.length ? `<details class="acc"><summary><span>Before you move: expiry and family rules</span></summary><div class="body"><p class="small" style="margin:0 0 8px">Points in an airline or hotel programme follow that programme's rules, not the bank's.</p>${rs.map((r => `<div class="pr"><p class="pr-n"><b>${l(r.n)}</b></p>${prList(r)}</div>`)).join("")}</div></details>` : "";
+  };
+ function tpExtra(c, p, T) {
+  const r = progRule(c.prog), site = PROG_SITE[c.prog], gf = "https://www.google.com/travel/flights?q=" + encodeURIComponent(`Flights from ${T.from} to ${p.to} ${T.ret ? "return" : "one way"}${"eco" === p.cab ? "" : " business class"}`);
+  return `<p class="small tp-chk">Check seats: ${site ? `<a href="${site}" target="_blank" rel="noopener noreferrer">award seats on ${l(site.replace(/^https:\/\/www\.|\/$/g, ""))}</a> · ` : ""}<a href="${gf}" target="_blank" rel="noopener noreferrer">this route on Google Flights</a></p>${r ? `<details class="pr-d"><summary>${l(r.n)}: expiry and family rules</summary>${prList(r)}</details>` : ""}`;
+ }
  function tpCard(p, open) {
   const c = p.op, P = AW_PROG[c.prog], T = k.tp, who = `${T.pax} ${1 === T.pax ? "traveller" : "travellers"}, ${T.ret ? "return" : "one-way"}`, h = p.ok || p.okTop ? tpHotel(p) : null, A = p.A, V = p.ok || p.okTop ? tpVal(p) : null;
   const mv = u => u.f.nat ? `<li>Use <b>${o(u.src)}</b> ${l(P[1])} you already hold.</li>` : u.f.how ? `<li>Move <b>${o(u.src)}</b> ${l(tpLab(u.f.cur))} points (${l(u.f.how)}), giving ${o(u.got)} ${l(P[1])}.</li>` : `<li>Move <b>${o(u.src)}</b> ${l(tpLab(u.f.cur))} points to ${l(u.f.pn || P[0])} (${u.f.a}:${u.f.b}), giving ${o(u.got)} ${l(P[1])}${u.f.ba ? ", then combine them into Qatar Privilege Club at avios.com" : ""}.</li>`;
@@ -3367,6 +3380,7 @@
   <p class="small tp-tax">Taxes and fees: about <b>${tpRs(p.tax)}</b> in cash in total ${tpConf(p.taxC)}${p.taxN ? ` <span style="color:var(--ink-3)">${l(p.taxN)}</span>` : ""}</p>
   ${p.ok || p.okTop ? tpValHtml(V, T) : ""}
   ${p.ok || p.okTop ? `<ol class="tp-s">${A.used.map(mv).join("")}${p.okTop ? `<li>Buy <b>${o(A.top.buy)}</b> Amex points for <b>₹${o(A.top.rs)}</b> (₹400 per 1,000), then move them too for ${o(A.top.got)} more ${l(P[1])}. <a href="${AW_BUYRULE.src}" target="_blank" rel="noopener noreferrer">Amex top-up</a></li>` : ""}<li>Book: ${l(c.how)} <a href="${c.src}" target="_blank" rel="noopener noreferrer">Source</a></li>${h ? tpHotelHtml(h) : ""}</ol>${A.used.some((u => u.f.how || u.f.ba)) ? '<p class="note small" style="margin-top:8px">This takes more than one transfer. Allow a few days for the points to arrive, use the same name on every account, and check any yearly transfer limit your bank sets before you start.</p>' : ""}` : `<p class="small" style="margin:8px 0 0">You're <b>${o(p.short)} ${l(P[1])}</b> short. Points from ${A.fs.map((f => l(tpLab(f.cur)))).join(" or ")} can fill the gap.</p>`}
+  ${p.ok || p.okTop ? tpExtra(c, p, T) : ""}
   <p class="small" style="margin:4px 0 0;color:var(--ink-3)">Points price ${tpConf(c.conf)}${c.note ? " · " + l(c.note) : ""}</p></details></li>`;
  }
  function tpBest(list, key) {
@@ -6723,7 +6737,7 @@
    const y = e.r.filter((([e]) => a.includes(e))).length;
    return `<details class="acc"><summary><span style="min-width:0">${l(e.t)}</span>${y ? `<span class="tag good" style="margin-left:auto">${y} for you</span>` : ""}</summary><div class="body"><ol class="small" style="margin:0;padding-left:20px;color:var(--ink-2)">${e.r.map((([e, t]) => `<li style="margin:4px 0">${l(t)} ${a.includes(e) ? '<span class="tag good">You can</span>' : ""}</li>`)).join("")}</ol>${e.avoid ? `<p class="small" style="margin:8px 0 0"><span class="neg">Avoid:</span> ${l(e.avoid)}</p>` : ""}</div></details>`;
   })).join("");
-  e("#xfOut").innerHTML = `\n  <div id="wantBox">${Sn()}</div>\n  ${pcBox()}\n  <div class="sheet">\n    <h2 class="h3">Best routes by goal</h2>\n    <p class="sub">Open a goal to see the routes, yours first marked.</p>\n    <div style="margin-top:8px">${f}</div>${qt(m.length - b.length, "goals (Qatar, Star Alliance business, Japan)")}\n  </div>\n  <div class="sheet">\n    <h2 class="h3">Transfer partners and ratios</h2>\n    <div class="chips" style="margin-top:12px" role="group" aria-label="Bank currency">${n}</div>\n    <dl class="kv wide" style="margin-top:16px"><dt>How to transfer</dt><dd>${l(s.how)}</dd><dt>Time to land</dt><dd>${l(s.time)}</dd><dt>Caps</dt><dd>${l(s.cap)}</dd><dt>Bank points expire</dt><dd>${l(s.expiry)}</dd></dl>\n    <details class="acc"><summary><span>All ${r.length} partners and ratios</span></summary><div class="body"><div class="tbl-wrap" tabindex="0"><table class="tbl"><thead><tr><th>Partner</th><th class="r">Ratio</th><th class="r">10,000 become</th></tr></thead><tbody>${d}</tbody></table></div>${qt(c, 1 === c ? "partner (airline transfers abroad)" : "partners (airline transfers abroad)")}</div></details>\n    <div class="grid-inp" style="margin-top:12px">\n      <div><label class="lbl" for="xf-amt">Points to move</label><div class="money"><span aria-hidden="true">#</span><input id="xf-amt" data-xf="amt" inputmode="numeric" value="${o(h)}"></div></div>\n      <div><label class="lbl" for="xf-p">Partner</label><select class="inp" id="xf-p" data-xf="partner">${s.partners.map(((e, t) => `<option value="${t}" ${t === p ? "selected" : ""}>${l(e.p)} (${wn(e)})</option>`)).join("")}</select></div>\n    </div>\n    <p class="note" id="xfRes">${kn(s, u, h)}</p>\n  </div>\n  <div class="sheet">\n    <h2 class="h3">Before you transfer</h2>\n    <ol class="small" style="margin:8px 0 0;padding-left:20px;color:var(--ink-2)">\n      <li style="margin:4px 0"><b>Find the seat or room first.</b> Transfers are one-way.</li>\n      <li style="margin:4px 0"><b>Look for a transfer bonus</b> on the airline or hotel's promotions page.</li>\n      <li style="margin:4px 0"><b>Use points that expire soonest.</b> Don't park Avios in Finnair: they expire after 18 months idle.</li>\n      <li style="margin:4px 0"><b>Check the caps.</b> Infinia moves up to 1.5 lakh points a month; Axis Group A is 1 lakh a year on Magnus, 2 lakh on Burgundy.</li>\n      <li style="margin:4px 0"><b>Move the exact amount, then book.</b> Most land in 1–3 days; Axis to KrisFlyer or JAL can take up to 10.</li>\n    </ol>\n    <details class="acc"><summary><span>When points expire</span></summary><div class="body"><div class="tbl-wrap" tabindex="0"><table class="tbl"><tbody>${EXPIRY.map((e => `<tr><td>${l(e[0])}</td><td class="small" style="color:var(--ink-2)">${l(e[1])}</td></tr>`)).join("")}</tbody></table></div><h3 class="h3" style="margin-top:12px">Miles about to expire?</h3><p class="small" style="margin:4px 0 0">Booking an award keeps the value even if your dates aren't fixed. Turkish lets you change the date or route of an award ticket within a year of issue for US$70 a change on international flights, far less than extending (US$20 per 1,000 miles, so US$600 for 30,000). EVA allows date changes on the same route, and its award tickets are valid a year from issue. Check the airline's current rules before you book.</p></div></details>\n  </div>\n  <div class="sheet"><h2 class="h3">Family and alliances</h2>${famBox()}${allyBox()}</div>`;
+  e("#xfOut").innerHTML = `\n  <div id="wantBox">${Sn()}</div>\n  ${pcBox()}\n  <div class="sheet">\n    <h2 class="h3">Best routes by goal</h2>\n    <p class="sub">Open a goal to see the routes, yours first marked.</p>\n    <div style="margin-top:8px">${f}</div>${qt(m.length - b.length, "goals (Qatar, Star Alliance business, Japan)")}\n  </div>\n  <div class="sheet">\n    <h2 class="h3">Transfer partners and ratios</h2>\n    <div class="chips" style="margin-top:12px" role="group" aria-label="Bank currency">${n}</div>\n    <dl class="kv wide" style="margin-top:16px"><dt>How to transfer</dt><dd>${l(s.how)}</dd><dt>Time to land</dt><dd>${l(s.time)}</dd><dt>Caps</dt><dd>${l(s.cap)}</dd><dt>Bank points expire</dt><dd>${l(s.expiry)}</dd></dl>\n    <details class="acc"><summary><span>All ${r.length} partners and ratios</span></summary><div class="body"><div class="tbl-wrap" tabindex="0"><table class="tbl"><thead><tr><th>Partner</th><th class="r">Ratio</th><th class="r">10,000 become</th></tr></thead><tbody>${d}</tbody></table></div>${qt(c, 1 === c ? "partner (airline transfers abroad)" : "partners (airline transfers abroad)")}</div></details>${xfRules(s)}\n    <div class="grid-inp" style="margin-top:12px">\n      <div><label class="lbl" for="xf-amt">Points to move</label><div class="money"><span aria-hidden="true">#</span><input id="xf-amt" data-xf="amt" inputmode="numeric" value="${o(h)}"></div></div>\n      <div><label class="lbl" for="xf-p">Partner</label><select class="inp" id="xf-p" data-xf="partner">${s.partners.map(((e, t) => `<option value="${t}" ${t === p ? "selected" : ""}>${l(e.p)} (${wn(e)})</option>`)).join("")}</select></div>\n    </div>\n    <p class="note" id="xfRes">${kn(s, u, h)}</p>\n  </div>\n  <div class="sheet">\n    <h2 class="h3">Before you transfer</h2>\n    <ol class="small" style="margin:8px 0 0;padding-left:20px;color:var(--ink-2)">\n      <li style="margin:4px 0"><b>Find the seat or room first.</b> Transfers are one-way.</li>\n      <li style="margin:4px 0"><b>Look for a transfer bonus</b> on the airline or hotel's promotions page.</li>\n      <li style="margin:4px 0"><b>Use points that expire soonest.</b> Don't park Avios in Finnair: they expire after 18 months idle.</li>\n      <li style="margin:4px 0"><b>Check the caps.</b> Infinia moves up to 1.5 lakh points a month; Axis Group A is 1 lakh a year on Magnus, 2 lakh on Burgundy.</li>\n      <li style="margin:4px 0"><b>Move the exact amount, then book.</b> Most land in 1–3 days; Axis to KrisFlyer or JAL can take up to 10.</li>\n    </ol>\n    <details class="acc"><summary><span>When points expire</span></summary><div class="body"><div class="tbl-wrap" tabindex="0"><table class="tbl"><tbody>${EXPIRY.map((e => `<tr><td>${l(e[0])}</td><td class="small" style="color:var(--ink-2)">${l(e[1])}</td></tr>`)).join("")}</tbody></table></div><h3 class="h3" style="margin-top:12px">Miles about to expire?</h3><p class="small" style="margin:4px 0 0">Booking an award keeps the value even if your dates aren't fixed. Turkish lets you change the date or route of an award ticket within a year of issue for US$70 a change on international flights, far less than extending (US$20 per 1,000 miles, so US$600 for 30,000). EVA allows date changes on the same route, and its award tickets are valid a year from issue. Check the airline's current rules before you book.</p></div></details>\n  </div>\n  <div class="sheet"><h2 class="h3">Family and alliances</h2>${famBox()}${allyBox()}</div>`;
  }
  function Mn(e) {
   const t = (REDEEM[e] || []).map((e => ({
@@ -7070,6 +7084,82 @@
   f: "active",
   edit: ""
  };
+ // 18 Dec (Ankit chose Gmail, read in the browser): amount due, minimum due and due date come from the person's own card
+ // statement emails, read here with read-only access that is handed back to Google as soon as the read ends. The result is
+ // kept in this browser only (vm_gbills), outside the planner data a signed-in account saves, and is never sent to VybeMoney.
+ // Hidden until the Google client ID is set (GCID); on the local dev server ?gtest=1 shows it for tests.
+ // Google project "VybeMoney Gmail" (created 18 Dec, testing mode): until Google verifies the app, only invited test accounts
+ // can sign in, so the box shows only after opening the planner once with ?gmail=1 (?gmail=0 hides it again). GM_PUBLIC = 1 after verification.
+ const GCID = "1095078797990-ijrthbg08u7dgevtounj8ugi4tva9j0f.apps.googleusercontent.com", GM_PUBLIC = 0, GM_KEY = "vm_gbills",
+  gmTest = () => /^(127\.0\.0\.1|localhost)$/.test(location.hostname) && /[?&]gtest=1/.test(location.search),
+  gmB = (() => { try { const q = new URLSearchParams(location.search).get("gmail"); "1" === q ? localStorage.setItem("vm_gbeta", "1") : "0" === q && localStorage.removeItem("vm_gbeta"); return "1" === localStorage.getItem("vm_gbeta"); } catch (x) { return !1; } })(),
+  gmOn = () => gmTest() || !!GCID && (!!GM_PUBLIC || gmB),
+  gmGet = () => { try { const v = JSON.parse(localStorage.getItem(GM_KEY) || "null"); return v && Array.isArray(v.items) ? v : null; } catch (x) { return null; } },
+  gmPut = v => { try { v ? localStorage.setItem(GM_KEY, JSON.stringify(v)) : localStorage.removeItem(GM_KEY); } catch (x) {} },
+  gmLoad = () => window.VMG ? Promise.resolve(window.VMG) : new Promise(((res, rej) => {
+   const sc = document.createElement("script");
+   sc.src = "/creditcardplanner/gmail.js?v=" + encodeURIComponent((document.querySelector('meta[name="vm-build"]') || {}).content || "1");
+   sc.onload = () => window.VMG ? res(window.VMG) : rej(new Error("load")); sc.onerror = () => rej(new Error("load"));
+   document.head.appendChild(sc);
+  })),
+  gmDate = d => { const x = d ? new Date(d + "T00:00:00") : null; return x && !isNaN(x) ? x : null; },
+  gmCard = (it, cs) => {
+   const byL4 = it.l4 && cs.find((c => (k.bills[c.id] || {}).l4 === it.l4));
+   if (byL4) return byL4;
+   const same = cs.filter((c => c.c && c.c.bank === it.bank));
+   return 1 === same.length ? same[0] : null;
+  };
+ let gmBusy = 0, gmErr = "";
+ function gmRe(all) {
+  try {
+   if (all && "travel" === tt && "track" === k.sub.travel) { const y = window.scrollY; return si(), void window.scrollTo(0, y); }
+   const el = document.getElementById("gmBox");
+   if (el) { const w = document.createElement("div"); w.innerHTML = gmBox(); el.replaceWith(...w.childNodes); }
+  } catch (x) {}
+ }
+ function gmRead(tok) {
+  gmBusy = 1, gmErr = "", gmRe();
+  let G = null;
+  gmLoad().then((g => (G = g).read(tok))).then((r => {
+   gmPut({ at: (new Date).toISOString(), items: r.items || [], n: r.n || 0, miss: r.miss || 0 }), track("gmail_read");
+  })).catch((x => {
+   gmErr = x && x.auth ? "Google did not let the planner read your emails. Try again, and tick the box that allows reading." : "Could not read your Gmail just now. Check your connection and try again.";
+  })).finally((() => { G && G.revoke(tok), gmBusy = 0, gmRe(); }));
+ }
+ function gmBoot() {
+  if (!gmOn()) return;
+  let t = null, er = "";
+  try {
+   const v = sessionStorage.getItem("vm_gtok");
+   er = sessionStorage.getItem("vm_gerr") || "", sessionStorage.removeItem("vm_gtok"), sessionStorage.removeItem("vm_gerr"), t = v && JSON.parse(v);
+  } catch (x) {}
+  er && (gmErr = "denied" === er ? "You chose not to give access, so nothing was read." : "Google sign-in did not finish, so nothing was read. Try again."), t && t.t && t.x > Date.now() ? gmRead(t.t) : er && setTimeout(gmRe, 600);
+ }
+ function gmBox() {
+  if (!gmOn()) return "";
+  const g = gmGet(), cs = On(), err = gmErr ? `<p class="small gm-err" role="alert">${l(gmErr)}</p>` : "";
+  if (gmBusy) return `<div class="gm" id="gmBox" aria-live="polite"><p class="gm-h"><b>Reading your Gmail…</b></p><p class="small">Looking for card statement and payment emails from the last 3 months.</p></div>`;
+  if (!g) return `<div class="gm" id="gmBox"><p class="gm-h"><b>Fill in amounts and due dates from Gmail</b></p><p class="small">Reads your card statement and payment emails, then shows what each card owes and when.</p><ul class="small gm-why"><li>Read-only. Access goes back to Google as soon as the read ends</li><li>Read in this browser: the emails and amounts are not sent to VybeMoney</li><li>Only emails from card issuers, last 3 months</li></ul><button class="btn sm ghost" type="button" data-gm-go>Read from Gmail</button>${GM_PUBLIC ? "" : '<p class="small gm-beta">Early access: works for invited Google accounts while Google reviews the app.</p>'}${err}</div>`;
+  let setDue = 0;
+  const rows = g.items.map((it => {
+   const c = gmCard(it, cs), dd = gmDate(it.due), n = dd ? Nn(dd) : null;
+   c && dd && (k.bills[c.id] || {}).due !== dd.getDate() && (setDue = 1);
+   const st = it.paid ? `<span class="tag good">Paid ${s(it.paid)}</span>` : it.part ? `<span class="tag warn">Paid ${s(it.part)} so far</span>` : 0 === it.total ? '<span class="tag good">Nothing due</span>' : "";
+   const amt = [ null != it.total && it.total > 0 ? "Amount due <b class=\"num\">" + s(it.total) + "</b>" : "", null != it.min && it.total !== 0 ? "minimum " + s(it.min) : "" ].filter(Boolean).join(" · ");
+   return `<li class="gm-i"><div class="gm-n"><b>${l(c ? c.name : it.bank + " card")}</b>${it.l4 ? ` <span class="tag">••${l(it.l4)}</span>` : ""}<small>${amt || "No amount in the email"}</small></div><div class="gm-d">${dd ? `<b>${l(Dn(dd))}</b><small>${it.paid || 0 === it.total ? "due date" : n < 0 ? "was due" : 0 === n ? "due today" : "due in " + n + " day" + (1 === n ? "" : "s")}</small>` : "<small>No due date found</small>"}${st}</div></li>`;
+  })).join("");
+  const at = gmDate((g.at || "").slice(0, 10));
+  return `<div class="gm" id="gmBox"><div class="between"><p class="gm-h"><b>From your Gmail</b></p><span class="small">${at ? "Read " + l(Dn(at)) : ""}</span></div>${rows ? `<ul class="gm-l">${rows}</ul>` : `<p class="small">No card statements found in the last 3 months${g.n ? ` (${g.n} emails checked)` : ""}.</p>`}${g.miss ? `<p class="small">${g.miss} statement email${1 === g.miss ? " has" : "s have"} the amounts only in the PDF, which the planner does not open.</p>` : ""}<p class="small gm-acts">${setDue ? '<button class="linkbtn" type="button" data-gm-due>Use these due dates for reminders</button> · ' : ""}<button class="linkbtn" type="button" data-gm-go>Read again</button> · <button class="linkbtn" type="button" data-gm-forget>Remove from this browser</button></p>${err}</div>`;
+ }
+ document.addEventListener("click", (ev => {
+  const b = ev.target.closest && ev.target.closest("[data-gm-go],[data-gm-forget],[data-gm-due]");
+  if (!b) return;
+  if (b.hasAttribute("data-gm-go")) return gmErr = "", track("gmail_connect"), void gmLoad().then((G => G.auth(GCID))).catch((() => { gmErr = "Could not start. Check your connection and try again.", gmRe(); }));
+  if (b.hasAttribute("data-gm-forget")) return gmPut(null), void gmRe();
+  const g = gmGet(), cs = On();
+  g && g.items.forEach((it => { const c = gmCard(it, cs), dd = gmDate(it.due); c && dd && ((k.bills[c.id] = k.bills[c.id] || {}).due = dd.getDate()); })), S(), Wn(), K.home = !0, gmRe(1), vbToast("Due dates set. Reminders will use them");
+ }));
+ setTimeout(gmBoot, 0);
  function si() {
   const t = e("#trkrOut");
   if (!t) return;
@@ -7095,7 +7185,7 @@
    c: e,
    x: t
   }))))).slice(0, 6), x = ai.edit ? (k.vouch || []).find((e => e.id === ai.edit)) : null;
-  t.innerHTML = `${f}\n  ${moBox()}\n  <div class="sheet"><h2 class="h3">Card bills and dates</h2><p class="sub">Pick the statement and due day for each card (both are on your statement). Add the month the annual fee is charged to get a fee reminder; enter spend so far under <button class="linkbtn" type="button" data-go="pro" data-gosub="accelerate">More, Spending bonuses and fee waivers</button> to see how far you are from the waiver.</p>\n    ${y || '<p class="empty">Add your cards on the Cards page, or add one below.</p>'}\n    <form class="xcard" id="xcardF" autocomplete="off"><label class="lbl" for="xcard-n">A card not in our list</label><div class="row"><input class="inp" id="xcard-n" maxlength="40" placeholder="e.g. Federal Scapia"><button class="btn sm ghost" type="submit">Add</button></div></form>\n    <p class="small" style="margin:12px 0 0">Only the last 4 digits, and only if you want them. Never the full card number. Bill dates and vouchers are saved only in this browser.</p>\n  </div>\n  <div class="sheet"><div class="between"><h2 class="h3">Vouchers, free nights and points</h2><span class="small">${(k.vouch || []).length} tracked</span></div>\n    <p class="sub">Track what you have and when it expires. No codes or PINs; keep those in the bank's app or email.</p>\n    <div class="seg" role="group" aria-label="Show" style="margin-top:12px">${[ [ "active", "Active" ], [ "soon", "Expiring soon" ], [ "used", "Used" ], [ "all", "All" ] ].map((([e, t]) => `<button type="button" data-v-f="${e}" aria-pressed="${g === e}">${t}</button>`)).join("")}</div>\n    ${$ ? `<ul class="vlist">${$}</ul>` : `<p class="empty">${(k.vouch || []).length ? "Nothing here." : "Nothing tracked yet. Add an item below, or paste your Excel sheet."}</p>`}\n    <details class="acc" ${x || !(k.vouch || []).length ? "open" : ""}><summary>${x ? "Edit item" : "Add an item"}</summary><div class="body">${function(e) {
+  t.innerHTML = `${f}\n  ${moBox()}\n  <div class="sheet"><h2 class="h3">Card bills and dates</h2><p class="sub">Pick the statement and due day for each card (both are on your statement). Add the month the annual fee is charged to get a fee reminder; enter spend so far under <button class="linkbtn" type="button" data-go="pro" data-gosub="accelerate">More, Spending bonuses and fee waivers</button> to see how far you are from the waiver.</p>${gmBox()}\n    ${y || '<p class="empty">Add your cards on the Cards page, or add one below.</p>'}\n    <form class="xcard" id="xcardF" autocomplete="off"><label class="lbl" for="xcard-n">A card not in our list</label><div class="row"><input class="inp" id="xcard-n" maxlength="40" placeholder="e.g. Federal Scapia"><button class="btn sm ghost" type="submit">Add</button></div></form>\n    <p class="small" style="margin:12px 0 0">Only the last 4 digits, and only if you want them. Never the full card number. Bill dates and vouchers are saved only in this browser.</p>\n  </div>\n  <div class="sheet"><div class="between"><h2 class="h3">Vouchers, free nights and points</h2><span class="small">${(k.vouch || []).length} tracked</span></div>\n    <p class="sub">Track what you have and when it expires. No codes or PINs; keep those in the bank's app or email.</p>\n    <div class="seg" role="group" aria-label="Show" style="margin-top:12px">${[ [ "active", "Active" ], [ "soon", "Expiring soon" ], [ "used", "Used" ], [ "all", "All" ] ].map((([e, t]) => `<button type="button" data-v-f="${e}" aria-pressed="${g === e}">${t}</button>`)).join("")}</div>\n    ${$ ? `<ul class="vlist">${$}</ul>` : `<p class="empty">${(k.vouch || []).length ? "Nothing here." : "Nothing tracked yet. Add an item below, or paste your Excel sheet."}</p>`}\n    <details class="acc" ${x || !(k.vouch || []).length ? "open" : ""}><summary>${x ? "Edit item" : "Add an item"}</summary><div class="body">${function(e) {
    e = e || {
     card: "",
     item: "",
@@ -9337,7 +9427,7 @@
     month: "short",
     year: "numeric"
    });
-   return `<div class="sheet"><h2 class="h3">What changed recently</h2><p class="sub">Dated changes that affect the numbers here, newest first. Upcoming ones are marked.</p><ul class="roles" style="margin-top:8px">${CHANGES.slice().sort(((e, t) => t.d.localeCompare(e.d))).map((a => `<li style="grid-template-columns:minmax(0,1fr)"><div><b>${l(t(a.d))} · ${l(a.bank)}</b> ${a.d > e ? '<span class="tag ink">Upcoming</span>' : ""}<div class="what">${l(a.t)} <a href="${l(a.src)}" target="_blank" rel="noopener">Source</a></div></div></li>`)).join("")}</ul></div>`;
+   return `<div class="sheet"><h2 class="h3">What changed recently</h2><p class="sub">Dated changes that affect the numbers here, newest first. Upcoming ones are marked. <a href="/creditcardplanner/changes" target="_blank" rel="noopener">All changes by date</a></p><ul class="roles" style="margin-top:8px">${CHANGES.slice().sort(((e, t) => t.d.localeCompare(e.d))).map((a => `<li style="grid-template-columns:minmax(0,1fr)"><div><b>${l(t(a.d))} · ${l(a.bank)}</b> ${a.d > e ? '<span class="tag ink">Upcoming</span>' : ""}<div class="what">${l(a.t)} <a href="${l(a.src)}" target="_blank" rel="noopener">Source</a></div></div></li>`)).join("")}</ul></div>`;
   }().replace(/^<div class="sheet"><h2 class="h3">What changed recently<\/h2>/, "<div>")}</details>`;
  }
  const co = [ [ "grocery", "Groceries", "grocery" ], [ "dining", "Dining and delivery", "dining" ], [ "online", "Online shopping", "online" ], [ "amazon", "Amazon", "amazon" ], [ "flipkart", "Flipkart", "flipkart" ], [ "flights", "Flights", "flights" ], [ "hotels", "Hotels", "hotels" ], [ "intl", "Spends abroad", "intl" ], [ "fuel", "Fuel", "fuel" ], [ "utilities", "Bills and utilities", "utilities" ], [ "education", "Education fees", "education" ], [ "insurance", "Insurance", "insurance" ], [ "jewel", "Jewellery and gold", "jewel" ], [ "upi", "UPI payments", "upi" ], [ "govt", "Tax and government", "govt" ], [ "rent", "Rent", "rent" ] ], po = [ [ "all", "All cards" ], [ "mine", "My cards" ], [ "ltf", "No annual fee" ], [ "low", "Fee under ₹1,000" ], [ "open", "Open to apply" ] ], uo = {

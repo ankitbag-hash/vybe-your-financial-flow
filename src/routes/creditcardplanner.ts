@@ -25,7 +25,7 @@ export const Route = createFileRoute("/creditcardplanner")({
           headers: {
             "content-type": "text/html; charset=utf-8",
             "content-security-policy":
-              `default-src 'self'; script-src 'self' blob: https://www.googletagmanager.com 'sha256-RrMH38GBkgWSMn1kZmlv41SWmZlSioKL/Tj+SPf0F3w=' 'sha256-N74olteMwydNTMpR4JfMHc3HF0fYEbtbU/oXlB1PkW4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://*.supabase.co${supabaseOrigin}; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'`,
+              `default-src 'self'; script-src 'self' blob: https://www.googletagmanager.com 'sha256-RrMH38GBkgWSMn1kZmlv41SWmZlSioKL/Tj+SPf0F3w=' 'sha256-N74olteMwydNTMpR4JfMHc3HF0fYEbtbU/oXlB1PkW4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://gmail.googleapis.com https://oauth2.googleapis.com https://*.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://*.supabase.co${supabaseOrigin}; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'`,
             "referrer-policy": "strict-origin-when-cross-origin",
             "x-content-type-options": "nosniff",
             "cache-control": "public, max-age=300, must-revalidate",

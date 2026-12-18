@@ -129,7 +129,20 @@ export const CARD_PAGE_PATHS: string[] = [
  "/creditcardplanner/best/singapore",
  "/creditcardplanner/best/uk",
  "/creditcardplanner/best/usa",
- "/creditcardplanner/best/"
+ "/creditcardplanner/best/for-krisflyer",
+ "/creditcardplanner/best/for-avios",
+ "/creditcardplanner/best/for-air-india",
+ "/creditcardplanner/best/for-marriott-bonvoy",
+ "/creditcardplanner/best/for-accor",
+ "/creditcardplanner/best/for-flying-blue",
+ "/creditcardplanner/best/for-turkish-miles",
+ "/creditcardplanner/best/for-aeroplan",
+ "/creditcardplanner/best/for-asia-miles",
+ "/creditcardplanner/best/for-etihad-guest",
+ "/creditcardplanner/best/for-united",
+ "/creditcardplanner/best/for-ihg",
+ "/creditcardplanner/best/",
+ "/creditcardplanner/changes"
 ];
 // Each page's card check date, for the sitemap's lastmod.
 export const CARD_PAGE_LASTMOD: Record<string, string> = {
@@ -260,6 +273,19 @@ export const CARD_PAGE_LASTMOD: Record<string, string> = {
  "/creditcardplanner/best/singapore": "2026-12-12",
  "/creditcardplanner/best/uk": "2026-12-12",
  "/creditcardplanner/best/usa": "2026-12-12",
+ "/creditcardplanner/best/for-krisflyer": "2026-12-12",
+ "/creditcardplanner/best/for-avios": "2026-12-12",
+ "/creditcardplanner/best/for-air-india": "2026-12-12",
+ "/creditcardplanner/best/for-marriott-bonvoy": "2026-12-12",
+ "/creditcardplanner/best/for-accor": "2026-12-12",
+ "/creditcardplanner/best/for-flying-blue": "2026-12-12",
+ "/creditcardplanner/best/for-turkish-miles": "2026-12-12",
+ "/creditcardplanner/best/for-aeroplan": "2026-12-12",
+ "/creditcardplanner/best/for-asia-miles": "2026-12-12",
+ "/creditcardplanner/best/for-etihad-guest": "2026-12-12",
+ "/creditcardplanner/best/for-united": "2026-12-12",
+ "/creditcardplanner/best/for-ihg": "2026-12-12",
  "/creditcardplanner/best/": "2026-12-12",
- "/creditcardplanner/card/": "2026-12-12"
+ "/creditcardplanner/changes": "2026-12-15",
+ "/creditcardplanner/card/": "2026-12-15"
 };

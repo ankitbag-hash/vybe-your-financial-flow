@@ -4,7 +4,7 @@
 const fs = require('fs'), path = require('path');
 const [, , srcFile, outDir] = process.argv;
 const src = fs.readFileSync(srcFile, 'utf8');
-const { ENG, CARDS, CATS, CUR, TG, REF, PRESETS, CHANGES, XFER, LOUNGES, LNG_CARD } = new Function('const VM_TODAY="' + new Date().toISOString().slice(0, 10) + '";' + src + ';return {ENG,CARDS,CATS,CUR,TG,REF,PRESETS,CHANGES,XFER,LOUNGES,LNG_CARD};')();
+const { ENG, CARDS, CATS, CUR, TG, REF, PRESETS, CHANGES, XFER, LOUNGES, LNG_CARD, PROG_RULES, AWARD_CHANGE } = new Function('const VM_TODAY="' + new Date().toISOString().slice(0, 10) + '";' + src + ';return {ENG,CARDS,CATS,CUR,TG,REF,PRESETS,CHANGES,XFER,LOUNGES,LNG_CARD,PROG_RULES,AWARD_CHANGE};')();
 // 13 Dec issue audit (11): dated bank changes that name this card (or name no card of its bank) are shown on its page,
 // each with its own source; where that source is not the bank's own site it says who reported it.
 const GENW = /^(card|credit|bank|select|the|signature|platinum|world)$/i;
@@ -270,9 +270,67 @@ ${banks.map(b => `<h2 id="bank-${slug(b)}">${esc(b)}</h2><ul class="grid">${list
     fs.writeFileSync(path.join(bDir, slug + '.html'), page(title + ' | VybeMoney', desc, url, body, ldFor(title, url, rows)));
     urls.push(url); lastmod[url] = checked;
   }
-  fs.writeFileSync(path.join(bDir, 'index.html'), page('Best credit card for each spend and trip | VybeMoney', 'Which credit card earns most on Swiggy, Amazon, IRCTC, fuel, bills and trips abroad, from the same data as the VybeMoney card planner.', BB, `<section class="hero"><nav><a href="/credit-cards">Best credit cards</a> · <a href="/creditcardplanner/">Card planner</a></nav><h1>Best credit card for…</h1><p class="bank">One brand or one trip at a time. For the best cards overall by how you spend, see <a href="/credit-cards">Best credit cards in India</a>.</p></section><ul class="list">${all.map(a => `<li><a href="${BB + a[0]}">${esc(a[1])}</a></li>`).join('')}</ul>${cta}`));
+  // 18 Dec (Ankit: "add the features you suggested"): best cards for one airline or hotel programme, ranked by the miles
+  // ₹10,000 of everyday in-store spending earns once moved at the bank's own ratio, with the programme's own rules below.
+  const PROGS = [
+    ['for-krisflyer', 'Singapore KrisFlyer miles', ['KrisFlyer'], 'miles'],
+    ['for-avios', 'Avios (Qatar Airways or British Airways)', ['Qatar Privilege', 'British Airways', 'Finnair'], 'Avios'],
+    ['for-air-india', 'Air India Maharaja points', ['Maharaja'], 'points'],
+    ['for-marriott-bonvoy', 'Marriott Bonvoy points', ['Marriott'], 'points'],
+    ['for-accor', 'ALL Accor points', ['Accor'], 'points'],
+    ['for-flying-blue', 'Air France-KLM Flying Blue miles', ['Flying Blue'], 'miles'],
+    ['for-turkish-miles', 'Turkish Miles&Smiles', ['Turkish'], 'miles'],
+    ['for-aeroplan', 'Air Canada Aeroplan points', ['Aeroplan'], 'points'],
+    ['for-asia-miles', 'Cathay Asia Miles', ['Asia Miles'], 'miles'],
+    ['for-etihad-guest', 'Etihad Guest miles', ['Etihad'], 'miles'],
+    ['for-united', 'United MileagePlus miles', ['United MileagePlus'], 'miles'],
+    ['for-ihg', 'IHG One Rewards points', ['IHG'], 'points']
+  ];
+  const ptsOn = c => { const s = Object.assign({}, st, { spend: Object.assign({}, zero, { offline: 1e4 }), oneOff: true, merchant: '__unlisted', portalOk: false }); const b = ENG.spendPlan(s, { offline: c.id }).by.offline; return b.lines.reduce((a, l) => a + (l.pts || 0), 0); };
+  const byId = Object.fromEntries(pool.map(c => [c.id, c]));
+  const progLinks = [];
+  for (const [slug, nm, ms, unit] of PROGS) {
+    const rows = [];
+    for (const X of Object.values(XFER || {})) for (const id of X.cards || []) {
+      const c = byId[id]; if (!c) continue;
+      const pts = ptsOn(c); if (!(pts > 0)) continue;
+      let best = null;
+      for (const p of X.partners || []) if (ms.some(m => String(p.p).indexOf(m) >= 0) && p.a > 0 && p.b > 0) { const mi = pts * p.b / p.a; if (!best || mi > best.mi) best = { mi, p }; }
+      if (best) rows.push({ c, pts, mi: best.mi, p: best.p, X });
+    }
+    const seen = new Set(), list = rows.sort((a, b) => b.mi - a.mi || (a.c.fee || 0) - (b.c.fee || 0)).filter(r => { const k = r.c.id + '|' + r.mi.toFixed(1); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 10);
+    if (list.length < 2) continue;
+    const rules = (PROG_RULES || []).filter(r => ms.some(m => r.m === m || String(r.n).indexOf(m) >= 0 || m.indexOf(r.m) >= 0));
+    const url = BB + slug, title = `Best credit card for ${nm} in India`;
+    const n0 = Math.round(list[0].mi).toLocaleString('en-IN');
+    const desc = `${list[0].c.name} earns the most ${nm}: about ${n0} ${unit} on ₹10,000 of everyday spending. The top ${list.length} cards, ratios and the programme's expiry rules.`;
+    const multi = ms.length > 1;
+    const tb = `<table><thead><tr><th>#</th><th>Card</th><th class="v">Bank points on ₹10,000</th><th class="v">Ratio</th><th class="v">${esc(unit.charAt(0).toUpperCase() + unit.slice(1))}</th></tr></thead><tbody>${list.map((r, i) => `<tr><td>${i + 1}</td><td><a href="${BASE + r.c.id}">${esc(r.c.name)}</a>${gl(r.c)}${multi ? `<br><span class="small">to ${esc(r.p.p)}</span>` : ''}${r.p.note ? `<br><span class="small">${esc(r.p.note)}</span>` : ''}</td><td class="v">${Math.round(r.pts).toLocaleString('en-IN')}</td><td class="v">${r.p.a}:${r.p.b}</td><td class="v"><b>${Math.round(r.mi).toLocaleString('en-IN')}</b></td></tr>`).join('')}</tbody></table>`;
+    const ru = rules.length ? `<h2>Before you move points</h2>${rules.map(r => `<h3>${esc(r.n)}</h3><ul><li><b>Expiry:</b> ${esc(r.e)}</li>${r.p ? `<li><b>Family:</b> ${esc(r.p)}</li>` : ''}${r.o ? `<li><b>Book for others:</b> ${esc(r.o)}</li>` : ''}</ul><p class="small">Source: ${r.s.map(u => `<a href="${esc(u)}" rel="nofollow noopener" target="_blank">${esc(u.replace(/^https:\/\/(www\.)?/, '').split('/')[0])}</a>`).join(', ')}, checked Dec 2026.</p>`).join('')}` : '';
+    const body = `<section class="hero">${nav(nm)}<h1>Best credit cards for ${esc(nm)}</h1></section><p>Ranked by the ${esc(unit)} that ₹10,000 of everyday in-store spending earns on each card, once its points are moved at the bank's transfer ratio. Category bonuses, monthly caps, fees and yearly transfer limits are left out here; the planner works those out for your own spending.</p>${tb}<p class="small">Ratios as listed by each bank. Banks change ratios and add caps often, so check the bank's page before you move points.</p>${ru}${cta}${more(slug)}`;
+    fs.writeFileSync(path.join(bDir, slug + '.html'), page(title + ' | VybeMoney', desc, url, body, ldFor(title, url, list)));
+    urls.push(url); lastmod[url] = checked; progLinks.push([slug, 'Best credit card for ' + nm]);
+  }
+  console.log('programme pages', progLinks.length);
+  fs.writeFileSync(path.join(bDir, 'index.html'), page('Best credit card for each spend and trip | VybeMoney', 'Which credit card earns most on Swiggy, Amazon, IRCTC, fuel, bills and trips abroad, from the same data as the VybeMoney card planner.', BB, `<section class="hero"><nav><a href="/credit-cards">Best credit cards</a> · <a href="/creditcardplanner/">Card planner</a></nav><h1>Best credit card for…</h1><p class="bank">One brand or one trip at a time. For the best cards overall by how you spend, see <a href="/credit-cards">Best credit cards in India</a>.</p></section><ul class="list">${all.map(a => `<li><a href="${BB + a[0]}">${esc(a[1])}</a></li>`).join('')}</ul>${progLinks.length ? `<h2>Best card for an airline or hotel programme</h2><ul class="list">${progLinks.map(a => `<li><a href="${BB + a[0]}">${esc(a[1])}</a></li>`).join('')}</ul>` : ''}<p><a href="/creditcardplanner/changes">Card and points changes, by date</a></p>${cta}`));
   urls.push(BB); lastmod[BB] = checked;
   console.log('best pages', all.length);
+})();
+// 18 Dec (Ankit: "add the features you suggested"): every dated card and points change the planner knows, one page, newest first,
+// each with its source. Upcoming changes first, so people can act before they happen.
+(() => {
+  const today = new Date(Date.now() + 198e5).toISOString().slice(0, 10), url = '/creditcardplanner/changes';
+  const extra = [{ d: '2026-05-04', bank: 'Flying Blue', t: 'Air France-KLM Flying Blue moved every member to one 24-month date for all miles; each eligible activity, such as a flight, pushes the whole balance out 24 months.', src: 'https://www.flyingblue.com/en/news/extend-your-flyingblue-miles' }];
+  const all = (CHANGES || []).concat(extra).filter(c => c && c.d && c.t);
+  const dt = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+  const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } };
+  const li = c => `<li><p><b>${esc(dt(c.d))}</b> · <span class="small">${esc(c.bank)}</span></p><p>${esc(c.t)}</p>${c.src ? `<p class="small">Source: <a href="${esc(c.src)}" rel="nofollow noopener" target="_blank">${esc(host(c.src))}</a></p>` : ''}</li>`;
+  const up = all.filter(c => c.d > today).sort((a, b) => a.d.localeCompare(b.d)), past = all.filter(c => c.d <= today).sort((a, b) => b.d.localeCompare(a.d));
+  const css = '<style>.chg{list-style:none;padding:0;margin:12px 0 0}.chg li{margin:0 0 12px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}.chg li p{margin:4px 0}</style>';
+  const body = `${css}<section class="hero"><nav><a href="/creditcardplanner/">Card planner</a> · <a href="/creditcardplanner/best/">Best card for…</a></nav><h1>Card and points changes</h1><p class="bank">Dated changes to Indian credit cards and points programmes, each with its source. ${all.length} changes.</p></section>${up.length ? `<h2>Coming up</h2><ul class="chg">${up.map(li).join('')}</ul>` : ''}${past.length ? `<h2>Already in effect</h2><ul class="chg">${past.map(li).join('')}</ul>` : ''}<p>The planner applies these to your own cards. <a href="/account">Sign in</a> to get a short monthly reminder email that has no figures in it.</p><a class="cta" href="/creditcardplanner/">Check your cards in the planner</a>`;
+  fs.writeFileSync(path.join(outDir, '..', 'changes.html'), page('Credit card and points changes in India, by date | VybeMoney', `${up.length} upcoming and ${past.length} recent changes to Indian credit cards and points programmes, newest first, each with its source.`, url, body, { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Card and points changes', url: SITE + url }));
+  urls.push(url); lastmod[url] = all.map(c => c.d).filter(d => d <= today).sort().pop() || today;
+  console.log('changes page', all.length);
 })();
 urls.unshift(BASE);
 const lm = Object.values(lastmod).sort(); if (lm.length) lastmod[BASE] = lm[lm.length - 1];
