@@ -51,3 +51,20 @@ export interface ListPlannerCardsOutput {
 export function listPlannerCards(): Promise<ListPlannerCardsOutput> {
   return api.get<ListPlannerCardsOutput>(`/api/public/planner-cards`);
 }
+
+export interface SetPlannerHeldCardsInput {
+  /**
+   * @maxItems 40
+   */
+  heldCardIds: string[];
+  savedAt: string;
+}
+export interface SetPlannerHeldCardsOutput {
+  hasPlan: boolean;
+  heldCardIds: string[];
+  hasSpends: boolean;
+  savedAt: string | null;
+}
+export function setPlannerHeldCards(input: SetPlannerHeldCardsInput): Promise<SetPlannerHeldCardsOutput> {
+  return api.put<SetPlannerHeldCardsOutput>(`/api/public/planner-plan`, input);
+}

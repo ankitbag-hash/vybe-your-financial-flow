@@ -16,6 +16,21 @@ export function hasSpends(data: unknown): boolean {
   return Object.values(spend as Record<string, unknown>).some((v) => typeof v === "number" && v > 0);
 }
 
+/** The saved list with the phone's cards in it. Entries the phone cannot know (not planner card ids) are kept. */
+export function withHeld(data: unknown, next: string[]): string[] {
+  const held = data && typeof data === "object" ? (data as Record<string, unknown>)["held"] : null;
+  const unknown = Array.isArray(held) ? held.filter((x) => !(typeof x === "string" && ID_RE.test(x))) : [];
+  return [...unknown, ...new Set(next)] as string[];
+}
+
+/** True when every id is a card in the planner's current card list. */
+export async function allPlannerCards(ids: string[]): Promise<boolean> {
+  const seed = await import("@/server/card-planner/dataset-seed.server");
+  const cards = (JSON.parse(seed.DATASET_SEED) as { data: { CARDS?: { id?: unknown }[] } }).data.CARDS ?? [];
+  const known = new Set(cards.map((c) => c.id));
+  return ids.every((id) => known.has(id));
+}
+
 type Lineup = { cardIds: string[]; yearlyValueRupees: number };
 export type BestCardsAnswer = { hasSpends: boolean; keepingYours: Lineup | null; startingFresh: Lineup | null };
 

@@ -16,9 +16,9 @@ import { space, useThemeColors } from "@/lib/theme";
 const PLAN_LINE = {
   loading: "Reading your saved plan…",
   failed: "Your saved plan could not be read. Check your connection and try again.",
-  none: "This account has no saved plan yet. Cards you add here stay on this phone.",
-  "no-spends": "The cards from your saved plan are in My cards.",
-  ready: "The cards from your saved plan are in My cards.",
+  none: "This account has no saved plan yet. Cards you add here stay on this phone until you start a plan on vybemoney.co.in.",
+  "no-spends": "My cards and your saved plan on vybemoney.co.in are kept in step.",
+  ready: "My cards and your saved plan on vybemoney.co.in are kept in step.",
   "signed-out": "",
 } as const;
 
@@ -26,7 +26,7 @@ export default function AccountScreen() {
   const c = useThemeColors();
   const insets = useSafeAreaInsets();
   const router = useRouter();
-  const { plan, email, retry } = useSavedPlan();
+  const { plan, email, saveFailed, retry } = useSavedPlan();
   const [mail, setMail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
@@ -119,8 +119,10 @@ export default function AccountScreen() {
           <View className="gap-item">
             <Text className="text-[15px] leading-[20px] text-muted-foreground">Signed in as</Text>
             <Text className="text-[22px] font-bold leading-[28px]">{email ?? "Your VybeMoney account"}</Text>
-            <Text className="pb-stack text-[17px] leading-[22px] text-muted-foreground">{PLAN_LINE[plan]}</Text>
-            {plan === "failed" ? (
+            <Text className="pb-stack text-[17px] leading-[22px] text-muted-foreground">
+              {saveFailed ? "Your latest card changes are on this phone but could not be saved to your account yet." : PLAN_LINE[plan]}
+            </Text>
+            {plan === "failed" || saveFailed ? (
               <Button onPress={retry} className="min-h-[52px]">
                 Try again
               </Button>
