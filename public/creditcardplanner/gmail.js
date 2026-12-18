@@ -136,6 +136,9 @@
     auth: function (cid) {
       var st = rnd();
       try { sessionStorage.setItem("vm_gstate", st); sessionStorage.setItem("vm_gret", location.pathname + location.search + "#track"); } catch (e) {}
+      // An installed app on a phone opens Google in a separate in-app tab that has its own sessionStorage, so the state is
+      // also kept in localStorage (shared with that tab) for up to 15 minutes. 18 Dec: Ankit's phone hit exactly this.
+      try { localStorage.setItem("vm_gstate", JSON.stringify({ s: st, t: Date.now() })); } catch (e) {}
       location.assign("https://accounts.google.com/o/oauth2/v2/auth?" + new URLSearchParams({
         client_id: cid, redirect_uri: location.origin + "/creditcardplanner/gauth.html", response_type: "token",
         scope: "https://www.googleapis.com/auth/gmail.readonly", state: st, include_granted_scopes: "false"

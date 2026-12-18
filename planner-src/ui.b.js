@@ -7127,14 +7127,23 @@
   })).finally((() => { G && G.revoke(tok), gmBusy = 0, gmRe(); }));
  }
  function gmBoot() {
-  if (!gmOn()) return;
-  let t = null, er = "";
+  if (!gmOn() || gmBusy) return;
+  // The token and any error come from gauth.html through localStorage (an installed app on a phone opens Google in a
+  // separate in-app tab), and are removed the moment they are read.
+  let t = null, er = null;
   try {
-   const v = sessionStorage.getItem("vm_gtok");
-   er = sessionStorage.getItem("vm_gerr") || "", sessionStorage.removeItem("vm_gtok"), sessionStorage.removeItem("vm_gerr"), t = v && JSON.parse(v);
+   t = JSON.parse(localStorage.getItem("vm_gtok") || "null"), er = JSON.parse(localStorage.getItem("vm_gerr") || "null");
+   localStorage.removeItem("vm_gtok"), localStorage.removeItem("vm_gerr");
   } catch (x) {}
-  er && (gmErr = "denied" === er ? "You chose not to give access, so nothing was read." : "Google sign-in did not finish, so nothing was read. Try again."), t && t.t && t.x > Date.now() ? gmRead(t.t) : er && setTimeout(gmRe, 600);
+  if (er && !(Date.now() - (er.t || 0) < 6e5)) er = null;
+  if (er) {
+   const c = String(er.c || "failed");
+   gmErr = "denied" === c ? "You chose not to give access, so nothing was read." : `Google sign-in did not finish, so nothing was read. Try again. (code: ${c})`, track("gmail_fail_" + c.replace(/[^a-z]/g, "").slice(0, 20));
+  }
+  t && t.t && t.x > Date.now() ? gmRead(t.t) : er && setTimeout(gmRe, 600);
  }
+ window.addEventListener("storage", (e => { e.key === GM_KEY ? gmRe() : "vm_gtok" === e.key && e.newValue && setTimeout(gmBoot, 1500); }));
+ document.addEventListener("visibilitychange", (() => { document.hidden || (gmBoot(), gmRe()); }));
  function gmBox() {
   if (!gmOn()) return "";
   const g = gmGet(), cs = On(), err = gmErr ? `<p class="small gm-err" role="alert">${l(gmErr)}</p>` : "";

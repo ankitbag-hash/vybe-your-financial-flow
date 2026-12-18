@@ -65,7 +65,7 @@ const MSGS = {
       ok('ICICI: amount due, minimum and due date', rows.some(t => /Amazon Pay/.test(t) && /Amount due ₹8,420/.test(t) && /minimum ₹430/.test(t) && /7 Jan/.test(t)), rows.join(' | '));
       ok('the PDF-only statement is counted, the savings statement ignored', /1 statement email has the amounts only in the PDF/.test(await p.$eval('#gmBox', e => e.textContent)));
       ok('Gmail reached only with the token; access handed back afterwards', seen.calls >= 6 && !seen.bad && /token=TT-synthetic/.test(seen.revoke), JSON.stringify(seen));
-      const store = await p.evaluate(() => ({ g: localStorage.getItem('vm_gbills') || '', k: localStorage.getItem('four-card-ledger.v1') || '', tok: sessionStorage.getItem('vm_gtok'), url: location.href }));
+      const store = await p.evaluate(() => ({ g: localStorage.getItem('vm_gbills') || '', k: localStorage.getItem('four-card-ledger.v1') || '', tok: sessionStorage.getItem('vm_gtok') || localStorage.getItem('vm_gtok') || localStorage.getItem('vm_gstate'), url: location.href }));
       ok('amounts kept in this browser apart from the planner data an account saves; token and address bar clean', /8420/.test(store.g) && !/8420|12345/.test(store.k) && !store.tok && !/access_token/.test(store.url), store.url);
       ok('nothing from the emails sent to VybeMoney', !leaks.length, leaks.join(' '));
       await p.click('#gmBox [data-gm-due]'); await p.waitForTimeout(500);
@@ -73,6 +73,26 @@ const MSGS = {
       ok('"Use these due dates for reminders" sets each card\'s due day', due.infinia.due === 5 && due.amazonpay.due === 7 && due.infinia.l4 === '1234', JSON.stringify(due));
       await p.click('#gmBox [data-gm-forget]'); await p.waitForTimeout(300);
       ok('"Remove from this browser" clears the amounts', await p.evaluate(() => !localStorage.getItem('vm_gbills') && !!document.querySelector('#gmBox [data-gm-go]')));
+      await c.close();
+    }
+    // 2b. phone app: Google opens in a separate in-app tab (own sessionStorage, shared localStorage)
+    {
+      const [c, p] = await page(state());
+      let st = null;
+      await c.route('https://accounts.google.com/**', r => { st = new URL(r.request().url()).searchParams.get('state'); return r.fulfill({ status: 200, contentType: 'text/html', body: '<p>Google</p>' }); });
+      await c.route('https://gmail.googleapis.com/**', r => { const u = new URL(r.request().url()), m = /\/messages\/([^/?]+)/.exec(u.pathname); return r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(m ? MSGS[decodeURIComponent(m[1])] : { messages: Object.keys(MSGS).map(id => ({ id })) }) }); });
+      await c.route('https://oauth2.googleapis.com/**', r => r.fulfill({ status: 200, body: '' }));
+      await p.goto(P + '?gmail=1#track'); await p.waitForSelector('#gmBox [data-gm-go]', { timeout: 20000 });
+      await p.click('#gmBox [data-gm-go]'); await p.waitForURL(/accounts\.google\.com/, { timeout: 15000 });
+      const t2 = await c.newPage(); t2.on('pageerror', e => errs.push(e.message));
+      await t2.goto(BASE + '/creditcardplanner/gauth.html#access_token=TT-synthetic&token_type=Bearer&expires_in=3599&state=' + st);
+      await t2.waitForSelector('.gm-l .gm-i', { timeout: 25000 });
+      ok('Google in a separate tab (installed app on a phone): the state still checks out and the read works', (await t2.$$('.gm-l .gm-i')).length === 2 && await t2.evaluate(() => !localStorage.getItem('vm_gtok') && !localStorage.getItem('vm_gstate')));
+      await p.goto(P + '#track'); await p.waitForSelector('#gmBox .gm-l', { timeout: 20000 });
+      ok('the app window shows the result too', (await p.$$('.gm-l .gm-i')).length === 2);
+      const t3 = await c.newPage(); await t3.goto(BASE + '/creditcardplanner/gauth.html#access_token=x&state=forged');
+      await t3.goto(P + '?gtest=1#track'); await t3.waitForSelector('#gmBox .gm-err', { timeout: 20000 });
+      ok('a token with a state that was never issued is refused, with a code', /code: nostate|code: state/.test(await t3.$eval('#gmBox .gm-err', e => e.textContent)), await t3.$eval('#gmBox .gm-err', e => e.textContent));
       await c.close();
     }
     // 3. declining at Google
