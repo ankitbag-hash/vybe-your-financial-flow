@@ -63,11 +63,11 @@ async function gmailMock(c, seen, list) {
     const inf = rows.find(t => /Infinia/.test(t)) || '';
     ok('3 months kept: the bill shown plus the earlier one; an email older than 3 months is dropped', /Amount due ₹12,346/.test(inf) && /Earlier bills: 5 Dec: ₹9,500/.test(inf) && !/5,000/.test(inf), inf);
     ok('a card named in the email that is not in the list is offered: "Add it to my cards"', /HDFC Marriott Bonvoy is not in your list/.test(box) && !!(await p.$('[data-gm-add^="marriott:7777"]')), box);
-    ok('statement PDF found: asks for the HDFC password, with the bank\'s own hint, and keeps Google access open meanwhile', /1 statement PDF found/.test(box) && /HDFC statement password/.test(box) && /HDFC's email says: “To open the attached statement PDF, the password is the first four letters/.test(box) && !seen.revoke, box);
-    await p.fill('[data-gm-pw="HDFC"]', 'WRONG123'); await p.click('[data-gm-open]');
+    ok('statement PDF found: asks for the HDFC password, with the bank\'s own hint, and keeps Google access open meanwhile', /1 statement PDF found/.test(box) && /Infinia[^·]*••1234 statement password/.test(box) && /HDFC's email says: “To open the attached statement PDF, the password is the first four letters/.test(box) && !seen.revoke, box);
+    await p.fill('[data-gm-pw="HDFC|1234"]', 'WRONG123'); await p.click('[data-gm-open]');
     await p.waitForFunction(() => /Wrong, try again/.test((document.querySelector('#gmBox') || {}).textContent || ''), null, { timeout: 20000 });
     ok('a wrong password says so and asks again', true);
-    await p.fill('[data-gm-pw="HDFC"]', 'SYNT0101'); await p.check('[data-gm-rem]'); await p.click('[data-gm-open]');
+    await p.fill('[data-gm-pw="HDFC|1234"]', 'SYNT0101'); await p.check('[data-gm-rem]'); await p.click('[data-gm-open]');
     await p.waitForFunction(() => /1 statement opened/.test((document.querySelector('#gmBox') || {}).textContent || ''), null, { timeout: 25000 });
     await p.waitForTimeout(600);
     const L = await ls(p), st = JSON.parse(L.vm_gstmt || '{}'), card = st.cards && st.cards['HDFC|1234'];

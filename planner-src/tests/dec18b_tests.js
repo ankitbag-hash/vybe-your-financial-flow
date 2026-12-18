@@ -81,7 +81,7 @@ const MSGS = {
       await p.waitForSelector('.gm-l .gm-i', { timeout: 25000 }); await p.waitForTimeout(400);
       ok('Google is asked for read-only Gmail only, coming back to gauth.html, with a state check', seen.auth && seen.auth.scope === 'https://www.googleapis.com/auth/gmail.readonly' && seen.auth.response_type === 'token' && /\/creditcardplanner\/gauth\.html$/.test(seen.auth.redirect_uri) && (seen.auth.state || '').length >= 32 && /apps\.googleusercontent\.com$/.test(seen.auth.client_id), JSON.stringify(seen.auth));
       const rows = await p.$$eval('.gm-l .gm-i', a => a.map(e => e.textContent.replace(/\s+/g, ' ').trim()));
-      ok('every card statement found; matched by last 4 digits or by the only card from that bank', rows.length === 4 && rows.some(t => /Infinia/.test(t) && /••1234/.test(t)) && rows.some(t => /Amazon Pay/.test(t) && /••5678/.test(t)) && rows.some(t => /^Axis card/.test(t) && /••9999/.test(t) && /Amount due ₹3,211/.test(t) && /2 Jan/.test(t)), JSON.stringify(rows));
+      ok('every card statement found; matched by last 4 digits or by the only card from that bank', rows.length === 5 && rows.some(t => /Infinia/.test(t) && /••1234/.test(t)) && rows.some(t => /Amazon Pay/.test(t) && /••5678/.test(t)) && rows.some(t => /^Axis card/.test(t) && /••9999/.test(t) && /Amount due ₹3,211/.test(t) && /2 Jan/.test(t)), JSON.stringify(rows));
       const pk = await p.$$eval('select[data-gm-l4] option', a => a.map(o => o.textContent));
       ok('two cards from one bank: asks which card ••4321 is, offering only the card not yet linked', pk.join('|') === 'Choose|Tata Neu Infinity HDFC', pk.join('|'));
       const evt = await p.$$eval('.gm-l .gm-i', a => (a.find(e => /••1234/.test(e.textContent)) || a[0]).querySelector('.gm-ev').textContent);
@@ -91,7 +91,7 @@ const MSGS = {
       ok('choosing the card links its digits and the bill moves to it', rows2.some(t => /Tata Neu Infinity HDFC/.test(t) && /••4321/.test(t) && /Amount due ₹2,000/.test(t) && /28 Dec/.test(t)) && await p.evaluate(() => JSON.parse(localStorage.getItem('four-card-ledger.v1')).bills.tataneu.l4 === '4321'), rows2.join(' | '));
       ok('HDFC: the payment email marks the bill paid', rows.some(t => /Infinia/.test(t) && /Paid ₹12,346/.test(t) && /5 Jan/.test(t)), rows.join(' | '));
       ok('ICICI: amount due, minimum and due date', rows.some(t => /Amazon Pay/.test(t) && /Amount due ₹8,420/.test(t) && /minimum ₹430/.test(t) && /7 Jan/.test(t)), rows.join(' | '));
-      ok('the PDF-only statements are counted, the savings statement ignored', /2 statement emails have the amounts only in the PDF/.test(await p.$eval('#gmBox', e => e.textContent)));
+      ok('a card whose statement email has the amounts only in the PDF still gets its row (.11); the savings statement is ignored', rows.some(t => /^Axis card ••1111 ?Amounts are in the statement PDF/.test(t)) && !rows.some(t => /savings/i.test(t)), rows.join(' | '));
       ok('Gmail reached only with the token; access handed back afterwards', seen.calls >= 9 && !seen.bad && /token=TT-synthetic/.test(seen.revoke), JSON.stringify(seen));
       const store = await p.evaluate(() => ({ g: localStorage.getItem('vm_gbills') || '', k: localStorage.getItem('four-card-ledger.v1') || '', tok: sessionStorage.getItem('vm_gtok') || localStorage.getItem('vm_gtok') || localStorage.getItem('vm_gstate'), url: location.href }));
       ok('amounts kept in this browser apart from the planner data an account saves; token and address bar clean', /8420/.test(store.g) && !/8420|12345/.test(store.k) && !store.tok && !/access_token/.test(store.url), store.url);
@@ -115,9 +115,9 @@ const MSGS = {
       const t2 = await c.newPage(); t2.on('pageerror', e => errs.push(e.message));
       await t2.goto(BASE + '/creditcardplanner/gauth.html#access_token=TT-synthetic&token_type=Bearer&expires_in=3599&state=' + st);
       await t2.waitForSelector('.gm-l .gm-i', { timeout: 25000 });
-      ok('Google in a separate tab (installed app on a phone): the state still checks out and the read works', (await t2.$$('.gm-l .gm-i')).length === 4 && await t2.evaluate(() => !localStorage.getItem('vm_gtok') && !localStorage.getItem('vm_gstate')));
+      ok('Google in a separate tab (installed app on a phone): the state still checks out and the read works', (await t2.$$('.gm-l .gm-i')).length === 5 && await t2.evaluate(() => !localStorage.getItem('vm_gtok') && !localStorage.getItem('vm_gstate')));
       await p.goto(P + '#cards'); await p.waitForSelector('#gmBox .gm-l', { timeout: 20000 });
-      ok('the app window shows the result too', (await p.$$('.gm-l .gm-i')).length === 4);
+      ok('the app window shows the result too', (await p.$$('.gm-l .gm-i')).length === 5);
       const t3 = await c.newPage(); await t3.goto(BASE + '/creditcardplanner/gauth.html#access_token=x&state=forged');
       await t3.goto(P + '?gtest=1#cards'); await t3.waitForSelector('#gmBox .gm-err', { timeout: 20000 });
       ok('a token with a state that was never issued is refused, with a code', /code: nostate|code: state/.test(await t3.$eval('#gmBox .gm-err', e => e.textContent)), await t3.$eval('#gmBox .gm-err', e => e.textContent));
@@ -143,7 +143,7 @@ const MSGS = {
       const pausedTxt = await p2.$eval('#gmBox .gm-cont', e => e.textContent);
       await p2.click('#gmBox .gm-cont [data-gm-go]'); await p2.waitForSelector('.gm-l .gm-i', { timeout: 25000 });
       const twice = Object.keys(hits).filter(id => Object.keys(MSGS).indexOf(id) < 4 && hits[id] > 1);
-      ok('a read cut short shows "Read paused at 4 of 8" and Continue finishes it without reading any email twice', /Read paused at 4 of 8/.test(pausedTxt) && (await p2.$$('.gm-l .gm-i')).length === 4 && !twice.length && await p2.evaluate(() => !localStorage.getItem('vm_gprog')), pausedTxt + ' twice:' + twice.join());
+      ok('a read cut short shows "Read paused at 4 of 8" and Continue finishes it without reading any email twice', /Read paused at 4 of 8/.test(pausedTxt) && (await p2.$$('.gm-l .gm-i')).length === 5 && !twice.length && await p2.evaluate(() => !localStorage.getItem('vm_gprog')), pausedTxt + ' twice:' + twice.join());
       await c.close();
     }
     // 3. declining at Google

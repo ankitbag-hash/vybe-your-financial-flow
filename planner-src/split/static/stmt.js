@@ -201,6 +201,13 @@
     L.KEEP.forEach(function (k) { if (P.f[k] != null) { f[k] = P.f[k]; ev[k] = P.ev[k]; } else if (X.f[k] != null) { f[k] = X.f[k]; ev[k] = X.ev[k]; } });
     if (f.min != null && f.total != null && f.min > f.total + 1) { delete f.min; delete ev.min; }
     if (f.limit != null && f.avail != null && f.avail > f.limit + 1) { delete f.avail; delete ev.avail; }
+    // 18 Dec (.11, Ankit's HSBC statement showed "Limit ₹11" and a due date two months before the statement): a figure that
+    // cannot be right is left out rather than shown. A limit is at least ₹1,000; a statement date is near the email that
+    // brought it; a due date falls within 60 days after the statement date.
+    if (f.limit != null && f.limit < 1000) { delete f.limit; delete ev.limit; f.avail != null && (delete f.avail, delete ev.avail); }
+    if (f.sdate && ctx.date && Math.abs(L.days(f.sdate, ctx.date)) > 25) { delete f.sdate; delete ev.sdate; }
+    var sd0 = f.sdate || ctx.date || null;
+    if (f.due && sd0 && (L.days(f.due, sd0) < 0 || L.days(f.due, sd0) > 60)) { delete f.due; delete ev.due; }
     var sd = f.sdate || ctx.date || null, pts = L.ptsOf(text), net = L.netOf(head), tx = txnsOf(lines, sd);
     var D = 0, C = 0;
     tx.forEach(function (x) { x[3] ? (C += x[2]) : (D += x[2]); });
@@ -212,7 +219,7 @@
     var charges = {};
     tx.forEach(function (x) { if (!x[5]) return; var c = charges[x[5]] = charges[x[5]] || { k: x[5], label: LABELS[x[5]], amt: 0, rev: 0, n: 0, last: "" }; x[3] ? (c.rev += x[2]) : (c.amt += x[2], c.n++, c.last = x[0] > c.last ? x[0] : c.last); });
     return {
-      bank: bankOf(head) || ctx.bank || "", l4: L.last4(head) || L.last4(text) || ctx.l4 || "", fam: net.fam, nv: net.v, cn: cardName(head),
+      bank: ctx.bank || bankOf(head) || "", l4: L.last4(head) || ctx.l4 || L.last4(text) || "", fam: net.fam, nv: net.v, cn: ctx.cn || cardName(head),
       sd: sd, due: f.due || null, total: f.total, min: f.min, prev: f.prev, pay: f.pay, pur: f.pur, fin: f.fin, limit: f.limit, avail: f.avail,
       pts: pts ? pts.v : null, ev: Object.assign(ev, pts ? { pts: pts.ev } : {}), txns: tx, rec: rec,
       charges: Object.keys(charges).map(function (k) { return charges[k]; })

@@ -7120,14 +7120,15 @@
    return best && !tie ? best.id : null;
   },
   gmCard = (it, cs) => {
-   const byL4 = it.l4 && cs.find((c => (k.bills[c.id] || {}).l4 === it.l4));
+   // 18 Dec (.11): a card the bank writes with two numbers (Amex's old and new emails) matches on either.
+   const nums = [ it.l4 ].concat(it.alt || []).filter(Boolean), byL4 = nums.length && cs.find((c => nums.includes((k.bills[c.id] || {}).l4)));
    if (byL4) return byL4;
    // The email or statement names the card ("Tata Neu Infinity HDFC Bank Credit Card"): that card, if it is in the list.
    const gid = gmGuess(it);
-   if (gid) return cs.find((c => c.id === gid && !((k.bills[c.id] || {}).l4 && it.l4 && k.bills[c.id].l4 !== it.l4))) || null;
+   if (gid) return cs.find((c => c.id === gid && !((k.bills[c.id] || {}).l4 && nums.length && !nums.includes(k.bills[c.id].l4)))) || null;
    // Only one card from this bank, and not linked to other digits: it must be that one. Otherwise the person picks.
    const same = cs.filter((c => c.c && c.c.bank === it.bank)), o = same[0], ol = o && (k.bills[o.id] || {}).l4;
-   return 1 === same.length && !(ol && it.l4 && ol !== it.l4) ? o : null;
+   return 1 === same.length && !(ol && nums.length && !nums.includes(ol)) ? o : null;
   };
  let gmBusy = 0, gmErr = "", gmProg = null, gmTok = null, gmTokT = 0, gmPend = null, gmPdfBusy = "", gmPdfMsg = "", gmFile = null;
  // 18 Dec (.9, Ankit: "auto read every day… user don't need to login to Gmail every time… store info for last 3 months",
@@ -7148,8 +7149,8 @@
   b64e = u => btoa(String.fromCharCode.apply(null, Array.from(new Uint8Array(u)))),
   b64d = t => Uint8Array.from(atob(t), (c => c.charCodeAt(0)));
  // A statement read from a PDF joins its card's list; statements older than 3 months drop off (the newest is always kept).
- function stAdd(st, mid) {
-  const sg = stGet(), key = st.bank + "|" + st.l4, c = sg.cards[key] = sg.cards[key] || { bank: st.bank, l4: st.l4, stmts: [] };
+ function stAdd(st, mid, ck) {
+  const sg = stGet(), key = st.l4 ? st.bank + "|" + st.l4 : ck && 0 === ck.indexOf(st.bank + "|") ? ck : st.bank + "|", c = sg.cards[key] = sg.cards[key] || { bank: st.bank, l4: st.l4, stmts: [] };
   st.fam && (c.fam = st.fam), st.nv && (c.nv = st.nv), st.cn && (c.cn = st.cn);
   const x = { sd: st.sd, due: st.due, total: st.total, min: st.min, prev: st.prev, pay: st.pay, pur: st.pur, fin: st.fin, limit: st.limit, avail: st.avail, pts: st.pts, txns: st.txns, rec: st.rec, charges: st.charges, at: Date.now() };
   c.stmts = c.stmts.filter((y => !(y.sd && y.sd === x.sd))).concat([ x ]).sort(((a, b) => (b.sd || "") < (a.sd || "") ? -1 : 1));
@@ -7250,7 +7251,9 @@
   const stall = new Promise(((res, rej) => { stallT = setInterval((() => { Date.now() - lastMove > 18e4 && rej(Object.assign(new Error("slow"), { slow: 1 })); }), 15e3); }));
   const resume = gmProgGet(), old = gmGet(), conn = gmConn();
   // The daily update reads only what arrived since the last read (with two days' overlap), skipping emails already read.
-  const inc = !resume && old && Array.isArray(old.recs) && old.recs.length && conn.at ? { after: conn.at - 2 * 864e5, skip: Object.fromEntries(old.recs.map((r => [ r.id, 1 ]))) } : {};
+  // 18 Dec (.11, Ankit: "When I click read again, it shows 1 of 1"): "Read again" reads every email again; only the quiet
+  // daily update is limited to new ones.
+  const inc = quiet && !resume && old && Array.isArray(old.recs) && old.recs.length && conn.at ? { after: conn.at - 2 * 864e5, skip: Object.fromEntries(old.recs.map((r => [ r.id, 1 ]))) } : {};
   Promise.race([ gmLoad().then((g => (G = g).read(tok, Object.assign({
    resume: resume,
    prog: (a, b) => {
@@ -7275,30 +7278,61 @@
    track(x && x.exp ? "gmail_fail_exp" : x && x.quota ? "gmail_fail_quota" : x && x.auth ? "gmail_fail_auth" + (x.code || "") : x && x.slow ? "gmail_fail_slow" : "gmail_fail_read");
   })).finally((() => { clearInterval(stallT), done || (done = 1, keep || G && G.revoke(tok), gmBusy = 0, gmAll()); }));
  }
- // Opens statement PDFs from the Gmail read. pws: passwords typed now (by bank); remembered ones are added.
+ // Opens statement PDFs from the Gmail read. typed: passwords typed now, by card (ck); remembered ones are added.
+ // 18 Dec (.11): HSBC and HDFC lock each card's statement with its own password, so passwords are kept per card; a bank's
+ // other passwords are tried too, since one password often opens all of a bank's cards (ICICI, IDFC FIRST).
  function gmPdfRun(list, typed, quiet) {
   const tok = gmTok;
   if (!tok || !list.length) return gmDrop(), Promise.resolve();
   gmPdfBusy = "Opening statement PDFs…", gmRe();
   let G = null, V = null, ok = 0, wrong = {}, need = {}, bad = 0, i = 0;
+  typed = typed || {};
   return Promise.all([ gmLoad(), stLoad(), pwAll() ]).then((([g, v, saved]) => {
    G = g, V = v;
-   const pws = Object.assign({}, saved, typed || {});
+   const ofBank = (o, b) => Object.keys(o).filter((x => x === b || x.split("|")[0] === b)).map((x => o[x])),
+    tries = p => [ ...new Set([ typed[p.ck], saved[p.ck], ...ofBank(typed, p.bank), ...ofBank(saved, p.bank) ].filter(Boolean)) ];
    const next = () => {
     if (i >= list.length) return;
-    const p = list[i++], pw = pws[p.bank];
+    const p = list[i++], pws = tries(p);
+    p.ck = p.ck || p.bank + "|" + (p.l4 || "");
     gmPdfBusy = `Opening statement ${i} of ${list.length}…`;
     const el = document.getElementById("gmPdfP");
     el && (el.textContent = gmPdfBusy);
-    return G.att(tok, p.mid, p.aid).then((bytes => V.read(bytes, pw || "", { bank: p.bank, l4: p.l4, date: p.date }))).then((st => { stAdd(st, p.mid), ok++; }), (x => { x && "wrong" === x.pw ? pw ? wrong[p.bank] = 1 : need[p.bank] = p.hint || need[p.bank] || "" : x && "need" === x.pw ? need[p.bank] = p.hint || need[p.bank] || "" : bad++; })).then(next);
+    // Passwords typed for other cards only: a PDF with nothing to try is not fetched again; it keeps asking.
+    if (!pws.length && Object.keys(typed).length) return need[p.ck] = p.hint || need[p.ck] || "", next();
+    let bytes = null, j = 0;
+    const go = () => V.read(bytes.slice(), pws[j] || "", { bank: p.bank, l4: p.l4, date: p.date, cn: p.cn }).catch((x => { if (x && "wrong" === x.pw && ++j < pws.length) return go(); throw x; }));
+    return G.att(tok, p.mid, p.aid).then((b => (bytes = b, go()))).then((st => { stAdd(st, p.mid, p.ck), ok++; }), (x => { x && "wrong" === x.pw ? typed[p.ck] ? wrong[p.ck] = 1 : need[p.ck] = p.hint || need[p.ck] || "" : x && "need" === x.pw ? need[p.ck] = p.hint || need[p.ck] || "" : bad++; })).then(next);
    };
    return next();
   })).catch((() => { bad++; })).then((() => {
-   const left = list.filter((p => !stGet().done[p.mid] && (need.hasOwnProperty(p.bank) || wrong[p.bank])));
-   gmPdfBusy = "", gmPdfMsg = [ ok ? `${ok} statement${1 === ok ? "" : "s"} opened: transactions, fees and points added.` : "", Object.keys(wrong).length ? `Wrong password for ${Object.keys(wrong).join(", ")}.` : "", bad ? `${bad} PDF${1 === bad ? "" : "s"} could not be read.` : "" ].filter(Boolean).join(" ");
+   const left = list.filter((p => !stGet().done[p.mid] && (need.hasOwnProperty(p.ck) || wrong[p.ck])));
+   gmPdfBusy = "", gmPdfMsg = [ ok ? `${ok} statement${1 === ok ? "" : "s"} opened: transactions, fees and points added.` : "", Object.keys(wrong).length ? `Wrong password for ${Object.keys(wrong).map(gmCkName).join(", ")}.` : "", bad ? `${bad} PDF${1 === bad ? "" : "s"} could not be read.` : "" ].filter(Boolean).join(" ");
    left.length ? (gmPend = { list: left, hints: Object.assign({}, need), wrong: wrong }, quiet && !ok && (gmPdfMsg = "")) : gmDrop();
    ok && track("stmt_read"), gmAll();
   }));
+ }
+ // 18 Dec (.11): statement PDFs can be opened later too, not only in the 45 minutes after a read. Google is asked for access
+ // again and only the PDFs not opened yet are fetched; the emails are not read again.
+ function gmPdfStart(tok, until) {
+  const g = gmGet();
+  gmLoad().then((G => {
+   const recs = g && g.recs || [], sg = stGet(), cut = new Date(Date.now() - GM_KEEP).toISOString().slice(0, 10);
+   G.combine(recs);
+   const list = G.pdfs(recs).filter((p => !sg.done[p.mid] && (p.date || "") >= cut));
+   gmTok = tok, clearTimeout(gmTokT), gmTokT = setTimeout(gmDrop, Math.max(6e4, Math.min(45 * 6e4, (until || 0) - Date.now() - 6e4)));
+   list.length ? gmPdfRun(list, null, 0) : (gmDrop(), gmPdfMsg = "All statement PDFs found are open.", gmRe());
+  })).catch((() => { gmPdfMsg = "Could not open the statements. Check your connection and try again.", gmRe(); }));
+ }
+ // A card's name for a password field: the card in the person's list, else the name the emails give.
+ function gmNm(it) {
+  let n = String(it.name || it.cn || "").split(" | ")[0].trim();
+  /^[A-Z0-9 &+'.\-]+$/.test(n) && (n = n.split(" ").map((w => /^(HDFC|HSBC|ICICI|SBI|IDFC|RBL|AU|YES|BOB|CSB|IDBI)$/.test(w) ? w : w.charAt(0) + w.slice(1).toLowerCase())).join(" "));
+  return n ? new RegExp("^" + it.bank.split(" ")[0], "i").test(n) ? n : it.bank + " " + n : it.bank + " card";
+ }
+ function gmCkName(ck) {
+  const p = gmPend && gmPend.list.find((x => x.ck === ck)) || { bank: String(ck).split("|")[0], l4: /^\d{4}$/.test(String(ck).split("|")[1]) ? String(ck).split("|")[1] : "", cn: "" }, c = gmCard({ bank: p.bank, l4: p.l4, cn: p.cn }, On());
+  return (c ? c.name : gmNm(p)) + (p.l4 ? " ••" + p.l4 : "");
  }
  // A PDF picked from the device (no Gmail needed): remembered passwords are tried first, then the person types one.
  function gmFileRun(pw, rem) {
@@ -7330,7 +7364,10 @@
    // The daily update asks Google for no screen; when Google needs the person (signed out, other account), the box offers the button.
    er.q ? (jput(GM_CONN, Object.assign(gmConn(), { need: 1 })), track("gmail_auto_" + c.replace(/[^a-z]/g, "").slice(0, 20))) : (gmErr = "denied" === c ? "You chose not to give access, so nothing was read." : `Google sign-in did not finish, so nothing was read. Try again. (code: ${c})`, track("gmail_fail_" + c.replace(/[^a-z]/g, "").slice(0, 20)));
   }
-  t && t.t && t.x > Date.now() ? gmRead(t.t, t.q, t.x) : er && setTimeout(gmRe, 600);
+  // "Open statement PDFs" asked Google for access only to fetch the PDFs not opened yet.
+  const nx = jget("vm_gnext", null);
+  (t || er) && nx && jput("vm_gnext", null);
+  t && t.t && t.x > Date.now() ? nx && "pdf" === nx.m && Date.now() - (nx.t || 0) < 9e5 && !t.q ? gmPdfStart(t.t, t.x) : gmRead(t.t, t.q, t.x) : er && setTimeout(gmRe, 600);
  }
  // Once a day, when the planner opens in a browser tab, Google is asked quietly for fresh access and new emails are read. Not in
  // the installed app (Google would open over it); there the box offers a one-tap update instead.
@@ -7349,16 +7386,26 @@
   const g = gmGet(), cs = On(), pr = gmProgGet(), cn = gmConn(), F = gmFacts(), err = gmErr ? `<p class="small gm-err" role="alert">${l(gmErr)}</p>` : "";
   if (gmBusy) return `<div class="gm" id="gmBox" aria-live="polite"><p class="gm-h"><b>Reading your Gmail…</b></p><p class="small" id="gmProg">${gmProg && gmProg[1] ? `Checked ${gmProg[0]} of ${gmProg[1]} emails from card issuers…` : g && g.recs ? "Looking for new card emails…" : "Finding card statement and payment emails from the last 3 months…"}</p><p class="small gm-beta">Every email is read, so the first read can take a few minutes. You can use the rest of the planner meanwhile. If you leave the app, tap Continue when you're back and it picks up where it stopped.</p></div>`;
   const cont = pr ? `<p class="small gm-cont"><b>Read paused at ${pr.done} of ${pr.ids.length} emails.</b> <button class="btn sm ghost" type="button" data-gm-go>Continue reading</button></p>` : "";
-  const pdf = gmPdfBox(), sg = stGet(), seen = new Set((g ? g.items : []).map((it => it.bank + "|" + it.l4)));
+  const pdf = gmPdfBox(), sg = stGet(), seen = new Set((g ? g.items : []).flatMap((it => [ it.bank + "|" + it.l4, it.key ])).filter(Boolean));
   // Cards known only from a statement PDF (no email read for them) are listed too.
   const sItems = Object.keys(sg.cards).filter((key => !seen.has(key) && sg.cards[key].stmts.length)).map((key => {
    const c = sg.cards[key], x = c.stmts[0];
    return { bank: c.bank, l4: c.l4, cn: c.cn, total: x.total, min: x.min, due: x.due, sd: x.sd, limit: x.limit, avail: x.avail, pts: x.pts, ptsAt: x.sd, fam: c.fam, nv: c.nv, ev: {}, subj: "", pdfOnly: 1 };
   }));
-  if (!g && !sItems.length) return `<div class="gm" id="gmBox"><p class="gm-h"><b>Fill in amounts and due dates from Gmail</b></p><p class="small">Reads your card statement and payment emails, then shows what each card owes, its limit, points and fees.</p><ul class="small gm-why"><li>Read-only. Access goes back to Google as soon as the read ends</li><li>Read in this browser: the emails, amounts and statements are not sent to VybeMoney</li><li>Only emails from card issuers, last 3 months; updated once a day when you open the planner</li></ul>${cont || '<button class="btn sm ghost" type="button" data-gm-go>Read from Gmail</button>'}${GM_PUBLIC ? "" : '<p class="small gm-beta">Early access: works for invited Google accounts while Google reviews the app.</p>'}${err}${pdf}</div>`;
+  if (!g && !sItems.length) return `<div class="gm" id="gmBox"><p class="gm-h"><b>Fill in amounts and due dates from Gmail</b></p><p class="small">Reads your card statement and payment emails, then shows what each card owes, its limit, points and fees.</p><ul class="small gm-why"><li>Read-only. Access goes back to Google as soon as the read ends</li><li>Read in this browser: the emails, amounts and statements are not sent to VybeMoney</li><li>Only card emails from banks and bill-payment apps like CRED, last 3 months; updated once a day when you open the planner</li></ul>${cont || '<button class="btn sm ghost" type="button" data-gm-go>Read from Gmail</button>'}${GM_PUBLIC ? "" : '<p class="small gm-beta">Early access: works for invited Google accounts while Google reviews the app.</p>'}${err}${pdf}</div>`;
   let setDue = 0;
   const lab = { total: "Amount due", min: "Minimum", due: "Due date", limit: "Credit limit", avail: "Available", pts: "Points" };
-  const rows = (g ? g.items : []).concat(sItems).map((it => {
+  // 18 Dec (.11): one row per card. A card found twice (its statement PDF email and a bill-payment app's bill, or a PDF read)
+  // shows once, with the amounts.
+  const list = [], byC = {};
+  (g ? g.items : []).concat(sItems).forEach((it => {
+   const c = gmCard(it, cs), j = c ? byC[c.id] : null;
+   if (null == j) return c && (byC[c.id] = list.length), void list.push(it);
+   const a = list[j];
+   null == a.total && null != it.total && (list[j] = Object.assign({}, it, { inPdf: 0 }));
+  }));
+  const cut0 = new Date(Date.now() - GM_KEEP).toISOString().slice(0, 10), pendN = g && g.recs ? new Set(g.recs.filter((r => r.pdf && !sg.done[r.id] && (r.date || "") >= cut0)).map((r => r.id))).size : 0;
+  const rows = list.map((it => {
    const c = gmCard(it, cs), f = c && F[c.id] || {}, dd = gmDate(it.due), n = dd ? Nn(dd) : null, same = cs.filter((x => x.c && x.c.bank === it.bank && !(k.bills[x.id] || {}).l4));
    c && dd && (k.bills[c.id] || {}).due !== dd.getDate() && (setDue = 1);
    const st = it.paid ? `<span class="tag good">Paid ${s(it.paid)}</span>` : it.part ? `<span class="tag warn">Paid ${s(it.part)} so far</span>` : 0 === it.total ? '<span class="tag good">Nothing due</span>' : "";
@@ -7370,13 +7417,13 @@
    const sd = gmDate(it.sd), ev = it.ev || {};
    const evl = Object.keys(lab).filter((x => ev[x])).map((x => `<li>${l(ev[x])}</li>`)).join("");
    const hist = (it.hist || []).slice(1).filter((h => h.due || null != h.total)).map((h => `${h.due ? l(Dn(gmDate(h.due))) : "Earlier"}: ${null != h.total ? s(h.total) : "amount not read"}${h.paid ? " · paid" : h.part ? " · part-paid" : ""}`));
-   const evh = it.pdfOnly ? `<p class="small gm-m">From the statement PDF${sd ? " of " + l(Dn(sd)) : ""}</p>` : !evl && !hist.length && !it.chk ? `<p class="small gm-m">From the ${l(it.bank)} email of ${sd ? l(Dn(sd)) : "recently"}</p>` : `<details class="gm-ev small"><summary>What was read</summary><p>From the ${l(it.bank)} email of ${sd ? l(Dn(sd)) : "recently"}${it.subj ? `: “${l(it.subj)}”` : ""}</p>${evl ? `<ul>${evl}</ul>` : ""}${hist.length ? `<p>Earlier bills: ${hist.join("; ")}</p>` : ""}${it.chk ? `<p class="gm-err">Left out because it could not be right: ${it.chk.map((x => "min" === x ? "a minimum above the amount due" : "a due date far from the statement date")).join(", ")}. Check the bank's statement.</p>` : ""}</details>`;
-   return `<li class="gm-i"><div class="gm-n"><b>${l(c ? c.name : it.bank + " card")}</b>${it.l4 ? ` <span class="tag">••${l(it.l4)}</span>` : ""}${it.chk ? ' <span class="tag warn">Check this</span>' : ""}<small>${amt || "No amount in the email"}</small>${more.length ? `<small class="gm-m">${more.map(l).join(" · ")}</small>` : ""}${pick}${evh}</div><div class="gm-d">${dd ? `<b>${l(Dn(dd))}</b><small>${it.paid || 0 === it.total ? "due date" : n < 0 ? "was due" : 0 === n ? "due today" : "due in " + n + " day" + (1 === n ? "" : "s")}</small>` : "<small>No due date found</small>"}${st}</div></li>`;
+   const evh = it.inPdf ? `<p class="small gm-m">From the ${l(it.bank)} statement email of ${sd ? l(Dn(sd)) : "recently"}; the bank puts the amounts only in the PDF</p>` : it.pdfOnly ? `<p class="small gm-m">From the statement PDF${sd ? " of " + l(Dn(sd)) : ""}</p>` : !evl && !hist.length && !it.chk ? `<p class="small gm-m">From the ${l(it.bank)} email of ${sd ? l(Dn(sd)) : "recently"}</p>` : `<details class="gm-ev small"><summary>What was read</summary><p>From the ${l(it.bank)} email of ${sd ? l(Dn(sd)) : "recently"}${it.subj ? `: “${l(it.subj)}”` : ""}</p>${evl ? `<ul>${evl}</ul>` : ""}${hist.length ? `<p>Earlier bills: ${hist.join("; ")}</p>` : ""}${it.chk ? `<p class="gm-err">Left out because it could not be right: ${it.chk.map((x => "min" === x ? "a minimum above the amount due" : "a due date far from the statement date")).join(", ")}. Check the bank's statement.</p>` : ""}</details>`;
+   return `<li class="gm-i"><div class="gm-n"><b>${l(c ? c.name : gmNm(it))}</b>${it.l4 ? ` <span class="tag">••${l(it.l4)}</span>` : ""}${it.chk ? ' <span class="tag warn">Check this</span>' : ""}<small>${amt || (it.inPdf ? "Amounts are in the statement PDF" : "No amount in the email")}</small>${more.length ? `<small class="gm-m">${more.map(l).join(" · ")}</small>` : ""}${pick}${evh}</div><div class="gm-d">${dd ? `<b>${l(Dn(dd))}</b><small>${it.paid || 0 === it.total ? "due date" : n < 0 ? "was due" : 0 === n ? "due today" : "due in " + n + " day" + (1 === n ? "" : "s")}</small>` : "<small>No due date found</small>"}${st}</div></li>`;
   })).join("");
   const at = g && gmDate((g.at || "").slice(0, 10)), auto = 0 !== cn.auto;
   const need = cn.need && auto ? `<p class="small gm-cont"><span>Today's update needs you to confirm with Google.</span> <button class="btn sm ghost" type="button" data-gm-go>Update from Gmail</button></p>` : "";
   if (!g) return `<div class="gm" id="gmBox"><div class="between"><p class="gm-h"><b>From your statements</b></p></div><ul class="gm-l">${rows}</ul>${pdf}<p class="small gm-acts"><button class="linkbtn" type="button" data-gm-go>Also read from Gmail</button> · <button class="linkbtn" type="button" data-gm-forget>Remove from this browser</button></p>${err}</div>`;
-  return `<div class="gm" id="gmBox"><div class="between"><p class="gm-h"><b>From your Gmail</b></p><span class="small">${at ? "Updated " + l(Dn(at)) : ""}${g.n ? ` · ${g.n} emails` : ""}</span></div>${cont}${err}${need}${rows ? `<ul class="gm-l">${rows}</ul>` : `<p class="small">No card statements found in the last 3 months${g.n ? ` (${g.n} emails checked)` : ""}.</p>`}${g.miss ? `<p class="small">${g.miss} statement email${1 === g.miss ? " has" : "s have"} the amounts only in the PDF${gmPend ? "; open them below" : ""}.</p>` : ""}${g.errs ? `<p class="small">${g.errs} email${1 === g.errs ? "" : "s"} could not be opened after three tries. Read again to include ${1 === g.errs ? "it" : "them"}.</p>` : ""}${pdf}<label class="small gm-auto"><input type="checkbox" data-gm-auto ${auto ? "checked" : ""}> Update once a day when I open the planner</label><p class="small gm-acts">${setDue ? '<button class="linkbtn" type="button" data-gm-due>Use these dates for reminders</button> · ' : ""}<button class="linkbtn" type="button" data-gm-go>Read again</button> · <button class="linkbtn" type="button" data-gm-forget>Remove from this browser</button></p></div>`;
+  return `<div class="gm" id="gmBox"><div class="between"><p class="gm-h"><b>From your Gmail</b></p><span class="small">${at ? "Updated " + l(Dn(at)) : ""}${g.n ? ` · ${g.n} emails` : ""}</span></div>${cont}${err}${need}${rows ? `<ul class="gm-l">${rows}</ul>` : `<p class="small">No card statements found in the last 3 months${g.n ? ` (${g.n} emails checked)` : ""}.</p>`}${pendN && !gmPend && !gmPdfBusy ? `<p class="small gm-cont"><span>${pendN} statement PDF${1 === pendN ? " is" : "s are"} not opened yet. They add transactions, fees, limit and points.</span> <button class="btn sm ghost" type="button" data-gm-pdfgo>Open statement PDFs</button></p>` : ""}${g.errs ? `<p class="small">${g.errs} email${1 === g.errs ? "" : "s"} could not be opened after three tries. Read again to include ${1 === g.errs ? "it" : "them"}.</p>` : ""}${pdf}<label class="small gm-auto"><input type="checkbox" data-gm-auto ${auto ? "checked" : ""}> Update once a day when I open the planner</label><p class="small gm-acts">${setDue ? '<button class="linkbtn" type="button" data-gm-due>Use these dates for reminders</button> · ' : ""}<button class="linkbtn" type="button" data-gm-go>Read again</button> · <button class="linkbtn" type="button" data-gm-forget>Remove from this browser</button></p></div>`;
  }
  // Statement PDFs: passwords asked here, typed into this browser only.
  // Charges found in statements, with what avoids the ones that can be avoided.
@@ -7475,10 +7522,13 @@
   const rem = `<label class="small gm-rem"><input type="checkbox" data-gm-rem> Remember on this device (locked with a key that never leaves this browser)</label>`;
   let ask = "";
   if (gmPend && gmTok) {
-   const banks = [ ...new Set(gmPend.list.map((p => p.bank))) ];
-   ask = `<p class="small"><b>${gmPend.list.length} statement PDF${1 === gmPend.list.length ? "" : "s"} found.</b> Banks lock them with a password. Type it to read the transactions, fees and points; it is used only in this browser and never sent anywhere.</p>${banks.map((b => `<label class="gm-pw small">${l(b)} statement password${gmPend.wrong[b] ? ' <span class="tag warn">Wrong, try again</span>' : ""}<input class="inp sm" type="password" autocomplete="off" spellcheck="false" data-gm-pw="${l(b)}" maxlength="40"></label>${gmPend.hints[b] ? `<p class="small gm-hint">${l(b)}'s email says: “${l(gmPend.hints[b])}”</p>` : ""}`)).join("")}${rem}<p class="gm-acts small"><button class="btn sm ghost" type="button" data-gm-open>Open statements</button> <button class="linkbtn" type="button" data-gm-skip>Not now</button></p>`;
+   const cks = [ ...new Set(gmPend.list.map((p => p.ck))) ], shown = {};
+   ask = `<p class="small"><b>${gmPend.list.length} statement PDF${1 === gmPend.list.length ? "" : "s"} found.</b> Banks lock them with a password. Type it to read the transactions, fees and points; it is used only in this browser and never sent anywhere.${cks.length > 1 ? " One password often opens all of a bank's cards: fill one and the planner tries it on the others." : ""}</p>${cks.map((ck => {
+    const p = gmPend.list.find((x => x.ck === ck)), h = gmPend.hints[ck], hk = p.bank + "|" + h, hs = h && !shown[hk] && (shown[hk] = 1);
+    return `<label class="gm-pw small">${l(gmCkName(ck))} statement password${gmPend.wrong[ck] ? ' <span class="tag warn">Wrong, try again</span>' : ""}<input class="inp sm" type="password" autocomplete="off" spellcheck="false" data-gm-pw="${l(ck)}" maxlength="40"></label>${hs ? `<p class="small gm-hint">${l(p.bank)}'s email says: “${l(h)}”</p>` : ""}`;
+   })).join("")}${rem}<p class="gm-acts small"><button class="btn sm ghost" type="button" data-gm-open>Open statements</button> <button class="linkbtn" type="button" data-gm-skip>Not now</button></p>`;
   } else if (gmFile) ask = `<p class="small"><b>${l(gmFile.name)}</b> needs its password.</p><label class="gm-pw small">Statement password<input class="inp sm" type="password" autocomplete="off" spellcheck="false" data-gm-fpw maxlength="40"></label>${rem}<p class="gm-acts small"><button class="btn sm ghost" type="button" data-gm-fopen>Open</button> <button class="linkbtn" type="button" data-gm-fx>Cancel</button></p>`;
-  return `<div class="gm-pdf">${ask}${msg}<p class="small gm-acts">${nS ? `${nS} statement${1 === nS ? "" : "s"} read, kept for 3 months · ` : ""}<label class="linkbtn gm-file">Add a statement PDF<input type="file" accept="application/pdf,.pdf" data-gm-file hidden></label>${saved.length ? ` · <button class="linkbtn" type="button" data-gm-pwx>Forget saved passwords (${l(saved.join(", "))})</button>` : ""}</p></div>`;
+  return `<div class="gm-pdf">${ask}${msg}<p class="small gm-acts">${nS ? `${nS} statement${1 === nS ? "" : "s"} read, kept for 3 months · ` : ""}<label class="linkbtn gm-file">Add a statement PDF<input type="file" accept="application/pdf,.pdf" data-gm-file hidden></label>${saved.length ? ` · <button class="linkbtn" type="button" data-gm-pwx>Forget saved passwords (${l([ ...new Set(saved.map((x => x.split("|")[0]))) ].join(", "))})</button>` : ""}</p></div>`;
  }
  document.addEventListener("change", (ev => {
   const t = ev.target;
@@ -7496,10 +7546,11 @@
   }
  }));
  document.addEventListener("click", (ev => {
-  const b = ev.target.closest && ev.target.closest("[data-gm-go],[data-gm-forget],[data-gm-due],[data-gm-open],[data-gm-skip],[data-gm-fopen],[data-gm-fx],[data-gm-pwx],[data-gm-spend],[data-gm-bal],[data-gm-net],[data-gm-add]");
+  const b = ev.target.closest && ev.target.closest("[data-gm-go],[data-gm-pdfgo],[data-gm-forget],[data-gm-due],[data-gm-open],[data-gm-skip],[data-gm-fopen],[data-gm-fx],[data-gm-pwx],[data-gm-spend],[data-gm-bal],[data-gm-net],[data-gm-add]");
   if (!b) return;
   if (b.hasAttribute("data-gm-go")) return gmErr = "", track("gmail_connect"), void gmLoad().then((G => G.auth(GCID, { hint: gmConn().e }))).catch((() => { gmErr = "Could not start. Check your connection and try again.", gmRe(); }));
-  if (b.hasAttribute("data-gm-forget")) return gmPut(null), gmProgPut(null), jput(GM_ST, null), jput(GM_CONN, null), pwForget(), gmDrop(), gmFile = null, gmPdfMsg = "", gmAll(), void vbToast("Removed from this browser");
+  if (b.hasAttribute("data-gm-pdfgo")) return gmErr = "", gmPdfMsg = "", jput("vm_gnext", { m: "pdf", t: Date.now() }), track("stmt_later"), void gmLoad().then((G => G.auth(GCID, { hint: gmConn().e }))).catch((() => { jput("vm_gnext", null), gmErr = "Could not start. Check your connection and try again.", gmRe(); }));
+  if (b.hasAttribute("data-gm-forget")) return gmPut(null), gmProgPut(null), jput(GM_ST, null), jput(GM_CONN, null), jput("vm_gnext", null), pwForget(), gmDrop(), gmFile = null, gmPdfMsg = "", gmAll(), void vbToast("Removed from this browser");
   if (b.hasAttribute("data-gm-open") || b.hasAttribute("data-gm-fopen")) {
    const box = b.closest(".gm-pdf"), rem = !!(box && box.querySelector("[data-gm-rem]:checked"));
    if (b.hasAttribute("data-gm-fopen")) { const p = box.querySelector("[data-gm-fpw]"), v = p ? p.value : ""; return p && (p.value = ""), void (v && gmFileRun(v, rem)); }
